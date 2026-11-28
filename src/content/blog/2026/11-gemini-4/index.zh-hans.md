@@ -42,7 +42,7 @@ Gemini 4 在架构上最值得工程师关注的，并非单一巨型旗舰的�
     <div class="mfig-arrow" aria-hidden="true">→</div>
     <div class="mfig-card">
       <div class="mfig-tag">PART 03 · 系列篇</div>
-      <h4><a href="/zh-hans/blog/2026/11-gpt-6/">OpenAI GPT-6.*</a></h4>
+      <h4><a href="/zh-hans/blog/2026/11-gpt-6/">OpenAI GPT-6 to 6.2</a></h4>
       <p>GPT-6 Astra、GPT-6.1 Terra 与 GPT-6.2 Sol：单任务成本效率、推理扩展与智能体编码基准。</p>
       <div class="mfig-meta">阅读下篇</div>
     </div>
@@ -167,4 +167,4 @@ Gemini 4 给工程团队最清晰的信号是：**在生产环境中全程绑定
 
 <p class="mfig-source-note"><span class="mfig-source-label">官方一手来源</span> <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/">Gemini 4 Argon</a>（2026-10-13）、<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/">Gemini 4 Carbon</a>（2026-10-28）、<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/">Gemini 4 Hydrogen</a>（2026-11-12）、<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Gemini 4 Neon</a>（2026-11-18）、<a href="https://deepmind.google/models/model-cards/gemini-4-neon/">Google DeepMind 模型卡</a>，以及 <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API 定价与模型规格文档</a>。</p>
 
-<p class="mfig-source-note"><span class="mfig-source-label">继续阅读本系列</span> <b>2026 前沿模型巡礼</b>后续篇章：<a href="/zh-hans/blog/2026/11-claude-5-5/">中篇 — Anthropic Claude 5.5</a> 与 <a href="/zh-hans/blog/2026/11-gpt-6/">下篇 — OpenAI GPT-6.*</a>。</p>
+<p class="mfig-source-note"><span class="mfig-source-label">继续阅读本系列</span> <b>2026 前沿模型巡礼</b>后续篇章：<a href="/zh-hans/blog/2026/11-claude-5-5/">中篇 — Anthropic Claude 5.5</a> 与 <a href="/zh-hans/blog/2026/11-gpt-6/">下篇 — OpenAI GPT-6 to 6.2</a>。</p>

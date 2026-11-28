@@ -1,6 +1,6 @@
 ---
-title: "OpenAI's GPT-6.* Family Explained: From Astra's Frontier Leap to Sol, Terra, 6.2 Efficiency, and GPT-6 Cyber"
-description: "Part 3 of the 2026 Frontier Models series breaks down OpenAI's 11-week GPT-6 rollout—covering GPT-6 Astra, Sol & Luna, 6.1 Sol & Terra, 6.2 Astra & Sol, GPT-6 Cyber, 1.05M-token context economics, and a closing cross-lab matrix comparing Gemini 4, Claude 5.5, and GPT-6.*."
+title: "OpenAI's GPT-6 to 6.2 Family Explained: From Astra's Frontier Leap to Sol, Terra, 6.2 Efficiency, and GPT-6 Cyber"
+description: "Part 3 of the 2026 Frontier Models series breaks down OpenAI's 11-week GPT-6 rollout—covering GPT-6 Astra, Sol & Luna, 6.1 Sol & Terra, 6.2 Astra & Sol, GPT-6 Cyber, 1.05M-token context economics, and a closing cross-lab matrix comparing Gemini 4, Claude 5.5, and GPT-6 to 6.2."
 pubDate: 2026-11-28
 category: "AI"
 tags: ["OpenAI", "GPT-6", "Frontier Models", "Reasoning Models", "Computer Use", "Cybersecurity", "AI Agents"]
@@ -11,7 +11,7 @@ cardImage: "./cover.webp"
 cardImageAlt: "Official OpenAI GPT-6.2 Astra and Sol launch artwork showing luminous starlight orbital arcs and a glowing sun framing Astra, GPT-6.2, and Sol typography on a deep-space backdrop"
 ---
 
-# OpenAI's GPT-6.* Family Explained: From Astra's Frontier Leap to Sol, Terra, 6.2 Efficiency, and GPT-6 Cyber
+# OpenAI's GPT-6 to 6.2 Family Explained: From Astra's Frontier Leap to Sol, Terra, 6.2 Efficiency, and GPT-6 Cyber
 
 Between **September 3 and November 17, 2026**, OpenAI executed the fastest tier-by-tier frontier rollout in its history. Rather than shipping a single monolith and waiting six months, OpenAI turned **GPT-6** into a structured celestial constellation: **Astra** at the intelligence ceiling, **Sol** as the everyday engineering workhorse, **Terra** for high-speed visual computer use, **Luna** for ultra-cheap high-volume automation, and **GPT-6 Cyber** as an access-controlled specialist for authorized security testing.
 
@@ -23,7 +23,7 @@ Even more revealing than the headline scores is the *cost-per-task compression* 
   <div class="mfig-lead-head">
     <p class="mfig-lead-kicker">SERIES // 2026 FRONTIER MODELS · PART 3 OF 3</p>
     <h3 class="mfig-lead-title">Three Labs, One Quarter: Mapping the Late-2026 Frontier</h3>
-    <p class="mfig-lead-sub">This three-part technical series compares the architecture, context economics, effort controls, and benchmark trajectories of Google's Gemini 4, Anthropic's Claude 5.5, and OpenAI's GPT-6.* lineup.</p>
+    <p class="mfig-lead-sub">This three-part technical series compares the architecture, context economics, effort controls, and benchmark trajectories of Google's Gemini 4, Anthropic's Claude 5.5, and OpenAI's GPT-6 to 6.2 lineup.</p>
   </div>
   <div class="mfig-lead-grid">
     <div class="mfig-card">
@@ -42,7 +42,7 @@ Even more revealing than the headline scores is the *cost-per-task compression* 
     <div class="mfig-arrow" aria-hidden="true">→</div>
     <div class="mfig-card">
       <div class="mfig-tag">PART 03 // OPENAI (THIS POST)</div>
-      <h4><a href="/blog/2026/11-gpt-6/">GPT-6.* Constellation</a></h4>
+      <h4><a href="/blog/2026/11-gpt-6/">GPT-6 to 6.2 Constellation</a></h4>
       <p>Astra, Sol, Terra, Luna, 6.2 efficiency, GPT-6 Cyber under Daybreak Red, and the closing Cross-Lab 2026 Matrix.</p>
       <div class="mfig-meta">CURRENT ARTICLE</div>
     </div>
@@ -54,7 +54,7 @@ Even more revealing than the headline scores is the *cost-per-task compression* 
 
 ## 1. Shared Architecture: 1.05M Context, Five Effort Gears, and Cache-Safe Routing
 
-Every mainline GPT-6.* model shares a common API substrate engineered specifically for multi-hour agent loops rather than single-turn chat:
+Every mainline GPT-6 to 6.2 model shares a common API substrate engineered specifically for multi-hour agent loops rather than single-turn chat:
 
 - **1.05M-token total context window (`922K` max input + `128K` max output):** A single Responses API call can ingest up to ~922,000 input tokens while reserving up to 128,000 output tokens (inclusive of internal reasoning tokens). Long-context recall stays remarkably flat: on **OpenAI MRCR v2 (8-needle)**, GPT-6 Astra hits **100.0%** at 256K–512K and **96.3%** at 512K–1M (up from 73.8% for GPT-5.6 Sol).
 - **Persistent Codex notes over lossy compaction:** Earlier long-running coding sessions relied on repeated context compaction, which often discarded *why* a previous fix failed. Alongside Astra, OpenAI introduced persistent notes in Codex so the agent records structured findings across context rollovers while keeping prior windows searchable on demand.
@@ -163,7 +163,7 @@ Because GPT-6 Astra, 6.1 Terra, and 6.2 Astra/Sol all reached the **Critical** c
 
 OpenAI now partitions cyber access into a clear three-tier security posture:
 
-- **Mainline GPT-6.* (Standard):** Secure code review, vulnerability triage, and patch authoring; refuses active exploit creation.
+- **Mainline GPT-6 to 6.2 (Standard):** Secure code review, vulnerability triage, and patch authoring; refuses active exploit creation.
 - **Daybreak Blue (Verified Defenders):** Reduced cyber refusals on GPT-6 Sol and GPT-6 Astra alpha for vulnerability validation, malware analysis, and detection engineering.
 - **Daybreak Red (Approved Security Teams & Critical Infrastructure):** Hosts **GPT-6 Cyber** for full authorized exploit validation and remote penetration testing, enforced by default **IP allowlisting**, **Private Safety Processing (PSP)** (30-day encrypted customer-storage automated misuse review for Zero Data Retention API customers), and a **\$1 billion Daybreak for Frontline Defenders** grant program.
 
@@ -177,7 +177,7 @@ The benchmark and real-world numbers explain why OpenAI built dedicated infrastr
 
 ---
 
-## 6. Evolution & Pricing Across the Entire GPT-6.* Lineup
+## 6. Evolution & Pricing Across the Entire GPT-6 to 6.2 Lineup
 
 Putting all seven launches side by side shows how OpenAI compressed an **80× API price spread** (`$0.10` to `$8.00` input) across a unified 1.05M-token architecture:
 
@@ -194,11 +194,11 @@ Putting all seven launches side by side shows how OpenAI compressed an **80× AP
 
 ---
 
-## 7. Closing the Series: Cross-Lab 2026 Frontier Matrix (Gemini 4 vs. Claude 5.5 vs. GPT-6.*)
+## 7. Closing the Series: Cross-Lab 2026 Frontier Matrix (Gemini 4 vs. Claude 5.5 vs. GPT-6 to 6.2)
 
 Across all three parts of this series, a clear late-2026 architectural convergence has emerged: **every frontier lab now ships a ~1M-token context window, 90%–95% prompt-caching discounts, and tunable test-time compute**. Where Google, Anthropic, and OpenAI diverge sharply is *how* they structure their tiers, optimize token efficiency, and differentiate specialized workflows.
 
-| Dimension | Google Gemini 4 (Part 1) | Anthropic Claude 5.5 (Part 2) | OpenAI GPT-6.* (Part 3) |
+| Dimension | Google Gemini 4 (Part 1) | Anthropic Claude 5.5 (Part 2) | OpenAI GPT-6 to 6.2 (Part 3) |
 | :--- | :--- | :--- | :--- |
 | **Core Lineup** | Carbon, Neon, Argon, Hydrogen | Opus 5.5, Sonnet 5.5, Haiku 5.5 *(+ Fable 5.2 specialist)* | 6.2 Astra, 6.2 Sol, 6.1 Terra, 6 Luna, 6 Cyber |
 | **Context & Output Window** | **1M unified** (`1,048,576` tokens; 64K sync streaming, long-decode up to remainder) | **1M** input / **128K** max synchronous output | **1.05M total** (**922K** max input / **128K** max output) + Codex persistent notes |

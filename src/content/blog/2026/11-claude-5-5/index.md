@@ -8,12 +8,12 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"
 cardImage: "./cover.webp"
-cardImageAlt: "Close-up of a vintage brass frequency dial graduated from 2000 to 5500 from Anthropic's Claude 5.5 launch imagery, symbolizing effort calibration across Opus 5.5, Sonnet 5.5, and Haiku 5.5"
+cardImageAlt: "Official Anthropic Claude emblem and serif wordmark on warm ivory parchment, representing the Claude 5.5 model family (Opus 5.5, Sonnet 5.5, and Haiku 5.5)"
 ---
 
 # Claude 5.5 Deep Dive: Adaptive Thinking, Cost Curves, and the Three-Tier Agent Stack
 
-<p class="mfig-source-note"><span class="mfig-source-label">2026 FRONTIER MODELS SERIES</span> <a href="/blog/2026/11-gemini-4/">Part 1: Google Gemini 4</a> · <strong>Part 2: Anthropic Claude 5.5 (This post)</strong> · <a href="/blog/2026/11-gpt-6/">Part 3: OpenAI GPT-6.*</a></p>
+<p class="mfig-source-note"><span class="mfig-source-label">2026 FRONTIER MODELS SERIES</span> <a href="/blog/2026/11-gemini-4/">Part 1: Google Gemini 4</a> · <strong>Part 2: Anthropic Claude 5.5 (This post)</strong> · <a href="/blog/2026/11-gpt-6/">Part 3: OpenAI GPT-6 to 6.2</a></p>
 
 Between September 22 and October 7, 2026, Anthropic shipped its entire **Claude 5.5** lineup in sixteen days: **Claude Opus 5.5** (`claude-opus-5-5`), **Claude Sonnet 5.5** (`claude-sonnet-5-5`), and **Claude Haiku 5.5** (`claude-haiku-5-5`). On paper, the headline numbers look straightforward—every model in the family shares a **1M-token context window**, a **128K-token max output ceiling**, and a **June 2026** knowledge cutoff.
 
@@ -260,4 +260,4 @@ Rather than picking a single model for every request, the cleanest production ar
 
 <p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://www.anthropic.com/claude-opus-5-5">Introducing Claude Opus 5.5</a> (Sep 22, 2026), <a href="https://www.anthropic.com/claude-sonnet-5-5">Introducing Claude Sonnet 5.5</a> (Sep 28, 2026), <a href="https://www.anthropic.com/claude-haiku-5-5">Introducing Claude Haiku 5.5</a> (Oct 7, 2026), <a href="https://platform.claude.com/docs/en/models/overview">Claude Platform Models Overview</a>, <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude API Pricing</a>, and the official <a href="https://www.anthropic.com/claude-opus-5-5-system-card">Opus 5.5</a>, <a href="https://www.anthropic.com/claude-sonnet-5-5-system-card">Sonnet 5.5</a>, and <a href="https://www.anthropic.com/claude-haiku-5-5-system-card">Haiku 5.5</a> System Cards.</p>
 
-<p class="mfig-source-note"><span class="mfig-source-label">SERIES NAVIGATION</span> ← Previous: <a href="/blog/2026/11-gemini-4/">Part 1 — Google Gemini 4</a> · Next: <a href="/blog/2026/11-gpt-6/">Part 3 — OpenAI GPT-6.*</a> →</p>
+<p class="mfig-source-note"><span class="mfig-source-label">SERIES NAVIGATION</span> ← Previous: <a href="/blog/2026/11-gemini-4/">Part 1 — Google Gemini 4</a> · Next: <a href="/blog/2026/11-gpt-6/">Part 3 — OpenAI GPT-6 to 6.2</a> →</p>

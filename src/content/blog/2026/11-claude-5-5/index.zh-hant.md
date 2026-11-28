@@ -8,12 +8,12 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "11 分鐘"
 cardImage: "./cover.webp"
-cardImageAlt: "取自 Anthropic Claude 5.5 官方發表視覺的復古黃銅刻度旋鈕特寫（刻度自 2000 至 5500），象徵 Opus 5.5、Sonnet 5.5 與 Haiku 5.5 的 Effort 思考深度精準校準"
+cardImageAlt: "Anthropic 官方 Claude 星芒標誌與襯線字標（暖象牙白底），代表 Claude 5.5 模型家族（Opus 5.5、Sonnet 5.5 與 Haiku 5.5）"
 ---
 
 # Claude 5.5 深度解析：自適應思考、成本曲線與三層代理堆疊
 
-<p class="mfig-source-note"><span class="mfig-source-label">2026 前沿模型系列</span> <a href="/zh-hant/blog/2026/11-gemini-4/">第一篇：Google Gemini 4</a> · <strong>第二篇：Anthropic Claude 5.5（本篇）</strong> · <a href="/zh-hant/blog/2026/11-gpt-6/">第三篇：OpenAI GPT-6.*</a></p>
+<p class="mfig-source-note"><span class="mfig-source-label">2026 前沿模型系列</span> <a href="/zh-hant/blog/2026/11-gemini-4/">第一篇：Google Gemini 4</a> · <strong>第二篇：Anthropic Claude 5.5（本篇）</strong> · <a href="/zh-hant/blog/2026/11-gpt-6/">第三篇：OpenAI GPT-6 to 6.2</a></p>
 
 從 2026 年 9 月 22 日到 10 月 7 日，Anthropic 在短短十六天內推出了完整的 **Claude 5.5** 家族：**Claude Opus 5.5**（`claude-opus-5-5`）、**Claude Sonnet 5.5**（`claude-sonnet-5-5`）與 **Claude Haiku 5.5**（`claude-haiku-5-5`）。從表面規格來看，三款模型異常齊整——全面標配 **1M token 上下文視窗**、**128K token 最大輸出上限**，以及 **2026 年 6 月**的知識截止日期。
 
@@ -255,4 +255,4 @@ text = "\n".join(b.text for b in response.content if b.type == "text")
 
 <p class="mfig-source-note"><span class="mfig-source-label">原始出處</span> <a href="https://www.anthropic.com/claude-opus-5-5">Introducing Claude Opus 5.5</a>（2026/09/22）、<a href="https://www.anthropic.com/claude-sonnet-5-5">Introducing Claude Sonnet 5.5</a>（2026/09/28）、<a href="https://www.anthropic.com/claude-haiku-5-5">Introducing Claude Haiku 5.5</a>（2026/10/07）、<a href="https://platform.claude.com/docs/en/models/overview">Claude Platform Models Overview</a>、<a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude API Pricing</a>，以及官方 <a href="https://www.anthropic.com/claude-opus-5-5-system-card">Opus 5.5</a>、<a href="https://www.anthropic.com/claude-sonnet-5-5-system-card">Sonnet 5.5</a> 與 <a href="https://www.anthropic.com/claude-haiku-5-5-system-card">Haiku 5.5</a> 系統卡。</p>
 
-<p class="mfig-source-note"><span class="mfig-source-label">系列導覽</span> ← 上一篇：<a href="/zh-hant/blog/2026/11-gemini-4/">第一篇 — Google Gemini 4</a> · 下一篇：<a href="/zh-hant/blog/2026/11-gpt-6/">第三篇 — OpenAI GPT-6.*</a> →</p>
+<p class="mfig-source-note"><span class="mfig-source-label">系列導覽</span> ← 上一篇：<a href="/zh-hant/blog/2026/11-gemini-4/">第一篇 — Google Gemini 4</a> · 下一篇：<a href="/zh-hant/blog/2026/11-gpt-6/">第三篇 — OpenAI GPT-6 to 6.2</a> →</p>

@@ -1,6 +1,6 @@
 ---
-title: "OpenAI GPT-6.* 全家族完整解析：從 Astra 旗艦躍升到 Sol、Terra、6.2 效率革命與 GPT-6 Cyber"
-description: "《2026 前沿模型三部曲》最終篇深入拆解 OpenAI 歷時 11 週的 GPT-6 佈局——涵蓋 GPT-6 Astra、Sol 與 Luna、6.1 Sol 與 Terra、6.2 Astra 與 Sol、GPT-6 Cyber、105 萬 token 上下文經濟學，並以 Gemini 4、Claude 5.5 與 GPT-6.* 跨實驗室總評矩陣收尾。"
+title: "OpenAI GPT-6 to 6.2 全家族完整解析：從 Astra 旗艦躍升到 Sol、Terra、6.2 效率革命與 GPT-6 Cyber"
+description: "《2026 前沿模型三部曲》最終篇深入拆解 OpenAI 歷時 11 週的 GPT-6 佈局——涵蓋 GPT-6 Astra、Sol 與 Luna、6.1 Sol 與 Terra、6.2 Astra 與 Sol、GPT-6 Cyber、105 萬 token 上下文經濟學，並以 Gemini 4、Claude 5.5 與 GPT-6 to 6.2 跨實驗室總評矩陣收尾。"
 pubDate: 2026-11-28
 category: "AI"
 tags: ["OpenAI", "GPT-6", "前沿模型", "推理模型", "電腦操作", "資訊安全", "AI 代理"]
@@ -11,7 +11,7 @@ cardImage: "./cover.webp"
 cardImageAlt: "OpenAI 官方 GPT-6.2 Astra 與 Sol 發布主視覺：深空背景上由發光星軌弧線與熾熱太陽環繞白色 Astra、GPT-6.2 與 Sol 字標"
 ---
 
-# OpenAI GPT-6.* 全家族完整解析：從 Astra 旗艦躍升到 Sol、Terra、6.2 效率革命與 GPT-6 Cyber
+# OpenAI GPT-6 to 6.2 全家族完整解析：從 Astra 旗艦躍升到 Sol、Terra、6.2 效率革命與 GPT-6 Cyber
 
 在 **2026 年 9 月 3 日至 11 月 17 日**短短十一週內，OpenAI 完成了史上節奏最緊湊的世代佈局。它沒有推出單一巨型模型就按兵不動，而是把 **GPT-6** 打造成一套分工明確的星體梯隊：**Astra** 負責拉高智慧上限、**Sol** 成為日常工程與工作流主力、**Terra** 專攻高速視覺推理與電腦操作、**Luna** 承接超低價海量任務，而 **GPT-6 Cyber** 則透過嚴格存取控管服務授權資安研究人員。
 
@@ -23,7 +23,7 @@ cardImageAlt: "OpenAI 官方 GPT-6.2 Astra 與 Sol 發布主視覺：深空背�
   <div class="mfig-lead-head">
     <p class="mfig-lead-kicker">SERIES // 2026 前沿模型三部曲 · 第 3 篇（共 3 篇）</p>
     <h3 class="mfig-lead-title">三大實驗室、同一個季度：2026 年底前沿模型全覽</h3>
-    <p class="mfig-lead-sub">本系列分三篇橫向對照 Google Gemini 4、Anthropic Claude 5.5 與 OpenAI GPT-6.* 的系統架構、長上下文經濟學、推理強度控制與基準演進。</p>
+    <p class="mfig-lead-sub">本系列分三篇橫向對照 Google Gemini 4、Anthropic Claude 5.5 與 OpenAI GPT-6 to 6.2 的系統架構、長上下文經濟學、推理強度控制與基準演進。</p>
   </div>
   <div class="mfig-lead-grid">
     <div class="mfig-card">
@@ -42,7 +42,7 @@ cardImageAlt: "OpenAI 官方 GPT-6.2 Astra 與 Sol 發布主視覺：深空背�
     <div class="mfig-arrow" aria-hidden="true">→</div>
     <div class="mfig-card">
       <div class="mfig-tag">PART 03 // OPENAI（本篇）</div>
-      <h4><a href="/zh-hant/blog/2026/11-gpt-6/">GPT-6.* 星體家族</a></h4>
+      <h4><a href="/zh-hant/blog/2026/11-gpt-6/">GPT-6 to 6.2 星體家族</a></h4>
       <p>Astra、Sol、Terra、Luna、6.2 效率躍進、Daybreak Red 下的 GPT-6 Cyber，以及文末跨實驗室總評矩陣。</p>
       <div class="mfig-meta">目前閱讀中</div>
     </div>
@@ -54,7 +54,7 @@ cardImageAlt: "OpenAI 官方 GPT-6.2 Astra 與 Sol 發布主視覺：深空背�
 
 ## 1. 共通技術底座：105 萬上下文、五段推理強度與不破快取的動態切換
 
-GPT-6.* 全線主流模型共用同一套為「多小時代理迴圈」而非單輪聊天設計的 API 底座：
+GPT-6 to 6.2 全線主流模型共用同一套為「多小時代理迴圈」而非單輪聊天設計的 API 底座：
 
 - **105 萬總上下文視窗（`922K` 輸入上限 + `128K` 輸出上限）：** 單次 Responses API 請求可容納約 92.2 萬輸入 token，並保留最高 12.8 萬輸出 token（包含內部推理 token）。長上下文檢索衰退極小：在 **OpenAI MRCR v2（8-needle）** 中，GPT-6 Astra 於 256K–512K 區間達到 **100.0%**，於 512K–1M 區間仍維持 **96.3%**（前代 GPT-5.6 Sol 僅 73.8%）。
 - **以 Codex 持久筆記取代失真壓縮：** 過去長時程除錯依賴反覆上下文壓縮（compaction），常把「先前修法為何失敗」的關鍵細節壓掉。OpenAI 隨 Astra 推出 Codex 持久筆記機制，讓代理跨視窗保留累積紀錄，且先前視窗仍可隨時全文檢索。
@@ -163,7 +163,7 @@ Astra 發布三週後，戰場迅速轉向**規模化部署經濟學**。OpenAI 
 
 OpenAI 至此把資安存取清晰拆成三層：
 
-- **主流公開版 GPT-6.*（Standard）：** 支援安全程式碼審查、漏洞分級與修補程式撰寫，拒絕產出攻擊性 exploit。
+- **主流公開版 GPT-6 to 6.2（Standard）：** 支援安全程式碼審查、漏洞分級與修補程式撰寫，拒絕產出攻擊性 exploit。
 - **Daybreak Blue（驗證防禦者）：** 降低 GPT-6 Sol 與 GPT-6 Astra alpha 的不必要資安拒答，支援漏洞與 PoC 驗證、惡意程式分析與偵測規則工程。
 - **Daybreak Red（核准安全團隊與關鍵基礎設施）：** 託管 **GPT-6 Cyber** 進行完整授權滲透測試與漏洞利用驗證，預設強制 **IP 白名單**、針對零資料留存（ZDR）API 客戶啟用 **Private Safety Processing（PSP）**（於客戶加密儲存中保留 30 天進行自動化濫用檢測，OpenAI 人員無法檢視明文），並搭配 **10 億美元 Daybreak for Frontline Defenders** 補助計畫。
 
@@ -177,7 +177,7 @@ OpenAI 至此把資安存取清晰拆成三層：
 
 ---
 
-## 6. GPT-6.* 全家族演進與定價總表
+## 6. GPT-6 to 6.2 全家族演進與定價總表
 
 將十一週內推出的七個里程碑並列，就能清楚看見 OpenAI 如何在同一套 105 萬上下文架構下展開 **80 倍輸入價差**（`$0.10` 至 `$8.00`）：
 
@@ -194,11 +194,11 @@ OpenAI 至此把資安存取清晰拆成三層：
 
 ---
 
-## 7. 三部曲總結：2026 跨實驗室前沿總評矩陣（Gemini 4 vs. Claude 5.5 vs. GPT-6.*）
+## 7. 三部曲總結：2026 跨實驗室前沿總評矩陣（Gemini 4 vs. Claude 5.5 vs. GPT-6 to 6.2）
 
 走完本系列三篇文章，2026 年底的產業收斂方向已十分清楚：**三大前沿實驗室全面邁入百萬級上下文視窗、90%–95% 快取輸入折扣與可調式測試期算力（test-time compute）**。真正拉開差異的，是三家對產品梯隊、token 效率與垂直工作流的策略取捨：
 
-| 比較維度 | Google Gemini 4（第 1 篇） | Anthropic Claude 5.5（第 2 篇） | OpenAI GPT-6.*（第 3 篇） |
+| 比較維度 | Google Gemini 4（第 1 篇） | Anthropic Claude 5.5（第 2 篇） | OpenAI GPT-6 to 6.2（第 3 篇） |
 | :--- | :--- | :--- | :--- |
 | **核心產品線** | Carbon、Neon、Argon、Hydrogen | Opus 5.5、Sonnet 5.5、Haiku 5.5*（另有 Fable 5.2 專線）* | 6.2 Astra、6.2 Sol、6.1 Terra、6 Luna、6 Cyber |
 | **上下文與輸出上限** | **統一 1M**（`1,048,576` tok；同步串流 64K，長解碼可延展至剩餘視窗） | **1M** 輸入 / **128K** 同步輸出上限 | **1.05M 總視窗**（**922K** 輸入 / **128K** 輸出）+ Codex 持久筆記 |

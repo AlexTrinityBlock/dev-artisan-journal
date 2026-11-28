@@ -42,7 +42,7 @@ What makes Gemini 4 architecturally notable is not a single monolithic flagship,
     <div class="mfig-arrow" aria-hidden="true">→</div>
     <div class="mfig-card">
       <div class="mfig-tag">PART 03 · SERIES</div>
-      <h4><a href="/blog/2026/11-gpt-6/">OpenAI GPT-6.*</a></h4>
+      <h4><a href="/blog/2026/11-gpt-6/">OpenAI GPT-6 to 6.2</a></h4>
       <p>GPT-6 Astra, GPT-6.1 Terra &amp; GPT-6.2 Sol: cost-per-task efficiency, reasoning scaling, and agentic coding benchmarks.</p>
       <div class="mfig-meta">READ PART 3</div>
     </div>
@@ -167,4 +167,4 @@ If you are architecting an agentic system on Gemini 4 today, four concrete pract
 
 <p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/">Gemini 4 Argon</a> (Oct 13, 2026), <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/">Gemini 4 Carbon</a> (Oct 28, 2026), <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/">Gemini 4 Hydrogen</a> (Nov 12, 2026), <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Gemini 4 Neon</a> (Nov 18, 2026), <a href="https://deepmind.google/models/model-cards/gemini-4-neon/">Google DeepMind Model Cards</a>, and <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API Pricing &amp; Model Documentation</a>.</p>
 
-<p class="mfig-source-note"><span class="mfig-source-label">CONTINUE THE SERIES</span> Next in <b>2026 Frontier Models</b>: <a href="/blog/2026/11-claude-5-5/">Part 2 — Anthropic Claude 5.5</a> and <a href="/blog/2026/11-gpt-6/">Part 3 — OpenAI GPT-6.*</a>.</p>
+<p class="mfig-source-note"><span class="mfig-source-label">CONTINUE THE SERIES</span> Next in <b>2026 Frontier Models</b>: <a href="/blog/2026/11-claude-5-5/">Part 2 — Anthropic Claude 5.5</a> and <a href="/blog/2026/11-gpt-6/">Part 3 — OpenAI GPT-6 to 6.2</a>.</p>
