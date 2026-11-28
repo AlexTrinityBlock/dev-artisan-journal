@@ -62,7 +62,6 @@ Google Gemini 團隊在 [google-gemini/demolab](https://github.com/google-gemini
           <div><strong>0.01%</strong><span>諧波失真</span></div>
         </div>
       </div>
-
       <!-- Scene B: Gemini Frontend Design Monumental Hero -->
       <div class="gfd-scene gfd-scene-hero is-active" data-gfd-scene="hero">
         <div class="gfd-hero-nav">
@@ -85,7 +84,6 @@ Google Gemini 團隊在 [google-gemini/demolab](https://github.com/google-gemini
           </div>
         </div>
       </div>
-
       <!-- Scene C: Format-Fit Content-First -->
       <div class="gfd-scene gfd-scene-editorial" data-gfd-scene="editorial">
         <div class="gfd-ed-top">
@@ -111,7 +109,6 @@ Google Gemini 團隊在 [google-gemini/demolab](https://github.com/google-gemini
         </div>
       </div>
     </div>
-
     <div class="gfd-diagnose" data-gfd-note="cliche" hidden>
       <strong>踩雷清單：</strong>米白配赤陶的顏色反射、把標題關在半欄裡的 50/50 切版、<code>01 · NEXT-GEN</code> 眉標膠囊、<code>&lt;br&gt;&lt;em&gt;</code> 斜體斷句、「無縫／昇華／重新定義」空話、兩顆互相競爭的按鈕、假的 <code>LIVE</code> 徽章，以及塞在 Hero 底部的四欄規格條。
     </div>
@@ -121,7 +118,6 @@ Google Gemini 團隊在 [google-gemini/demolab](https://github.com/google-gemini
     <div class="gfd-diagnose" data-gfd-note="editorial" hidden>
       <strong>為何捨棄 Hero：</strong>部落格、新聞首頁、文件站、儀表板與工具頁面講求立即進入內容；用一張 <code>100vh</code> 行銷橫幅把文章往下推，只會浪費讀者的第一個畫面。
     </div>
-
     <div class="gfd-code-drawer">
       <button type="button" class="gfd-code-toggle" data-gfd-code-toggle aria-expanded="false">檢視 HTML + CSS 原始碼範例 ▾</button>
       <div class="gfd-code-panel" data-gfd-code-panel hidden>
@@ -214,19 +210,16 @@ Google Gemini 團隊在 [google-gemini/demolab](https://github.com/google-gemini
       <text x="24" y="18" class="f" font-size="7.5" letter-spacing="1.2">盲測偏好比例 · 0% 至 100% 完整座標軸</text>
       <text x="816" y="18" class="f" font-size="7.5" text-anchor="end" letter-spacing="1">DEMOLAB 基準評測</text>
       <line x1="24" y1="26" x2="816" y2="26" class="rule"/>
-
       <line x1="260" y1="40" x2="260" y2="146" class="rule"/>
       <line x1="385" y1="40" x2="385" y2="146" class="dash"/>
       <line x1="510" y1="40" x2="510" y2="146" class="dash"/>
       <line x1="635" y1="40" x2="635" y2="146" class="dash"/>
       <line x1="760" y1="40" x2="760" y2="146" class="rule-soft"/>
-
       <text x="24" y="70" class="t" font-size="10.5" font-weight="700">對比無前端技能</text>
       <text x="24" y="84" class="m" font-size="7.5">Gemini 4 原生基線</text>
       <rect x="260" y="56" width="500" height="22" fill="#E4E3DC"/>
       <rect x="260" y="56" width="335" height="22" fill="#4A4944"/>
       <text x="605" y="71" class="t mono" font-size="11" font-weight="800">67%</text>
-
       <text x="24" y="120" class="t" font-size="10.5" font-weight="700">對比第三方前端技能</text>
       <text x="24" y="134" class="m" font-size="7.5">熱門外部設計技能基線</text>
       <rect x="260" y="106" width="500" height="22" fill="#E4E3DC"/>
@@ -234,7 +227,6 @@ Google Gemini 團隊在 [google-gemini/demolab](https://github.com/google-gemini
       <circle cx="635" cy="117" r="4.6" fill="#1C1C1A"/>
       <circle cx="635" cy="117" r="8.2" fill="none" stroke="#1C1C1A" stroke-width="1"/>
       <text x="652" y="121" class="t mono" font-size="11" font-weight="800">75%</text>
-
       <text x="260" y="160" class="f" font-size="7.2" text-anchor="middle">0%</text>
       <text x="385" y="160" class="f" font-size="7.2" text-anchor="middle">25%</text>
       <text x="510" y="160" class="f" font-size="7.2" text-anchor="middle">50% 均勢線</text>
@@ -281,7 +273,6 @@ Google Gemini 團隊在 [google-gemini/demolab](https://github.com/google-gemini
         <span>檢視計算字級標記</span>
       </label>
     </div>
-
     <div class="gfd-type-sheet" data-gfd-type-sheet data-mode="strict" data-inspect="false">
       <p class="gfd-ts-h2">區域軌道運輸尖峰運量 <span class="gfd-size-pill">--text-heading · 24px</span></p>
       <p class="gfd-ts-lead">沿海通勤走廊於平日尖峰維持每 12 分鐘一班的固定班距，讓月台候車密度保持在可預測範圍內。 <span class="gfd-size-pill">--text-body · 15px</span></p>
@@ -309,7 +300,6 @@ Google Gemini 團隊在 [google-gemini/demolab](https://github.com/google-gemini
         </tbody>
       </table>
     </div>
-
     <div class="gfd-type-tally">
       <div class="gfd-tally-cell">
         <div class="gfd-tally-k">正文字級數量</div>
@@ -503,7 +493,6 @@ p, li {
           </div>
         </label>
       </div>
-
       <div class="gfd-specimen" data-gfd-specimen data-strip-eyebrow="false" data-strip-chips="false" data-strip-cages="false" data-strip-wall="false" data-strip-copy="false">
         <div class="gfd-sp-eyebrow">
           <span class="gfd-sp-live-dot" aria-hidden="true"></span>

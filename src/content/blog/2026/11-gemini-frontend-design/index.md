@@ -62,7 +62,6 @@ Before reading the breakdown, try the first interactive HTML exhibit below. Swit
           <div><strong>0.01%</strong><span>Distortion</span></div>
         </div>
       </div>
-
       <!-- Scene B: Gemini Frontend Design Monumental Hero -->
       <div class="gfd-scene gfd-scene-hero is-active" data-gfd-scene="hero">
         <div class="gfd-hero-nav">
@@ -85,7 +84,6 @@ Before reading the breakdown, try the first interactive HTML exhibit below. Swit
           </div>
         </div>
       </div>
-
       <!-- Scene C: Format-Fit Content-First -->
       <div class="gfd-scene gfd-scene-editorial" data-gfd-scene="editorial">
         <div class="gfd-ed-top">
@@ -111,7 +109,6 @@ Before reading the breakdown, try the first interactive HTML exhibit below. Swit
         </div>
       </div>
     </div>
-
     <div class="gfd-diagnose" data-gfd-note="cliche" hidden>
       <strong>What went wrong:</strong> Beige-and-rust palette reflex, a cramped 50/50 split trapping the headline, an <code>01 · NEXT-GEN</code> eyebrow pill, an italic <code>&lt;br&gt;&lt;em&gt;</code> split, filler words ("reimagined", "elevate", "seamless"), two competing buttons, a fake <code>LIVE</code> badge, and a 4-column spec bar padded onto the bottom of the hero.
     </div>
@@ -121,7 +118,6 @@ Before reading the breakdown, try the first interactive HTML exhibit below. Swit
     <div class="gfd-diagnose" data-gfd-note="editorial" hidden>
       <strong>Why this skips the hero:</strong> Blogs, news front pages, docs, dashboards, and utilities open directly into the masthead and live stories. Pushing articles below a <code>100vh</code> marketing banner wastes the reader's first viewport.
     </div>
-
     <div class="gfd-code-drawer">
       <button type="button" class="gfd-code-toggle" data-gfd-code-toggle aria-expanded="false">VIEW HTML + CSS SPECIMEN ▾</button>
       <div class="gfd-code-panel" data-gfd-code-panel hidden>
@@ -214,21 +210,18 @@ Before reading the breakdown, try the first interactive HTML exhibit below. Swit
       <text x="24" y="18" class="f" font-size="7.5" letter-spacing="1.2">BLIND EVALUATION PREFERENCE · 0 TO 100% NON-BROKEN AXIS</text>
       <text x="816" y="18" class="f" font-size="7.5" text-anchor="end" letter-spacing="1">DEMOLAB BENCHMARK</text>
       <line x1="24" y1="26" x2="816" y2="26" class="rule"/>
-
       <!-- Vertical hairline grid ticks: x=260 (0%) to x=760 (100%) => 5px per 1% -->
       <line x1="260" y1="40" x2="260" y2="146" class="rule"/>
       <line x1="385" y1="40" x2="385" y2="146" class="dash"/>
       <line x1="510" y1="40" x2="510" y2="146" class="dash"/>
       <line x1="635" y1="40" x2="635" y2="146" class="dash"/>
       <line x1="760" y1="40" x2="760" y2="146" class="rule-soft"/>
-
       <!-- Row 1: vs No Skill (67% -> 335px) -->
       <text x="24" y="70" class="t" font-size="10.5" font-weight="700">vs. No frontend skill</text>
       <text x="24" y="84" class="m" font-size="7.5">Gemini 4 baseline prompt</text>
       <rect x="260" y="56" width="500" height="22" fill="#E4E3DC"/>
       <rect x="260" y="56" width="335" height="22" fill="#4A4944"/>
       <text x="605" y="71" class="t mono" font-size="11" font-weight="800">67%</text>
-
       <!-- Row 2: vs Third-Party Skills (75% -> 375px, Hero darkest bar) -->
       <text x="24" y="120" class="t" font-size="10.5" font-weight="700">vs. 3rd-party frontend skills</text>
       <text x="24" y="134" class="m" font-size="7.5">Popular external skill baselines</text>
@@ -237,7 +230,6 @@ Before reading the breakdown, try the first interactive HTML exhibit below. Swit
       <circle cx="635" cy="117" r="4.6" fill="#1C1C1A"/>
       <circle cx="635" cy="117" r="8.2" fill="none" stroke="#1C1C1A" stroke-width="1"/>
       <text x="652" y="121" class="t mono" font-size="11" font-weight="800">75%</text>
-
       <!-- Axis labels -->
       <text x="260" y="160" class="f" font-size="7.2" text-anchor="middle">0%</text>
       <text x="385" y="160" class="f" font-size="7.2" text-anchor="middle">25%</text>
@@ -285,7 +277,6 @@ Test the difference live below. Toggle **Strict 3-Size** versus **Unconstrained 
         <span>Inspect computed sizes</span>
       </label>
     </div>
-
     <div class="gfd-type-sheet" data-gfd-type-sheet data-mode="strict" data-inspect="false">
       <p class="gfd-ts-h2">Regional transit capacity <span class="gfd-size-pill">--text-heading · 24px</span></p>
       <p class="gfd-ts-lead">Commuter rail timetables run on 12-minute headways across all coastal corridors during weekday peaks, keeping platform crowding predictable. <span class="gfd-size-pill">--text-body · 15px</span></p>
@@ -313,7 +304,6 @@ Test the difference live below. Toggle **Strict 3-Size** versus **Unconstrained 
         </tbody>
       </table>
     </div>
-
     <div class="gfd-type-tally">
       <div class="gfd-tally-cell">
         <div class="gfd-tally-k">BODY FONT SIZES</div>
@@ -507,7 +497,6 @@ Flip the five switches in the **Interactive Clutter Stripper** below to remove e
           </div>
         </label>
       </div>
-
       <div class="gfd-specimen" data-gfd-specimen data-strip-eyebrow="false" data-strip-chips="false" data-strip-cages="false" data-strip-wall="false" data-strip-copy="false">
         <div class="gfd-sp-eyebrow">
           <span class="gfd-sp-live-dot" aria-hidden="true"></span>
