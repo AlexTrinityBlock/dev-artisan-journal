@@ -37,6 +37,13 @@ Whenever an article covers a model, product, paper, tool, or architecture, **mak
 - **Compress every image to lightweight WebP:** Always resize and compress downloaded or generated raster images to `.webp` before committing so the repository and pages stay fast. Follow the Bun + `sharp` compression workflow documented in `.agents/skills/dev-guide/SKILL.md`.
 - **Store inline assets under `public/images/<topic>/`** (shared across all three language editions) and place the 16:9 card thumbnail at `src/content/blog/<year>/<MM>-<topic>/cover.webp`.
 
+## Sources & Primary Links
+
+Every article covering an external skill, model, paper, repository, tool, or announcement **must include direct clickable links to the original primary sources** (such as the official announcement post, model/system card, paper page, GitHub repository, or exact `SKILL.md` file URL).
+
+- Place the primary source link early in the article (so readers can jump straight to the original source) and summarize all primary links in a closing source note (`<p class="mfig-source-note">`) across all three language editions.
+- Always link directly to canonical primary URLs — never leave redirect wrappers or unattributed claims.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build

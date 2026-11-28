@@ -17,6 +17,8 @@ Ask a coding agent to build a landing page without design direction and you can 
 
 Google's Gemini team published [`gemini-frontend-design`](https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md) inside [google-gemini/demolab](https://github.com/google-gemini/demolab) (Apache-2.0, v1.0.0) to break those exact model reflexes. Rather than lecturing an agent about "good taste", the skill encodes concrete structural rules: **what opening screen fits the format, how many font sizes are allowed, which UI clichés to cut, how fast motion should run, and how to visually inspect the rendered result across viewports.** In DemoLab's blind evaluations, users preferred pages built with `gemini-frontend-design` **67%** of the time over no skill and **75%** of the time over popular third-party frontend design skills.
 
+<p class="mfig-source-note"><span class="mfig-source-label">ORIGINAL SKILL</span> <a href="https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md">github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md</a> · <a href="https://github.com/google-gemini/demolab">Repository README</a></p>
+
 Before reading the breakdown, try the first interactive HTML exhibit below. Switch between the three opening-screen modes and inspect the underlying markup.
 
 <section class="gfd-demo" data-gfd-hero aria-labelledby="gfd-hero-title">

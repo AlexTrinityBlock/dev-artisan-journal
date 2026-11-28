@@ -17,6 +17,8 @@ cardImageAlt: "对比杂乱的 AI 默认五五分栏首页与遵循 gemini-front
 
 Google Gemini 团队在 [google-gemini/demolab](https://github.com/google-gemini/demolab) 开源了 [`gemini-frontend-design`](https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md)（Apache-2.0，v1.0.0），专门针对这些模型反射习惯下重手。这份技能不空谈“设计品味”，而是把美感拆成五组可核查的结构规则：**首屏匹配内容形态、正文严守三字级、彻底清除装饰性 UI 杂讯、动效控制在精准区间，以及交付前必须实拍截图巡检多个视口。** 根据 DemoLab 公布的盲测结果，使用该技能生成的前端设计，对比无技能时有 **67%** 获得用户偏好，对比热门第三方前端设计技能更有 **75%** 胜出。
 
+<p class="mfig-source-note"><span class="mfig-source-label">SKILL 原文链接</span> <a href="https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md">github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md</a> · <a href="https://github.com/google-gemini/demolab">DemoLab 仓库主页</a></p>
+
 在逐条拆解之前，先直接体验下面第一个交互式 HTML 示例。切换三种首屏架构，并展开查看背后的语义 HTML 与 CSS。
 
 <section class="gfd-demo" data-gfd-hero aria-labelledby="gfd-hero-title">
