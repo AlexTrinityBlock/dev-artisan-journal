@@ -1,5 +1,5 @@
 ---
-title: "2026 前沿模型巡禮（上）：Google Gemini 4 全家族解析 — Argon、Carbon、Hydrogen 與 Neon"
+title: "Google Gemini 4 全家族解析 — Argon、Carbon、Hydrogen 與 Neon"
 description: "從工程視角完整拆解 Google DeepMind 的 Gemini 4 模型家族（Argon、Carbon、Hydrogen、Neon）與 Genie 4 世界模型：比較稀疏 MoE 血統、統一 1M 長解碼視窗、四段思考層級、定價經濟學、安全邊界與多模型編排實務。"
 pubDate: 2026-11-28
 category: "AI"
@@ -11,11 +11,13 @@ cardImage: "./cover.webp"
 cardImageAlt: "Google Gemini 4 官方主視覺：在發光藍色漸層背景中央呈現磨砂玻璃質感的數字 4"
 ---
 
-# 2026 前沿模型巡禮（上）：Google Gemini 4 全家族解析 — Argon、Carbon、Hydrogen 與 Neon
+# Google Gemini 4 全家族解析 — Argon、Carbon、Hydrogen 與 Neon
 
 從 2026 年 10 月 13 日到 11 月 18 日——短短 36 天內——Google DeepMind 接連推出了一整張以化學元素命名的前沿推論模型譜系：**Gemini 4 Argon**、**Gemini 4 Carbon**、**Gemini 4 Hydrogen** 與 **Gemini 4 Neon**，並同步在 10 月底發表即時互動世界模型 **Genie 4**。
 
 Gemini 4 在架構上最值得工程師關注的，並不是單一巨型旗艦的跑分，而是 Google 選擇打造一支**高度協同的四模型艦隊**：全系列共用**統一 1,048,576 token 的輸入輸出上下文視窗**、最高 **1M token 的背景長解碼（long decode）**、**95% 隱式上下文快取折扣**，以及專為多模型代理編排（multi-model orchestration）微調的**分級思考控制**。
+
+<p class="mfig-source-note"><span class="mfig-source-label">官方原文連結</span> <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/">Gemini 4 Argon</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/">Gemini 4 Carbon</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/">Gemini 4 Hydrogen</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Gemini 4 Neon</a> · <a href="https://deepmind.google/models/model-cards/gemini-4-neon/">DeepMind 模型卡</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API 定價文件</a></p>
 
 <section class="mfig-lead" aria-label="2026 前沿模型系列導覽">
   <div class="mfig-lead-head">
@@ -163,15 +165,6 @@ Gemini 4 給工程團隊最明確的訊號是：**在生產環境中全程只綁
 3. **為 95% 隱式快取設計前綴穩定度：** 由於 Gemini 4 僅支援隱式快取（命中即可省下 **95%** 輸入費用，降至每百萬 token `$0.075`–`$0.20`），請確保系統提示詞、工具 schema 與儲存庫前綴在多輪對話間**高度確定且僅做尾端追加（append-only）**，同時持續監控思考 token 與工具宣告的計費占比。
 4. **投資代理框架（Harness）本身，而非盲目升級模型：** Neon 在 SWE-sweep 上從 mini-SWE 的 **12.8%** 躍升至 Google Antigravity 的 **39.0%**——**完全相同的模型權重卻換來超過 3 倍成功率**——這說明並行工具批次化、上下文壓縮、自動化驗證迴圈與隔離工作區設計，往往比單純換更貴的模型帶來更高的投資報酬率。
 
----
+<p class="mfig-source-note"><span class="mfig-source-label">官方一手來源</span> <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/">Gemini 4 Argon</a>（2026-10-13）、<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/">Gemini 4 Carbon</a>（2026-10-28）、<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/">Gemini 4 Hydrogen</a>（2026-11-12）、<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Gemini 4 Neon</a>（2026-11-18）、<a href="https://deepmind.google/models/model-cards/gemini-4-neon/">Google DeepMind 模型卡</a>，以及 <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API 定價與模型規格文件</a>。</p>
 
-### 官方資料與模型卡來源
-
-- [Introducing Gemini 4 Neon — Google Blog（2026-11-18）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
-- [Introducing Gemini 4 Hydrogen for Agentic Workflows — Google Blog（2026-11-12）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/)
-- [Gemini 4 Carbon: our next frontier model — Google Blog（2026-10-28）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/)
-- [Gemini 4 Argon: Built to solve your hardest problems — Google Blog（2026-10-13）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/)
-- [Gemini 4 模型卡（Argon / Carbon / Hydrogen / Neon）— Google DeepMind](https://deepmind.google/models/model-cards/gemini-4-neon/)
-- [Gemini API 定價與模型規格文件 — Google AI for Developers](https://ai.google.dev/gemini-api/docs/pricing)
-
-<p class="mfig-source-note"><span class="mfig-source-label">繼續閱讀本系列</span><b>2026 前沿模型巡禮</b>後續篇章：<a href="/zh-hant/blog/2026/11-claude-5-5/">中篇 — Anthropic Claude 5.5</a> 與 <a href="/zh-hant/blog/2026/11-gpt-6/">下篇 — OpenAI GPT-6.*</a>。</p>
+<p class="mfig-source-note"><span class="mfig-source-label">繼續閱讀本系列</span> <b>2026 前沿模型巡禮</b>後續篇章：<a href="/zh-hant/blog/2026/11-claude-5-5/">中篇 — Anthropic Claude 5.5</a> 與 <a href="/zh-hant/blog/2026/11-gpt-6/">下篇 — OpenAI GPT-6.*</a>。</p>

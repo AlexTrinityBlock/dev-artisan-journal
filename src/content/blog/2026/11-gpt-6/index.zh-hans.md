@@ -17,6 +17,8 @@ cardImageAlt: "OpenAI 官方 GPT-6.2 Astra 与 Sol 发布主视觉：深空背�
 
 比单一跑分更值得关注的，是这十一周内发生的**单任务成本压缩**。到了 11 月中旬，**GPT-6.2 Astra** 在 **Agents' Last Exam v1.1** 上比首发 GPT-6 Astra 高出 **5.2 个百分点**、在 **Terminal-Bench-Science 0.1** 高出 **9.0 个百分点**，但每任务花费却不到原本的三分之一；同日登场的 **GPT-6.2 Sol** 在 **FrontierCode 2.0** 上与 6.2 Astra 仅差 **0.4 分**，单任务成本却只有五分之一。同时，GPT-6.2 Astra 也成为 OpenAI 史上第一个在 Preparedness Framework 中达到 **AI 自我改进（AI Self-Improvement）High 门槛**的对外发布模型。
 
+<p class="mfig-source-note"><span class="mfig-source-label">官方原文链接</span> <a href="https://openai.com/index/gpt-6-astra/">GPT-6 Astra</a> · <a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/">GPT-6 Sol &amp; Luna</a> · <a href="https://openai.com/index/introducing-gpt-6-1-sol/">GPT-6.1 Sol</a> · <a href="https://openai.com/index/introducing-gpt-6-1-terra/">GPT-6.1 Terra</a> · <a href="https://openai.com/index/introducing-gpt-6-cyber/">GPT-6 Cyber</a> · <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">GPT-6.2 Astra &amp; Sol</a></p>
+
 <section class="mfig-lead" aria-label="2026 前沿模型系列导航">
   <div class="mfig-lead-head">
     <p class="mfig-lead-kicker">SERIES // 2026 前沿模型三部曲 · 第 3 篇（共 3 篇）</p>

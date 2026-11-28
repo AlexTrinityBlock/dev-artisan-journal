@@ -19,6 +19,8 @@ cardImageAlt: "取自 Anthropic Claude 5.5 官方发布视觉的复古黄铜刻�
 
 但真正读完平台文档、评测脚注与定价表后，你会看到更锐利的工程脉络。Claude 5.5 并不是一场单纯刷榜的极限竞赛——Anthropic 甚至在发布文中直言，到了这个能力区间，基准分数差距已越来越难反映真实体感，而针对极端深层推理，产品线上还有更高一阶的 **Claude Fable 5.2**。Claude 5.5 真正交付的是一套**效率、可控性与部署级安全架构**：大幅压低的缓存读取费率（Opus 与 Sonnet 均降至 `0.05×`）、通过单一 `effort` 旋钮驱动的**自适应思考（Adaptive Thinking）**、防范蒸馏攻击的加密**保留思考（Preserved Thinking）**，以及为多代理软件工程量身划分的三层分工堆栈。
 
+<p class="mfig-source-note"><span class="mfig-source-label">官方原文链接</span> <a href="https://www.anthropic.com/claude-opus-5-5">Opus 5.5</a> · <a href="https://www.anthropic.com/claude-sonnet-5-5">Sonnet 5.5</a> · <a href="https://www.anthropic.com/claude-haiku-5-5">Haiku 5.5</a> · <a href="https://platform.claude.com/docs/en/models/overview">模型总览</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">API 定价</a> · 系统卡（<a href="https://www.anthropic.com/claude-opus-5-5-system-card">Opus</a> / <a href="https://www.anthropic.com/claude-sonnet-5-5-system-card">Sonnet</a> / <a href="https://www.anthropic.com/claude-haiku-5-5-system-card">Haiku</a>）</p>
+
 <section class="mfig-lead">
   <div class="mfig-lead-head">
     <span class="card-tag">CLAUDE 5.5 架构总览 // 00</span>

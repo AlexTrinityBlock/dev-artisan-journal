@@ -15,6 +15,8 @@ cardImageAlt: "Logos of coding agents and IDEs that support Modern Web Guidance"
 
 Coding agents can produce code that works. They can also produce the code a developer would have written in 2016. The gap is often a library's worth of JavaScript versus a few lines of HTML.
 
+<p class="mfig-source-note"><span class="mfig-source-label">ORIGINAL SKILL</span> <a href="https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/SKILL.md">modern-web-guidance/SKILL.md</a> · <a href="https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/chrome-extensions/SKILL.md">chrome-extensions/SKILL.md</a> · <a href="https://github.com/GoogleChrome/modern-web-guidance">Installable Skill Repo</a> · <a href="https://github.com/GoogleChrome/modern-web-guidance-src">Source Repo</a> · <a href="https://developer.chrome.com/docs/modern-web-guidance">Official Docs</a> · <a href="https://developer.chrome.com/blog/modern-web-guidance-v1">Launch Post</a></p>
+
 Here is the same modal in both styles.
 
 **The legacy shape**
@@ -949,3 +951,5 @@ The lesson: authoring guidance and runtime verification are different jobs. This
 The source is on [GitHub](https://github.com/GoogleChrome/modern-web-guidance-src). Software is [Apache 2.0](https://github.com/GoogleChrome/modern-web-guidance-src/blob/main/LICENSE); guides are [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). Docs: [developer.chrome.com/docs/modern-web-guidance](https://developer.chrome.com/docs/modern-web-guidance). Dashboard: [googlechrome.github.io/modern-web-guidance-src](https://googlechrome.github.io/modern-web-guidance-src/).
 
 The web platform moved on. This is a practical way to move the agent with it.
+
+<p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/SKILL.md">GoogleChrome/modern-web-guidance — skills/modern-web-guidance/SKILL.md</a>, <a href="https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/chrome-extensions/SKILL.md">skills/chrome-extensions/SKILL.md</a>, <a href="https://github.com/GoogleChrome/modern-web-guidance">Skill Repository</a>, <a href="https://github.com/GoogleChrome/modern-web-guidance-src">Source Repository</a>, <a href="https://developer.chrome.com/docs/modern-web-guidance">Chrome Official Docs</a>, <a href="https://developer.chrome.com/blog/modern-web-guidance-v1">Modern Web Guidance v1 Announcement</a> (Nov 10, 2026), and the <a href="https://googlechrome.github.io/modern-web-guidance-src/">Nightly Evaluation Dashboard</a>.</p>

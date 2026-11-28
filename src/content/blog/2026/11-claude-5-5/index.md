@@ -19,6 +19,8 @@ Between September 22 and October 7, 2026, Anthropic shipped its entire **Claude 
 
 Look closer at the platform docs, benchmark footnotes, and token pricing tables, and a much sharper story emerges. Claude 5.5 is not primarily an exercise in chasing raw leaderboard peaks—in fact, Anthropic openly notes that at frontier capability levels, benchmark margins have become a noisy proxy for real-world differences, and that **Claude Fable 5.2** sits above Opus 5.5 for the most extreme reasoning tasks. Instead, Claude 5.5 is an **efficiency, controllability, and safety architecture** release: aggressive cache-read discounts (`0.05×` on Opus and Sonnet), unified **Adaptive Thinking** steered by a single `effort` dial, cryptographic **preserved thinking** against distillation attacks, and an explicit three-tier division of labor for multi-agent software engineering.
 
+<p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://www.anthropic.com/claude-opus-5-5">Opus 5.5</a> · <a href="https://www.anthropic.com/claude-sonnet-5-5">Sonnet 5.5</a> · <a href="https://www.anthropic.com/claude-haiku-5-5">Haiku 5.5</a> · <a href="https://platform.claude.com/docs/en/models/overview">Models Overview</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">API Pricing</a> · System Cards (<a href="https://www.anthropic.com/claude-opus-5-5-system-card">Opus</a> / <a href="https://www.anthropic.com/claude-sonnet-5-5-system-card">Sonnet</a> / <a href="https://www.anthropic.com/claude-haiku-5-5-system-card">Haiku</a>)</p>
+
 <section class="mfig-lead">
   <div class="mfig-lead-head">
     <span class="card-tag">CLAUDE 5.5 ARCHITECTURE // 00</span>

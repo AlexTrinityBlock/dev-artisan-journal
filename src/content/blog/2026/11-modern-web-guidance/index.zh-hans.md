@@ -15,6 +15,8 @@ cardImageAlt: "支持 Modern Web Guidance 的编码代理与 IDE 标志"
 
 编码代理能写出可以运行的代码，也能写出开发者在 2016 年才会写的代码。两者的差距，往往是一大套 JavaScript 库，对上几行 HTML。
 
+<p class="mfig-source-note"><span class="mfig-source-label">SKILL 原文链接</span> <a href="https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/SKILL.md">modern-web-guidance/SKILL.md</a> · <a href="https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/chrome-extensions/SKILL.md">chrome-extensions/SKILL.md</a> · <a href="https://github.com/GoogleChrome/modern-web-guidance">可安装 Skill 仓库</a> · <a href="https://github.com/GoogleChrome/modern-web-guidance-src">源代码仓库</a> · <a href="https://developer.chrome.com/docs/modern-web-guidance">官方文档</a> · <a href="https://developer.chrome.com/blog/modern-web-guidance-v1">发布公告</a></p>
+
 同一个模态框，两种写法。
 
 **旧有写法**
@@ -949,3 +951,5 @@ CLI 缓存后仍可离线运行，所以封闭环境可以在第一次安装后�
 源代码在 [GitHub](https://github.com/GoogleChrome/modern-web-guidance-src)。软件采用 [Apache 2.0](https://github.com/GoogleChrome/modern-web-guidance-src/blob/main/LICENSE)，指南采用 [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)。文档：[developer.chrome.com/docs/modern-web-guidance](https://developer.chrome.com/docs/modern-web-guidance)。仪表盘：[googlechrome.github.io/modern-web-guidance-src](https://googlechrome.github.io/modern-web-guidance-src/)。
 
 网页平台已经向前走了。这是一个让代理跟上的实用方法。
+
+<p class="mfig-source-note"><span class="mfig-source-label">官方一手来源</span> <a href="https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/SKILL.md">GoogleChrome/modern-web-guidance — skills/modern-web-guidance/SKILL.md</a>、<a href="https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/chrome-extensions/SKILL.md">skills/chrome-extensions/SKILL.md</a>、<a href="https://github.com/GoogleChrome/modern-web-guidance">Skill 仓库</a>、<a href="https://github.com/GoogleChrome/modern-web-guidance-src">源代码仓库</a>、<a href="https://developer.chrome.com/docs/modern-web-guidance">Chrome 官方文档</a>、<a href="https://developer.chrome.com/blog/modern-web-guidance-v1">Modern Web Guidance v1 发布公告</a>（2026-11-10）与 <a href="https://googlechrome.github.io/modern-web-guidance-src/">每晚评测仪表盘</a>。</p>

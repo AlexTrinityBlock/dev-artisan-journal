@@ -39,10 +39,11 @@ Whenever an article covers a model, product, paper, tool, or architecture, **mak
 
 ## Sources & Primary Links
 
-Every article covering an external skill, model, paper, repository, tool, or announcement **must include direct clickable links to the original primary sources** (such as the official announcement post, model/system card, paper page, GitHub repository, or exact `SKILL.md` file URL).
+Every article referencing or covering an external **Agent Skill**, model, paper, tool, library, repository, or announcement **must attach direct clickable original source links (原文連結)**.
 
-- Place the primary source link early in the article (so readers can jump straight to the original source) and summarize all primary links in a closing source note (`<p class="mfig-source-note">`) across all three language editions.
-- Always link directly to canonical primary URLs — never leave redirect wrappers or unattributed claims.
+- **Agent Skills (required):** Whenever an article introduces, reviews, or demonstrates an external Agent Skill, always include direct clickable links to both the **original Skill GitHub repository** and the **exact `SKILL.md` file URL** (plus official documentation or launch announcement if available).
+- **Opening & closing source notes across all three editions:** Place a prominent clickable primary-source link block (`<p class="mfig-source-note">`) **near the opening of the article** (right after the intro paragraph so readers can jump straight to the original source) AND summarize all canonical primary links in a **closing `<p class="mfig-source-note">`** across `index.md`, `index.zh-hant.md`, and `index.zh-hans.md`.
+- **Canonical, verified URLs only:** Always link directly to verified canonical primary URLs (HTTP 200) — never leave redirect wrappers, dead links, or unattributed claims.
 
 ## Documentation
 

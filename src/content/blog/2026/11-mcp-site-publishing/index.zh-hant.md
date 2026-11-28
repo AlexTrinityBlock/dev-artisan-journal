@@ -1,6 +1,6 @@
 ---
 title: "透過 MCP 發佈文章"
-description: "接案宣傳網站的最新文章專區，現在可以讓 AI Agent 透過 MCP 更新文章：一把受限的金鑰、一個短效 RustFS 上傳 URL，以及與圖片一起公開的資料庫文章。"
+description: "接案宣傳網站的最新文章專區，現在已支援讓 AI Agent 透過 MCP 起草、更新、配圖並直接發佈文章：一把受限金鑰、一組短效 RustFS 預簽章上傳 URL，以及存放於資料庫並即時公開的內容架構。"
 pubDate: 2026-11-25
 category: "AI"
 tags: ["MCP", "Spring Boot", "RustFS", "S3", "架構"]
@@ -8,188 +8,201 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "8 分鐘"
 cardImage: "./cover.webp"
-cardImageAlt: "MCP 用戶端與伺服器堆疊，包含 session 與傳輸層"
+cardImageAlt: "Spring AI 的 MCP 用戶端與伺服器堆疊圖，包含 session 與傳輸層"
 ---
 
 # 透過 MCP 發佈文章
 
-## 現在實際運作的是什麼
+## 系統現在如何運作
 
-接案宣傳網站的最新文章專區，以前只能在瀏覽器裡編輯。現在不只有這樣。AI Agent 可以透過 MCP 起草、更新文章，並且加入圖片。人工編輯器還在；代理是第二個用戶端，只是金鑰範圍更窄。
+我的接案宣傳網站上有一個「最新文章」專區，過去只能在瀏覽器後台手動撰寫與發佈。現在我替它補上了第二條發佈路徑：AI Agent 可以直接透過 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) 起草、更新、附加圖片，甚至直接將文章發佈上線。原本的瀏覽器管理後台依然保留，方便人工隨時檢視、微調或下架；AI Agent 則是另一個地位對等、但權限邊界收得更緊的發佈用戶端。
 
-這就是值得寫下來的部分。實作是一個 Spring Boot 服務，帶一個 MCP 端點、一個放文章內容的資料庫，以及放圖片的 RustFS。我不會在這裡公開完整的工具清單或資料表定義。重點不是 schema，而是責任怎麼切。
+這正是這篇文章想記錄下來的重點。底層實作是一個以 [Spring Boot 與 Spring AI MCP](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html) 打造的後端服務，負責提供 MCP 端點，搭配存放文章內容的資料庫，以及用來託管圖片的 [RustFS](https://docs.rustfs.com/en/) 物件儲存。這裡不會公開完整的工具清單或資料表定義，因為真正值得參考的不是 schema，而是「權限與資料流如何切分」。
 
-代理從頭到尾不會拿到資料庫 URL，也不會拿到 RustFS 的存取金鑰。它拿到的是一把內容操作用的金鑰；需要圖片時，再拿到一個短效上傳 URL。
+整條發佈流程裡，AI Agent 從頭到尾都不會接觸到資料庫連線字串，也不會拿到 RustFS 的存取金鑰。它只會持有一把專供內容操作與發佈使用的受限金鑰；需要配圖時，再向伺服器換取一個僅針對單一檔案、短期有效的上傳 URL。
 
 <section class="mfig-lead">
   <div class="mfig-lead-head">
-    <span class="card-tag">MCP 發佈 // 00</span>
-    <p class="mfig-lead-kicker">真正有用的問題不是「AI 能不能寫」，而是「它應該被允許碰什麼」。</p>
-    <h3 class="mfig-lead-title">給代理一個能力，而不是儲存桶金鑰。</h3>
-    <p class="mfig-lead-sub">MCP 負責內容操作，預簽 URL 負責一個檔案，RustFS 負責位元組。</p>
+    <span class="card-tag">MCP 發佈架構 // 00</span>
+    <p class="mfig-lead-kicker">把發佈權交給 AI 時，關鍵從來不是「它能不能寫」，而是「它該被允許碰哪些資源」。</p>
+    <h3 class="mfig-lead-title">交給 AI Agent 的是發佈能力，不是儲存桶金鑰。</h3>
+    <p class="mfig-lead-sub">MCP 專注處理文章內容與發佈指令，S3 預簽章 URL 只授權單一檔案上傳，圖片檔案本體直接寫進 RustFS。</p>
+  </div>
+  <div class="mcp-stack-bar" aria-label="核心技術堆疊">
+    <a class="mcp-stack-pill" href="https://modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer"><img class="mcp-stack-ico" src="/images/mcp-publishing/icons/mcp.svg" alt="MCP 官方圖示" width="15" height="15" /><span>MCP</span><span class="mcp-stack-role">協定</span></a>
+    <a class="mcp-stack-pill" href="https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html" target="_blank" rel="noopener noreferrer"><img class="mcp-stack-ico" src="/images/mcp-publishing/icons/springboot.svg" alt="Spring Boot 官方圖示" width="15" height="15" /><span>Spring Boot</span><span class="mcp-stack-role">MCP 伺服器</span></a>
+    <a class="mcp-stack-pill" href="https://docs.rustfs.com/en/" target="_blank" rel="noopener noreferrer"><img class="mcp-stack-ico" src="/images/mcp-publishing/icons/rustfs.svg" alt="RustFS 官方圖示" width="15" height="15" /><span>RustFS</span><span class="mcp-stack-role">物件儲存</span></a>
+    <a class="mcp-stack-pill" href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html" target="_blank" rel="noopener noreferrer"><img class="mcp-stack-ico" src="/images/mcp-publishing/icons/s3.svg" alt="Amazon S3 官方圖示" width="15" height="15" /><span>S3 Presigned URL</span><span class="mcp-stack-role">直接上傳</span></a>
   </div>
   <div class="mfig-lead-grid">
     <div class="mfig-card">
-      <div class="mfig-icon"><svg class="mfig-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></div>
-      <div class="mfig-tag">MCP // 金鑰</div>
-      <h4>一個狹窄的權限</h4>
-      <p>管理員發金鑰給 AI 用戶端。伺服器檢查金鑰，決定它能做什麼。</p>
-      <div class="mfig-meta">身分 · 範圍 · 撤銷</div>
+      <div class="mfig-icon"><img class="mfig-brand-ico" src="/images/mcp-publishing/icons/mcp.svg" alt="MCP 官方圖示" width="22" height="22" /></div>
+      <div class="mfig-tag">MCP // 授權金鑰</div>
+      <h4>最小權限的內容金鑰</h4>
+      <p>管理員核發專屬金鑰給 AI Agent。MCP 伺服器驗證身分後，只放行文章起草、更新與發佈等受控操作。</p>
+      <div class="mfig-meta">身分驗證 · 權限範圍 · 隨時撤銷</div>
     </div>
     <div class="mfig-arrow" aria-hidden="true">→</div>
     <div class="mfig-card">
-      <div class="mfig-icon"><svg class="mfig-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg></div>
-      <div class="mfig-tag">S3 // 預簽</div>
-      <h4>一個物件，一個短窗</h4>
-      <p>伺服器只為單一物件簽一個短效 URL，模型直接上傳。</p>
-      <div class="mfig-meta">一個物件 · 十分鐘</div>
+      <div class="mfig-icon"><img class="mfig-brand-ico" src="/images/mcp-publishing/icons/s3.svg" alt="Amazon S3 官方圖示" width="22" height="22" /></div>
+      <div class="mfig-tag">S3 // 預簽章 URL</div>
+      <h4>單一物件、短效上傳視窗</h4>
+      <p>伺服器只針對單一目標物件簽發短效 PUT URL，AI Agent 拿到後即可直接把圖片送往儲存層。</p>
+      <div class="mfig-meta">單一物件 · 10 分鐘時效</div>
     </div>
     <div class="mfig-arrow" aria-hidden="true">→</div>
     <div class="mfig-card">
-      <div class="mfig-icon"><svg class="mfig-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></div>
-      <div class="mfig-tag">文章 // 引用</div>
-      <h4>文章放資料庫，圖片放 RustFS</h4>
-      <p>文章留在資料庫，圖片留在 RustFS；公開頁面把兩者一起呈現。</p>
-      <div class="mfig-meta">資料庫 · RUSTFS · 公開</div>
+      <div class="mfig-icon"><img class="mfig-brand-ico" src="/images/mcp-publishing/icons/rustfs.svg" alt="RustFS 官方圖示" width="22" height="22" /></div>
+      <div class="mfig-tag">RUSTFS // 內容引用</div>
+      <h4>文章存資料庫，圖片放 RustFS</h4>
+      <p>文章本文與發佈狀態寫入資料庫，圖片檔案本體獨立存放在 RustFS，公開頁面再將兩者組合呈現。</p>
+      <div class="mfig-meta">資料庫 · RUSTFS · 即時發佈</div>
     </div>
   </div>
   <div class="mfig-lead-flow mfig-scroll">
   <svg class="mfig-svg" viewBox="0 0 840 128" role="img" aria-labelledby="pub-lead-title pub-lead-desc">
-    <title id="pub-lead-title">發佈流程的一條線</title>
-    <desc id="pub-lead-desc">AI 用戶端呼叫 MCP 伺服器，伺服器檢查金鑰、簽一個上傳 URL，用戶端把位元組 PUT 到 RustFS，文章最後保存物件的引用。</desc>
+    <title id="pub-lead-title">MCP 文章發佈流程一覽</title>
+    <desc id="pub-lead-desc">AI Agent 呼叫 MCP 伺服器，通過金鑰驗證後取得單一物件預簽章上傳 URL，直接將圖片檔案 PUT 至 RustFS，最後透過 MCP 寫入引用並直接發佈文章。</desc>
     <defs>
       <marker id="pub-lead-arrow" viewBox="0 0 5 5" refX="4.4" refY="2.5" markerWidth="5" markerHeight="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L5 2.5 L0 5 z" fill="var(--mono-ink)"/></marker>
     </defs>
-    <text x="24" y="16" class="f" font-size="7.5" letter-spacing="1.2">一條流程 // 六個動作</text>
-    <text x="816" y="16" class="f" font-size="7.5" text-anchor="end" letter-spacing="1">能力，不是憑證</text>
+    <text x="24" y="16" class="f" font-size="7.5" letter-spacing="1.2">完整發佈鏈 // 六個步驟</text>
+    <text x="816" y="16" class="f" font-size="7.5" text-anchor="end" letter-spacing="1">授權能力，而非交出憑證</text>
     <line x1="24" y1="24" x2="816" y2="24" class="rule"/>
     <rect x="24" y="38" width="118" height="50" class="term"/>
-    <text x="42" y="58" class="f" font-size="6.2" letter-spacing="0.6">用戶端</text>
-    <text x="42" y="74" class="t" font-size="9.2" font-weight="800">AI AGENT</text>
+    <text x="38" y="58" class="f" font-size="6.2" letter-spacing="0.6">用戶端</text>
+    <text x="38" y="74" class="t" font-size="9.2" font-weight="800">AI AGENT</text>
     <line x1="142" y1="63" x2="160" y2="63" class="arrow" marker-end="url(#pub-lead-arrow)"/>
     <rect x="162" y="38" width="118" height="50" class="box"/>
-    <text x="180" y="58" class="f" font-size="6.2" letter-spacing="0.6">內容</text>
-    <text x="180" y="74" class="t" font-size="9.2" font-weight="800">MCP</text>
+    <image href="/images/mcp-publishing/icons/mcp.svg" x="259" y="45" width="13" height="13"/>
+    <text x="176" y="58" class="f" font-size="6.2" letter-spacing="0.6">內容介面</text>
+    <text x="176" y="74" class="t" font-size="9.2" font-weight="800">MCP</text>
     <line x1="280" y1="63" x2="298" y2="63" class="arrow" marker-end="url(#pub-lead-arrow)"/>
     <rect x="300" y="38" width="118" height="50" class="codebox"/>
-    <text x="318" y="58" class="f" font-size="6.2" letter-spacing="0.6">驗證</text>
-    <text x="318" y="74" class="t" font-size="9.2" font-weight="800">檢查</text>
+    <text x="314" y="58" class="f" font-size="6.2" letter-spacing="0.6">權限驗證</text>
+    <text x="314" y="74" class="t" font-size="9.2" font-weight="800">金鑰檢查</text>
     <line x1="418" y1="63" x2="436" y2="63" class="arrow" marker-end="url(#pub-lead-arrow)"/>
     <rect x="438" y="38" width="118" height="50" class="term"/>
-    <text x="456" y="58" class="f" font-size="6.2" letter-spacing="0.6">上傳</text>
-    <text x="456" y="74" class="t" font-size="9.2" font-weight="800">簽署</text>
+    <image href="/images/mcp-publishing/icons/s3.svg" x="535" y="45" width="13" height="13"/>
+    <text x="452" y="58" class="f" font-size="6.2" letter-spacing="0.6">短效授權</text>
+    <text x="452" y="74" class="t" font-size="9.2" font-weight="800">預簽章 URL</text>
     <line x1="556" y1="63" x2="574" y2="63" class="arrow" marker-end="url(#pub-lead-arrow)"/>
     <rect x="576" y="38" width="118" height="50" class="box"/>
-    <text x="594" y="58" class="f" font-size="6.2" letter-spacing="0.6">儲存</text>
-    <text x="594" y="74" class="t" font-size="9.2" font-weight="800">RUSTFS</text>
+    <image href="/images/mcp-publishing/icons/rustfs.svg" x="673" y="45" width="13" height="13"/>
+    <text x="590" y="58" class="f" font-size="6.2" letter-spacing="0.6">圖片儲存</text>
+    <text x="590" y="74" class="t" font-size="9.2" font-weight="800">RUSTFS</text>
     <line x1="694" y1="63" x2="712" y2="63" class="arrow" marker-end="url(#pub-lead-arrow)"/>
     <rect x="714" y="38" width="118" height="50" class="term"/>
-    <text x="732" y="58" class="f" font-size="6.2" letter-spacing="0.6">內容</text>
-    <text x="732" y="74" class="t" font-size="9.2" font-weight="800">文章</text>
-    <text x="420" y="110" class="f" font-size="6.6" text-anchor="middle" letter-spacing="0.6">API 永遠不需要儲存桶密鑰 · URL 是唯一的寫入能力</text>
-    <text x="420" y="122" class="f" font-size="6.2" text-anchor="middle">從金鑰開始，以引用結束</text>
+    <text x="728" y="58" class="f" font-size="6.2" letter-spacing="0.6">資料庫</text>
+    <text x="728" y="74" class="t" font-size="9.2" font-weight="800">文章發佈</text>
+    <text x="420" y="110" class="f" font-size="6.6" text-anchor="middle" letter-spacing="0.6">AI AGENT 全程不持有儲存桶金鑰 · 預簽章 URL 是唯一的檔案寫入憑證</text>
+    <text x="420" y="122" class="f" font-size="6.2" text-anchor="middle">從受限金鑰開始，以發佈後的文章與圖片引用結束</text>
   </svg>
   </div>
-  <p class="mfig-lead-note"><b>圖片和文章是兩件事。</b>這個分離讓模型不必碰儲存憑證。</p>
+  <p class="mfig-lead-note"><b>文章內容與圖片檔案本來就是兩回事。</b>把這兩條路徑拆開，才能在不交出儲存憑證的前提下，放心讓 AI Agent 直接發佈文章。</p>
 </section>
 
-<p class="mfig-bridge">接下來是實際運作的架構、四個步驟，以及讓這個分離成立的請求形狀。</p>
+<p class="mfig-bridge">接下來拆解實際上線的系統架構、四個核心步驟，以及讓這套分離設計成立的 MCP 請求格式。</p>
 
 <figure class="fig">
   <img src="/images/mcp-publishing/mcp-stack.webp" alt="Spring AI 的 MCP 堆疊圖：MCP 用戶端與伺服器各自在傳輸層之上有 session 層，底部列出 stdio、SSE 等傳輸。" width="1600" height="909" loading="lazy" />
-  <figcaption><b>官方圖示</b> — Spring AI 對 MCP 堆疊的畫法：用戶端與伺服器各自在傳輸層之上維持 session，JSON-RPC 訊息跨越傳輸層。圖下方以 stdio 與 SSE 為例；本站建置的 HTTP 端點就位於同一個傳輸層。資料來源：<a href="https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html">Spring AI — MCP overview</a></figcaption>
+  <figcaption><b>官方架構圖</b> — Spring AI 對 MCP 協定堆疊的繪製方式：用戶端與伺服器各自在傳輸層之上維護 session，透過傳輸層交換 JSON-RPC 訊息。圖下方以 stdio 與 SSE 為例，本站建置的 HTTP MCP 端點就位於同一個傳輸層。資料來源：<a href="https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html">Spring AI — MCP overview</a></figcaption>
 </figure>
 
-## 為什麼用 RustFS
+## 為什麼選擇 RustFS
 
-RustFS 是一套分散式、S3 相容的物件儲存，以 Rust 撰寫。我用它，因為它支援 S3 API，支援預簽 GET/PUT URL。這讓應用程式可以簽一個上傳 URL，而不必把儲存憑證交給代理。
+[RustFS](https://docs.rustfs.com/en/) 是一套以 Rust 撰寫的分散式物件儲存系統，完整支援 [S3 相容 API](https://docs.rustfs.com/en/administration/protocols/s3) 與預簽章 GET/PUT URL。我選擇它，最核心的原因就是應用程式可以只簽發一次性的上傳網址，完全不必把儲存桶憑證交給 AI Agent。
 
-這次實作有三個特性最重要：
+在這套發佈系統裡，[S3 預簽章 URL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) 搭配 RustFS 帶來三個最實際的好處：
 
-- **預簽 URL 是一種能力。** 伺服器可以為單一物件、單一短窗簽一個 URL。代理不需要 RustFS 的存取金鑰。
-- **位元組可以直接進儲存。** 應用伺服器簽完 URL 就退出傳輸路徑。它處理的是中介資料，不是 megabytes。
-- **公開端可以維持唯讀。** 上傳留在私有儲存桶，發佈後的圖片再透過反向代理或 CDN 提供。寫入路徑與讀取路徑不需要同一組權限。
+- **預簽章 URL 本身就是最小權限憑證。** 伺服器可以將權限精準鎖定在「單一物件路徑」與「幾分鐘內的短暫視窗」，AI Agent 完全不需要知道 RustFS 的存取金鑰。
+- **圖片檔案本體直接進入儲存層。** 應用伺服器簽完 URL 就退出資料傳輸路徑，只需處理輕量的文章 JSON 與中繼資料，不必扛著幾 MB 的二進位檔案做中轉代理。
+- **公開讀取與私有寫入徹底隔離。** 上傳目標維持私有儲存桶，發佈後的圖片再透過反向代理或 CDN 對外提供唯讀存取，寫入路徑與讀取路徑各自獨立，不需要共用權限。
 
-一個提醒：S3 相容是目標，不是同一件事。RustFS 文件列出它支援的操作，也列出與 AWS S3 不同的地方。測試你實際會用到的操作，並且用用戶端真的連得到的端點來簽章；scheme、host、port、region 與物件路徑都是簽章的一部分。
+實作上有個務必留意的細節：「S3 相容」代表相容標準介面，不代表每個邊角行為都與 AWS S3 完全一致。RustFS 官方文件已清楚列出支援的操作與差異項目，上線前務必實測自己會呼叫的每一組 API；簽發預簽章 URL 時，也一定要使用用戶端實際連得到的對外端點來計算簽章，因為 scheme、host、port、region 與物件路徑全都會參與 SigV4 簽章運算。
 
-## 實際架構
+## 實際上線的系統架構
 
-實際運作的架構刻意很小。AI Agent 呼叫 MCP 伺服器。MCP 伺服器把文章寫進資料庫，並回傳一個預簽上傳 URL。AI Agent 直接把圖片上傳到 RustFS。公開頁面從資料庫讀文章、從 RustFS 讀圖片。
+實際跑在線上的系統架構刻意維持精簡：AI Agent 呼叫 Spring Boot 提供的 MCP 伺服器；MCP 伺服器驗證權限後，將文章內容與發佈狀態寫入資料庫，並在需要配圖時回傳一組 RustFS 預簽章上傳 URL；AI Agent 接著直接把圖片檔案本體 `PUT` 到 RustFS。文章發佈後，公開頁面從資料庫讀取文章、從 RustFS 載入圖片，兩者合併呈現給讀者。
 
 <figure class="mfig-fig">
   <figcaption>
-    <span class="card-tag">形狀 // 01</span>
-    <h3 class="mfig-fig-title">內容走 MCP，位元組走儲存</h3>
-    <p class="mfig-fig-sub">MCP 伺服器不代理圖片。它驗證代理、把文章寫進資料庫，並為單一物件簽一個短效 URL。</p>
+    <span class="card-tag">系統架構 // 01</span>
+    <h3 class="mfig-fig-title">文章指令走 MCP，圖片檔案直達 RustFS</h3>
+    <p class="mfig-fig-sub">MCP 伺服器不負責中轉圖片檔案。它只驗證 AI Agent 金鑰、將文章寫入並發佈至資料庫，以及簽發單一物件的短效上傳 URL。</p>
   </figcaption>
   <div class="mfig-scroll">
   <svg class="mfig-svg" viewBox="0 0 840 340" role="img" aria-labelledby="pub-f1-title pub-f1-desc">
-    <title id="pub-f1-title">MCP 發佈文章的實際架構</title>
-    <desc id="pub-f1-desc">AI Agent 呼叫 Spring Boot MCP 伺服器。伺服器把文章寫進資料庫，並回傳一個 RustFS 的上傳 URL。AI Agent 直接把圖片上傳到 RustFS。公開使用者從資料庫讀文章、從 RustFS 讀圖片，通常透過 CDN 或反向代理。</desc>
+    <title id="pub-f1-title">透過 MCP 直接發佈文章的實際系統架構</title>
+    <desc id="pub-f1-desc">AI Agent 呼叫 Spring Boot MCP 伺服器。伺服器將文章寫入並發佈至資料庫，並回傳 RustFS 預簽章上傳 URL。AI Agent 直接將圖片上傳到 RustFS。公開讀者從資料庫讀取已發佈文章，並透過 CDN 或反向代理從 RustFS 載入圖片。</desc>
     <defs>
       <marker id="pub-f1-arrow" viewBox="0 0 5 5" refX="4.4" refY="2.5" markerWidth="5" markerHeight="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L5 2.5 L0 5 z" fill="var(--mono-ink)"/></marker>
       <marker id="pub-f1-arrow-muted" viewBox="0 0 5 5" refX="4.4" refY="2.5" markerWidth="5" markerHeight="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L5 2.5 L0 5 z" fill="var(--mono-l5)"/></marker>
     </defs>
-    <text x="24" y="18" class="f" font-size="7.5" letter-spacing="1.2">一個 MCP 端點 // 一個預簽 URL // 一個公開頁面</text>
-    <text x="816" y="18" class="f" font-size="7.5" text-anchor="end" letter-spacing="1">實際運作中</text>
+    <text x="24" y="18" class="f" font-size="7.5" letter-spacing="1.2">一個 MCP 端點 // 一個預簽章 URL // 一個公開文章專區</text>
+    <text x="816" y="18" class="f" font-size="7.5" text-anchor="end" letter-spacing="1">線上實際運行</text>
     <line x1="24" y1="26" x2="816" y2="26" class="rule"/>
     <rect x="24" y="48" width="160" height="64" class="term"/>
-    <text x="36" y="66" class="f" font-size="6.4" letter-spacing="0.7">用戶端</text>
+    <text x="36" y="66" class="f" font-size="6.4" letter-spacing="0.7">發佈用戶端</text>
     <text x="36" y="86" class="t" font-size="9.4" font-weight="800">AI AGENT</text>
     <text x="36" y="100" class="m" font-size="6.4">MCP 用戶端</text>
     <rect x="250" y="48" width="180" height="64" class="box"/>
-    <text x="262" y="66" class="f" font-size="6.4" letter-spacing="0.7">內容平面</text>
+    <image href="/images/mcp-publishing/icons/mcp.svg" x="387" y="55" width="15" height="15"/>
+    <image href="/images/mcp-publishing/icons/springboot.svg" x="407" y="55" width="15" height="15"/>
+    <text x="262" y="66" class="f" font-size="6.4" letter-spacing="0.7">內容控制面</text>
     <text x="262" y="86" class="t" font-size="9.4" font-weight="800">MCP 伺服器</text>
-    <text x="262" y="100" class="m" font-size="6.4">Spring Boot · 驗證 · 簽章</text>
+    <text x="262" y="100" class="m" font-size="6.4">Spring Boot · 驗證 · 簽發 URL</text>
     <rect x="500" y="48" width="170" height="64" class="term"/>
-    <text x="512" y="66" class="f" font-size="6.4" letter-spacing="0.7">儲存</text>
+    <text x="512" y="66" class="f" font-size="6.4" letter-spacing="0.7">內容資料庫</text>
     <text x="512" y="86" class="t" font-size="9.4" font-weight="800">資料庫</text>
-    <text x="512" y="100" class="m" font-size="6.4">文章內容</text>
+    <text x="512" y="100" class="m" font-size="6.4">文章本文 · 發佈狀態</text>
     <line x1="184" y1="80" x2="246" y2="80" class="arrow" marker-end="url(#pub-f1-arrow)"/>
-    <text x="190" y="72" class="f" font-size="6">文章</text>
+    <text x="189" y="72" class="f" font-size="6">撰寫 / 發佈</text>
     <line x1="430" y1="80" x2="496" y2="80" class="arrow" marker-end="url(#pub-f1-arrow)"/>
-    <text x="436" y="72" class="f" font-size="6">寫入</text>
+    <text x="436" y="72" class="f" font-size="6">寫入並發佈</text>
     <path d="M250 96 H220 V160 H140 V112" class="dash" marker-end="url(#pub-f1-arrow-muted)"/>
-    <text x="146" y="154" class="f" font-size="6">預簽 URL</text>
+    <text x="144" y="154" class="f" font-size="6">回傳預簽章 URL</text>
     <rect x="250" y="210" width="180" height="64" class="codebox"/>
+    <image href="/images/mcp-publishing/icons/rustfs.svg" x="387" y="217" width="15" height="15"/>
+    <image href="/images/mcp-publishing/icons/s3.svg" x="407" y="217" width="15" height="15"/>
     <text x="262" y="228" class="f" font-size="6.4" letter-spacing="0.7">物件儲存</text>
     <text x="262" y="248" class="t" font-size="9.4" font-weight="800">RUSTFS</text>
-    <text x="262" y="262" class="m" font-size="6.4">圖片物件</text>
+    <text x="262" y="262" class="m" font-size="6.4">圖片檔案本體</text>
     <path d="M80 112 V242 H246" class="dash" fill="none" marker-end="url(#pub-f1-arrow-muted)"/>
-    <text x="88" y="184" class="f" font-size="6">上傳圖片</text>
+    <text x="88" y="184" class="f" font-size="6">直接 PUT 圖片</text>
     <rect x="500" y="210" width="170" height="64" class="box"/>
-    <text x="512" y="228" class="f" font-size="6.4" letter-spacing="0.7">讀取路徑</text>
-    <text x="512" y="248" class="t" font-size="9.4" font-weight="800">公開使用者</text>
-    <text x="512" y="262" class="m" font-size="6.4">文章 + 圖片</text>
+    <text x="512" y="228" class="f" font-size="6.4" letter-spacing="0.7">公開讀取路徑</text>
+    <text x="512" y="248" class="t" font-size="9.4" font-weight="800">網站讀者</text>
+    <text x="512" y="262" class="m" font-size="6.4">已發佈文章 + 圖片</text>
     <line x1="585" y1="112" x2="585" y2="206" class="arrow" marker-end="url(#pub-f1-arrow)"/>
-    <text x="593" y="160" class="f" font-size="6">文章</text>
+    <text x="593" y="160" class="f" font-size="6">讀取文章</text>
     <line x1="430" y1="242" x2="496" y2="242" class="arrow" marker-end="url(#pub-f1-arrow)"/>
-    <text x="436" y="234" class="f" font-size="6">圖片</text>
-    <text x="24" y="310" class="f" font-size="6.4" letter-spacing="0.5">MCP 寫入文章並回傳一個預簽 URL · 它從不代理圖片</text>
-    <text x="24" y="324" class="f" font-size="6.2">資料庫 = 文章 · RUSTFS = 圖片 · 公開頁面讀取兩者</text>
+    <text x="436" y="234" class="f" font-size="6">載入圖片</text>
+    <text x="24" y="310" class="f" font-size="6.4" letter-spacing="0.5">MCP 負責寫入、發佈文章並簽發上傳 URL · 永遠不中轉圖片檔案本體</text>
+    <text x="24" y="324" class="f" font-size="6.2">資料庫 = 文章內容與狀態 · RUSTFS = 圖片檔案 · 公開頁面同步讀取兩者</text>
   </svg>
   </div>
-  <p class="mfig-fig-src">AI AGENT · MCP · 資料庫 · RUSTFS · 公開使用者</p>
+  <p class="mfig-fig-src">AI AGENT · MCP (SPRING BOOT) · 資料庫 · RUSTFS (S3) · 網站讀者</p>
 </figure>
 
-## 四個步驟
+## 完整發佈流程的四個步驟
 
-流程是四個步驟，外加一開始的那把金鑰。
+整個發佈流程可以拆成四個步驟，起點是管理員預先核發的一把金鑰。
 
-管理員先給 AI Agent 一把金鑰。金鑰代表代理，不是資料庫密碼。它可以設定範圍，也可以撤銷。
+管理員會先配發一把專屬金鑰給 AI Agent。這把金鑰代表的是發佈用戶端身分，而不是資料庫密碼或儲存桶密鑰；伺服器可以限制它能呼叫哪些工具，出狀況時也能立刻撤銷。
 
-1. **文章直接進資料庫。** AI Agent 把文章交給 MCP 伺服器。伺服器驗證請求，直接把文章寫進資料庫。
-2. **上傳 URL 由 MCP 取得。** 需要圖片時，AI Agent 向 MCP 伺服器要求一個上傳位置。伺服器回傳一個單一物件的短效 URL。
-3. **圖片進 RustFS。** AI Agent 用這個 URL 把圖片位元組 `PUT` 到 RustFS。MCP 伺服器不代理圖片。
-4. **文章與圖片一起公開。** 公開頁面從資料庫讀文章、從 RustFS 讀圖片，通常透過 CDN 或反向代理。兩者一起呈現給使用者。
+1. **透過 MCP 取得圖片上傳 URL（若文章需要配圖）。** 當文章需要封面或內文圖片時，AI Agent 先呼叫 MCP 伺服器申請上傳位置，伺服器只回傳針對單一物件、短時間有效的預簽章 `PUT` URL。
+2. **將圖片檔案本體直接上傳至 RustFS。** AI Agent 拿到 URL 後，直接發送 HTTP `PUT` 把圖片傳進 RustFS。整個過程不經過 MCP 伺服器，不會消耗應用伺服器的頻寬與記憶體。
+3. **透過 MCP 寫入並直接發佈文章。** AI Agent 呼叫 MCP 工具提交標題、內文、圖片引用與發佈狀態，伺服器驗證金鑰與內容欄位後，直接寫入資料庫並將文章標記為已發佈。
+4. **文章與圖片在網站上同步公開。** 文章發佈完成的當下，接案網站的最新文章專區就會從資料庫讀取這篇文章，並透過反向代理或 CDN 從 RustFS 載入對應圖片，即時呈現給訪客。
 
-實務上，任何一步都可能失敗。URL 過期就重新申請一個。檔案與宣告類型不符就拒絕。上傳了卻沒被引用，就排程清理。這些是維運細節，不是把儲存桶金鑰交給模型的理由。
+當然，實務上每一步都可能失敗：預簽章 URL 過期就重新申請；實際上傳的檔案與宣告的 MIME 類型或大小上限不符就直接拒絕並刪除；上傳後最終沒有被任何文章引用的孤兒檔案，交給排程工作定期清理。這些都是正常的維運細節，卻遠比「直接交出儲存桶金鑰」安全得多。
 
-## MCP 請求的形狀
+## MCP 請求格式範例
 
-請求的形狀很簡單。以下工具名稱與參數是文章裡的簡寫；真正的名稱留在服務內部。
+MCP 的請求與回應結構相當直覺，底層走標準 JSON-RPC 2.0。以下範例中的工具名稱與欄位為了方便說明做了簡化，實際服務內部的命名細節就不額外公開。
 
-假設 MCP 端點是 `POST /mcp`，金鑰放在 `Authorization` 標頭：
+假設 MCP 端點位於 `POST /mcp`，授權金鑰放在 `Authorization` 標頭裡。當 AI Agent 要申請圖片上傳位置時，請求長這樣：
 
 ```http
 POST /mcp HTTP/1.1
@@ -202,38 +215,6 @@ Content-Type: application/json
   "id": 1,
   "method": "tools/call",
   "params": {
-    "name": "update_article",
-    "arguments": {
-      "article_id": "article-123",
-      "title": "A new title",
-      "body": "The updated article..."
-    }
-  }
-}
-```
-
-成功回應可以只是一段文字：
-
-```json
-{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "result": {
-    "content": [
-      { "type": "text", "text": "Article updated." }
-    ]
-  }
-}
-```
-
-上傳請求也是同一個形狀。伺服器回傳短效 URL，而不是檔案：
-
-```json
-{
-  "jsonrpc": "2.0",
-  "id": 2,
-  "method": "tools/call",
-  "params": {
     "name": "request_upload",
     "arguments": {
       "filename": "cover.webp",
@@ -243,44 +224,82 @@ Content-Type: application/json
 }
 ```
 
+伺服器驗證金鑰後，不會要求 AI Agent 把檔案塞進 JSON，而是直接回傳一組短效預簽章 `PUT` URL 與物件引用路徑：
+
 ```json
 {
   "jsonrpc": "2.0",
-  "id": 2,
+  "id": 1,
   "result": {
     "content": [
       {
         "type": "text",
-        "text": "PUT https://rustfs.example/tmp/cover.webp?X-Amz-... (expires in 10 minutes)"
+        "text": "PUT https://rustfs.example/uploads/cover.webp?X-Amz-... (expires in 10 minutes)"
       }
     ]
   }
 }
 ```
 
-用戶端接著用回傳的 `Content-Type` 做一般的 `PUT`。最後再呼叫一次 MCP，把上傳物件接到文章；或由伺服器檢查物件後自行接上。
+AI Agent 接著帶著相同的 `Content-Type`，把圖片檔案本體直接 `PUT` 到該網址。上傳完成後，再呼叫一次 MCP 工具，就能把文章連同圖片引用直接發佈到網站上：
 
-## 實際做下來，哪些設計選擇重要
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "publish_article",
+    "arguments": {
+      "article_id": "article-123",
+      "title": "A new title",
+      "body": "The updated article...",
+      "cover_image": "uploads/cover.webp",
+      "status": "published"
+    }
+  }
+}
+```
 
-- **金鑰要有範圍。** 內容金鑰不能管理整個儲存叢集。
-- **只簽一個物件。** 用戶端不能選儲存桶、路徑或到期時間。
-- **窗口要短。** 預簽 URL 是 bearer 能力，把它當密碼看。
-- **上傳後要驗證。** `PUT` URL 不是完整的上傳政策。檢查類型與大小，不符就刪除。
-- **讀寫路徑分開。** 公開讀取走 CDN 或反向代理；私有寫入走簽章 URL。
-- **發佈保留人工。** 代理可以起草與準備，但要不要上線由人決定。
+成功寫入並公開後，回應只需要簡短明確的確認訊息即可：
 
-這些選擇讓實作小到可以推理。
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "content": [
+      { "type": "text", "text": "Article published." }
+    ]
+  }
+}
+```
 
-## 這次改變了什麼
+## 實作中最關鍵的六個設計取捨
 
-有趣的地方不是上傳，而是分離。AI Agent 拿到的是內容能力與一個物件 URL，不是儲存憑證。MCP 伺服器可以保持很小，因為它不代理檔案。RustFS 做物件儲存擅長的事，公開頁面讀一個穩定的引用。
+實際把這套系統做到線上穩定運作，真正決定安全性與維護成本的，是這六個設計取捨：
 
-實作是一個 Spring Boot 服務、一個資料庫，以及 RustFS。工具可以不同，模式可以攜帶。代理可以在不持有儲存桶金鑰的情況下發佈文章。這是我想要的性質，現在系統也有了。
+- **金鑰嚴格限定權限範圍。** 內容發佈金鑰只能操作文章與申請上傳票券，絕對不能管理儲存叢集或其他系統資源。
+- **每次只簽發單一物件路徑。** 儲存桶名稱、物件前綴與有效期限全部由伺服器決定，用戶端不能自行指定路徑或延長效期。
+- **把上傳視窗壓到最短。** 預簽章 URL 本質上就是持有即有效（bearer）的寫入憑證，必須當作臨時密碼看待，效期越短越好。
+- **上傳完成後仍要二次驗證。** 預簽章 `PUT` URL 不等於完整的檔案安全策略；伺服器在綁定文章前仍需檢查檔案大小與實際內容類型，不符規則就刪除。
+- **公開讀取與私有寫入分道揚鑣。** 公開頁面一律透過 CDN 或反向代理唯讀載入圖片，私有寫入則限定走預簽章 URL，避免權限混用。
+- **把直接發佈的風險關在金鑰與後台邊界裡。** 既然允許 AI Agent 直接透過 MCP 發佈文章，就更要確保這把金鑰能隨時撤銷、每次發佈留有紀錄，同時保留瀏覽器管理後台，方便人工隨時檢視、微調或一鍵下架。
+
+正是這幾個收斂的邊界，讓整套實作維持足夠精簡，出問題時一眼就能追查原因。
+
+## 這套架構帶來的改變
+
+這套設計最有意思的地方，並不是「把圖片傳上雲端」，而是清楚地把責任拆開：AI Agent 拿到的是受控的內容發佈能力與單一物件的短效上傳網址，而不是背後的資料庫密碼或儲存桶憑證；MCP 伺服器因為不中轉大型檔案，體積與負載都能維持得很輕巧；RustFS 專心處理它最擅長的物件儲存，公開頁面則穩定地組合文章內容與圖片引用。
+
+這組架構在我的網站上是以 Spring Boot、關聯式資料庫與 RustFS 落地，但就算換成其他語言、框架或 S3 相容服務，這套權限與資料流的分離模式依然完全適用。AI Agent 現在可以在不持有任何儲存桶金鑰的情況下，順暢地完成撰寫、配圖到正式發佈的全流程——這正是我一開始就想建立的系統特性。
 
 ## 參考資料
 
-- [RustFS：S3 相容 API](https://docs.rustfs.com/en/administration/protocols/s3) — SigV4、path-style 定址與預簽 GET/PUT URL。
-- [RustFS 文件](https://docs.rustfs.com/en/) — 安裝、IAM、TLS 與維運。
-- [MCP 規格](https://modelcontextprotocol.io/specification/2026-07-28) — JSON-RPC 訊息與工具呼叫。
-- [Spring AI MCP server](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html) — 其中一種 hosting MCP 端點的方式。
-- [Amazon S3 預簽 URL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) — 能力模型與限制。
+- [MCP 規格文件](https://modelcontextprotocol.io/specification/2026-07-28) — JSON-RPC 訊息格式與工具呼叫規範。
+- [Spring AI MCP Server 文件](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html) — 在 Spring Boot 中建置 MCP 端點的官方指南。
+- [RustFS：S3 相容 API](https://docs.rustfs.com/en/administration/protocols/s3) — SigV4、path-style 定址與預簽章 GET/PUT URL 說明。
+- [RustFS 官方文件](https://docs.rustfs.com/en/) — 安裝部署、IAM、TLS 與維運指南。
+- [Amazon S3 預簽章 URL 文件](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) — 預簽章能力模型與安全限制。
+
+<p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://modelcontextprotocol.io/">Model Context Protocol</a> · <a href="https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html">Spring AI MCP Overview</a> · <a href="https://docs.rustfs.com/en/administration/protocols/s3">RustFS S3 API</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html">Amazon S3 Presigned URLs</a> · 品牌向量圖示來源：<a href="https://iconify.design/">Iconify</a>（Simple Icons &amp; selfh.st/icons）</p>

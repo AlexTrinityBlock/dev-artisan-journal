@@ -1,5 +1,5 @@
 ---
-title: "2026 Frontier Models (Part 1): Google Gemini 4 — Argon, Carbon, Hydrogen, and Neon"
+title: "Google Gemini 4 — Argon, Carbon, Hydrogen, and Neon"
 description: "An engineering breakdown of Google DeepMind's Gemini 4 model family (Argon, Carbon, Hydrogen, and Neon) plus Genie 4 — comparing architecture, unified 1M long-decode context, four thinking levels, pricing, safety, and multi-model orchestration."
 pubDate: 2026-11-28
 category: "AI"
@@ -11,11 +11,13 @@ cardImage: "./cover.webp"
 cardImageAlt: "Official Google Gemini 4 frosted glass numeral 4 key visual over a luminous blue gradient"
 ---
 
-# 2026 Frontier Models (Part 1): Google Gemini 4 — Argon, Carbon, Hydrogen, and Neon
+# Google Gemini 4 — Argon, Carbon, Hydrogen, and Neon
 
 Between October 13 and November 18, 2026 — a span of just 36 days — Google DeepMind shipped an entire periodic table of frontier reasoning models: **Gemini 4 Argon**, **Gemini 4 Carbon**, **Gemini 4 Hydrogen**, and **Gemini 4 Neon**, alongside **Genie 4** for real-time interactive world simulation.
 
 What makes Gemini 4 architecturally notable is not a single monolithic flagship, but the decision to ship a **coordinated four-model fleet** sharing a unified **1,048,576-token input-output context window**, background **long decode up to 1M tokens**, a **95% implicit context-caching discount**, and granular **thinking-level controls** designed specifically for multi-model agentic orchestration.
+
+<p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/">Gemini 4 Argon</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/">Gemini 4 Carbon</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/">Gemini 4 Hydrogen</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Gemini 4 Neon</a> · <a href="https://deepmind.google/models/model-cards/gemini-4-neon/">DeepMind Model Cards</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API Pricing</a></p>
 
 <section class="mfig-lead" aria-label="2026 Frontier Models series navigation">
   <div class="mfig-lead-head">
@@ -163,15 +165,6 @@ If you are architecting an agentic system on Gemini 4 today, four concrete pract
 3. **Design for Implicit 95% Context Caching:** Because explicit caching is unsupported on Gemini 4 and implicit caching cuts input cost by **95%** (`$0.075`–`$0.20`/1M), keep system instructions, tool schemas, and repository prefixes **strictly deterministic and append-only** across turns. Remember that thinking tokens and tool declarations are billed on every turn.
 4. **Invest in the Harness, Not Just the Weights:** Neon's jump from **12.8%** (mini-SWE) to **39.0%** (Google Antigravity) on SWE-sweep — a **3× gain on identical model weights** — underscores that parallel tool batching, context compaction, verification loops, and clean workspace isolation often deliver larger real-world gains than upgrading to a pricier model tier.
 
----
+<p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/">Gemini 4 Argon</a> (Oct 13, 2026), <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/">Gemini 4 Carbon</a> (Oct 28, 2026), <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/">Gemini 4 Hydrogen</a> (Nov 12, 2026), <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Gemini 4 Neon</a> (Nov 18, 2026), <a href="https://deepmind.google/models/model-cards/gemini-4-neon/">Google DeepMind Model Cards</a>, and <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API Pricing &amp; Model Documentation</a>.</p>
 
-### Official Sources & Model Cards
-
-- [Introducing Gemini 4 Neon — Google Blog (Nov 18, 2026)](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
-- [Introducing Gemini 4 Hydrogen for Agentic Workflows — Google Blog (Nov 12, 2026)](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/)
-- [Gemini 4 Carbon: our next frontier model — Google Blog (Oct 28, 2026)](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/)
-- [Gemini 4 Argon: Built to solve your hardest problems — Google Blog (Oct 13, 2026)](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/)
-- [Gemini 4 Model Cards (Argon, Carbon, Hydrogen, Neon) — Google DeepMind](https://deepmind.google/models/model-cards/gemini-4-neon/)
-- [Gemini API Pricing & Model Documentation — Google AI for Developers](https://ai.google.dev/gemini-api/docs/pricing)
-
-<p class="mfig-source-note"><span class="mfig-source-label">CONTINUE THE SERIES</span>Next in <b>2026 Frontier Models</b>: <a href="/blog/2026/11-claude-5-5/">Part 2 — Anthropic Claude 5.5</a> and <a href="/blog/2026/11-gpt-6/">Part 3 — OpenAI GPT-6.*</a>.</p>
+<p class="mfig-source-note"><span class="mfig-source-label">CONTINUE THE SERIES</span> Next in <b>2026 Frontier Models</b>: <a href="/blog/2026/11-claude-5-5/">Part 2 — Anthropic Claude 5.5</a> and <a href="/blog/2026/11-gpt-6/">Part 3 — OpenAI GPT-6.*</a>.</p>

@@ -17,6 +17,8 @@ Between **September 3 and November 17, 2026**, OpenAI executed the fastest tier-
 
 Even more revealing than the headline scores is the *cost-per-task compression* that happened inside a single eleven-week window. By mid-November, **GPT-6.2 Astra** was outscoring launch-day GPT-6 Astra by **5.2 points on Agents' Last Exam v1.1** and **9.0 points on Terminal-Bench-Science 0.1** at **less than one-third the task cost**, while **GPT-6.2 Sol** came within **0.4 points of 6.2 Astra on FrontierCode 2.0** at roughly **one-fifth the cost per task**. Meanwhile, GPT-6.2 Astra became OpenAI's first externally released model to reach the **High** threshold for **AI Self-Improvement** under its Preparedness Framework.
 
+<p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://openai.com/index/gpt-6-astra/">GPT-6 Astra</a> · <a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/">GPT-6 Sol &amp; Luna</a> · <a href="https://openai.com/index/introducing-gpt-6-1-sol/">GPT-6.1 Sol</a> · <a href="https://openai.com/index/introducing-gpt-6-1-terra/">GPT-6.1 Terra</a> · <a href="https://openai.com/index/introducing-gpt-6-cyber/">GPT-6 Cyber</a> · <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">GPT-6.2 Astra &amp; Sol</a></p>
+
 <section class="mfig-lead" aria-label="2026 Frontier Models Series Navigation">
   <div class="mfig-lead-head">
     <p class="mfig-lead-kicker">SERIES // 2026 FRONTIER MODELS · PART 3 OF 3</p>
