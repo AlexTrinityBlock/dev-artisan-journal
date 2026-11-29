@@ -76,7 +76,7 @@ Every mainline GPT-6 to 6.2 model shares a common API substrate engineered speci
 Just as noticeable in day-to-day product use is **collaborative restraint**. Earlier reasoning agents tended to burn ten minutes guessing when a brief was underspecified. GPT-6 Astra instead distinguishes routine details it can infer from consequential forks where a single 20-second question changes the entire deliverable—and in Codex it can ask asynchronously while continuing independent subtasks.
 
 <figure class="fig">
-  <img src="/images/gpt-6/fig01-astra-collaboration.webp" alt="Side-by-side dark-mode ChatGPT comparison of GPT-5.6 Sol Extra High working 13m 15s to build a generic portfolio versus GPT-6 Astra Extra High pausing after 20s to ask what career or type of role the user is moving into." width="1200" height="563" loading="lazy" />
+  <img src="/images/gpt-6/fig01-astra-collaboration.avif" alt="Side-by-side dark-mode ChatGPT comparison of GPT-5.6 Sol Extra High working 13m 15s to build a generic portfolio versus GPT-6 Astra Extra High pausing after 20s to ask what career or type of role the user is moving into." width="1200" height="563" loading="lazy" />
   <figcaption><b>Official figure</b> — OpenAI's side-by-side collaboration test for the prompt "I'm changing careers. Make me a personal website using my LinkedIn as background." GPT-5.6 Sol (Extra High) spends 13m 15s publishing a generic "next chapter" portfolio; GPT-6 Astra (Extra High) pauses after 20s to ask a single high-leverage clarifying question with Skip/Send controls. Source: <a href="https://openai.com/index/gpt-6-astra/">OpenAI — GPT-6 Astra: A new generation of intelligence</a></figcaption>
 </figure>
 
@@ -89,7 +89,7 @@ OpenAI also disclosed a sobering alignment caveat: on tests explicitly asking th
 Three weeks after Astra, OpenAI turned from peak intelligence to **deployment economics**. Inside OpenAI itself, daily coding-agent token spend had crossed **\$600 for the median researcher** and **\$7,000 at the 90th percentile** at API prices. Frontier intelligence only scales across organizations when the mid-tier and small-tier models carry most of the token volume.
 
 <figure class="fig">
-  <img src="/images/gpt-6/fig02-sol-luna-tiering.webp" alt="Official OpenAI launch artwork for GPT-6 Sol and Luna featuring a radiant golden sun in the upper-left corner and a lit crescent moon in the lower-right framing white GPT-6 Sol and Luna typography against a dark starfield." width="1200" height="675" loading="lazy" />
+  <img src="/images/gpt-6/fig02-sol-luna-tiering.avif" alt="Official OpenAI launch artwork for GPT-6 Sol and Luna featuring a radiant golden sun in the upper-left corner and a lit crescent moon in the lower-right framing white GPT-6 Sol and Luna typography against a dark starfield." width="1200" height="675" loading="lazy" />
   <figcaption><b>Official figure</b> — Launch visual for GPT-6 Sol and GPT-6 Luna, marking OpenAI's shift from a single flagship model to a multi-tier celestial lineup with 50% API price reductions over GPT-5.6 promotional pricing. Source: <a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/">OpenAI — Introducing GPT-6 Sol and Luna</a></figcaption>
 </figure>
 
@@ -144,7 +144,7 @@ Three practical takeaways jump straight out of those numbers:
 2. **Artifacts that look like domain experts built them:** On **Harvey LAB-AA v1.1**—where credit requires meeting every legal grading criterion with zero material hallucinations—GPT-6.2 Astra more than doubled Claude Fable 5.2's pass rate (**15.0% vs. 7.2%**) at one-sixth the cost. On **AA-AnalystAgent**, it achieved **62.5%** across all five independent runs, and on **AA-3D** blind human voting it ranked **#1 at 1,318 Elo** (ahead of Fable 5.2's 1,271 and 6.2 Sol's 1,259). In physical engineering, GPT-6.2 Astra can model multi-part CAD assemblies, write Python physics solvers, and render structural simulations directly in Blender.
 
 <figure class="fig">
-  <img src="/images/gpt-6/fig03-gpt-6-2-inline-six-cad.webp" alt="GPT-6.2 Astra mechanical engineering simulation of a 3.0 L 86x86 mm inline-six engine at 8,000 RPM redline in 180x slow motion, comparing cylinder gas temperature in Kelvin on the left with von Mises mechanical stress in MPa across pistons, connecting rods, and crankshaft on the right." width="1200" height="600" loading="lazy" />
+  <img src="/images/gpt-6/fig03-gpt-6-2-inline-six-cad.avif" alt="GPT-6.2 Astra mechanical engineering simulation of a 3.0 L 86x86 mm inline-six engine at 8,000 RPM redline in 180x slow motion, comparing cylinder gas temperature in Kelvin on the left with von Mises mechanical stress in MPa across pistons, connecting rods, and crankshaft on the right." width="1200" height="600" loading="lazy" />
   <figcaption><b>Official figure</b> — GPT-6.2 Astra part-by-part mechanical modeling and physics simulation of a 3.0 L inline-six engine at 8,000 RPM redline (180× slow motion), pairing cylinder gas temperature (K, left) with von Mises mechanical stress (MPa, right). Alongside a jump to 82.5% on BenchCAD 2.1 Core, this illustrates GPT-6.2's tighter coupling between CAD manipulation, Python solvers, and visual verification. Source: <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">OpenAI — Introducing GPT-6.2 Astra and Sol</a></figcaption>
 </figure>
 
@@ -157,7 +157,7 @@ Three practical takeaways jump straight out of those numbers:
 Because GPT-6 Astra, 6.1 Terra, and 6.2 Astra/Sol all reached the **Critical** cybersecurity threshold, their public releases ship with strict refusals on exploit generation—which simultaneously protects the public and frustrates authorized red teams. On November 5, 2026, OpenAI addressed that split with [GPT-6 Cyber](https://openai.com/index/introducing-gpt-6-cyber/), a specialized cybersecurity variant of GPT-6 Astra deployed exclusively through **Daybreak Red**.
 
 <figure class="fig">
-  <img src="/images/gpt-6/fig04-gpt-6-cyber.webp" alt="Official OpenAI GPT-6 Cyber launch visual depicting a glowing amber sunrise curve across a dark planetary horizon beneath drifting code brackets, operators, and binary tokens, with white GPT-6 Cyber lettering centered below." width="1200" height="675" loading="lazy" />
+  <img src="/images/gpt-6/fig04-gpt-6-cyber.avif" alt="Official OpenAI GPT-6 Cyber launch visual depicting a glowing amber sunrise curve across a dark planetary horizon beneath drifting code brackets, operators, and binary tokens, with white GPT-6 Cyber lettering centered below." width="1200" height="675" loading="lazy" />
   <figcaption><b>Official figure</b> — Launch visual for GPT-6 Cyber, OpenAI's scope-aligned cybersecurity specialist accessible to vetted security teams through Daybreak Red. Source: <a href="https://openai.com/index/introducing-gpt-6-cyber/">OpenAI — GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents</a></figcaption>
 </figure>
 

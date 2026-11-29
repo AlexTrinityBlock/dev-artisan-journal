@@ -60,7 +60,7 @@ Unlike previous generations labeled `Pro` and `Flash`, Google named the Gemini 4
 4. **Gemini 4 Neon (`gemini-4-neon`, Nov 18, 2026)** is also **adapted from Carbon**. Positioned directly between Hydrogen and Carbon, Neon targets the Pareto frontier: frontier-grade intelligence and cyber defense at faster end-to-end completion speeds and lower per-task cost than Carbon.
 
 <figure class="fig">
-  <img src="/images/gemini-4/fig01-gemini4-family-positioning.webp" alt="Official Google Gemini 4 lineup matrix comparing Carbon, Neon, and Hydrogen across best use cases, Artificial Analysis Intelligence Index scores (60, 61, 54), pricing, thinking levels, speed, subscriptions, and product availability" width="1200" height="675" loading="lazy" />
+  <img src="/images/gemini-4/fig01-gemini4-family-positioning.avif" alt="Official Google Gemini 4 lineup matrix comparing Carbon, Neon, and Hydrogen across best use cases, Artificial Analysis Intelligence Index scores (60, 61, 54), pricing, thinking levels, speed, subscriptions, and product availability" width="1200" height="675" loading="lazy" />
   <figcaption><b>Official positioning matrix</b> — How Google maps Carbon, Neon, and Hydrogen across quality (AA Index v5.0.1: 60 / 61 / 54), pricing, thinking levels, and speed as of November 18, 2026 (Carbon's $2/$10 introductory rate runs through November 30, 2026). Source: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Google Blog, "Introducing Gemini 4 Neon"</a> (Nov 2026).</figcaption>
 </figure>
 
@@ -89,7 +89,7 @@ Two platform-level mechanics unify the Gemini 4 developer experience and disting
 2. **Smoothly Scaled Thinking Levels (`low` → `xhigh`):** While Argon and Carbon expose three levels (`low`, `medium`, `high`), Hydrogen and Neon introduce a fourth **`xhigh`** tier engineered for predictable quality-per-dollar scaling rather than abrupt token cliffs.
 
 <figure class="fig">
-  <img src="/images/gemini-4/fig02-neon-aa-intelligence-index.webp" alt="Artificial Analysis Intelligence Index v5.0.1 score versus cost per task scatter-line plot comparing Gemini 4 Neon (Low, Med, High, Xhigh), Gemini 4 Carbon, Claude Opus 5.5, and GPT-6.2 Sol" width="1200" height="675" loading="lazy" />
+  <img src="/images/gemini-4/fig02-neon-aa-intelligence-index.avif" alt="Artificial Analysis Intelligence Index v5.0.1 score versus cost per task scatter-line plot comparing Gemini 4 Neon (Low, Med, High, Xhigh), Gemini 4 Carbon, Claude Opus 5.5, and GPT-6.2 Sol" width="1200" height="675" loading="lazy" />
   <figcaption><b>Cost-per-task Pareto curve</b> — On AA Index v5.0.1, Gemini 4 Neon scales from Low to Xhigh (reaching 61), achieving 32% lower cost per task than Carbon at its default <code>high</code> setting and 36%+ lower cost than competing flagship models at their top tier. Source: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Google Blog, "Introducing Gemini 4 Neon"</a> (Nov 2026).</figcaption>
 </figure>
 
@@ -110,7 +110,7 @@ Argon established the architectural baseline for the generation and proved that 
 Two weeks after Argon, Carbon pushed pure reasoning depth further, trading higher thinking-token budgets for multi-day persistence on the hardest problems.
 
 <figure class="fig">
-  <img src="/images/gemini-4/fig04-carbon-evals-table.webp" alt="Official Google DeepMind benchmark table comparing Gemini 4 Carbon and Gemini 4 Argon against GPT-6 Astra, Claude Opus 5.5, and Claude Fable 5.1 across general capabilities, coding, computer use, knowledge work, multimodal understanding, long context, science, and cybersecurity" width="1200" height="1010" loading="lazy" />
+  <img src="/images/gemini-4/fig04-carbon-evals-table.avif" alt="Official Google DeepMind benchmark table comparing Gemini 4 Carbon and Gemini 4 Argon against GPT-6 Astra, Claude Opus 5.5, and Claude Fable 5.1 across general capabilities, coding, computer use, knowledge work, multimodal understanding, long context, science, and cybersecurity" width="1200" height="1010" loading="lazy" />
   <figcaption><b>Frontier benchmark table</b> — Gemini 4 Carbon vs. Argon and peer frontier models across 17 evaluations as of October 2026 (cybersecurity evaluations reflect Fairwind Program access without cyber guardrails). Source: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/">Google Blog, "Gemini 4 Carbon: our next frontier model"</a> (Oct 2026).</figcaption>
 </figure>
 
@@ -125,7 +125,7 @@ Carbon's standout jumps over Argon tell a clear story about where extra test-tim
 Hydrogen is arguably the most consequential release for day-to-day developers because it turns Gemini 4 intelligence into a **\$1.50 / \$7.50** flat-rate workhorse with zero long-context surcharge.
 
 <figure class="fig">
-  <img src="/images/gemini-4/fig03-hydrogen-score-vs-time.webp" alt="Artificial Analysis Intelligence Index 5.0.1 score versus time taken per task in minutes comparing Gemini 4 Hydrogen (Low, Med, High, X High) against Claude Sonnet 5.5 and GPT-6.1 Terra" width="1200" height="675" loading="lazy" />
+  <img src="/images/gemini-4/fig03-hydrogen-score-vs-time.avif" alt="Artificial Analysis Intelligence Index 5.0.1 score versus time taken per task in minutes comparing Gemini 4 Hydrogen (Low, Med, High, X High) against Claude Sonnet 5.5 and GPT-6.1 Terra" width="1200" height="675" loading="lazy" />
   <figcaption><b>Speed-to-intelligence frontier</b> — Gemini 4 Hydrogen reaches 51 at <code>high</code> in ~6 minutes and 54 at <code>xhigh</code> in ~13 minutes on AA Index 5.0.1, matching Claude Sonnet 5.5's peak score in less than half the wall-clock time. Source: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/">Google Blog, "Introducing Gemini 4 Hydrogen"</a> (Nov 2026).</figcaption>
 </figure>
 

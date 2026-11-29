@@ -20,12 +20,15 @@ const homeHref = localeHref(lang, '/');
       
       <!-- Avatar / Official photo -->
       <div class="author-avatar-wrap">
-        <img
-          class="author-avatar-img"
-          src={`${baseUrl}/images/avatar/avatar.jpg`}
-          alt="Alex.Hsiao (Wei-Chun Hsiao) — personal avatar"
-          loading="lazy"
-        />
+        <picture>
+          <source srcset={`${baseUrl}/images/avatar/avatar.avif`} type="image/avif" />
+          <img
+            class="author-avatar-img"
+            src={`${baseUrl}/images/avatar/avatar.jpg`}
+            alt="Alex.Hsiao (Wei-Chun Hsiao) — personal avatar"
+            loading="lazy"
+          />
+        </picture>
       </div>
 
       <!-- Details -->

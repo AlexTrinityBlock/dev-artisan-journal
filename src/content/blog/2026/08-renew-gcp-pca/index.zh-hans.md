@@ -17,7 +17,7 @@ cardImageAlt: "Google Cloud Professional Cloud Architect 官方认证徽章。"
 我的 Google Cloud Platform 认证刚刚到期，于是开始上续证课程——我惊讶地发现，现在的课表里有这么多**AI 与 LLM 相关内容**。说实话，这让我对云架构接下来会发生什么感到兴奋。
 
 <figure class="fig">
-  <img src="/images/renew-gcp-pca/professional-cloud-architect-badge.webp" alt="Google Cloud Professional Cloud Architect 官方圆形认证徽章，中央是 Google Cloud 标志，并印有 Cloud Architect 与 Google Cloud Certified – Professional 字样。" width="1040" height="1040" style="max-width: 360px;" loading="lazy" />
+  <img src="/images/renew-gcp-pca/professional-cloud-architect-badge.avif" alt="Google Cloud Professional Cloud Architect 官方圆形认证徽章，中央是 Google Cloud 标志，并印有 Cloud Architect 与 Google Cloud Certified – Professional 字样。" width="1040" height="1040" style="max-width: 360px;" loading="lazy" />
   <figcaption><b>官方徽章</b> — 通过 Credly 发行的 Professional Cloud Architect 认证徽章。来源：<a href="https://www.credly.com/org/google-cloud/badge/professional-cloud-architect-certification">Credly — Professional Cloud Architect Certification</a></figcaption>
 </figure>
 

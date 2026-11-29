@@ -685,7 +685,7 @@ const icons = {
               <div class="cert">
                 <img
                   class="cert-thumb"
-                  src={`${baseUrl}/cv/img/${(cert.image.split('/').pop() ?? '').replace(/\.png$/, '.jpg')}`}
+                  src={`${baseUrl}/cv/img/${(cert.image.split('/').pop() ?? '').replace(/\.(png|avif)$/, '.jpg')}`}
                   alt=""
                   loading="lazy"
                 />

@@ -84,7 +84,10 @@ const shareMessage = t.toast.linkCopied.replace(/'/g, "\\'");
 
         <div class="post-meta-bottom">
           <div class="author-inline">
-            <img class="author-mini-avatar" src={`${baseUrl}/images/avatar/avatar.jpg`} alt="Alex.Hsiao avatar" loading="lazy" />
+            <picture>
+              <source srcset={`${baseUrl}/images/avatar/avatar.avif`} type="image/avif" />
+              <img class="author-mini-avatar" src={`${baseUrl}/images/avatar/avatar.jpg`} alt="Alex.Hsiao avatar" loading="lazy" />
+            </picture>
             <div class="author-meta">
               <span class="author-name">{post.data.author || 'Alex.Hsiao'}</span>
               <span class="author-title">{t.post.authorTitle}</span>

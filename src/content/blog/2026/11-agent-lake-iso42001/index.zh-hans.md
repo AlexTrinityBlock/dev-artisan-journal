@@ -93,7 +93,7 @@ cardImageAlt: "LangChain agent lake 流程图：生产环境的 trace 进入 lak
 <p class="mfig-bridge">这个区别就是本文的论点：lake 存了什么、审核员能向它追问什么，以及还有什么必须留在 lake 之外。</p>
 
 <figure class="fig">
-  <img src="/images/agent-lake/agent-lake-flow.webp" alt="LangChain 官方 agent lake 流程图：生产环境的代理把 trace 送进 lake，计算层找出高信号 trace 并自动化改进，改进再回到生产环境" width="1600" height="743" loading="lazy" />
+  <img src="/images/agent-lake/agent-lake-flow.avif" alt="LangChain 官方 agent lake 流程图：生产环境的代理把 trace 送进 lake，计算层找出高信号 trace 并自动化改进，改进再回到生产环境" width="1600" height="743" loading="lazy" />
   <figcaption><b>官方图示</b> — LangChain 的 agent lake 流程：生产环境的 trace 进入 SmithDB，计算层找出高信号 trace、把反复出现的失败转成改进，再回到生产环境。来源：<a href="https://www.langchain.com/blog/the-agent-lake">LangChain,〈The Agent Lake〉</a>（2026）</figcaption>
 </figure>
 

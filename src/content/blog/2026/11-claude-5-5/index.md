@@ -144,7 +144,7 @@ Before diving into each model's strengths and edge cases, here is the verified s
 ## 2. Claude Opus 5.5: Frontier Judgment Without the Frontier Bill
 
 <figure class="fig">
-  <img src="/images/claude-5-5/fig01-opus-5-5-launch.webp" alt="Official Anthropic launch graphic for Claude Opus 5.5 displaying Earth's glowing amber-and-blue horizon from orbit centered between tactile paper, sketch, and terracotta collage panels" width="1200" height="630" loading="lazy" />
+  <img src="/images/claude-5-5/fig01-opus-5-5-launch.avif" alt="Official Anthropic launch graphic for Claude Opus 5.5 displaying Earth's glowing amber-and-blue horizon from orbit centered between tactile paper, sketch, and terracotta collage panels" width="1200" height="630" loading="lazy" />
   <figcaption><b>Official visual</b> — Claude Opus 5.5 launch artwork from Anthropic (September 22, 2026). Source: <a href="https://www.anthropic.com/claude-opus-5-5">Anthropic, "Introducing Claude Opus 5.5"</a>.</figcaption>
 </figure>
 
@@ -163,7 +163,7 @@ Two qualitative shifts also matter in day-to-day engineering:
 ## 3. Claude Sonnet 5.5: The Speed-and-Efficiency Inflection Point
 
 <figure class="fig">
-  <img src="/images/claude-5-5/fig02-sonnet-5-5-launch.webp" alt="Official Anthropic launch graphic for Claude Sonnet 5.5 showing a spacecraft cupola window framing Earth's bright blue curvature against deep space" width="1200" height="630" loading="lazy" />
+  <img src="/images/claude-5-5/fig02-sonnet-5-5-launch.avif" alt="Official Anthropic launch graphic for Claude Sonnet 5.5 showing a spacecraft cupola window framing Earth's bright blue curvature against deep space" width="1200" height="630" loading="lazy" />
   <figcaption><b>Official visual</b> — Claude Sonnet 5.5 launch artwork from Anthropic (September 28, 2026). Source: <a href="https://www.anthropic.com/claude-sonnet-5-5">Anthropic, "Introducing Claude Sonnet 5.5"</a>.</figcaption>
 </figure>
 
@@ -178,7 +178,7 @@ The generational jump over Sonnet 5 is dramatic rather than incremental:
 Enterprise telemetry echoed those curves. Across 118 real app builds at Base44, Sonnet 5.5 matched Opus 5 quality in **3.6 iterations** (down from 7.7) with the fewest failed tool calls of any tested model. At Balyasny Asset Management, across 2,441 finance tasks, Sonnet 5.5 outscored Sonnet 5 while dropping token usage from **497K to 121K tokens per answer**—a **4×** reduction in inference volume.
 
 <figure class="fig">
-  <img src="/images/claude-5-5/fig03-sonnet-5-5-dunes-demo.webp" alt="Official Anthropic demonstration of Claude Sonnet 5.5 generating a single-file HTML animation of wind shaping topographic sand dunes beneath a terracotta sun, completed in 2,720 output tokens and running at 7.6 seconds" width="1200" height="750" loading="lazy" />
+  <img src="/images/claude-5-5/fig03-sonnet-5-5-dunes-demo.avif" alt="Official Anthropic demonstration of Claude Sonnet 5.5 generating a single-file HTML animation of wind shaping topographic sand dunes beneath a terracotta sun, completed in 2,720 output tokens and running at 7.6 seconds" width="1200" height="750" loading="lazy" />
   <figcaption><b>Official capability demo</b> — Single-file HTML output from Claude Sonnet 5.5 for the prompt "Wind shaping sand dunes in one HTML file" (<code>2,720</code> output tokens, running in <code>7.6 s</code> while Sonnet 5 was still streaming code at <code>2,966</code> tokens). Source: <a href="https://www.anthropic.com/claude-sonnet-5-5">Anthropic, "Introducing Claude Sonnet 5.5"</a>.</figcaption>
 </figure>
 
@@ -191,7 +191,7 @@ Why? FrontierCode grades whether an agent's diff can be merged cleanly without h
 ## 4. Claude Haiku 5.5: Sub-Dollar Velocity—and Three Hidden Cost Traps
 
 <figure class="fig">
-  <img src="/images/claude-5-5/fig04-haiku-5-5-launch.webp" alt="Official Anthropic launch graphic for Claude Haiku 5.5 featuring three geometric collage panels in ochre yellow, red structural truss, and cobalt blue connected by a fine arc beneath the Claude Haiku 5.5 title on textured warm paper" width="1200" height="630" loading="lazy" />
+  <img src="/images/claude-5-5/fig04-haiku-5-5-launch.avif" alt="Official Anthropic launch graphic for Claude Haiku 5.5 featuring three geometric collage panels in ochre yellow, red structural truss, and cobalt blue connected by a fine arc beneath the Claude Haiku 5.5 title on textured warm paper" width="1200" height="630" loading="lazy" />
   <figcaption><b>Official visual</b> — Claude Haiku 5.5 launch artwork from Anthropic (October 7, 2026). Source: <a href="https://www.anthropic.com/claude-haiku-5-5">Anthropic, "Introducing Claude Haiku 5.5"</a>.</figcaption>
 </figure>
 

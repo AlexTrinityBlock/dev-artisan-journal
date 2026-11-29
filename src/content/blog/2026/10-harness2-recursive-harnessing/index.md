@@ -60,7 +60,7 @@ Most self-improving agent work answers only the first half: rewrite the harness 
 The setup is deliberately stingy. Model weights are frozen. The harness is executed through off-the-shelf runners (OpenCode and Codex) across Gemini 3.5 Flash and GLM-5, and the same improvement step is applied to all four configurations. Three benchmarks stand in for professional work: WorkBuddy-Bench (Code, Web, Office), JobBench (long end-to-end job tasks), and Harvey's Legal Agent Benchmark, reported as *Partial*, the per-criterion pass rate.
 
 <figure class="fig">
-  <img src="/images/harness2/fig02-harness-components.webp" alt="Diagram of the eight harness components grouped by runtime role around a frozen model" width="821" height="294" loading="lazy" />
+  <img src="/images/harness2/fig02-harness-components.avif" alt="Diagram of the eight harness components grouped by runtime role around a frozen model" width="821" height="294" loading="lazy" />
   <figcaption><b>Fig. 2</b> — The eight components grouped by the part of the runtime they modify. The icon grid below is this plate redrawn in the journal's mono palette; the original is worth reading once for how the plugin sits between the model and the tool interface. Source: <a href="https://arxiv.org/html/2610.14224v1/components.png">arxiv.org/html/2610.14224v1/components.png</a></figcaption>
 </figure>
 
@@ -193,7 +193,7 @@ Task-level recursion changes $\mathcal{H}$. Harnessing-level recursion changes $
 Why insist on two loops? Because the obvious one-level design fails in two directions at once. A harness tuned for yesterday's task is often *worse* than the starting harness on today's; and carrying a heavily tailored harness forward produces noisy improvement as the task distribution shifts. What does carry over, reliably, is the record of the refinement itself: how a weakness was diagnosed, which change was tried, and what the execution revealed.
 
 <figure class="fig">
-  <img src="/images/harness2/fig03-pipeline.webp" alt="Pipeline diagram showing task-level recursion on the left and harnessing-level recursion on the right" width="1014" height="327" loading="lazy" />
+  <img src="/images/harness2/fig03-pipeline.avif" alt="Pipeline diagram showing task-level recursion on the left and harnessing-level recursion on the right" width="1014" height="327" loading="lazy" />
   <figcaption><b>Fig. 3</b> — The pipeline. The inner box is the execution harness being refined on Task <em>t</em>; the outer arc is the improvement harness, which absorbs the refinement record and hands it to the next task. Source: <a href="https://arxiv.org/html/2610.14224v1/harness2_main_new.png">arxiv.org/html/2610.14224v1/harness2_main_new.png</a></figcaption>
 </figure>
 
@@ -264,7 +264,7 @@ The important discipline is stated in one sentence: each decision is tied to a c
 One contrastive step is a single sample. The paper scales it in two directions controlled by a budget $k$: $k$ candidates per scope and $k$ compositions in parallel, or $k$ chained steps in sequence.
 
 <figure class="fig">
-  <img src="/images/harness2/fig04-scaling.webp" alt="Two diagrams contrasting parallel recursion, where candidates are proposed independently, with sequential recursion, where each step feeds the next" width="1007" height="250" loading="lazy" />
+  <img src="/images/harness2/fig04-scaling.avif" alt="Two diagrams contrasting parallel recursion, where candidates are proposed independently, with sequential recursion, where each step feeds the next" width="1007" height="250" loading="lazy" />
   <figcaption><b>Fig. 4</b> — Two forms of task-level recursion. (a) Parallel: k references, k invariant and k domain candidates, and k independent composition sessions that each see the whole pool. (b) Sequential: each refined harness and its accumulated execution history become the input to the next step. Source: <a href="https://arxiv.org/html/2610.14224v1/scaling.png">arxiv.org/html/2610.14224v1/scaling.png</a></figcaption>
 </figure>
 
@@ -318,7 +318,7 @@ The first is that **the weaker executor gains more** on WorkBuddy-Bench and LAB.
 The second is that **recursion extends the gain rather than rescuing it**. Parallel recursion at $k = 5$ adds 2.9–3.9 points on WorkBuddy-Bench, 3.0–4.2 on JobBench, and 2.6–6.7 percentage points in LAB Partial. It also narrows some gaps between initial harnesses — JobBench's OpenCode–Codex gap shrinks from 2.4 to 0.5 for Gemini and from 3.0 to 0.5 for GLM-5 — but not uniformly: on WorkBuddy-Bench, GLM-5's gap widens from 0.2 to 1.3.
 
 <figure class="fig">
-  <img src="/images/harness2/fig01-overall-performance.webp" alt="Bar chart of WorkBuddy-Bench scores by domain and a line chart of score against scaling budget" width="758" height="256" loading="lazy" />
+  <img src="/images/harness2/fig01-overall-performance.avif" alt="Bar chart of WorkBuddy-Bench scores by domain and a line chart of score against scaling budget" width="758" height="256" loading="lazy" />
   <figcaption><b>Fig. 1</b> — Left: WorkBuddy-Bench by domain for Gemini 3.5 Flash under OpenCode, with parallel recursion at k = 5; the number above each bar is the gain over the base harness, which is included as the grey bar. Right: score against the recursion budget k on WB-code — Harness2 climbs monotonically while the two baselines stall or wobble. Source: <a href="https://arxiv.org/html/2610.14224v1/intro_teaser.png">arxiv.org/html/2610.14224v1/intro_teaser.png</a></figcaption>
 </figure>
 

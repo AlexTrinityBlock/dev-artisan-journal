@@ -62,7 +62,7 @@ dialog::backdrop {
 Nine lines, no JavaScript. The browser supplies the backdrop, focus containment, Escape, the mobile back gesture, and focus return.
 
 <figure class="fig">
-  <img src="/images/modern-web-guidance/agent-marketplaces.webp" alt="Logos of coding agents and IDEs with Modern Web Guidance support: Codex, Cursor, Kimi, Google Antigravity, Grok, JetBrains WebStorm, and GitHub Copilot." width="1600" height="753" loading="lazy" />
+  <img src="/images/modern-web-guidance/agent-marketplaces.avif" alt="Logos of coding agents and IDEs with Modern Web Guidance support: Codex, Cursor, Kimi, Google Antigravity, Grok, JetBrains WebStorm, and GitHub Copilot." width="1600" height="753" loading="lazy" />
   <figcaption><b>Official figure</b> — Chrome's launch image for Modern Web Guidance v1.0, showing the coding agents and IDEs that announced support: Codex, Cursor, Kimi, Google Antigravity, Grok, JetBrains WebStorm, and GitHub Copilot. Support is per host, so the install path still depends on the agent. Source: <a href="https://developer.chrome.com/blog/modern-web-guidance-v1">Chrome for Developers — Modern Web Guidance v1</a></figcaption>
 </figure>
 

@@ -18,7 +18,7 @@ cardImageAlt: "Diagram comparing traditional software, agents, and AI-powered so
 That one sentence is easy to nod at and hard to feel. So this post builds two small interfaces that make the contract visible. The first files a document into a folder. The second lets Jev drive a 10 × 9 Snake game, one typed move at a time. Both run in your browser with your own TypeSafe key.
 
 <figure class="fig">
-  <img src="/images/jev-snake/system-one-architectures.webp" alt="Official TypeSafe diagram comparing traditional software, agents, and AI-powered software, where code owns control flow and a decision model supplies typed judgments" width="1600" height="873" loading="lazy" />
+  <img src="/images/jev-snake/system-one-architectures.avif" alt="Official TypeSafe diagram comparing traditional software, agents, and AI-powered software, where code owns control flow and a decision model supplies typed judgments" width="1600" height="873" loading="lazy" />
   <figcaption><b>Official diagram</b> — TypeSafe's comparison of traditional software, agents, and AI-powered software. The third column is the shape both exhibits use: control flow stays in code, while a decision model supplies a typed judgment at specific points. Source: <a href="https://docs.typesafe.ai/concepts/how-to-build-with-system-one">TypeSafe, "How to build with System One"</a></figcaption>
 </figure>
 

@@ -60,7 +60,7 @@ Harness2（[arXiv:2610.14224](https://arxiv.org/abs/2610.14224)，Google Cloud A
 實驗設定刻意摳門。模型權重凍結；harness 透過現成的 runner（OpenCode 與 Codex）在 Gemini 3.5 Flash 與 GLM-5 上執行，四種組合套用同一個改進步驟。三個 benchmark 代表專業工作：WorkBuddy-Bench（Code、Web、Office）、JobBench（長流程的端到端工作任務），以及 Harvey 的 Legal Agent Benchmark，以 *Partial*（逐項標準通過率）呈現。
 
 <figure class="fig">
-  <img src="/images/harness2/fig02-harness-components.webp" alt="八個 harness 組件依執行期角色分組、圍繞凍結模型的示意圖" width="821" height="294" loading="lazy" />
+  <img src="/images/harness2/fig02-harness-components.avif" alt="八個 harness 組件依執行期角色分組、圍繞凍結模型的示意圖" width="821" height="294" loading="lazy" />
   <figcaption><b>圖 2</b> — 八個組件依「它們改動執行期的哪一部分」分組。下方那張 icon 圖是這張原始圖版在本站單色語彙下的重繪；原圖值得看一次，特別是外掛如何夾在模型與工具介面之間。來源：<a href="https://arxiv.org/html/2610.14224v1/components.png">arxiv.org/html/2610.14224v1/components.png</a></figcaption>
 </figure>
 
@@ -193,7 +193,7 @@ harness 寫成 $\mathcal{H} = (c^{1}, \ldots, c^{K})$，是 $K$ 個可編輯組�
 為什麼非要兩層？因為顯而易見的單層設計會同時在兩個方向失敗。為昨天那個任務調好的 harness，在今天的任務上常常比起始 harness 更差；而把一個高度特製化的 harness 一路帶下去，隨著任務分布漂移，改進會變得充滿雜訊。真正能可靠帶走的，是改進過程本身的紀錄：缺陷怎麼被診斷、試了哪個改動、執行結果又揭露了什麼。
 
 <figure class="fig">
-  <img src="/images/harness2/fig03-pipeline.webp" alt="pipeline 示意圖：左側為任務層級遞迴，右側為 harnessing 層級遞迴" width="1014" height="327" loading="lazy" />
+  <img src="/images/harness2/fig03-pipeline.avif" alt="pipeline 示意圖：左側為任務層級遞迴，右側為 harnessing 層級遞迴" width="1014" height="327" loading="lazy" />
   <figcaption><b>圖 3</b> — 整條 pipeline。內框是在任務 t 上被精修的執行用 harness；外圈是改進用 harness，它吸收整份精修紀錄，再交給下一個任務。來源：<a href="https://arxiv.org/html/2610.14224v1/harness2_main_new.png">arxiv.org/html/2610.14224v1/harness2_main_new.png</a></figcaption>
 </figure>
 
@@ -264,7 +264,7 @@ $$\left(\mathcal{H}^{\prime}, e^{\prime}, \xi\right) = \Phi\left(q_{t}, \mathcal
 一次對比步驟只是一個樣本。論文用預算 $k$ 往兩個方向放大：每個範圍 $k$ 個候選、$k$ 個平行組合，或者 $k$ 個串接的步驟。
 
 <figure class="fig">
-  <img src="/images/harness2/fig04-scaling.webp" alt="兩張圖對比並行遞迴（候選各自獨立提案）與序列遞迴（每一步餵給下一步）" width="1007" height="250" loading="lazy" />
+  <img src="/images/harness2/fig04-scaling.avif" alt="兩張圖對比並行遞迴（候選各自獨立提案）與序列遞迴（每一步餵給下一步）" width="1007" height="250" loading="lazy" />
   <figcaption><b>圖 4</b> — 任務層級遞迴的兩種形式。(a) 並行：$k$ 個參考、$k$ 個不變型候選與 $k$ 個領域候選，再由 $k$ 個各自獨立、但都看到整個候選池的組合 session 產出後繼 harness。(b) 序列：每個被精修的 harness 與其累積的執行歷史，成為下一步的輸入。來源：<a href="https://arxiv.org/html/2610.14224v1/scaling.png">arxiv.org/html/2610.14224v1/scaling.png</a></figcaption>
 </figure>
 
@@ -318,7 +318,7 @@ $$\mathcal{R}_{t+1} = \mathrm{Update}\left(\mathcal{R}_{t}, \mathcal{H}^{\star}_
 第二，**遞迴是把增益往外延伸，而不是補救**。$k{=}5$ 的並行遞迴在 WorkBuddy-Bench 再多加 2.9–3.9 分、JobBench 3.0–4.2 分、LAB Partial 2.6–6.7 個百分點。它也縮小了一些起始 harness 之間的落差——JobBench 的 OpenCode–Codex 差距，Gemini 從 2.4 縮到 0.5、GLM-5 從 3.0 縮到 0.5——但不一致：在 WorkBuddy-Bench 上，GLM-5 的差距反而從 0.2 擴大到 1.3。
 
 <figure class="fig">
-  <img src="/images/harness2/fig01-overall-performance.webp" alt="WorkBuddy-Bench 各領域分數的長條圖，以及分數對遞迴預算的折線圖" width="758" height="256" loading="lazy" />
+  <img src="/images/harness2/fig01-overall-performance.avif" alt="WorkBuddy-Bench 各領域分數的長條圖，以及分數對遞迴預算的折線圖" width="758" height="256" loading="lazy" />
   <figcaption><b>圖 1</b> — 左：Gemini 3.5 Flash 在 OpenCode 下、以 $k = 5$ 並行遞迴的 WorkBuddy-Bench 各領域成績；每根長條上方的數字是相對基準 harness 的增益，基準本身以灰色長條呈現。右：WB-code 上分數對遞迴預算 $k$ 的關係——Harness2 單調上升，兩條 baseline 則停滯或搖擺。來源：<a href="https://arxiv.org/html/2610.14224v1/intro_teaser.png">arxiv.org/html/2610.14224v1/intro_teaser.png</a></figcaption>
 </figure>
 

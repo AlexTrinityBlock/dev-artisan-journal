@@ -105,7 +105,7 @@ cardImageAlt: "Spring AI 的 MCP 客户端与服务器堆栈图，包含 session
 <p class="mfig-bridge">接下来拆解实际上线的系统架构、四个核心步骤，以及让这套分离设计成立的 MCP 请求格式。</p>
 
 <figure class="fig">
-  <img src="/images/mcp-publishing/mcp-stack.webp" alt="Spring AI 的 MCP 堆栈图：MCP 客户端与服务器各自在传输层之上有 session 层，底部列出 stdio、SSE 等传输。" width="1600" height="909" loading="lazy" />
+  <img src="/images/mcp-publishing/mcp-stack.avif" alt="Spring AI 的 MCP 堆栈图：MCP 客户端与服务器各自在传输层之上有 session 层，底部列出 stdio、SSE 等传输。" width="1600" height="909" loading="lazy" />
   <figcaption><b>官方架构图</b> — Spring AI 对 MCP 协议栈的绘制方式：客户端与服务器各自在传输层之上维护 session，通过传输层交换 JSON-RPC 消息。图下方以 stdio 与 SSE 为例，本站构建的 HTTP MCP 端点就位于同一个传输层。来源：<a href="https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html">Spring AI — MCP overview</a></figcaption>
 </figure>
 

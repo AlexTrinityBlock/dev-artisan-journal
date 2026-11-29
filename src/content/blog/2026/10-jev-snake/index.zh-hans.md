@@ -17,7 +17,7 @@ cardImageAlt: "比较传统软件、代理，以及以模型判断构成的 AI �
 这句话听起来很容易点头，却很难真正体会。所以这篇文章做了两个小界面，让那份契约变得看得见。第一个把文件归档到文件夹；第二个让 Jev 操作一局 10 × 9 的贪吃蛇，一次一个带类型的移动。两者都在浏览器里用你自己的 TypeSafe 密钥运行。
 
 <figure class="fig">
-  <img src="/images/jev-snake/system-one-architectures.webp" alt="TypeSafe 官方图示，比较传统软件、代理与 AI 软件：控制流程由代码掌握，决策模型提供带类型的判断" width="1600" height="873" loading="lazy" />
+  <img src="/images/jev-snake/system-one-architectures.avif" alt="TypeSafe 官方图示，比较传统软件、代理与 AI 软件：控制流程由代码掌握，决策模型提供带类型的判断" width="1600" height="873" loading="lazy" />
   <figcaption><b>官方图示</b> — TypeSafe 对传统软件、代理与 AI 软件的三种架构比较。第三栏正是两个展示共用的形状：控制流程留在代码里，决策模型只在特定节点提供带类型的判断。来源：<a href="https://docs.typesafe.ai/concepts/how-to-build-with-system-one">TypeSafe,〈How to build with System One〉</a></figcaption>
 </figure>
 

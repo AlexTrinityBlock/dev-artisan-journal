@@ -105,7 +105,7 @@ At no point does the AI Agent ever receive a database connection string or a Rus
 <p class="mfig-bridge">Below is the production architecture, the four-step publishing sequence, and the MCP request shape that ties them together.</p>
 
 <figure class="fig">
-  <img src="/images/mcp-publishing/mcp-stack.webp" alt="Spring AI's MCP stack diagram: an MCP client and server, each with a session layer above a transport layer, with stdio, SSE, and other transports at the base." width="1600" height="909" loading="lazy" />
+  <img src="/images/mcp-publishing/mcp-stack.avif" alt="Spring AI's MCP stack diagram: an MCP client and server, each with a session layer above a transport layer, with stdio, SSE, and other transports at the base." width="1600" height="909" loading="lazy" />
   <figcaption><b>Official diagram</b> — Spring AI's view of the MCP protocol stack: client and server each maintain a session above the transport layer and exchange JSON-RPC messages across it. The diagram lists stdio and SSE as examples; the HTTP MCP endpoint in this deployment sits in that same transport layer. Source: <a href="https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html">Spring AI — MCP overview</a></figcaption>
 </figure>
 

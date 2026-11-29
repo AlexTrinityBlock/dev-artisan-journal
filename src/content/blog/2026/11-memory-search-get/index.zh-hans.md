@@ -95,7 +95,7 @@ cardImageAlt: "MemGPT 记忆层级图：固定上下文窗口，加上由函数�
 <p class="mem-lead-bridge">这个分类很小：一个动词是集合值的，另一个是单一的。大部分设计工作，都从“不要让它们混在一起”开始——在索引里、在文章编号里、在循环里。</p>
 
 <figure class="fig">
-  <img src="/images/memory-search-get/memgpt-system-flow.webp" alt="MemGPT 图三：固定的 LLM 上下文窗口，内含系统指令、工作上下文与 FIFO 队列，以及通过函数执行器与队列管理器连接的 archival 与 recall 存储" width="1600" height="610" loading="lazy" />
+  <img src="/images/memory-search-get/memgpt-system-flow.avif" alt="MemGPT 图三：固定的 LLM 上下文窗口，内含系统指令、工作上下文与 FIFO 队列，以及通过函数执行器与队列管理器连接的 archival 与 recall 存储" width="1600" height="610" loading="lazy" />
   <figcaption><b>论文图 3</b> — MemGPT 的记忆层级：固定上下文窗口（系统指令、工作上下文、FIFO 队列）与外部的 archival、recall 存储，由模型可调用的函数连接。论文的赌注是模型自己管理这套层级：它搜索外部存储，再把记录换页回窗口。来源：<a href="https://arxiv.org/abs/2310.08560">Packer et al.,〈MemGPT: Towards LLMs as Operating Systems〉</a>，Figure 3 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
 </figure>
 

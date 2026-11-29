@@ -107,7 +107,7 @@ cardImageAlt: "過期分頁復原流程圖：舊分頁、延遲載入、404、�
 <p class="stale-lead-bridge">接下來是這句話背後的機制：建置寫了什麼、分頁記住了什麼、錯誤在哪裡浮現，以及為什麼重新整理需要一條牽繩。</p>
 
 <figure class="fig">
-  <img src="/images/stale-chunk-recovery/lead.webp" alt="過期分頁復原流程圖：舊分頁、延遲載入、404、重新載入一次、新文件" width="720" height="405" loading="lazy" />
+  <img src="/images/stale-chunk-recovery/lead.avif" alt="過期分頁復原流程圖：舊分頁、延遲載入、404、重新載入一次、新文件" width="720" height="405" loading="lazy" />
   <figcaption>編輯圖解——過期分頁的復原流程：舊分頁、延遲載入、404、重新載入一次、新文件。</figcaption>
 </figure>
 

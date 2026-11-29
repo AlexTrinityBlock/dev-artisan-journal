@@ -113,7 +113,7 @@ Model Context Protocol 把这个矩阵收敛成一条线。主机连上服务器
 <p class="mfig-bridge">Spring AI 2.1 是目前 Java 生态的实现。接下来要谈的是它提供什么、两条注解路径有何差异，以及边界应该划在哪里。</p>
 
 <figure class="fig">
-  <img src="/images/spring-ai-mcp/java-mcp-server-architecture.webp" alt="Spring AI 的 Java MCP 服务器架构：SSE 客户端共用一个服务器进程与 Web 容器；每个 stdio 客户端则各自在同一个进程里启动 Java MCP 服务器与后端。" width="1600" height="1179" loading="lazy" />
+  <img src="/images/spring-ai-mcp/java-mcp-server-architecture.avif" alt="Spring AI 的 Java MCP 服务器架构：SSE 客户端共用一个服务器进程与 Web 容器；每个 stdio 客户端则各自在同一个进程里启动 Java MCP 服务器与后端。" width="1600" height="1179" loading="lazy" />
   <figcaption><b>官方图示</b> — Spring AI 的 Java MCP 服务器架构。左半：HTTP/SSE 客户端共用一个服务器进程与 Web 容器。右半：每个 stdio 客户端各自启动一个 Java MCP 服务器与后端应用。传输方式决定的是进程与信任边界，不只是线上格式；Spring AI 2.1 的服务器默认则是 Streamable HTTP。来源：<a href="https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html">Spring AI — MCP overview</a></figcaption>
 </figure>
 

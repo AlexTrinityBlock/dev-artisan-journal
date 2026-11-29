@@ -60,7 +60,7 @@ Gemini 4 在架构上最值得工程师关注的，并非单一巨型旗舰的�
 4. **Gemini 4 Neon（`gemini-4-neon`，2026 年 11 月 18 日）**同样**适配自 Carbon**，精准卡位在 Hydrogen 与 Carbon 之间，主打生产环境的帕累托前沿（Pareto frontier）：以更快端到端完成速度和更低单任务成本，交付前沿等级的推理与网络安全防御表现。
 
 <figure class="fig">
-  <img src="/images/gemini-4/fig01-gemini4-family-positioning.webp" alt="Google 官方 Gemini 4 产品线对照图，对比 Carbon、Neon 与 Hydrogen 的最佳应用场景、Artificial Analysis Intelligence Index 分数（60、61、54）、定价、思考层级、速度、订阅方案与平台可用性" width="1200" height="675" loading="lazy" />
+  <img src="/images/gemini-4/fig01-gemini4-family-positioning.avif" alt="Google 官方 Gemini 4 产品线对照图，对比 Carbon、Neon 与 Hydrogen 的最佳应用场景、Artificial Analysis Intelligence Index 分数（60、61、54）、定价、思考层级、速度、订阅方案与平台可用性" width="1200" height="675" loading="lazy" />
   <figcaption><b>官方定位矩阵</b> — Google 于 2026 年 11 月 18 日公布的 Carbon、Neon 与 Hydrogen 对照表，涵盖质量分数（AA Index v5.0.1：60 / 61 / 54）、单价、思考层级与速度评级（Carbon 的 $2/$10 推广价适用至 11 月 30 日）。来源：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Google Blog, "Introducing Gemini 4 Neon"</a>（2026 年 11 月）。</figcaption>
 </figure>
 
@@ -89,7 +89,7 @@ Gemini 4 在架构上最值得工程师关注的，并非单一巨型旗舰的�
 2. **平滑递进的四档思考层级（`low` → `xhigh`）：** Argon 与 Carbon 提供三档思考设置（`low`、`medium`、`high`），而较晚发布的 Hydrogen 与 Neon 新增了第四档 **`xhigh`**，让团队能按任务难度线性调节质量、延迟与开销，避免推理成本断崖式飙升。
 
 <figure class="fig">
-  <img src="/images/gemini-4/fig02-neon-aa-intelligence-index.webp" alt="Artificial Analysis Intelligence Index v5.0.1 分数与单任务美元成本折线图，对比 Gemini 4 Neon（Low、Med、High、Xhigh）、Gemini 4 Carbon、Claude Opus 5.5 与 GPT-6.2 Sol" width="1200" height="675" loading="lazy" />
+  <img src="/images/gemini-4/fig02-neon-aa-intelligence-index.avif" alt="Artificial Analysis Intelligence Index v5.0.1 分数与单任务美元成本折线图，对比 Gemini 4 Neon（Low、Med、High、Xhigh）、Gemini 4 Carbon、Claude Opus 5.5 与 GPT-6.2 Sol" width="1200" height="675" loading="lazy" />
   <figcaption><b>单任务成本帕累托前沿</b> — 在 AA Index v5.0.1 上，Gemini 4 Neon 随思考层级平滑攀升至 61 分（<code>xhigh</code>）；在默认 <code>high</code> 设置下单任务成本较 Carbon 低 32%，最高档设置仍较同级竞品节省 36% 以上成本。来源：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Google Blog, "Introducing Gemini 4 Neon"</a>（2026 年 11 月）。</figcaption>
 </figure>
 
@@ -110,7 +110,7 @@ Argon 为整个世代奠定架构基线，也在 Google 内部与科研界率先
 仅隔两周发布的 Carbon，通过大幅延伸测试期推理预算，主攻需要数日持续试错与深层验证的最艰难工程与网络安全任务。
 
 <figure class="fig">
-  <img src="/images/gemini-4/fig04-carbon-evals-table.webp" alt="Google DeepMind 官方基准表，对比 Gemini 4 Carbon 与 Gemini 4 Argon 以及 GPT-6 Astra、Claude Opus 5.5 与 Claude Fable 5.1 在综合能力、智能体编码、电脑操作、知识工作、多模态理解、长上下文、科学数学与网络安全的 17 项评测分数" width="1200" height="1010" loading="lazy" />
+  <img src="/images/gemini-4/fig04-carbon-evals-table.avif" alt="Google DeepMind 官方基准表，对比 Gemini 4 Carbon 与 Gemini 4 Argon 以及 GPT-6 Astra、Claude Opus 5.5 与 Claude Fable 5.1 在综合能力、智能体编码、电脑操作、知识工作、多模态理解、长上下文、科学数学与网络安全的 17 项评测分数" width="1200" height="1010" loading="lazy" />
   <figcaption><b>前沿模型基准总表</b> — Gemini 4 Carbon 与 Argon 对比同期前沿模型的 17 项评测结果（2026 年 10 月数据；网络安全项目为通过 Fairwind Program 解除安全护栏下测得）。来源：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/">Google Blog, "Gemini 4 Carbon: our next frontier model"</a>（2026 年 10 月）。</figcaption>
 </figure>
 
@@ -125,7 +125,7 @@ Argon 为整个世代奠定架构基线，也在 Google 内部与科研界率先
 对大多数日常开发者而言，Hydrogen 是最具实用价值的里程碑：它以全 1M 窗口单一费率 **\$1.50 / \$7.50**（且提供 AI Studio 免费层），将 Gemini 4 推理质量下放到高频执行层。
 
 <figure class="fig">
-  <img src="/images/gemini-4/fig03-hydrogen-score-vs-time.webp" alt="Artificial Analysis Intelligence Index 5.0.1 分数对比单任务耗时（分钟）折线图，比较 Gemini 4 Hydrogen（Low、Med、High、X High）与 Claude Sonnet 5.5 及 GPT-6.1 Terra" width="1200" height="675" loading="lazy" />
+  <img src="/images/gemini-4/fig03-hydrogen-score-vs-time.avif" alt="Artificial Analysis Intelligence Index 5.0.1 分数对比单任务耗时（分钟）折线图，比较 Gemini 4 Hydrogen（Low、Med、High、X High）与 Claude Sonnet 5.5 及 GPT-6.1 Terra" width="1200" height="675" loading="lazy" />
   <figcaption><b>速度与智力前沿对比</b> — 在 AA Index 5.0.1 上，Gemini 4 Hydrogen 于 <code>high</code> 仅约 6 分钟即达 51 分、于 <code>xhigh</code> 约 13 分钟达 54 分，以不到一半的挂钟时间追平 Claude Sonnet 5.5 的最高分。来源：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/">Google Blog, "Introducing Gemini 4 Hydrogen"</a>（2026 年 11 月）。</figcaption>
 </figure>
 

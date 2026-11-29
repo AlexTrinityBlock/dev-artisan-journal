@@ -97,7 +97,7 @@ Anthropic 的說法很直接：在 Claude Code 團隊，大多數程式碼由 Cl
 </section>
 
 <figure class="fig">
-  <img src="/images/claude-ship/claude-ship-loop.webp" alt="Anthropic 官方 Claude Ship 工作流程圖：Code Review 發布發現、PR Steward 推送修復，Claude Approvals 在拉取請求可以合併前套用團隊政策" width="1600" height="816" loading="lazy" />
+  <img src="/images/claude-ship/claude-ship-loop.avif" alt="Anthropic 官方 Claude Ship 工作流程圖：Code Review 發布發現、PR Steward 推送修復，Claude Approvals 在拉取請求可以合併前套用團隊政策" width="1600" height="816" loading="lazy" />
   <figcaption><b>官方圖示</b> — Anthropic 對 Claude Ship 循環的看法：Code Review 找問題、PR Steward 修問題，Claude Approvals 在拉取請求可以合併之前套用團隊政策。圖下方是 Anthropic 自己的提醒：Claude Ship 使用 AI，可能漏掉錯誤或安全問題。來源：<a href="https://claude.com/resources/articles/introducing-claude-ship">Anthropic,〈Introducing Claude Ship〉</a>（2026）</figcaption>
 </figure>
 

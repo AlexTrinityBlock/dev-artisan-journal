@@ -20,7 +20,7 @@ DuckDB 通常被归类为“跑在进程内的分析数据库”。这句话没�
 <p class="mfig-source-note"><span class="mfig-source-label">来源 // DUCKDB + ORACLE</span> <a href="https://duckdb.org/docs/2.0/">DuckDB 2.0 documentation</a> <em>与</em> <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/odbcu/database-gateway-odbc-introduction.html">Oracle Database Gateway for ODBC</a></p>
 
 <figure class="fig">
-  <img src="/images/duckdb-oracle/fig-oracle-gateway.webp" alt="Oracle Database Gateway for ODBC 官方架构图：客户端经 Oracle Net 连接到 Oracle 数据库，数据库再通过网关与 ODBC 驱动程序访问非 Oracle 系统。" width="548" height="444" loading="lazy" />
+  <img src="/images/duckdb-oracle/fig-oracle-gateway.avif" alt="Oracle Database Gateway for ODBC 官方架构图：客户端经 Oracle Net 连接到 Oracle 数据库，数据库再通过网关与 ODBC 驱动程序访问非 Oracle 系统。" width="548" height="444" loading="lazy" />
   <figcaption><b>官方图示</b> — Oracle Database Gateway for ODBC 文档 Figure 1-1。客户端经 Oracle Net 进入 Oracle 数据库；数据库把查询经异构服务与 Oracle Net 交给同一台机器上的 <code>dg4odbc</code> 网关，网关再经 ODBC 驱动管理器和驱动程序到达非 Oracle 系统。虚线框是 Oracle 标注的非 Oracle 组件。本文后段的手绘图就是把这幅图重新排版，并补上单一来源与事务限制。来源：<a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/odbcu/database-gateway-odbc-introduction.html">Oracle Database Gateway for ODBC — Introduction</a></figcaption>
 </figure>
 

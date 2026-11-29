@@ -16,7 +16,7 @@ cardImageAlt: "Tufte《The Visual Display of Quantitative Information》第 109 
 **Edward Tufte** 是耶鲁大学政治学、统计学与计算机科学荣誉退休教授，被公认为信息设计与数据可视化的奠基先驱。在其 1983 年的经典著作《The Visual Display of Quantitative Information》中，Tufte 提出了支配高密度图形沟通的核心理论指标：**数据墨水比（Data-Ink Ratio）**。
 
 <figure class="fig">
-  <img src="/images/data-ink-ratio/tufte-chartjunk-p109.webp" alt="Tufte 以月份与主动脉瓣反流严重程度绘制的 3D 金字塔图，在《The Visual Display of Quantitative Information》中被用作图表垃圾的范例。" width="863" height="485" loading="lazy" />
+  <img src="/images/data-ink-ratio/tufte-chartjunk-p109.avif" alt="Tufte 以月份与主动脉瓣反流严重程度绘制的 3D 金字塔图，在《The Visual Display of Quantitative Information》中被用作图表垃圾的范例。" width="863" height="485" loading="lazy" />
   <figcaption><b>官方原始图版</b> — Tufte 的图表垃圾示范：把一张小表格挤压成整排 3D 金字塔，增加墨水却没有增加数据。出自《The Visual Display of Quantitative Information》第 109 页。来源：<a href="https://www.edwardtufte.com/notebook/chartjunk/">Edward Tufte — Chartjunk</a></figcaption>
 </figure>
 

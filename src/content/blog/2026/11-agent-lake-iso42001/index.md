@@ -93,7 +93,7 @@ In November 2026, LangChain published two essays that are usually read separatel
 <p class="mfig-bridge">That distinction is the argument of this essay: what the lake stores, what an auditor can ask of it, and what still has to live outside it.</p>
 
 <figure class="fig">
-  <img src="/images/agent-lake/agent-lake-flow.webp" alt="LangChain official agent lake flow diagram: production agents send traces to the lake, compute finds high-signal traces and automates improvements, and improvements return to production" width="1600" height="743" loading="lazy" />
+  <img src="/images/agent-lake/agent-lake-flow.avif" alt="LangChain official agent lake flow diagram: production agents send traces to the lake, compute finds high-signal traces and automates improvements, and improvements return to production" width="1600" height="743" loading="lazy" />
   <figcaption><b>Official diagram</b> — LangChain's agent lake flow: production traces land in SmithDB, compute finds high-signal traces and turns recurring failures into improvements, and the loop returns to production. Source: <a href="https://www.langchain.com/blog/the-agent-lake">LangChain, "The Agent Lake"</a> (2026)</figcaption>
 </figure>
 

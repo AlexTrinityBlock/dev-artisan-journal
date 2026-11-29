@@ -113,7 +113,7 @@ The Model Context Protocol collapses that matrix. A host connects to a server, a
 <p class="mfig-bridge">Spring AI 2.1 is the current Java implementation. The rest of this article is what it provides, how the two annotation routes differ, and where the boundary should sit.</p>
 
 <figure class="fig">
-  <img src="/images/spring-ai-mcp/java-mcp-server-architecture.webp" alt="Spring AI Java MCP server architecture: SSE clients share one server process and web container, while each stdio client launches its own Java MCP server and backend in a single process." width="1600" height="1179" loading="lazy" />
+  <img src="/images/spring-ai-mcp/java-mcp-server-architecture.avif" alt="Spring AI Java MCP server architecture: SSE clients share one server process and web container, while each stdio client launches its own Java MCP server and backend in a single process." width="1600" height="1179" loading="lazy" />
   <figcaption><b>Official diagram</b> — Spring AI's Java MCP server architecture. Left: HTTP/SSE clients share one server process and web container. Right: each stdio client launches its own Java MCP server and backend in a single process. The transport fixes the process and trust boundary, not just the wire format; Spring AI 2.1 defaults the server to Streamable HTTP. Source: <a href="https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html">Spring AI — MCP overview</a></figcaption>
 </figure>
 

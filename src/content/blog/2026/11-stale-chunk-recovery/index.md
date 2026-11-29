@@ -107,7 +107,7 @@ cardImageAlt: "Diagram of the stale-tab recovery flow: old tab, lazy import, 404
 <p class="stale-lead-bridge">The rest of this article is the machinery behind that sentence: what the build writes, what the tab remembers, where the error surfaces, and why the reload needs a leash.</p>
 
 <figure class="fig">
-  <img src="/images/stale-chunk-recovery/lead.webp" alt="Diagram of the stale-tab recovery flow: old tab, lazy import, 404, reload once, fresh document" width="720" height="405" loading="lazy" />
+  <img src="/images/stale-chunk-recovery/lead.avif" alt="Diagram of the stale-tab recovery flow: old tab, lazy import, 404, reload once, fresh document" width="720" height="405" loading="lazy" />
   <figcaption>Editorial diagram — the stale-tab recovery flow: old tab, lazy import, 404, reload once, fresh document.</figcaption>
 </figure>
 

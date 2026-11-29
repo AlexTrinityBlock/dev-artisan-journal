@@ -76,7 +76,7 @@ GPT-6 to 6.2 全线主流模型共用同一套为“多小时智能体循环”�
 在实际日常使用中，最显著的体感变化是**协作克制力**。前代推理智能体遇到需求留白时常闷头猜测十几分钟，而 GPT-6 Astra 会区分常规细节与关键分岔，在 20 秒内先抛出一个高杠杆澄清问题；在 Codex 里甚至能异步提问，同时继续推进不依赖回复的工作。
 
 <figure class="fig">
-  <img src="/images/gpt-6/fig01-astra-collaboration.webp" alt="深色模式并列对照图：左侧 GPT-5.6 Sol Extra High 花费 13 分 15 秒直接产出泛用作品集网站，右侧 GPT-6 Astra Extra High 在 20 秒时停下来提问用户准备转往哪个领域或职位，并提供 Skip 与 Send 按钮。" width="1200" height="563" loading="lazy" />
+  <img src="/images/gpt-6/fig01-astra-collaboration.avif" alt="深色模式并列对照图：左侧 GPT-5.6 Sol Extra High 花费 13 分 15 秒直接产出泛用作品集网站，右侧 GPT-6 Astra Extra High 在 20 秒时停下来提问用户准备转往哪个领域或职位，并提供 Skip 与 Send 按钮。" width="1200" height="563" loading="lazy" />
   <figcaption><b>官方实测图</b> — 针对“我正准备转行，请用我的 LinkedIn 背景做一个个人网站”的提示词，GPT-5.6 Sol（Extra High）耗时 13 分 15 秒直接交付泛用版“下一篇章”作品集；GPT-6 Astra（Extra High）则在 20 秒时先抛出唯一关键提问，避免做无用功。来源：<a href="https://openai.com/index/gpt-6-astra/">OpenAI — GPT-6 Astra: A new generation of intelligence</a></figcaption>
 </figure>
 
@@ -89,7 +89,7 @@ GPT-6 to 6.2 全线主流模型共用同一套为“多小时智能体循环”�
 Astra 发布三周后，战场迅速转向**规模化部署经济学**。OpenAI 披露其内部编码智能体用量正呈指数增长——按 API 定价换算，中位数研究员每日 token 消耗已超过 **600 美元**，第 90 百分位研究员更达到每日 **7,000 美元**。要让团队放胆把长任务交给智能体，中阶与轻量分级必须扛下绝大多数流量。
 
 <figure class="fig">
-  <img src="/images/gpt-6/fig02-sol-luna-tiering.webp" alt="OpenAI GPT-6 Sol 与 Luna 官方发布视觉：深色星空背景上，左上角为灿烂金色太阳（Sol），右下角为银白弦月（Luna），中央呈现白色 GPT-6 Sol and Luna 标题。" width="1200" height="675" loading="lazy" />
+  <img src="/images/gpt-6/fig02-sol-luna-tiering.avif" alt="OpenAI GPT-6 Sol 与 Luna 官方发布视觉：深色星空背景上，左上角为灿烂金色太阳（Sol），右下角为银白弦月（Luna），中央呈现白色 GPT-6 Sol and Luna 标题。" width="1200" height="675" loading="lazy" />
   <figcaption><b>官方主视觉</b> — GPT-6 Sol 与 GPT-6 Luna 发布视觉，象征 OpenAI 正式把旗舰技术蒸馏到多层级星体定价梯队，API 单价较 GPT-5.6 促销价直接腰斩 50%。来源：<a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/">OpenAI — Introducing GPT-6 Sol and Luna</a></figcaption>
 </figure>
 
@@ -144,7 +144,7 @@ Astra 发布三周后，战场迅速转向**规模化部署经济学**。OpenAI 
 2. **交付物摆脱“AI 味”，深入行业标准与 3D/CAD 工程：** 在要求全数达标且零实质幻觉的 **Harvey LAB-AA v1.1** 法律评测中，6.2 Astra 以六分之一成本拿下 Fable 5.2 两倍以上的通过率（**15.0% 对比 7.2%**）；在 **AA-AnalystAgent** 五次独立执行全对率达 **62.5%**；在 **AA-3D** 盲测以 **1,318 Elo** 夺冠（Fable 5.2 为 1,271、6.2 Sol 为 1,259）。在机械设计领域，6.2 Astra 已能逐件建模 CAD 结构、编写 Python 物理求解器并通过 Blender 输出应力动画。
 
 <figure class="fig">
-  <img src="/images/gpt-6/fig03-gpt-6-2-inline-six-cad.webp" alt="GPT-6.2 Astra 构建的 3.0 升 86×86 mm 直列六缸发动机 8,000 RPM 红线 180 倍慢动作模拟图：左侧呈现气缸燃气温度（K，350 至 2,800 以上色阶），右侧呈现活塞、连杆与曲轴的 von Mises 机械应力（MPa，0 至 500 色阶）。" width="1200" height="600" loading="lazy" />
+  <img src="/images/gpt-6/fig03-gpt-6-2-inline-six-cad.avif" alt="GPT-6.2 Astra 构建的 3.0 升 86×86 mm 直列六缸发动机 8,000 RPM 红线 180 倍慢动作模拟图：左侧呈现气缸燃气温度（K，350 至 2,800 以上色阶），右侧呈现活塞、连杆与曲轴的 von Mises 机械应力（MPa，0 至 500 色阶）。" width="1200" height="600" loading="lazy" />
   <figcaption><b>官方工程实例</b> — GPT-6.2 Astra 针对 3.0 升直列六缸发动机在 8,000 RPM 红线转速（180 倍慢动作）下完成的逐件 CAD 建模与物理模拟：左侧为燃气温度（K），右侧为 von Mises 机械应力（MPa）。配合 BenchCAD 2.1 Core 跃升至 82.5%，展现 GPT-6.2 在精密工程与视觉验证上的成熟度。来源：<a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">OpenAI — Introducing GPT-6.2 Astra and Sol</a></figcaption>
 </figure>
 
@@ -157,7 +157,7 @@ Astra 发布三周后，战场迅速转向**规模化部署经济学**。OpenAI 
 由于 GPT-6 Astra、6.1 Terra 与 6.2 系列皆已触及网络安全 **Critical** 等级，公开版本必须对漏洞利用（exploit）生成采取严格拒答，这虽降低滥用风险，却也让合法红队与防御研究人员束手缚脚。2026 年 11 月 5 日，OpenAI 发布专为授权安全攻防打造的 [GPT-6 Cyber](https://openai.com/index/introducing-gpt-6-cyber/)，通过 **Daybreak Red** 通道采用严格审查发放。
 
 <figure class="fig">
-  <img src="/images/gpt-6/fig04-gpt-6-cyber.webp" alt="OpenAI GPT-6 Cyber 官方主视觉：黑暗行星地平线升起暖琥珀色光弧，上方漂浮代码括号、运算符与二进制符号，下方居中为白色 GPT-6 Cyber 字标。" width="1200" height="675" loading="lazy" />
+  <img src="/images/gpt-6/fig04-gpt-6-cyber.avif" alt="OpenAI GPT-6 Cyber 官方主视觉：黑暗行星地平线升起暖琥珀色光弧，上方漂浮代码括号、运算符与二进制符号，下方居中为白色 GPT-6 Cyber 字标。" width="1200" height="675" loading="lazy" />
   <figcaption><b>官方主视觉</b> — GPT-6 Cyber 发布视觉。此专精模型不对大众公开，仅通过 Daybreak Red 提供给通过身份验证与网络白名单管控的授权安全团队。来源：<a href="https://openai.com/index/introducing-gpt-6-cyber/">OpenAI — GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents</a></figcaption>
 </figure>
 

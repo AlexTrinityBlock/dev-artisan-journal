@@ -97,7 +97,7 @@ Most descriptions of the PR loop collapse three different acts into one person: 
 </section>
 
 <figure class="fig">
-  <img src="/images/claude-ship/claude-ship-loop.webp" alt="Anthropic's official Claude Ship workflow diagram: Code Review posts findings, PR Steward pushes fixes, and Claude Approvals applies team policy before a pull request is ready to merge" width="1600" height="816" loading="lazy" />
+  <img src="/images/claude-ship/claude-ship-loop.avif" alt="Anthropic's official Claude Ship workflow diagram: Code Review posts findings, PR Steward pushes fixes, and Claude Approvals applies team policy before a pull request is ready to merge" width="1600" height="816" loading="lazy" />
   <figcaption><b>Official figure</b> — Anthropic's view of the Claude Ship loop: Code Review finds, PR Steward fixes, and Claude Approvals applies team policy before a pull request is ready to merge. The footer is Anthropic's own warning that Claude Ship uses AI and may miss bugs or security issues. Source: <a href="https://claude.com/resources/articles/introducing-claude-ship">Anthropic, "Introducing Claude Ship"</a> (2026)</figcaption>
 </figure>
 

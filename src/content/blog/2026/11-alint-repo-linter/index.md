@@ -99,7 +99,7 @@ cardImageAlt: "Official alint containers diagram: CLI, LSP server, and dev tooli
 </section>
 
 <figure class="fig">
-  <img src="/images/alint-repo-linter/alint-execution-pipeline.webp" alt="Official alint execution pipeline diagram: a sequence across Developer, alint, alint-dsl, alint-core, alint-rules, and alint-output, numbered from 1 (alint check) through 10 (report and exit code)." width="1600" height="810" loading="lazy" />
+  <img src="/images/alint-repo-linter/alint-execution-pipeline.avif" alt="Official alint execution pipeline diagram: a sequence across Developer, alint, alint-dsl, alint-core, alint-rules, and alint-output, numbered from 1 (alint check) through 10 (report and exit code)." width="1600" height="810" loading="lazy" />
   <figcaption><b>Official diagram</b> — The <code>alint check</code> execution pipeline, from config load and the <code>extends:</code> trust boundary through the single walk, dispatch, aggregation, and output. Source: <a href="https://alint.org/docs/about/architecture-diagrams/">alint docs — Architecture diagrams</a></figcaption>
 </figure>
 

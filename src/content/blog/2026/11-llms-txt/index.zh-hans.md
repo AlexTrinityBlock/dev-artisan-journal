@@ -18,7 +18,7 @@ llms.txt 是一个放在 `/llms.txt` 的 Markdown 文件——也可以放在 `/
 这个提案由 Jeremy Howard 提出，2024 年 9 月首次发表。2026 年 8 月更新的第二版，反映了两年来采用的情况。规格首页是 [llmstxt.org](https://llmstxt.org/)。
 
 <figure class="fig">
-  <img src="/images/llms-txt/llms-txt-format.webp" alt="llms.txt 示例格式示意图：一个 H1 标题、blockquote 说明、可选细节、H2 章节与带说明的链接列表" width="1108" height="718" loading="lazy" />
+  <img src="/images/llms-txt/llms-txt-format.avif" alt="llms.txt 示例格式示意图：一个 H1 标题、blockquote 说明、可选细节、H2 章节与带说明的链接列表" width="1108" height="718" loading="lazy" />
   <figcaption><b>官方图示</b> — llmstxt.org 的示例格式：一个 H1、blockquote 摘要、可选细节、H2 章节，以及带简短说明的链接列表。来源：<a href="https://llmstxt.org/">llmstxt.org</a></figcaption>
 </figure>
 

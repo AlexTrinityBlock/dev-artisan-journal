@@ -52,12 +52,15 @@ const mapLabel = data.dispatch.mapLabel;
         
         <div class="profile-avatar-block">
           <div class="avatar-frame">
-            <img
-              class="avatar-large"
-              src={`${baseUrl}/images/avatar/avatar.jpg`}
-              alt="Alex.Hsiao (Wei-Chun Hsiao) — FullStack & GenAI Systems Architect"
-              loading="lazy"
-            />
+            <picture>
+              <source srcset={`${baseUrl}/images/avatar/avatar.avif`} type="image/avif" />
+              <img
+                class="avatar-large"
+                src={`${baseUrl}/images/avatar/avatar.jpg`}
+                alt="Alex.Hsiao (Wei-Chun Hsiao) — FullStack & GenAI Systems Architect"
+                loading="lazy"
+              />
+            </picture>
           </div>
           <div class="status-indicator-badge">
             <span class="chamfer-inner">

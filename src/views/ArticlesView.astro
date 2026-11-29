@@ -106,7 +106,10 @@ const topTags = Object.entries(tagCounts)
               <span class="card-tag">{t.articles.authorTag}</span>
             </div>
             <div class="author-mini-head">
-              <img class="author-avatar-sq" src={`${baseUrl}/images/avatar/avatar.jpg`} alt="Alex.Hsiao avatar" loading="lazy" />
+              <picture>
+                <source srcset={`${baseUrl}/images/avatar/avatar.avif`} type="image/avif" />
+                <img class="author-avatar-sq" src={`${baseUrl}/images/avatar/avatar.jpg`} alt="Alex.Hsiao avatar" loading="lazy" />
+              </picture>
               <div>
                 <h3 class="author-title-text">Alex.Hsiao</h3>
                 <p class="author-sub-text">{t.articles.authorRole}</p>

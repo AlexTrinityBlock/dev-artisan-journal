@@ -139,7 +139,7 @@ cardImageAlt: "Anthropic 官方 Claude 星芒标志与衬线字标（暖象牙�
 ## 2. Claude Opus 5.5：把前沿级判断压进 60% 预算
 
 <figure class="fig">
-  <img src="/images/claude-5-5/fig01-opus-5-5-launch.webp" alt="Anthropic 官方 Claude Opus 5.5 发布主视觉，中央呈现轨道视角下泛起琥珀与蔚蓝微光的地球地平线，两侧拼贴黄色手绘草图纸与红陶肌理" width="1200" height="630" loading="lazy" />
+  <img src="/images/claude-5-5/fig01-opus-5-5-launch.avif" alt="Anthropic 官方 Claude Opus 5.5 发布主视觉，中央呈现轨道视角下泛起琥珀与蔚蓝微光的地球地平线，两侧拼贴黄色手绘草图纸与红陶肌理" width="1200" height="630" loading="lazy" />
   <figcaption><b>官方视觉</b> — Anthropic Claude Opus 5.5 发布主视觉（2026 年 9 月 22 日）。来源：<a href="https://www.anthropic.com/claude-opus-5-5">Anthropic, "Introducing Claude Opus 5.5"</a>。</figcaption>
 </figure>
 
@@ -158,7 +158,7 @@ Opus 5.5 是 5.5 世代的定锚之作，也是 Anthropic CEO Dario Amodei 呼�
 ## 3. Claude Sonnet 5.5：在 Terminal-Bench 反超 Opus 的日常主力
 
 <figure class="fig">
-  <img src="/images/claude-5-5/fig02-sonnet-5-5-launch.webp" alt="Anthropic 官方 Claude Sonnet 5.5 发布主视觉，透过航天器穹顶观景窗俯瞰深空背景下的蔚蓝地球弧线" width="1200" height="630" loading="lazy" />
+  <img src="/images/claude-5-5/fig02-sonnet-5-5-launch.avif" alt="Anthropic 官方 Claude Sonnet 5.5 发布主视觉，透过航天器穹顶观景窗俯瞰深空背景下的蔚蓝地球弧线" width="1200" height="630" loading="lazy" />
   <figcaption><b>官方视觉</b> — Anthropic Claude Sonnet 5.5 发布主视觉（2026 年 9 月 28 日）。来源：<a href="https://www.anthropic.com/claude-sonnet-5-5">Anthropic, "Introducing Claude Sonnet 5.5"</a>。</figcaption>
 </figure>
 
@@ -173,7 +173,7 @@ Opus 5.5 推出六天后登场的 **Claude Sonnet 5.5** 维持与 Sonnet 5 相�
 企业端反馈同样直观：Base44 在 118 次真实应用构建中，Sonnet 5.5 以平均 **3.6 次迭代**追平 Opus 5 的质量（Opus 5 需 7.7 次），工具调用失败率全场最低；Balyasny Asset Management 在 2,441 题金融任务中，Sonnet 5.5 分数超越 Sonnet 5 且平均每题 token 用量从 **497K 锐减至 121K**（降幅逾 4 倍）。
 
 <figure class="fig">
-  <img src="/images/claude-5-5/fig03-sonnet-5-5-dunes-demo.webp" alt="Anthropic 官方展示 Claude Sonnet 5.5 以单一 HTML 文件生成的风塑沙丘线稿动态视觉与红陶色太阳，输出 2,720 tokens 并于 7.6 秒完成运行" width="1200" height="750" loading="lazy" />
+  <img src="/images/claude-5-5/fig03-sonnet-5-5-dunes-demo.avif" alt="Anthropic 官方展示 Claude Sonnet 5.5 以单一 HTML 文件生成的风塑沙丘线稿动态视觉与红陶色太阳，输出 2,720 tokens 并于 7.6 秒完成运行" width="1200" height="750" loading="lazy" />
   <figcaption><b>官方实测示例</b> — Claude Sonnet 5.5 按提示“Wind shaping sand dunes in one HTML file”生成的单文件 HTML 成果（输出 <code>2,720</code> tokens，耗时 <code>7.6 s</code> 即开始运行，同一时间 Sonnet 5 仍在输出 <code>2,966</code> tokens 的代码）。来源：<a href="https://www.anthropic.com/claude-sonnet-5-5">Anthropic, "Introducing Claude Sonnet 5.5"</a>。</figcaption>
 </figure>
 
@@ -186,7 +186,7 @@ Opus 5.5 推出六天后登场的 **Claude Sonnet 5.5** 维持与 Sonnet 5 相�
 ## 4. Claude Haiku 5.5：亚美元级高速副手与三个隐藏计费陷阱
 
 <figure class="fig">
-  <img src="/images/claude-5-5/fig04-haiku-5-5-launch.webp" alt="Anthropic 官方 Claude Haiku 5.5 发布主视觉，米白纸纹底色上以细弧线串联赭黄、红线桁架与钴蓝三块几何拼贴并居中标示 Claude Haiku 5.5" width="1200" height="630" loading="lazy" />
+  <img src="/images/claude-5-5/fig04-haiku-5-5-launch.avif" alt="Anthropic 官方 Claude Haiku 5.5 发布主视觉，米白纸纹底色上以细弧线串联赭黄、红线桁架与钴蓝三块几何拼贴并居中标示 Claude Haiku 5.5" width="1200" height="630" loading="lazy" />
   <figcaption><b>官方视觉</b> — Anthropic Claude Haiku 5.5 发布主视觉（2026 年 10 月 7 日）。来源：<a href="https://www.anthropic.com/claude-haiku-5-5">Anthropic, "Introducing Claude Haiku 5.5"</a>。</figcaption>
 </figure>
 

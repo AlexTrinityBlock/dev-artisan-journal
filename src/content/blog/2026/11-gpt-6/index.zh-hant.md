@@ -76,7 +76,7 @@ GPT-6 to 6.2 全線主流模型共用同一套為「多小時代理迴圈」而�
 在實際日常使用中，最顯著的體感變化是**協作克制力**。前代推理代理遇到需求留白時常悶頭猜測十幾分鐘，而 GPT-6 Astra 會區分常規細節與關鍵分岔，在 20 秒內先丟出一個高槓桿澄清問題；在 Codex 裡甚至能非同步提問，同時繼續推進不依賴回覆的工作。
 
 <figure class="fig">
-  <img src="/images/gpt-6/fig01-astra-collaboration.webp" alt="深色模式並列對照圖：左側 GPT-5.6 Sol Extra High 花費 13 分 15 秒直接產出泛用作品集網站，右側 GPT-6 Astra Extra High 在 20 秒時停下來提問使用者準備轉往哪個領域或職位，並提供 Skip 與 Send 按鈕。" width="1200" height="563" loading="lazy" />
+  <img src="/images/gpt-6/fig01-astra-collaboration.avif" alt="深色模式並列對照圖：左側 GPT-5.6 Sol Extra High 花費 13 分 15 秒直接產出泛用作品集網站，右側 GPT-6 Astra Extra High 在 20 秒時停下來提問使用者準備轉往哪個領域或職位，並提供 Skip 與 Send 按鈕。" width="1200" height="563" loading="lazy" />
   <figcaption><b>官方實測圖</b> — 針對「我正準備轉職，請用我的 LinkedIn 背景做一個個人網站」的提示詞，GPT-5.6 Sol（Extra High）耗時 13 分 15 秒直接交付泛用版「下一篇章」作品集；GPT-6 Astra（Extra High）則在 20 秒時先拋出唯一關鍵提問，避免做白工。來源：<a href="https://openai.com/index/gpt-6-astra/">OpenAI — GPT-6 Astra: A new generation of intelligence</a></figcaption>
 </figure>
 
@@ -89,7 +89,7 @@ GPT-6 to 6.2 全線主流模型共用同一套為「多小時代理迴圈」而�
 Astra 發布三週後，戰場迅速轉向**規模化部署經濟學**。OpenAI 披露其內部程式代理用量正呈指數成長——按 API 定價換算，中位數研究員每日 token 消耗已超過 **600 美元**，第 90 百分位研究員更高達每日 **7,000 美元**。要讓團隊放膽把長任務交給代理，中階與輕量分級必須扛下絕大多數流量。
 
 <figure class="fig">
-  <img src="/images/gpt-6/fig02-sol-luna-tiering.webp" alt="OpenAI GPT-6 Sol 與 Luna 官方發布視覺：深色星空背景上，左上角為燦爛金色太陽（Sol），右下角為銀白弦月（Luna），中央呈現白色 GPT-6 Sol and Luna 標題。" width="1200" height="675" loading="lazy" />
+  <img src="/images/gpt-6/fig02-sol-luna-tiering.avif" alt="OpenAI GPT-6 Sol 與 Luna 官方發布視覺：深色星空背景上，左上角為燦爛金色太陽（Sol），右下角為銀白弦月（Luna），中央呈現白色 GPT-6 Sol and Luna 標題。" width="1200" height="675" loading="lazy" />
   <figcaption><b>官方主視覺</b> — GPT-6 Sol 與 GPT-6 Luna 發布視覺，象徵 OpenAI 正式把旗艦技術蒸餾到多層級星體定價梯隊，API 單價較 GPT-5.6 促銷價直接腰斬 50%。來源：<a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/">OpenAI — Introducing GPT-6 Sol and Luna</a></figcaption>
 </figure>
 
@@ -144,7 +144,7 @@ Astra 發布三週後，戰場迅速轉向**規模化部署經濟學**。OpenAI 
 2. **交付物擺脫「AI 味」，深入產業標準與 3D/CAD 工程：** 在要求全數達標且零實質幻覺的 **Harvey LAB-AA v1.1** 法律評測中，6.2 Astra 以六分之一成本拿下 Fable 5.2 兩倍以上的通過率（**15.0% 對比 7.2%**）；在 **AA-AnalystAgent** 五次獨立執行全對率達 **62.5%**；在 **AA-3D** 盲測以 **1,318 Elo** 奪冠（Fable 5.2 為 1,271、6.2 Sol 為 1,259）。在機械設計領域，6.2 Astra 已能逐件建模 CAD 結構、撰寫 Python 物理求解器並透過 Blender 輸出應力動畫。
 
 <figure class="fig">
-  <img src="/images/gpt-6/fig03-gpt-6-2-inline-six-cad.webp" alt="GPT-6.2 Astra 建構的 3.0 升 86×86 mm 直列六缸引擎 8,000 RPM 紅線 180 倍慢動作模擬圖：左側呈現氣缸燃氣溫度（K，350 至 2,800 以上色階），右側呈現活塞、連桿與曲軸的 von Mises 機械應力（MPa，0 至 500 色階）。" width="1200" height="600" loading="lazy" />
+  <img src="/images/gpt-6/fig03-gpt-6-2-inline-six-cad.avif" alt="GPT-6.2 Astra 建構的 3.0 升 86×86 mm 直列六缸引擎 8,000 RPM 紅線 180 倍慢動作模擬圖：左側呈現氣缸燃氣溫度（K，350 至 2,800 以上色階），右側呈現活塞、連桿與曲軸的 von Mises 機械應力（MPa，0 至 500 色階）。" width="1200" height="600" loading="lazy" />
   <figcaption><b>官方工程實例</b> — GPT-6.2 Astra 針對 3.0 升直列六缸引擎在 8,000 RPM 紅線轉速（180 倍慢動作）下完成的逐件 CAD 建模與物理模擬：左側為燃氣溫度（K），右側為 von Mises 機械應力（MPa）。配合 BenchCAD 2.1 Core 躍升至 82.5%，展現 GPT-6.2 在精密工程與視覺驗證上的成熟度。來源：<a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">OpenAI — Introducing GPT-6.2 Astra and Sol</a></figcaption>
 </figure>
 
@@ -157,7 +157,7 @@ Astra 發布三週後，戰場迅速轉向**規模化部署經濟學**。OpenAI 
 由於 GPT-6 Astra、6.1 Terra 與 6.2 系列皆已觸及網路安全 **Critical** 等級，公開版本必須對漏洞利用（exploit）生成採取嚴格拒答，這雖降低濫用風險，卻也讓合法紅隊與防禦研究人員束手縛腳。2026 年 11 月 5 日，OpenAI 發布專為授權資安攻防打造的 [GPT-6 Cyber](https://openai.com/index/introducing-gpt-6-cyber/)，透過 **Daybreak Red** 通道採嚴格審查發放。
 
 <figure class="fig">
-  <img src="/images/gpt-6/fig04-gpt-6-cyber.webp" alt="OpenAI GPT-6 Cyber 官方主視覺：黑暗行星地平線升起暖琥珀色光弧，上方飄浮程式碼括號、運算子與二進位符號，下方置中為白色 GPT-6 Cyber 字標。" width="1200" height="675" loading="lazy" />
+  <img src="/images/gpt-6/fig04-gpt-6-cyber.avif" alt="OpenAI GPT-6 Cyber 官方主視覺：黑暗行星地平線升起暖琥珀色光弧，上方飄浮程式碼括號、運算子與二進位符號，下方置中為白色 GPT-6 Cyber 字標。" width="1200" height="675" loading="lazy" />
   <figcaption><b>官方主視覺</b> — GPT-6 Cyber 發布視覺。此專精模型不對大眾公開，僅透過 Daybreak Red 提供給通過身份驗證與網路白名單控管的授權資安團隊。來源：<a href="https://openai.com/index/introducing-gpt-6-cyber/">OpenAI — GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents</a></figcaption>
 </figure>
 

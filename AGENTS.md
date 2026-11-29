@@ -23,19 +23,37 @@ Manage the background server with `bun x astro dev stop`, `bun x astro dev statu
 
 Deployment is automatic. Pushing to `master` triggers the `Deploy to GitHub Pages` workflow (`.github/workflows/deploy.yml`), which builds the site with Bun and publishes `dist/` to GitHub Pages. Do not run a separate deploy command; wait for the workflow to finish and verify the live URLs.
 
+## Delegation & SubAgents
+
+Adopt a **SubAgent-first** workflow for non-trivial engineering and editorial work:
+
+- **Delegate execution to SubAgents:** Prefer dispatching SubAgents for writing or rewriting articles across editions, editing multi-file content or code, building interactive HTML/CSS/JS demos or SVG diagrams, and running batch image conversions.
+- **Keep the coordinator focused:** Reserve the main coordinator conversation for planning, strict file partitioning (so parallel SubAgents never edit the same file), visual and build verification (`bun run build`, `read_file` visual checks), and final git commit/deploy.
+- **Direct work only for trivial actions:** Only perform trivial one-line lookups, `git push`, or quick live HTTP 200 checks directly in the coordinator.
+
 ## Content & Localization
 
 Every article has three editions: `index.md` (English), `index.zh-hant.md` (Traditional Chinese), and `index.zh-hans.md` (Simplified Chinese). Any content change — title, description, body, figures, tags, or read time — must be applied to all three editions in the same commit. Do not ship a change to only one language.
 
 Localized UI and CV strings follow the same rule: when changing `src/data/cv.ts` or `src/i18n`, update every locale in the same change.
 
+## Rich Interactive Tutorials (圖文 HTML/CSS/JS 並茂)
+
+Technical tutorials and deep-dive guides should be richly illustrated and interactive whenever concepts benefit from visual explanation or hands-on exploration:
+
+- **Combine four layers of explanation:** Pair clear step-by-step prose with authentic imagery, crisp monochrome editorial SVG diagrams, and interactive HTML/CSS/vanilla-JS demos (`public/js/<topic>-demo.js` + scoped styles in `src/styles/mfig.css`).
+- **Visually verify every SVG diagram:** Rasterize custom SVG diagrams with `sharp` and inspect the rendered output via `read_file` to confirm zero overlapping boxes, arrows, or text labels before shipping.
+- **CommonMark raw-HTML rule:** Never leave blank lines inside raw HTML blocks (`<section>`, `<div>`, `<figure>`, `<svg>`); a blank line terminates the HTML block in CommonMark and turns indented HTML into escaped `<pre><code>` blocks.
+- **PostLayout CSS specificity:** Scope demo and figure styles under `.post-container .prose-inner .<prefix>-*` in `src/styles/mfig.css` so `PostLayout.astro` prose rules do not override interactive demo typography, spacing, or button states.
+
 ## Images & Visual Evidence
 
 Whenever an article covers a model, product, paper, tool, or architecture, **make every effort to include authentic, non-duplicate official images or figures** (launch visuals, benchmark charts, architecture diagrams, or system-card graphics) with accurate captions and source attributions.
 
 - **No duplicate images on the same page:** Do not repeat the exact same image in multiple places inside a single article; keep `cardImage` (`cover.webp`) and inline `<figure>` assets distinct unless an article explicitly reuses a single hero figure once.
-- **Compress every image to lightweight WebP:** Always resize and compress downloaded or generated raster images to `.webp` before committing so the repository and pages stay fast. Follow the Bun + `sharp` compression workflow documented in `.agents/skills/dev-guide/SKILL.md`.
-- **Store inline assets under `public/images/<topic>/`** (shared across all three language editions) and place the 16:9 card thumbnail at `src/content/blog/<year>/<MM>-<topic>/cover.webp`.
+- **AVIF-first for inline web images:** Always convert and compress downloaded or generated inline raster images to **lightweight `.avif`** (`sharp().avif({ quality: 58–62, effort: 6 })`) under `public/images/<topic>/` (shared across all three language editions) before committing so pages load as fast as possible. Follow the Bun + `sharp` workflow in `.agents/skills/dev-guide/SKILL.md`.
+- **Article card thumbnails (`cover.webp`) & `<Picture>` delivery:** Place the 16:9 card thumbnail at `src/content/blog/<year>/<MM>-<topic>/cover.webp` (lightweight WebP source, also compatible with social `og:image` crawlers), and let `src/components/ArticleCard.astro`'s `<Picture formats={['avif', 'webp']} />` automatically serve AVIF with WebP fallback on the web.
+- **Format exceptions:** Keep vector icons and diagrams as `.svg`, keep social `og:image` / default avatar fallbacks in widely supported `.jpg`/`.png`/`.webp`, and keep intentional format-benchmark fixtures (such as `public/images/png-webp-avif/`) in their respective formats.
 
 ## Sources & Primary Links
 

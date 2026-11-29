@@ -17,7 +17,7 @@ cardImageAlt: "Official Google Cloud Professional Cloud Architect certification 
 My Google Cloud Platform certification just expired, so I started my renewal course — and I was so surprised to discover how much **AI and LLM-related content** it now contains. It honestly got me excited about what's coming next in cloud architecture.
 
 <figure class="fig">
-  <img src="/images/renew-gcp-pca/professional-cloud-architect-badge.webp" alt="Official circular Google Cloud Professional Cloud Architect certification badge with the Google Cloud logo and the text Cloud Architect and Google Cloud Certified – Professional." width="1040" height="1040" style="max-width: 360px;" loading="lazy" />
+  <img src="/images/renew-gcp-pca/professional-cloud-architect-badge.avif" alt="Official circular Google Cloud Professional Cloud Architect certification badge with the Google Cloud logo and the text Cloud Architect and Google Cloud Certified – Professional." width="1040" height="1040" style="max-width: 360px;" loading="lazy" />
   <figcaption><b>Official badge</b> — The Professional Cloud Architect certification badge issued through Credly. Source: <a href="https://www.credly.com/org/google-cloud/badge/professional-cloud-architect-certification">Credly — Professional Cloud Architect Certification</a></figcaption>
 </figure>
 

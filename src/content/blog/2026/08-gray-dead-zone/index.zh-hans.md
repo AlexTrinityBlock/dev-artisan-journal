@@ -16,7 +16,7 @@ cardImageAlt: "CSS-Tricks 图解：左侧渐变直接穿过色轮的灰色中心
 **Erik D. Kennedy** 注意到颜色渐变的一个古怪现象：当两个颜色之间的直线穿过色轮的*零饱和中心*时，渐变的中点会悄悄死掉、变成**灰色**。Chris Coyier 在 [CSS-Tricks 上把这个现象记录为渐变的「Gray Dead Zone」](https://css-tricks.com/the-gray-dead-zone-of-gradients/)——一个真实、可复现的陷阱，只要你开始在互补色相之间插值（例如红与青），它就会出现。相比之下，红与蓝会绕行经过紫色，因此保持鲜艳。
 
 <figure class="fig">
-  <img src="/images/gray-dead-zone/css-tricks-gray-dead-zone.webp" alt="CSS-Tricks 的并排图解：左侧渐变笔直穿过色轮中心而变成灰色，右侧渐变绕过中心并保持饱和。" width="1200" height="600" loading="lazy" />
+  <img src="/images/gray-dead-zone/css-tricks-gray-dead-zone.avif" alt="CSS-Tricks 的并排图解：左侧渐变笔直穿过色轮中心而变成灰色，右侧渐变绕过中心并保持饱和。" width="1200" height="600" loading="lazy" />
   <figcaption><b>官方图解</b> — 直接穿过零饱和中心的弦（左，✕）会在渐变中点产生灰色；绕过中心（右，✓）则能保持色彩。来源：<a href="https://css-tricks.com/the-gray-dead-zone-of-gradients/">CSS-Tricks — The Gray Dead Zone of Gradients</a></figcaption>
 </figure>
 

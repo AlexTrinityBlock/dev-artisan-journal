@@ -22,7 +22,7 @@ That receipt is the whole idea. Fernet does not just hide bytes; it makes every 
 This is a tour of the format at the byte level — where each guarantee comes from, where the design stops, and why the Python API is only two methods long.
 
 <figure class="fig">
-  <img src="/images/fernet/nist-cbc-fig2.webp" alt="NIST CBC mode diagram: each plaintext block is XORed with the IV or the previous ciphertext block before encryption, and decryption reverses the chain." width="1407" height="1270" loading="lazy" />
+  <img src="/images/fernet/nist-cbc-fig2.avif" alt="NIST CBC mode diagram: each plaintext block is XORed with the IV or the previous ciphertext block before encryption, and decryption reverses the chain." width="1407" height="1270" loading="lazy" />
   <figcaption><b>Official figure</b> — NIST SP 800-38A, Figure 2. In CBC encryption each plaintext block is XORed with the previous ciphertext block (the IV for the first block) before the block cipher; decryption reverses the chain. Fernet uses this mode with AES-128-CBC and then authenticates the whole record with HMAC-SHA256, so the NIST figure covers confidentiality only. Source: <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf">NIST SP 800-38A</a> (U.S. government publication; public domain)</figcaption>
 </figure>
 

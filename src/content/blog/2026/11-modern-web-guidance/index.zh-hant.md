@@ -62,7 +62,7 @@ dialog::backdrop {
 九行，沒有 JavaScript。背景遮罩、焦點留在對話框內、Escape、行動裝置返回手勢與焦點歸還，全都由瀏覽器提供。
 
 <figure class="fig">
-  <img src="/images/modern-web-guidance/agent-marketplaces.webp" alt="支援 Modern Web Guidance 的編碼代理與 IDE 標誌：Codex、Cursor、Kimi、Google Antigravity、Grok、JetBrains WebStorm 與 GitHub Copilot。" width="1600" height="753" loading="lazy" />
+  <img src="/images/modern-web-guidance/agent-marketplaces.avif" alt="支援 Modern Web Guidance 的編碼代理與 IDE 標誌：Codex、Cursor、Kimi、Google Antigravity、Grok、JetBrains WebStorm 與 GitHub Copilot。" width="1600" height="753" loading="lazy" />
   <figcaption><b>官方圖示</b> — Chrome 在 Modern Web Guidance v1.0 發布時使用的支援名單，列出當時表態的編碼代理與 IDE：Codex、Cursor、Kimi、Google Antigravity、Grok、JetBrains WebStorm 與 GitHub Copilot。支援程度依宿主代理而異，安裝路徑仍取決於你用的代理。資料來源：<a href="https://developer.chrome.com/blog/modern-web-guidance-v1">Chrome for Developers — Modern Web Guidance v1</a></figcaption>
 </figure>
 

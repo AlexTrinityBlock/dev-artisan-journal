@@ -18,7 +18,7 @@ llms.txt is a Markdown file at `/llms.txt` — or at any subpath such as `/docs/
 The proposal comes from Jeremy Howard and was first published in September 2024. Version 2, updated in August 2026, reflects two years of adoption. [llmstxt.org](https://llmstxt.org/) is its home.
 
 <figure class="fig">
-  <img src="/images/llms-txt/llms-txt-format.webp" alt="Illustration of the llms.txt sample format with one H1 title, a blockquote description, optional details, H2 sections, and annotated link lists" width="1108" height="718" loading="lazy" />
+  <img src="/images/llms-txt/llms-txt-format.avif" alt="Illustration of the llms.txt sample format with one H1 title, a blockquote description, optional details, H2 sections, and annotated link lists" width="1108" height="718" loading="lazy" />
   <figcaption><b>Official figure</b> — The sample format from llmstxt.org: one H1, a blockquote summary, optional detail, H2 sections, and link lists with short notes. Source: <a href="https://llmstxt.org/">llmstxt.org</a></figcaption>
 </figure>
 

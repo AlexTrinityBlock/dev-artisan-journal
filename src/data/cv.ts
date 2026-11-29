@@ -123,7 +123,7 @@ const en: CVData = {
       issuer: 'NVIDIA // CREDLY VERIFIED',
       id: 'f2df353f-b36d-41d5-b652-fbcea74abc6c',
       url: 'https://www.credly.com/badges/f2df353f-b36d-41d5-b652-fbcea74abc6c/public_url',
-      image: '/images/certifications/nvidia-genai-llms-full.png',
+      image: '/images/certifications/nvidia-genai-llms-full.avif',
       description:
         'Validates enterprise mastery in building, deploying, and accelerating large language model architectures. Encompasses parameter-efficient fine-tuning (PEFT/LoRA), vLLM & Triton inference serving, retrieval-augmented generation (RAG), and production LLM evaluation.',
       meta: 'NVIDIA Deep Learning Institute · Verified',
@@ -134,7 +134,7 @@ const en: CVData = {
       issuer: 'LINUX FOUNDATION / CNCF',
       id: 'fcbae132-9ad2-4995-ae14-6feeaa914d28',
       url: 'https://www.credly.com/badges/fcbae132-9ad2-4995-ae14-6feeaa914d28/public_url',
-      image: '/images/certifications/cka-full.png',
+      image: '/images/certifications/cka-full.avif',
       description:
         'Demonstrates production competence in Kubernetes cluster architecture, core component troubleshooting, networking (CNI/Ingress), storage volumes (CSI), cluster security, RBAC policies, and container workload maintenance.',
       meta: 'Cloud Native Computing Foundation · Verified',
@@ -145,7 +145,7 @@ const en: CVData = {
       issuer: 'AMAZON WEB SERVICES',
       id: '13a54046-b8d0-40df-9094-8222ec7b0d2e',
       url: 'https://www.credly.com/badges/13a54046-b8d0-40df-9094-8222ec7b0d2e',
-      image: '/images/certifications/aws-sap-full.png',
+      image: '/images/certifications/aws-sap-full.avif',
       description:
         'Pinnacle AWS professional credential validating advanced expertise in complex multi-tier enterprise architecture, multi-account governance (AWS Control Tower), high availability, disaster recovery, cost optimization, and hybrid cloud migrations.',
       meta: 'Amazon Web Services · SAP-C02 Professional',
@@ -156,7 +156,7 @@ const en: CVData = {
       issuer: 'GOOGLE CLOUD',
       id: 'd0031cb8-c858-4a63-8f54-521020f54a44',
       url: 'https://www.credly.com/badges/d0031cb8-c858-4a63-8f54-521020f54a44',
-      image: '/images/certifications/gcp-pca-full.png',
+      image: '/images/certifications/gcp-pca-full.avif',
       description:
         'Certifies comprehensive architecture competence on Google Cloud Platform, encompassing scalable microservice topologies on GKE, VPC network security, IAM least-privilege governance, data migration pipelines, and enterprise reliability engineering.',
       meta: 'Google Cloud Certified · Professional Tier',
@@ -167,7 +167,7 @@ const en: CVData = {
       issuer: 'TKSG // ISMS GOVERNANCE',
       id: '5615205852WH',
       url: 'https://tksg.org/admin/tool/certificate/index.php?code=5615205852WH',
-      image: '/images/certifications/iso27001-full.png',
+      image: '/images/certifications/iso27001-full.avif',
       description:
         'Professional Lead Auditor certification validating deep knowledge in Information Security Management Systems (ISMS), risk assessment methodologies, Annex A security control implementation, compliance audits, and security baseline governance.',
       meta: 'TKSG ISMS Lead Auditor · Certified',
@@ -178,7 +178,7 @@ const en: CVData = {
       issuer: 'OPENEDG PYTHON INSTITUTE // CREDLY VERIFIED',
       id: '07249b48-0f1a-4b15-bf4a-f875a4fbec6b',
       url: 'https://www.credly.com/badges/07249b48-0f1a-4b15-bf4a-f875a4fbec6b',
-      image: '/images/certifications/python-pcpp-1.png',
+      image: '/images/certifications/python-pcpp-1.avif',
       description:
         'Flagship professional-level Python certification from the OpenEDG Python Institute validating advanced object-oriented programming, coding conventions and design standards, GUI application development with standard toolkits, network programming fundamentals (sockets, HTTP methods, and REST clients), and core Python standard library mastery. An industry-recognized credential that signals production-ready Python engineering capability.',
       meta: 'OpenEDG Python Institute · PCPP-32-101 Professional',
@@ -189,7 +189,7 @@ const en: CVData = {
       issuer: 'IEEE XPLORE // PEER REVIEWED',
       id: '10210155',
       url: 'https://ieeexplore.ieee.org/abstract/document/10210155',
-      image: '/images/paper/paper.png',
+      image: '/images/paper/paper.avif',
       description:
         'Peer-reviewed research publication in IEEE Xplore introducing a novel hybrid deep learning architecture combining Multi-Model CNN, Bidirectional GRU, and Multi-Head Self-Attention mechanisms for robust real-time detection of SQLi and XSS attacks.',
       meta: 'IEEE Xplore Doc: 10210155 · Master Thesis',
@@ -430,7 +430,7 @@ const zhHant: CVData = {
       issuer: 'NVIDIA // CREDLY VERIFIED',
       id: 'f2df353f-b36d-41d5-b652-fbcea74abc6c',
       url: 'https://www.credly.com/badges/f2df353f-b36d-41d5-b652-fbcea74abc6c/public_url',
-      image: '/images/certifications/nvidia-genai-llms-full.png',
+      image: '/images/certifications/nvidia-genai-llms-full.avif',
       description:
         '驗證在大型語言模型架構的建置、部署與加速上的企業級實力，涵蓋參數高效微調（PEFT/LoRA）、vLLM 與 Triton 推論服務、檢索增強生成（RAG），以及生產環境的 LLM 評估。',
       meta: 'NVIDIA 深度學習機構 · 已驗證',
@@ -441,7 +441,7 @@ const zhHant: CVData = {
       issuer: 'LINUX FOUNDATION / CNCF',
       id: 'fcbae132-9ad2-4995-ae14-6feeaa914d28',
       url: 'https://www.credly.com/badges/fcbae132-9ad2-4995-ae14-6feeaa914d28/public_url',
-      image: '/images/certifications/cka-full.png',
+      image: '/images/certifications/cka-full.avif',
       description:
         '證明具備 Kubernetes 叢集架構、核心元件疑難排解、網路（CNI/Ingress）、儲存卷（CSI）、叢集安全、RBAC 策略與容器工作負載維運的生產級能力。',
       meta: 'CNCF · 已驗證',
@@ -452,7 +452,7 @@ const zhHant: CVData = {
       issuer: 'AMAZON WEB SERVICES',
       id: '13a54046-b8d0-40df-9094-8222ec7b0d2e',
       url: 'https://www.credly.com/badges/13a54046-b8d0-40df-9094-8222ec7b0d2e',
-      image: '/images/certifications/aws-sap-full.png',
+      image: '/images/certifications/aws-sap-full.avif',
       description:
         'AWS 最高階專業認證，驗證在多層企業架構、多帳號治理（AWS Control Tower）、高可用性、災難復原、成本最佳化與混合雲遷移上的進階專業。',
       meta: 'Amazon Web Services · SAP-C02 專業級',
@@ -463,7 +463,7 @@ const zhHant: CVData = {
       issuer: 'GOOGLE CLOUD',
       id: 'd0031cb8-c858-4a63-8f54-521020f54a44',
       url: 'https://www.credly.com/badges/d0031cb8-c858-4a63-8f54-521020f54a44',
-      image: '/images/certifications/gcp-pca-full.png',
+      image: '/images/certifications/gcp-pca-full.avif',
       description:
         '認證在 Google Cloud Platform 上的整體架構能力，涵蓋 GKE 可擴展微服務拓撲、VPC 網路安全、IAM 最小權限治理、資料遷移管線與企業級可靠性工程。',
       meta: 'Google Cloud 認證 · 專業級',
@@ -474,7 +474,7 @@ const zhHant: CVData = {
       issuer: 'TKSG // ISMS GOVERNANCE',
       id: '5615205852WH',
       url: 'https://tksg.org/admin/tool/certificate/index.php?code=5615205852WH',
-      image: '/images/certifications/iso27001-full.png',
+      image: '/images/certifications/iso27001-full.avif',
       description:
         '專業主導稽核員認證，驗證對資訊安全管理系統（ISMS）、風險評鑑方法、附錄 A 安全控制實作、合規稽核與安全基線治理的深入掌握。',
       meta: 'TKSG ISMS 主導稽核員 · 已認證',
@@ -485,7 +485,7 @@ const zhHant: CVData = {
       issuer: 'OPENEDG PYTHON INSTITUTE // CREDLY VERIFIED',
       id: '07249b48-0f1a-4b15-bf4a-f875a4fbec6b',
       url: 'https://www.credly.com/badges/07249b48-0f1a-4b15-bf4a-f875a4fbec6b',
-      image: '/images/certifications/python-pcpp-1.png',
+      image: '/images/certifications/python-pcpp-1.avif',
       description:
         'OpenEDG Python Institute 的旗艦專業級認證，驗證進階物件導向程式設計、編碼慣例與設計標準、以標準工具組開發 GUI 應用、網路程式設計基礎（socket、HTTP 方法與 REST 用戶端），以及 Python 標準函式庫的掌握。',
       meta: 'OpenEDG Python Institute · PCPP-32-101 專業級',
@@ -496,7 +496,7 @@ const zhHant: CVData = {
       issuer: 'IEEE XPLORE // PEER REVIEWED',
       id: '10210155',
       url: 'https://ieeexplore.ieee.org/abstract/document/10210155',
-      image: '/images/paper/paper.png',
+      image: '/images/paper/paper.avif',
       description:
         '收錄於 IEEE Xplore 的同儕審查研究，提出結合多模型 CNN、雙向 GRU 與多頭自注意力機制的新型混合深度學習架構，用於穩健地即時偵測 SQLi 與 XSS 攻擊。',
       meta: 'IEEE Xplore 文獻 10210155 · 碩士論文',
@@ -737,7 +737,7 @@ const zhHans: CVData = {
       issuer: 'NVIDIA // CREDLY VERIFIED',
       id: 'f2df353f-b36d-41d5-b652-fbcea74abc6c',
       url: 'https://www.credly.com/badges/f2df353f-b36d-41d5-b652-fbcea74abc6c/public_url',
-      image: '/images/certifications/nvidia-genai-llms-full.png',
+      image: '/images/certifications/nvidia-genai-llms-full.avif',
       description:
         '验证在大语言模型架构的构建、部署与加速上的企业级实力，涵盖参数高效微调（PEFT/LoRA）、vLLM 与 Triton 推理服务、检索增强生成（RAG），以及生产环境的 LLM 评估。',
       meta: 'NVIDIA 深度学习机构 · 已验证',
@@ -748,7 +748,7 @@ const zhHans: CVData = {
       issuer: 'LINUX FOUNDATION / CNCF',
       id: 'fcbae132-9ad2-4995-ae14-6feeaa914d28',
       url: 'https://www.credly.com/badges/fcbae132-9ad2-4995-ae14-6feeaa914d28/public_url',
-      image: '/images/certifications/cka-full.png',
+      image: '/images/certifications/cka-full.avif',
       description:
         '证明具备 Kubernetes 集群架构、核心组件故障排查、网络（CNI/Ingress）、存储卷（CSI）、集群安全、RBAC 策略与容器工作负载运维的生产级能力。',
       meta: 'CNCF · 已验证',
@@ -759,7 +759,7 @@ const zhHans: CVData = {
       issuer: 'AMAZON WEB SERVICES',
       id: '13a54046-b8d0-40df-9094-8222ec7b0d2e',
       url: 'https://www.credly.com/badges/13a54046-b8d0-40df-9094-8222ec7b0d2e',
-      image: '/images/certifications/aws-sap-full.png',
+      image: '/images/certifications/aws-sap-full.avif',
       description:
         'AWS 最高阶专业认证，验证在多层级企业架构、多账号治理（AWS Control Tower）、高可用性、灾难恢复、成本优化与混合云迁移上的进阶专业。',
       meta: 'Amazon Web Services · SAP-C02 专业级',
@@ -770,7 +770,7 @@ const zhHans: CVData = {
       issuer: 'GOOGLE CLOUD',
       id: 'd0031cb8-c858-4a63-8f54-521020f54a44',
       url: 'https://www.credly.com/badges/d0031cb8-c858-4a63-8f54-521020f54a44',
-      image: '/images/certifications/gcp-pca-full.png',
+      image: '/images/certifications/gcp-pca-full.avif',
       description:
         '认证在 Google Cloud Platform 上的整体架构能力，涵盖 GKE 可扩展微服务拓扑、VPC 网络安全、IAM 最小权限治理、数据迁移管道与企业级可靠性工程。',
       meta: 'Google Cloud 认证 · 专业级',
@@ -781,7 +781,7 @@ const zhHans: CVData = {
       issuer: 'TKSG // ISMS GOVERNANCE',
       id: '5615205852WH',
       url: 'https://tksg.org/admin/tool/certificate/index.php?code=5615205852WH',
-      image: '/images/certifications/iso27001-full.png',
+      image: '/images/certifications/iso27001-full.avif',
       description:
         '专业主任审核员认证，验证对信息安全管理体系（ISMS）、风险评估方法、附录 A 安全控制实现、合规审核与安全基线治理的深入掌握。',
       meta: 'TKSG ISMS 主任审核员 · 已认证',
@@ -792,7 +792,7 @@ const zhHans: CVData = {
       issuer: 'OPENEDG PYTHON INSTITUTE // CREDLY VERIFIED',
       id: '07249b48-0f1a-4b15-bf4a-f875a4fbec6b',
       url: 'https://www.credly.com/badges/07249b48-0f1a-4b15-bf4a-f875a4fbec6b',
-      image: '/images/certifications/python-pcpp-1.png',
+      image: '/images/certifications/python-pcpp-1.avif',
       description:
         'OpenEDG Python Institute 的旗舰专业级认证，验证进阶面向对象编程、编码规范与设计标准、以标准工具包开发 GUI 应用、网络编程基础（socket、HTTP 方法与 REST 客户端），以及 Python 标准库的掌握。',
       meta: 'OpenEDG Python Institute · PCPP-32-101 专业级',
@@ -803,7 +803,7 @@ const zhHans: CVData = {
       issuer: 'IEEE XPLORE // PEER REVIEWED',
       id: '10210155',
       url: 'https://ieeexplore.ieee.org/abstract/document/10210155',
-      image: '/images/paper/paper.png',
+      image: '/images/paper/paper.avif',
       description:
         '收录于 IEEE Xplore 的同行评审研究，提出结合多模型 CNN、双向 GRU 与多头自注意力机制的新型混合深度学习架构，用于稳健地实时检测 SQLi 与 XSS 攻击。',
       meta: 'IEEE Xplore 文献 10210155 · 硕士论文',

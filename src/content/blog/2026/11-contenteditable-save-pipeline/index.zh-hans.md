@@ -42,7 +42,7 @@ cardImageAlt: "contenteditable plaintext-only 属性值的官方 Baseline 图示
 <p class="mfig-bridge">这个示例是想法的最小版本。接下来要说明的是：一旦文本需要被保存，为什么它比看起来更难，以及浏览器到底保证了什么。</p>
 
 <figure class="fig">
-  <img src="/images/contenteditable-save-pipeline/devtools-plaintext-only.webp" alt="Chrome DevTools 元素面板：一个 contenteditable=plaintext-only 的 div，以及 textarea 内部由用户代理阴影根节点包住的 div 编辑区" width="625" height="167" loading="lazy" />
+  <img src="/images/contenteditable-save-pipeline/devtools-plaintext-only.avif" alt="Chrome DevTools 元素面板：一个 contenteditable=plaintext-only 的 div，以及 textarea 内部由用户代理阴影根节点包住的 div 编辑区" width="625" height="167" loading="lazy" />
   <figcaption><b>官方图示</b> — Chrome DevTools 显示 <code>contenteditable="plaintext-only"</code> 的 div，以及 textarea 的用户代理阴影根节点。两者的编辑表面都是 div；属性改变的是行为，不是元素类型。来源：<a href="https://web.dev/blog/contenteditable-plaintext-only-baseline">web.dev</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
 </figure>
 

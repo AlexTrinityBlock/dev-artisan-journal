@@ -99,7 +99,7 @@ cardImageAlt: "alint 官方容器圖：alint 內部的 CLI、LSP 伺服器與開
 </section>
 
 <figure class="fig">
-  <img src="/images/alint-repo-linter/alint-execution-pipeline.webp" alt="alint 官方執行流程圖：依序橫跨 Developer、alint、alint-dsl、alint-core、alint-rules 與 alint-output，從步驟 1（alint check）到步驟 10（回報並結束）。" width="1600" height="810" loading="lazy" />
+  <img src="/images/alint-repo-linter/alint-execution-pipeline.avif" alt="alint 官方執行流程圖：依序橫跨 Developer、alint、alint-dsl、alint-core、alint-rules 與 alint-output，從步驟 1（alint check）到步驟 10（回報並結束）。" width="1600" height="810" loading="lazy" />
   <figcaption><b>官方圖解</b> — <code>alint check</code> 的執行流程：從載入設定與 <code>extends:</code> 信任邊界，經過單次走訪、分派、彙整，到輸出。來源：<a href="https://alint.org/docs/about/architecture-diagrams/">alint docs — Architecture diagrams</a></figcaption>
 </figure>
 

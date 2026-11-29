@@ -105,7 +105,7 @@ cardImageAlt: "Spring AI 的 MCP 用戶端與伺服器堆疊圖，包含 session
 <p class="mfig-bridge">接下來拆解實際上線的系統架構、四個核心步驟，以及讓這套分離設計成立的 MCP 請求格式。</p>
 
 <figure class="fig">
-  <img src="/images/mcp-publishing/mcp-stack.webp" alt="Spring AI 的 MCP 堆疊圖：MCP 用戶端與伺服器各自在傳輸層之上有 session 層，底部列出 stdio、SSE 等傳輸。" width="1600" height="909" loading="lazy" />
+  <img src="/images/mcp-publishing/mcp-stack.avif" alt="Spring AI 的 MCP 堆疊圖：MCP 用戶端與伺服器各自在傳輸層之上有 session 層，底部列出 stdio、SSE 等傳輸。" width="1600" height="909" loading="lazy" />
   <figcaption><b>官方架構圖</b> — Spring AI 對 MCP 協定堆疊的繪製方式：用戶端與伺服器各自在傳輸層之上維護 session，透過傳輸層交換 JSON-RPC 訊息。圖下方以 stdio 與 SSE 為例，本站建置的 HTTP MCP 端點就位於同一個傳輸層。資料來源：<a href="https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html">Spring AI — MCP overview</a></figcaption>
 </figure>
 

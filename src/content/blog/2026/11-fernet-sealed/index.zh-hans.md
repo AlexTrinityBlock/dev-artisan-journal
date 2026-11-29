@@ -22,7 +22,7 @@ Fernet 是 Python `cryptography` 包里的高层认证加密配方：一把 32 �
 这篇文章从字节层级拆解这个格式：每个保证从哪里来、设计在哪里停下，以及为什么 Python API 就只有两个方法。
 
 <figure class="fig">
-  <img src="/images/fernet/nist-cbc-fig2.webp" alt="NIST CBC 模式图：每个明文分组先与 IV 或前一个密文分组做 XOR 再加密，解密则反向还原。" width="1407" height="1270" loading="lazy" />
+  <img src="/images/fernet/nist-cbc-fig2.avif" alt="NIST CBC 模式图：每个明文分组先与 IV 或前一个密文分组做 XOR 再加密，解密则反向还原。" width="1407" height="1270" loading="lazy" />
   <figcaption><b>官方图示</b> — NIST SP 800-38A Figure 2。CBC 加密时，每个明文分组会先与前一个密文分组（第一个分组则与 IV）做 XOR，再送进分组加密；解密反向而行。Fernet 把这个模式用在 AES-128-CBC，随后才用 HMAC-SHA256 对整条记录做认证，所以这幅 NIST 图只覆盖机密性。来源：<a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf">NIST SP 800-38A</a>（美国政府出版物，公共领域）</figcaption>
 </figure>
 

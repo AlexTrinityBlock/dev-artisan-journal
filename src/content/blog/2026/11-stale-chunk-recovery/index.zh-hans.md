@@ -107,7 +107,7 @@ cardImageAlt: "过期标签页恢复流程图：旧标签页、延迟加载、40
 <p class="stale-lead-bridge">接下来是这句话背后的机制：构建写了什么、标签页记住了什么、错误在哪里浮现，以及为什么刷新需要一根牵绳。</p>
 
 <figure class="fig">
-  <img src="/images/stale-chunk-recovery/lead.webp" alt="过期标签页恢复流程图：旧标签页、延迟加载、404、重新加载一次、新文档" width="720" height="405" loading="lazy" />
+  <img src="/images/stale-chunk-recovery/lead.avif" alt="过期标签页恢复流程图：旧标签页、延迟加载、404、重新加载一次、新文档" width="720" height="405" loading="lazy" />
   <figcaption>编辑图解——过期标签页的恢复流程：旧标签页、延迟加载、404、重新加载一次、新文档。</figcaption>
 </figure>
 

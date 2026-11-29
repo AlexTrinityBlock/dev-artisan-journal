@@ -95,7 +95,7 @@ cardImageAlt: "MemGPT 記憶階層圖：固定上下文視窗，加上由函式�
 <p class="mem-lead-bridge">這個分類很小：一個動詞是集合值的，另一個是單一的。大部分的設計工作，都從「不要讓它們混在一起」開始——在索引裡、在文章編號裡、在迴圈裡。</p>
 
 <figure class="fig">
-  <img src="/images/memory-search-get/memgpt-system-flow.webp" alt="MemGPT 圖三：固定的 LLM 上下文視窗，內含系統指令、工作上下文與 FIFO 佇列，以及透過函式執行器與佇列管理器連接的 archival 與 recall 儲存" width="1600" height="610" loading="lazy" />
+  <img src="/images/memory-search-get/memgpt-system-flow.avif" alt="MemGPT 圖三：固定的 LLM 上下文視窗，內含系統指令、工作上下文與 FIFO 佇列，以及透過函式執行器與佇列管理器連接的 archival 與 recall 儲存" width="1600" height="610" loading="lazy" />
   <figcaption><b>論文圖 3</b> — MemGPT 的記憶階層：固定上下文視窗（系統指令、工作上下文、FIFO 佇列）與外部的 archival、recall 儲存，由模型可呼叫的函式連接。論文的賭注是模型自己管理這套階層：它搜尋外部儲存，再把記錄換頁回視窗。來源：<a href="https://arxiv.org/abs/2310.08560">Packer et al.,〈MemGPT: Towards LLMs as Operating Systems〉</a>，Figure 3 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
 </figure>
 

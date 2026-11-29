@@ -16,7 +16,7 @@ cardImageAlt: "CSS-Tricks 圖解：左側漸層直接穿過色輪的灰色中心
 **Erik D. Kennedy** 注意到色彩漸層的一個怪現象：當兩個顏色之間的直線穿過色輪的*零飽和中心*時，漸層的中點會悄悄死去、變成**灰色**。Chris Coyier 在 [CSS-Tricks 上把這個現象記錄為漸層的「Gray Dead Zone」](https://css-tricks.com/the-gray-dead-zone-of-gradients/)——一個真實、可重現的陷阱，只要你開始在互補色相之間插值（例如紅與青），它就會出現。相對地，紅與藍會繞道經過紫色，因此保持鮮豔。
 
 <figure class="fig">
-  <img src="/images/gray-dead-zone/css-tricks-gray-dead-zone.webp" alt="CSS-Tricks 的並排圖解：左側漸層筆直穿過色輪中心而變成灰色，右側漸層繞過中心並保持飽和。" width="1200" height="600" loading="lazy" />
+  <img src="/images/gray-dead-zone/css-tricks-gray-dead-zone.avif" alt="CSS-Tricks 的並排圖解：左側漸層筆直穿過色輪中心而變成灰色，右側漸層繞過中心並保持飽和。" width="1200" height="600" loading="lazy" />
   <figcaption><b>官方圖解</b> — 直接穿過零飽和中心的弦（左，✕）會在漸層中點產生灰色；繞過中心（右，✓）則能保持色彩。來源：<a href="https://css-tricks.com/the-gray-dead-zone-of-gradients/">CSS-Tricks — The Gray Dead Zone of Gradients</a></figcaption>
 </figure>
 

@@ -16,7 +16,7 @@ cardImageAlt: "CSS-Tricks diagram showing a gradient that passes through the col
 **Erik D. Kennedy** noticed a strange thing about color gradients: when the straight line between two colors passes through the *zero-saturation middle* of the color wheel, the gradient's midpoint quietly dies into **gray**. Chris Coyier documented the phenomenon on [CSS-Tricks as the "Gray Dead Zone" of gradients](https://css-tricks.com/the-gray-dead-zone-of-gradients/) — a real, reproducible trap that appears the moment you interpolate between complementary hues, like red and cyan. Red and blue, by contrast, detour through purple and stay vivid.
 
 <figure class="fig">
-  <img src="/images/gray-dead-zone/css-tricks-gray-dead-zone.webp" alt="Side-by-side CSS-Tricks diagram: the left gradient runs straight through the color wheel's center and turns gray; the right gradient curves around the center and stays saturated." width="1200" height="600" loading="lazy" />
+  <img src="/images/gray-dead-zone/css-tricks-gray-dead-zone.avif" alt="Side-by-side CSS-Tricks diagram: the left gradient runs straight through the color wheel's center and turns gray; the right gradient curves around the center and stays saturated." width="1200" height="600" loading="lazy" />
   <figcaption><b>Official figure</b> — The straight chord through zero saturation (left, ✕) produces the gray midpoint; routing around the center (right, ✓) keeps the gradient chromatic. Source: <a href="https://css-tricks.com/the-gray-dead-zone-of-gradients/">CSS-Tricks — The Gray Dead Zone of Gradients</a></figcaption>
 </figure>
 

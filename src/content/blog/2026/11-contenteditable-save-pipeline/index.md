@@ -42,7 +42,7 @@ Try it before reading the argument. Click the title or the body and type. This i
 <p class="mfig-bridge">The demo is the smallest version of the idea. The rest of this article is why it is harder than it looks once the text has to be saved, and what the browser does not guarantee.</p>
 
 <figure class="fig">
-  <img src="/images/contenteditable-save-pipeline/devtools-plaintext-only.webp" alt="Chrome DevTools Elements panel showing a div with contenteditable=plaintext-only and a textarea whose editable surface is a div inside a user-agent shadow root" width="625" height="167" loading="lazy" />
+  <img src="/images/contenteditable-save-pipeline/devtools-plaintext-only.avif" alt="Chrome DevTools Elements panel showing a div with contenteditable=plaintext-only and a textarea whose editable surface is a div inside a user-agent shadow root" width="625" height="167" loading="lazy" />
   <figcaption><b>Official figure</b> — Chrome DevTools shows a <code>contenteditable="plaintext-only"</code> div beside a textarea's user-agent shadow root. The editing surface is a div in both cases; the attribute changes behavior, not the element type. Source: <a href="https://web.dev/blog/contenteditable-plaintext-only-baseline">web.dev</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
 </figure>
 
