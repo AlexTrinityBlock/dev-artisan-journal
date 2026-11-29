@@ -2439,3 +2439,341 @@
     border-bottom: 0;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   PNG / WebP / AVIF BENCHMARK CARDS & DIAGRAMS (imgfmt-*)
+   Scoped to .post-container .prose-inner so PostLayout.astro
+   generic image/paragraph/link rules cannot override them.
+   ═══════════════════════════════════════════════════════════════ */
+.post-container .prose-inner .imgfmt-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.post-container .prose-inner .imgfmt-pill-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 15px 13px;
+  border: 0.7px solid var(--mono-grid);
+  border-top: 3px solid var(--mono-l4);
+  background: var(--mono-paper);
+}
+
+.post-container .prose-inner .imgfmt-pill-card--webp {
+  border-top-color: var(--mono-l2);
+}
+
+.post-container .prose-inner .imgfmt-pill-card--avif {
+  border-top-color: #b08a36;
+}
+
+.post-container .prose-inner .imgfmt-pill-kicker {
+  margin-bottom: 6px;
+  font-family: var(--mono-font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--mono-label);
+}
+
+.post-container .prose-inner .imgfmt-pill-card h4 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--mono-ink);
+}
+
+.post-container .prose-inner .imgfmt-pill-card p {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.58;
+  color: var(--mono-l2);
+}
+
+.post-container .prose-inner .imgfmt-pill-meta {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 0.7px solid var(--mono-grid);
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--mono-label);
+}
+
+.post-container .prose-inner .imgfmt-bench,
+.post-container .prose-inner .imgfmt-svg-fig {
+  margin: 26px 0;
+  padding: 0;
+  border: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+}
+
+.post-container .prose-inner .imgfmt-bench-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  border-bottom: 0.7px solid var(--mono-grid);
+  background: var(--mono-bg-subtle);
+}
+
+.post-container .prose-inner .imgfmt-bench-head .card-tag {
+  margin: 0;
+}
+
+.post-container .prose-inner .imgfmt-bench-sub {
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--mono-label);
+}
+
+.post-container .prose-inner .imgfmt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px;
+  background: var(--mono-bg-subtle);
+}
+
+.post-container .prose-inner .imgfmt-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+}
+
+.post-container .prose-inner .imgfmt-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+}
+
+.post-container .prose-inner .imgfmt-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  font-family: var(--mono-font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--mono-ink);
+  background: var(--mono-bg-subtle);
+  border: 0.7px solid var(--mono-l5);
+}
+
+.post-container .prose-inner .imgfmt-badge--webp {
+  color: var(--mono-paper);
+  background: var(--mono-l2);
+  border-color: var(--mono-l2);
+}
+
+.post-container .prose-inner .imgfmt-badge--avif {
+  color: var(--mono-ink);
+  background: #d8be7d;
+  border-color: #b08a36;
+}
+
+.post-container .prose-inner .imgfmt-file {
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  color: var(--mono-label);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post-container .prose-inner .imgfmt-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border: 0;
+  background: var(--mono-paper);
+  text-decoration: none;
+}
+
+.post-container .prose-inner .imgfmt-stage--alpha {
+  min-height: 276px;
+}
+
+.post-container .prose-inner .imgfmt-stage--photo {
+  min-height: 174px;
+  background: #1c1c1a;
+  padding: 10px;
+}
+
+.post-container .prose-inner .imgfmt-stage--ui {
+  min-height: 164px;
+  background: var(--mono-bg-subtle);
+  padding: 10px;
+}
+
+.post-container .prose-inner .imgfmt-checker {
+  background-color: #f4f3ef;
+  background-image:
+    linear-gradient(45deg, #dfded7 25%, transparent 25%),
+    linear-gradient(-45deg, #dfded7 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #dfded7 75%),
+    linear-gradient(-45deg, transparent 75%, #dfded7 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.post-container .prose-inner .imgfmt-stage img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.post-container .prose-inner .imgfmt-stage--alpha img {
+  max-height: 252px;
+  object-fit: contain;
+}
+
+.post-container .prose-inner .imgfmt-stage--photo img,
+.post-container .prose-inner .imgfmt-stage--ui img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.post-container .prose-inner .imgfmt-metrics {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 9px 10px;
+  border-top: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+}
+
+.post-container .prose-inner .imgfmt-size {
+  font-family: var(--mono-font-mono);
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--mono-ink);
+}
+
+.post-container .prose-inner .imgfmt-bytes {
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  color: var(--mono-label);
+}
+
+.post-container .prose-inner .imgfmt-delta {
+  display: inline-block;
+  margin-left: auto;
+  padding: 1px 6px;
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--mono-label);
+  background: var(--mono-bg-subtle);
+  border: 0.7px solid var(--mono-grid);
+}
+
+.post-container .prose-inner .imgfmt-delta--save {
+  color: var(--mono-ink);
+  background: #ede4cc;
+  border-color: #b08a36;
+}
+
+.post-container .prose-inner .imgfmt-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 10px;
+  border-top: 0.7px solid var(--mono-grid);
+  background: var(--mono-bg-subtle);
+}
+
+.post-container .prose-inner .imgfmt-codec-note {
+  font-family: var(--mono-font-mono);
+  font-size: 9.5px;
+  color: var(--mono-label);
+}
+
+.post-container .prose-inner .imgfmt-open {
+  border: 0;
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--mono-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.post-container .prose-inner .imgfmt-open:hover {
+  color: #8f6b1e;
+}
+
+.post-container .prose-inner .imgfmt-svg-body {
+  padding: 16px 14px 12px;
+  background: var(--mono-paper);
+  overflow-x: auto;
+}
+
+.post-container .prose-inner .imgfmt-svg-body svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.post-container .prose-inner .imgfmt-cap {
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+  font-size: 12px;
+  line-height: 1.58;
+  color: var(--mono-l2);
+}
+
+.post-container .prose-inner .imgfmt-cap b,
+.post-container .prose-inner .imgfmt-cap strong {
+  color: var(--mono-ink);
+}
+
+.post-container .prose-inner .imgfmt-cap a {
+  color: var(--mono-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .post-container .prose-inner .imgfmt-overview,
+  .post-container .prose-inner .imgfmt-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .post-container .prose-inner .imgfmt-stage--alpha {
+    min-height: 230px;
+  }
+}
