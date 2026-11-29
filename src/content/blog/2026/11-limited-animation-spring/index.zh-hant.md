@@ -1,25 +1,30 @@
 ---
-title: "一張靜態插畫如何活起來：有限動畫與 50 行的彈簧"
-description: "一堂寫給初學者的前端課，附一個可以拖曳的即時角色：動畫業「幾乎什麼都不動」的技巧、兩條呼吸正弦波、一個阻尼彈簧，以及為什麼整件事寫的是 CSS 變數而不是 React state。"
+title: "在網頁上加入可以拖曳的會動角色"
+description: "從精靈圖（Sprite）概念講起，一步一步拆解如何用單張立繪、manifest.json、兩層 position: fixed 與 Pointer Events，在網頁上做出不擋操作、會呼吸又能拖曳甩動的角色。"
 pubDate: 2026-11-28
+updatedDate: 2026-11-29
 category: "Web"
-tags: ["動畫", "CSS", "requestAnimationFrame", "React", "無障礙", "Web"]
+tags: ["精靈圖", "動畫", "CSS", "Pointer Events", "requestAnimationFrame", "無障礙", "Web"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "14 分鐘"
+readTime: "15 分鐘"
 cardImage: "./cover.webp"
-cardImageAlt: "Apsor Archive 聊天夥伴 Vellum 的三個姿勢，旁邊畫著呼吸正弦波與彈簧的過衝曲線"
+cardImageAlt: "Apsor Archive 浮動館員 Vellum 的待機、思考、打招呼三個姿勢與動態波形示意圖"
 ---
 
-# 一張靜態插畫如何活起來
+# 在網頁上加入可以拖曳的會動角色
 
-[Apsor Archive](https://github.com/AlexTrinityBlock/apsor-archive) 的聊天夥伴是一個叫 Vellum 的小角色，站在對話旁邊。她每個動作只有一張圖，待機和思考各多了幾張幾乎一樣的影格；沒有骨架、沒有網格，也沒有動畫函式庫。可是看過的人都說她是「活的」。
+如果你想在自己的網站、部落格或聊天介面旁邊放一個「會呼吸、換動作、還能用滑鼠或手指抓起來拖曳甩動」的角色，腦中第一個浮現的念頭可能是：是不是得學 Live2D、綁骨架、切圖層，或是載入肥大的遊戲引擎？
 
-這篇文章把這個效果拆開來看。先玩玩看：把她往旁邊拖、甩一下再放手，或者聚焦後用方向鍵。接著把圖層一層一層關掉，看看每一層各自貢獻了什麼。
+其實不用。在 [Apsor Archive](https://github.com/AlexTrinityBlock/apsor-archive) 裡，我們替聊天室做了一位浮動館員 **Vellum**——一位無面容、霧面陶瓷質感的女性人形自動人偶。她**完全不做身體部件切圖**（原本評估過的 SAM 切圖方案直接作廢），整套前端只吃單張去背立繪，加上一份 `manifest.json`、兩層 `position: fixed`、兩條正弦波與 50 行彈簧物理，沒有任何動畫函式庫，卻能讓看過的人都覺得她是「活的」。
+
+<p class="mfig-source-note"><strong>原文與原始碼連結：</strong>本文所有架構與程式皆出自開源專案 <a href="https://github.com/AlexTrinityBlock/apsor-archive">Apsor Archive（GitHub）</a>，可直接對照角色動作設定檔 <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/public/companions/vellum/manifest.json">vellum/manifest.json</a>、浮動層樣式 <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/src/app/companion/companion.css">companion.css</a> 與完整前端實作目錄 <a href="https://github.com/AlexTrinityBlock/apsor-archive/tree/main/frontend/src/app/companion">frontend/src/app/companion/</a>。</p>
+
+在開始寫程式之前，先直接動手玩玩看下面的即時互動舞台。試著把 Vellum 往左右拖曳、快速甩一下再放手（或點她之後按鍵盤的 `←` `→` 方向鍵），接著把右邊的 `FRAMES`、`BREATH`、`SPRING` 三個圖層一個一個關掉，親眼看看每一層各自負責什麼效果：
 
 <section class="lv-demo" data-lv-demo data-base="/images/limited-animation-spring/" data-pose-names="待機|思考|打招呼" data-motion="full" data-running="false" aria-labelledby="lv-demo-label">
   <div class="lv-demo-head">
-    <span class="card-tag" id="lv-demo-label">LIVE DEMO // 00 · 一張插畫，三層動態</span>
+    <span class="card-tag" id="lv-demo-label">LIVE DEMO // 00 · 一張立繪，三層動態</span>
     <span class="lv-demo-hint">拖曳 · 甩動 · ← → 方向鍵</span>
   </div>
   <div class="lv-demo-grid">
@@ -63,48 +68,157 @@ cardImageAlt: "Apsor Archive 聊天夥伴 Vellum 的三個姿勢，旁邊畫著�
 
 <script src="/js/limited-animation-demo.js" defer></script>
 
-<p class="mfig-bridge">關掉 SPRING 再甩一次：角色會直接彈回去，不再擺盪。關掉 BREATH 等幾秒：她變成一張人物照片。關掉 FRAMES，你可能根本不會發現；這正是有限動畫的重點。</p>
+<p class="mfig-bridge">試過之後你會發現：關掉 <code>SPRING</code>，角色放手時會死硬地彈回原位；關掉 <code>BREATH</code>，她瞬間變回一張立牌照片；關掉 <code>FRAMES</code>，她依然像活著，只是少了微風吹過衣角的細微質感。這正是這套做法最迷人的地方——我們把工作拆成 7 個簡單步驟，從零開始一步一步做出來。</p>
 
-<figure class="fig">
-  <img src="/images/limited-animation-spring/overview.webp" alt="Vellum 的三個姿勢：被彈簧帶著傾斜的待機、帶有靜止傾角的思考，以及打招呼，每個姿勢都以腳下的金色圓圈為支點；旁邊是彈簧過衝曲線，以及兩條週期不同的呼吸正弦波" width="720" height="405" loading="lazy" />
-  <figcaption><b>編輯示意圖</b> — 三張圖，一個支點。彈簧（stiffness 90、damping 9）大約過衝 18%，約一秒內靜止；兩條呼吸波的週期是 4.2 秒和 6.8 秒，很少同步。角色插畫：Vellum，為 Apsor Archive 生成。</figcaption>
+## 步驟 1：從「精靈圖」（Sprite）說起
+
+如果你以前沒做過 2D 動畫或遊戲，先認識一個最基本、也最實用的名詞：**精靈圖（[Sprite](https://en.wikipedia.org/wiki/Sprite_(computer_graphics))）**。
+
+想像小時候在課本角落畫的**翻頁書（Flipbook）**：每一頁都是一張靜止的小人圖，差別只有手抬高一點、腳往前跨一點；當你用大拇指快速翻過去，靜止的畫就動了起來。在電腦圖形與 2D 遊戲的世界裡，這種被獨立繪製、疊在背景之上的 2D 角色圖像，就叫做 **Sprite（精靈圖）**。
+
+早期的紅白機或像素遊戲（像是瑪利歐跑步、洛克人跳躍），常會把一個動作的每一格並排拼在同一張大圖裡，叫做 **Sprite Sheet（精靈表）**，程式再靠裁切座標輪流顯示每一格。但到了現代網頁上（有 HTTP/2、瀏覽器快取與輕量的 AVIF/WebP 格式），我們甚至不需要手動算裁切座標——**直接把每一格存成獨立的小圖檔**（例如 `vellum-idle.avif`、`vellum-idle-2.avif`、`vellum-idle-3.avif`）反而更乾淨：每一張大約只有 16 KB，需要的姿勢才下載，想換其中一格也不用重新拼整張大圖。
+
+### 為什麼用「有限動畫」，而且直接把 SAM 切圖作廢？
+
+迪士尼經典長片那種「完全動畫（Full Animation）」每秒得重畫 12 到 24 張全身圖，成本極高。1963 年日本電視動畫《原子小金剛》為了趕上每週播出，發展出至今仍在使用的**[有限動畫（Limited Animation）](https://en.wikipedia.org/wiki/Limited_animation)**思維：**主體姿勢能不動就不動，只讓極少數細節微微變化，再靠節奏與整體位移補上生命感。**
+
+在設計 Apsor Archive 的浮動館員 Vellum 時，我們刻意採用**無面容、霧面陶瓷質感的女性人形自動人偶**造型，並做了一個非常關鍵的工程決定：**放棄用 SAM（Segment Anything）把身體切成頭、手、軀幹的方案（SAM 切圖作廢），改為單張 PNG / AVIF 全身立繪，交給前端直接對整張圖做動態。**
+
+為什麼「整張圖一起動」比「把身體切塊拼裝」好這麼多？
+
+- **完全沒有接縫穿幫：** 把畫好的立繪硬切成手臂與身體後，只要手臂一旋轉，肩膀接縫就會露出白邊或背後破洞，還得人工補畫被遮住的衣服。
+- **美術產線極度省力：** 新增一個姿勢（例如看書、寫字、睡著）只要出一張完整去背立繪，不需要替每個姿勢重跑切圖、重綁骨架、重調權重。
+- **小幅細節交給像素對齊的微動影格：** 待機或思考時，只要準備 3 張**畫布尺寸與腳底位置完全一致**的圖，僅讓衣褶、髮絲或光影微幅變化，切換時身體穩如泰山，細節卻像有微風拂過。
+
+下面就是 Vellum 待機動作真實使用的三張影格，以及「一般循環」和「來回播放」的差別：
+
+<figure class="lv-strip-card">
+  <div class="lv-strip-head">
+    <span class="card-tag">FIG 01 // 3-FRAME PIXEL-LOCKED SPRITES</span>
+    <span class="lv-strip-sub">VELLUM IDLE · 384×576 AVIF · ~16 KB / FRAME</span>
+  </div>
+  <div class="lv-strip-grid">
+    <div class="lv-strip-cell">
+      <div class="lv-strip-cell-head">
+        <span class="lv-strip-badge">FRAME 1</span>
+        <span class="lv-strip-file">vellum-idle.avif</span>
+      </div>
+      <a class="lv-strip-stage" href="/images/limited-animation-spring/vellum-idle.avif" target="_blank" rel="noopener noreferrer" aria-label="開啟 vellum-idle.avif 原始圖片（384×576）">
+        <img src="/images/limited-animation-spring/vellum-idle.avif" alt="Vellum 待機動作第 1 幀立繪" width="384" height="576" loading="lazy" />
+      </a>
+      <div class="lv-strip-cell-foot">
+        <a class="lv-strip-open" href="/images/limited-animation-spring/vellum-idle.avif" target="_blank" rel="noopener noreferrer">檢視原圖 384×576 ↗</a>
+      </div>
+    </div>
+    <div class="lv-strip-cell">
+      <div class="lv-strip-cell-head">
+        <span class="lv-strip-badge">FRAME 2</span>
+        <span class="lv-strip-file">vellum-idle-2.avif</span>
+      </div>
+      <a class="lv-strip-stage" href="/images/limited-animation-spring/vellum-idle-2.avif" target="_blank" rel="noopener noreferrer" aria-label="開啟 vellum-idle-2.avif 原始圖片（384×576）">
+        <img src="/images/limited-animation-spring/vellum-idle-2.avif" alt="Vellum 待機動作第 2 幀立繪" width="384" height="576" loading="lazy" />
+      </a>
+      <div class="lv-strip-cell-foot">
+        <a class="lv-strip-open" href="/images/limited-animation-spring/vellum-idle-2.avif" target="_blank" rel="noopener noreferrer">檢視原圖 384×576 ↗</a>
+      </div>
+    </div>
+    <div class="lv-strip-cell">
+      <div class="lv-strip-cell-head">
+        <span class="lv-strip-badge">FRAME 3</span>
+        <span class="lv-strip-file">vellum-idle-3.avif</span>
+      </div>
+      <a class="lv-strip-stage" href="/images/limited-animation-spring/vellum-idle-3.avif" target="_blank" rel="noopener noreferrer" aria-label="開啟 vellum-idle-3.avif 原始圖片（384×576）">
+        <img src="/images/limited-animation-spring/vellum-idle-3.avif" alt="Vellum 待機動作第 3 幀立繪" width="384" height="576" loading="lazy" />
+      </a>
+      <div class="lv-strip-cell-foot">
+        <a class="lv-strip-open" href="/images/limited-animation-spring/vellum-idle-3.avif" target="_blank" rel="noopener noreferrer">檢視原圖 384×576 ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="lv-strip-loops">
+    <div class="lv-strip-loop">
+      <span class="lv-strip-loop-title">一般循環（PLAIN LOOP）</span>
+      <span class="lv-strip-seq">1 → 2 → 3 <span class="lv-jump">✕→ 1</span></span>
+      <span class="lv-strip-desc">第 3 幀結束後瞬間跳回第 1 幀，視覺上會「頓一下」。</span>
+    </div>
+    <div class="lv-strip-loop lv-strip-loop--good">
+      <span class="lv-strip-loop-title">來回播放（PING-PONG）</span>
+      <span class="lv-strip-seq">1 → 2 → 3 <span class="lv-smooth">→ 2 → 1</span></span>
+      <span class="lv-strip-desc">像盪鞦韆一樣順著原路退回，每一次切換都是相鄰畫面，3 張圖就能播得很順。</span>
+    </div>
+  </div>
+  <figcaption class="lv-strip-cap"><b>三張像素對齊的精靈影格</b> — 腳部與輪廓鎖死在同一座標，只做細微變化；搭配 ping-pong 來回播放，完全不需要多畫第 4 張過渡圖就能消除循環接縫。</figcaption>
 </figure>
 
-## 有限動畫：幾乎什麼都不動
+## 步驟 2：不用寫死 4 幀，用 `manifest.json` 管理動作狀態
 
-迪士尼長片傳統的「完全動畫」每秒要把整個角色重畫很多次。日本的電視動畫負擔不起。1963 年《原子小金剛》每週播出時，製作團隊發展出一套以**有限動畫**為核心的做法：一張圖能停多久就停多久、能重複用就重複用，只動真正要動的部分。角色講話，常常是一張停格的圖配三種嘴型；戲劇性的一刻，常常是一張靜止的畫配上緩慢的鏡頭平移。
+很多初學者寫精靈圖動畫時，會把「每個動作固定 4 幀、固定 6 fps」寫死在程式碼裡。但實務上根本不需要每個姿勢都畫多張圖——像是「打招呼」、「看書」、「寫字」或「被抓起來（`held`）」這類動作，**靜止的單張立繪配上後面的呼吸與彈簧擺動就已經很傳神**。
 
-讓停格的圖不像照片的，是**次要動作**：頭髮飄起、外套落定、胸口起伏。經典動畫原則裡有兩條在講這件事。*Secondary action*（次要動作）是支撐主要動作的小動作。*Follow-through and overlapping action*（跟隨與重疊動作）說的是：身體停下之後，鬆散的部分還會繼續動，晚一點才停。
-
-為什麼這麼少的動作就夠了？人的視覺非常擅長分辨活的身體和物體。完全靜止的人形是物體。一個以呼吸的尺度緩慢、連續、略帶不規則地移動的人形，看起來就是一個正在撐著自己站立的身體。被推一下之後像鐘擺一樣過衝，代表這個身體有重量。要傳達這兩件事，不需要新的圖，需要的是時機。
-
-Vellum 的分層也是同樣的節省思路：
-
-| 圖層 | 動的是什麼 | 成本 |
-| :-- | :-- | :-- |
-| **姿勢插畫** | 每個動作一張圖，切換時交叉淡化 | 每個動作一張圖 |
-| **微動影格** | 三張幾乎一樣的影格，1→2→3→2 | 每個循環動作多兩張圖 |
-| **程式化動作** | 呼吸的上下起伏與擺動、一個阻尼彈簧 | 大約 50 行 TypeScript |
-| **疊加效果** | 浮塵、思考點點、星光、`zzz`、接觸陰影 | CSS keyframes |
-
-## 第 1 層：每個動作一張插畫
-
-每個動作都有自己的圖：待機、思考、打招呼、閱讀、睡覺等等。一份 manifest 把動作名稱對應到影格：
+在 Apsor Archive 中，每位角色都有一份獨立的宣告檔 [`frontend/public/companions/vellum/manifest.json`](https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/public/companions/vellum/manifest.json)，直接告訴前端「這個角色有哪些動作、每個動作有幾張圖、每秒換幾格、要不要來回播放」：
 
 ```json
-"idle":     { "frames": ["idle.avif", "idle-2.avif", "idle-3.avif"], "fps": 4, "loop": true, "pingpong": true },
-"greet":    { "frames": ["greet.avif"], "fps": 0, "loop": true },
-"thinking": { "frames": ["thinking.avif", "thinking-2.avif", "thinking-3.avif"], "fps": 4, "loop": true, "pingpong": true }
+{
+  "schema": 1,
+  "id": "vellum",
+  "name": "Vellum",
+  "size": { "width": 384, "height": 576 },
+  "actions": {
+    "idle":     { "frames": ["idle.avif", "idle-2.avif", "idle-3.avif"], "fps": 4, "loop": true, "pingpong": true },
+    "thinking": { "frames": ["thinking.avif", "thinking-2.avif", "thinking-3.avif"], "fps": 4, "loop": true, "pingpong": true },
+    "speaking": { "frames": ["speaking.avif", "speaking-2.avif", "speaking-3.avif"], "fps": 5, "loop": true, "pingpong": true },
+    "sleeping": { "frames": ["sleeping.avif", "sleeping-2.avif", "sleeping-3.avif"], "fps": 3, "loop": true, "pingpong": true },
+    "greet":    { "frames": ["greet.avif"], "fps": 0, "loop": true },
+    "held":     { "frames": ["held.avif"], "fps": 0, "loop": true }
+  }
+}
 ```
 
-換姿勢就是兩個疊在一起的 `<img>` 做 260 ms 的透明度交叉淡化。關鍵的細節是**先解碼，再切換**。設定 `img.src` 會開始下載和解碼。如果新圖還沒解碼完就切換圖層，瀏覽器會畫出一兩格的空白，角色就會閃一下。`HTMLImageElement.decode()` 會回傳一個 promise，在圖片可以無卡頓地繪製時 resolve：
+把 Vellum 全部 16 個動作整理成一張表，就能一眼看懂這套設計有多節省資源：
+
+| 動作 | 幀數 | fps | 播放方式 |
+| :--- | :---: | :---: | :--- |
+| `idle`（待機） | 3 | 4 | 來回播放（ping-pong） |
+| `thinking`（思考）、`searching`（搜尋） | 3 | 4 | 來回播放 |
+| `speaking`（說話）、`success`（成功） | 3 | 5 | 來回播放 |
+| `sleeping`（睡著） | 3 | 3 | 來回播放 |
+| 其他 10 個（`greet`、`reading`、`writing`、`held`…） | 1 | 0 | 靜止的單張姿勢 |
+
+你會注意到：真正需要多影格的只有 6 個常駐狀態（每個也只要 3 幀），而且節奏都配合情境微調——睡著時放慢到 `3 fps`，說話與完成任務時加快到 `5 fps`。剩下 10 個動作全部只要 1 張圖（`fps: 0`）。總計 16 種豐富表現，整套圖資才 28 張圖。
+
+### 用 10 行程式算出來回播放（Ping-Pong）
+
+有了 `manifest.json`，計算第 `step` 步該顯示哪一張影格只需要一個超短的純函式。以 3 張圖（索引 `0, 1, 2`）為例，一個完整來回的週期長度是 `3 * 2 - 2 = 4`，依序走過 `0 → 1 → 2 → 1` 然後接回 `0`：
 
 ```ts
+export function frameAtStep(clip: CompanionActionClip, step: number): number {
+  const count = clip.frames.length;
+  if (count < 2 || step <= 0) return 0; // 單張圖永遠回傳第 0 幀
+
+  if (clip.pingpong) {
+    const period = count * 2 - 2;        // 3 幀 → 週期 4：0, 1, 2, 1
+    if (!clip.loop && step >= period) return 0;
+    const phase = step % period;
+    return phase < count ? phase : period - phase;
+  }
+
+  return clip.loop ? step % count : Math.min(step, count - 1);
+}
+```
+
+### 切換姿勢不閃爍的小秘訣：先解碼，再換圖
+
+另一個新手很容易踩到的坑：直接把 `img.src` 換成新姿勢時，瀏覽器需要一點時間下載並解碼圖片，中間那 1～2 幀角色會突然消失閃一下白框。
+
+解法是用瀏覽器內建的 [`HTMLImageElement.decode()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/decode)——它會回傳一個 Promise，等到圖片在記憶體裡完全解碼、隨時能順暢畫上螢幕才 resolve：
+
+```ts
+const decoded = new Map<string, Promise<void>>();
+const retained = new Map<string, HTMLImageElement>();
+
 export function decodeFrame(url: string): Promise<void> {
   const existing = decoded.get(url);
-  if (existing !== undefined) {
-    return existing;
-  }
+  if (existing !== undefined) return existing;
+
   const image = new Image();
   image.decoding = "async";
   image.src = url;
@@ -116,100 +230,116 @@ export function decodeFrame(url: string): Promise<void> {
       }
     })
     .then(() => {
-      retained.set(url, image); // keep a reference so the browser keeps it warm
+      retained.set(url, image); // 保留參考，避免瀏覽器立刻回收快取
     });
+
   decoded.set(url, promise);
   return promise;
 }
 ```
 
-播放器會等 `decodeFrames(clip.frames)` 完成才改變畫面，並用 `requestIdleCallback` 預熱接下來可能用到的姿勢。上面的示範也一樣：按下 POSE，新的圖要等所有影格都準備好才會出現。
+等下一個姿勢的所有影格都 `decodeFrame()` 完成，再讓兩張疊在一起的 `<img>` 做 260 ms 的透明度交叉淡化（crossfade），切換起來就會像絲綢一樣平順。
 
-## 第 2 層：三張像素對齊的影格，來回播放
+## 步驟 3：用兩層 `position: fixed` 讓角色浮在畫面上，卻不擋住底下的網站
 
-待機和思考的循環各有三張影格。它們是**像素對齊**的：同樣的畫布大小、同樣的定位，腳和身體在完全相同的位置。只有小區域不同，例如一縷頭髮、披風的邊緣、袖子的一道摺痕。所以切換影格時角色永遠不會跳動，只有鬆散的部分在微微閃動。
+角色準備好了，接下來要解決一個實際部署到網站上時最關鍵的問題：**要怎麼讓角色自由浮在整個瀏覽器視窗上方、可以拖到任何角落，但同時又不影響使用者點擊底下的聊天訊息、按鈕和連結？**
 
-三張影格如果照 1→2→3→1 播放，在繞回開頭時會跳一下。改成**來回播放**（ping-pong），1→2→3→2→1，每一次切換都只發生在相鄰的兩張之間：
+如果只放一個蓋滿全螢幕的 `<div>` 來裝角色，滑鼠點擊會全部被這層透明盒子吃掉，整個網站瞬間點不動。解決這個問題的標準寫法非常優雅，只需要兩層巢狀的 `position: fixed`（出自 [`companion/companion.css`](https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/src/app/companion/companion.css)）：
 
-```ts
-export function frameAtStep(clip: CompanionActionClip, step: number): number {
-  const count = clip.frames.length;
-  if (count < 2 || step <= 0) {
-    return 0;
-  }
-  if (clip.pingpong) {
-    const period = count * 2 - 2;        // 3 frames → period 4: 0,1,2,1
-    if (!clip.loop && step >= period) {
-      return 0;
-    }
-    const phase = step % period;
-    return phase < count ? phase : period - phase;
-  }
-  // …plain wrap or play-once for other clips
+```css
+.companion-layer {          /* 外層：蓋滿整個視窗的透明層 */
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-float);
+  pointer-events: none;     /* 關鍵：滑鼠穿透，底下聊天照樣能點 */
+}
+
+.companion {                /* 內層：館員本人 */
+  position: fixed;
+  pointer-events: auto;     /* 只有她身上接收滑鼠 */
+  touch-action: none;       /* 手機上拖她時，瀏覽器不會順便捲動頁面 */
+  transform: translate3d(var(--companion-dx), var(--companion-dy), 0)
+             scale(var(--companion-k, 1));
 }
 ```
 
-每秒 4 格比電視動畫常見的每秒 8 張（24 fps 下「一拍三」）還慢。它不需要快。流暢的動作來自下一層；影格只負責增加質感。
+這短短十幾行 CSS 藏了四個一定要懂的細節：
 
-## 一個時鐘：`requestAnimationFrame`
+1. **為什麼要拆成外層 `.companion-layer` 與內層 `.companion`？**
+   外層透過 `position: fixed; inset: 0;` 鋪開一層緊貼視窗的獨立浮動舞台（並用 `z-index: var(--z-float)` 統一管理層級，不怕被頁面裡其他元素蓋住）；內層 `.companion` 則是館員本體，專門承接位置座標、縮放與互動事件。
+2. **`pointer-events: none` 配上 `pointer-events: auto` 是整招的靈魂：**
+   把 [`pointer-events`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/pointer-events) 設為 `none` 之後，外層 `.companion-layer` 對滑鼠與手指來說就像空氣一樣——點擊會直接穿透到底下的網站與聊天區。接著在內層 `.companion` 重新打開 `pointer-events: auto`，就等於在透明玻璃上只替角色本人開了一個感應區：點空白處操作網站，點她本人則開始拖曳！
+3. **手機用戶必加的 `touch-action: none`：**
+   在手機或平板上，瀏覽器預設會把手指滑動解讀成「捲動頁面」或「下拉重新整理」。如果在 `.companion` 上忘了加 [`touch-action: none`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action)，你一拖角色，整個網頁會跟著一起上下捲動，完全拖不動她。加上這行之後，只有拖角色本身時會暫停捲動，滑網頁其他地方依然正常。
+4. **用 `translate3d(...)` 搭配 CSS 變數定位：**
+   拖曳時我們不會去改 `left` 或 `top`（那會強迫瀏覽器重算版面 Layout），而是把水平與垂直位移寫入 `--companion-dx` 與 `--companion-dy`，交給 `transform: translate3d(...)` 直接在 GPU 合成層移動，順暢度天差地遠。
 
-流暢的動作需要一個函式，在每一個顯示影格執行一次，把所有東西移動一點點。這個函式就是 `requestAnimationFrame` 迴圈。
+下面這張圖把三層視窗疊加關係畫出來，讓你一眼看透滑鼠事件是怎麼穿透的：
 
-為什麼不用 `setInterval(tick, 16)`？
+<figure class="lv-diagram-card">
+  <div class="lv-diagram-head">
+    <span class="card-tag">FIG 02 // TWO-LAYER POSITION: FIXED STACK</span>
+    <span class="lv-diagram-sub">POINTER-EVENTS PASS-THROUGH ARCHITECTURE</span>
+  </div>
+  <div class="lv-diagram-body">
+    <svg viewBox="0 0 740 310" role="img" aria-label="兩層 position: fixed 的視窗疊加架構圖：底層為可點擊的網頁內容，中層 .companion-layer 設為 pointer-events: none 讓點擊穿透，頂層 .companion 設為 pointer-events: auto 與 touch-action: none 接收角色拖曳">
+      <defs>
+        <marker id="lv-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1C1C1A" />
+        </marker>
+        <marker id="lv-arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b08a36" />
+        </marker>
+      </defs>
+      <rect x="28" y="210" width="440" height="78" fill="#E8E7E1" stroke="#4A4944" stroke-width="1" />
+      <text x="44" y="232" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">底層：原本的網頁 / 聊天介面</text>
+      <text x="44" y="250" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4944">Normal Document Flow（文章、按鈕、聊天訊息）</text>
+      <rect x="44" y="260" width="94" height="18" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.8" />
+      <text x="91" y="272" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#1C1C1A">可點擊按鈕</text>
+      <rect x="148" y="260" width="160" height="18" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.8" />
+      <text x="228" y="272" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#4A4944">對話輸入框 / 捲動區</text>
+      <rect x="28" y="106" width="440" height="78" fill="none" stroke="#8F8E88" stroke-width="1" stroke-dasharray="5 4" />
+      <text x="44" y="128" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">.companion-layer</text>
+      <text x="180" y="128" font-family="Inter, sans-serif" font-size="11" fill="#4A4944">（外層透明舞台）</text>
+      <text x="44" y="147" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4944">position: fixed; inset: 0; z-index: var(--z-float);</text>
+      <text x="44" y="165" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">pointer-events: none;</text>
+      <text x="200" y="165" font-family="Inter, sans-serif" font-size="10.5" fill="#4A4944">← 滑鼠與觸控全部穿透</text>
+      <rect x="330" y="24" width="128" height="118" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.3" />
+      <rect x="334" y="28" width="120" height="18" fill="#1C1C1A" />
+      <text x="394" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">.companion</text>
+      <text x="394" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">館員 Vellum</text>
+      <text x="394" y="81" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#4A4944">position: fixed</text>
+      <text x="394" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#b08a36">pointer-events: auto</text>
+      <text x="394" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#1C1C1A">touch-action: none</text>
+      <text x="394" y="129" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#65645E">translate3d(dx, dy, 0)</text>
+      <line x1="91" y1="36" x2="91" y2="254" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#lv-arr-ink)" />
+      <rect x="36" y="16" width="110" height="22" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.8" />
+      <text x="91" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#1C1C1A">點空白處 → 穿透</text>
+      <line x1="510" y1="68" x2="464" y2="68" stroke="#b08a36" stroke-width="1.5" marker-end="url(#lv-arr-gold)" />
+      <rect x="514" y="42" width="198" height="54" fill="#E8E7E1" stroke="#b08a36" stroke-width="1" />
+      <text x="526" y="60" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">點在角色身上 → 攔截事件</text>
+      <text x="526" y="77" font-family="Inter, sans-serif" font-size="10" fill="#4A4944">啟動拖曳、甩動、計算速度</text>
+      <text x="526" y="90" font-family="Inter, sans-serif" font-size="9.5" fill="#65645E">手機拖動時不會誤觸頁面捲動</text>
+      <line x1="510" y1="248" x2="474" y2="248" stroke="#4A4944" stroke-width="1" marker-end="url(#lv-arr-ink)" />
+      <rect x="514" y="220" width="198" height="56" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9" />
+      <text x="526" y="238" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">網站操作 100% 正常</text>
+      <text x="526" y="255" font-family="Inter, sans-serif" font-size="10" fill="#4A4944">滑鼠穿透透明外層直接點到</text>
+      <text x="526" y="269" font-family="Inter, sans-serif" font-size="10" fill="#4A4944">底下的聊天訊息、連結與按鈕</text>
+    </svg>
+  </div>
+  <figcaption class="lv-diagram-cap"><b>兩層 fixed 疊加原理</b> — 外層 <code>.companion-layer</code> 鋪滿整個螢幕但設為 <code>pointer-events: none</code>，讓點擊穿透到底下的網站；只有內層 <code>.companion</code> 重新開啟 <code>pointer-events: auto</code> 並鎖住 <code>touch-action: none</code>，專門接收角色的拖曳與點擊。</figcaption>
+</figure>
 
-- **它沒有和螢幕同步。** 16 ms 的計時器會和 16.67 ms 的更新週期互相漂移，所以有些影格更新兩次、有些一次都沒有，看起來就是抖動。在 120 Hz 的螢幕上更是直接錯誤。
-- **沒人在看時它還在跑。** `requestAnimationFrame` 的回呼在背景分頁和隱藏的 iframe 裡會停止，等於免費省電。
-- **它給你精確的時間戳。** 回呼會收到這一格的時間，你可以精確算出過了多久，然後只移動那麼多。
+## 步驟 4：疊上呼吸感，兩條正弦波讓單張圖也能呼吸
 
-聊天夥伴的迴圈，出自 `CompanionStage.tsx`：
+現在角色已經能安穩地浮在網站上了，但如果你用的是 1 幀靜態姿勢（例如 `greet`、`reading`、`writing`），她看起來還是一張貼紙。要讓大腦把一張平面圖認成「活著的身體」，只需要一件事：**像呼吸一樣緩慢、連續、略帶不規則的微動**。
 
-```tsx
-useEffect(() => {
-  const figure = figureRef.current;
-  if (!animated || !active || figure === null) {
-    figure?.style.setProperty("--companion-sway", `${motion === "off" ? 0 : tilt}deg`);
-    figure?.style.setProperty("--companion-bob", "0px");
-    return undefined;
-  }
-  let frame = 0;
-  let last = performance.now();
-  let sway: SpringState = { value: tilt, velocity: 0 };
-  const tick = (now: number) => {
-    const seconds = Math.min(0.1, (now - last) / 1000);
-    last = now;
-    if (document.visibilityState === "visible") {
-      const breath = breathing(now);
-      const dragSway = swayForVelocity(dragMotion.current?.vx ?? 0);
-      const target = tilt + dragSway + (action === "held" ? 0 : breath.sway);
-      sway = stepSpring(sway, target, seconds, SWAY_SPRING);
-      const bob = action === "held" || action === "sleeping" ? 0 : breath.bob;
-      figure.style.setProperty("--companion-sway", `${sway.value.toFixed(2)}deg`);
-      figure.style.setProperty("--companion-bob", `${bob.toFixed(2)}px`);
-    }
-    frame = requestAnimationFrame(tick);
-  };
-  frame = requestAnimationFrame(tick);
-  return () => cancelAnimationFrame(frame);
-}, [animated, active, action, tilt, dragMotion, motion]);
-```
-
-有四個習慣值得照抄：
-
-1. **限制時間步長。** `Math.min(0.1, …)` 代表一個被隱藏了一分鐘的分頁回來時只前進 100 ms，而不是 60 秒。
-2. **檢查可見性。** 瀏覽器本來就會節流隱藏的分頁；明確的檢查讓意圖更清楚，也能在嵌入的畫面裡省下工作。
-3. **記得清理。** effect 回傳 `cancelAnimationFrame(frame)`。少了它，每次換姿勢都會多開一個迴圈，換十次就有十個迴圈在搶同一個元素。
-4. **不在崗位時就暫停。** 聊天夥伴被隱藏或最小化時 `active` 是 false，迴圈根本不會執行。這頁的示範用 `IntersectionObserver` 做同一件事：捲出畫面，迴圈就停。
-
-老實補充一點：在應用程式裡，每秒 4 格的影格切換用的是普通的 `setInterval`，因為那是離散、低頻率的步進，幾毫秒的漂移完全看不出來。真正需要 `requestAnimationFrame` 的是連續的動作。示範則用同一個 rAF 時鐘驅動兩者，這樣也沒問題。
-
-## 呼吸：兩條永遠對不齊的正弦波
-
-呼吸函式只有四行三角函數：
+這件事只需要 4 行 JavaScript 的 `Math.sin()`。別被「正弦波」這個名詞嚇到——你可以把 `Math.sin()` 想像成一個**自動幫你從 `-1` 慢慢滑到 `+1`，再慢慢滑回 `-1` 的平滑波浪**：
 
 ```ts
-/** Gentle breathing: vertical bob in px and a small sway in degrees. */
+/** 輕柔的呼吸：垂直起伏（px）與微小左右搖擺（deg） */
 export function breathing(timeMs: number): { readonly bob: number; readonly sway: number } {
-  const t = timeMs / 1000;
+  const t = timeMs / 1000; // 把毫秒換成秒
   return {
     bob: Math.sin(t * ((2 * Math.PI) / 4.2)) * 2.2,
     sway: Math.sin(t * ((2 * Math.PI) / 6.8) + 0.9) * 1.1,
@@ -217,33 +347,82 @@ export function breathing(timeMs: number): { readonly bob: number; readonly sway
 }
 ```
 
-$$
-\text{bob}(t) = 2.2\,\sin\!\left(\frac{2\pi t}{4.2}\right)\ \text{px}
-\qquad
-\text{sway}(t) = 1.1\,\sin\!\left(\frac{2\pi t}{6.8} + 0.9\right)\ \text{deg}
-$$
+這四行裡的每個數字都是調校出來的體感秘密：
 
-每個數字都有理由：
+- **上下起伏週期 `4.2 秒`、幅度 `±2.2 px`：** 4.2 秒呼吸一次大約是每分鐘 14 次，剛好是成年人放鬆靜止時的自然呼吸頻率；對一張約 300 px 高的角色來說，上下移動 2.2 px 不到身高的 1%——你不會覺得她在「上下跳」，只會隱約感覺到她有生命。
+- **左右微擺週期 `6.8 秒`、幅度 `±1.1°`：** 關鍵就在**週期故意跟 4.2 秒錯開**！如果兩條波都是 4.2 秒，角色會像機械節拍器一樣永遠畫同一個小圓圈；錯開成 `4.2` 與 `6.8`（再加上 `+ 0.9` 的起始偏移），組合出來的路徑要將近兩分半才會重複，視覺上就像真人在自然微調重心。
 
-- **4.2 秒**大約是每分鐘 14 次呼吸，落在成人靜止時的正常範圍內。
-- **±2.2 px** 對一個大約 300 px 高的角色來說，不到身高的百分之一。你感覺到的是生命，不是移動。
-- **±1.1°** 的擺動更小。那是一個人站著時的重心轉移，不是在跳舞。
-- **6.8 秒**是關鍵。如果擺動和起伏的週期相同，兩者會一起升一起降，角色每 4.2 秒畫出同一個小圈，像節拍器。週期不同，組合起來就一直在變。
-- **+0.9 弧度**的相位，讓兩條波不會在頁面載入時同時從零開始。
+### 讓她「站著」的兩個必學 CSS 細節
 
-嚴格來說，4.2 和 6.8 並不是不可公度的：它們的比是 21:34，所以組合起來的圖樣每 142.8 秒會重複一次。這已經夠了。沒有人會盯著一個待機的角色看兩分半，然後發現它重複了。如果想要真的不重複，可以用無理數比例，例如黃金比例，或是再加第三條更慢的波。
+1. **支點一定要放在腳底（`transform-origin: 50% 100%`）：**
+   CSS 旋轉的預設支點是圖片正中央。如果你繞著腰部旋轉角色，她看起來會像插在圖釘上打轉的紙板。只要在角色本體加上 [`transform-origin: 50% 100%`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-origin)（水平 50%、垂直 100%，也就是最上面的即時示範裡腳下那顆金色圓圈），她就會像雙腳踩在地上、身體微微傾斜的人一樣自然。
+2. **腳底加一塊「接觸陰影」：**
+   在角色腳下墊一個淡淡的橢圓徑向漸層（`radial-gradient`）。沒有陰影時，去背圖片像漂浮在半空的貼紙；加上陰影，她立刻就「站在」畫面上了。如果想更講究，還可以在角色吸氣微微上浮時讓陰影縮窄一點點。
 
-注意上面迴圈裡 `breath.sway` 去了哪裡：它被**加到彈簧的目標值**，而不是直接寫到畫面上。呼吸和拖曳經過同一個彈簧，所以每一次角度變化都是平滑的。
+至於切換動作時飄出來的浮塵、思考泡泡（三個閃爍圓點）、打招呼星光或睡覺的 `zzz`，只要用幾個普通的 `<span>` 搭配 CSS `@keyframes` 放在角色元素裡面，就會自然跟著她一起搖擺，幾乎不花效能。
 
-## 彈簧：50 行物理
+## 步驟 5：讓角色可以被拖曳與甩動
 
-一個彈簧有三樣東西：它在哪裡（`value`）、它動得多快（`velocity`）、它想去哪裡（`target`）。每一步都有兩個力作用在它身上：
+終於來到最有趣的互動部分：滑鼠按住就能把她拖走，快速一甩再放手，她會像有重量一樣傾斜、過衝、晃一兩下再穩穩站好。這件事拆成兩半：**接住拖曳（Pointer Events）** 與 **算出甩動手感（彈簧物理）**。
+
+### 第一半：用 Pointer Events 一次搞定滑鼠、手指與觸控筆
+
+以前寫網頁拖曳要同時監聽 `mousedown / mousemove / mouseup` 和 `touchstart / touchmove / touchend` 兩套事件，非常煩人。現代瀏覽器已經全面支援統一的 **[Pointer Events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events)**（`pointerdown`、`pointermove`、`pointerup`、`pointercancel`），寫一份程式就能同時支援滑鼠、手機手指與觸控筆。
+
+其中最重要的一行是 [`setPointerCapture(event.pointerId)`](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture)：它會把這根指標「鎖定」在角色元素上。就算使用者甩滑鼠甩得超快、游標早就飛出角色圖片範圍，角色依然能持續收到 `pointermove` 與 `pointerup`，絕不會發生「拖到一半卡住放不開」的慘劇：
+
+```ts
+let dragging: { id: number; startX: number; startY: number; samples: Array<{ x: number; t: number }> } | null = null;
+
+el.addEventListener("pointerdown", (e) => {
+  if (e.button !== 0 && e.pointerType === "mouse") return; // 只接滑鼠左鍵或觸控
+  el.setPointerCapture(e.pointerId);                       // 鎖定指標，移出範圍也不脫手
+  dragging = {
+    id: e.pointerId,
+    startX: e.clientX,
+    startY: e.clientY,
+    samples: [{ x: e.clientX, t: e.timeStamp }],
+  };
+});
+
+el.addEventListener("pointermove", (e) => {
+  if (!dragging || e.pointerId !== dragging.id) return;
+  dragging.samples.push({ x: e.clientX, t: e.timeStamp });
+  if (dragging.samples.length > 12) dragging.samples.shift();
+
+  // 更新角色位置（寫進 CSS 變數，見步驟 6）
+  const dx = e.clientX - dragging.startX;
+  const dy = e.clientY - dragging.startY;
+  el.style.setProperty("--companion-dx", `${dx}px`);
+  el.style.setProperty("--companion-dy", `${dy}px`);
+});
+
+const release = (e: PointerEvent) => {
+  if (!dragging || e.pointerId !== dragging.id) return;
+  dragging = null;
+};
+el.addEventListener("pointerup", release);
+el.addEventListener("pointercancel", release);
+```
+
+注意我們在 `dragging.samples` 裡順手記下了最近 90 ms 的指標座標與時間。為什麼？因為角色傾斜的幅度**不該取決於你拖了多遠，而該取決於你拖得多快**！想像你直立拿著一把雨傘往右快速一揮：傘柄往右走，傘頂因為慣性會往左傾。所以我們把水平速度（`px/ms`）乘上一個負數（`-14`），並限制在 `±16°` 之間，速度一出來，慣性傾斜就出來了。
+
+### 第二半：放手時的慣性擺動與不倒翁重量感
+
+當你放開滑鼠時，如果用普通的 CSS `transition: transform 0.3s ease-out` 讓傾斜角度歸零，角色只會呆板地「慢慢轉正」；但真實世界裡一個站立的物體被推了一把，會像**不倒翁**或**橡皮筋**一樣衝過頭（overshoot），晃回來再慢慢靜止。
+
+寫一個物理彈簧比你想的簡單得多。它只有三個狀態——**現在在哪（`value`）**、**動得多快（`velocity`）**、**想去哪裡（`target`）**——加上兩個調手感的旋鈕：
+
+- **`stiffness`（彈性 / 剛性 $k$）：** 橡皮筋有多緊。數字越大，拉回目標的力量越強。
+- **`damping`（阻尼 / 摩擦力 $c$）：** 空氣阻力有多大。數字越小越愛晃，數字越大越快停下來。
+
+每一個時間步長，彈簧承受的加速度就是這條簡短的公式（質量設為 1）：
 
 $$
 a = -k\,(x - x_{\text{target}}) - c\,v
 $$
 
-第一項把它拉向目標，離得越遠拉得越用力（虎克定律，剛性 $k$）。第二項抵抗運動，動得越快阻力越大（阻尼 $c$）。質量設為 1，力就等於加速度。整個檔案如下：
+翻譯成白話就是：**「離目標越遠，往目標拉的力越大；動得越快，拖慢它的阻力也越大。」** 完整的 TypeScript 程式加註解剛好不到 50 行：
 
 ```ts
 export interface SpringState {
@@ -256,9 +435,9 @@ export interface SpringConfig {
   readonly damping: number;
 }
 
-/** A loose pendulum: visible overshoot, settles in about a second. */
+/** 鬆軟的鐘擺手感：放手會過衝約 18%，約一秒內穩住 */
 export const SWAY_SPRING: SpringConfig = { stiffness: 90, damping: 9 };
-/** Firm return to the dock after a throw. */
+/** 穩健歸位手感：放手後紮實滑回停靠點，幾乎不回彈 */
 export const DOCK_SPRING: SpringConfig = { stiffness: 170, damping: 22 };
 
 const MAX_STEP_SECONDS = 1 / 30;
@@ -274,61 +453,81 @@ export function stepSpring(
   while (remaining > 0) {
     const dt = Math.min(MAX_STEP_SECONDS, remaining);
     const force = -config.stiffness * (value - target) - config.damping * velocity;
-    velocity += force * dt;
-    value += velocity * dt;
+    velocity += force * dt; // 先更新速度
+    value += velocity * dt; // 再用「新速度」更新位置（半隱式歐拉法）
     remaining -= dt;
   }
   return { value, velocity };
 }
 
-/** Map horizontal drag velocity (px/ms) to a sway angle in degrees. */
+/** 把水平拖曳速度（px/ms）轉成傾斜角度，限制在 ±16° */
 export function swayForVelocity(velocityX: number, maxDegrees = 16): number {
   const angle = -velocityX * 14;
   return Math.max(-maxDegrees, Math.min(maxDegrees, angle));
 }
 ```
 
-### 半隱式歐拉法：兩行程式的順序
+這裡有兩個很實用的防爆小細節（想看背後數學可讀 Glenn Fiedler 的經典文章 [*Integration Basics*](https://gafferongames.com/post/integration_basics/)）：
 
-看迴圈的內容。它先更新 `velocity`，再用**新的**速度移動 `value`。這個順序叫做**半隱式**（或辛）歐拉法。如果把兩行對調，用舊的速度移動，就變成顯式歐拉法，每一步都會多加一點能量。沒有阻尼時，顯式歐拉法的彈簧會越擺越大，直到飛出畫面。半隱式歐拉法能讓無阻尼振盪器的能量維持有界，所以只要步長夠小就是穩定的。
+1. **先算 `velocity`、再算 `value`：** 這個順序叫做「半隱式歐拉法（Semi-implicit Euler）」，能保證彈簧不會憑空越晃越大直到飛出螢幕。
+2. **用 `MAX_STEP_SECONDS = 1 / 30` 切分大步長：** 如果使用者切換分頁一分鐘後切回來，或是電腦突然卡頓了 200 ms，一口氣算完會讓數值炸掉；切成每段最多 33 ms 的小步，就徹底不會爆。
 
-「夠小」是 `MAX_STEP_SECONDS = 1/30` 的工作。如果瀏覽器卡了 200 ms，而你一步就積分完這段時間，連半隱式版本也會爆掉：我實際跑過，用 200 ms 的步長跑八秒之後，數值大約是 $10^{23}$。把一個長影格切成每段不超過 33 ms 的子步驟，只多幾次乘法，就消除了這個問題。
+最棒的是：**呼吸的 `breath.sway` 也是直接加進同一個彈簧的 `target` 裡。** 不管是待機呼吸、切換姿勢的靜止傾角，還是你突然抓起來亂甩，全部流過同一個彈簧，所以任何狀態切換都不會有生硬的斷層。
 
-### stiffness 90、damping 9 是什麼手感
+## 步驟 6：為什麼寫進 CSS 變數，而不是 React State？
 
-任何彈簧都可以用兩個推導出來的數字描述：
+如果你正在用 React、Vue 或 Svelte 開發網站，直覺可能會這樣寫：`const [sway, setSway] = useState(0)`，然後在動畫迴圈裡每秒呼叫 `setSway` 60 次。
 
-- **自然頻率** $\omega_0 = \sqrt{k} = \sqrt{90} \approx 9.5$ rad/s，大約每秒擺 1.5 次。
-- **阻尼比** $\zeta = c / (2\sqrt{k}) = 9 / 19 \approx 0.47$。
+**千萬別這樣做！** 原因非常單純：
 
-阻尼比小於 1 就是**欠阻尼**：彈簧會衝過目標再擺回來。0.47 時第一次過衝大約是位移的 18%，第二次幾乎看不見，大約一秒內就靜止。以 60 fps 模擬，從 16° 放開會衝到另一側的 2.7°，1.03 秒後就在靜止位置的 5% 以內。這就是你甩角色時看到的鐘擺。
+- 呼叫 `setState` 60 次／秒，代表你逼著框架每秒重新執行元件函式、比對虛擬 DOM、再把差異提交回瀏覽器 60 次。如果旁邊剛好有 AI 聊天回覆正在一個字一個字串流，整條主執行緒會被無謂的重繪拖慢。
+- 相對地，瀏覽器渲染有四個階段：**Style → Layout → Paint → Composite**。只要動畫只改 `transform`（或 `opacity`），而且直接用 [`element.style.setProperty()`](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/setProperty) 寫入 [CSS 自訂屬性（CSS Variables）](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)，瀏覽器就能跳過排版與重繪，直接交給 GPU 合成器以 60 fps（甚至 120 fps）移動已經畫好的圖層（詳見 web.dev 的 [Stick to compositor-only properties](https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count)）。
 
-`DOCK_SPRING`（stiffness 170、damping 22）的 $\zeta \approx 0.84$，接近臨界阻尼。它把聊天夥伴穩穩地送回停靠位置，看不出回彈。同樣的程式，不同的手感；示範在你拖曳之後用它把角色帶回舞台中央。
+記住一條超好用的黃金法則：**決定頁面上「有什麼」（例如切換成思考姿勢、顯示或隱藏角色）用 React State；每秒更新 60 次只改變「在哪裡」的動畫，用 Ref 直接寫 CSS 變數。**
 
-### 拖曳速度變成傾斜
+驅動這個迴圈的時鐘，則是瀏覽器原生的 [`requestAnimationFrame`](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)——它會自動對齊螢幕更新率（60 Hz / 120 Hz 都準）、在使用者切到別的分頁時自動暫停省電，還會傳入精確的時間戳：
 
-`swayForVelocity` 把指標的水平速度轉成目標角度：每 px/ms 對應 −14°，限制在 ±16°。負號很重要。往右拖，角色的上半身會往左傾，因為腳是支點，上半身跟不上移動，就像直立拿著一把雨傘甩動。速度取自最近 90 ms 的指標取樣，所以傾斜跟著手的速度，而不是總距離。
+```tsx
+useEffect(() => {
+  const figure = figureRef.current;
+  if (!animated || !active || figure === null) {
+    figure?.style.setProperty("--companion-sway", `${motion === "off" ? 0 : tilt}deg`);
+    figure?.style.setProperty("--companion-bob", "0px");
+    return undefined;
+  }
 
-放手時速度歸零，目標值彈回靜止傾角加上呼吸，剩下的交給彈簧：過衝、擺回、靜止。那一刻沒有人寫任何動畫曲線，它是物理自然算出來的。
+  let frame = 0;
+  let last = performance.now();
+  let sway: SpringState = { value: tilt, velocity: 0 };
 
-## 套用：用 CSS 變數，不用 React state
+  const tick = (now: number) => {
+    const seconds = Math.min(0.1, (now - last) / 1000); // 防止切分頁回來暴衝
+    last = now;
+    if (document.visibilityState === "visible") {
+      const breath = breathing(now);
+      const dragSway = swayForVelocity(dragMotion.current?.vx ?? 0);
+      const target = tilt + dragSway + (action === "held" ? 0 : breath.sway);
+      sway = stepSpring(sway, target, seconds, SWAY_SPRING);
+      const bob = action === "held" || action === "sleeping" ? 0 : breath.bob;
+      figure.style.setProperty("--companion-sway", `${sway.value.toFixed(2)}deg`);
+      figure.style.setProperty("--companion-bob", `${bob.toFixed(2)}px`);
+    }
+    frame = requestAnimationFrame(tick);
+  };
 
-迴圈從不呼叫 `setState`。它直接在角色元素上寫兩個 CSS 自訂屬性：
-
-```ts
-figure.style.setProperty("--companion-sway", `${sway.value.toFixed(2)}deg`);
-figure.style.setProperty("--companion-bob", `${bob.toFixed(2)}px`);
+  frame = requestAnimationFrame(tick);
+  return () => cancelAnimationFrame(frame); // 元件卸載或換姿勢時務必清理！
+}, [animated, active, action, tilt, dragMotion, motion]);
 ```
 
-再由一條 CSS 規則把它們變成 transform：
+搭配的 CSS 規則乾淨俐落，而且在停止動畫時把 [`will-change`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/will-change) 還原為 `auto`，不白白佔用 GPU 記憶體：
 
 ```css
 .companion-figure {
   position: absolute;
   left: 0;
   transform: translateY(var(--companion-bob, 0px)) rotate(var(--companion-sway, 0deg));
-  /* Free-standing: the figure pivots at its feet. */
-  transform-origin: 50% 100%;
+  transform-origin: 50% 100%; /* 支點鎖在腳底中央 */
   will-change: transform;
 }
 
@@ -337,101 +536,49 @@ figure.style.setProperty("--companion-bob", `${bob.toFixed(2)}px`);
 }
 ```
 
-這條規則裡包了三個決定。
+## 步驟 7：無障礙（`prefers-reduced-motion` 與鍵盤控制）與實作檢核表
 
-**`transform-origin: 50% 100%` 把支點放在腳底。** 預設的原點是元素中心，一個繞著腰旋轉的角色看起來像一塊插在釘子上轉的紙板。繞著底部中央旋轉，她就會像站著的人一樣傾斜。示範裡的金色圓圈標出的就是這個點；它保持不動，上面的一切都在動。
+一個會動、會拖曳的角色很有趣，但對部分容易動暈或偏好安靜畫面的使用者來說，關不掉的持續動態反而會造成不適。做好無障礙其實只要補上三件小事：
 
-**只有 `transform` 在變。** 瀏覽器的渲染分幾個階段：style、layout、paint、composite。改 `width` 或 `top` 會觸發 layout 和重新繪製。改 `transform`（或 `opacity`）可以只交給合成器處理，在 GPU 上移動一張已經畫好的圖層。`will-change: transform` 請瀏覽器事先給角色一張自己的圖層，讓動作的第一格不必付出提升圖層的成本。動畫關閉時，`will-change` 會改回 `auto`，不白白佔著圖層。
+1. **尊重系統的 [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)：**
+   在 JavaScript 偵測 `window.matchMedia("(prefers-reduced-motion: reduce)")`，並與站內自己的三段設定（`full` / `reduced` / `off`）合併：
 
-**React 完全不知道這些事。** 在 60 fps 下，`setState` 會要求 React 每秒重新渲染舞台 60 次：執行元件、比對虛擬 DOM、提交，而且是在旁邊正在串流聊天回覆的同一條主執行緒上。寫一個 CSS 變數只花一個元素的一次樣式重算。React 只有在姿勢改變時才渲染舞台，一分鐘也就幾次。
+   ```ts
+   export function effectiveMotion(preference: CompanionMotion, systemReduced: boolean): CompanionMotion {
+     if (preference === "off") return "off";
+     return systemReduced ? "reduced" : preference;
+   }
+   ```
 
-經驗法則：**會改變頁面上「有什麼」的東西用 React state；每一格只改變「在哪裡」的東西直接寫 DOM。** Ref 和 CSS 變數就是兩者之間乾淨的邊界。
+   只要不是 `full`，就停止 `requestAnimationFrame` 迴圈、停在每個姿勢的第 1 幀、關掉裝飾特效，**但依然保留姿勢切換**（因為「正在思考」或「完成了」是重要狀態資訊，不是純裝飾）。就像文章頂部的示範，若系統開啟減少動態，我們會讓她靜止，同時附一個「仍然播放動畫」按鈕把選擇權交還給使用者。
 
-## 第 4 層：疊加效果與接觸陰影
+2. **補上鍵盤互動：**
+   幫角色容器加上 `tabindex="0"` 與清楚的 `aria-label`，監聽 `ArrowLeft` / `ArrowRight` 方向鍵送出一段短暫的模擬甩動速度（`vx`），讓不用滑鼠的鍵盤使用者也能體驗彈簧擺動。
 
-最後一層很便宜，效果卻很大。每個動作可以掛上一個小小的裝飾疊層：搜尋時飄著浮塵、思考時有一個三點閃爍的思考泡泡、打招呼時八顆星光向外迸開、睡覺時冒出 `zzz`。它們只是普通的 `<span>`，用 CSS keyframes 做動畫，並用 `--i` 索引錯開時間：
+3. **清楚這套做法的天花板：**
+   單張立繪的平移與旋轉屬於**剛體變換**。在小角度（`±16°` 以內）時大腦會腦補成重心轉移；如果超過 `30°`，她就會看起來像一張歪掉的貼紙。當你的產品真的需要頭部轉動、眨眼、嘴型對白或關節彎曲時，再升級到 [Live2D Cubism](https://www.live2d.com/en/) 或 [Spine](https://esotericsoftware.com/)；而如果你不想自己維護彈簧物理，也可以直接使用語彙完全相通的 [Motion](https://motion.dev/)、[React Spring](https://www.react-spring.dev/) 或 [GSAP](https://gsap.com/)。
 
-```css
-.companion-fx__spark {
-  animation: companion-spark 1.3s var(--ease-out) 2;
-  animation-delay: calc(var(--i) * 0.04s);
-}
+### 實作檢核表：照著做就能上線
 
-@keyframes companion-spark {
-  0%   { opacity: 0; transform: rotate(calc(var(--i) * 45deg)) translateY(0) scale(0.2); }
-  30%  { opacity: 1; }
-  100% { opacity: 0; transform: rotate(calc(var(--i) * 45deg)) translateY(-52px) scale(1); }
-}
-```
-
-它們放在角色元素**裡面**，所以會跟著她一起擺動。它們是 `aria-hidden`、`pointer-events: none`，而且只在完整動態模式下才會掛上。
-
-她腳下有一個柔和的徑向漸層橢圓：**接觸陰影**。這是最便宜的落地技巧。沒有它，去背的角色像浮在空中；有了它，她就站在某個東西上。示範多加了一個應用程式裡沒有的小細節：起伏把她抬高時，陰影會稍微變窄。
-
-## 尊重「減少動態效果」
-
-有些人看到不是自己要求的動態會頭暈或想吐。作業系統會公開這個偏好，CSS 和 JavaScript 都讀得到：
-
-```ts
-const QUERY = "(prefers-reduced-motion: reduce)";
-// React: subscribe with useSyncExternalStore so the value stays live.
-```
-
-聊天夥伴也有自己的設定：**full / reduced / off**，並和系統偏好結合：
-
-```ts
-export function effectiveMotion(preference: CompanionMotion, systemReduced: boolean): CompanionMotion {
-  if (preference === "off") {
-    return "off";
-  }
-  return systemReduced ? "reduced" : preference;
-}
-```
-
-只要不是 `full`，就會停止 rAF 迴圈、凍結每個姿勢的第一張影格、移除疊加效果，只保留靜止傾角。CSS media query 再補一道，關掉 keyframe 動畫。姿勢仍然會改變，因為那是資訊，不是裝飾。
-
-這頁的示範遵守同樣的規則。開啟減少動態效果時，她會保持靜止，旁邊有一行小提示讓你選擇仍然播放動畫；這是你自己做的選擇，而不是替你決定。
-
-## 限制，以及下一步
-
-這個技巧有天花板。這裡的一切都是**對一張平面圖的剛體變換**：整張圖像一張卡片一樣平移和旋轉。角度小的時候看不出來。把擺動推到 30°，她就不再像一個在轉移重心的人，而像一張正在剝落的貼紙。±16° 的上限不是隨便定的。
-
-要讓圖本身彎曲，需要**網格變形**：
-
-- **[Live2D Cubism](https://www.live2d.com/en/)** 把插畫拆成分層的部件，用網格變形每一個部件，並由頭部角度、眼睛開合、呼吸等參數驅動。它的呼吸參數，不意外地，也是一條正弦波。
-- **[Spine](https://esotericsoftware.com/)** 是 2D 骨架動畫：骨骼、加權網格，以及給網頁和遊戲引擎用的執行環境。
-
-兩者都能做出豐富得多的動作，也都需要為它們準備美術：拆好的圖層、綁定骨架，以及專用的編輯器。
-
-如果想用彈簧又不想自己寫，這些函式庫說的正是你剛學到的語言：
-
-- **[Motion](https://motion.dev/)**（前身是 Framer Motion）有 `type: "spring"` 的轉場，用 `stiffness` 和 `damping` 設定。
-- **[React Spring](https://www.react-spring.dev/)** 完全建立在彈簧物理上（`tension` 和 `friction`）。
-- **[GSAP](https://gsap.com/)** 是時間軸與動作編排的標準，有物理和緩動外掛。
-
-當動畫是產品的重要部分時，它們是正確的選擇。對於聊天旁邊的一個角色，50 行你完全看得懂、沒有依賴需要更新的程式，也是一個好選擇。
-
-## 檢查清單
-
-- [ ] 每個動作準備一張插畫，循環動作再加兩張像素對齊的變化圖。
-- [ ] 切換前用 `img.decode()` 解碼下一個姿勢；用透明度交叉淡化。
-- [ ] 微動影格以低幀率來回播放（1→2→3→2）。
-- [ ] 連續動作由單一 `requestAnimationFrame` 迴圈驅動；限制時間步長；清理時取消；隱藏或捲出畫面時暫停。
-- [ ] 用兩條週期不同的小正弦波呼吸；把擺動餵進彈簧的目標值。
-- [ ] 用半隱式歐拉法積分彈簧，子步驟不超過 1/30 秒。
-- [ ] 把拖曳速度（而不是拖曳距離）對應到傾斜；限制角度。
-- [ ] 寫 CSS 自訂屬性；只動 `transform`；支點設在 `50% 100%`；閒置時拿掉 `will-change`。
-- [ ] 尊重 `prefers-reduced-motion`，並給使用者自己的動態設定。
+- [ ] **素材準備：** 採用單張完整去背立繪（AVIF/WebP，不必切身體部件）；常駐動作準備 3 張像素對齊微動影格，其餘動作 1 張即可。
+- [ ] **宣告管理：** 用角色專屬的 `manifest.json` 定義各動作的 `frames`、`fps`、`loop` 與 `pingpong`，不把幀數寫死。
+- [ ] **防閃爍切換：** 換姿勢前先用 `img.decode()` 解碼完成，再透過透明度交叉淡化切換。
+- [ ] **不擋點擊的浮動層：** 外層 `.companion-layer` 設 `position: fixed; inset: 0; pointer-events: none;`，內層 `.companion` 設 `position: fixed; pointer-events: auto; touch-action: none;`。
+- [ ] **呼吸與支點：** 用兩條週期錯開的小正弦波（`4.2s` 與 `6.8s`）做出呼吸起伏與微擺；`transform-origin` 設在腳底 `50% 100%` 並墊上接觸陰影。
+- [ ] **拖曳與彈簧：** 用 Pointer Events（加 `setPointerCapture`）統一處理滑鼠與觸控，把拖曳速度餵給半隱式歐拉法的阻尼彈簧並限制 `dt <= 1/30` 與最大角度 `±16°`。
+- [ ] **零重繪效能：** 單一 `requestAnimationFrame` 迴圈直接寫入 CSS 變數，只動畫 `transform`，不在每幀觸發框架重渲染；隱藏或離開視窗時暫停。
+- [ ] **無障礙到位：** 偵測 `prefers-reduced-motion: reduce` 並支援鍵盤操作。
 
 ## 參考資料
 
-- [Apsor Archive on GitHub](https://github.com/AlexTrinityBlock/apsor-archive) — 聊天夥伴的原始碼：`frontend/src/app/companion/`。
-- [MDN: `requestAnimationFrame`](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) — 時機、背景分頁與取消。
-- [MDN: `HTMLImageElement.decode()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/decode) — 顯示前先解碼。
-- [MDN: `CSSStyleDeclaration.setProperty()`](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/setProperty) — 從腳本寫入自訂屬性。
-- [MDN: `transform-origin`](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin) 與 [`will-change`](https://developer.mozilla.org/en-US/docs/Web/CSS/will-change)。
-- [MDN: `prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)。
-- [MDN: Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events) 與 [`touch-action`](https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action) — 在觸控螢幕上拖曳。
-- [web.dev: Stick to compositor-only properties](https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count) — 為什麼 `transform` 和 `opacity` 很便宜。
-- [Glenn Fiedler, "Integration Basics"](https://gafferongames.com/post/integration_basics/) — 顯式與半隱式歐拉法，以彈簧為例。
-- [Wikipedia: Limited animation](https://en.wikipedia.org/wiki/Limited_animation) 與 [Twelve basic principles of animation](https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation)。
+- [Apsor Archive（GitHub）](https://github.com/AlexTrinityBlock/apsor-archive) — 浮動館員完整原始碼：[`manifest.json`](https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/public/companions/vellum/manifest.json)、[`companion.css`](https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/src/app/companion/companion.css) 與 [`frontend/src/app/companion/`](https://github.com/AlexTrinityBlock/apsor-archive/tree/main/frontend/src/app/companion)。
+- [MDN: `pointer-events`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/pointer-events) 與 [`touch-action`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action) — 透明浮動層穿透與手機拖曳防捲動。
+- [MDN: Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events) 與 [`Element.setPointerCapture()`](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture) — 統一處理滑鼠、手指與觸控筆拖曳。
+- [MDN: `requestAnimationFrame`](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) 與 [`HTMLImageElement.decode()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/decode) — 同步螢幕更新率與無閃爍切換影格。
+- [MDN: Using CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)、[`CSSStyleDeclaration.setProperty()`](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/setProperty)、[`transform-origin`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-origin) 與 [`will-change`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/will-change)。
+- [MDN: `prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion) — 尊重作業系統的減少動態偏好。
+- [web.dev: Stick to compositor-only properties](https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count) — 為什麼只改 `transform` 與 `opacity` 能在 GPU 順暢跑滿 60 fps。
+- [Glenn Fiedler, "Integration Basics"](https://gafferongames.com/post/integration_basics/) — 顯式與半隱式歐拉法在彈簧物理上的穩定度比較。
+- [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_(computer_graphics))、[Limited animation](https://en.wikipedia.org/wiki/Limited_animation) 與 [Twelve basic principles of animation](https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation)。
+
+<p class="mfig-source-note"><strong>主要原始出處總整理：</strong>專案原始碼 <a href="https://github.com/AlexTrinityBlock/apsor-archive">AlexTrinityBlock/apsor-archive</a> · 角色清單 <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/public/companions/vellum/manifest.json">vellum/manifest.json</a> · 浮動層樣式 <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/src/app/companion/companion.css">companion.css</a> · 瀏覽器規範 <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/pointer-events">MDN pointer-events</a>、<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action">MDN touch-action</a>、<a href="https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events">MDN Pointer Events</a>、<a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame">MDN requestAnimationFrame</a> · 物理積分參考 <a href="https://gafferongames.com/post/integration_basics/">Integration Basics</a>。</p>

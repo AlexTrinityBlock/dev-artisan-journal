@@ -2183,3 +2183,259 @@
     font-size: 10px;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   SPRITE FILMSTRIP & FIXED-LAYER DIAGRAM — draggable character post
+   ═══════════════════════════════════════════════════════════════ */
+.post-container .prose-inner .lv-strip-card,
+.post-container .prose-inner .lv-diagram-card {
+  --lv-accent: #b08a36;
+  margin: 26px 0;
+  border: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+}
+
+.post-container .prose-inner .lv-strip-head,
+.post-container .prose-inner .lv-diagram-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-bottom: 0.7px solid var(--mono-grid);
+  background: var(--mono-bg-subtle);
+}
+
+.post-container .prose-inner .lv-strip-head .card-tag,
+.post-container .prose-inner .lv-diagram-head .card-tag {
+  margin: 0;
+}
+
+.post-container .prose-inner .lv-strip-sub,
+.post-container .prose-inner .lv-diagram-sub {
+  font-family: var(--mono-font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--mono-label);
+}
+
+.post-container .prose-inner .lv-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+  border-bottom: 0.7px solid var(--mono-grid);
+  background: var(--mono-bg-subtle);
+}
+
+.post-container .prose-inner .lv-strip-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border: 0.7px solid var(--mono-l5);
+  background: var(--mono-paper);
+}
+
+.post-container .prose-inner .lv-strip-cell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  border-bottom: 0.7px solid var(--mono-grid);
+  background: var(--mono-bg-subtle);
+}
+
+.post-container .prose-inner .lv-strip-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 10px 12px;
+  border: 0;
+  background: var(--mono-paper);
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.post-container .prose-inner .lv-strip-stage:hover {
+  background: var(--mono-bg-subtle);
+  text-decoration: none;
+}
+
+.post-container .prose-inner .lv-strip-stage:focus-visible,
+.post-container .prose-inner .lv-strip-open:focus-visible {
+  outline: 1.5px solid var(--mono-ink);
+  outline-offset: -2px;
+}
+
+.post-container .prose-inner .lv-strip-cell img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 300px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px rgba(28, 28, 26, 0.14));
+}
+
+.post-container .prose-inner .lv-strip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 7px;
+  border: 0.7px solid var(--mono-l5);
+  background: var(--mono-paper);
+  font-family: var(--mono-font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--mono-ink);
+  white-space: nowrap;
+}
+
+.post-container .prose-inner .lv-strip-file {
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  color: var(--mono-label);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post-container .prose-inner .lv-strip-cell-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+  border-top: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+}
+
+.post-container .prose-inner .lv-strip-open {
+  border: 0;
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--mono-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 160ms ease;
+}
+
+.post-container .prose-inner .lv-strip-open:hover {
+  color: var(--lv-accent);
+}
+
+.post-container .prose-inner .lv-strip-loops {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--mono-bg-subtle);
+}
+
+.post-container .prose-inner .lv-strip-loop {
+  padding: 12px 14px;
+  border-right: 0.7px solid var(--mono-grid);
+}
+
+.post-container .prose-inner .lv-strip-loop:last-child {
+  border-right: 0;
+}
+
+.post-container .prose-inner .lv-strip-loop-title {
+  display: block;
+  margin-bottom: 5px;
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--mono-label);
+}
+
+.post-container .prose-inner .lv-strip-loop--good .lv-strip-loop-title {
+  color: var(--mono-ink);
+}
+
+.post-container .prose-inner .lv-strip-seq {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--mono-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--mono-ink);
+}
+
+.post-container .prose-inner .lv-strip-seq .lv-jump {
+  color: #8f4a28;
+}
+
+.post-container .prose-inner .lv-strip-seq .lv-smooth {
+  color: var(--lv-accent);
+}
+
+.post-container .prose-inner .lv-strip-desc {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--mono-l2);
+}
+
+.post-container .prose-inner .lv-diagram-body {
+  padding: 16px 14px 10px;
+  background: var(--mono-paper);
+}
+
+.post-container .prose-inner .lv-diagram-body svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.post-container .prose-inner .lv-strip-cap,
+.post-container .prose-inner .lv-diagram-cap {
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--mono-l2);
+}
+
+.post-container .prose-inner .lv-strip-cap b,
+.post-container .prose-inner .lv-diagram-cap b {
+  color: var(--mono-ink);
+}
+
+@media (max-width: 720px) {
+  .post-container .prose-inner .lv-strip-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 12px;
+  }
+
+  .post-container .prose-inner .lv-strip-cell img {
+    height: 310px;
+  }
+
+  .post-container .prose-inner .lv-strip-loops {
+    grid-template-columns: 1fr;
+  }
+
+  .post-container .prose-inner .lv-strip-loop {
+    border-right: 0;
+    border-bottom: 0.7px solid var(--mono-grid);
+  }
+
+  .post-container .prose-inner .lv-strip-loop:last-child {
+    border-bottom: 0;
+  }
+}
