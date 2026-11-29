@@ -8,7 +8,7 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "12 min read"
 cardImage: "./cover.webp"
-cardImageAlt: "Editorial cover diagram for Antigravity CLI (agy) pairing a dark terminal running /plan and parallel SubAgents on the left with a coordinator, reactive wakeup, and customization precedence diagram on the right"
+cardImageAlt: "Official Google Antigravity CLI launch banner featuring the multicolored pixelated Antigravity A mark and Google Antigravity CLI wordmark against a dark blue orbital particle field"
 ---
 
 # Antigravity CLI (agy) Complete Guide: Slash Commands, SubAgents, and Customizations
@@ -17,7 +17,7 @@ The first time most engineers run `agy` in a terminal, it is easy to mistake it 
 
 It reads and edits code, executes tests inside an OS-level terminal sandbox, switches cleanly between planning and execution via slash commands, delegates heavy work to parallel background **SubAgents** (with event-driven **Reactive Wakeup** and zero polling loops), and loads version-controlled project customizations — `AGENTS.md`, Rules, Skills, Hooks, and MCP servers — so team standards become automatic engineering discipline on every launch.
 
-<p class="mfig-source-note"><span class="mfig-source-label">OFFICIAL DOCS</span> <a href="https://antigravity.google/docs/getting-started">Getting Started</a> · <a href="https://antigravity.google/docs/cli/reference">CLI Reference</a> · <a href="https://antigravity.google/docs/cli/best-practices">CLI Best Practices</a> · <a href="https://antigravity.google/docs/subagents">Subagents</a> · <a href="https://antigravity.google/docs/skills">Skills</a> &amp; <a href="https://antigravity.google/docs/rules">Rules</a></p>
+<p class="mfig-source-note"><span class="mfig-source-label">OFFICIAL DOCS</span> <a href="https://antigravity.google/blog/introducing-google-antigravity-cli">Antigravity CLI Announcement</a> · <a href="https://antigravity.google/docs/getting-started">Getting Started</a> · <a href="https://antigravity.google/docs/cli/reference">CLI Reference</a> · <a href="https://antigravity.google/docs/cli/modes">CLI Modes</a> · <a href="https://antigravity.google/docs/cli/best-practices">CLI Best Practices</a> · <a href="https://antigravity.google/docs/subagents">Subagents</a> · <a href="https://antigravity.google/docs/skills">Skills</a> &amp; <a href="https://antigravity.google/docs/rules">Rules</a></p>
 
 Before walking through each layer step by step, try the **live interactive `agy` terminal simulator** below. Click any slash-command chip — or type `/plan`, `/learn`, `/compact`, `/diff`, `/rewind`, or `agy --help` into the prompt and press Enter — to inspect what `agy` triggers under the hood.
 
@@ -125,6 +125,11 @@ Internalize these shortcuts and the TUI starts feeling like a native extension o
 
 > **Recommended Safety Baseline**: Set `"enableTerminalSandbox": true` and `"toolPermission": "proceed-in-sandbox"` in `~/.gemini/antigravity-cli/settings.json` (or use `"agentMode": "auto"` where supported). Reversible tests run autonomously inside the sandbox, while irreversible or outside-sandbox actions still pause for your confirmation.
 
+<figure class="agy-avif-fig">
+  <img src="/images/antigravity-cli/official-cli-plan-mode.avif" alt="Official Google Antigravity CLI screenshot showing Plan mode presenting an implementation_plan.md artifact for inline review with keyboard controls y/n to approve or reject, Shift+A to approve all, p to preview, and Ctrl+G to open in an editor" width="896" height="599" loading="lazy" />
+  <figcaption><strong>Official CLI Screenshot — Plan Mode &amp; Artifact Review (AVIF, 23.9 KB):</strong> In <code>plan</code> mode, <code>agy</code> drafts an <code>implementation_plan.md</code> artifact and pauses for review with inline keyboard actions (<code>y/n</code>, <code>Shift+A</code>, <code>p</code>, <code>Ctrl+G</code>) before touching code. Source: <a href="https://antigravity.google/docs/cli/modes">Google Antigravity CLI Modes Documentation</a>.</figcaption>
+</figure>
+
 ---
 
 ## Step 2: Slash Command Field Guide (Which One Should You Run?)
@@ -170,6 +175,11 @@ Before fanning out parallel SubAgents, enforce one golden rule — **never let t
 3. **`branch` (fully isolated clone)**: Best for speculative rewrites or risky experiments you may want to discard cleanly.
 
 > **When to graduate to `run_workflow` (Dynamic Workflows):** When your task scales beyond a handful of SubAgents — for example, reviewing 20 changed modules in parallel or running a staged `research → implement → verify → aggregate` pipeline — run `/run-workflow`. The agent writes a compact Python orchestration script using `agent`, `parallel`, and `pipeline` primitives that you can approve, watch live, and reuse.
+
+<figure class="agy-avif-fig">
+  <img src="/images/antigravity-cli/official-cli-workflow-tree.avif" alt="Official Google Antigravity CLI screenshot running /run-workflow to fan out four parallel research SubAgents across Python modules in src/bookstore with live Discover and Review phase tree status" width="1200" height="678" loading="lazy" />
+  <figcaption><strong>Official CLI Screenshot — Parallel SubAgents via <code>/run-workflow</code> (AVIF, 45.6 KB):</strong> A live Antigravity CLI session fanning out 4 parallel <code>research</code> SubAgents across <code>src/bookstore</code> with an expandable <code>Discover → Review</code> phase tree and background task indicator (<code>3/4 agents running</code>). Source: <a href="https://antigravity.google/docs/dynamic-workflows">Google Antigravity Dynamic Workflows Documentation</a>.</figcaption>
+</figure>
 
 <figure class="mfig-fig mfig-fig-arch">
   <figcaption>
@@ -261,6 +271,11 @@ When customizations exist in multiple locations, Antigravity resolves them in **
 Two built-in safeguards keep your context window crisp even in large monorepos:
 - **Progressive Disclosure**: Skills are **not** loaded in full at startup — only their `name` and `description` are injected. Full `SKILL.md` contents load only when activated.
 - **Rules Budget Guardrail**: Individual rule files cap at **24 KB (24,000 bytes)**, and always-on/global rules share a dedicated **20,000-token** budget. Over-budget rules gracefully demote to file-path pointers so the agent reads them on demand instead of crowding out your code.
+
+<figure class="agy-avif-fig">
+  <img src="/images/antigravity-cli/official-cli-agents-panel.avif" alt="Official Google Antigravity CLI /agents panel screenshot showing Workspace customization path .agents/agents/{agent_name}/agent.md alongside Global path ~/.gemini/config/agents/{agent_name}/agent.md and available subagents" width="896" height="599" loading="lazy" />
+  <figcaption><strong>Official CLI Screenshot — Workspace vs. Global Discovery in <code>/agents</code> (AVIF, 14.0 KB):</strong> Inside the interactive <code>/agents</code> panel, <code>agy</code> displays both Workspace-scoped (<code>.agents/</code>) and Global-scoped (<code>~/.gemini/config/</code>) definitions alongside live subagent controls. Source: <a href="https://antigravity.google/docs/cli/commands/agents">Google Antigravity CLI <code>/agents</code> Reference</a>.</figcaption>
+</figure>
 
 Toggle the six sources in **Interactive Lab #2** below to see how the effective precedence stack, conflict winner, resolved paths, and token budget bar update live.
 
@@ -424,6 +439,6 @@ Drop this checklist into your team handbook so any engineer can dial in `agy` in
 - [Subagents Guide](https://antigravity.google/docs/subagents) & [Dynamic Workflows](https://antigravity.google/docs/dynamic-workflows)
 - [Customization Docs: Skills](https://antigravity.google/docs/skills) · [Rules](https://antigravity.google/docs/rules) · [Hooks](https://antigravity.google/docs/hooks) · [Plugins](https://antigravity.google/docs/plugins) · [MCP](https://antigravity.google/docs/mcp) · [Terminal Sandbox](https://antigravity.google/docs/sandbox)
 
-<p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> All commands, keybindings, settings keys, and customization precedence rules are verified against Google Antigravity official documentation: <a href="https://antigravity.google/docs/getting-started">Getting Started</a>, <a href="https://antigravity.google/docs/cli/reference">CLI Reference</a>, <a href="https://antigravity.google/docs/cli/best-practices">CLI Best Practices</a>, <a href="https://antigravity.google/docs/features">Features</a>, <a href="https://antigravity.google/docs/subagents">Subagents</a>, <a href="https://antigravity.google/docs/skills">Skills</a>, <a href="https://antigravity.google/docs/rules">Rules</a>, and <a href="https://antigravity.google/llms.txt">antigravity.google/llms.txt</a>.</p>
+<p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> All commands, keybindings, settings keys, customization precedence rules, and official visuals are verified against Google Antigravity official publications: <a href="https://antigravity.google/blog/introducing-google-antigravity-cli">Introducing Google Antigravity CLI</a>, <a href="https://antigravity.google/docs/getting-started">Getting Started</a>, <a href="https://antigravity.google/docs/cli/reference">CLI Reference</a>, <a href="https://antigravity.google/docs/cli/modes">CLI Modes</a>, <a href="https://antigravity.google/docs/cli/commands/agents">CLI <code>/agents</code></a>, <a href="https://antigravity.google/docs/cli/best-practices">CLI Best Practices</a>, <a href="https://antigravity.google/docs/dynamic-workflows">Dynamic Workflows</a>, <a href="https://antigravity.google/docs/subagents">Subagents</a>, <a href="https://antigravity.google/docs/skills">Skills</a>, <a href="https://antigravity.google/docs/rules">Rules</a>, and <a href="https://antigravity.google/llms.txt">antigravity.google/llms.txt</a>.</p>
 
 <script src="/js/antigravity-cli-demo.js" defer></script>

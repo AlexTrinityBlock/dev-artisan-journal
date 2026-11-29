@@ -12,10 +12,27 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const base = (process.argv[2] ?? 'http://localhost:4331').replace(/\/$/, '');
+
+function findPlaywrightChrome() {
+  const cacheDir = join(homedir(), '.cache', 'ms-playwright');
+  if (!existsSync(cacheDir)) return null;
+  const dirs = readdirSync(cacheDir)
+    .filter((name) => name.startsWith('chromium-'))
+    .sort()
+    .reverse();
+  for (const dir of dirs) {
+    for (const sub of ['chrome-linux64/chrome', 'chrome-linux/chrome']) {
+      const candidate = join(cacheDir, dir, sub);
+      if (existsSync(candidate)) return candidate;
+    }
+  }
+  return null;
+}
 
 const chromeCandidates = [
   process.env.CHROME_PATH,
@@ -24,6 +41,10 @@ const chromeCandidates = [
   `${process.env.LOCALAPPDATA}\\Google\\Chrome\\Application\\chrome.exe`,
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  findPlaywrightChrome(),
 ];
 
 const chrome = chromeCandidates.find((path) => path && existsSync(path));

@@ -8,7 +8,7 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "12 分鐘"
 cardImage: "./cover.webp"
-cardImageAlt: "Antigravity CLI（agy）編輯風封面圖：左側為深色終端機示範 /plan 與並行 SubAgent 輸出，右側為協調者、反應式喚醒與客製化優先權架構圖"
+cardImageAlt: "Google Antigravity CLI 官方發表主視覺橫幅：深色軌道粒子背景搭配彩色像素風 Antigravity A 標誌與 Google Antigravity CLI 官方字標"
 ---
 
 # Antigravity CLI（agy）完全教學：從斜線指令、SubAgent 協作到自訂技能與規則
@@ -17,7 +17,7 @@ cardImageAlt: "Antigravity CLI（agy）編輯風封面圖：左側為深色終�
 
 它能直接讀寫檔案、在作業系統沙箱裡跑測試、用斜線指令切換規劃與審查工作流、把繁重任務拆給背景並行運作的 **SubAgent**（且透過反應式喚醒完全不需要輪詢），更能讀懂專案裡的版本控管檔案——`AGENTS.md`、Rules、Skills、Hooks 與 MCP 伺服器——把團隊口頭約定變成每次啟動都自動遵守的工程紀律。
 
-<p class="mfig-source-note"><span class="mfig-source-label">官方原文文件</span> <a href="https://antigravity.google/docs/getting-started">Antigravity 快速入門</a> · <a href="https://antigravity.google/docs/cli/reference">CLI 指令與設定完整參考</a> · <a href="https://antigravity.google/docs/cli/best-practices">CLI 最佳實務</a> · <a href="https://antigravity.google/docs/subagents">Subagents 文件</a> · <a href="https://antigravity.google/docs/skills">Skills</a> &amp; <a href="https://antigravity.google/docs/rules">Rules 規範</a></p>
+<p class="mfig-source-note"><span class="mfig-source-label">官方原文文件</span> <a href="https://antigravity.google/blog/introducing-google-antigravity-cli">Antigravity CLI 官方公告</a> · <a href="https://antigravity.google/docs/getting-started">Antigravity 快速入門</a> · <a href="https://antigravity.google/docs/cli/reference">CLI 指令與設定完整參考</a> · <a href="https://antigravity.google/docs/cli/modes">CLI 執行模式</a> · <a href="https://antigravity.google/docs/cli/best-practices">CLI 最佳實務</a> · <a href="https://antigravity.google/docs/subagents">Subagents 文件</a> · <a href="https://antigravity.google/docs/skills">Skills</a> &amp; <a href="https://antigravity.google/docs/rules">Rules 規範</a></p>
 
 開始逐章拆解之前，先直接動手玩玩下面這個 **互動式 `agy` 終端機模擬器**。你可以點選上方任一斜線指令按鈕，也可以直接在底部輸入框打 `/plan`、`/learn`、`/compact`、`/diff`、`/rewind` 或 `agy --help` 按下 Enter，看看 `agy` 在底層實際觸發了什麼工具與上下文變化。
 
@@ -125,6 +125,11 @@ Windows 使用者可在 PowerShell 執行 `irm https://antigravity.google/cli/in
 
 > **安全配置建議**：在 `~/.gemini/antigravity-cli/settings.json` 中開啟 `"enableTerminalSandbox": true` 並設定 `"toolPermission": "proceed-in-sandbox"`（或在支援平台使用 `"agentMode": "auto"`），就能讓沙箱內的可逆測試命令全自動跑完，而會動到外部或不可逆操作的指令依然停下來請你把關。
 
+<figure class="agy-avif-fig">
+  <img src="/images/antigravity-cli/official-cli-plan-mode.avif" alt="Google Antigravity CLI 官方截圖：展示 Plan 模式產出 implementation_plan.md 實作計畫 Artifact 並停下來等候審核，提供 y/n 核准拒絕、Shift+A 全部核准、p 預覽與 Ctrl+G 編輯器開啟等快捷操作" width="896" height="599" loading="lazy" />
+  <figcaption><strong>官方 CLI 實機截圖 — Plan 模式與 Artifact 審核（AVIF，23.9 KB）：</strong>在 <code>plan</code> 模式下，<code>agy</code> 會先撰寫 <code>implementation_plan.md</code> 並暫停等待確認，支援 <code>y/n</code>、<code>Shift+A</code>、<code>p</code> 與 <code>Ctrl+G</code> 等鍵盤審核操作。來源：<a href="https://antigravity.google/docs/cli/modes">Google Antigravity CLI Modes 官方文件</a>。</figcaption>
+</figure>
+
 ---
 
 ## 步驟 2：斜線指令全圖鑑（什麼時候該打哪一個？）
@@ -172,6 +177,11 @@ Windows 使用者可在 PowerShell 執行 `irm https://antigravity.google/cli/in
 3. **`branch`（完全隔離克隆分支）**：為高風險實驗或獨立重構建立隔離環境，失敗直接銷毀、成功再合併。
 
 > **何時升級到 `run_workflow`（動態工作流）？** 當任務不是「一兩位 SubAgent」，而是**要對 20 個檔案逐一審查、或跑「研究 → 實作 → 測試 → 匯總」的多階段管線**時，直接執行 `/run-workflow`（底層呼叫 `run_workflow` 工具），讓代理撰寫一小段 Python 編排腳本，用 `parallel`、`pipeline` 與 `agent` 原語做大規模扇出與彙整。
+
+<figure class="agy-avif-fig">
+  <img src="/images/antigravity-cli/official-cli-workflow-tree.avif" alt="Google Antigravity CLI 官方截圖：在終端機執行 /run-workflow 對 src/bookstore 四個 Python 模組平行扇出 research SubAgents，即時顯示 Discover 與 Review 階段樹狀進度與 3/4 agents running 狀態列" width="1200" height="678" loading="lazy" />
+  <figcaption><strong>官方 CLI 實機截圖 — <code>/run-workflow</code> 平行扇出 SubAgents（AVIF，45.6 KB）：</strong>實際終端機同時派發 4 位 <code>research</code> SubAgent 平行審查 <code>src/bookstore</code>，並於即時階段樹與底部狀態列呈現進度（<code>3/4 agents running</code>）。來源：<a href="https://antigravity.google/docs/dynamic-workflows">Google Antigravity Dynamic Workflows 官方文件</a>。</figcaption>
+</figure>
 
 <figure class="mfig-fig mfig-fig-arch">
   <figcaption>
@@ -263,6 +273,11 @@ Windows 使用者可在 PowerShell 執行 `irm https://antigravity.google/cli/in
 同時系統內建兩道精準的上下文防呆機制：
 - **漸進揭露（Progressive Disclosure）**：Skills 預設**不會**整份塞進上下文，只注入 `name` 與 `description`；唯有模型或使用者決定啟用時才讀取完整 `SKILL.md`。
 - **規則預算保護**：單一規則檔上限 **24 KB（24,000 bytes）**，所有常駐與全域規則共用 **20,000 tokens** 的專屬預算；超額的規則會優雅降級成檔案路徑指標，讓代理需要時再讀，絕不擠壓主對話空間。
+
+<figure class="agy-avif-fig">
+  <img src="/images/antigravity-cli/official-cli-agents-panel.avif" alt="Google Antigravity CLI 官方 /agents 面板截圖：清楚並列專案工作區 .agents/agents/{agent_name}/agent.md 與本機全域 ~/.gemini/config/agents/{agent_name}/agent.md 路徑及可用代理清單" width="896" height="599" loading="lazy" />
+  <figcaption><strong>官方 CLI 實機截圖 — <code>/agents</code> 工作區與全域路徑檢視（AVIF，14.0 KB）：</strong>在互動式 <code>/agents</code> 面板中可一眼對照 Workspace（<code>.agents/</code>）與 Global（<code>~/.gemini/config/</code>）設定路徑並即時管理活躍 SubAgent。來源：<a href="https://antigravity.google/docs/cli/commands/agents">Google Antigravity CLI <code>/agents</code> 官方參考</a>。</figcaption>
+</figure>
 
 動手操作下面第二個互動實驗室：勾選或關閉不同客製化層，即時觀察優先權排序、衝突勝出層、解析路徑與規則預算條如何動態變化！
 
@@ -426,6 +441,6 @@ description: >-
 - [Subagents 自訂與權限設定文件](https://antigravity.google/docs/subagents) 與 [Dynamic Workflows 動態編排](https://antigravity.google/docs/dynamic-workflows)
 - [客製化系統：Skills](https://antigravity.google/docs/skills) · [Rules](https://antigravity.google/docs/rules) · [Hooks](https://antigravity.google/docs/hooks) · [Plugins](https://antigravity.google/docs/plugins) · [MCP](https://antigravity.google/docs/mcp) · [Terminal Sandbox](https://antigravity.google/docs/sandbox)
 
-<p class="mfig-source-note"><span class="mfig-source-label">參考與原始出處</span> 本文所有指令、快捷鍵、設定鍵值與客製化優先權均核對自 Google Antigravity 官方文件：<a href="https://antigravity.google/docs/getting-started">Getting Started</a>、<a href="https://antigravity.google/docs/cli/reference">CLI Reference</a>、<a href="https://antigravity.google/docs/cli/best-practices">CLI Best Practices</a>、<a href="https://antigravity.google/docs/features">Features</a>、<a href="https://antigravity.google/docs/subagents">Subagents</a>、<a href="https://antigravity.google/docs/skills">Skills</a>、<a href="https://antigravity.google/docs/rules">Rules</a> 與 <a href="https://antigravity.google/llms.txt">antigravity.google/llms.txt</a>。</p>
+<p class="mfig-source-note"><span class="mfig-source-label">參考與原始出處</span> 本文所有指令、快捷鍵、設定鍵值、客製化優先權與官方實機畫面均核對自 Google Antigravity 官方發布與文件：<a href="https://antigravity.google/blog/introducing-google-antigravity-cli">Introducing Google Antigravity CLI</a>、<a href="https://antigravity.google/docs/getting-started">Getting Started</a>、<a href="https://antigravity.google/docs/cli/reference">CLI Reference</a>、<a href="https://antigravity.google/docs/cli/modes">CLI Modes</a>、<a href="https://antigravity.google/docs/cli/commands/agents">CLI <code>/agents</code></a>、<a href="https://antigravity.google/docs/cli/best-practices">CLI Best Practices</a>、<a href="https://antigravity.google/docs/dynamic-workflows">Dynamic Workflows</a>、<a href="https://antigravity.google/docs/subagents">Subagents</a>、<a href="https://antigravity.google/docs/skills">Skills</a>、<a href="https://antigravity.google/docs/rules">Rules</a> 與 <a href="https://antigravity.google/llms.txt">antigravity.google/llms.txt</a>。</p>
 
 <script src="/js/antigravity-cli-demo.js" defer></script>

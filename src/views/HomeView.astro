@@ -14,11 +14,11 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const data = getCV(lang);
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
-
+const cvHref = lang === 'en' ? `${baseUrl}/cv/` : `${baseUrl}/${lang}/cv/`;
 
 const cvLabel: Record<Lang, string> = {
   en: 'DOWNLOAD // PDF',
-  'zh-hant': '下載我的簡歷',
+  'zh-hant': '下載我的履歷',
   'zh-hans': '下载我的简历',
 };
 
@@ -85,7 +85,7 @@ const mapLabel = data.dispatch.mapLabel;
           </div>
 
           <div class="hero-actions">
-            <a class="mono-btn-chamfer" href={`${baseUrl}/cv/`}>
+            <a class="mono-btn-chamfer" href={cvHref}>
               <span class="chamfer-inner">
                 <span class="btn-tag">CV</span>
                 <span class="btn-label">{cvLabel[lang]}</span>

@@ -13,6 +13,7 @@ const data = getCV(lang);
 
 const copy = {
   en: {
+    htmlLang: 'en',
     kicker: 'DEV ARTISAN // CURRICULUM VITAE',
     continued: 'CURRICULUM VITAE // CONTINUED',
     updated: 'REV. 2026.11 · TAIPEI',
@@ -31,6 +32,7 @@ const copy = {
     location: 'Taipei, Taiwan · UTC+8',
   },
   'zh-hant': {
+    htmlLang: 'zh-Hant',
     kicker: 'DEV ARTISAN // 履歷',
     continued: '履歷 // 續頁',
     updated: '版本 2026.11 · 台北',
@@ -40,7 +42,7 @@ const copy = {
     education: '學歷',
     stack: '技術棧',
     verify: '驗證',
-    download: '下載我的簡歷',
+    download: '下載 PDF',
     print: '列印',
     educationLine: '國立嘉義大學 資訊工程學系 碩士',
     educationNote: '碩士論文發表於 IEEE Xplore（文獻 10210155）：結合 CNN、BiGRU 與多頭自注意力之 SQLi／XSS 偵測架構。',
@@ -48,6 +50,7 @@ const copy = {
     location: '台北，台灣 · UTC+8',
   },
   'zh-hans': {
+    htmlLang: 'zh-Hans',
     kicker: 'DEV ARTISAN // 履历',
     continued: '履历 // 续页',
     updated: '版本 2026.11 · 台北',
@@ -57,7 +60,7 @@ const copy = {
     education: '学历',
     stack: '技术栈',
     verify: '验证',
-    download: '下载我的简历',
+    download: '下载 PDF',
     print: '打印',
     educationLine: '国立嘉义大学 信息工程学系 硕士',
     educationNote: '硕士论文发表于 IEEE Xplore（文献 10210155）：结合 CNN、BiGRU 与多头自注意力之 SQLi／XSS 检测架构。',
@@ -66,13 +69,28 @@ const copy = {
   },
 }[lang];
 
+const fontStacks = {
+  en: {
+    sans: "'Inter', 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif",
+    mono: "'JetBrains Mono', 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', ui-monospace, monospace",
+  },
+  'zh-hant': {
+    sans: "'Inter', 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif",
+    mono: "'JetBrains Mono', 'Noto Sans CJK TC', 'Noto Sans TC', 'Microsoft JhengHei', ui-monospace, monospace",
+  },
+  'zh-hans': {
+    sans: "'Inter', 'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+    mono: "'JetBrains Mono', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', ui-monospace, monospace",
+  },
+}[lang];
+
 const email = data.dispatch.term.find((row) => row.v.includes('@'))?.v ?? '';
 const phone = data.dispatch.term.find((row) => /^\+\d/.test(row.v))?.v ?? '';
 const site = new URL(Astro.site ?? 'https://blog.alextrinitywolf.com').host;
 
-// A CV stays readable at two pages; the site keeps the full bullet list.
+// Keep the print CV concise and scannable; the web profile holds the full bullet list.
 const bulletLimit: Record<string, number> = {
-  'NODE // CURRENT': 4,
+  'NODE // CURRENT': 5,
   'NODE // TECHNICAL TRAINING': 1,
   'NODE // ACADEMIC ADVISORY': 1,
   'NODE // NATIONAL CYBER SECURITY': 2,
@@ -80,18 +98,13 @@ const bulletLimit: Record<string, number> = {
   'NODE // RESEARCH & THESIS': 2,
   'NODE // EARLY CAREER': 1,
 };
-// The print CV stops at 2021: the four-month 2019 web role stays on the site only.
+
+// The print CV starts from 2021; the four-month 2019 role stays on the web profile only.
 const printedTimeline = data.timeline.filter((entry) => entry.tag !== 'NODE // EARLY CAREER');
 const jobs = printedTimeline.map((entry) => ({
   ...entry,
   shown: entry.bullets.slice(0, bulletLimit[entry.tag] ?? entry.bullets.length),
 }));
-
-// Fixed A4 blocks: the first page takes as many roles as fit, the rest flow
-// onto page two next to skills, credentials and education.
-const breakAt = ({ en: 4, 'zh-hant': 5, 'zh-hans': 5 } as Record<string, number>)[lang] ?? 4;
-const pageOne = jobs.slice(0, breakAt);
-const pageTwo = jobs.slice(breakAt);
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -104,34 +117,109 @@ const fontFaces = [
   ...[400, 500, 600, 700].map((w) => fontFace('JetBrains Mono', w, `jetbrains-mono-${w}.woff2`)),
 ].join('\n');
 
-const pdfHref = `${baseUrl}/cv/alex-hsiao-cv-${lang}.pdf`;
-const langHref = (locale: Lang) => (locale === 'en' ? '/cv/' : `/${locale}/cv/`);
+const cssEscape = (str: string) => str.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
 
-const icons = {
-  route:
-    '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
-  layers:
-    '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>',
-  badge:
-    '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
-  cap:
-    '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
-};
+// Dynamic @page rules + locale font variables injected inline so Chromium's
+// CSS Paged Media margin boxes carry localized running headers/footers and
+// automatic page counters without rigid fixed-height sheet containers.
+const pagedMediaStyles = `
+:root {
+  --sans: ${fontStacks.sans};
+  --mono: ${fontStacks.mono};
+}
+
+@page {
+  size: A4 portrait;
+  margin: 16.5mm 14mm 14.5mm 14mm;
+  background: #F0EFEB;
+
+  @top-left {
+    content: "${cssEscape(copy.continued)}";
+    font-family: ${fontStacks.mono};
+    font-size: 6.4pt;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #8F8E88;
+    vertical-align: bottom;
+    padding-bottom: 2.2mm;
+    margin-bottom: 4mm;
+    border-bottom: 0.7px solid #1C1C1A;
+    white-space: nowrap;
+  }
+
+  @top-right {
+    content: "${cssEscape(`${data.hero.name} · ${copy.updated}`)}";
+    font-family: ${fontStacks.mono};
+    font-size: 6.4pt;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #8F8E88;
+    vertical-align: bottom;
+    padding-bottom: 2.2mm;
+    margin-bottom: 4mm;
+    border-bottom: 0.7px solid #1C1C1A;
+    white-space: nowrap;
+  }
+
+  @bottom-left {
+    content: "${cssEscape(copy.footnote)}";
+    font-family: ${fontStacks.mono};
+    font-size: 6.1pt;
+    letter-spacing: 0.025em;
+    color: #8F8E88;
+    vertical-align: top;
+    padding-top: 2.2mm;
+    margin-top: 3mm;
+    border-top: 0.7px solid #1C1C1A;
+    white-space: nowrap;
+  }
+
+  @bottom-right {
+    content: counter(page, decimal-leading-zero) " / " counter(pages, decimal-leading-zero);
+    font-family: ${fontStacks.mono};
+    font-size: 6.3pt;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #8F8E88;
+    vertical-align: top;
+    padding-top: 2.2mm;
+    margin-top: 3mm;
+    border-top: 0.7px solid #1C1C1A;
+    white-space: nowrap;
+  }
+}
+
+@page :first {
+  margin-top: 12mm;
+
+  @top-left {
+    content: none;
+    border-bottom: none;
+  }
+
+  @top-right {
+    content: none;
+    border-bottom: none;
+  }
+}
+`;
+
+const pdfFile = `alex-hsiao-cv-${lang}.pdf`;
+const pdfHref = `${baseUrl}/cv/${pdfFile}`;
+const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${baseUrl}/${locale}/cv/`);
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={copy.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{`${data.hero.name} — CV`}</title>
     <meta name="robots" content="noindex" />
-    <style is:inline set:html={fontFaces}></style>
+    <style is:inline set:html={`${fontFaces}\n${pagedMediaStyles}`}></style>
     <style>
       :root {
         color-scheme: light;
-        --sans: 'Inter', 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
-        --mono: 'JetBrains Mono', 'Noto Sans TC', 'Microsoft JhengHei', ui-monospace, monospace;
       }
 
       * {
@@ -142,13 +230,19 @@ const icons = {
         print-color-adjust: exact;
       }
 
+      html {
+        background: var(--mono-paper);
+      }
+
       body {
         font-family: var(--sans);
-        font-size: 8.5pt;
-        line-height: 1.42;
+        font-size: 8.4pt;
+        line-height: 1.44;
         color: var(--mono-ink);
         background: var(--mono-bg-subtle);
         -webkit-font-smoothing: antialiased;
+        min-height: auto;
+        display: block;
       }
 
       a {
@@ -156,46 +250,56 @@ const icons = {
         text-decoration: none;
       }
 
-      @page {
-        size: A4;
-        margin: 0;
-      }
-
-      /* One sheet = one printed page, paper tone edge to edge. */
-      .page {
-        width: 210mm;
-        height: 296.8mm;
-        padding: 14mm 14mm 12mm;
+      /* Single continuous editorial document: flows naturally across A4 pages. */
+      .cv-doc {
+        display: block;
         background: var(--mono-paper);
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
       }
 
       @media screen {
         body {
-          padding: 28px 16px 60px;
+          padding: 28px 16px 76px;
         }
 
-        .page {
-          margin: 0 auto 24px;
+        .cv-doc {
+          width: min(210mm, 100%);
+          margin: 0 auto;
+          padding: 14mm 15mm 14mm;
           box-shadow: 0 12px 40px rgba(28, 28, 26, 0.1);
+        }
+
+        .screen-foot {
+          margin-top: 8mm;
+          padding-top: 2.6mm;
+          border-top: 0.7px solid var(--mono-ink);
+          font-family: var(--mono);
+          font-size: 6.4pt;
+          letter-spacing: 0.04em;
+          color: var(--mono-muted);
+          display: flex;
+          justify-content: space-between;
+          gap: 10mm;
         }
       }
 
       @media print {
+        html,
         body {
-          background: none;
-        }
-
-        .page {
+          background: var(--mono-paper);
+          padding: 0;
           margin: 0;
-          box-shadow: none;
-          break-after: page;
         }
 
-        .page:last-of-type {
-          break-after: auto;
+        .cv-doc {
+          width: 100%;
+          margin: 0;
+          padding: 0;
+          box-shadow: none;
+          background: var(--mono-paper);
+        }
+
+        .screen-foot {
+          display: none !important;
         }
       }
 
@@ -253,26 +357,31 @@ const icons = {
       }
 
       /* ── Masthead ────────────────────────────────────────────── */
+      .masthead {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
       .strip {
         display: flex;
         justify-content: space-between;
         gap: 12px;
         font-family: var(--mono);
-        font-size: 6.8pt;
+        font-size: 6.7pt;
         font-weight: 600;
         letter-spacing: 0.16em;
         text-transform: uppercase;
         color: var(--mono-muted);
-        padding-bottom: 3.4mm;
+        padding-bottom: 3mm;
         border-bottom: 0.7px solid var(--mono-ink);
       }
 
       h1 {
-        margin-top: 4.2mm;
-        font-size: 24pt;
+        margin-top: 3.8mm;
+        font-size: 23.5pt;
         font-weight: 800;
         letter-spacing: -0.035em;
-        line-height: 1.02;
+        line-height: 1.04;
       }
 
       h1 .alias {
@@ -283,19 +392,19 @@ const icons = {
       }
 
       .role {
-        margin-top: 2mm;
+        margin-top: 1.8mm;
         font-family: var(--mono);
-        font-size: 7.8pt;
+        font-size: 7.7pt;
         font-weight: 700;
         letter-spacing: 0.22em;
         text-transform: uppercase;
       }
 
       .intro {
-        margin-top: 2.6mm;
-        max-width: 152mm;
-        font-size: 8.5pt;
-        line-height: 1.45;
+        margin-top: 2.4mm;
+        max-width: 158mm;
+        font-size: 8.4pt;
+        line-height: 1.46;
         color: var(--mono-l2);
       }
 
@@ -303,42 +412,44 @@ const icons = {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 2mm 6mm;
-        margin-top: 4.4mm;
-        padding-top: 2.4mm;
+        margin-top: 3.8mm;
+        padding-top: 2.2mm;
         border-top: 0.7px solid var(--mono-grid);
       }
 
       .contact div {
-        font-size: 8.2pt;
+        font-size: 8.1pt;
         font-weight: 600;
       }
 
       .contact span {
         display: block;
         font-family: var(--mono);
-        font-size: 6.2pt;
+        font-size: 6.1pt;
         font-weight: 700;
         letter-spacing: 0.14em;
         color: var(--mono-muted);
-        margin-bottom: 0.4mm;
+        margin-bottom: 0.35mm;
       }
 
       /* ── Sections ────────────────────────────────────────────── */
-      section {
-        margin-top: 4.6mm;
+      .cv-section {
+        display: block;
+        margin-top: 4.8mm;
       }
 
       h2 {
         display: flex;
         align-items: center;
         gap: 2.2mm;
-        padding-bottom: 1.5mm;
-        margin-bottom: 0.4mm;
+        padding-bottom: 1.4mm;
+        margin-bottom: 0.6mm;
         border-bottom: 0.7px solid var(--mono-ink);
         font-size: 9pt;
         font-weight: 800;
         letter-spacing: 0.02em;
         break-after: avoid;
+        page-break-after: avoid;
       }
 
       h2 svg {
@@ -351,15 +462,17 @@ const icons = {
       /* ── Experience ──────────────────────────────────────────── */
       .job {
         display: grid;
-        grid-template-columns: 38mm 1fr;
-        gap: 6mm;
-        padding: 1.5mm 0;
+        grid-template-columns: 36.5mm 1fr;
+        gap: 5.5mm;
+        padding: 1.8mm 0;
         border-bottom: 0.7px solid var(--mono-grid);
         break-inside: avoid;
+        page-break-inside: avoid;
       }
 
       .job:last-of-type {
         border-bottom: none;
+        padding-bottom: 0.6mm;
       }
 
       .period {
@@ -367,9 +480,9 @@ const icons = {
         align-items: center;
         gap: 1.4mm;
         font-family: var(--mono);
-        font-size: 7.1pt;
+        font-size: 7pt;
         font-weight: 700;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.04em;
       }
 
       .job-icon {
@@ -381,34 +494,40 @@ const icons = {
 
       .company {
         margin-top: 0.8mm;
-        font-size: 8.4pt;
+        font-size: 8.3pt;
         font-weight: 700;
         line-height: 1.3;
       }
 
       .title {
-        margin-top: 0.6mm;
-        font-size: 8pt;
+        margin-top: 0.5mm;
+        font-size: 7.9pt;
         color: var(--mono-l3);
       }
 
       .place {
-        margin-top: 0.6mm;
+        margin-top: 0.5mm;
         font-family: var(--mono);
-        font-size: 6.4pt;
+        font-size: 6.3pt;
         color: var(--mono-muted);
       }
 
       ul {
         list-style: none;
+        orphans: 3;
+        widows: 3;
       }
 
       li {
         position: relative;
         padding-left: 3.4mm;
         margin-bottom: 1mm;
-        font-size: 8.2pt;
-        line-height: 1.42;
+        font-size: 8.15pt;
+        line-height: 1.43;
+      }
+
+      li:last-child {
+        margin-bottom: 0;
       }
 
       li::before {
@@ -426,9 +545,9 @@ const icons = {
       }
 
       .stack {
-        margin-top: 1.1mm;
+        margin-top: 1.2mm;
         font-family: var(--mono);
-        font-size: 6.6pt;
+        font-size: 6.5pt;
         line-height: 1.45;
         color: var(--mono-muted);
       }
@@ -441,64 +560,29 @@ const icons = {
       /* ── Skills / education rows ─────────────────────────────── */
       .row {
         display: grid;
-        grid-template-columns: 38mm 1fr;
-        gap: 6mm;
+        grid-template-columns: 34mm 1fr;
+        gap: 5mm;
         padding: 2mm 0;
         border-bottom: 0.7px solid var(--mono-grid);
         break-inside: avoid;
+        page-break-inside: avoid;
       }
 
       .row:last-of-type {
         border-bottom: none;
+        padding-bottom: 0.6mm;
       }
 
       .row dt {
         font-size: 8.2pt;
         font-weight: 700;
+        line-height: 1.35;
       }
 
       .row dd {
-        font-size: 8.4pt;
+        font-size: 8.25pt;
         color: var(--mono-l2);
-        line-height: 1.45;
-      }
-
-      /* Page two carries fewer blocks, so it gets a roomier rhythm. */
-      .page:last-of-type section {
-        margin-top: 4.6mm;
-      }
-
-      .page:last-of-type .row {
-        padding: 2.5mm 0;
-      }
-
-      .page:last-of-type .cert {
-        padding: 2.2mm 0;
-      }
-
-      /* ── Certifications ──────────────────────────────────────── */
-      .certs {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        column-gap: 6mm;
-      }
-
-      .cert {
-        display: grid;
-        grid-template-columns: 22mm 1fr;
-        gap: 3mm;
-        align-items: center;
-        padding: 1.4mm 0;
-        border-bottom: 0.7px solid var(--mono-grid);
-        break-inside: avoid;
-      }
-
-      .cert-thumb {
-        width: 100%;
-        height: 12mm;
-        object-fit: contain;
-        border: 0.7px solid var(--mono-grid);
-        background: #ffffff;
+        line-height: 1.46;
       }
 
       .skill {
@@ -516,12 +600,45 @@ const icons = {
 
       .sep {
         color: var(--mono-faint);
-        margin: 0 1.4mm;
+        margin: 0 1.3mm;
+      }
+
+      /* ── Certifications ──────────────────────────────────────── */
+      .certs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 5mm;
+      }
+
+      .cert {
+        display: grid;
+        grid-template-columns: 21mm 1fr;
+        gap: 2.8mm;
+        align-items: center;
+        padding: 1.8mm 0;
+        border-bottom: 0.7px solid var(--mono-grid);
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      /* Keep an odd final credential (IEEE publication) balanced across both columns. */
+      .cert:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        border-bottom: none;
+        padding-bottom: 0.6mm;
+      }
+
+      .cert-thumb {
+        width: 100%;
+        height: 12mm;
+        object-fit: contain;
+        border: 0.7px solid var(--mono-grid);
+        background: #ffffff;
       }
 
       .cert b {
         display: block;
-        font-size: 8.1pt;
+        font-size: 8pt;
         font-weight: 700;
         line-height: 1.3;
       }
@@ -530,8 +647,8 @@ const icons = {
         display: block;
         margin-top: 0.4mm;
         font-family: var(--mono);
-        font-size: 6.2pt;
-        letter-spacing: 0.03em;
+        font-size: 5.75pt;
+        letter-spacing: 0.005em;
         color: var(--mono-muted);
       }
 
@@ -540,25 +657,29 @@ const icons = {
         border-bottom: 0.5px solid var(--mono-faint);
       }
 
-      .foot {
-        margin-top: auto;
-        padding-top: 2.6mm;
-        border-top: 0.7px solid var(--mono-ink);
-        font-family: var(--mono);
-        font-size: 6.4pt;
-        letter-spacing: 0.04em;
-        color: var(--mono-muted);
-        display: flex;
-        justify-content: space-between;
-        gap: 10mm;
+      @media screen and (max-width: 720px) {
+        .cv-doc {
+          padding: 20px 16px;
+        }
+
+        .contact,
+        .certs,
+        .job,
+        .row {
+          grid-template-columns: 1fr;
+        }
+
+        .cert:last-child:nth-child(odd) {
+          grid-column: auto;
+        }
       }
     </style>
   </head>
 
   <body>
     <div class="toolbar">
-      <a href={pdfHref}>{copy.download}</a>
-      <button onclick="window.print()">{copy.print}</button>
+      <a href={pdfHref} download={pdfFile}>{copy.download}</a>
+      <button type="button" onclick="window.print()">{copy.print}</button>
       <div class="lang">
         {(['en', 'zh-hant', 'zh-hans'] as Lang[]).map((locale) => (
           <a href={langHref(locale)} aria-current={locale === lang ? 'true' : 'false'}>
@@ -568,8 +689,8 @@ const icons = {
       </div>
     </div>
 
-    <main>
-      <article class="page">
+    <main class="cv-doc">
+      <header class="masthead">
         <div class="strip">
           <span>{copy.kicker}</span>
           <span>{copy.updated}</span>
@@ -587,135 +708,99 @@ const icons = {
           <div><span>GITHUB</span><a href="https://github.com/AlexTrinityBlock">github.com/AlexTrinityBlock</a></div>
           <div><span>STATUS</span>{data.dispatch.term[3]?.v ?? ''}</div>
         </div>
+      </header>
 
-        <section>
-          <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS.route} />
-            {copy.experience}
-          </h2>
-          {pageOne.map((job) => (
-            <article class="job">
-              <div>
-                <div class="period">
-                  <svg class="job-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[entryIcon(job.tag)]} />
-                  {job.period}
-                </div>
-                <div class="company">{job.company}</div>
-                <div class="title">{job.role}</div>
-                <div class="place">{job.location}</div>
+      <section class="cv-section">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS.route} />
+          {copy.experience}
+        </h2>
+        {jobs.map((job) => (
+          <article class="job">
+            <div>
+              <div class="period">
+                <svg class="job-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[entryIcon(job.tag)]} />
+                {job.period}
               </div>
-              <div>
-                <ul>
-                  {job.shown.map((bullet) => (
-                    <li set:html={bullet} />
-                  ))}
-                </ul>
-                {job.stack && <div class="stack"><b>{copy.stack}</b> · {job.stack}</div>}
-              </div>
-            </article>
-          ))}
-        </section>
-
-        <div class="foot">
-          <span>{copy.footnote}</span>
-          <span>01 / 02</span>
-        </div>
-      </article>
-
-      <article class="page">
-        <div class="strip">
-          <span>{copy.continued}</span>
-          <span>02 / 02</span>
-        </div>
-
-        <section>
-          {pageTwo.map((job) => (
-            <article class="job">
-              <div>
-                <div class="period">
-                  <svg class="job-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[entryIcon(job.tag)]} />
-                  {job.period}
-                </div>
-                <div class="company">{job.company}</div>
-                <div class="title">{job.role}</div>
-                <div class="place">{job.location}</div>
-              </div>
-              <div>
-                <ul>
-                  {job.shown.map((bullet) => (
-                    <li set:html={bullet} />
-                  ))}
-                </ul>
-                {job.stack && <div class="stack"><b>{copy.stack}</b> · {job.stack}</div>}
-              </div>
-            </article>
-          ))}
-        </section>
-
-        <section>
-          <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS.layers} />
-            {copy.skills}
-          </h2>
-          {data.skillGroups.map((group) => (
-            <dl class="row">
-              <dt>{group.title}</dt>
-              <dd>
-                {group.skills.map((skill, i) => (
-                  <>
-                    <span class="skill">
-                      <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[skillIcon(skill.name)]} />
-                      {skill.name}
-                    </span>
-                    {i < group.skills.length - 1 && <span class="sep">·</span>}
-                  </>
+              <div class="company">{job.company}</div>
+              <div class="title">{job.role}</div>
+              <div class="place">{job.location}</div>
+            </div>
+            <div>
+              <ul>
+                {job.shown.map((bullet) => (
+                  <li set:html={bullet} />
                 ))}
-              </dd>
-            </dl>
-          ))}
-        </section>
+              </ul>
+              {job.stack && <div class="stack"><b>{copy.stack}</b> · {job.stack}</div>}
+            </div>
+          </article>
+        ))}
+      </section>
 
-        <section>
-          <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS['badge-check']} />
-            {copy.certs}
-          </h2>
-          <div class="certs">
-            {data.certs.map((cert) => (
-              <div class="cert">
-                <img
-                  class="cert-thumb"
-                  src={`${baseUrl}/cv/img/${(cert.image.split('/').pop() ?? '').replace(/\.(png|avif)$/, '.jpg')}`}
-                  alt=""
-                  loading="lazy"
-                />
-                <div class="cert-body">
-                  <b>{cert.title}</b>
-                  <span>
-                    {cert.issuer} · <a href={cert.url}>{copy.verify}</a>
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section>
-          <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS['graduation-cap']} />
-            {copy.education}
-          </h2>
+      <section class="cv-section">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS.layers} />
+          {copy.skills}
+        </h2>
+        {data.skillGroups.map((group) => (
           <dl class="row">
-            <dt>{copy.educationLine}</dt>
-            <dd>{copy.educationNote}</dd>
+            <dt>{group.title}</dt>
+            <dd>
+              {group.skills.map((skill, i) => (
+                <>
+                  <span class="skill">
+                    <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[skillIcon(skill.name)]} />
+                    {skill.name}
+                  </span>
+                  {i < group.skills.length - 1 && <span class="sep">·</span>}
+                </>
+              ))}
+            </dd>
           </dl>
-        </section>
+        ))}
+      </section>
 
-        <div class="foot">
-          <span>{copy.footnote}</span>
-          <span>02 / 02</span>
+      <section class="cv-section">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS['badge-check']} />
+          {copy.certs}
+        </h2>
+        <div class="certs">
+          {data.certs.map((cert) => (
+            <div class="cert">
+              <img
+                class="cert-thumb"
+                src={`${baseUrl}/cv/img/${(cert.image.split('/').pop() ?? '').replace(/\.(png|avif)$/, '.jpg')}`}
+                alt=""
+                loading="eager"
+              />
+              <div class="cert-body">
+                <b>{cert.title}</b>
+                <span>
+                  {cert.issuer} · <a href={cert.url}>{copy.verify}</a>
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
-      </article>
+      </section>
+
+      <section class="cv-section">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS['graduation-cap']} />
+          {copy.education}
+        </h2>
+        <dl class="row">
+          <dt>{copy.educationLine}</dt>
+          <dd>{copy.educationNote}</dd>
+        </dl>
+      </section>
+
+      <footer class="screen-foot">
+        <span>{copy.footnote}</span>
+        <span>{copy.updated}</span>
+      </footer>
     </main>
   </body>
 </html>
