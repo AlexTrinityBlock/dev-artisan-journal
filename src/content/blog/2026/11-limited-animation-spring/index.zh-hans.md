@@ -282,7 +282,7 @@ export function decodeFrame(url: string): Promise<void> {
     <span class="lv-diagram-sub">POINTER-EVENTS PASS-THROUGH ARCHITECTURE</span>
   </div>
   <div class="lv-diagram-body">
-    <svg viewBox="0 0 740 310" role="img" aria-label="两层 position: fixed 的视口叠加架构图：底层为可点击的网页内容，中层 .companion-layer 设为 pointer-events: none 让点击穿透，顶层 .companion 设为 pointer-events: auto 与 touch-action: none 接收角色拖拽">
+    <svg viewBox="0 0 760 396" role="img" aria-label="两层 position: fixed 的视口叠加架构图：顶层 .companion 设为 pointer-events: auto 与 touch-action: none 接收角色点击与拖拽，中层 .companion-layer 设为 pointer-events: none 让空白处点击直接穿透，底层网页与聊天界面维持 100% 正常操作">
       <defs>
         <marker id="lv-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1C1C1A" />
@@ -291,40 +291,45 @@ export function decodeFrame(url: string): Promise<void> {
           <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b08a36" />
         </marker>
       </defs>
-      <rect x="28" y="210" width="440" height="78" fill="#E8E7E1" stroke="#4A4944" stroke-width="1" />
-      <text x="44" y="232" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">底层：原本的网页 / 聊天界面</text>
-      <text x="44" y="250" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4944">Normal Document Flow（文章、按钮、聊天消息）</text>
-      <rect x="44" y="260" width="94" height="18" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.8" />
-      <text x="91" y="272" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#1C1C1A">可点击按钮</text>
-      <rect x="148" y="260" width="160" height="18" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.8" />
-      <text x="228" y="272" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#4A4944">对话输入框 / 滚动区</text>
-      <rect x="28" y="106" width="440" height="78" fill="none" stroke="#8F8E88" stroke-width="1" stroke-dasharray="5 4" />
-      <text x="44" y="128" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">.companion-layer</text>
-      <text x="180" y="128" font-family="Inter, sans-serif" font-size="11" fill="#4A4944">（外层透明舞台）</text>
-      <text x="44" y="147" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4944">position: fixed; inset: 0; z-index: var(--z-float);</text>
-      <text x="44" y="165" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">pointer-events: none;</text>
-      <text x="200" y="165" font-family="Inter, sans-serif" font-size="10.5" fill="#4A4944">← 鼠标与触控全部穿透</text>
-      <rect x="330" y="24" width="128" height="118" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.3" />
-      <rect x="334" y="28" width="120" height="18" fill="#1C1C1A" />
-      <text x="394" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">.companion</text>
-      <text x="394" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">馆员 Vellum</text>
-      <text x="394" y="81" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#4A4944">position: fixed</text>
-      <text x="394" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#b08a36">pointer-events: auto</text>
-      <text x="394" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#1C1C1A">touch-action: none</text>
-      <text x="394" y="129" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#65645E">translate3d(dx, dy, 0)</text>
-      <line x1="91" y1="36" x2="91" y2="254" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#lv-arr-ink)" />
-      <rect x="36" y="16" width="110" height="22" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.8" />
-      <text x="91" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#1C1C1A">点空白处 → 穿透</text>
-      <line x1="510" y1="68" x2="464" y2="68" stroke="#b08a36" stroke-width="1.5" marker-end="url(#lv-arr-gold)" />
-      <rect x="514" y="42" width="198" height="54" fill="#E8E7E1" stroke="#b08a36" stroke-width="1" />
-      <text x="526" y="60" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">点在角色身上 → 拦截事件</text>
-      <text x="526" y="77" font-family="Inter, sans-serif" font-size="10" fill="#4A4944">启动拖拽、甩动、计算速度</text>
-      <text x="526" y="90" font-family="Inter, sans-serif" font-size="9.5" fill="#65645E">手机拖动时不会误触页面滚动</text>
-      <line x1="510" y1="248" x2="474" y2="248" stroke="#4A4944" stroke-width="1" marker-end="url(#lv-arr-ink)" />
-      <rect x="514" y="220" width="198" height="56" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9" />
-      <text x="526" y="238" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">网站操作 100% 正常</text>
-      <text x="526" y="255" font-family="Inter, sans-serif" font-size="10" fill="#4A4944">鼠标穿透透明外层直接点到</text>
-      <text x="526" y="269" font-family="Inter, sans-serif" font-size="10" fill="#4A4944">底下的聊天消息、链接与按钮</text>
+      <rect x="24" y="14" width="186" height="32" rx="3" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1" />
+      <text x="117" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">点空白处</text>
+      <rect x="250" y="14" width="214" height="32" rx="3" fill="#E8E7E1" stroke="#b08a36" stroke-width="1.2" />
+      <text x="357" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">点或拖拽角色</text>
+      <line x1="357" y1="46" x2="357" y2="72" stroke="#b08a36" stroke-width="1.5" marker-end="url(#lv-arr-gold)" />
+      <rect x="250" y="76" width="214" height="94" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.3" />
+      <rect x="250" y="76" width="214" height="24" fill="#1C1C1A" />
+      <text x="357" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#F0EFEB">.companion</text>
+      <text x="357" y="117" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4944">position: fixed;</text>
+      <text x="357" y="137" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#b08a36">pointer-events: auto;</text>
+      <text x="357" y="157" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">touch-action: none;</text>
+      <line x1="464" y1="123" x2="504" y2="123" stroke="#b08a36" stroke-width="1.5" marker-end="url(#lv-arr-gold)" />
+      <rect x="508" y="82" width="228" height="82" fill="#E8E7E1" stroke="#b08a36" stroke-width="1.1" />
+      <text x="522" y="105" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">拦截鼠标与触控</text>
+      <text x="522" y="128" font-family="Inter, sans-serif" font-size="10.5" fill="#4A4944">启动拖拽、计算甩动速度</text>
+      <text x="522" y="147" font-family="Inter, sans-serif" font-size="10.5" fill="#65645E">手机拖动时不会滚动页面</text>
+      <rect x="24" y="198" width="440" height="80" fill="none" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="5 4" />
+      <line x1="117" y1="46" x2="117" y2="302" stroke="#1C1C1A" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#lv-arr-ink)" />
+      <rect x="65" y="226" width="104" height="24" rx="3" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1" />
+      <text x="117" y="242" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">直接穿透</text>
+      <text x="186" y="220" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1C1C1A">.companion-layer<tspan font-family="Inter, sans-serif" font-size="10.5" font-weight="400" fill="#65645E">（外层透明层）</tspan></text>
+      <text x="186" y="241" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4944">position: fixed; inset: 0;</text>
+      <text x="186" y="262" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">pointer-events: none;</text>
+      <line x1="464" y1="238" x2="504" y2="238" stroke="#4A4944" stroke-width="1.2" marker-end="url(#lv-arr-ink)" />
+      <rect x="508" y="202" width="228" height="72" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1" />
+      <text x="522" y="223" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">铺满全屏却像空气</text>
+      <text x="522" y="243" font-family="Inter, sans-serif" font-size="10.5" fill="#4A4944">统一用 --z-float 管理层级</text>
+      <text x="522" y="261" font-family="Inter, sans-serif" font-size="10.5" fill="#65645E">不阻挡底下任何点击与滚动</text>
+      <rect x="24" y="306" width="440" height="76" fill="#E8E7E1" stroke="#4A4944" stroke-width="1.1" />
+      <text x="42" y="329" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">底层：原本的网页 / 聊天界面</text>
+      <rect x="42" y="344" width="150" height="24" rx="2" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.9" />
+      <text x="117" y="360" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#1C1C1A">可点击按钮 / 链接</text>
+      <rect x="204" y="344" width="242" height="24" rx="2" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.9" />
+      <text x="325" y="360" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#4A4944">聊天消息 · 输入框 · 滚动区</text>
+      <line x1="464" y1="344" x2="504" y2="344" stroke="#4A4944" stroke-width="1.2" marker-end="url(#lv-arr-ink)" />
+      <rect x="508" y="308" width="228" height="72" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1" />
+      <text x="522" y="329" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">网站操作 100% 正常</text>
+      <text x="522" y="349" font-family="Inter, sans-serif" font-size="10.5" fill="#4A4944">点击穿透外层直达底层组件</text>
+      <text x="522" y="367" font-family="Inter, sans-serif" font-size="10.5" fill="#65645E">打字、选取文字、滚动均不受影响</text>
     </svg>
   </div>
   <figcaption class="lv-diagram-cap"><b>两层 fixed 叠加原理</b> — 外层 <code>.companion-layer</code> 铺满整个屏幕但设为 <code>pointer-events: none</code>，让点击穿透到底下的网站；只有内层 <code>.companion</code> 重新开启 <code>pointer-events: auto</code> 并锁住 <code>touch-action: none</code>，专门接收角色的拖拽与点击。</figcaption>

@@ -282,7 +282,7 @@ export function decodeFrame(url: string): Promise<void> {
     <span class="lv-diagram-sub">POINTER-EVENTS PASS-THROUGH ARCHITECTURE</span>
   </div>
   <div class="lv-diagram-body">
-    <svg viewBox="0 0 740 310" role="img" aria-label="兩層 position: fixed 的視窗疊加架構圖：底層為可點擊的網頁內容，中層 .companion-layer 設為 pointer-events: none 讓點擊穿透，頂層 .companion 設為 pointer-events: auto 與 touch-action: none 接收角色拖曳">
+    <svg viewBox="0 0 760 396" role="img" aria-label="兩層 position: fixed 的視窗疊加架構圖：頂層 .companion 設為 pointer-events: auto 與 touch-action: none 接收角色點擊與拖曳，中層 .companion-layer 設為 pointer-events: none 讓空白處點擊直接穿透，底層網頁與聊天介面維持 100% 正常操作">
       <defs>
         <marker id="lv-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1C1C1A" />
@@ -291,40 +291,45 @@ export function decodeFrame(url: string): Promise<void> {
           <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b08a36" />
         </marker>
       </defs>
-      <rect x="28" y="210" width="440" height="78" fill="#E8E7E1" stroke="#4A4944" stroke-width="1" />
-      <text x="44" y="232" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">底層：原本的網頁 / 聊天介面</text>
-      <text x="44" y="250" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4944">Normal Document Flow（文章、按鈕、聊天訊息）</text>
-      <rect x="44" y="260" width="94" height="18" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.8" />
-      <text x="91" y="272" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#1C1C1A">可點擊按鈕</text>
-      <rect x="148" y="260" width="160" height="18" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.8" />
-      <text x="228" y="272" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#4A4944">對話輸入框 / 捲動區</text>
-      <rect x="28" y="106" width="440" height="78" fill="none" stroke="#8F8E88" stroke-width="1" stroke-dasharray="5 4" />
-      <text x="44" y="128" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">.companion-layer</text>
-      <text x="180" y="128" font-family="Inter, sans-serif" font-size="11" fill="#4A4944">（外層透明舞台）</text>
-      <text x="44" y="147" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4944">position: fixed; inset: 0; z-index: var(--z-float);</text>
-      <text x="44" y="165" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">pointer-events: none;</text>
-      <text x="200" y="165" font-family="Inter, sans-serif" font-size="10.5" fill="#4A4944">← 滑鼠與觸控全部穿透</text>
-      <rect x="330" y="24" width="128" height="118" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.3" />
-      <rect x="334" y="28" width="120" height="18" fill="#1C1C1A" />
-      <text x="394" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">.companion</text>
-      <text x="394" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">館員 Vellum</text>
-      <text x="394" y="81" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#4A4944">position: fixed</text>
-      <text x="394" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#b08a36">pointer-events: auto</text>
-      <text x="394" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#1C1C1A">touch-action: none</text>
-      <text x="394" y="129" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#65645E">translate3d(dx, dy, 0)</text>
-      <line x1="91" y1="36" x2="91" y2="254" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#lv-arr-ink)" />
-      <rect x="36" y="16" width="110" height="22" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.8" />
-      <text x="91" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#1C1C1A">點空白處 → 穿透</text>
-      <line x1="510" y1="68" x2="464" y2="68" stroke="#b08a36" stroke-width="1.5" marker-end="url(#lv-arr-gold)" />
-      <rect x="514" y="42" width="198" height="54" fill="#E8E7E1" stroke="#b08a36" stroke-width="1" />
-      <text x="526" y="60" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">點在角色身上 → 攔截事件</text>
-      <text x="526" y="77" font-family="Inter, sans-serif" font-size="10" fill="#4A4944">啟動拖曳、甩動、計算速度</text>
-      <text x="526" y="90" font-family="Inter, sans-serif" font-size="9.5" fill="#65645E">手機拖動時不會誤觸頁面捲動</text>
-      <line x1="510" y1="248" x2="474" y2="248" stroke="#4A4944" stroke-width="1" marker-end="url(#lv-arr-ink)" />
-      <rect x="514" y="220" width="198" height="56" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9" />
-      <text x="526" y="238" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">網站操作 100% 正常</text>
-      <text x="526" y="255" font-family="Inter, sans-serif" font-size="10" fill="#4A4944">滑鼠穿透透明外層直接點到</text>
-      <text x="526" y="269" font-family="Inter, sans-serif" font-size="10" fill="#4A4944">底下的聊天訊息、連結與按鈕</text>
+      <rect x="24" y="14" width="186" height="32" rx="3" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1" />
+      <text x="117" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">點空白處</text>
+      <rect x="250" y="14" width="214" height="32" rx="3" fill="#E8E7E1" stroke="#b08a36" stroke-width="1.2" />
+      <text x="357" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">點或拖曳角色</text>
+      <line x1="357" y1="46" x2="357" y2="72" stroke="#b08a36" stroke-width="1.5" marker-end="url(#lv-arr-gold)" />
+      <rect x="250" y="76" width="214" height="94" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.3" />
+      <rect x="250" y="76" width="214" height="24" fill="#1C1C1A" />
+      <text x="357" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#F0EFEB">.companion</text>
+      <text x="357" y="117" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4944">position: fixed;</text>
+      <text x="357" y="137" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#b08a36">pointer-events: auto;</text>
+      <text x="357" y="157" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">touch-action: none;</text>
+      <line x1="464" y1="123" x2="504" y2="123" stroke="#b08a36" stroke-width="1.5" marker-end="url(#lv-arr-gold)" />
+      <rect x="508" y="82" width="228" height="82" fill="#E8E7E1" stroke="#b08a36" stroke-width="1.1" />
+      <text x="522" y="105" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">攔截滑鼠與觸控</text>
+      <text x="522" y="128" font-family="Inter, sans-serif" font-size="10.5" fill="#4A4944">啟動拖曳、計算甩動速度</text>
+      <text x="522" y="147" font-family="Inter, sans-serif" font-size="10.5" fill="#65645E">手機拖動時不會捲動頁面</text>
+      <rect x="24" y="198" width="440" height="80" fill="none" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="5 4" />
+      <line x1="117" y1="46" x2="117" y2="302" stroke="#1C1C1A" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#lv-arr-ink)" />
+      <rect x="65" y="226" width="104" height="24" rx="3" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1" />
+      <text x="117" y="242" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">直接穿透</text>
+      <text x="186" y="220" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1C1C1A">.companion-layer<tspan font-family="Inter, sans-serif" font-size="10.5" font-weight="400" fill="#65645E">（外層透明層）</tspan></text>
+      <text x="186" y="241" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4944">position: fixed; inset: 0;</text>
+      <text x="186" y="262" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">pointer-events: none;</text>
+      <line x1="464" y1="238" x2="504" y2="238" stroke="#4A4944" stroke-width="1.2" marker-end="url(#lv-arr-ink)" />
+      <rect x="508" y="202" width="228" height="72" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1" />
+      <text x="522" y="223" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">鋪滿全螢幕卻像空氣</text>
+      <text x="522" y="243" font-family="Inter, sans-serif" font-size="10.5" fill="#4A4944">統一用 --z-float 管理層級</text>
+      <text x="522" y="261" font-family="Inter, sans-serif" font-size="10.5" fill="#65645E">不阻擋底下任何點擊與捲動</text>
+      <rect x="24" y="306" width="440" height="76" fill="#E8E7E1" stroke="#4A4944" stroke-width="1.1" />
+      <text x="42" y="329" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">底層：原本的網頁 / 聊天介面</text>
+      <rect x="42" y="344" width="150" height="24" rx="2" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.9" />
+      <text x="117" y="360" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#1C1C1A">可點擊按鈕 / 連結</text>
+      <rect x="204" y="344" width="242" height="24" rx="2" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.9" />
+      <text x="325" y="360" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#4A4944">聊天訊息 · 輸入框 · 捲動區</text>
+      <line x1="464" y1="344" x2="504" y2="344" stroke="#4A4944" stroke-width="1.2" marker-end="url(#lv-arr-ink)" />
+      <rect x="508" y="308" width="228" height="72" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1" />
+      <text x="522" y="329" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">網站操作 100% 正常</text>
+      <text x="522" y="349" font-family="Inter, sans-serif" font-size="10.5" fill="#4A4944">點擊穿透外層直達底層元件</text>
+      <text x="522" y="367" font-family="Inter, sans-serif" font-size="10.5" fill="#65645E">打字、選取文字、捲動皆不受影響</text>
     </svg>
   </div>
   <figcaption class="lv-diagram-cap"><b>兩層 fixed 疊加原理</b> — 外層 <code>.companion-layer</code> 鋪滿整個螢幕但設為 <code>pointer-events: none</code>，讓點擊穿透到底下的網站；只有內層 <code>.companion</code> 重新開啟 <code>pointer-events: auto</code> 並鎖住 <code>touch-action: none</code>，專門接收角色的拖曳與點擊。</figcaption>
