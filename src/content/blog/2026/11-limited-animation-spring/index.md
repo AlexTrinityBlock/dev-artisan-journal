@@ -1,13 +1,13 @@
 ---
 title: "Adding a Draggable Animated Character to Your Website"
-description: "A beginner-friendly step-by-step guide starting from sprites: how to build a floating, breathing, draggable web character with whole-image illustrations, manifest.json, two position: fixed layers, and Pointer Events."
+description: "A beginner-friendly step-by-step guide starting from sprites and the AI-art + Python pixel-warping pipeline: how to build a floating, breathing, draggable web character with whole-image illustrations, manifest.json, two position: fixed layers, and Pointer Events."
 pubDate: 2026-11-28
 updatedDate: 2026-11-29
 category: "Web"
 tags: ["Sprite", "Animation", "CSS", "Pointer Events", "requestAnimationFrame", "Accessibility", "Web"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "15 min read"
+readTime: "18 min read"
 cardImage: "./cover.webp"
 cardImageAlt: "Three poses of Vellum, the floating librarian in Apsor Archive (idle, thinking, greet), alongside subtle motion waveforms"
 ---
@@ -18,7 +18,7 @@ If you want to place a character beside your website, blog, or chat interface—
 
 You don't. In [Apsor Archive](https://github.com/AlexTrinityBlock/apsor-archive), we built a floating librarian companion named **Vellum**—a faceless, matte-ceramic humanoid automaton. She uses **zero body-part cutouts** (we explicitly abandoned SAM segmentation). The frontend animates a single standing PNG/AVIF illustration directly, driven by one `manifest.json`, two nested `position: fixed` layers, two gentle sine waves, and 50 lines of spring physics—with zero animation libraries. Yet visitors consistently describe her as feeling "alive."
 
-<p class="mfig-source-note"><strong>Primary Sources &amp; Code:</strong> Every technique in this walkthrough comes directly from the open-source <a href="https://github.com/AlexTrinityBlock/apsor-archive">Apsor Archive repository (GitHub)</a>—including the character action manifest <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/public/companions/vellum/manifest.json">vellum/manifest.json</a>, floating overlay stylesheet <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/src/app/companion/companion.css">companion.css</a>, and full companion implementation at <a href="https://github.com/AlexTrinityBlock/apsor-archive/tree/main/frontend/src/app/companion">frontend/src/app/companion/</a>.</p>
+<p class="mfig-source-note"><strong>Primary Sources &amp; Code:</strong> Every technique, script, and asset workflow in this walkthrough comes directly from the open-source <a href="https://github.com/AlexTrinityBlock/apsor-archive">Apsor Archive repository (GitHub)</a>—including the character spec <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/scripts/companion/characters.json">characters.json</a>, image generator <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/scripts/companion/generate.py">generate.py</a>, pixel-warping pipeline <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/scripts/companion/postprocess.py">postprocess.py</a>, action manifest <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/public/companions/vellum/manifest.json">vellum/manifest.json</a>, floating overlay stylesheet <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/src/app/companion/companion.css">companion.css</a>, and full frontend implementation at <a href="https://github.com/AlexTrinityBlock/apsor-archive/tree/main/frontend/src/app/companion">frontend/src/app/companion/</a>.</p>
 
 Before reading a single line of code, try the live interactive stage below. Drag Vellum sideways, flick her and let go (or focus her and tap the `←` and `→` arrow keys), then switch off `FRAMES`, `BREATH`, and `SPRING` one at a time to feel what each layer actually contributes:
 
@@ -68,7 +68,7 @@ Before reading a single line of code, try the live interactive stage below. Drag
 
 <script src="/js/limited-animation-demo.js" defer></script>
 
-<p class="mfig-bridge">Try toggling the chips: turn off <code>SPRING</code> and she snaps back stiffly instead of swinging with weight; turn off <code>BREATH</code> and she freezes into a cutout photo; turn off <code>FRAMES</code> and she still reads as alive, just without the subtle rustle of cloth and hair. Let's build this entire system from scratch in 7 approachable steps.</p>
+<p class="mfig-bridge">Try toggling the chips: turn off <code>SPRING</code> and she snaps back stiffly instead of swinging with weight; turn off <code>BREATH</code> and she freezes into a cutout photo; turn off <code>FRAMES</code> and she still reads as alive, just without the subtle rustle of cloth and hair. Let's build the entire system—from asset pipeline to browser interaction—in 8 approachable steps.</p>
 
 ## Step 1: Start with Sprites
 
@@ -150,7 +150,165 @@ Here are Vellum's actual three `idle` frames side by side, plus the difference b
   <figcaption class="lv-strip-cap"><b>Three pixel-locked sprite frames</b> — Feet and silhouette stay anchored to the exact same pixel coordinates while loose details gently shift; ping-pong playback eliminates the wrap-around seam without drawing a 4th in-between frame.</figcaption>
 </figure>
 
-## Step 2: Don't Hardcode 4 Frames — Declare Actions in `manifest.json`
+## Step 2: How Are Those 3 Frames Made? AI Generation + Python Pixel-Warping Pipeline
+
+Right after looking at the three `idle` frames in `FIG 01`, almost everyone asks the same question: **"Wait—does the browser really play 3 separate images, or is it warping 1 image?"**
+
+The answer is: **both are true!** The browser does play 3 separate AVIF files (`idle.avif`, `idle-2.avif`, `idle-3.avif`), **but ONLY Frame 1 is drawn by GPT Image; Frames 2 and 3 are mathematically pixel-warped from Frame 1 by a Python script.**
+
+Why not ask AI to draw all 3 frames for each pose? Because generative image models subtly shift cloth folds, hair strands, and line weights on every run. Play three separate AI generations back-to-back and the entire character shimmers and flickers like noisy television static. Drawing only Frame 1 and computing the micro-motion frames in Python gives rock-solid precision instead:
+
+| Frame File | How It's Produced | Exact Change (at `1024×1536` source canvas) |
+| :--- | :--- | :--- |
+| `idle.avif` (Frame 1) | Original art drawn by GPT Image | Approved standing pose illustration |
+| `idle-2.avif` (Frame 2) | Programmatically warped from Frame 1 | Head tilted `1.4°` at neck, chest lifted `3 px` |
+| `idle-3.avif` (Frame 3) | Programmatically warped from Frame 1 | Head tilted `2.8°` at neck, chest lifted `6 px` |
+
+That gives you one immediate superpower: **every single pixel outside the head and chest stays bit-identical to Frame 1.** Zero flicker, zero line crawl, and feet locked solidly to the floor. Better yet, 1-frame poses (`greet`, `reading`, `held`, and seven others) skip warping completely.
+
+### Pipeline Part 1: Modular Prompting with `characters.json` + `generate.py` (GPT Image)
+
+Apsor Archive ships 6 visually cohesive librarians (Vellum, Atlas, Herbaria, Horologe, Nocturne, and Quill). Hand-writing giant prompts from scratch for every pose would drift in style within minutes. Instead, [`characters.json`](https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/scripts/companion/characters.json) and [`generate.py`](https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/scripts/companion/generate.py) assemble each GPT Image request from three modular blocks:
+
+1. **Shared Style Prompt (identical across all 6 librarians):**
+   > Highly detailed anime illustration, full-body standing character art (tachie), crisp clean line art, soft cel shading… The character is a faceless ball-jointed doll who moves freely on its own (never a puppet): the face is a completely blank smooth porcelain oval with NO eyes, NO mouth, NO nose… Never draw puppet strings, threads, wires, or a control bar. Fully transparent background, no floor, no shadow… The whole body from the top of the head to the soles of the shoes is visible and centered…
+2. **Character Description (`characters.json`, e.g., Vellum):**
+   > Exactly the character in the reference image: short wavy silver hair, black beret with a gold medallion and ribbon, white jabot, black and gold gothic librarian robes over a pleated black skirt, long flowing panels decorated with book-spine patterns, white porcelain doll legs, black buckled shoes. Keep the design, palette and costume identical to the reference.
+3. **Action Descriptions + `{props}` placeholder:**
+   - `idle`: `Calm idle stance, weight on one leg, holding {props} loosely, head slightly lowered in quiet rest.`
+   - `searching`: `holding a large brass magnifying glass up and peering through it, a few loose index cards floating around…`
+   - `held`: `Being carried: gently lifted with feet just off the ground… No strings, threads, or hands visible.`
+
+   At generation time, `{props}` is automatically swapped per character—for Vellum it becomes `a leather-bound gilded book`, while another librarian gets an armillary globe, feather quill, or brass lantern—so one set of action prompts works for the whole cast.
+
+#### Real-World Lifesaver: `fix` Mode (Masked Local Repaint)
+
+Anyone who has generated character art knows the pain of getting a 99% perfect pose ruined by one tiny mistake. That is why [`generate.py`](https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/scripts/companion/generate.py) includes a `fix` mode: pass a mask PNG, and the script tells GPT Image to **repaint ONLY the masked region while leaving every other pixel untouched**.
+
+A real bug from development shows how handy this is: the `thinking` action prompt accidentally read `one gloved hand touching the chin`, even though Vellum's design has bare porcelain hands. Instead of rolling the dice on regenerating the entire pose, `fix` mode masked just that hand and repainted it cleanly in seconds.
+
+### Pipeline Part 2: Computing Motion Frames with `postprocess.py` (Zero Photoshop!)
+
+Once a human picks the winning `1024×1536` transparent PNG for each pose, [`postprocess.py`](https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/scripts/companion/postprocess.py) takes over automatically. Every looping pose simply declares its motion keys inside the `frames` block of `characters.json` (pixel offsets measured on the `1024×1536` source canvas):
+
+```json
+"idle": {
+  "fps": 4,
+  "pingpong": true,
+  "keys": [
+    { "tilt": 1.4, "lift": 3 },
+    { "tilt": 2.8, "lift": 6 }
+  ]
+}
+```
+
+Four intuitive knobs cover every micro-animation across the roster:
+
+- **`tilt`:** rotate the head around the neck pivot (degrees).
+- **`nod`:** nudge the head slightly downward (px)—ideal for speaking or dozing off.
+- **`lift`:** lift the chest gently upward (px) to suggest an inhale.
+- **`bob`:** float detached accessories (sparkles, question-mark ribbons, loose index cards) upward (px).
+
+#### Inside `warp()`: Three Clever Image-Processing Tricks
+
+Generating seamless Frames 2 and 3 without opening an art program comes down to three neat tricks inside `warp()` in [`postprocess.py`](https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/scripts/companion/postprocess.py):
+
+1. **Connected-component separation ([`scipy.ndimage.label`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.label.html)):** The script scans opaque pixels to find disconnected "islands." The largest island is always the character's body; any smaller detached islands floating nearby (sparkles, ribbons, index cards) are automatically tagged as floating props and animated separately with `bob`.
+2. **Soft `smoothstep` gradient masks:** Using the smooth curve `t * t * (3 - 2 * t)`, the script paints vertical weight masks that isolate the head and chest and fade smoothly down to `0` across the lower body. You get natural rotation and breathing lift with zero hard cut seams, while the hem and shoes stay bolted to the floor.
+3. **Premultiplied alpha (no white halo):** Before rotating or resampling transparent pixels with `map_coordinates`, RGB values are multiplied by alpha, then un-premultiplied afterward. That classic graphics trick eliminates the ugly white fringe that normally appears around transparent cutouts.
+
+#### `layout()` Alignment + AVIF Size-Budget Compression
+
+After warping, `layout()` scales every frame uniformly with Lanczos resampling, bottom-aligns all poses to a shared floor baseline on a `384×576` transparent canvas, and—crucially—**reuses Frame 1's exact bounding-box anchor** for `idle-2` and `idle-3` so static pixels never shift by even one pixel. Next, `encode_avif()` exports AVIF files by stepping quality down automatically until each frame fits comfortably under the ~16 KB budget (15 KB target, 25 KB hard cap), and writes `manifest.json` automatically.
+
+#### Zero Photoshop: Three Python Libraries Loaded On-the-Fly with `uv`
+
+No Photoshop, no After Effects, no paid tooling—just three standard open-source Python packages:
+
+| Python Library | Role in the Asset Pipeline |
+| :--- | :--- |
+| **`Pillow (PIL)`** | Read/write PNGs, Lanczos resize, composite onto transparent canvas, encode AVIF |
+| **`NumPy`** | Treat images as pixel arrays for alpha masks, `smoothstep` gradients, and warp coordinate math |
+| **`SciPy` (`scipy.ndimage`)** | Connected-component labeling (`label`) to separate body vs. floating props, plus sub-pixel resampling (`map_coordinates`) |
+
+Even better for clean DevOps: **none of these three libraries pollute your app's dependencies or production container image.** They are loaded ephemerally on demand using [`uv`](https://docs.astral.sh/uv/):
+
+```bash
+uv run --no-project --with pillow --with numpy --with scipy \
+  python frontend/scripts/companion/postprocess.py --work <dir>
+```
+
+### End-to-End 4-Stage Pipeline Summary
+
+Putting all pieces together, going from prompt to browser-ready sprites takes just four stages:
+
+1. **`generate.py`:** Reads `characters.json` and calls GPT Image to render `1024×1536` transparent PNG candidates (one art frame per pose).
+2. **Human selection + optional `fix` mask:** Pick the cleanest candidate; if one tiny detail is wrong, mask just that patch and repaint locally.
+3. **`postprocess.py`:** Runs via `uv` with Pillow, NumPy, and SciPy—warps looping poses into Frames 2 & 3, aligns every frame onto `384×576`, and compresses to lightweight AVIF.
+4. **`frontend/public/companions/<id>/` + `manifest.json`:** Outputs ready-to-serve AVIF frames and the exact manifest the frontend loads in the next step.
+
+<figure class="lv-diagram-card">
+  <div class="lv-diagram-head">
+    <span class="card-tag">FIG 02 // ASSET PIPELINE: AI DRAW -&gt; PIXEL WARP -&gt; AVIF</span>
+    <span class="lv-diagram-sub">ZERO PHOTOSHOP · 1 AI FRAME -&gt; 3 PIXEL-LOCKED AVIFS</span>
+  </div>
+  <div class="lv-diagram-body">
+    <svg viewBox="0 0 760 248" role="img" aria-label="Four-stage asset pipeline diagram: Stage 1 generate.py reads characters.json and calls GPT Image to draw Frame 1 only; Stage 2 human selection with optional masked fix repaint; Stage 3 postprocess.py runs ephemerally via uv with Pillow, NumPy, and SciPy to warp Frames 2 and 3 and encode 384x576 AVIFs; Stage 4 outputs pixel-locked AVIF sprites and manifest.json to frontend/public/companions">
+      <defs>
+        <marker id="lv-pipe-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1C1C1A" />
+        </marker>
+        <marker id="lv-pipe-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b08a36" />
+        </marker>
+      </defs>
+      <rect x="14" y="16" width="160" height="144" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2" />
+      <rect x="14" y="16" width="160" height="26" fill="#1C1C1A" />
+      <text x="94" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">01 // generate.py</text>
+      <text x="94" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">AI Draws Frame 1</text>
+      <line x1="26" y1="76" x2="162" y2="76" stroke="#D0CFC7" stroke-width="0.9" />
+      <text x="94" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4944">characters.json</text>
+      <text x="94" y="117" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#4A4944">GPT Image · 1024×1536</text>
+      <text x="94" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#65645E">1 transparent PNG / pose</text>
+      <line x1="176" y1="88" x2="200" y2="88" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#lv-pipe-ink)" />
+      <rect x="204" y="16" width="160" height="144" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2" />
+      <rect x="204" y="16" width="160" height="26" fill="#1C1C1A" />
+      <text x="284" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">02 // PICK + fix</text>
+      <text x="284" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Pick + Masked Fix</text>
+      <line x1="216" y1="76" x2="352" y2="76" stroke="#D0CFC7" stroke-width="0.9" />
+      <text x="284" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#4A4944">Approve winning pose</text>
+      <text x="284" y="117" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#4A4944">Mask small flaws to fix</text>
+      <text x="284" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#65645E">Rest stays pixel-intact</text>
+      <line x1="366" y1="88" x2="390" y2="88" stroke="#b08a36" stroke-width="1.5" marker-end="url(#lv-pipe-gold)" />
+      <rect x="394" y="16" width="160" height="144" fill="#E8E7E1" stroke="#b08a36" stroke-width="1.4" />
+      <rect x="394" y="16" width="160" height="26" fill="#1C1C1A" />
+      <text x="474" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#E5C878">03 // postprocess.py</text>
+      <text x="474" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Python Pixel Warp</text>
+      <line x1="406" y1="76" x2="542" y2="76" stroke="#C8C3B3" stroke-width="0.9" />
+      <text x="474" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1C1C1A">uv: Pillow · NumPy · SciPy</text>
+      <text x="474" y="117" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#4A4944">warp() builds Frames 2 &amp; 3</text>
+      <text x="474" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#65645E">Align 384×576 &amp; AVIF</text>
+      <line x1="556" y1="88" x2="580" y2="88" stroke="#b08a36" stroke-width="1.5" marker-end="url(#lv-pipe-gold)" />
+      <rect x="584" y="16" width="160" height="144" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2" />
+      <rect x="584" y="16" width="160" height="26" fill="#1C1C1A" />
+      <text x="664" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">04 // public/companions</text>
+      <text x="664" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Ready for Frontend</text>
+      <line x1="596" y1="76" x2="732" y2="76" stroke="#D0CFC7" stroke-width="0.9" />
+      <text x="664" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4944">idle / idle-2 / idle-3</text>
+      <text x="664" y="117" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#4A4944">~16 KB each · locked feet</text>
+      <text x="664" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#65645E">Auto-writes manifest.json</text>
+      <rect x="14" y="180" width="350" height="54" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.1" stroke-dasharray="4 3" />
+      <text x="28" y="201" font-family="Inter, sans-serif" font-size="10.2" font-weight="700" fill="#1C1C1A">1-Frame Poses (greet, reading, held — 10 poses)</text>
+      <text x="28" y="221" font-family="Inter, sans-serif" font-size="9.5" fill="#65645E">Skip warp() → resize, bottom-align &amp; encode 1 AVIF (fps: 0)</text>
+      <rect x="394" y="180" width="350" height="54" fill="#E8E7E1" stroke="#b08a36" stroke-width="1.2" />
+      <text x="408" y="201" font-family="Inter, sans-serif" font-size="10.2" font-weight="700" fill="#1C1C1A">3-Frame Loops (idle, thinking, speaking — 6 poses)</text>
+      <text x="408" y="221" font-family="Inter, sans-serif" font-size="9.5" fill="#4A4944">Frame 1 art + warp() Frames 2 &amp; 3 → bit-identical feet</text>
+    </svg>
+  </div>
+  <figcaption class="lv-diagram-cap"><b>4-stage AI generation + Python pixel-warping pipeline</b> — Let GPT Image draw what it excels at (Frame 1) and let Python compute pixel-locked Frames 2 &amp; 3; run ephemerally via <code>uv</code> with zero Photoshop, outputting browser-ready AVIF sprites and <code>manifest.json</code>.</figcaption>
+</figure>
+
+## Step 3: Don't Hardcode 4 Frames — Declare Actions in `manifest.json`
 
 A common beginner trap is hardcoding "every animation has 4 frames at 6 fps" into JavaScript. In practice, most poses don't need multiple frames at all—actions like `greet`, `reading`, `writing`, or `held` (being picked up) look completely natural as a **single static drawing** once we layer breathing and spring physics on top.
 
@@ -240,7 +398,7 @@ export function decodeFrame(url: string): Promise<void> {
 
 Wait for every frame in the next clip to finish `decodeFrame()`, then crossfade between two stacked `<img>` elements over 260 ms. Zero blank boxes, zero flicker.
 
-## Step 3: Floating Above the Viewport Without Blocking Clicks (Two `position: fixed` Layers)
+## Step 4: Floating Above the Viewport Without Blocking Clicks (Two `position: fixed` Layers)
 
 Now comes the most practical layout challenge when dropping a floating character onto a real website: **how do you let her float freely anywhere over the browser viewport without blocking users from clicking links, buttons, and chat messages underneath?**
 
@@ -278,7 +436,7 @@ Here is how those three viewport planes stack together:
 
 <figure class="lv-diagram-card">
   <div class="lv-diagram-head">
-    <span class="card-tag">FIG 02 // TWO-LAYER POSITION: FIXED STACK</span>
+    <span class="card-tag">FIG 03 // TWO-LAYER POSITION: FIXED STACK</span>
     <span class="lv-diagram-sub">POINTER-EVENTS PASS-THROUGH ARCHITECTURE</span>
   </div>
   <div class="lv-diagram-body">
@@ -335,7 +493,7 @@ Here is how those three viewport planes stack together:
   <figcaption class="lv-diagram-cap"><b>Two-layer fixed stack</b> — The outer <code>.companion-layer</code> covers the viewport with <code>pointer-events: none</code> so page interactions pass straight through; only the inner <code>.companion</code> re-enables <code>pointer-events: auto</code> and sets <code>touch-action: none</code> to capture drags cleanly.</figcaption>
 </figure>
 
-## Step 4: Add Breathing — Two Sine Waves Bring Any Single Frame to Life
+## Step 5: Add Breathing — Two Sine Waves Bring Any Single Frame to Life
 
 Your character now floats over the page, yet a 1-frame pose like `greet`, `reading`, or `writing` still looks like a static sticker until it moves. Human vision tells a living body from an object via one unmistakable cue: **slow, continuous, slightly irregular motion at the scale of breathing**.
 
@@ -366,7 +524,7 @@ Every constant here has an intuitive reason:
 
 Small decorative cues—floating dust motes, a three-dot thought bubble, greeting sparkles, or sleepy `zzz`—are just plain `<span>` elements animated with CSS `@keyframes` inside the figure container, so they sway right along with her for almost zero CPU cost.
 
-## Step 5: Make Her Draggable and Flickable
+## Step 6: Make Her Draggable and Flickable
 
 Now for the most satisfying part: grabbing the character, dragging her across the screen, and flicking her so she leans with momentum, overshoots slightly, and settles smoothly like a real object with weight. This breaks neatly into two pieces: **capturing the drag (Pointer Events)** and **simulating the settle (spring physics)**.
 
@@ -395,7 +553,7 @@ el.addEventListener("pointermove", (e) => {
   dragging.samples.push({ x: e.clientX, t: e.timeStamp });
   if (dragging.samples.length > 12) dragging.samples.shift();
 
-  // Move the character by updating CSS variables (see Step 6)
+  // Move the character by updating CSS variables (see Step 7)
   const dx = e.clientX - dragging.startX;
   const dy = e.clientY - dragging.startY;
   el.style.setProperty("--companion-dx", `${dx}px`);
@@ -479,7 +637,7 @@ Two small safeguards keep this rock-solid (see Glenn Fiedler's classic [*Integra
 
 Even better: **we feed `breath.sway` right into the exact same spring's `target`.** Idle breathing, pose tilt, and sudden flicks all pass through one spring—so every transition is silky smooth with zero hand-authored easing curves.
 
-## Step 6: Why Write CSS Variables Instead of React State?
+## Step 7: Why Write CSS Variables Instead of React State?
 
 If you use React, Vue, or Svelte, your first instinct might be `const [sway, setSway] = useState(0)` and calling `setSway(...)` 60 times a second.
 
@@ -541,7 +699,7 @@ Pair it with one clean CSS rule, and release [`will-change`](https://developer.m
 }
 ```
 
-## Step 7: Accessibility (`prefers-reduced-motion` & Keyboard Control) and Implementation Checklist
+## Step 8: Accessibility (`prefers-reduced-motion` & Keyboard Control) and Implementation Checklist
 
 An animated floating companion is delightful—unless constant motion makes a visitor dizzy or distracted. Making it respectful takes three small touches:
 
@@ -565,7 +723,8 @@ An animated floating companion is delightful—unless constant motion makes a vi
 
 ### Implementation Checklist
 
-- [ ] **Artwork:** Use a single clean cutout illustration per pose (AVIF/WebP—skip body-part segmentation); prepare 3 pixel-locked micro-frames for looping poses and 1 frame for everything else.
+- [ ] **AI generation & masked fixes:** Structure shared style, character design, and `{props}` action prompts in `characters.json`, generate 1 transparent `1024×1536` PNG per pose via `generate.py`, and use `fix` mode with a mask PNG for tiny local corrections.
+- [ ] **Python pixel warping & AVIF compression:** Run `postprocess.py` ephemerally via `uv` (`pillow`, `numpy`, `scipy`) to warp looping poses into Frames 2 & 3 with connected-component separation, `smoothstep` masks, and premultiplied alpha, then align to `384×576` AVIF (~16 KB each; skip warping for 1-frame poses).
 - [ ] **Manifest:** Declare `frames`, `fps`, `loop`, and `pingpong` per action in a character-specific `manifest.json` instead of hardcoding frame counts.
 - [ ] **Flicker-free swaps:** Call `img.decode()` before crossfading to a new pose.
 - [ ] **Non-blocking overlay:** Put `position: fixed; inset: 0; pointer-events: none;` on `.companion-layer`, and `position: fixed; pointer-events: auto; touch-action: none;` on `.companion`.
@@ -576,7 +735,9 @@ An animated floating companion is delightful—unless constant motion makes a vi
 
 ## References
 
-- [Apsor Archive on GitHub](https://github.com/AlexTrinityBlock/apsor-archive) — Full floating companion source: [`manifest.json`](https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/public/companions/vellum/manifest.json), [`companion.css`](https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/src/app/companion/companion.css), and [`frontend/src/app/companion/`](https://github.com/AlexTrinityBlock/apsor-archive/tree/main/frontend/src/app/companion).
+- [Apsor Archive on GitHub](https://github.com/AlexTrinityBlock/apsor-archive) — Full floating companion source: asset pipeline [`characters.json`](https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/scripts/companion/characters.json), [`generate.py`](https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/scripts/companion/generate.py), [`postprocess.py`](https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/scripts/companion/postprocess.py), plus frontend [`manifest.json`](https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/public/companions/vellum/manifest.json), [`companion.css`](https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/src/app/companion/companion.css), and [`frontend/src/app/companion/`](https://github.com/AlexTrinityBlock/apsor-archive/tree/main/frontend/src/app/companion).
+- [SciPy: `scipy.ndimage.label`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.label.html) — Connected-component labeling used inside `warp()` to separate the character body from detached floating props.
+- [Astral `uv` Documentation](https://docs.astral.sh/uv/) — Ephemeral execution with `uv run --no-project --with ...` so image-processing tools never bloat app dependencies.
 - [MDN: `pointer-events`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/pointer-events) and [`touch-action`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action) — Click-through overlays and mobile drag handling.
 - [MDN: Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events) and [`Element.setPointerCapture()`](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture) — Unified mouse, touch, and pen dragging.
 - [MDN: `requestAnimationFrame`](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) and [`HTMLImageElement.decode()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/decode) — Display-synced animation loops and flicker-free image swaps.
@@ -586,4 +747,4 @@ An animated floating companion is delightful—unless constant motion makes a vi
 - [Glenn Fiedler, "Integration Basics"](https://gafferongames.com/post/integration_basics/) — Explicit vs. semi-implicit Euler stability for springs.
 - [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_(computer_graphics)), [Limited animation](https://en.wikipedia.org/wiki/Limited_animation), and [Twelve basic principles of animation](https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation).
 
-<p class="mfig-source-note"><strong>Primary Source Summary:</strong> Source repo <a href="https://github.com/AlexTrinityBlock/apsor-archive">AlexTrinityBlock/apsor-archive</a> · Action manifest <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/public/companions/vellum/manifest.json">vellum/manifest.json</a> · Fixed-layer CSS <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/src/app/companion/companion.css">companion.css</a> · Web specs <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/pointer-events">MDN pointer-events</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action">MDN touch-action</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events">MDN Pointer Events</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame">MDN requestAnimationFrame</a> · Spring physics reference <a href="https://gafferongames.com/post/integration_basics/">Integration Basics</a>.</p>
+<p class="mfig-source-note"><strong>Primary Source Summary:</strong> Source repo <a href="https://github.com/AlexTrinityBlock/apsor-archive">AlexTrinityBlock/apsor-archive</a> · Asset pipeline <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/scripts/companion/characters.json">characters.json</a>, <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/scripts/companion/generate.py">generate.py</a>, <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/scripts/companion/postprocess.py">postprocess.py</a> · Action manifest <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/public/companions/vellum/manifest.json">vellum/manifest.json</a> · Fixed-layer CSS <a href="https://github.com/AlexTrinityBlock/apsor-archive/blob/main/frontend/src/app/companion/companion.css">companion.css</a> · Docs &amp; tools <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.label.html">SciPy ndimage.label</a>, <a href="https://docs.astral.sh/uv/">Astral uv</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/pointer-events">MDN pointer-events</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action">MDN touch-action</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events">MDN Pointer Events</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame">MDN requestAnimationFrame</a> · Spring physics reference <a href="https://gafferongames.com/post/integration_basics/">Integration Basics</a>.</p>
