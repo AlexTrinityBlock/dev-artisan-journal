@@ -1,0 +1,359 @@
+/* ═══════════════════════════════════════════════════════════════
+   4 CORE AGENT MEMORY SYSTEM ELEMENTS — INTERACTIVE SIMULATOR
+   Scoped strictly under .post-container .prose-inner .am4-*
+   Monochrome editorial palette (#F0EFEB / #1C1C1A / #E8E7E1 / #DEDDD6)
+   Zero gradients, zero box-shadows.
+   ═══════════════════════════════════════════════════════════════ */
+
+.post-container .prose-inner .am4-lab {
+  margin: 28px 0;
+  padding: 20px;
+  border: 1px solid #DEDDD6;
+  background: #F0EFEB;
+  color: #1C1C1A;
+  font-family: var(--mono-font, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+  box-sizing: border-box;
+}
+
+.post-container .prose-inner .am4-lab *,
+.post-container .prose-inner .am4-lab *::before,
+.post-container .prose-inner .am4-lab *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
+.post-container .prose-inner .am4-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #DEDDD6;
+}
+
+.post-container .prose-inner .am4-head-text {
+  min-width: 0;
+}
+
+.post-container .prose-inner .am4-kicker {
+  display: block;
+  margin: 0 0 4px;
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6A6963;
+}
+
+.post-container .prose-inner .am4-title {
+  margin: 0 0 4px;
+  padding: 0;
+  border: none;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: #1C1C1A;
+}
+
+.post-container .prose-inner .am4-sub {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #4A4944;
+}
+
+.post-container .prose-inner .am4-badge {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border: 1px solid #DEDDD6;
+  background: #E8E7E1;
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4A4944;
+  white-space: nowrap;
+}
+
+/* Scenario Selector Chips */
+.post-container .prose-inner .am4-controls {
+  margin-bottom: 14px;
+}
+
+.post-container .prose-inner .am4-controls-label {
+  display: block;
+  margin: 0 0 8px;
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6A6963;
+}
+
+.post-container .prose-inner .am4-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.post-container .prose-inner .am4-chip {
+  appearance: none;
+  margin: 0;
+  padding: 7px 12px;
+  border: 1px solid #DEDDD6;
+  border-radius: 0;
+  background: #E8E7E1;
+  color: #1C1C1A;
+  font-family: var(--mono-font, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.post-container .prose-inner .am4-chip:hover {
+  border-color: #1C1C1A;
+}
+
+.post-container .prose-inner .am4-chip:focus-visible {
+  outline: 2px solid #1C1C1A;
+  outline-offset: 2px;
+}
+
+.post-container .prose-inner .am4-chip[aria-pressed="true"] {
+  background: #1C1C1A;
+  border-color: #1C1C1A;
+  color: #F0EFEB;
+}
+
+/* Active Query Bar */
+.post-container .prose-inner .am4-prompt {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border: 1px solid #DEDDD6;
+  background: #E8E7E1;
+}
+
+.post-container .prose-inner .am4-prompt-label {
+  flex-shrink: 0;
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6A6963;
+}
+
+.post-container .prose-inner .am4-prompt-text {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #1C1C1A;
+}
+
+/* 4-Column Memory Element Grid */
+.post-container .prose-inner .am4-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.post-container .prose-inner .am4-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #DEDDD6;
+  background: #E8E7E1;
+  transition: border-color 0.16s ease, background-color 0.16s ease, opacity 0.16s ease;
+}
+
+.post-container .prose-inner .am4-card.is-active {
+  border-color: #1C1C1A;
+  background: #F0EFEB;
+}
+
+.post-container .prose-inner .am4-card.is-dim {
+  opacity: 0.58;
+  background: #E8E7E1;
+  border-color: #DEDDD6;
+}
+
+.post-container .prose-inner .am4-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #DEDDD6;
+}
+
+.post-container .prose-inner .am4-card-id {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.post-container .prose-inner .am4-card-name {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: #1C1C1A;
+}
+
+.post-container .prose-inner .am4-card-role {
+  margin: 0;
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  line-height: 1.3;
+  color: #6A6963;
+}
+
+.post-container .prose-inner .am4-status {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border: 1px solid #DEDDD6;
+  background: #E8E7E1;
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6A6963;
+  line-height: 1.3;
+}
+
+.post-container .prose-inner .am4-card.is-active .am4-status {
+  border-color: #1C1C1A;
+  background: #1C1C1A;
+  color: #F0EFEB;
+}
+
+.post-container .prose-inner .am4-card-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.post-container .prose-inner .am4-field-label {
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6A6963;
+}
+
+.post-container .prose-inner .am4-query {
+  margin: 0;
+  padding: 8px;
+  border: 1px solid #DEDDD6;
+  background: #E8E7E1;
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  line-height: 1.45;
+  color: #1C1C1A;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+.post-container .prose-inner .am4-card.is-dim .am4-query {
+  color: #6A6963;
+}
+
+.post-container .prose-inner .am4-signal {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #4A4944;
+}
+
+.post-container .prose-inner .am4-card.is-active .am4-signal {
+  color: #1C1C1A;
+}
+
+/* Synthesis Summary Box */
+.post-container .prose-inner .am4-synthesis {
+  padding: 14px 16px;
+  border: 1px solid #1C1C1A;
+  background: #E8E7E1;
+}
+
+.post-container .prose-inner .am4-synthesis-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.post-container .prose-inner .am4-synthesis-label {
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1C1C1A;
+}
+
+.post-container .prose-inner .am4-synthesis-route {
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #4A4944;
+}
+
+.post-container .prose-inner .am4-synthesis-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #1C1C1A;
+}
+
+/* Responsive Breakpoints: 2x2 Tablet, 1-col Mobile */
+@media (max-width: 960px) {
+  .post-container .prose-inner .am4-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .post-container .prose-inner .am4-lab {
+    padding: 14px;
+  }
+
+  .post-container .prose-inner .am4-head {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .post-container .prose-inner .am4-prompt {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .post-container .prose-inner .am4-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .post-container .prose-inner .am4-synthesis-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
