@@ -18,64 +18,64 @@ cardImageAlt: "深色单色编辑风格封面：4 大 Agent 记忆元素（RAG �
 向量检索很擅长“感觉好像在找什么”，但只要用户问的是精确聚合、因果脉络，或是刚刚发生的时间先后顺序，纯向量匹配就会开始出现遗漏甚至幻觉。经过几次线上迭代后，我发现真正稳定耐打的 Agent 记忆架构，往往由 **4 种彼此互补的元素** 共同组成：
 
 <figure class="mfig">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" width="840" height="420">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" width="840" height="420" role="img" aria-label="Agent 记忆系统的 4 大核心元素">
   <rect width="840" height="420" fill="#F0EFEB"/>
-  <text x="32" y="38" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A" letter-spacing="0.4">THE 4 ELEMENTS OF AGENT MEMORY</text>
-  <text x="32" y="58" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#6A6963">Combining fuzzy intuition, structured SQL, graph traversal, and linear timeline retrieval</text>
+  <text x="32" y="38" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A" letter-spacing="0.4">AGENT 记忆系统的 4 大核心元素</text>
+  <text x="32" y="58" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#6A6963">结合模糊直觉、结构化 SQL、图谱关联追踪与线性时间轴检索</text>
   <line x1="32" y1="72" x2="808" y2="72" stroke="#DEDDD6" stroke-width="1"/>
   <g>
     <rect x="32" y="86" width="376" height="124" rx="4" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="1"/>
-    <text x="50" y="110" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#6A6963">01 · RAG (INTUITION)</text>
+    <text x="50" y="110" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10.5" font-weight="700" fill="#6A6963">01 · RAG（直觉）</text>
     <circle cx="372" cy="102" r="2.2" fill="#1C1C1A"/>
     <circle cx="381" cy="106" r="1.8" fill="#4A4944"/>
     <circle cx="376" cy="113" r="2.2" fill="#1C1C1A"/>
     <circle cx="387" cy="112" r="1.5" fill="#8F8E88"/>
     <circle cx="366" cy="110" r="1.5" fill="#8F8E88"/>
-    <text x="50" y="132" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Embedding + BM25 Hybrid Search</text>
+    <text x="50" y="132" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Embedding + BM25 混合检索</text>
     <line x1="50" y1="144" x2="390" y2="144" stroke="#D8D7D1" stroke-width="1"/>
-    <text x="50" y="166" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">Fuzzy semantic &amp; keyword recall for docs,</text>
-    <text x="50" y="184" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">notes, and unstructured context.</text>
+    <text x="50" y="166" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11" fill="#4A4944">通过模糊语义与关键词召回，快速找出相似的</text>
+    <text x="50" y="184" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11" fill="#4A4944">文档、笔记与非结构化上下文。</text>
   </g>
   <g>
     <rect x="432" y="86" width="376" height="124" rx="4" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="1"/>
-    <text x="450" y="110" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#6A6963">02 · SQL (ORDERED QUERY)</text>
+    <text x="450" y="110" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10.5" font-weight="700" fill="#6A6963">02 · SQL（有序查询）</text>
     <rect x="766" y="99" width="22" height="16" fill="none" stroke="#4A4944" stroke-width="1.2"/>
     <line x1="766" y1="104" x2="788" y2="104" stroke="#4A4944" stroke-width="1"/>
     <line x1="773" y1="99" x2="773" y2="115" stroke="#4A4944" stroke-width="1"/>
     <line x1="781" y1="99" x2="781" y2="115" stroke="#4A4944" stroke-width="1"/>
-    <text x="450" y="132" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Read-Only RBAC Structured Access</text>
+    <text x="450" y="132" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">权限管控的只读结构化查询</text>
     <line x1="450" y1="144" x2="790" y2="144" stroke="#D8D7D1" stroke-width="1"/>
-    <text x="450" y="166" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">Exact aggregation, filtering, and joins over</text>
-    <text x="450" y="184" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">databases &amp; data warehouses.</text>
+    <text x="450" y="166" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11" fill="#4A4944">对关系型数据库与数据仓库执行精确的聚合、</text>
+    <text x="450" y="184" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11" fill="#4A4944">筛选与关联查询。</text>
   </g>
   <g>
     <rect x="32" y="224" width="376" height="124" rx="4" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="1"/>
-    <text x="50" y="248" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#6A6963">03 · GRAPH (RELATIONS)</text>
+    <text x="50" y="248" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10.5" font-weight="700" fill="#6A6963">03 · GRAPH（关联追踪）</text>
     <line x1="368" y1="242" x2="380" y2="237" stroke="#4A4944" stroke-width="1.2"/>
     <line x1="380" y1="237" x2="387" y2="249" stroke="#4A4944" stroke-width="1.2"/>
     <line x1="368" y1="242" x2="387" y2="249" stroke="#4A4944" stroke-width="1.2"/>
     <circle cx="368" cy="242" r="2.4" fill="#1C1C1A"/>
     <circle cx="380" cy="237" r="2.4" fill="#1C1C1A"/>
     <circle cx="387" cy="249" r="2.4" fill="#1C1C1A"/>
-    <text x="50" y="270" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Entity-to-Entity Edge Traversal</text>
+    <text x="50" y="270" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">实体与记忆边缘遍历</text>
     <line x1="50" y1="282" x2="390" y2="282" stroke="#D8D7D1" stroke-width="1"/>
-    <text x="50" y="304" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">Follows causal links, dependencies, and</text>
-    <text x="50" y="322" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">memory-to-memory associations.</text>
+    <text x="50" y="304" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11" fill="#4A4944">沿着因果链、依赖关系与记忆之间的关联脉络</text>
+    <text x="50" y="322" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11" fill="#4A4944">进行索引与追踪。</text>
   </g>
   <g>
     <rect x="432" y="224" width="376" height="124" rx="4" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="1"/>
-    <text x="450" y="248" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#6A6963">04 · LINE (HISTORY)</text>
+    <text x="450" y="248" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10.5" font-weight="700" fill="#6A6963">04 · LINE（线性历史）</text>
     <line x1="764" y1="244" x2="788" y2="244" stroke="#4A4944" stroke-width="1.2"/>
     <circle cx="766" cy="244" r="2.2" fill="#8F8E88"/>
     <circle cx="776" cy="244" r="2.2" fill="#4A4944"/>
     <circle cx="786" cy="244" r="2.5" fill="#1C1C1A"/>
-    <text x="450" y="270" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Chronological Temporal Indexing</text>
+    <text x="450" y="270" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">时间前后顺序索引</text>
     <line x1="450" y1="282" x2="790" y2="282" stroke="#D8D7D1" stroke-width="1"/>
-    <text x="450" y="304" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">Retrieves before/after sequence, recent</text>
-    <text x="450" y="322" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">turns, and state evolution.</text>
+    <text x="450" y="304" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11" fill="#4A4944">按时间轴检索事件前后顺序、近期对话轮次与</text>
+    <text x="450" y="322" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11" fill="#4A4944">状态演变历程。</text>
   </g>
   <rect x="32" y="364" width="776" height="38" rx="4" fill="#1C1C1A"/>
-  <text x="420" y="387" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#F0EFEB">HYBRID AGENT MEMORY ROUTER — Composing all 4 signals into one grounded context window</text>
+  <text x="420" y="387" text-anchor="middle" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="11" font-weight="700" fill="#F0EFEB">混合式 AGENT 记忆路由器 — 将 4 种检索信号组合成单一可靠上下文</text>
 </svg>
 <figcaption>图 01 · Agent 记忆系统的 4 大核心元素：RAG（直觉）、SQL（有序查询）、Graph（关联）与 Line（线性历史）。</figcaption>
 </figure>
@@ -109,17 +109,17 @@ Agent 的工作往往是连续且有状态的：昨天改了哪项配置、五�
 当这 4 种能力同时挂载在同一个 Memory Router 上时，一个复杂问题就能被拆解并并行召回互补的证据：
 
 <figure class="mfig">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-label="混合记忆查询如何并行分流与汇聚">
   <rect width="840" height="340" fill="#F0EFEB"/>
-  <text x="32" y="36" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A" letter-spacing="0.4">HOW A HYBRID MEMORY QUERY FANS OUT</text>
-  <text x="32" y="56" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#6A6963">Example: "Why did Order #8421 fail after Tuesday's deploy?"</text>
+  <text x="32" y="36" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A" letter-spacing="0.4">混合记忆查询如何并行分流与汇聚</text>
+  <text x="32" y="56" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#6A6963">示例：“为什么周二部署后，订单 #8421 会失败？”</text>
   <line x1="32" y1="68" x2="808" y2="68" stroke="#DEDDD6" stroke-width="1"/>
   <rect x="32" y="132" width="140" height="136" rx="4" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1.2"/>
-  <text x="102" y="172" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">AGENT QUERY</text>
+  <text x="102" y="172" text-anchor="middle" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">AGENT 查询</text>
   <line x1="50" y1="184" x2="154" y2="184" stroke="#C6C5BF" stroke-width="1"/>
-  <text x="102" y="205" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">"Why did Order</text>
-  <text x="102" y="221" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">#8421 fail after</text>
-  <text x="102" y="237" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">Tuesday's deploy?"</text>
+  <text x="102" y="205" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#4A4944">“为什么周二部署后，</text>
+  <text x="102" y="221" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#4A4944">订单 #8421</text>
+  <text x="102" y="237" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#4A4944">会失败？”</text>
   <path d="M 172 200 C 195 200, 195 108, 218 108" fill="none" stroke="#6A6963" stroke-width="1.2"/>
   <path d="M 172 200 C 195 200, 195 168, 218 168" fill="none" stroke="#6A6963" stroke-width="1.2"/>
   <path d="M 172 200 C 195 200, 195 228, 218 228" fill="none" stroke="#6A6963" stroke-width="1.2"/>
@@ -130,31 +130,30 @@ Agent 的工作往往是连续且有状态的：昨天改了哪项配置、五�
   <circle cx="218" cy="288" r="2.5" fill="#1C1C1A"/>
   <rect x="218" y="84" width="412" height="48" rx="4" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="1"/>
   <rect x="228" y="95" width="76" height="26" rx="3" fill="#D8D7D1"/>
-  <text x="266" y="112" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#1C1C1A">01 RAG</text>
-  <text x="316" y="112" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#1C1C1A">Similar incident postmortems (timeout &amp; retry)</text>
+  <text x="266" y="112" text-anchor="middle" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10" font-weight="700" fill="#1C1C1A">01 RAG</text>
+  <text x="316" y="112" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11" fill="#1C1C1A">相似历史故障复盘（超时与重试记录）</text>
   <rect x="218" y="144" width="412" height="48" rx="4" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="1"/>
   <rect x="228" y="155" width="76" height="26" rx="3" fill="#D8D7D1"/>
-  <text x="266" y="172" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#1C1C1A">02 SQL</text>
-  <text x="316" y="172" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#1C1C1A">SELECT status, err_code WHERE order_id=8421</text>
+  <text x="266" y="172" text-anchor="middle" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10" font-weight="700" fill="#1C1C1A">02 SQL</text>
+  <text x="316" y="172" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10" fill="#1C1C1A">SELECT status, err_code WHERE order_id=8421</text>
   <rect x="218" y="204" width="412" height="48" rx="4" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="1"/>
   <rect x="228" y="215" width="76" height="26" rx="3" fill="#D8D7D1"/>
-  <text x="266" y="232" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#1C1C1A">03 GRAPH</text>
-  <text x="316" y="232" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#1C1C1A">Order #8421 → Service B → Deploy v2.4</text>
+  <text x="266" y="232" text-anchor="middle" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10" font-weight="700" fill="#1C1C1A">03 GRAPH</text>
+  <text x="316" y="232" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11" fill="#1C1C1A">订单 #8421 → 服务 B → 部署版本 v2.4</text>
   <rect x="218" y="264" width="412" height="48" rx="4" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="1"/>
   <rect x="228" y="275" width="76" height="26" rx="3" fill="#D8D7D1"/>
-  <text x="266" y="292" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#1C1C1A">04 LINE</text>
-  <text x="316" y="292" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#1C1C1A">14:02 config change → 14:05 timeout</text>
+  <text x="266" y="292" text-anchor="middle" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10" font-weight="700" fill="#1C1C1A">04 LINE</text>
+  <text x="316" y="292" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11" fill="#1C1C1A">14:02 配置变更 → 14:05 请求超时</text>
   <path d="M 630 108 C 653 108, 653 200, 676 200" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
   <path d="M 630 168 C 653 168, 653 200, 676 200" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
   <path d="M 630 228 C 653 228, 653 200, 676 200" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
   <path d="M 630 288 C 653 288, 653 200, 676 200" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
   <rect x="676" y="132" width="132" height="136" rx="4" fill="#1C1C1A"/>
-  <text x="742" y="172" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#F0EFEB">GROUNDED</text>
-  <text x="742" y="187" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#F0EFEB">ANSWER</text>
-  <line x1="694" y1="199" x2="790" y2="199" stroke="#4A4944" stroke-width="1"/>
-  <text x="742" y="218" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#C6C5BF">Root cause +</text>
-  <text x="742" y="233" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#C6C5BF">SQL evidence +</text>
-  <text x="742" y="248" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#C6C5BF">exact timeline</text>
+  <text x="742" y="178" text-anchor="middle" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="11" font-weight="700" fill="#F0EFEB">有据可查的回答</text>
+  <line x1="694" y1="196" x2="790" y2="196" stroke="#4A4944" stroke-width="1"/>
+  <text x="742" y="218" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="10" fill="#C6C5BF">根本原因 +</text>
+  <text x="742" y="233" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="10" fill="#C6C5BF">SQL 实证 +</text>
+  <text x="742" y="248" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="10" fill="#C6C5BF">精确时间线</text>
 </svg>
 <figcaption>图 02 · 混合记忆查询的并行分流：一次提问同时调动 RAG、SQL、Graph 与 Line 拼出完整证据链。</figcaption>
 </figure>
