@@ -8,7 +8,7 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "14 min read"
 cardImage: "./cover.webp"
-cardImageAlt: "Monochrome editorial architecture cover for PostgreSQL + Apache AGE showing a Labeled Property Graph of vendors, parts, products, and orders flowing via cypher() into a unified PostgreSQL multi-model engine combining relational tables, Apache AGE graph tables, and pgvector"
+cardImageAlt: "Official Apache AGE Architecture diagram: Query Parsing, Query Transform, Planner/Optimizer, Executor and PostgreSQL storage with a Transaction/Cache layer"
 ---
 
 # PostgreSQL + Apache AGE Explained: From Knowledge Graph Triples to Hybrid SQL + openCypher in One Database

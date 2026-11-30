@@ -8,7 +8,7 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "14 分钟阅读"
 cardImage: "./cover.webp"
-cardImageAlt: "PostgreSQL + Apache AGE 单色编辑风格封面架构图，展示供应商、零部件、产品与订单组成的标签属性图经由 cypher() 汇入单一 PostgreSQL 多模型引擎，整合关系型数据表、Apache AGE 图谱表与 pgvector 向量索引"
+cardImageAlt: "Apache AGE 官方架构图：查询解析、查询转换、规划器/优化器、执行器与 PostgreSQL 存储层及事务/缓存层"
 ---
 
 # PostgreSQL + Apache AGE 完整入门与架构深度解析：从图知识库、三元组到单一数据库混合 SQL 与 openCypher
