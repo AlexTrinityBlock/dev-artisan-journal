@@ -8,7 +8,7 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "24 分钟阅读"
 cardImage: "./cover.webp"
-cardImageAlt: "深色单色编辑遥测主视觉，标题为 OAuth 2.0 & OAuth 2.1，右侧绘制四大角色协议图对照前端通道 HTTP 302 重定向与后端通道 TLS 直连换票，并标注 PKCE S256、RFC 9700 与 RFC 10017"
+cardImageAlt: "oauth.net 官方 OAuth 2.0 徽章，深色单色背景"
 ---
 
 # OAuth 2.0 与 OAuth 2.1 每一小步彻底图解：从 HTTP 302、SHA-256 一路精通 PKCE、DPoP 与 Refresh Token 轮换

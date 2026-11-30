@@ -8,7 +8,7 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "24 min read"
 cardImage: "./cover.webp"
-cardImageAlt: "Dark monochrome editorial telemetry card titled OAuth 2.0 & OAuth 2.1 showing the 4-actor protocol diagram contrasting Front-Channel HTTP 302 redirects against Back-Channel direct TLS token exchanges with PKCE S256, RFC 9700, and RFC 10017"
+cardImageAlt: "Official OAuth 2.0 emblem from oauth.net on a dark monochrome background"
 ---
 
 # OAuth 2.0 & OAuth 2.1 Explained Down to Every Micro-Step: From HTTP 302 and SHA-256 to PKCE, DPoP, and Refresh Rotation
