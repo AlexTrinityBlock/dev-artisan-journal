@@ -1,0 +1,531 @@
+/* ═══════════════════════════════════════════════════════════════
+   MCP 2026-07-28 SPECIFICATION — Interactive Labs & Official Figure Styles
+   Strictly scoped under .post-container .prose-inner .m728-*
+   Uses canonical mono editorial tokens from src/styles/tokens.css
+   ═══════════════════════════════════════════════════════════════ */
+
+.post-container .prose-inner .m728-lab {
+  margin: 28px 0;
+  padding: 20px 18px 16px;
+  border: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+  color: var(--mono-ink);
+}
+
+.post-container .prose-inner .m728-lab-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 0.7px solid var(--mono-grid);
+}
+
+.post-container .prose-inner .m728-lab-kicker {
+  display: block;
+  margin: 0 0 5px;
+  font-family: var(--mono-font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mono-label, var(--mono-muted));
+}
+
+.post-container .prose-inner .m728-lab-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--mono-ink);
+}
+
+.post-container .prose-inner .m728-lab-sub {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--mono-l2);
+}
+
+.post-container .prose-inner .m728-lab-badge {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border: 0.7px solid var(--mono-grid);
+  background: var(--mono-bg-subtle);
+  font-family: var(--mono-font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--mono-l2);
+  white-space: nowrap;
+}
+
+/* Filter pill bar */
+.post-container .prose-inner .m728-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.post-container .prose-inner .m728-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.post-container .prose-inner .m728-pill {
+  appearance: none;
+  margin: 0;
+  padding: 6px 11px;
+  border: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+  color: var(--mono-l2);
+  font-family: var(--mono-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.post-container .prose-inner .m728-pill:hover {
+  border-color: var(--mono-ink);
+  color: var(--mono-ink);
+}
+
+.post-container .prose-inner .m728-pill[aria-pressed="true"] {
+  background: var(--mono-ink);
+  border-color: var(--mono-ink);
+  color: var(--mono-paper);
+}
+
+/* Changelog Explorer table */
+.post-container .prose-inner .m728-table-wrap {
+  max-height: 292px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+  margin-bottom: 14px;
+}
+
+.post-container .prose-inner .m728-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.post-container .prose-inner .m728-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 8px 10px;
+  border-bottom: 0.9px solid var(--mono-ink);
+  background: var(--mono-bg-subtle);
+  font-family: var(--mono-font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mono-ink);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.post-container .prose-inner .m728-table tbody tr {
+  cursor: pointer;
+  border-bottom: 0.7px solid var(--mono-grid);
+  transition: background-color 120ms ease;
+}
+
+.post-container .prose-inner .m728-table tbody tr:hover {
+  background: var(--mono-bg-subtle);
+}
+
+.post-container .prose-inner .m728-table tbody tr.is-selected {
+  background: var(--mono-ink);
+  color: var(--mono-paper);
+}
+
+.post-container .prose-inner .m728-table tbody td {
+  padding: 7px 10px;
+  vertical-align: middle;
+  border: none;
+  color: inherit;
+}
+
+.post-container .prose-inner .m728-item-title {
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.post-container .prose-inner .m728-code-tag {
+  display: inline-block;
+  padding: 1px 5px;
+  border: 0.7px solid currentColor;
+  font-family: var(--mono-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.post-container .prose-inner .m728-sev-breaking {
+  background: var(--mono-ink);
+  color: var(--mono-paper);
+  border-color: var(--mono-ink);
+}
+
+.post-container .prose-inner .m728-table tbody tr.is-selected .m728-sev-breaking {
+  background: var(--mono-paper);
+  color: var(--mono-ink);
+  border-color: var(--mono-paper);
+}
+
+.post-container .prose-inner .m728-sev-minor {
+  opacity: 0.85;
+}
+
+.post-container .prose-inner .m728-sev-dep {
+  border-style: dashed;
+}
+
+/* Inspector panel */
+.post-container .prose-inner .m728-inspector {
+  border: 0.7px solid var(--mono-ink);
+  background: var(--mono-bg-subtle);
+  padding: 14px;
+}
+
+.post-container .prose-inner .m728-insp-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 0.7px solid var(--mono-grid);
+}
+
+.post-container .prose-inner .m728-insp-name {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--mono-ink);
+  letter-spacing: -0.01em;
+}
+
+.post-container .prose-inner .m728-insp-link {
+  font-family: var(--mono-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--mono-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.post-container .prose-inner .m728-insp-why {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--mono-ink);
+}
+
+.post-container .prose-inner .m728-impact-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.post-container .prose-inner .m728-impact-box {
+  padding: 9px 10px;
+  border: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+}
+
+.post-container .prose-inner .m728-impact-label {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--mono-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mono-label, var(--mono-muted));
+}
+
+.post-container .prose-inner .m728-impact-text {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--mono-ink);
+}
+
+.post-container .prose-inner .m728-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.post-container .prose-inner .m728-diff-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.post-container .prose-inner .m728-diff-head {
+  padding: 5px 9px;
+  font-family: var(--mono-font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border: 0.7px solid var(--mono-grid);
+  border-bottom: none;
+  background: var(--mono-paper);
+  color: var(--mono-l2);
+}
+
+.post-container .prose-inner .m728-diff-head.is-modern {
+  background: var(--mono-ink);
+  border-color: var(--mono-ink);
+  color: var(--mono-paper);
+}
+
+.post-container .prose-inner .m728-code-box {
+  margin: 0;
+  padding: 10px 11px;
+  background: #1C1C1A;
+  color: #F0EFEB;
+  font-family: var(--mono-font-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+  border: 0.7px solid #1C1C1A;
+  flex: 1;
+}
+
+.post-container .prose-inner .m728-code-box.is-legacy {
+  background: #2A2925;
+  color: #DCDAD2;
+  border-color: var(--mono-grid);
+}
+
+/* Lab 02: Version Negotiation & Compatibility Simulator */
+.post-container .prose-inner .m728-sim-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.post-container .prose-inner .m728-sim-group {
+  padding: 10px;
+  border: 0.7px solid var(--mono-grid);
+  background: var(--mono-bg-subtle);
+}
+
+.post-container .prose-inner .m728-sim-label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--mono-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--mono-label, var(--mono-muted));
+}
+
+.post-container .prose-inner .m728-sim-select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 0.7px solid var(--mono-ink);
+  background: var(--mono-paper);
+  color: var(--mono-ink);
+  font-family: var(--mono-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.post-container .prose-inner .m728-scenario-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  border: 0.7px solid var(--mono-grid);
+  background: var(--mono-bg-subtle);
+}
+
+.post-container .prose-inner .m728-scenario-label {
+  font-family: var(--mono-font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mono-label, var(--mono-muted));
+  margin-right: 4px;
+}
+
+.post-container .prose-inner .m728-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  margin-bottom: 12px;
+  border: 0.9px solid var(--mono-ink);
+  background: var(--mono-paper);
+}
+
+.post-container .prose-inner .m728-verdict.is-fail {
+  background: #1C1C1A;
+  color: #F0EFEB;
+}
+
+.post-container .prose-inner .m728-verdict-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  background: var(--mono-ink);
+  color: var(--mono-paper);
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.post-container .prose-inner .m728-verdict.is-fail .m728-verdict-badge {
+  background: #F0EFEB;
+  color: #1C1C1A;
+}
+
+.post-container .prose-inner .m728-verdict-copy {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  flex: 1;
+  min-width: 200px;
+}
+
+.post-container .prose-inner .m728-trace-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.post-container .prose-inner .m728-trace-step {
+  border: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+}
+
+.post-container .prose-inner .m728-trace-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--mono-bg-subtle);
+  border-bottom: 0.7px solid var(--mono-grid);
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--mono-ink);
+}
+
+.post-container .prose-inner .m728-trace-dir {
+  letter-spacing: 0.05em;
+}
+
+.post-container .prose-inner .m728-trace-status {
+  padding: 1px 6px;
+  border: 0.7px solid var(--mono-ink);
+  font-size: 9.5px;
+}
+
+.post-container .prose-inner .m728-trace-code {
+  margin: 0;
+  padding: 9px 11px;
+  background: #1C1C1A;
+  color: #F0EFEB;
+  font-family: var(--mono-font-mono);
+  font-size: 10.5px;
+  line-height: 1.48;
+  overflow-x: auto;
+  white-space: pre;
+  border: none;
+}
+
+.post-container .prose-inner .m728-lab-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 0.7px solid var(--mono-grid);
+  font-family: var(--mono-font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mono-label, var(--mono-muted));
+}
+
+/* Official AVIF figures */
+.post-container .prose-inner .m728-avif-fig {
+  margin: 26px 0;
+  padding: 16px 16px 14px;
+  border: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+}
+
+.post-container .prose-inner .m728-avif-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 12px;
+  border: 0.7px solid var(--mono-grid);
+  background: #FFFFFF;
+}
+
+.post-container .prose-inner .m728-avif-fig figcaption {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--mono-l2);
+}
+
+.post-container .prose-inner .m728-avif-fig figcaption strong {
+  color: var(--mono-ink);
+}
+
+@media (max-width: 720px) {
+  .post-container .prose-inner .m728-lab {
+    padding: 16px 12px 14px;
+  }
+
+  .post-container .prose-inner .m728-lab-head {
+    flex-direction: column;
+  }
+
+  .post-container .prose-inner .m728-impact-row,
+  .post-container .prose-inner .m728-diff-grid,
+  .post-container .prose-inner .m728-sim-controls {
+    grid-template-columns: 1fr;
+  }
+}
