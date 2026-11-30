@@ -1,5 +1,5 @@
 ---
-title: "IBM Granite 97M 超白話全解析：只有 93 MB，卻能一口氣讀完 64 頁文件、精通 200+ 語言的檢索小鋼炮"
+title: "IBM Granite 97M 超白話全解析：只有 93 MB，卻能一口氣讀完 64 頁文件、通曉 200+ 語言、高知識密度的嵌入模型"
 description: "超級好懂的 Hugging Face ibm-granite/granite-embedding-97m-multilingual-r2 深度指南：內含兩個可操作 HTML/CSS/JS 互動實驗室、單色編輯架構圖、IBM 官方實測基準與開箱即用程式碼。"
 pubDate: 2026-11-30
 category: "AI"
@@ -11,7 +11,7 @@ cardImage: "./cover.webp"
 cardImageAlt: "IBM Granite Embedding Multilingual R2 官方發表主視覺，強調 97M 精簡版在 MTEB 多語言檢索拿下 60.3 分（100M 以下全球第一、領先同級 +9.4 分）、支援 32,768 tokens 長上下文與 200+ 語言並採用 Apache 2.0 授權"
 ---
 
-# IBM Granite 97M 超白話全解析：只有 93 MB，卻能一口氣讀完 64 頁文件、精通 200+ 語言的檢索小鋼炮
+# IBM Granite 97M 超白話全解析：只有 93 MB，卻能一口氣讀完 64 頁文件、通曉 200+ 語言、高知識密度的嵌入模型
 
 如果你在 Hugging Face 看到 **`ibm-granite/granite-embedding-97m-multilingual-r2`** 衝上熱門，心裡閃過一個念頭：「現在動輒幾百 B 參數的大模型滿街跑，一個才 9,700 萬參數（97M）的小模型到底能幹嘛？」——先打破一個最常見的誤會：**Granite 97M 不是聊天機器人，它是超高速、懂 200 多種語言的「語意圖書館員」。**
 
