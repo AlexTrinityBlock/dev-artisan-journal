@@ -44,11 +44,10 @@ The Online Fast Path replaces serial trial-and-error with three deterministic st
 
 ### 1. Parallel Speculative Agents (`N` Concurrent Strategies)
 
-Instead of waiting for one Agent to think, fail, and retry, dispatch `N` lightweight speculative Agents concurrently as soon as the user's question arrives (for example, `N = 3` or `4`). Each Agent receives the same user question and retrieved RAG context, but operates with a **distinct generation strategy**:
+Instead of waiting for one Agent to think, fail, and retry, dispatch `N` lightweight speculative Agents concurrently as soon as the user's question arrives (for example, `N = 2`). Each Agent receives the same user question and retrieved RAG context, but operates with a **distinct generation strategy**:
 
 - **Agent A1 — Fast Heuristic / Template Mapper:** Low-temperature, minimal chain-of-thought prompt optimized for speed (target 2–4s). Excels when the metric naming is standard or closely matches a few-shot example.
 - **Agent A2 — RAG-Guided Specialist:** Anchored heavily on retrieved Knowledge Base pairs `(verified question, PromQL, label schema)`. Prioritizes adapting proven expressions rather than inventing syntax from scratch.
-- **Agent A3 — Deep Schema & Decomposition Agent:** Allowed a richer reasoning budget to handle complex nested aggregations (`rate()`, `histogram_quantile()`, `label_replace()`, or multi-metric joins) when simpler heuristics miss.
 
 Because all `N` Agents run concurrently, total generation wall-clock time is bounded by the **fastest valid candidate**, not the sum of retries.
 
@@ -68,7 +67,7 @@ Every candidate PromQL expression produced by a speculative Agent is routed imme
 Every online request carries a hard wall-clock budget, such as `T_max = 18.5s` for generation + verification (leaving `1.5s` for final answer synthesis and network overhead inside the 20s SLA).
 
 - **Early Winner / Best-of-Valid Selection:** As soon as candidates pass Prometheus verification, a lightweight **Selector** scores them on execution success, non-empty series, alignment with RAG schema notes, and query conciseness.
-- **Immediate Timeout Drop:** Any speculative Agent that has not returned a verified result when the deadline expires is **immediately cancelled and dropped** (`AbortController` / context cancellation). Stragglers—such as Agent A3 stuck in a long reasoning chain—are never allowed to block the user's response.
+- **Immediate Timeout Drop:** Any speculative Agent that has not returned a verified result when the deadline expires is **immediately cancelled and dropped** (`AbortController` / context cancellation). Stragglers—such as a slow Agent A1 or A2 branch stuck in a long reasoning or verification chain—are never allowed to block the user's response.
 - **Graceful Degradation:** If all `N` Agents fail verification before `T_max`, the Agent must never fabricate numbers. It returns a transparent diagnostic (which metrics were checked and why queries returned empty or timed out) and logs the trace for Band 02.
 
 ## Interactive Simulator: Speculative Racing & Dual-Loop Flywheel
@@ -106,7 +105,7 @@ Once the background Agent confirms a rock-solid, performant PromQL expression, i
 
 When Band 01 and Band 02 are wired together through the **Knowledge Base**, the system forms a self-reinforcing flywheel:
 
-- **Day 1 (Cold Start):** A new microservice metric has no KB entry. Agent A1 and A2 guess slightly wrong metric names; Agent A3 takes 19s or gets pruned. The user either gets a slower fallback or a miss, and the trace is queued for Band 02.
+- **Day 1 (Cold Start):** A new microservice metric has no KB entry. Agent A1 guesses a slightly wrong metric name, while a slow Agent A2 branch times out and gets pruned at the deadline. The user gets a transparent diagnostic miss, and the trace is queued for Band 02.
 - **Day 1 + 5 Minutes (Offline Distillation):** The background Agent probes Prometheus, discovers the exact metric and label schema, verifies the `histogram_quantile` expression, and writes the entry to the KB.
 - **Day 2 (Warm Hit):** The next time an engineer asks a similar latency question, **KB RAG retrieval** injects the verified PromQL and `schema_notes` directly into the parallel speculative Agents' context. Agent A1/A2 adapt the time window or filter in **3–5 seconds**, Prometheus verifies it in **150ms**, and the user gets a trustworthy answer well inside the 20s SLA.
 

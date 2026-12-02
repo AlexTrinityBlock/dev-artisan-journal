@@ -42,18 +42,15 @@
   <polyline points="152,125 167,125 167,209 152,209" fill="none" stroke="#0a0a0a" stroke-width="1.2"/>
   <line x1="167" y1="167" x2="180" y2="167" stroke="#0a0a0a" stroke-width="1.2" marker-end="url(#arrow-solid)"/>
 
-  <!-- Col 2: Parallel Speculative Agents (A1, A2, A3) -->
+  <!-- Col 2: Parallel Speculative Agents (A1, A2) -->
   <rect x="184" y="94" width="158" height="146" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.2"/>
-  <text x="263" y="110" class="mono" font-size="9" font-weight="700" fill="#525252" text-anchor="middle" letter-spacing="0.8">PARALLEL SPECULATIVE</text>
+  <text x="263" y="114" class="mono" font-size="9" font-weight="700" fill="#525252" text-anchor="middle" letter-spacing="0.8">PARALLEL SPECULATIVE</text>
 
-  <rect x="195" y="120" width="136" height="32" fill="#fafafa" stroke="#525252" stroke-width="1"/>
-  <text x="263" y="140" class="mono" font-size="10" font-weight="600" fill="#0a0a0a" text-anchor="middle">A1 · Fast Heuristic</text>
+  <rect x="195" y="128" width="136" height="40" fill="#fafafa" stroke="#525252" stroke-width="1"/>
+  <text x="263" y="152" class="mono" font-size="10" font-weight="600" fill="#0a0a0a" text-anchor="middle">A1 · Fast Heuristic</text>
 
-  <rect x="195" y="159" width="136" height="32" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="1"/>
-  <text x="263" y="179" class="mono" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">A2 · RAG-Guided</text>
-
-  <rect x="195" y="198" width="136" height="32" fill="#fafafa" stroke="#737373" stroke-width="1" stroke-dasharray="3 2"/>
-  <text x="263" y="218" class="mono" font-size="10" font-weight="500" fill="#525252" text-anchor="middle">A3 · Deep Chain</text>
+  <rect x="195" y="182" width="136" height="40" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="1"/>
+  <text x="263" y="206" class="mono" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">A2 · RAG-Guided</text>
 
   <!-- Arrow Col 2 -> Col 3 -->
   <line x1="342" y1="167" x2="365" y2="167" stroke="#0a0a0a" stroke-width="1.2" marker-end="url(#arrow-solid)"/>
@@ -63,7 +60,7 @@
   <text x="424" y="142" class="mono" font-size="9" font-weight="700" fill="#525252" text-anchor="middle" letter-spacing="0.6">TIMEOUT GATE</text>
   <line x1="381" y1="150" x2="467" y2="150" stroke="#e5e5e5" stroke-width="1"/>
   <text x="424" y="172" class="sans" font-size="11.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">Drop &gt; T_max</text>
-  <text x="424" y="192" class="mono" font-size="9" fill="#737373" text-anchor="middle">A3 pruned at 20s</text>
+  <text x="424" y="192" class="mono" font-size="9" fill="#737373" text-anchor="middle">Hard cap @ 20s</text>
 
   <!-- Arrow Col 3 -> Col 4 -->
   <line x1="479" y1="167" x2="502" y2="167" stroke="#0a0a0a" stroke-width="1.2" marker-end="url(#arrow-solid)"/>
