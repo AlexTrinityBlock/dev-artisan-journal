@@ -8,7 +8,7 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "11 分鐘閱讀"
 cardImage: "./cover.webp"
-cardImageAlt: "VersityGW Apache-2.0 黑白編輯風格架構圖：呈現 S3 用戶端、無狀態 Go/Fiber 閘道器叢集（約 12 MB 閒置記憶體、6,100+ MiB/s）與五大儲存後端"
+cardImageAlt: "VersityGW Apache-2.0 封面圖：結合 Versity 官方標誌與無狀態 Go/Fiber S3 轉換架構（~12 MB RSS、6,100+ MiB/s）及五大後端"
 ---
 
 # VersityGW（Apache-2.0）深度解析：用 Go 打造的無狀態 S3 翻譯閘道器，告別專有儲存綁定與授權焦慮
@@ -44,6 +44,8 @@ cardImageAlt: "VersityGW Apache-2.0 黑白編輯風格架構圖：呈現 S3 用�
 </div>
 
 <p class="mfig-source-note"><span class="mfig-source-label">官方原文來源</span> <a href="https://github.com/versity/versitygw">versity/versitygw (GitHub)</a> · <a href="https://www.versity.com/products/versitygw/">Versity S3 Gateway Official Product Page</a> · <a href="https://github.com/versity/versitygw/releases/tag/v1.11.0">VersityGW v1.11.0 Release Notes</a> · <a href="https://github.com/versity/versitygw/wiki">VersityGW Official Wiki</a> · <a href="https://github.com/versity/versitygw/wiki/Performance">Versity S3 Gateway Performance Benchmarks</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></p>
+
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo" src="/images/versitygw-apache-2-0/versitygw-logo.svg" alt="Versity 官方標誌" width="150" height="53" loading="lazy" /></span><span class="s3-brand-meta">APACHE-2.0 · 無狀態 GO S3 閘道 · V1.11.0</span></div>
 
 ---
 

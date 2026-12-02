@@ -8,7 +8,7 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "11 分钟阅读"
 cardImage: "./cover.webp"
-cardImageAlt: "VersityGW Apache-2.0 黑白编辑风格架构图：展示 S3 客户端、无状态 Go/Fiber 网关集群（约 12 MB 空闲内存、6,100+ MiB/s）与五大存储后端"
+cardImageAlt: "VersityGW Apache-2.0 封面图：结合 Versity 官方标志与无状态 Go/Fiber S3 转换架构（~12 MB RSS、6,100+ MiB/s）及五大后端"
 ---
 
 过去几年里，许多运维与平台工程团队在为本地文件系统、NAS 或既有存储集群加上 S3 API 时，往往不假思索地选择 MinIO。但随着协议转向 AGPLv3、官方弃用 NAS Gateway，以及开源社区版仓库逐步归档，企业开始重新审视一个根本问题：**为什么仅仅为了提供一个 S3 协议层，却要承担专有格式锁定与复杂的授权合规风险？**
@@ -24,6 +24,8 @@ cardImageAlt: "VersityGW Apache-2.0 黑白编辑风格架构图：展示 S3 客�
   <a href="https://github.com/versity/versitygw/wiki/Performance" target="_blank" rel="noopener noreferrer">Versity S3 Gateway Performance Benchmarks</a> ·
   <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache License 2.0</a>
 </p>
+
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo" src="/images/versitygw-apache-2-0/versitygw-logo.svg" alt="Versity 官方标志" width="150" height="53" loading="lazy" /></span><span class="s3-brand-meta">APACHE-2.0 · 无状态 GO S3 网关 · V1.11.0</span></div>
 
 <div class="mfig-lead">
   <div class="mfig-lead-head">

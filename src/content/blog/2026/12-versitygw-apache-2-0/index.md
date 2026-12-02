@@ -8,7 +8,7 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"
 cardImage: "./cover.webp"
-cardImageAlt: "VersityGW Apache-2.0 monochrome architecture diagram showing S3 clients, stateless Go/Fiber gateway cluster (~12 MB RSS, 6,100+ MiB/s), and 5 storage backends"
+cardImageAlt: "VersityGW Apache-2.0 cover featuring official Versity logo and stateless Go/Fiber S3 translation architecture (~12 MB RSS, 6,100+ MiB/s) across 5 backends"
 ---
 
 # VersityGW (Apache-2.0) Deep Dive: A Stateless Go S3 Translation Gateway Without Proprietary Lock-In
@@ -16,6 +16,8 @@ cardImageAlt: "VersityGW Apache-2.0 monochrome architecture diagram showing S3 c
 If your infrastructure team only needs an S3 API in front of files you already store—on local NVMe, ZFS, CephFS, NFS, or an archival filesystem—running a monolithic, erasure-coded object store just to get HTTP SigV4 endpoints is architectural overkill. And once a monolithic object store locks your data into an opaque internal blob format under a copyleft or archived license, migrating away means copying petabytes over the wire. **Versity S3 Gateway (`versitygw`)** solves this from first principles: it is a lightweight, stateless, **Apache-2.0** S3 translation gateway written in Go that exposes standard S3 APIs directly on top of POSIX filesystems, ScoutFS, Azure Blob Storage, upstream S3 endpoints, or custom Go plugins—without ever taking hostage of your underlying data layout.
 
 <p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://github.com/versity/versitygw" target="_blank" rel="noopener noreferrer">versity/versitygw (GitHub)</a> · <a href="https://www.versity.com/products/versitygw/" target="_blank" rel="noopener noreferrer">Versity S3 Gateway Official Product Page</a> · <a href="https://github.com/versity/versitygw/releases/tag/v1.11.0" target="_blank" rel="noopener noreferrer">VersityGW v1.11.0 Release Notes</a> · <a href="https://github.com/versity/versitygw/wiki" target="_blank" rel="noopener noreferrer">VersityGW Official Wiki</a> · <a href="https://github.com/versity/versitygw/wiki/Performance" target="_blank" rel="noopener noreferrer">Versity S3 Gateway Performance Benchmarks</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache License 2.0</a></p>
+
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo" src="/images/versitygw-apache-2-0/versitygw-logo.svg" alt="Versity official logo" width="150" height="53" loading="lazy" /></span><span class="s3-brand-meta">APACHE-2.0 · STATELESS GO S3 GATEWAY · V1.11.0</span></div>
 
 <section class="mfig-lead">
   <div class="mfig-lead-head">
