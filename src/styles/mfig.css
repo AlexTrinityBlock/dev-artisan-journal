@@ -189,6 +189,39 @@
 
 .prose-inner .mfig-scroll {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose-inner figure.mfig {
+  margin: 28px 0;
+  border: 0.7px solid var(--mono-grid);
+  padding: 10px 10px 0;
+  background: transparent;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose-inner figure.mfig > svg,
+.prose-inner figure.mfig > img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+}
+
+.prose-inner figure.mfig > figcaption {
+  position: sticky;
+  left: 0;
+  font-family: var(--mono-font-mono);
+  font-size: 11px;
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+  color: var(--mono-l3);
+  padding: 10px 2px 12px;
 }
 
 .prose-inner .mfig-svg {
@@ -403,6 +436,12 @@
   .prose-inner .mfig-fig-arch .mfig-svg,
   .prose-inner .mfig-lead-flow .mfig-svg {
     min-width: 640px;
+  }
+
+  .prose-inner figure.mfig > svg,
+  .prose-inner figure.mfig > img[src$=".svg"] {
+    min-width: 680px;
+    max-width: none;
   }
 }
 
