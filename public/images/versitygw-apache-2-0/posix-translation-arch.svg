@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="100%" height="auto" role="img" aria-label="VersityGW POSIX translation architecture diagram mapping S3 PUT requests, SigV4 auth, IAM policy checks, and x-amz-meta headers through the Fiber/Fasthttp engine into standard POSIX directories, regular files, xattr or sidecar metadata, and versioning-dir.">
+  <rect width="880" height="390" fill="#f8f7f4"/>
+  <rect x="8" y="8" width="864" height="374" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="35" font-family="Inter, 'DejaVu Sans', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#111111" letter-spacing="-0.2">POSIX TRANSLATION ARCHITECTURE</text>
+  <text x="852" y="35" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#8f8e88" letter-spacing="1.1">S3 OBJECT -&gt; NATIVE FILESYSTEM MAPPING</text>
+  <line x1="28" y1="48" x2="852" y2="48" stroke="#e5e5e5" stroke-width="1"/>
+
+  <!-- Stage 01: S3 Request -->
+  <text x="28" y="71" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" fill="#8f8e88" letter-spacing="1.1">01 // S3 HTTP INGRESS</text>
+  <rect x="28" y="82" width="236" height="248" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+
+  <rect x="40" y="94" width="212" height="36" fill="#111111"/>
+  <text x="146" y="116" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#f8f7f4">PUT s3://bucket/dir/obj</text>
+
+  <rect x="40" y="140" width="212" height="54" fill="#f8f7f4" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="52" y="162" font-family="Inter, 'DejaVu Sans', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#111111">SigV4 Auth</text>
+  <text x="52" y="180" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" fill="#555555">AWS4-HMAC-SHA256 signature</text>
+
+  <rect x="40" y="202" width="212" height="54" fill="#f8f7f4" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="52" y="224" font-family="Inter, 'DejaVu Sans', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#111111">IAM Policy Check</text>
+  <text x="52" y="242" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" fill="#555555">Bucket &amp; prefix permissions</text>
+
+  <rect x="40" y="264" width="212" height="54" fill="#f8f7f4" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="52" y="286" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#111111">x-amz-meta-*</text>
+  <text x="52" y="304" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" fill="#555555">User-defined object headers</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <text x="284" y="193" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#555555">REST</text>
+  <line x1="264" y1="206" x2="296" y2="206" stroke="#111111" stroke-width="1.4"/>
+  <polygon points="295,201 304,206 295,211" fill="#111111"/>
+
+  <!-- Stage 02: VersityGW Engine -->
+  <text x="304" y="71" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" fill="#111111" letter-spacing="1.1">02 // STATELESS TRANSLATION</text>
+  <rect x="304" y="82" width="236" height="248" fill="#111111"/>
+
+  <text x="422" y="110" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#f8f7f4" letter-spacing="0.4">VERSITYGW ENGINE</text>
+  <text x="422" y="128" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="10.5" fill="#c6c5bf">Fiber / Fasthttp HTTP Core</text>
+  <line x1="320" y1="142" x2="524" y2="142" stroke="#4a4944" stroke-width="1"/>
+
+  <rect x="320" y="154" width="204" height="48" fill="#1c1c1a" stroke="#4a4944" stroke-width="1"/>
+  <text x="332" y="174" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#f8f7f4">1. Verify SigV4 + IAM</text>
+  <text x="332" y="191" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" fill="#8f8e88">Stateless request validation</text>
+
+  <rect x="320" y="210" width="204" height="48" fill="#1c1c1a" stroke="#4a4944" stroke-width="1"/>
+  <text x="332" y="230" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#f8f7f4">2. Map Key -&gt; FS Path</text>
+  <text x="332" y="247" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" fill="#8f8e88">Stream bytes via POSIX I/O</text>
+
+  <rect x="320" y="266" width="204" height="48" fill="#1c1c1a" stroke="#4a4944" stroke-width="1"/>
+  <text x="332" y="286" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#f8f7f4">3. Persist Metadata</text>
+  <text x="332" y="303" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" fill="#8f8e88">xattr / --sidecar / versions</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <text x="560" y="193" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#555555">POSIX</text>
+  <line x1="540" y1="206" x2="572" y2="206" stroke="#111111" stroke-width="1.4"/>
+  <polygon points="571,201 580,206 571,211" fill="#111111"/>
+
+  <!-- Stage 03: Standard POSIX Storage -->
+  <text x="580" y="71" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" fill="#8f8e88" letter-spacing="1.1">03 // NATIVE FILESYSTEM</text>
+  <rect x="580" y="82" width="272" height="248" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+
+  <rect x="592" y="94" width="248" height="36" fill="#f0efeb" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="716" y="116" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#111111" letter-spacing="0.4">STANDARD POSIX STORAGE</text>
+
+  <rect x="592" y="138" width="248" height="42" fill="#f8f7f4" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="604" y="156" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#111111">bucket/</text>
+  <text x="604" y="171" font-family="Inter, 'DejaVu Sans', system-ui, sans-serif" font-size="10" fill="#555555">Top-level native directory</text>
+  <text x="828" y="163" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" fill="#8f8e88">DIR</text>
+
+  <rect x="592" y="186" width="248" height="42" fill="#f8f7f4" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="604" y="204" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#111111">dir/obj</text>
+  <text x="604" y="219" font-family="Inter, 'DejaVu Sans', system-ui, sans-serif" font-size="10" fill="#555555">Unmodified regular file</text>
+  <text x="828" y="211" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" fill="#8f8e88">FILE</text>
+
+  <rect x="592" y="234" width="248" height="42" fill="#f8f7f4" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="604" y="252" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#111111">xattr / --sidecar</text>
+  <text x="604" y="267" font-family="Inter, 'DejaVu Sans', system-ui, sans-serif" font-size="10" fill="#555555">Stores x-amz-meta-* attributes</text>
+  <text x="828" y="259" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" fill="#8f8e88">META</text>
+
+  <rect x="592" y="282" width="248" height="42" fill="#f8f7f4" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="604" y="300" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#111111">--versioning-dir</text>
+  <text x="604" y="315" font-family="Inter, 'DejaVu Sans', system-ui, sans-serif" font-size="10" fill="#555555">Optional S3 object version tree</text>
+  <text x="828" y="307" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" fill="#8f8e88">VER</text>
+
+  <!-- Footer -->
+  <line x1="28" y1="346" x2="852" y2="346" stroke="#e5e5e5" stroke-width="1"/>
+  <text x="28" y="367" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" fill="#555555" letter-spacing="0.4">ZERO PROPRIETARY ON-DISK LOCK-IN · READABLE BY STANDARD UNIX TOOLS (ls, cp, rsync)</text>
+  <text x="852" y="367" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" fill="#8f8e88">APACHE-2.0</text>
+</svg>
