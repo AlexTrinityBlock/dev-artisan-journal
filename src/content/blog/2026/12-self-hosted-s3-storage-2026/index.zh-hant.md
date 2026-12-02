@@ -8,7 +8,7 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "12 分鐘閱讀"
 cardImage: "./cover.webp"
-cardImageAlt: "2026 六大自建 S3 物件儲存系統黑白對比矩陣圖：呈現 RustFS、Garage、SeaweedFS、Ceph RGW、Silo 與 VersityGW 之授權、節點數與架構特性"
+cardImageAlt: "2026 後 MinIO 時代六款自建 S3 物件儲存官方 Icon 與授權矩陣封面圖：RustFS、Garage、SeaweedFS、Ceph RGW、Silo 與 VersityGW"
 ---
 
 # 2026 後 MinIO 時代自建 S3 物件儲存全盤點：RustFS、Garage、SeaweedFS、Ceph RGW、Silo 與 VersityGW 深度對比
@@ -86,6 +86,8 @@ cardImageAlt: "2026 六大自建 S3 物件儲存系統黑白對比矩陣圖：�
 
 ### 3.1 RustFS：Apache-2.0 與 Rust 效能的光環，以及必須正視的 2026 CVE 警訊
 
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo" src="/images/self-hosted-s3-storage-2026/icons/rustfs.svg" alt="RustFS 官方標誌" width="360" height="61" loading="lazy" /></span><span class="s3-brand-meta">APACHE-2.0 · 最少 1 節點 · RUST</span></div>
+
 - **授權條款：** `Apache-2.0`
 - **最低節點數：** 1 節點
 - **2026 版本現況：** `2026-09-16` 正式發布 1.0 GA，隨後於 `11-15` 發布 `1.0.6`，並於 `11-26` 釋出最新 `1.0.7`
@@ -109,6 +111,8 @@ Rust 的記憶體安全不等於系統設計安全。在 2026 年的快速擴張
 
 ### 3.2 Garage：7 MiB 記憶體的跨區邊緣奇兵，代價是 S3 進階功能缺席
 
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo s3-brand-logo--square" src="/images/self-hosted-s3-storage-2026/icons/garage.svg" alt="Garage 官方標誌" width="128" height="128" loading="lazy" /></span><span class="s3-brand-meta">AGPLV3 · 最少 3 節點 · CRDT</span></div>
+
 - **授權條款：** `AGPLv3`
 - **最低節點數：** 3 節點（多節點複製叢集）
 - **核心定位：** 由法國非營利組織 Deuxfleurs 打造，專為跨地理區域、低頻寬或異質硬體環境設計的輕量分散式物件儲存。
@@ -125,6 +129,8 @@ Garage 使用 Rust 開發，並以 CRDT（Conflict-free Replicated Data Types）
 
 ### 3.3 SeaweedFS：海量小檔案之王，代價是架構元件（Moving Parts）偏多
 
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo s3-brand-logo--square" src="/images/self-hosted-s3-storage-2026/icons/seaweedfs.avif" alt="SeaweedFS 官方標誌" width="256" height="256" loading="lazy" /></span><span class="s3-brand-meta">APACHE-2.0 · 最少 1 節點 · HAYSTACK O(1)</span></div>
+
 - **授權條款：** `Apache-2.0`
 - **最低節點數：** 1 節點（`weed server` 可單進程起步，分散式則依角色拆開）
 - **2026 版本現況：** `4.48`（`2026-09`），最新 `4.56` 已於 `2026-11-30` 發布
@@ -138,6 +144,8 @@ SeaweedFS 受 Facebook Haystack 論文啟發，把大量小檔案打包寫入連
 ---
 
 ### 3.4 Ceph RGW：企業級統一儲存的終極答案，但單台 VM 別碰它
+
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo" src="/images/self-hosted-s3-storage-2026/icons/ceph.svg" alt="Ceph 官方標誌" width="154" height="42" loading="lazy" /></span><span class="s3-brand-meta">LGPL · 最少 3 節點 · RADOS</span></div>
 
 - **授權條款：** `LGPL`
 - **最低節點數：** 3 節點
@@ -153,6 +161,8 @@ Ceph 是為多節點、獨立高速網路（10GbE/25GbE/100GbE）與多顆裸盤
 
 ### 3.5 Silo：最懂老 MinIO 維運者的「無痛接手」Fork
 
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo" src="/images/self-hosted-s3-storage-2026/icons/silo.svg" alt="Silo 官方標誌" width="1500" height="570" loading="lazy" /></span><span class="s3-brand-meta">AGPLV3 · 最少 1 節點 · MINIO FORK</span></div>
+
 - **授權條款：** `AGPLv3`
 - **最低節點數：** 1 節點
 - **2026 版本現況：** 由 Pigsty 團隊維護（`pgsty/silo`），近期版本 `RELEASE.2026-11-12T00-00-00Z`
@@ -165,6 +175,8 @@ Ceph 是為多節點、獨立高速網路（10GbE/25GbE/100GbE）與多顆裸盤
 ---
 
 ### 3.6 VersityGW：把 POSIX 檔案系統直接變成 S3，徹底消滅分散式複雜度
+
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo" src="/images/self-hosted-s3-storage-2026/icons/versitygw.svg" alt="Versity 官方標誌" width="150" height="53" loading="lazy" /></span><span class="s3-brand-meta">APACHE-2.0 · 最少 1 節點 · POSIX 閘道</span></div>
 
 - **授權條款：** `Apache-2.0`
 - **最低節點數：** 1 節點

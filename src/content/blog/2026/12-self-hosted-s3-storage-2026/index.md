@@ -8,7 +8,7 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "12 min read"
 cardImage: "./cover.webp"
-cardImageAlt: "Monochrome 3x2 matrix card comparing RustFS, Garage, SeaweedFS, Ceph RGW, Silo, and VersityGW across license, minimum node quorum, and architectural profile"
+cardImageAlt: "Editorial 3x2 matrix card featuring official logos of RustFS, Garage, SeaweedFS, Ceph RGW, Silo, and VersityGW across license and minimum node footprint"
 ---
 
 # Post-MinIO Self-Hosted S3 Storage in 2026: Comparing RustFS, Garage, SeaweedFS, Ceph RGW, Silo, and VersityGW
@@ -86,6 +86,8 @@ Use the interactive filter below to narrow down the six systems by **workload pr
 
 ### 3.1 RustFS (`Apache-2.0`, Min 1 Node) — Fast Rust Engine, Heavy 2026 CVE Warning
 
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo" src="/images/self-hosted-s3-storage-2026/icons/rustfs.svg" alt="RustFS official logo" width="360" height="61" loading="lazy" /></span><span class="s3-brand-meta">APACHE-2.0 · MIN 1 NODE · RUST</span></div>
+
 **RustFS** (`rustfs/rustfs`) emerged as the headline permissive-license challenger to MinIO, shipping **1.0 GA on `2026-09-16`**, followed rapidly by **`1.0.6` on `2026-11-15`** and **`1.0.7` on `2026-11-26`**. Written in Rust with zero garbage-collection pauses, an Apache-2.0 license, and a familiar MinIO-inspired console and erasure-coding layout, it looks on paper like the cleanest 1-to-1 replacement for teams fleeing AGPLv3.
 
 **The honest gotcha:** Rust's memory safety does **not** prevent logic, authentication, or configuration vulnerabilities. In 2026, RustFS experienced a major security shakedown with **roughly 30 CVEs disclosed across the year**, including several critical findings:
@@ -102,6 +104,8 @@ If you deploy RustFS in production, **do not expose it with default settings**. 
 
 ### 3.2 Garage (`AGPLv3`, Min 3 Nodes for Replication) — Edge Resilience Without WORM
 
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo s3-brand-logo--square" src="/images/self-hosted-s3-storage-2026/icons/garage.svg" alt="Garage official logo" width="128" height="128" loading="lazy" /></span><span class="s3-brand-meta">AGPLV3 · MIN 3 NODES · CRDT</span></div>
+
 Built by the **Deuxfleurs** collective (`deuxfleurs-org/garage`), **Garage** takes a radically different approach to distributed state. Instead of running Raft or Paxos consensus for metadata, Garage uses **CRDTs (Conflict-free Replicated Data Types)** and Dynamo-style consistent hashing. An idle Garage node consumes **~7 MiB of RAM**, tolerates high-latency WAN links and heterogeneous consumer hardware, and requires **at least 3 nodes** to achieve its intended multi-zone replication model.
 
 **The honest gotcha:** Garage intentionally omits heavy S3 enterprise features to keep its CRDT state machine small and partition-tolerant. Specifically, Garage **does not support**:
@@ -114,11 +118,15 @@ If your workloads are backup targets requiring ransomware-proof Object Lock (`--
 
 ### 3.3 SeaweedFS (`Apache-2.0`, Min 1 Node) — `O(1)` Small-File Speed vs. Moving Parts
 
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo s3-brand-logo--square" src="/images/self-hosted-s3-storage-2026/icons/seaweedfs.avif" alt="SeaweedFS official logo" width="256" height="256" loading="lazy" /></span><span class="s3-brand-meta">APACHE-2.0 · MIN 1 NODE · HAYSTACK O(1)</span></div>
+
 **SeaweedFS** (`seaweedfs/seaweedfs`)—shipping **`4.48` in September 2026** and **`4.56` on `2026-11-30`**—is modeled on Facebook's **Haystack** paper. Instead of storing one inode per tiny object on a local filesystem, SeaweedFS packs objects into large sequential volume files and tracks offsets in memory, achieving **`O(1)` disk seeks** even when serving billions of small thumbnails, ML training shards, or log chunks. It runs under **Apache-2.0** and can start as a single-node all-in-one binary (`weed server`).
 
 **The honest gotcha:** Once you scale beyond a single-node `weed server`, SeaweedFS's architecture splits into multiple distinct roles—**`master`** (volume topology & IDs), **`volume`** (raw data storage), **`filer`** (directory/metadata store backed by LevelDB, Postgres, TiKV, or Redis), and **`s3`** (the S3 protocol gateway). Keeping `filer` metadata databases healthy, tuning compaction/erasure coding, and managing four separate daemon lifecycles introduces real operational surface area. Additionally, while the core remains Apache-2.0, **some advanced enterprise governance and multi-region management features live in the commercial enterprise edition**, so verify your exact feature list against the open-source tree before committing.
 
 ### 3.4 Ceph RGW (`LGPL`, Min 3 Nodes) — Enterprise Gold Standard, Single-VM Overkill
+
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo" src="/images/self-hosted-s3-storage-2026/icons/ceph.svg" alt="Ceph official logo" width="154" height="42" loading="lazy" /></span><span class="s3-brand-meta">LGPL · MIN 3 NODES · RADOS</span></div>
 
 **Ceph Object Gateway (RADOS Gateway / RGW)** (`ceph/ceph`) is the undisputed heavyweight of open-source object storage. Licensed under **LGPL**, it sits atop RADOS with mature erasure coding, multi-site active-active replication, Object Lock, Versioning, STS/OIDC federation, and full commercial SLA backing from **Red Hat, IBM, and SUSE**.
 
@@ -126,11 +134,15 @@ If your workloads are backup targets requiring ransomware-proof Object Lock (`--
 
 ### 3.5 Silo (`AGPLv3`, Min 1 Node) — Zero-Migration Continuity for Existing MinIO Fleets
 
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo" src="/images/self-hosted-s3-storage-2026/icons/silo.svg" alt="Silo official logo" width="1500" height="570" loading="lazy" /></span><span class="s3-brand-meta">AGPLV3 · MIN 1 NODE · MINIO FORK</span></div>
+
 **Silo** (`pgsty/silo`), maintained by the **Pigsty** team with active releases such as **`RELEASE.2026-11-12T00-00-00Z`**, is an actively maintained fork of MinIO focused on **drop-in operational continuity**. Its killer feature is binary compatibility with MinIO's on-disk format: **Silo can boot directly against an existing MinIO data directory and `xl.meta` erasure-coded layout** without copying terabytes of objects across the network.
 
 **The honest gotcha:** Silo inherits MinIO's **AGPLv3** license. If your legal or compliance team banned MinIO specifically because of AGPLv3 network-copyleft risk in a SaaS or commercial appliance, Silo does **not** solve the licensing issue—it solves the **upstream maintenance and CVE patching** issue while buying you zero-downtime migration time. For internal enterprise infrastructure where AGPLv3 is acceptable, Silo is the fastest possible exit ramp off an archived MinIO binary.
 
 ### 3.6 VersityGW (`Apache-2.0`, Min 1 Node) — Stateless POSIX Simplicity
+
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo" src="/images/self-hosted-s3-storage-2026/icons/versitygw.svg" alt="Versity official logo" width="150" height="53" loading="lazy" /></span><span class="s3-brand-meta">APACHE-2.0 · MIN 1 NODE · POSIX GATEWAY</span></div>
 
 **VersityGW** (`versity/versitygw`, latest **`v1.11.0` on `2026-11-06`**) takes the cleanest possible path for teams that already have reliable storage: **it is a stateless Go S3 translation gateway, not a distributed storage engine**. Consuming roughly **~12 MB of RSS** at idle and licensed under **Apache-2.0**, VersityGW exposes local NVMe, ZFS, NFS, CephFS, ScoutFS, or Azure Blob directly as S3 endpoints—leaving your files readable as ordinary POSIX directories and files with zero proprietary blob lock-in.
 

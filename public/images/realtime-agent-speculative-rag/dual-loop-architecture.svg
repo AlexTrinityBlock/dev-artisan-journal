@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480">
+  <defs>
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0a0a0a"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#525252"/>
+    </marker>
+  </defs>
+
+  <style>
+    .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Canvas Background -->
+  <rect width="920" height="480" fill="#ffffff"/>
+
+  <!-- Top Editorial Header -->
+  <text x="20" y="30" class="mono" font-size="10" font-weight="600" fill="#525252" letter-spacing="1.2">FIG 01 // DUAL-LOOP REAL-TIME AGENT ARCHITECTURE</text>
+  <text x="900" y="30" class="mono" font-size="10" font-weight="500" fill="#737373" text-anchor="end" letter-spacing="0.8">ONLINE SLA &lt;= 20s  ·  OFFLINE ASYNC DISTILLATION</text>
+  <line x1="20" y1="42" x2="900" y2="42" stroke="#e5e5e5" stroke-width="1"/>
+
+  <!-- =================================================================== -->
+  <!-- TOP BAND: ONLINE FAST PATH (HARD 20s SLA)                           -->
+  <!-- =================================================================== -->
+  <rect x="20" y="54" width="880" height="202" fill="#fafafa" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="34" y="75" class="mono" font-size="10.5" font-weight="700" fill="#0a0a0a" letter-spacing="1">BAND 01 // ONLINE FAST PATH</text>
+  <rect x="774" y="61" width="112" height="20" fill="#0a0a0a"/>
+  <text x="830" y="74.5" class="mono" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.8">HARD 20s SLA</text>
+
+  <!-- Col 1: User Query & KB RAG Context -->
+  <rect x="34" y="98" width="118" height="54" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.2"/>
+  <text x="93" y="121" class="sans" font-size="12" font-weight="700" fill="#0a0a0a" text-anchor="middle">User Query</text>
+  <text x="93" y="138" class="mono" font-size="9.5" fill="#737373" text-anchor="middle">NL / Intent</text>
+
+  <rect x="34" y="180" width="118" height="58" fill="#f2f2f2" stroke="#0a0a0a" stroke-width="1.2"/>
+  <text x="93" y="204" class="sans" font-size="11.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">KB RAG Context</text>
+  <text x="93" y="221" class="mono" font-size="9.5" fill="#525252" text-anchor="middle">Verified Patterns</text>
+
+  <!-- Merge bus from Col 1 to Col 2 -->
+  <polyline points="152,125 167,125 167,209 152,209" fill="none" stroke="#0a0a0a" stroke-width="1.2"/>
+  <line x1="167" y1="167" x2="180" y2="167" stroke="#0a0a0a" stroke-width="1.2" marker-end="url(#arrow-solid)"/>
+
+  <!-- Col 2: Parallel Speculative Agents (A1, A2, A3) -->
+  <rect x="184" y="94" width="158" height="146" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.2"/>
+  <text x="263" y="110" class="mono" font-size="9" font-weight="700" fill="#525252" text-anchor="middle" letter-spacing="0.8">PARALLEL SPECULATIVE</text>
+
+  <rect x="195" y="120" width="136" height="32" fill="#fafafa" stroke="#525252" stroke-width="1"/>
+  <text x="263" y="140" class="mono" font-size="10" font-weight="600" fill="#0a0a0a" text-anchor="middle">A1 · Fast Heuristic</text>
+
+  <rect x="195" y="159" width="136" height="32" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="1"/>
+  <text x="263" y="179" class="mono" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">A2 · RAG-Guided</text>
+
+  <rect x="195" y="198" width="136" height="32" fill="#fafafa" stroke="#737373" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="263" y="218" class="mono" font-size="10" font-weight="500" fill="#525252" text-anchor="middle">A3 · Deep Chain</text>
+
+  <!-- Arrow Col 2 -> Col 3 -->
+  <line x1="342" y1="167" x2="365" y2="167" stroke="#0a0a0a" stroke-width="1.2" marker-end="url(#arrow-solid)"/>
+
+  <!-- Col 3: Timeout Gate -->
+  <rect x="369" y="122" width="110" height="90" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.2"/>
+  <text x="424" y="142" class="mono" font-size="9" font-weight="700" fill="#525252" text-anchor="middle" letter-spacing="0.6">TIMEOUT GATE</text>
+  <line x1="381" y1="150" x2="467" y2="150" stroke="#e5e5e5" stroke-width="1"/>
+  <text x="424" y="172" class="sans" font-size="11.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">Drop &gt; T_max</text>
+  <text x="424" y="192" class="mono" font-size="9" fill="#737373" text-anchor="middle">A3 pruned at 20s</text>
+
+  <!-- Arrow Col 3 -> Col 4 -->
+  <line x1="479" y1="167" x2="502" y2="167" stroke="#0a0a0a" stroke-width="1.2" marker-end="url(#arrow-solid)"/>
+
+  <!-- Col 4: Prometheus Execution Verify -->
+  <rect x="506" y="122" width="130" height="90" fill="#f2f2f2" stroke="#0a0a0a" stroke-width="1.2"/>
+  <text x="571" y="142" class="mono" font-size="9" font-weight="700" fill="#525252" text-anchor="middle" letter-spacing="0.6">PROMETHEUS</text>
+  <line x1="518" y1="150" x2="624" y2="150" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="571" y="172" class="sans" font-size="11.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">Execution Verify</text>
+  <text x="571" y="192" class="mono" font-size="9" fill="#525252" text-anchor="middle">Live PromQL Probe</text>
+
+  <!-- Arrow Col 4 -> Col 5 -->
+  <line x1="636" y1="167" x2="659" y2="167" stroke="#0a0a0a" stroke-width="1.2" marker-end="url(#arrow-solid)"/>
+
+  <!-- Col 5: Select Valid Candidate (< 20s) -->
+  <rect x="663" y="122" width="116" height="90" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.2"/>
+  <text x="721" y="142" class="mono" font-size="9" font-weight="700" fill="#525252" text-anchor="middle" letter-spacing="0.6">SELECTOR</text>
+  <line x1="675" y1="150" x2="767" y2="150" stroke="#e5e5e5" stroke-width="1"/>
+  <text x="721" y="172" class="sans" font-size="11.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">Select Valid</text>
+  <text x="721" y="192" class="mono" font-size="9" fill="#525252" text-anchor="middle">Candidate (&lt; 20s)</text>
+
+  <!-- Arrow Col 5 -> Col 6 -->
+  <line x1="779" y1="167" x2="800" y2="167" stroke="#0a0a0a" stroke-width="1.2" marker-end="url(#arrow-solid)"/>
+
+  <!-- Col 6: Answer -->
+  <rect x="804" y="135" width="82" height="64" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="1.2"/>
+  <text x="845" y="164" class="sans" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">Answer</text>
+  <text x="845" y="182" class="mono" font-size="9" fill="#d4d4d4" text-anchor="middle">SLA Met</text>
+
+  <!-- =================================================================== -->
+  <!-- INTER-BAND FEEDBACK CHANNEL (y = 256..292)                          -->
+  <!-- =================================================================== -->
+  <path d="M 740 342 L 740 274 L 93 274 L 93 241" fill="none" stroke="#0a0a0a" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arrow-solid)"/>
+  <rect x="304" y="264" width="312" height="19" fill="#ffffff"/>
+  <text x="460" y="277" class="mono" font-size="9.5" font-weight="600" fill="#525252" text-anchor="middle" letter-spacing="0.6">DISTILLED KNOWLEDGE FEEDBACK -&gt; KB RAG CONTEXT</text>
+
+  <!-- =================================================================== -->
+  <!-- BOTTOM BAND: OFFLINE BACKGROUND LOOP (ASYNC, NO SLA)                -->
+  <!-- =================================================================== -->
+  <rect x="20" y="292" width="880" height="168" fill="#fafafa" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="34" y="313" class="mono" font-size="10.5" font-weight="700" fill="#0a0a0a" letter-spacing="1">BAND 02 // OFFLINE BACKGROUND LOOP</text>
+  <rect x="762" y="299" width="124" height="20" fill="#f2f2f2" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="824" y="312.5" class="mono" font-size="9.5" font-weight="600" fill="#525252" text-anchor="middle" letter-spacing="0.8">ASYNC · NO SLA</text>
+
+  <!-- B1: Logged Query Trace -->
+  <rect x="34" y="342" width="132" height="82" fill="#ffffff" stroke="#525252" stroke-width="1.2"/>
+  <text x="100" y="362" class="mono" font-size="9" font-weight="700" fill="#737373" text-anchor="middle" letter-spacing="0.6">TRACE LOG</text>
+  <line x1="46" y1="370" x2="154" y2="370" stroke="#e5e5e5" stroke-width="1"/>
+  <text x="100" y="391" class="sans" font-size="10.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">Logged Query Trace</text>
+  <text x="100" y="409" class="mono" font-size="9" fill="#525252" text-anchor="middle">Misses &amp; Slow Runs</text>
+
+  <!-- Arrow B1 -> B2 -->
+  <line x1="166" y1="383" x2="193" y2="383" stroke="#525252" stroke-width="1.2" marker-end="url(#arrow-muted)"/>
+
+  <!-- B2: Background Explorer Agent -->
+  <rect x="197" y="342" width="150" height="82" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.2"/>
+  <text x="272" y="362" class="mono" font-size="9" font-weight="700" fill="#525252" text-anchor="middle" letter-spacing="0.6">EXPLORER</text>
+  <line x1="209" y1="370" x2="335" y2="370" stroke="#e5e5e5" stroke-width="1"/>
+  <text x="272" y="391" class="sans" font-size="11" font-weight="700" fill="#0a0a0a" text-anchor="middle">Background Agent</text>
+  <text x="272" y="409" class="mono" font-size="9" fill="#525252" text-anchor="middle">Deep Schema Search</text>
+
+  <!-- Arrow B2 -> B3 -->
+  <line x1="347" y1="383" x2="374" y2="383" stroke="#0a0a0a" stroke-width="1.2" marker-end="url(#arrow-solid)"/>
+
+  <!-- B3: Prometheus Multi-Try Probe & Diff -->
+  <rect x="378" y="342" width="170" height="82" fill="#f2f2f2" stroke="#0a0a0a" stroke-width="1.2"/>
+  <text x="463" y="362" class="mono" font-size="9" font-weight="700" fill="#525252" text-anchor="middle" letter-spacing="0.6">PROMETHEUS</text>
+  <line x1="390" y1="370" x2="536" y2="370" stroke="#d4d4d4" stroke-width="1"/>
+  <text x="463" y="391" class="sans" font-size="10.5" font-weight="700" fill="#0a0a0a" text-anchor="middle">Multi-Try Probe &amp; Diff</text>
+  <text x="463" y="409" class="mono" font-size="9" fill="#525252" text-anchor="middle">Cross-Check Results</text>
+
+  <!-- Arrow B3 -> B4 -->
+  <line x1="548" y1="383" x2="575" y2="383" stroke="#0a0a0a" stroke-width="1.2" marker-end="url(#arrow-solid)"/>
+
+  <!-- B4: Verified? (Dual-chamfer gate) -->
+  <polygon points="579,348 661,348 673,360 673,418 591,418 579,406" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.2"/>
+  <text x="626" y="370" class="mono" font-size="9" font-weight="700" fill="#737373" text-anchor="middle" letter-spacing="0.6">GATE</text>
+  <text x="626" y="389" class="sans" font-size="12" font-weight="700" fill="#0a0a0a" text-anchor="middle">Verified?</text>
+  <text x="626" y="406" class="mono" font-size="9" fill="#525252" text-anchor="middle">Pass / Discard</text>
+
+  <!-- Arrow B4 -> B5 -->
+  <line x1="673" y1="383" x2="712" y2="383" stroke="#0a0a0a" stroke-width="1.2" marker-end="url(#arrow-solid)"/>
+  <text x="692" y="375" class="mono" font-size="9" font-weight="700" fill="#0a0a0a" text-anchor="middle">YES</text>
+
+  <!-- B5: Persist to Verified Query KB -->
+  <rect x="716" y="342" width="170" height="82" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="1.2"/>
+  <text x="801" y="362" class="mono" font-size="9" font-weight="700" fill="#d4d4d4" text-anchor="middle" letter-spacing="0.6">PERSIST</text>
+  <line x1="728" y1="370" x2="874" y2="370" stroke="#525252" stroke-width="1"/>
+  <text x="801" y="391" class="sans" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">Verified Query KB</text>
+  <text x="801" y="409" class="mono" font-size="9" fill="#d4d4d4" text-anchor="middle">Embed &amp; Index</text>
+</svg>

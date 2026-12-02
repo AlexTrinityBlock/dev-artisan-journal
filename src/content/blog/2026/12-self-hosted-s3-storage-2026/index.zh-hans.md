@@ -8,7 +8,7 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "12 分钟阅读"
 cardImage: "./cover.webp"
-cardImageAlt: "2026 六大自建 S3 对象存储系统黑白对比矩阵图：展示 RustFS、Garage、SeaweedFS、Ceph RGW、Silo 与 VersityGW 的协议、节点数与架构特性"
+cardImageAlt: "2026 后 MinIO 时代六款自建 S3 对象存储官方 Icon 与授权矩阵封面图：RustFS、Garage、SeaweedFS、Ceph RGW、Silo 与 VersityGW"
 ---
 
 随着 MinIO 将核心开源协议转向 AGPLv3、逐步收紧社区版功能并归档原有社区仓库，自建 S3 对象存储的选型格局在 2026 年已经彻底分化。过去“无论单机开发、备份归档还是多机房生产集群，一律无脑上 MinIO”的做法，如今在合规审查、安全维护与架构复杂度之间频频碰壁。
@@ -98,6 +98,8 @@ cardImageAlt: "2026 六大自建 S3 对象存储系统黑白对比矩阵图：�
 
 ### 3.1 RustFS：性能亮眼的 Apache-2.0 新星，但 2026 年必须直面安全加固
 
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo" src="/images/self-hosted-s3-storage-2026/icons/rustfs.svg" alt="RustFS 官方标志" width="360" height="61" loading="lazy" /></span><span class="s3-brand-meta">APACHE-2.0 · 最少 1 节点 · RUST</span></div>
+
 - **开源协议：** `Apache-2.0`
 - **最低节点数：** 1 节点（支持单机启动，生产多节点支持纠删码）
 - **2026 版本时间线：** `2026-09-16` 正式发布 `1.0 GA`，`11-15` 发布 `1.0.6`，最新 `1.0.7` 于 `11-26` 发布
@@ -115,6 +117,8 @@ cardImageAlt: "2026 六大自建 S3 对象存储系统黑白对比矩阵图：�
 ---
 
 ### 3.2 Garage：极轻量且抗跨区断网，但缺少 Versioning 与 Object Lock
+
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo s3-brand-logo--square" src="/images/self-hosted-s3-storage-2026/icons/garage.svg" alt="Garage 官方标志" width="128" height="128" loading="lazy" /></span><span class="s3-brand-meta">AGPLV3 · 最少 3 节点 · CRDT</span></div>
 
 - **开源协议：** `AGPLv3`
 - **最低节点数：** 3 节点（推荐跨物理机/跨区域 3 副本复制）
@@ -137,6 +141,8 @@ cardImageAlt: "2026 六大自建 S3 对象存储系统黑白对比矩阵图：�
 
 ### 3.3 SeaweedFS：海量小文件王者，但必须消化多组件运维复杂度
 
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo s3-brand-logo--square" src="/images/self-hosted-s3-storage-2026/icons/seaweedfs.avif" alt="SeaweedFS 官方标志" width="256" height="256" loading="lazy" /></span><span class="s3-brand-meta">APACHE-2.0 · 最少 1 节点 · HAYSTACK O(1)</span></div>
+
 - **开源协议：** `Apache-2.0`
 - **最低节点数：** 1 节点（单命令 `weed server` 可在单机跑起全套角色，但生产通常拆分部署）
 - **2026 版本时间线：** `4.48`（2026-09）持续演进至最新 **`4.56`**（2026-11-30）
@@ -151,6 +157,8 @@ cardImageAlt: "2026 六大自建 S3 对象存储系统黑白对比矩阵图：�
 ---
 
 ### 3.4 Ceph RGW：企业级成熟度天花板，但单机 VM 部署是纯属浪费
+
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo" src="/images/self-hosted-s3-storage-2026/icons/ceph.svg" alt="Ceph 官方标志" width="154" height="42" loading="lazy" /></span><span class="s3-brand-meta">LGPL · 最少 3 节点 · RADOS</span></div>
 
 - **开源协议：** `LGPL`
 - **最低节点数：** 3 节点（生产级 MON + MGR + OSD + RGW 拓扑基线）
@@ -167,6 +175,8 @@ cardImageAlt: "2026 六大自建 S3 对象存储系统黑白对比矩阵图：�
 
 ### 3.5 Silo：可直接接管既有 MinIO 数据目录的无痛救火队员
 
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo" src="/images/self-hosted-s3-storage-2026/icons/silo.svg" alt="Silo 官方标志" width="1500" height="570" loading="lazy" /></span><span class="s3-brand-meta">AGPLV3 · 最少 1 节点 · MINIO FORK</span></div>
+
 - **开源协议：** `AGPLv3`
 - **最低节点数：** 1 节点
 - **2026 版本现状：** 由 Pigsty 维护的开源 MinIO Fork（`pgsty/silo`），最新发行版 **`RELEASE.2026-11-12T00-00-00Z`**
@@ -182,6 +192,8 @@ cardImageAlt: "2026 六大自建 S3 对象存储系统黑白对比矩阵图：�
 ---
 
 ### 3.6 VersityGW：零分布式复杂度，把既有 POSIX 文件系统变成 S3
+
+<div class="s3-brand-head"><span class="s3-brand-logo-wrap"><img class="s3-brand-logo" src="/images/self-hosted-s3-storage-2026/icons/versitygw.svg" alt="Versity 官方标志" width="150" height="53" loading="lazy" /></span><span class="s3-brand-meta">APACHE-2.0 · 最少 1 节点 · POSIX 网关</span></div>
 
 - **开源协议：** `Apache-2.0`
 - **最低节点数：** 1 节点（无状态 Go 进程，可多实例水平扩展）
