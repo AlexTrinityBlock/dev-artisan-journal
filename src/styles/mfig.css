@@ -5129,3 +5129,447 @@
     padding: 11px;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   CLAUDE CODE 400K AUTO-COMPACT SIMULATOR (ac400-*)
+   ═══════════════════════════════════════════════════════════════ */
+
+.post-container .prose-inner .ac400-card {
+  margin: 26px 0;
+  border: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+  font-family: var(--mono-font);
+  color: var(--mono-ink);
+}
+
+.post-container .prose-inner .ac400-head {
+  padding: 16px 18px 14px;
+  border-bottom: 0.7px solid var(--mono-grid);
+  background: var(--mono-bg-subtle);
+}
+
+.post-container .prose-inner .ac400-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.post-container .prose-inner .ac400-kicker {
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mono-label);
+}
+
+.post-container .prose-inner .ac400-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-family: var(--mono-font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  border: 0.7px solid var(--mono-grid);
+  white-space: nowrap;
+}
+
+.post-container .prose-inner .ac400-badge--on_now {
+  background: var(--mono-ink);
+  color: var(--mono-paper);
+  border-color: var(--mono-ink);
+}
+
+.post-container .prose-inner .ac400-badge--staged {
+  background: var(--mono-paper);
+  color: var(--mono-ink);
+  border-color: var(--mono-ink);
+}
+
+.post-container .prose-inner .ac400-badge--stays_1m {
+  background: var(--mono-bg-subtle);
+  color: var(--mono-label);
+  border-color: var(--mono-grid);
+  border-style: dashed;
+}
+
+.post-container .prose-inner .ac400-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--mono-ink);
+}
+
+.post-container .prose-inner .ac400-sub {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--mono-l2);
+}
+
+.post-container .prose-inner .ac400-controls {
+  padding: 14px 18px;
+  border-bottom: 0.7px solid var(--mono-grid);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.post-container .prose-inner .ac400-control-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.post-container .prose-inner .ac400-control-label {
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mono-label);
+}
+
+.post-container .prose-inner .ac400-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.post-container .prose-inner .ac400-pill-btn {
+  appearance: none;
+  margin: 0;
+  padding: 5px 10px;
+  border: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+  color: var(--mono-l2);
+  font-family: var(--mono-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.post-container .prose-inner .ac400-pill-btn:hover {
+  border-color: var(--mono-ink);
+  color: var(--mono-ink);
+}
+
+.post-container .prose-inner .ac400-pill-btn.is-active {
+  background: var(--mono-ink);
+  color: var(--mono-paper);
+  border-color: var(--mono-ink);
+  font-weight: 700;
+}
+
+.post-container .prose-inner .ac400-slider-wrap {
+  padding-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.post-container .prose-inner .ac400-slider-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.post-container .prose-inner .ac400-slider-val {
+  font-family: var(--mono-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mono-ink);
+}
+
+.post-container .prose-inner .ac400-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  margin: 4px 0;
+  background: var(--mono-grid);
+  outline: none;
+  cursor: pointer;
+}
+
+.post-container .prose-inner .ac400-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--mono-ink);
+  border: 1.5px solid var(--mono-paper);
+  box-shadow: 0 0 0 0.7px var(--mono-ink);
+  cursor: pointer;
+}
+
+.post-container .prose-inner .ac400-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--mono-ink);
+  border: 1.5px solid var(--mono-paper);
+  box-shadow: 0 0 0 0.7px var(--mono-ink);
+  cursor: pointer;
+}
+
+.post-container .prose-inner .ac400-slider-scale {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono-font-mono);
+  font-size: 9.5px;
+  color: var(--mono-label);
+}
+
+.post-container .prose-inner .ac400-scale-mark {
+  color: var(--mono-ink);
+  font-weight: 700;
+}
+
+.post-container .prose-inner .ac400-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 0.7px solid var(--mono-grid);
+}
+
+.post-container .prose-inner .ac400-metric {
+  padding: 12px 14px;
+  border-right: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+}
+
+.post-container .prose-inner .ac400-metric:last-child {
+  border-right: 0;
+}
+
+.post-container .prose-inner .ac400-metric-label {
+  font-family: var(--mono-font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mono-label);
+  margin-bottom: 4px;
+}
+
+.post-container .prose-inner .ac400-metric-val {
+  font-family: var(--mono-font-mono);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--mono-ink);
+}
+
+.post-container .prose-inner .ac400-metric-sub {
+  margin-top: 2px;
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  color: var(--mono-label);
+}
+
+.post-container .prose-inner .ac400-bar-section {
+  padding: 12px 18px;
+  border-bottom: 0.7px solid var(--mono-grid);
+  background: var(--mono-paper);
+}
+
+.post-container .prose-inner .ac400-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.post-container .prose-inner .ac400-bar-cap {
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  color: var(--mono-label);
+}
+
+.post-container .prose-inner .ac400-track {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 16px;
+  border: 0.7px solid var(--mono-ink);
+  background: var(--mono-bg-subtle);
+  overflow: hidden;
+}
+
+.post-container .prose-inner .ac400-seg {
+  height: 100%;
+  transition: width 160ms ease;
+}
+
+.post-container .prose-inner .ac400-seg--base {
+  background: var(--mono-ink);
+}
+
+.post-container .prose-inner .ac400-seg--headroom {
+  background: var(--mono-l2);
+  opacity: 0.45;
+}
+
+.post-container .prose-inner .ac400-seg--buffer {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--mono-ink),
+    var(--mono-ink) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  opacity: 0.65;
+}
+
+.post-container .prose-inner .ac400-seg--unused {
+  background: transparent;
+}
+
+.post-container .prose-inner .ac400-marker-180 {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--mono-ink);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.post-container .prose-inner .ac400-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.post-container .prose-inner .ac400-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  color: var(--mono-l2);
+}
+
+.post-container .prose-inner .ac400-swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border: 0.7px solid var(--mono-ink);
+}
+
+.post-container .prose-inner .ac400-swatch--base {
+  background: var(--mono-ink);
+}
+
+.post-container .prose-inner .ac400-swatch--headroom {
+  background: var(--mono-l2);
+  opacity: 0.45;
+}
+
+.post-container .prose-inner .ac400-swatch--buffer {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--mono-ink),
+    var(--mono-ink) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
+.post-container .prose-inner .ac400-swatch--unused {
+  background: var(--mono-bg-subtle);
+}
+
+.post-container .prose-inner .ac400-output {
+  padding: 12px 18px 14px;
+  background: var(--mono-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.post-container .prose-inner .ac400-cmd {
+  margin: 0;
+  padding: 9px 12px;
+  border: 0.7px solid var(--mono-grid);
+  background: var(--mono-bg-subtle);
+  font-family: var(--mono-font-mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--mono-ink);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.post-container .prose-inner .ac400-note {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--mono-l2);
+}
+
+.post-container .prose-inner .ac400-foot {
+  padding: 8px 18px;
+  border-top: 0.7px solid var(--mono-grid);
+  background: var(--mono-bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--mono-font-mono);
+  font-size: 10px;
+  color: var(--mono-label);
+}
+
+.post-container .prose-inner .ac400-foot-right {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-container .prose-inner .ac400-pill-btn,
+  .post-container .prose-inner .ac400-seg {
+    transition: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .post-container .prose-inner .ac400-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .post-container .prose-inner .ac400-metric {
+    border-right: 0;
+    border-bottom: 0.7px solid var(--mono-grid);
+  }
+
+  .post-container .prose-inner .ac400-metric:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .post-container .prose-inner .ac400-head,
+  .post-container .prose-inner .ac400-controls,
+  .post-container .prose-inner .ac400-bar-section,
+  .post-container .prose-inner .ac400-output,
+  .post-container .prose-inner .ac400-foot {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
