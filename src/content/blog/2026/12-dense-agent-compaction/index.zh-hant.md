@@ -6,7 +6,7 @@ category: "AI"
 tags: ["AI Agents", "Context Engineering", "Compaction", "Red Teaming", "Architecture"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "9 分鐘閱讀"
+readTime: "10 分鐘閱讀"
 cardImage: "./cover.webp"
 cardImageAlt: "失真壓縮死亡螺旋與高密度狀態帳本架構對比封面"
 ---
@@ -309,6 +309,29 @@ export interface DenseStatePacket {
     "max_compactions": 8,
     "repeated_call_threshold": 2,
     "blocked_signatures": ["list_dir:/data/raw/2025"]
+  }
+}
+```
+
+<div class="dac-kicker"><svg class="dac-ico" aria-hidden="true"><use href="#dac-i-compass"></use></svg><span>我的實戰解法 // CUMULATIVE SUMMARY + HISTORY SEARCH</span></div>
+
+## 我實際採用的解法：可累積的緻密 Summary + 對話歷史檢索工具
+
+理解問題本質之後，我在生產環境中真正用來終結死亡螺旋的，並不是單靠更長的提示詞或更大的 Context Window，而是一套**「雙層記憶協作」**機制：
+
+- **第一層：緻密且可累積的 Summary（Cumulative Dense Summary）**：每一次 Compaction 都不是把舊摘要整份重寫或稀釋，而是將本輪新盤點出的路徑、計數與關鍵發現**增量合併（Merge / Accumulate）**到先前已累積的結果上。這樣無論壓縮發生幾輪，前面做過的工作成果都會被完整繼承、只增不減。
+- **第二層：可搜索自己對話歷史的 Tool（讓 Agent「自己找回自己」）**：為了讓 Summary 保持極度緻密，細碎的原始對話與工具輸出必須移出主視窗並持久化保存。但當 Agent 做到一半需要回頭確認「前面第幾輪到底查到哪個欄位？」或「為什麼當時跳過某個目錄？」時，我額外給 Agent 一支專門檢索自身對話歷史的 Tool（例如 `search_conversation_history`）。Agent 不需要再重新掃描整個檔案系統，而是**主動搜尋自己的歷史紀錄找回先前上下文**，把遺漏的線索補齊後，繼續累積進當前的工作結果。
+- **兩者如何協作**：緻密可累積的 Summary 負責維持「不重工、向前推進」的主幹線；對話歷史檢索 Tool 則作為「隨選召回（On-demand Recall）」的安全網，讓 Agent 既省下大量 Token，又不會因為壓縮而失去對細節的掌握。
+
+```json
+{
+  "tool": "search_conversation_history",
+  "description": "依關鍵字或查詢條件檢索已移出主視窗的歷史對話與工具輸出，無需重新載入完整原始逐字稿。",
+  "arguments": {
+    "query": "users.parquet OR phone_hash",
+    "turn_range": [1, 24],
+    "include_tool_outputs": true,
+    "limit": 5
   }
 }
 ```

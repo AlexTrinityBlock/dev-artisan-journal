@@ -6,7 +6,7 @@ category: "AI"
 tags: ["AI Agents", "Context Engineering", "Compaction", "Red Teaming", "Architecture"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "9 min read"
+readTime: "10 min read"
 cardImage: "./cover.webp"
 cardImageAlt: "Comparison between a lossy compaction death spiral and a dense state ledger architecture"
 ---
@@ -281,6 +281,42 @@ Here is what the serialized packet looks like right after compaction fires mid-i
 ```
 
 Compare that `~220`-token JSON packet against a `~220`-token prose summary. The prose summary tells the model *what it felt like* to scan `/srv/app/logs`; the Dense State Packet gives the model **exact coordinates** to pop `/srv/app/exports` off `remaining_frontier` on the very first tool call of the next turn—and strictly forbids touching `/srv/app/config` or `/srv/app/logs` again.
+
+<div class="dac-kicker"><svg class="dac-ico" aria-hidden="true"><use href="#dac-i-compass"></use></svg><span>MY PRODUCTION FIX // CUMULATIVE SUMMARY + HISTORY SEARCH</span></div>
+
+## How I Solved It: Cumulative Dense Summaries + a Self-History Search Tool
+
+When I fixed this failure mode in production, a single-shot Dense State Packet was only half the solution. Long-running inventory tasks often trigger **multiple** compaction rounds—and if round 3 summarizes round 2's summary from scratch, subtle details still erode. To eliminate both amnesia and rework, I paired two complementary layers:
+
+- **Layer 1: Cumulative, Dense Summary:** Instead of rewriting or overwriting the summary from scratch on every compaction, each compaction *merges and accumulates* newly verified paths, counts, and findings onto the prior summary. Earlier progress is never diluted or dropped across compaction rounds—each checkpoint strictly extends the ledger of what is already proven.
+- **Layer 2: A Tool to Search the Agent's Own Conversation History:** To keep the active summary razor-tight, verbose raw turns and tool outputs are offloaded to a persistent transcript store outside the context window. Whenever the agent needs an exact detail that was compacted away (e.g., *"Which column did I flag in turn 4?"* or *"Why did I skip `/data/archive`?"*), it calls a dedicated `search_conversation_history` tool to **recover its own prior context** instead of re-scanning the filesystem—and keeps accumulating new results on top of what it already proved.
+- **Why the pair works:** The cumulative dense summary keeps the main execution track moving forward without rework, while the history-search tool acts as an on-demand recall safety net so high density never turns into amnesia.
+
+Here is the minimal tool schema and invocation pattern for `search_conversation_history`:
+
+```json
+{
+  "name": "search_conversation_history",
+  "description": "Search the persistent, pre-compaction transcript store for exact facts, tool outputs, or prior decisions.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "query": { "type": "string", "description": "Keyword, path, or question to match against archived turns." },
+      "turn_range": { "type": "array", "items": { "type": "integer" }, "description": "Optional [start_turn, end_turn] filter." },
+      "limit": { "type": "integer", "default": 5 }
+    },
+    "required": ["query"]
+  }
+}
+```
+
+```json
+// Example tool call when the agent needs an evicted detail without re-scanning disk:
+{
+  "tool": "search_conversation_history",
+  "arguments": { "query": "/data/archive skipped", "limit": 3 }
+}
+```
 
 <div class="dac-kicker"><svg class="dac-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#dac-i-shield-check"></use></svg><span>06 // PRODUCTION CHECKLIST</span></div>
 

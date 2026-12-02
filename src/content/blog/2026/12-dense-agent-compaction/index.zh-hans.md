@@ -6,7 +6,7 @@ category: "AI"
 tags: ["AI Agents", "Context Engineering", "Compaction", "Red Teaming", "Architecture"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "9 分钟阅读"
+readTime: "10 分钟阅读"
 cardImage: "./cover.webp"
 cardImageAlt: "失真压缩死亡螺旋与高密度状态账本架构对比封面"
 ---
@@ -280,6 +280,30 @@ export interface DenseStatePacket {
     "max_compactions": 8,
     "zero_progress_streak": 0,
     "duplicate_call_signatures": {}
+  }
+}
+```
+
+## 我实际采用的解法：可累积的致密 Summary + 对话历史检索工具
+
+<div class="dac-kicker"><svg class="dac-ico" aria-hidden="true"><use href="#dac-i-compass"></use></svg><span>我的实战解法 // CUMULATIVE SUMMARY + HISTORY SEARCH</span></div>
+
+在把上述“高密度状态账本”真正推向生产环境后，我最终收敛出了一套更简洁、也更抗压的双层实战方案：**把“持续向前推进的主干状态”与“按需召回的历史细节”彻底解耦**。
+
+- **第一层：致密且可累积的 Summary（Cumulative Dense Summary）**：每一次 Compaction 都不是把旧摘要整份重写或稀释，而是将本轮新盘点出的路径、计数与关键发现**增量合并（Merge / Accumulate）**到先前已累积的结果上。这样无论压缩发生几轮，前面做过的工作成果都会被完整继承、只增不减。
+- **第二层：可搜索自己对话历史的 Tool（让 Agent「自己找回自己」）**：为了让 Summary 保持极度致密，细碎的原始对话与工具输出必须移出主窗口并持久化保存。但当 Agent 做到一半需要回头确认“前面第几轮到底查到哪个字段？”或“为什么当时跳过某个目录？”时，我额外给 Agent 一支专门检索自身对话历史的 Tool（例如 `search_conversation_history`）。Agent 不需要再重新扫描整个文件系统，而是**主动搜索自己的历史记录找回先前上下文**，把遗漏的线索补齐后，继续累积进当前的工作结果。
+- **两者如何协作**：致密可累积的 Summary 负责维持“不重工、向前推进”的主干线；对话历史检索 Tool 则作为“按需召回（On-demand Recall）”的安全网，让 Agent 既省下大量 Token，又不会因为压缩而失去对细节的掌控。
+
+下面是一份精简的 `search_conversation_history` 工具定义与调用示例：
+
+```json
+{
+  "tool": "search_conversation_history",
+  "description": "检索持久化保存的早期对话与工具调用记录，在不重扫外部系统的前提下找回被压缩移出的细节。",
+  "parameters": {
+    "query": "audit-2026.jsonl schema 或跳过 /srv/data/17 的原因",
+    "turn_range": [1, 45],
+    "top_k": 5
   }
 }
 ```
