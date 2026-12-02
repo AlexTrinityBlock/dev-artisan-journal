@@ -8,7 +8,7 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "6 分鐘閱讀"
 cardImage: "./cover.webp"
-cardImageAlt: "深色單色編輯風格封面：ANTIGRAVITY /browser，對比內建瀏覽器與 Chrome DevTools MCP 雙引擎"
+cardImageAlt: "Google Antigravity 官方 Browser Docs 預覽圖：展示多頁籤即時瀏覽器 Subagent 測試與 CLI 中 /browser Chrome DevTools 護欄"
 ---
 
 # Google Antigravity 瀏覽器自動化完整指南：內建瀏覽器 vs. Chrome DevTools MCP（/browser）

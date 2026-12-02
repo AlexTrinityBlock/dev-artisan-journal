@@ -8,7 +8,7 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "6 min read"
 cardImage: "./cover.webp"
-cardImageAlt: "Dark monochrome editorial cover titled ANTIGRAVITY /browser contrasting Built-in Browser and Chrome DevTools MCP"
+cardImageAlt: "Google Antigravity official Browser Docs preview card showing live browser subagent testing across parallel tabs and /browser Chrome DevTools for agents in CLI"
 ---
 
 # Google Antigravity Browser Use: Built-in Browser vs. Chrome DevTools MCP (/browser)
