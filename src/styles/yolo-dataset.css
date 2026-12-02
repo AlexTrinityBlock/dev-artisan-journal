@@ -1,0 +1,281 @@
+/* ═══════════════════════════════════════════════════════════════
+   YOLO FINE-TUNING MINIMUM DATASET CALCULATOR
+   Scoped strictly under .post-container .prose-inner .yds-*
+   Monochrome editorial palette (#F0EFEB / #E8E7E1 / #1C1C1A / #6A6963 / #DEDDD6)
+   Zero gradients, zero box-shadows.
+   ═══════════════════════════════════════════════════════════════ */
+
+.post-container .prose-inner .yds-lab {
+  margin: 28px 0;
+  padding: 20px;
+  border: 1px solid var(--mono-grid, #DEDDD6);
+  background: var(--mono-paper, #F0EFEB);
+  color: var(--mono-ink, #1C1C1A);
+  font-family: var(--mono-font, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+  box-sizing: border-box;
+}
+
+.post-container .prose-inner .yds-lab *,
+.post-container .prose-inner .yds-lab *::before,
+.post-container .prose-inner .yds-lab *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
+.post-container .prose-inner .yds-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--mono-grid, #DEDDD6);
+}
+
+.post-container .prose-inner .yds-head-text {
+  min-width: 0;
+}
+
+.post-container .prose-inner .yds-kicker {
+  margin: 0 0 4px;
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mono-l3, #6A6963);
+}
+
+.post-container .prose-inner .yds-title {
+  margin: 0 0 4px;
+  padding: 0;
+  border: none;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--mono-ink, #1C1C1A);
+}
+
+.post-container .prose-inner .yds-sub {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--mono-l3, #6A6963);
+}
+
+.post-container .prose-inner .yds-badge {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--mono-grid, #DEDDD6);
+  background: var(--mono-bg-subtle, #E8E7E1);
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mono-l2, #4A4944);
+  white-space: nowrap;
+}
+
+/* Controls Grid */
+.post-container .prose-inner .yds-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.post-container .prose-inner .yds-ctrl-group {
+  padding: 12px;
+  border: 1px solid var(--mono-grid, #DEDDD6);
+  background: var(--mono-paper, #F0EFEB);
+}
+
+.post-container .prose-inner .yds-ctrl-label {
+  display: block;
+  margin: 0 0 8px;
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--mono-l3, #6A6963);
+}
+
+.post-container .prose-inner .yds-opt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.post-container .prose-inner .yds-opt-btn {
+  appearance: none;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--mono-grid, #DEDDD6);
+  border-radius: 0;
+  background: var(--mono-bg-subtle, #E8E7E1);
+  color: var(--mono-ink, #1C1C1A);
+  font-family: var(--mono-font, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.post-container .prose-inner .yds-opt-btn:hover {
+  border-color: var(--mono-ink, #1C1C1A);
+}
+
+.post-container .prose-inner .yds-opt-btn.is-active {
+  background: var(--mono-ink, #1C1C1A);
+  color: var(--mono-paper, #F0EFEB);
+  border-color: var(--mono-ink, #1C1C1A);
+  font-weight: 600;
+}
+
+/* Output Panel */
+.post-container .prose-inner .yds-output {
+  border: 1px solid var(--mono-ink, #1C1C1A);
+  background: var(--mono-paper, #F0EFEB);
+  padding: 16px;
+}
+
+.post-container .prose-inner .yds-out-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--mono-grid, #DEDDD6);
+}
+
+.post-container .prose-inner .yds-out-title {
+  margin: 0;
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--mono-l2, #4A4944);
+}
+
+.post-container .prose-inner .yds-status-badge {
+  display: inline-block;
+  padding: 4px 9px;
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--mono-ink, #1C1C1A);
+  line-height: 1.2;
+}
+
+.post-container .prose-inner .yds-status-badge.is-achievable {
+  background: var(--mono-ink, #1C1C1A);
+  color: var(--mono-paper, #F0EFEB);
+}
+
+.post-container .prose-inner .yds-status-badge.is-borderline {
+  background: var(--mono-bg-subtle, #E8E7E1);
+  color: var(--mono-ink, #1C1C1A);
+}
+
+.post-container .prose-inner .yds-status-badge.is-fail {
+  background: var(--mono-paper, #F0EFEB);
+  color: var(--mono-ink, #1C1C1A);
+  border-style: dashed;
+}
+
+/* Metrics Strip */
+.post-container .prose-inner .yds-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.post-container .prose-inner .yds-metric {
+  padding: 11px 12px;
+  border: 1px solid var(--mono-grid, #DEDDD6);
+  background: var(--mono-bg-subtle, #E8E7E1);
+}
+
+.post-container .prose-inner .yds-metric-label {
+  margin: 0 0 5px;
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mono-l3, #6A6963);
+}
+
+.post-container .prose-inner .yds-metric-value {
+  margin: 0;
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--mono-ink, #1C1C1A);
+}
+
+.post-container .prose-inner .yds-metric-sub {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--mono-l3, #6A6963);
+}
+
+/* Field Protocol Note */
+.post-container .prose-inner .yds-protocol {
+  padding: 12px 14px;
+  border: 1px solid var(--mono-grid, #DEDDD6);
+  border-left: 3px solid var(--mono-ink, #1C1C1A);
+  background: var(--mono-bg-subtle, #E8E7E1);
+}
+
+.post-container .prose-inner .yds-protocol-title {
+  margin: 0 0 5px;
+  font-family: var(--mono-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mono-ink, #1C1C1A);
+}
+
+.post-container .prose-inner .yds-protocol-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--mono-l2, #4A4944);
+}
+
+@media (max-width: 680px) {
+  .post-container .prose-inner .yds-lab {
+    padding: 14px;
+  }
+
+  .post-container .prose-inner .yds-head {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .post-container .prose-inner .yds-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .post-container .prose-inner .yds-metrics {
+    grid-template-columns: 1fr;
+  }
+}
