@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="100%" height="auto">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#111111"/>
+    </marker>
+    <style>
+      .sans { font-family: "Inter", "Noto Sans", "DejaVu Sans", sans-serif; }
+      .mono { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; }
+    </style>
+  </defs>
+
+  <!-- Warm paper ground -->
+  <rect width="880" height="420" fill="#f8f7f4"/>
+
+  <!-- Chamfered outer frame -->
+  <polygon points="12,12 852,12 868,28 868,408 28,408 12,392" fill="#f8f7f4" stroke="#d4d4d4" stroke-width="1"/>
+
+  <!-- Header bar -->
+  <text x="32" y="38" class="mono" font-size="10.5" font-weight="600" fill="#555555" letter-spacing="1.4">PIPELINE // BOUNDED-SCOPE RAG GUARDRAILS</text>
+
+  <!-- User Query Input Pill -->
+  <polygon points="620,21 840,21 848,29 848,45 628,45 620,37" fill="#111111"/>
+  <text x="734" y="36.5" class="mono" font-size="10.5" font-weight="700" fill="#f8f7f4" text-anchor="middle" letter-spacing="1.2">INPUT: USER QUERY  &#x21B4;</text>
+
+  <!-- Header divider -->
+  <line x1="32" y1="54" x2="848" y2="54" stroke="#e5e5e5" stroke-width="1"/>
+
+  <!-- Connector from User Query down to Stage 1 -->
+  <polyline points="734,45 734,63 228,63 228,74" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- STAGE 01: Query Decomposition & 3x Rephrase -->
+  <g transform="translate(32, 76)">
+    <polygon points="0,0 380,0 392,12 392,136 12,136 0,124" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="124" fill="#111111"/>
+    <text x="18" y="24" class="mono" font-size="10" font-weight="600" fill="#555555" letter-spacing="1.2">STAGE 01 // ACTIVE SEARCH</text>
+    <text x="18" y="46" class="sans" font-size="15.5" font-weight="700" fill="#111111" letter-spacing="-0.2">Query Decomposition &amp; 3x Rephrase</text>
+    <line x1="18" y1="57" x2="374" y2="57" stroke="#e5e5e5" stroke-width="1"/>
+
+    <rect x="18" y="68" width="356" height="26" rx="2" fill="#f8f7f4" stroke="#e5e5e5" stroke-width="0.8"/>
+    <text x="28" y="85" class="mono" font-size="10.5" font-weight="500" fill="#111111">Colloquial &#x2194; Official Terms &#x2194; Parent Policy</text>
+
+    <rect x="18" y="101" width="356" height="24" rx="2" fill="#f8f7f4" stroke="#e5e5e5" stroke-width="0.8"/>
+    <text x="28" y="116.5" class="sans" font-size="11" font-weight="500" fill="#555555">&#x2265;3 failed phrasings required before "Not Specified"</text>
+  </g>
+
+  <!-- Arrow Stage 01 -> Stage 02 -->
+  <line x1="424" y1="144" x2="453" y2="144" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- STAGE 02: General + Specific Clause Check -->
+  <g transform="translate(456, 76)">
+    <polygon points="0,0 380,0 392,12 392,136 12,136 0,124" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="124" fill="#111111"/>
+    <text x="18" y="24" class="mono" font-size="10" font-weight="600" fill="#555555" letter-spacing="1.2">STAGE 02 // ITEMIZED ELIGIBILITY</text>
+    <text x="18" y="46" class="sans" font-size="15.5" font-weight="700" fill="#111111" letter-spacing="-0.2">General + Specific Clause Check</text>
+    <line x1="18" y1="57" x2="374" y2="57" stroke="#e5e5e5" stroke-width="1"/>
+
+    <text x="18" y="79" class="sans" font-size="11.5" font-weight="500" fill="#555555">Evaluate every precondition across parent &amp; child clauses:</text>
+
+    <!-- Status Badges -->
+    <rect x="18" y="93" width="84" height="26" fill="#111111"/>
+    <text x="60" y="110" class="mono" font-size="11" font-weight="700" fill="#f8f7f4" text-anchor="middle">[MET]</text>
+
+    <rect x="114" y="93" width="96" height="26" fill="#f8f7f4" stroke="#111111" stroke-width="1"/>
+    <text x="162" y="110" class="mono" font-size="11" font-weight="700" fill="#111111" text-anchor="middle">[UNMET]</text>
+
+    <rect x="222" y="93" width="108" height="26" fill="#f8f7f4" stroke="#555555" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="276" y="110" class="mono" font-size="11" font-weight="700" fill="#555555" text-anchor="middle">[UNCLEAR]</text>
+  </g>
+
+  <!-- Orthogonal Bus Connector Stage 02 -> Stage 03 -->
+  <polyline points="652,212 652,232 228,232 228,248" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- STAGE 03: Strict Boundary Gate -->
+  <g transform="translate(32, 250)">
+    <polygon points="0,0 380,0 392,12 392,140 12,140 0,128" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="128" fill="#111111"/>
+    <text x="18" y="24" class="mono" font-size="10" font-weight="600" fill="#555555" letter-spacing="1.2">STAGE 03 // ZERO BACKFILL</text>
+    <text x="18" y="46" class="sans" font-size="15.5" font-weight="700" fill="#111111" letter-spacing="-0.2">Strict Boundary Gate</text>
+    <line x1="18" y1="57" x2="374" y2="57" stroke="#e5e5e5" stroke-width="1"/>
+
+    <!-- Branch 1: Documented -->
+    <rect x="18" y="67" width="96" height="24" fill="#111111"/>
+    <text x="66" y="83" class="mono" font-size="10" font-weight="700" fill="#f8f7f4" text-anchor="middle">DOCUMENTED</text>
+    <text x="124" y="83" class="sans" font-size="11.5" font-weight="600" fill="#111111">Direct answer w/o invented caveats</text>
+
+    <!-- Branch 2: Undocumented -->
+    <rect x="18" y="99" width="96" height="28" fill="#f8f7f4" stroke="#111111" stroke-width="1"/>
+    <text x="66" y="117" class="mono" font-size="9.5" font-weight="700" fill="#111111" text-anchor="middle">UNDOCUMENTED</text>
+    <text x="124" y="111" class="sans" font-size="11" font-weight="600" fill="#111111">Sentence-1 "Not Specified"</text>
+    <text x="124" y="126" class="sans" font-size="10.5" font-weight="400" fill="#555555">+ isolated Supplement (General Law)</text>
+  </g>
+
+  <!-- Arrow Stage 03 -> Stage 04 -->
+  <line x1="424" y1="320" x2="453" y2="320" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- STAGE 04: Conflict Resolution Gate -->
+  <g transform="translate(456, 250)">
+    <polygon points="0,0 380,0 392,12 392,140 12,140 0,128" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="128" fill="#111111"/>
+    <text x="18" y="24" class="mono" font-size="10" font-weight="600" fill="#555555" letter-spacing="1.2">STAGE 04 // NO ARBITRATION</text>
+    <text x="18" y="46" class="sans" font-size="15.5" font-weight="700" fill="#111111" letter-spacing="-0.2">Conflict Resolution Gate</text>
+    <line x1="18" y1="57" x2="374" y2="57" stroke="#e5e5e5" stroke-width="1"/>
+
+    <text x="18" y="77" class="sans" font-size="11.5" font-weight="600" fill="#111111">Multiple versions w/o explicit precedence:</text>
+
+    <!-- Mini Table Graphic -->
+    <rect x="18" y="87" width="356" height="40" fill="#f8f7f4" stroke="#d4d4d4" stroke-width="0.9"/>
+    <line x1="18" y1="106" x2="374" y2="106" stroke="#d4d4d4" stroke-width="0.8"/>
+    <line x1="128" y1="87" x2="128" y2="127" stroke="#d4d4d4" stroke-width="0.8"/>
+    <line x1="216" y1="87" x2="216" y2="127" stroke="#d4d4d4" stroke-width="0.8"/>
+    <text x="73" y="100" class="mono" font-size="9.5" font-weight="700" fill="#111111" text-anchor="middle">DOC</text>
+    <text x="172" y="100" class="mono" font-size="9.5" font-weight="700" fill="#111111" text-anchor="middle">DATE</text>
+    <text x="295" y="100" class="mono" font-size="9.5" font-weight="700" fill="#111111" text-anchor="middle">DIFF &#x2192; CONFIRM W/ OWNER</text>
+    <text x="73" y="120" class="mono" font-size="9" fill="#555555" text-anchor="middle">v1.2 / v2.0</text>
+    <text x="172" y="120" class="mono" font-size="9" fill="#555555" text-anchor="middle">YYYY-MM</text>
+    <text x="295" y="120" class="mono" font-size="9" fill="#555555" text-anchor="middle">Escalate; never guess</text>
+  </g>
+</svg>

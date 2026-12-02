@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="100%" height="auto">
+  <rect width="880" height="410" fill="#f8f7f4" />
+
+  <!-- Header -->
+  <text x="36" y="28" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#555555" letter-spacing="1.5">2D ARCHITECTURE SPECTRUM // QUORUM × COMPLEXITY</text>
+  <text x="36" y="50" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="16" font-weight="800" fill="#111111" letter-spacing="-0.3">SELF-HOSTED S3: FOOTPRINT VS. COMPLEXITY</text>
+
+  <!-- License Legend (Top Right) -->
+  <g transform="translate(566, 20)">
+    <rect x="0" y="0" width="278" height="32" fill="#f8f7f4" stroke="#d4d4d4" stroke-width="1" />
+    <circle cx="18" cy="16" r="5" fill="#111111" />
+    <text x="29" y="20" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#111111">Apache-2.0</text>
+
+    <circle cx="118" cy="16" r="5" fill="#f8f7f4" stroke="#111111" stroke-width="2" />
+    <text x="129" y="20" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#111111">AGPLv3</text>
+
+    <circle cx="198" cy="16" r="5" fill="#d4d4d4" stroke="#111111" stroke-width="1.5" />
+    <text x="209" y="20" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#111111">LGPL</text>
+  </g>
+
+  <line x1="36" y1="66" x2="844" y2="66" stroke="#d4d4d4" stroke-width="1" />
+
+  <!-- Plot Frame & Grid -->
+  <rect x="156" y="84" width="688" height="256" fill="none" stroke="#d4d4d4" stroke-width="1" />
+
+  <!-- Vertical Complexity Hairlines -->
+  <line x1="385" y1="84" x2="385" y2="340" stroke="#e3e2db" stroke-width="1" />
+  <line x1="615" y1="84" x2="615" y2="340" stroke="#e3e2db" stroke-width="1" />
+
+  <!-- Horizontal Quorum Band Divider -->
+  <line x1="156" y1="212" x2="844" y2="212" stroke="#111111" stroke-width="0.9" stroke-dasharray="4 4" />
+
+  <!-- Y-Axis Band Labels -->
+  <text x="36" y="138" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11" font-weight="800" fill="#111111" letter-spacing="0.8">MIN 1 NODE</text>
+  <text x="36" y="155" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="500" fill="#555555">Single-Host / Edge</text>
+  <circle cx="42" cy="172" r="3.5" fill="#111111" />
+  <circle cx="54" cy="172" r="3.5" fill="none" stroke="#d4d4d4" stroke-width="1.2" />
+  <circle cx="66" cy="172" r="3.5" fill="none" stroke="#d4d4d4" stroke-width="1.2" />
+
+  <text x="36" y="266" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11" font-weight="800" fill="#111111" letter-spacing="0.8">MIN 3 NODES</text>
+  <text x="36" y="283" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="500" fill="#555555">Quorum Required</text>
+  <circle cx="42" cy="300" r="3.5" fill="#111111" />
+  <circle cx="54" cy="300" r="3.5" fill="#111111" />
+  <circle cx="66" cy="300" r="3.5" fill="#111111" />
+
+  <!-- X-Axis Baseline & Labels -->
+  <line x1="156" y1="340" x2="844" y2="340" stroke="#111111" stroke-width="1.2" />
+  <text x="160" y="357" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="600" fill="#555555">LOW // STATELESS GATEWAY</text>
+  <text x="500" y="357" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="600" fill="#555555">BALANCED DISTRIBUTED S3</text>
+  <text x="840" y="357" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="600" fill="#555555">HIGH // FULL ENTERPRISE</text>
+  <text x="500" y="378" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#111111" letter-spacing="1.2">OPERATIONAL COMPLEXITY &amp; S3 FEATURE COMPLETENESS &#x2192;</text>
+
+  <!-- 1. VERSITYGW (Apache-2.0, Min 1 Node, Low Complexity) -->
+  <g>
+    <line x1="237" y1="138" x2="237" y2="174" stroke="#111111" stroke-width="1" />
+    <circle cx="237" cy="174" r="7" fill="#111111" />
+    <rect x="162" y="96" width="150" height="42" fill="#f8f7f4" stroke="#111111" stroke-width="1" />
+    <text x="172" y="114" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12" font-weight="800" fill="#111111">VERSITYGW</text>
+    <text x="172" y="130" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="600" fill="#555555">Apache-2.0 · POSIX-&gt;S3</text>
+  </g>
+
+  <!-- 2. RUSTFS (Apache-2.0, Min 1 Node, Low-Mid Complexity) -->
+  <g>
+    <line x1="395" y1="146" x2="395" y2="182" stroke="#111111" stroke-width="1" />
+    <circle cx="395" cy="182" r="7" fill="#111111" />
+    <rect x="322" y="104" width="146" height="42" fill="#f8f7f4" stroke="#111111" stroke-width="1" />
+    <text x="332" y="122" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12" font-weight="800" fill="#111111">RUSTFS</text>
+    <text x="332" y="138" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="600" fill="#555555">Apache-2.0 · 1.0 GA</text>
+  </g>
+
+  <!-- 3. SILO (AGPLv3, Min 1 Node, Mid Complexity) -->
+  <g>
+    <line x1="560" y1="120" x2="560" y2="152" stroke="#111111" stroke-width="1" />
+    <circle cx="560" cy="120" r="7" fill="#f8f7f4" stroke="#111111" stroke-width="2.2" />
+    <rect x="488" y="152" width="144" height="42" fill="#f8f7f4" stroke="#111111" stroke-width="1" />
+    <text x="498" y="170" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12" font-weight="800" fill="#111111">SILO</text>
+    <text x="498" y="186" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="600" fill="#555555">AGPLv3 · MinIO Fork</text>
+  </g>
+
+  <!-- 4. SEAWEEDFS (Apache-2.0, Min 1 Node, Mid-High Complexity) -->
+  <g>
+    <line x1="738" y1="142" x2="738" y2="178" stroke="#111111" stroke-width="1" />
+    <circle cx="738" cy="178" r="7" fill="#111111" />
+    <rect x="652" y="100" width="172" height="42" fill="#f8f7f4" stroke="#111111" stroke-width="1" />
+    <text x="662" y="118" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12" font-weight="800" fill="#111111">SEAWEEDFS</text>
+    <text x="662" y="134" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="600" fill="#555555">Apache-2.0 · O(1) Small</text>
+  </g>
+
+  <!-- 5. GARAGE (AGPLv3, Min 3 Nodes, Low-Mid Complexity) -->
+  <g>
+    <line x1="356" y1="274" x2="356" y2="306" stroke="#111111" stroke-width="1" />
+    <circle cx="356" cy="306" r="7" fill="#f8f7f4" stroke="#111111" stroke-width="2.2" />
+    <rect x="276" y="232" width="160" height="42" fill="#f8f7f4" stroke="#111111" stroke-width="1" />
+    <text x="286" y="250" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12" font-weight="800" fill="#111111">GARAGE</text>
+    <text x="286" y="266" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="600" fill="#555555">AGPLv3 · ~7 MiB Idle</text>
+  </g>
+
+  <!-- 6. CEPH RGW (LGPL, Min 3 Nodes, High Complexity) -->
+  <g>
+    <line x1="752" y1="274" x2="752" y2="306" stroke="#111111" stroke-width="1" />
+    <circle cx="752" cy="306" r="7" fill="#d4d4d4" stroke="#111111" stroke-width="1.8" />
+    <rect x="668" y="232" width="160" height="42" fill="#f8f7f4" stroke="#111111" stroke-width="1" />
+    <text x="678" y="250" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12" font-weight="800" fill="#111111">CEPH RGW</text>
+    <text x="678" y="266" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="600" fill="#555555">LGPL · Enterprise Scale</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="36" y="400" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="600" fill="#555555" letter-spacing="1">SOURCE: 2026 SELF-HOSTED S3 ARCHITECTURE AUDIT · MONO / LUPI EDITORIAL SPECTRUM</text>
+</svg>
