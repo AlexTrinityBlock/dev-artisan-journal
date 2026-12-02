@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" role="img" aria-labelledby="g4l-arch-title g4l-arch-desc">
+  <title id="g4l-arch-title">Gemini 4 Live &amp; Gemini 4 Live Translate Dual-Track Pipeline</title>
+  <desc id="g4l-arch-desc">Side-by-side monochrome architecture comparison of Gemini 4 Live real-time multimodal dialog and Gemini 4 Live Translate direct speech-to-speech translation.</desc>
+  <defs>
+    <marker id="g4l-arrow-dark" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 8 5 L 1 9 z" fill="#111111"/>
+    </marker>
+    <marker id="g4l-arrow-muted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1 1 L 8 5 L 1 9 z" fill="#777777"/>
+    </marker>
+    <style>
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "DejaVu Sans", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, "DejaVu Sans Mono", monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="920" height="440" fill="#f9f9f7"/>
+  <rect x="0.6" y="0.6" width="918.8" height="438.8" fill="none" stroke="#d8d8d4" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="24" y="24" class="mono" font-size="10" font-weight="700" fill="#777777" letter-spacing="0.8">GEMINI 4 REAL-TIME AUDIO ARCHITECTURE // DUAL-TRACK PIPELINE</text>
+  <text x="896" y="24" class="mono" font-size="10" font-weight="600" fill="#777777" text-anchor="end">MULTIMODAL DIALOG &amp; DIRECT S2S</text>
+  <line x1="24" y1="36" x2="896" y2="36" stroke="#d8d8d4" stroke-width="0.7"/>
+
+  <!-- Center Vertical Divider -->
+  <line x1="460" y1="48" x2="460" y2="424" stroke="#d8d8d4" stroke-width="0.7" stroke-dasharray="3 3"/>
+
+  <!-- ==================== TRACK 01: GEMINI 4 LIVE ==================== -->
+  <rect x="24" y="48" width="182" height="19" fill="#111111"/>
+  <text x="32" y="61" class="mono" font-size="9.5" font-weight="700" fill="#ffffff" letter-spacing="0.6">TRACK 01 // GEMINI 4 LIVE</text>
+  <text x="216" y="61" class="sans" font-size="11" font-weight="500" fill="#4a4a4a">Real-time multimodal dialog</text>
+
+  <!-- Stage 01: Input -->
+  <rect x="24" y="76" width="424" height="64" fill="#ffffff" stroke="#d8d8d4" stroke-width="0.7"/>
+  <rect x="24" y="76" width="3" height="64" fill="#111111"/>
+  <text x="36" y="92" class="mono" font-size="9" font-weight="700" fill="#777777" letter-spacing="0.7">01 INPUT STREAM</text>
+  <text x="36" y="111" class="sans" font-size="12.5" font-weight="700" fill="#111111">Live Audio + Camera / Screen Stream</text>
+  <text x="36" y="129" class="mono" font-size="10" fill="#4a4a4a">Proactive Video: speaks unprompted on scene cues</text>
+
+  <!-- Arrow 1 -->
+  <line x1="236" y1="140" x2="236" y2="155" stroke="#111111" stroke-width="1.2" marker-end="url(#g4l-arrow-dark)"/>
+
+  <!-- Stage 02: Core -->
+  <rect x="24" y="158" width="424" height="88" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+  <text x="36" y="175" class="mono" font-size="9" font-weight="700" fill="#111111" letter-spacing="0.7">02 CORE REASONING &amp; ORCHESTRATION</text>
+  <rect x="318" y="164" width="120" height="18" fill="#f2f2ef" stroke="#d8d8d4" stroke-width="0.7"/>
+  <text x="378" y="176.5" class="mono" font-size="9" font-weight="700" fill="#111111" text-anchor="middle">79.6% Tau Voice v2</text>
+  <text x="36" y="196" class="sans" font-size="12.5" font-weight="700" fill="#111111">Adjustable Thinking (Low &#x2192; High)</text>
+  <text x="36" y="216" class="sans" font-size="11" font-weight="500" fill="#4a4a4a">Parallel Tool Execution: immediate verbal ack</text>
+  <text x="36" y="234" class="mono" font-size="10" fill="#777777">streams response while background tools resolve</text>
+
+  <!-- Arrow 2 -->
+  <line x1="236" y1="246" x2="236" y2="261" stroke="#111111" stroke-width="1.2" marker-end="url(#g4l-arrow-dark)"/>
+
+  <!-- Stage 03: Output -->
+  <rect x="24" y="264" width="424" height="90" fill="#ffffff" stroke="#d8d8d4" stroke-width="0.7"/>
+  <rect x="24" y="264" width="3" height="90" fill="#4a4a4a"/>
+  <text x="36" y="280" class="mono" font-size="9" font-weight="700" fill="#777777" letter-spacing="0.7">03 OUTPUT &amp; VOICE SYNTHESIS</text>
+  <text x="36" y="304" class="sans" font-size="18" font-weight="800" fill="#111111">0.39s <tspan font-size="11.5" font-weight="600" fill="#111111">Time to First Audio</tspan> <tspan class="mono" font-size="9.5" font-weight="400" fill="#777777">(&gt;3x vs &gt;1s on 3.8 Live)</tspan></text>
+  <text x="36" y="324" class="sans" font-size="11" fill="#4a4a4a">2,000+ preset voices · Tier 3 custom voice</text>
+  <text x="36" y="343" class="mono" font-size="10" font-weight="600" fill="#111111">+ SynthID imperceptible audio watermark</text>
+
+  <!-- Arrow 3 -->
+  <line x1="236" y1="354" x2="236" y2="367" stroke="#777777" stroke-width="0.9" marker-end="url(#g4l-arrow-muted)"/>
+
+  <!-- Stage 04: Surfaces -->
+  <rect x="24" y="370" width="424" height="54" fill="#f2f2ef" stroke="#d8d8d4" stroke-width="0.7"/>
+  <text x="36" y="386" class="mono" font-size="9" font-weight="700" fill="#777777" letter-spacing="0.7">04 DEPLOYMENT SURFACES</text>
+  <text x="36" y="405" class="sans" font-size="11" font-weight="700" fill="#111111">Gemini App · Search Live · Google Antigravity</text>
+  <text x="36" y="418" class="mono" font-size="9.5" fill="#4a4a4a">Intelligent Eyewear</text>
+
+  <!-- ==================== TRACK 02: GEMINI 4 LIVE TRANSLATE ==================== -->
+  <rect x="472" y="48" width="234" height="19" fill="#111111"/>
+  <text x="480" y="61" class="mono" font-size="9.5" font-weight="700" fill="#ffffff" letter-spacing="0.6">TRACK 02 // GEMINI 4 LIVE TRANSLATE</text>
+  <text x="716" y="61" class="sans" font-size="11" font-weight="500" fill="#4a4a4a">Speech-to-speech</text>
+
+  <!-- Stage 01: Input -->
+  <rect x="472" y="76" width="424" height="64" fill="#ffffff" stroke="#d8d8d4" stroke-width="0.7"/>
+  <rect x="472" y="76" width="3" height="64" fill="#111111"/>
+  <text x="484" y="92" class="mono" font-size="9" font-weight="700" fill="#777777" letter-spacing="0.7">01 INPUT STREAM</text>
+  <text x="484" y="111" class="sans" font-size="12.5" font-weight="700" fill="#111111">Streaming Speech (70+ Languages)</text>
+  <text x="484" y="129" class="mono" font-size="10" fill="#4a4a4a">Automatic Echo Handling: prevents self-retranslation</text>
+
+  <!-- Arrow 1 -->
+  <line x1="684" y1="140" x2="684" y2="155" stroke="#111111" stroke-width="1.2" marker-end="url(#g4l-arrow-dark)"/>
+
+  <!-- Stage 02: Core -->
+  <rect x="472" y="158" width="424" height="88" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+  <text x="484" y="175" class="mono" font-size="9" font-weight="700" fill="#111111" letter-spacing="0.7">02 DIRECT S2S ENGINE</text>
+  <rect x="756" y="164" width="130" height="18" fill="#f2f2ef" stroke="#d8d8d4" stroke-width="0.7"/>
+  <text x="821" y="176.5" class="mono" font-size="9" font-weight="700" fill="#111111" text-anchor="middle">1,500 segs / 12 pairs</text>
+  <text x="484" y="196" class="sans" font-size="12.5" font-weight="700" fill="#111111">End-to-End Direct Speech-to-Speech</text>
+  <text x="484" y="216" class="sans" font-size="11" font-weight="500" fill="#4a4a4a">Simultaneous streaming without cascaded delays</text>
+  <text x="484" y="234" class="mono" font-size="10" fill="#777777">Evaluated on FLORAS · ACL 60/60 · MCIF</text>
+
+  <!-- Arrow 2 -->
+  <line x1="684" y1="246" x2="684" y2="261" stroke="#111111" stroke-width="1.2" marker-end="url(#g4l-arrow-dark)"/>
+
+  <!-- Stage 03: Output -->
+  <rect x="472" y="264" width="424" height="90" fill="#ffffff" stroke="#d8d8d4" stroke-width="0.7"/>
+  <rect x="472" y="264" width="3" height="90" fill="#4a4a4a"/>
+  <text x="484" y="280" class="mono" font-size="9" font-weight="700" fill="#777777" letter-spacing="0.7">03 OUTPUT &amp; VOICE PRESERVATION</text>
+  <text x="484" y="304" class="sans" font-size="18" font-weight="800" fill="#111111">&lt;2s <tspan font-size="11.5" font-weight="600" fill="#111111">Start Offset</tspan> <tspan class="mono" font-size="9.5" font-weight="400" fill="#777777">(cut from &gt;3s previous gen)</tspan></text>
+  <text x="484" y="324" class="sans" font-size="11" fill="#4a4a4a">Low S2S YAAL lag · Speaker similarity (WavLM)</text>
+  <text x="484" y="343" class="mono" font-size="10" font-weight="600" fill="#111111">+ SynthID imperceptible audio watermark</text>
+
+  <!-- Arrow 3 -->
+  <line x1="684" y1="354" x2="684" y2="367" stroke="#777777" stroke-width="0.9" marker-end="url(#g4l-arrow-muted)"/>
+
+  <!-- Stage 04: Surfaces -->
+  <rect x="472" y="370" width="424" height="54" fill="#f2f2ef" stroke="#d8d8d4" stroke-width="0.7"/>
+  <text x="484" y="386" class="mono" font-size="9" font-weight="700" fill="#777777" letter-spacing="0.7">04 DEPLOYMENT SURFACES</text>
+  <text x="484" y="405" class="sans" font-size="11" font-weight="700" fill="#111111">Google Translate App (any headphones) · Google Meet</text>
+  <text x="484" y="418" class="mono" font-size="9.5" fill="#4a4a4a">Intelligent Eyewear (U.S. &amp; Korea Dec 10)</text>
+</svg>
