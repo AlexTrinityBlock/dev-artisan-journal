@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="100%">
+  <defs>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 8 5 L 1 9 z" fill="#8F8E88"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 8 5 L 1 9 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+
+  <!-- Paper Background -->
+  <rect width="860" height="360" fill="#F0EFEB"/>
+
+  <!-- Top Header -->
+  <text x="20" y="28" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8" fill="#1C1C1A">CAPABILITY DESYNC VS. RUNTIME MANIFEST INJECTION</text>
+  <text x="20" y="45" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.4" fill="#8F8E88">STATIC PROMPT ASSUMPTIONS VS. DYNAMIC SESSION-START &amp; DELTA STATE</text>
+  <line x1="20" y1="54" x2="840" y2="54" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <!-- LEFT PANEL: WITHOUT STATE INJECTION -->
+  <rect x="20" y="66" width="398" height="268" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <rect x="20" y="66" width="398" height="30" fill="#E6E5DF"/>
+  <line x1="20" y1="96" x2="418" y2="96" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="219" y="85" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#4A4944">WITHOUT STATE INJECTION — PHANTOM TOOL LOOP</text>
+
+  <!-- Left Step 1 -->
+  <rect x="42" y="112" width="354" height="38" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <text x="219" y="135" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">Static System Prompt: "You can search the web"</text>
+  <line x1="219" y1="150" x2="219" y2="165" stroke="#8F8E88" stroke-width="1.2" marker-end="url(#arrow-muted)"/>
+
+  <!-- Left Step 2 -->
+  <rect x="42" y="168" width="354" height="38" fill="#E6E5DF" stroke="#8F8E88" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="219" y="191" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#4A4944">Backend disables web_search + stale history remains</text>
+  <line x1="219" y1="206" x2="219" y2="221" stroke="#8F8E88" stroke-width="1.2" marker-end="url(#arrow-muted)"/>
+
+  <!-- Left Step 3 -->
+  <rect x="42" y="224" width="354" height="38" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="219" y="247" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Agent hallucinates <tspan font-family="JetBrains Mono, Menlo, Consolas, monospace">web_search()</tspan> call</text>
+  <line x1="219" y1="262" x2="219" y2="277" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+
+  <!-- Left Step 4 -->
+  <rect x="42" y="280" width="354" height="38" fill="#1C1C1A"/>
+  <text x="219" y="303" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">×  Error / False Promise — broken turn loop</text>
+
+  <!-- Center Divider -->
+  <line x1="430" y1="66" x2="430" y2="334" stroke="#DEDDD6" stroke-width="0.8" stroke-dasharray="4 4"/>
+
+  <!-- RIGHT PANEL: WITH START & DELTA INJECTION -->
+  <rect x="442" y="66" width="398" height="268" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
+  <rect x="442" y="66" width="398" height="30" fill="#1C1C1A"/>
+  <text x="641" y="85" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#F0EFEB">WITH START &amp; DELTA INJECTION — GROUNDED AGENT</text>
+
+  <!-- Right Step 1 -->
+  <rect x="464" y="112" width="354" height="38" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.1"/>
+  <text x="641" y="135" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">Session Start injects <tspan font-family="JetBrains Mono, Menlo, Consolas, monospace" font-weight="700">[ENABLED] / [DISABLED]</tspan></text>
+  <line x1="641" y1="150" x2="641" y2="165" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+
+  <!-- Right Step 2 -->
+  <rect x="464" y="168" width="354" height="38" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.1"/>
+  <text x="641" y="191" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">Mid-turn toggle fires <tspan font-family="JetBrains Mono, Menlo, Consolas, monospace" font-weight="700">&lt;tool_delta&gt;</tspan> event</text>
+  <line x1="641" y1="206" x2="641" y2="221" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+
+  <!-- Right Step 3 -->
+  <rect x="464" y="224" width="354" height="38" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.1"/>
+  <text x="641" y="247" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">Agent reads active runtime manifest</text>
+  <line x1="641" y1="262" x2="641" y2="277" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+
+  <!-- Right Step 4 -->
+  <rect x="464" y="280" width="354" height="38" fill="#1C1C1A"/>
+  <text x="641" y="303" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">✓  Switches cleanly to <tspan font-family="JetBrains Mono, Menlo, Consolas, monospace">fs_read</tspan> or asks user</text>
+
+  <!-- Footer -->
+  <text x="20" y="352" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">FIG. 01 // RUNTIME STATE INJECTION</text>
+  <text x="840" y="352" text-anchor="end" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">SOURCE // AGENT TOOL AWARENESS ARCHITECTURE</text>
+</svg>

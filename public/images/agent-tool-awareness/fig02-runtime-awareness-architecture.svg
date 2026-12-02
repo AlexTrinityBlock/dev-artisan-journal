@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 380" width="100%">
+  <defs>
+    <marker id="arrow-ink-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 8 5 L 1 9 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+
+  <!-- Paper Background -->
+  <rect width="860" height="380" fill="#F0EFEB"/>
+
+  <!-- Top Header -->
+  <text x="20" y="28" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8" fill="#1C1C1A">UNIFIED RUNTIME ENVIRONMENT AWARENESS &amp; PREFIX-CACHE LAYOUT</text>
+  <text x="20" y="45" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.4" fill="#8F8E88">IMMUTABLE STATIC PREFIX + APPENDED DYNAMIC TELEMETRY FOR GROUNDED DECISIONS</text>
+  <line x1="20" y1="54" x2="840" y2="54" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <!-- LAYER 1: STATIC PREFIX -->
+  <rect x="20" y="68" width="530" height="82" fill="#E6E5DF" stroke="#8F8E88" stroke-width="1"/>
+  <text x="34" y="88" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#4A4944">LAYER 1 // STATIC PREFIX</text>
+  <rect x="406" y="75" width="130" height="20" fill="#1C1C1A"/>
+  <text x="471" y="88" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">CACHE HIT · IMMUTABLE</text>
+  <text x="34" y="116" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="800" fill="#1C1C1A">System Prompt + Stable Principles</text>
+  <text x="34" y="135" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#4A4944">Tool definitions &amp; core behavioral rules stay byte-identical across turns</text>
+
+  <!-- Append Connector -->
+  <line x1="285" y1="150" x2="285" y2="174" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="195" y="154" width="180" height="16" fill="#F0EFEB"/>
+  <text x="285" y="165" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">+ APPENDED AT TURN BOUNDARY</text>
+
+  <!-- LAYER 2: DYNAMIC RUNTIME BLOCK -->
+  <rect x="20" y="174" width="530" height="176" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.5"/>
+  <rect x="20" y="174" width="530" height="28" fill="#1C1C1A"/>
+  <text x="34" y="192" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#F0EFEB">LAYER 2 // DYNAMIC RUNTIME BLOCK (&lt;environment_state&gt;)</text>
+
+  <!-- Sub-row 1: Tool Manifest -->
+  <rect x="34" y="214" width="502" height="38" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="48" y="237" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="800" fill="#1C1C1A">1. Tool Manifest</text>
+  <line x1="184" y1="221" x2="184" y2="245" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="198" y="237" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#4A4944">Enabled vs. Disabled tools (<tspan font-family="JetBrains Mono, Menlo, Consolas, monospace" font-weight="600" fill="#1C1C1A">[ENABLED] / [DISABLED]</tspan>)</text>
+
+  <!-- Sub-row 2: Tool Delta Event -->
+  <rect x="34" y="258" width="502" height="38" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="48" y="281" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="800" fill="#1C1C1A">2. Tool Delta Event</text>
+  <line x1="184" y1="265" x2="184" y2="289" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="198" y="281" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#4A4944">Mid-session toggle diff (<tspan font-family="JetBrains Mono, Menlo, Consolas, monospace" font-weight="600" fill="#1C1C1A">-web_search, +fs_read</tspan>)</text>
+
+  <!-- Sub-row 3: Context Budget -->
+  <rect x="34" y="302" width="502" height="38" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="48" y="325" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="800" fill="#1C1C1A">3. Context Budget</text>
+  <line x1="184" y1="309" x2="184" y2="333" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="198" y="325" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#1C1C1A">64% left · &lt;20% compact trigger</text>
+  <!-- Mini budget bar -->
+  <rect x="444" y="315" width="78" height="12" fill="#E4E3DC" stroke="#1C1C1A" stroke-width="0.9"/>
+  <rect x="444" y="315" width="50" height="12" fill="#1C1C1A"/>
+
+  <!-- Bracket + Arrow to Output -->
+  <path d="M 550 109 L 568 109 L 568 262 L 550 262" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <line x1="568" y1="208" x2="600" y2="208" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-ink-2)"/>
+
+  <!-- RIGHT COLUMN: GROUNDED AGENT DECISION -->
+  <rect x="604" y="114" width="236" height="190" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.5"/>
+  <rect x="604" y="114" width="236" height="28" fill="#1C1C1A"/>
+  <text x="722" y="132" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#F0EFEB">TURN OUTPUT</text>
+
+  <text x="722" y="168" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="800" fill="#1C1C1A">Grounded Agent Decision</text>
+
+  <!-- Decision Box 1 -->
+  <rect x="622" y="184" width="200" height="46" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="722" y="204" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Tool Fallback</text>
+  <text x="722" y="220" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" fill="#4A4944">Use fs_read or ask user</text>
+
+  <!-- Decision Box 2 -->
+  <rect x="622" y="240" width="200" height="46" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="722" y="260" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Resource-Aware Planning</text>
+  <text x="722" y="276" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" fill="#4A4944">Compact before &lt;20% limit</text>
+
+  <!-- Footer -->
+  <text x="20" y="368" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">FIG. 02 // UNIFIED ENVIRONMENT AWARENESS</text>
+  <text x="840" y="368" text-anchor="end" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">PREFIX-CACHE SAFE · ZERO STALE ASSUMPTIONS</text>
+</svg>
