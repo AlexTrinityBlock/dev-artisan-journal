@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" role="img" aria-label="Beyond the Hivemind Dual-Phase Escape Architecture: The Hivemind Trap, Dual-Phase Escape via MPA and FTS, and Divergent Equilibrium">
+  <defs>
+    <style>
+      .f { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L6.5 4 L1 6.5" fill="none" stroke="#18181b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M1 1.5 L6.5 4 L1 6.5" fill="none" stroke="#52525b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="390" fill="#ffffff"/>
+  <rect x="8" y="8" width="944" height="374" fill="none" stroke="#e4e4e7" stroke-width="0.8"/>
+
+  <!-- Header -->
+  <text x="24" y="34" class="f" font-size="13" font-weight="800" letter-spacing="-0.02em" fill="#18181b">BEYOND THE HIVEMIND // DUAL-PHASE ESCAPE ARCHITECTURE</text>
+  <text x="936" y="34" class="m" font-size="10" font-weight="600" letter-spacing="0.06em" fill="#52525b" text-anchor="end">ARXIV:2608.02618 · MPA + FTS</text>
+  <line x1="24" y1="48" x2="936" y2="48" stroke="#e4e4e7" stroke-width="0.8"/>
+
+  <!-- Column 1: The Hivemind Trap -->
+  <rect x="24" y="62" width="286" height="292" fill="#fafafa" stroke="#e4e4e7" stroke-width="0.8"/>
+  <text x="38" y="84" class="m" font-size="10" font-weight="700" letter-spacing="0.08em" fill="#18181b">01 // THE HIVEMIND TRAP</text>
+  <text x="38" y="100" class="f" font-size="10.5" font-weight="500" fill="#52525b">Why standard sampling stays trapped</text>
+
+  <rect x="38" y="114" width="258" height="42" fill="#ffffff" stroke="#e4e4e7" stroke-width="0.8"/>
+  <text x="48" y="131" class="f" font-size="11" font-weight="700" fill="#18181b">RLHF &amp; Alignment Prior</text>
+  <text x="48" y="147" class="f" font-size="10" font-weight="400" fill="#52525b">Models collapse onto one shared mode</text>
+
+  <rect x="38" y="164" width="258" height="42" fill="#ffffff" stroke="#e4e4e7" stroke-width="0.8"/>
+  <text x="48" y="181" class="f" font-size="11" font-weight="700" fill="#18181b">Static Persona Overridden</text>
+  <text x="48" y="197" class="f" font-size="10" font-weight="400" fill="#52525b">Assigned roles revert to default voice</text>
+
+  <rect x="38" y="214" width="258" height="42" fill="#ffffff" stroke="#e4e4e7" stroke-width="0.8"/>
+  <text x="48" y="231" class="f" font-size="11" font-weight="700" fill="#18181b">Standard High-T Sampling</text>
+  <text x="48" y="247" class="f" font-size="10" font-weight="400" fill="#52525b">Admits tail noise &amp; incoherent junk tokens</text>
+
+  <rect x="38" y="264" width="258" height="42" fill="#ffffff" stroke="#e4e4e7" stroke-width="0.8"/>
+  <text x="48" y="281" class="f" font-size="11" font-weight="700" fill="#18181b">Top-p Alone (T = 1.0)</text>
+  <text x="48" y="297" class="f" font-size="10" font-weight="400" fill="#52525b">Reinforces high-probability consensus</text>
+
+  <rect x="38" y="316" width="258" height="26" fill="#18181b"/>
+  <text x="167" y="333" class="m" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#ffffff" text-anchor="middle">HIVEMIND BASELINE: IRCS ~0.85</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="310" y1="208" x2="335" y2="208" stroke="#18181b" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Column 2: Dual-Phase Escape -->
+  <rect x="337" y="62" width="286" height="292" fill="#fafafa" stroke="#18181b" stroke-width="0.9"/>
+  <text x="351" y="84" class="m" font-size="10" font-weight="700" letter-spacing="0.08em" fill="#18181b">02 // DUAL-PHASE ESCAPE (MPA + FTS)</text>
+  <text x="351" y="100" class="f" font-size="10.5" font-weight="500" fill="#52525b">Prune first, heat second, re-anchor</text>
+
+  <!-- Step 1 -->
+  <rect x="351" y="114" width="258" height="64" fill="#ffffff" stroke="#18181b" stroke-width="0.8"/>
+  <text x="361" y="131" class="m" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#52525b">STEP 1 · THE MESH (TOP-p = 0.9)</text>
+  <text x="361" y="148" class="f" font-size="10.5" font-weight="700" fill="#18181b">Filter at T_base = 1.0 → Manifold V^(p)</text>
+  <text x="361" y="164" class="f" font-size="10" font-weight="400" fill="#52525b">Prunes incoherent tail before scaling</text>
+
+  <line x1="480" y1="178" x2="480" y2="190" stroke="#52525b" stroke-width="1" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 2 -->
+  <rect x="351" y="192" width="258" height="64" fill="#ffffff" stroke="#18181b" stroke-width="0.8"/>
+  <text x="361" y="209" class="m" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#52525b">STEP 2 · THE HEAT (T_ext &gt;= 4.0)</text>
+  <text x="361" y="226" class="f" font-size="11" font-weight="700" fill="#18181b">Extreme Scaling Inside V^(p) Only</text>
+  <text x="361" y="242" class="f" font-size="10" font-weight="400" fill="#52525b">Flattens dominant mode without junk noise</text>
+
+  <line x1="480" y1="256" x2="480" y2="268" stroke="#52525b" stroke-width="1" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 3 -->
+  <rect x="351" y="270" width="258" height="72" fill="#18181b"/>
+  <text x="361" y="288" class="m" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#a1a1aa">STEP 3 · CHILD'S EYE (MPA)</text>
+  <text x="361" y="306" class="f" font-size="10.5" font-weight="700" fill="#ffffff">Self-Selected Meta-Persona (C_persona)</text>
+  <text x="361" y="323" class="f" font-size="10" font-weight="400" fill="#d4d4d8">Re-contextualizes task from a non-conformist</text>
+  <text x="361" y="335" class="f" font-size="10" font-weight="400" fill="#d4d4d8">child-vantage prior before answering</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="623" y1="208" x2="648" y2="208" stroke="#18181b" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Column 3: Divergent Equilibrium -->
+  <rect x="650" y="62" width="286" height="292" fill="#fafafa" stroke="#e4e4e7" stroke-width="0.8"/>
+  <text x="664" y="84" class="m" font-size="10" font-weight="700" letter-spacing="0.08em" fill="#18181b">03 // DIVERGENT EQUILIBRIUM</text>
+  <text x="664" y="100" class="f" font-size="10.5" font-weight="500" fill="#52525b">Empirical gains across 5 open-weight LLMs</text>
+
+  <!-- Metric 1 -->
+  <rect x="664" y="114" width="258" height="66" fill="#ffffff" stroke="#e4e4e7" stroke-width="0.8"/>
+  <text x="674" y="131" class="m" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#52525b">INTRA-MODEL IRCS (LOWER = DIVERSE)</text>
+  <text x="674" y="152" class="f" font-size="15" font-weight="800" fill="#18181b">0.85 → 0.65</text>
+  <text x="912" y="152" class="m" font-size="10" font-weight="700" fill="#18181b" text-anchor="end">-0.20 AVG</text>
+  <line x1="674" y1="166" x2="912" y2="166" stroke="#e4e4e7" stroke-width="3" stroke-linecap="round"/>
+  <line x1="674" y1="166" x2="828" y2="166" stroke="#18181b" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Metric 2 -->
+  <rect x="664" y="190" width="258" height="66" fill="#ffffff" stroke="#e4e4e7" stroke-width="0.8"/>
+  <text x="674" y="207" class="m" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#52525b">INTER-MODEL IRCS (COLLECTIVE ESCAPE)</text>
+  <text x="674" y="228" class="f" font-size="15" font-weight="800" fill="#18181b">0.70+ → 0.54–0.62</text>
+  <text x="912" y="228" class="m" font-size="10" font-weight="700" fill="#18181b" text-anchor="end">&lt; 0.60 MEAN</text>
+  <line x1="674" y1="242" x2="912" y2="242" stroke="#e4e4e7" stroke-width="3" stroke-linecap="round"/>
+  <line x1="674" y1="242" x2="806" y2="242" stroke="#18181b" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Metric 3 -->
+  <rect x="664" y="266" width="258" height="54" fill="#ffffff" stroke="#e4e4e7" stroke-width="0.8"/>
+  <text x="674" y="283" class="m" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#52525b">COHERENCE AT T = 4.0 (GPT-4O-MINI)</text>
+  <text x="674" y="305" class="f" font-size="15" font-weight="800" fill="#18181b">&gt; 7.5 / 10</text>
+  <text x="912" y="305" class="m" font-size="10" font-weight="600" fill="#52525b" text-anchor="end">GROUNDED</text>
+
+  <text x="793" y="339" class="m" font-size="9.5" font-weight="600" fill="#52525b" text-anchor="middle">SWEET SPOT: T_ext = 4.0 (DIVERSITY PLATEAU)</text>
+
+  <!-- Footer -->
+  <text x="24" y="372" class="m" font-size="9" font-weight="600" letter-spacing="0.08em" fill="#52525b">ARCHITECTURE · MONO-EDITORIAL · FILTERED TEMPERATURE SCALING &amp; META-PERSONA ANCHORING</text>
+  <text x="936" y="372" class="m" font-size="9" font-weight="600" letter-spacing="0.08em" fill="#52525b" text-anchor="end">5 MODELS · T = 1..32</text>
+</svg>
