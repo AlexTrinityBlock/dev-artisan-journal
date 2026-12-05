@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Artificial Analysis Homepage 4-Tier Evaluation Architecture">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .kicker { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; fill: #666666; }
+      .tier-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.08em; fill: #444444; }
+      .box-fill { fill: #f5f5f4; stroke: #111111; stroke-width: 1.1; }
+      .box-white { fill: #ffffff; stroke: #444444; stroke-width: 1; }
+      .box-dark { fill: #111111; stroke: #111111; stroke-width: 1.1; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 700; fill: #111111; }
+      .title-inv { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .sub { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; fill: #555555; }
+      .sub-inv { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; fill: #cccccc; }
+      .badge { fill: #ffffff; stroke: #999999; stroke-width: 0.9; }
+      .badge-txt { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.5px; font-weight: 600; fill: #111111; }
+      .conn { stroke: #999999; stroke-width: 1; fill: none; }
+      .arrow { fill: #444444; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="400" />
+  <rect x="8" y="8" width="944" height="384" fill="none" stroke="#deddd6" stroke-width="1" />
+
+  <!-- Header -->
+  <text class="kicker" x="24" y="28">ARTIFICIAL ANALYSIS // HOMEPAGE EVALUATION ARCHITECTURE</text>
+  <text class="kicker" x="936" y="28" text-anchor="end">4 TIERS · 7 CORE INDEXES · 47 EVALUATIONS · 776 MODELS</text>
+  <line x1="24" y1="36" x2="936" y2="36" stroke="#deddd6" stroke-width="1" />
+
+  <!-- TIER 1: Hero Triad (y=46..96) -->
+  <text class="tier-tag" x="24" y="54">TIER 1 · HERO SUMMARY TRIAD (EFFORT: HIGHEST)</text>
+  <g transform="translate(24, 62)">
+    <rect class="box-fill" x="0" y="0" width="292" height="44" rx="2" />
+    <text class="title" x="146" y="19" text-anchor="middle">Intelligence</text>
+    <text class="sub" x="146" y="34" text-anchor="middle">Composite Index · Higher is better</text>
+
+    <rect class="box-fill" x="310" y="0" width="292" height="44" rx="2" />
+    <text class="title" x="456" y="19" text-anchor="middle">Time per Task</text>
+    <text class="sub" x="456" y="34" text-anchor="middle">Inference Minutes · Lower is better</text>
+
+    <rect class="box-fill" x="620" y="0" width="292" height="44" rx="2" />
+    <text class="title" x="766" y="19" text-anchor="middle">Cost per Task</text>
+    <text class="sub" x="766" y="34" text-anchor="middle">Weighted USD · Lower is better</text>
+  </g>
+
+  <!-- Connectors Tier 1 -> Tier 2 -->
+  <line class="conn" x1="170" y1="106" x2="170" y2="118" />
+  <line class="conn" x1="480" y1="106" x2="480" y2="118" />
+  <line class="conn" x1="790" y1="106" x2="790" y2="118" />
+  <line class="conn" x1="110" y1="118" x2="850" y2="118" />
+  <line class="conn" x1="110" y1="118" x2="110" y2="132" />
+  <line class="conn" x1="295" y1="118" x2="295" y2="132" />
+  <line class="conn" x1="480" y1="118" x2="480" y2="132" />
+  <line class="conn" x1="665" y1="118" x2="665" y2="132" />
+  <line class="conn" x1="850" y1="118" x2="850" y2="132" />
+
+  <!-- TIER 2: 5 Core Composite Indexes (y=134..194) -->
+  <rect x="20" y="119" width="212" height="13" fill="#ffffff" />
+  <text class="tier-tag" x="24" y="129">TIER 2 · CORE COMPOSITE INDEXES</text>
+  <g transform="translate(24, 134)">
+    <rect class="box-white" x="0" y="0" width="172" height="60" rx="2" />
+    <text class="title" x="86" y="22" text-anchor="middle">Intelligence v5.0.2</text>
+    <rect class="badge" x="42" y="32" width="88" height="18" rx="2" />
+    <text class="badge-txt" x="86" y="44" text-anchor="middle">9 Evals</text>
+
+    <rect class="box-white" x="185" y="0" width="172" height="60" rx="2" />
+    <text class="title" x="271" y="22" text-anchor="middle">Coding Agent v2.1</text>
+    <rect class="badge" x="227" y="32" width="88" height="18" rx="2" />
+    <text class="badge-txt" x="271" y="44" text-anchor="middle">3 Evals</text>
+
+    <rect class="box-white" x="370" y="0" width="172" height="60" rx="2" />
+    <text class="title" x="456" y="22" text-anchor="middle">Safety Index</text>
+    <rect class="badge" x="412" y="32" width="88" height="18" rx="2" />
+    <text class="badge-txt" x="456" y="44" text-anchor="middle">5 Evals</text>
+
+    <rect class="box-white" x="555" y="0" width="172" height="60" rx="2" />
+    <text class="title" x="641" y="22" text-anchor="middle">Cyber Index v1</text>
+    <rect class="badge" x="597" y="32" width="88" height="18" rx="2" />
+    <text class="badge-txt" x="641" y="44" text-anchor="middle">3 Evals</text>
+
+    <rect class="box-white" x="740" y="0" width="172" height="60" rx="2" />
+    <text class="title" x="826" y="22" text-anchor="middle">Decision Index</text>
+    <rect class="badge" x="774" y="32" width="104" height="18" rx="2" />
+    <text class="badge-txt" x="826" y="44" text-anchor="middle">Acc - Brier</text>
+  </g>
+
+  <!-- Connectors Tier 2 -> Tier 3 -->
+  <line class="conn" x1="247" y1="194" x2="247" y2="218" />
+  <line class="conn" x1="712" y1="194" x2="712" y2="218" />
+
+  <!-- TIER 3: Domain & Longitudinal (y=218..282) -->
+  <text class="tier-tag" x="24" y="213">TIER 3 · DOMAIN &amp; LONGITUDINAL</text>
+  <g transform="translate(24, 220)">
+    <rect class="box-fill" x="0" y="0" width="447" height="58" rx="2" />
+    <text class="title" x="223.5" y="22" text-anchor="middle">Capability Indexes [6 Verticals]</text>
+    <text class="sub" x="223.5" y="40" text-anchor="middle">Finance · Strategy · Legal · Healthcare · Engineering · Economics</text>
+
+    <rect class="box-fill" x="465" y="0" width="447" height="58" rx="2" />
+    <text class="title" x="688.5" y="22" text-anchor="middle">Progress Index v1 [IRT]</text>
+    <text class="sub" x="688.5" y="40" text-anchor="middle">Item Response Theory Longitudinal Capability Trajectory</text>
+  </g>
+
+  <!-- Connectors Tier 3 -> Tier 4 -->
+  <line class="conn" x1="247" y1="278" x2="247" y2="304" />
+  <line class="conn" x1="712" y1="278" x2="712" y2="304" />
+  <polygon class="arrow" points="247,306 243,299 251,299" />
+  <polygon class="arrow" points="712,306 708,299 716,299" />
+
+  <!-- TIER 4: Granular Evaluation Grid (y=306..378) -->
+  <text class="tier-tag" x="24" y="299">TIER 4 · GRANULAR EVALUATION GRID</text>
+  <g transform="translate(24, 306)">
+    <rect class="box-dark" x="0" y="0" width="912" height="72" rx="2" />
+    <text class="title-inv" x="456" y="24" text-anchor="middle">47 Independent Evaluations across 776 Models</text>
+    <text class="sub-inv" x="456" y="43" text-anchor="middle">AA-Briefcase v1.1 · Terminal-Bench 4.1 · FrontierCode-AA 2.0 · FORTRESS-AA</text>
+    <text class="sub-inv" x="456" y="59" text-anchor="middle">CyberGym-E2E-AA · AA-Paperclip · GDPval-AA v2.1 · AutomationBench-AA · HLE-Diamond</text>
+  </g>
+</svg>
