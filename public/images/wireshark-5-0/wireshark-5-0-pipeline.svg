@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+  <defs>
+    <marker id="ws50-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="400" fill="#fafafa"/>
+  <rect x="0.5" y="0.5" width="959" height="399" fill="none" stroke="#e5e5e5" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="24" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.4" fill="#111111">WIRESHARK 5.0 // CAPTURE-TO-DISSECTION PIPELINE</text>
+  <text x="936" y="26" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#666666">FIG. 01 · ARCHITECTURE</text>
+  <line x1="24" y1="38" x2="936" y2="38" stroke="#cccccc" stroke-width="1"/>
+
+  <!-- Column Stage Labels -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="1" fill="#666666" text-anchor="middle">
+    <text x="106" y="58">01. SOURCES</text>
+    <text x="292" y="58">02. CAPTURE</text>
+    <text x="478" y="58">03. STORAGE</text>
+    <text x="668" y="58">04. DISSECTORS</text>
+    <text x="856" y="58">05. ANALYSIS &amp; UI</text>
+  </g>
+
+  <!-- Column 1: OS Socket Tables + Network Interface / extcap -->
+  <rect x="24" y="72" width="164" height="118" fill="#ffffff" stroke="#111111" stroke-width="1.25"/>
+  <rect x="24" y="72" width="164" height="24" fill="#111111"/>
+  <text x="106" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#fafafa">OS SOCKET TABLES</text>
+  <text x="106" y="116" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#111111">wsutil/process_lookup.h</text>
+  <line x1="36" y1="128" x2="176" y2="128" stroke="#e5e5e5" stroke-width="1"/>
+  <text x="106" y="147" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#444444">Windows · Linux · macOS</text>
+  <text x="106" y="166" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#444444">PID · Name · PPID · User</text>
+
+  <rect x="24" y="218" width="164" height="118" fill="#ffffff" stroke="#111111" stroke-width="1.25"/>
+  <rect x="24" y="218" width="164" height="24" fill="#f0f0f0" stroke="#111111" stroke-width="1"/>
+  <text x="106" y="234" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#111111">NETWORK / EXTCAP</text>
+  <text x="106" y="262" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#111111">NIC · Npcap 1.89</text>
+  <line x1="36" y1="274" x2="176" y2="274" stroke="#e5e5e5" stroke-width="1"/>
+  <text x="106" y="293" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#444444">etwdump (LDAP/SMB/HCI)</text>
+  <text x="106" y="312" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#444444">libexec + graceful "Q"</text>
+
+  <!-- Arrows Col 1 -> Col 2 -->
+  <path d="M 188 131 L 201 131 L 201 190 L 211 190" fill="none" stroke="#111111" stroke-width="1.25" marker-end="url(#ws50-arrow)"/>
+  <path d="M 188 277 L 201 277 L 201 220 L 211 220" fill="none" stroke="#111111" stroke-width="1.25" marker-end="url(#ws50-arrow)"/>
+
+  <!-- Column 2: dumpcap -->
+  <rect x="214" y="114" width="156" height="182" fill="#ffffff" stroke="#111111" stroke-width="1.25"/>
+  <rect x="214" y="114" width="156" height="26" fill="#111111"/>
+  <text x="292" y="131" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#fafafa">dumpcap</text>
+  <text x="292" y="160" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#111111">--process-info</text>
+  <rect x="230" y="172" width="124" height="24" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+  <text x="292" y="188" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#111111">basic | full</text>
+  <line x1="226" y1="210" x2="358" y2="210" stroke="#e5e5e5" stroke-width="1"/>
+  <text x="292" y="230" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#444444">basic: PID, name, start</text>
+  <text x="292" y="248" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#444444">full: exe, cmdline, PPID</text>
+  <text x="292" y="266" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#444444">UID/user &amp; exe UUID</text>
+  <text x="292" y="284" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#666666">tshark · GUI Capture</text>
+
+  <!-- Arrow Col 2 -> Col 3 -->
+  <line x1="370" y1="205" x2="393" y2="205" stroke="#111111" stroke-width="1.25" marker-end="url(#ws50-arrow)"/>
+
+  <!-- Column 3: pcapng Container -->
+  <rect x="396" y="88" width="164" height="234" fill="#ffffff" stroke="#111111" stroke-width="1.25"/>
+  <rect x="396" y="88" width="164" height="26" fill="#111111"/>
+  <text x="478" y="105" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#fafafa">pcapng CONTAINER</text>
+
+  <rect x="408" y="126" width="140" height="54" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+  <text x="478" y="144" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700" fill="#111111">epb_processid_threadid</text>
+  <text x="478" y="160" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#444444">+ Custom PIB (PEN 32622)</text>
+  <text x="478" y="173" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" fill="#666666">Preserved on rewrite</text>
+
+  <rect x="408" y="190" width="140" height="56" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+  <text x="478" y="209" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#111111">--compress zstd</text>
+  <text x="478" y="225" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#444444">4 MiB seekable frames</text>
+  <text x="478" y="239" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" fill="#666666">Fast random reopen</text>
+
+  <rect x="408" y="256" width="140" height="52" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+  <text x="478" y="275" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#111111">editcap Sanitize</text>
+  <text x="478" y="292" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#444444">--discard-process-info</text>
+
+  <!-- Arrow Col 3 -> Col 4 -->
+  <line x1="560" y1="205" x2="583" y2="205" stroke="#111111" stroke-width="1.25" marker-end="url(#ws50-arrow)"/>
+
+  <!-- Column 4: Dissection Engine -->
+  <rect x="586" y="72" width="164" height="264" fill="#ffffff" stroke="#111111" stroke-width="1.25"/>
+  <rect x="586" y="72" width="164" height="26" fill="#111111"/>
+  <text x="668" y="89" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#fafafa">DISSECTION ENGINE</text>
+
+  <rect x="598" y="110" width="140" height="62" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+  <text x="668" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#111111">HTTP/3 Overhaul</text>
+  <text x="668" y="146" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#444444">Reassembly &amp; Follow</text>
+  <text x="668" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#444444">gzip · brotli · zstd</text>
+
+  <rect x="598" y="184" width="140" height="62" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+  <text x="668" y="203" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#111111">UET / NATS / RoQ</text>
+  <text x="668" y="220" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#444444">35+ new dissectors</text>
+  <text x="668" y="236" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#444444">moq-lite · MySQLX · GUE</text>
+
+  <rect x="598" y="258" width="140" height="62" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+  <text x="668" y="277" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#111111">Lua Debugger</text>
+  <text x="668" y="294" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#444444">Breakpoints &amp; Step</text>
+  <text x="668" y="310" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#444444">Vars · Eval · Stack</text>
+
+  <!-- Arrow Col 4 -> Col 5 -->
+  <line x1="750" y1="205" x2="773" y2="205" stroke="#111111" stroke-width="1.25" marker-end="url(#ws50-arrow)"/>
+
+  <!-- Column 5: Analysis & UI -->
+  <rect x="776" y="72" width="160" height="264" fill="#ffffff" stroke="#111111" stroke-width="1.25"/>
+  <rect x="776" y="72" width="160" height="26" fill="#111111"/>
+  <text x="856" y="89" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#fafafa">ANALYSIS &amp; UI</text>
+
+  <rect x="788" y="110" width="136" height="62" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+  <text x="856" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#111111">Hierarchical Profiles</text>
+  <text x="856" y="146" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#444444">Nested inheritance</text>
+  <text x="856" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#444444">Processes · PID cols</text>
+
+  <rect x="788" y="184" width="136" height="62" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+  <text x="856" y="203" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#111111">Distribution Stats</text>
+  <text x="856" y="220" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" fill="#444444">Normalized Entropy</text>
+  <text x="856" y="236" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" fill="#444444">tshark -z · --json-compact</text>
+
+  <rect x="788" y="258" width="136" height="62" fill="#fafafa" stroke="#cccccc" stroke-width="1"/>
+  <text x="856" y="277" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#111111">.jsonc Theme Designer</text>
+  <text x="856" y="294" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" fill="#444444">Catppuccin · Tokyo Night</text>
+  <text x="856" y="310" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" fill="#444444">Solarized · High Contrast</text>
+
+  <!-- Footer -->
+  <line x1="24" y1="358" x2="936" y2="358" stroke="#e5e5e5" stroke-width="1"/>
+  <text x="24" y="378" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#666666">SOURCE: WIRESHARK 5.0.0 RELEASE NOTES &amp; USER'S GUIDE (DEC 2, 2026)</text>
+  <text x="936" y="378" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#666666">libwsutil · libwiretap · Qt 6.12</text>
+</svg>
