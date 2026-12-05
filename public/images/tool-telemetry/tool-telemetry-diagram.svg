@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#141413" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#6E6C65" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="400" fill="#F7F6F1" />
+
+  <!-- Subtle top & bottom editorial hairlines -->
+  <line x1="24" y1="20" x2="936" y2="20" stroke="#D5D2C8" stroke-width="1" />
+  <line x1="24" y1="380" x2="936" y2="380" stroke="#D5D2C8" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="28" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.5" fill="#6E6C65">FIG 01 // DIAGNOSTIC SIGNAL &amp; TELEMETRY PRUNING LOOP</text>
+  <text x="932" y="42" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#6E6C65">AI AGENT OBSERVABILITY</text>
+
+  <!-- Left Column: 5 Root Causes -->
+  <text x="28" y="70" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="0.6" fill="#141413">FIVE ROOT CAUSES OF FAILURE</text>
+
+  <!-- Cause 1 -->
+  <rect x="28" y="84" width="268" height="46" rx="4" fill="#FFFFFF" stroke="#141413" stroke-width="1.2" />
+  <text x="40" y="103" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#6E6C65">01 // MODEL CAPABILITY</text>
+  <text x="40" y="120" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#141413">Weak reasoning &amp; arg synthesis</text>
+
+  <!-- Cause 2 -->
+  <rect x="28" y="140" width="268" height="46" rx="4" fill="#FFFFFF" stroke="#141413" stroke-width="1.2" />
+  <text x="40" y="159" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#6E6C65">02 // CONTEXT TOO LONG</text>
+  <text x="40" y="176" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#141413">Attention diluted by stale history</text>
+
+  <!-- Cause 3 -->
+  <rect x="28" y="196" width="268" height="46" rx="4" fill="#FFFFFF" stroke="#141413" stroke-width="1.2" />
+  <text x="40" y="215" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#6E6C65">03 // TOO MANY TOOLS</text>
+  <text x="40" y="232" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#141413">Bloated registry &amp; selection noise</text>
+
+  <!-- Cause 4 -->
+  <rect x="28" y="252" width="268" height="46" rx="4" fill="#FFFFFF" stroke="#141413" stroke-width="1.2" />
+  <text x="40" y="271" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#6E6C65">04 // TOOLS TOO COMPLEX</text>
+  <text x="40" y="288" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#141413">Deeply nested JSON &amp; flag overload</text>
+
+  <!-- Cause 5 -->
+  <rect x="28" y="308" width="268" height="46" rx="4" fill="#FFFFFF" stroke="#141413" stroke-width="1.2" />
+  <text x="40" y="327" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#6E6C65">05 // UNINTUITIVE TOOLS</text>
+  <text x="40" y="344" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#141413">Mismatch with model expectations</text>
+
+  <!-- Converging Connector Lines from 5 Causes to Diagnostic Signal -->
+  <path d="M 296 107 L 318 107 L 318 219 L 336 219" fill="none" stroke="#6E6C65" stroke-width="1.2" />
+  <path d="M 296 163 L 318 163" fill="none" stroke="#6E6C65" stroke-width="1.2" />
+  <path d="M 296 219 L 336 219" fill="none" stroke="#141413" stroke-width="1.5" marker-end="url(#arrow)" />
+  <path d="M 296 275 L 318 275 L 318 219" fill="none" stroke="#6E6C65" stroke-width="1.2" />
+  <path d="M 296 331 L 318 331 L 318 219" fill="none" stroke="#6E6C65" stroke-width="1.2" />
+
+  <!-- Center Diagnostic Signal Node -->
+  <rect x="342" y="164" width="166" height="110" rx="6" fill="#141413" stroke="#141413" stroke-width="1.5" />
+  <text x="425" y="188" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="1" fill="#A8A59E">DIAGNOSTIC SIGNAL</text>
+  <text x="425" y="212" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#F7F6F1">High Tool-Call</text>
+  <text x="425" y="232" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#F7F6F1">Failure Rate</text>
+  <line x1="364" y1="244" x2="486" y2="244" stroke="#3D3C38" stroke-width="1" />
+  <text x="425" y="261" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#D5D2C8">Symptom, Not Mystery</text>
+
+  <!-- Arrow from Diagnostic Signal to Loop -->
+  <line x1="508" y1="219" x2="546" y2="219" stroke="#141413" stroke-width="1.6" marker-end="url(#arrow)" />
+
+  <!-- Right Panel: Telemetry & Pruning Loop -->
+  <rect x="552" y="64" width="380" height="298" rx="6" fill="#EFECE4" stroke="#C8C4B8" stroke-width="1.2" />
+  <text x="570" y="86" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="0.6" fill="#141413">TELEMETRY &amp; PRUNING LOOP</text>
+
+  <!-- Step 1: Collect Stats -->
+  <rect x="570" y="102" width="160" height="92" rx="4" fill="#FFFFFF" stroke="#141413" stroke-width="1.2" />
+  <text x="582" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#6E6C65">STEP 01</text>
+  <text x="582" y="140" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#141413">Collect Stats</text>
+  <text x="582" y="158" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" fill="#52504A">Log call volume, error</text>
+  <text x="582" y="173" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" fill="#52504A">rate &amp; token overhead</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="730" y1="148" x2="752" y2="148" stroke="#141413" stroke-width="1.4" marker-end="url(#arrow)" />
+
+  <!-- Step 2: Spot Failure Spikes -->
+  <rect x="758" y="102" width="156" height="92" rx="4" fill="#FFFFFF" stroke="#141413" stroke-width="1.2" />
+  <text x="770" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#6E6C65">STEP 02</text>
+  <text x="770" y="140" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#141413">Spot Spikes</text>
+  <text x="770" y="158" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" fill="#52504A">Rank practical vs.</text>
+  <text x="770" y="173" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" fill="#52504A">chronically failing</text>
+
+  <!-- Arrow 2 -> 3 (down) -->
+  <line x1="836" y1="194" x2="836" y2="222" stroke="#141413" stroke-width="1.4" marker-end="url(#arrow)" />
+
+  <!-- Step 3: Prune / Simplify -->
+  <rect x="758" y="228" width="156" height="92" rx="4" fill="#141413" stroke="#141413" stroke-width="1.2" />
+  <text x="770" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#A8A59E">STEP 03</text>
+  <text x="770" y="266" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#F7F6F1">Prune / Simplify</text>
+  <text x="770" y="284" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" fill="#D5D2C8">Cut non-essential tools</text>
+  <text x="770" y="299" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" fill="#D5D2C8">&amp; flatten JSON schemas</text>
+
+  <!-- Arrow 3 -> 4 (left) -->
+  <line x1="758" y1="274" x2="736" y2="274" stroke="#141413" stroke-width="1.4" marker-end="url(#arrow)" />
+
+  <!-- Step 4: Measure Recovery -->
+  <rect x="570" y="228" width="160" height="92" rx="4" fill="#FFFFFF" stroke="#141413" stroke-width="1.2" />
+  <text x="582" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#6E6C65">STEP 04</text>
+  <text x="582" y="266" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#141413">Measure Recovery</text>
+  <text x="582" y="284" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" fill="#52504A">Verify lower failure rate</text>
+  <text x="582" y="299" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" fill="#52504A">&amp; higher core utility</text>
+
+  <!-- Arrow 4 -> 1 (up) -->
+  <line x1="650" y1="228" x2="650" y2="200" stroke="#141413" stroke-width="1.4" marker-end="url(#arrow)" />
+
+  <!-- Footer Note inside Loop -->
+  <text x="742" y="346" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#52504A">OUTCOME: KEEP PRACTICAL CORE TOOLS · REMOVE DEAD WEIGHT</text>
+</svg>
