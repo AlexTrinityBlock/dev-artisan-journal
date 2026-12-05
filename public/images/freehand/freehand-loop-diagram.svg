@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Freehand core runtime loop diagram">
+  <title>Freehand Core Runtime Loop: A1 Strategy, A2 Execution, A3 Memory</title>
+  <defs>
+    <marker id="fh-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="fh-arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="400" fill="#FAFAFA"/>
+  <rect x="8" y="8" width="944" height="384" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Left / Top: Runtime Prompt -->
+  <rect x="24" y="28" width="176" height="106" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.1"/>
+  <text x="36" y="50" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#6A6963">A1 · STATIC PREFIX</text>
+  <text x="36" y="72" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="bold" fill="#1C1C1A">~200-word</text>
+  <text x="36" y="89" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="bold" fill="#1C1C1A">Runtime Prompt</text>
+  <text x="36" y="109" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4A4944">~0.35K tokens</text>
+  <text x="36" y="123" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#6A6963">zero behavioral rules</text>
+
+  <!-- Arrow: Prompt -> Model -->
+  <line x1="200" y1="68" x2="253" y2="68" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#fh-arrow)"/>
+
+  <!-- Center Top-Left: Model -->
+  <rect x="260" y="28" width="166" height="94" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="343" y="52" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#B8B6AE">REASON &amp; DECIDE</text>
+  <text x="343" y="78" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" fill="#FAFAFA">Model</text>
+  <text x="343" y="100" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#D4D2CA">Plans · Edits · Terminates</text>
+
+  <!-- Arrow: Model -> bash -->
+  <line x1="426" y1="75" x2="483" y2="75" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#fh-arrow)"/>
+  <text x="455" y="66" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#6A6963">call</text>
+
+  <!-- Center Top-Right: bash(command, timeout_s) -->
+  <rect x="490" y="28" width="206" height="94" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="504" y="50" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#6A6963">A2 · SINGLE PRIMITIVE</text>
+  <text x="504" y="74" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold" fill="#1C1C1A">bash(command, timeout_s)</text>
+  <text x="504" y="95" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4A4944">timeout_s: 1..86,400s</text>
+  <text x="504" y="110" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#6A6963">bash -lc · stdout/stderr + exit</text>
+
+  <!-- Arrows down from bash -> Host/Container & transcript.json -->
+  <path d="M 545 122 L 545 148 L 358 148 L 358 175" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#fh-arrow)"/>
+  <path d="M 615 122 L 615 175" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#fh-arrow)"/>
+
+  <!-- Center Mid-Left: Host / Container -->
+  <rect x="260" y="182" width="196" height="90" fill="#FFFFFF" stroke="#8F8E88" stroke-width="1.1"/>
+  <text x="274" y="204" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#6A6963">SAFETY BOUNDARY</text>
+  <text x="274" y="226" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#1C1C1A">Host / Container</text>
+  <text x="274" y="246" font-family="DejaVu Sans Mono, monospace" font-size="9.8" fill="#4A4944">OS permissions &amp; isolation</text>
+  <text x="274" y="261" font-family="DejaVu Sans Mono, monospace" font-size="9.8" fill="#6A6963">Total token / time budget</text>
+
+  <!-- Center Mid-Right: transcript.json -->
+  <rect x="480" y="182" width="216" height="90" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="494" y="204" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#6A6963">A3 · EDITABLE NATIVE MEMORY</text>
+  <text x="494" y="226" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="bold" fill="#1C1C1A">transcript.json</text>
+  <text x="494" y="246" font-family="DejaVu Sans Mono, monospace" font-size="9.8" fill="#4A4944">Prune logs · Summarize subtasks</text>
+  <text x="494" y="261" font-family="DejaVu Sans Mono, monospace" font-size="9.8" fill="#4A4944">Inject native input_image</text>
+
+  <!-- Arrows down into Per-Turn Meter -->
+  <line x1="358" y1="272" x2="358" y2="303" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#fh-arrow)"/>
+  <line x1="588" y1="272" x2="588" y2="303" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#fh-arrow)"/>
+
+  <!-- Center Bottom: Per-Turn Meter -->
+  <rect x="260" y="310" width="436" height="64" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="276" y="331" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#6A6963">PER-TURN METER (STATUS FOOTER APPENDED TO OBSERVATION)</text>
+  <text x="276" y="355" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#1C1C1A">[harness] turn t | context c tokens | $d | m min</text>
+
+  <!-- Return Loop Arrow: Meter -> Model -->
+  <path d="M 260 342 L 224 342 L 224 98 L 253 98" fill="none" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#fh-arrow)"/>
+  <text x="215" y="228" text-anchor="middle" transform="rotate(-90 215 228)" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="bold" fill="#4A4944">NEXT TURN OBSERVATION + ADOPTED MEMORY</text>
+
+  <!-- Connector to Right Callout -->
+  <line x1="696" y1="200" x2="722" y2="200" stroke="#8F8E88" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- Right Callout: Returned to the Model -->
+  <rect x="724" y="28" width="212" height="346" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="724" y="28" width="212" height="36" fill="#1C1C1A"/>
+  <text x="830" y="50" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="bold" fill="#FAFAFA">RETURNED TO THE MODEL</text>
+
+  <!-- A1 -->
+  <rect x="738" y="80" width="184" height="82" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="750" y="100" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="bold" fill="#1C1C1A">A1 · Strategy</text>
+  <text x="750" y="118" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">No preset workflow or</text>
+  <text x="750" y="133" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">reminders; model plans</text>
+  <text x="750" y="148" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">from live task evidence.</text>
+
+  <!-- A2 -->
+  <rect x="738" y="176" width="184" height="82" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="750" y="196" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="bold" fill="#1C1C1A">A2 · Execution</text>
+  <text x="750" y="214" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">Single bash primitive;</text>
+  <text x="750" y="229" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">model writes scripts &amp;</text>
+  <text x="750" y="244" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">sets timeout_s directly.</text>
+
+  <!-- A3 -->
+  <rect x="738" y="272" width="184" height="86" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="750" y="292" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="bold" fill="#1C1C1A">A3 · Memory</text>
+  <text x="750" y="310" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">Model edits transcript</text>
+  <text x="750" y="325" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">on disk; auto-compaction</text>
+  <text x="750" y="340" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">is off by default.</text>
+</svg>
