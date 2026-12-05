@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+  <defs>
+    <marker id="pb-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#1C1C1A"/>
+    </marker>
+    <style>
+      .sans { font-family: 'Inter', 'DejaVu Sans', system-ui, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas ground -->
+  <rect width="960" height="400" fill="#F0EFEB"/>
+  <rect x="10" y="10" width="940" height="380" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="24" y="32" class="sans" font-size="13" font-weight="700" letter-spacing="-0.2" fill="#1C1C1A">PROTOBUF BINARY WIRE ANATOMY</text>
+  <text x="936" y="32" text-anchor="end" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#6A6963">TAG = (FIELD_NUMBER &lt;&lt; 3) | WIRE_TYPE · BASE-128 VARINT</text>
+  <line x1="24" y1="40" x2="936" y2="40" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- ═══ TOP TIER: .proto Field -> Tag Encoding Formula ═══ -->
+  <!-- Left box: .proto schema -->
+  <rect x="24" y="50" width="320" height="98" fill="#FAFAFA" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="36" y="67" class="mono" font-size="9" font-weight="700" letter-spacing="0.9" fill="#6A6963">01 // .PROTO SCHEMA (EDITION 2024)</text>
+  <line x1="36" y1="73" x2="332" y2="73" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="36" y="91" class="mono" font-size="10.5" fill="#1C1C1A"><tspan font-weight="700">string</tspan> name = 1;   <tspan fill="#6A6963">→ (1&lt;&lt;3)|2 = </tspan><tspan font-weight="700">0x0A</tspan></text>
+  <text x="36" y="111" class="mono" font-size="10.5" fill="#1C1C1A"><tspan font-weight="700">int32</tspan>  id   = 2;   <tspan fill="#6A6963">→ (2&lt;&lt;3)|0 = </tspan><tspan font-weight="700">0x10</tspan></text>
+  <text x="36" y="131" class="mono" font-size="10.5" fill="#1C1C1A"><tspan font-weight="700">sint32</tspan> delta = 4;  <tspan fill="#6A6963">→ (4&lt;&lt;3)|0 = </tspan><tspan font-weight="700">0x20</tspan></text>
+
+  <!-- Connector arrow -->
+  <line x1="344" y1="99" x2="380" y2="99" stroke="#1C1C1A" stroke-width="1" marker-end="url(#pb-arrow)"/>
+
+  <!-- Right box: Tag Encoding Formula -->
+  <rect x="384" y="50" width="552" height="98" fill="#FAFAFA" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="396" y="67" class="mono" font-size="9" font-weight="700" letter-spacing="0.9" fill="#6A6963">02 // TAG BIT LAYOUT: (FIELD_NUMBER &lt;&lt; 3) | WIRE_TYPE</text>
+  <text x="924" y="67" text-anchor="end" class="mono" font-size="9" font-weight="700" fill="#1C1C1A">EXAMPLE: id = 2 → 0x10</text>
+  <line x1="396" y1="73" x2="924" y2="73" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <!-- 8-bit cells for 0x10 = 0 0010 000 -->
+  <!-- Bit 7: MSB -->
+  <rect x="396" y="82" width="66" height="32" fill="#E4E3DC" stroke="#8F8E88" stroke-width="0.7"/>
+  <text x="429" y="102" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1C1C1A">0</text>
+  <text x="429" y="128" text-anchor="middle" class="mono" font-size="8.5" font-weight="600" fill="#4A4944">BIT 7: MSB</text>
+  <text x="429" y="140" text-anchor="middle" class="mono" font-size="8" fill="#6A6963">0 = last byte</text>
+
+  <!-- Bits 6..3: field_number -->
+  <rect x="468" y="82" width="244" height="32" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.7"/>
+  <text x="590" y="102" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#F0EFEB">0  0  1  0   (field = 2)</text>
+  <text x="590" y="128" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#1C1C1A">BITS 6..3: FIELD NUMBER (tag &gt;&gt; 3)</text>
+  <text x="590" y="140" text-anchor="middle" class="mono" font-size="8" fill="#6A6963">1..15 = 1-byte tag · 16..2047 = 2-byte tag</text>
+
+  <!-- Bits 2..0: wire_type -->
+  <rect x="718" y="82" width="206" height="32" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="821" y="102" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1C1C1A">0  0  0   (type = 0)</text>
+  <text x="821" y="128" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#1C1C1A">BITS 2..0: WIRE TYPE (tag &amp; 0x07)</text>
+  <text x="821" y="140" text-anchor="middle" class="mono" font-size="8" fill="#6A6963">3-bit mask selects parser framing</text>
+
+  <!-- ═══ MIDDLE TIER: Wire Type Dispatch ═══ -->
+  <text x="24" y="170" class="mono" font-size="9" font-weight="700" letter-spacing="0.9" fill="#6A6963">03 // WIRE TYPE DISPATCH (3-BIT FRAMING TABLE — ENABLES SKIPPING UNKNOWN FIELDS)</text>
+
+  <!-- Card 0: VARINT -->
+  <rect x="24" y="178" width="176" height="72" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.8"/>
+  <text x="34" y="196" class="mono" font-size="10.5" font-weight="700" fill="#F0EFEB">0 · VARINT</text>
+  <text x="34" y="214" class="mono" font-size="9" fill="#DCDAD2">int32, int64, uint32,</text>
+  <text x="34" y="227" class="mono" font-size="9" fill="#DCDAD2">sint32, bool, enum</text>
+  <text x="34" y="242" class="mono" font-size="8.5" font-weight="700" fill="#B3B0A4">1–10 B · MSB cont. bit</text>
+
+  <!-- Card 1: I64 -->
+  <rect x="208" y="178" width="176" height="72" fill="#FAFAFA" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="218" y="196" class="mono" font-size="10.5" font-weight="700" fill="#1C1C1A">1 · I64</text>
+  <text x="218" y="214" class="mono" font-size="9" fill="#4A4944">fixed64, sfixed64,</text>
+  <text x="218" y="227" class="mono" font-size="9" fill="#4A4944">double</text>
+  <text x="218" y="242" class="mono" font-size="8.5" font-weight="700" fill="#6A6963">Fixed 8 B · Little-Endian</text>
+
+  <!-- Card 2: LEN -->
+  <rect x="392" y="178" width="176" height="72" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.8"/>
+  <text x="402" y="196" class="mono" font-size="10.5" font-weight="700" fill="#F0EFEB">2 · LEN</text>
+  <text x="402" y="214" class="mono" font-size="9" fill="#DCDAD2">string, bytes, submsg,</text>
+  <text x="402" y="227" class="mono" font-size="9" fill="#DCDAD2">packed repeated</text>
+  <text x="402" y="242" class="mono" font-size="8.5" font-weight="700" fill="#B3B0A4">Varint len + N bytes</text>
+
+  <!-- Card 3/4: GROUP -->
+  <rect x="576" y="178" width="176" height="72" fill="#E4E3DC" stroke="#C6C5BF" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <text x="586" y="196" class="mono" font-size="10.5" font-weight="700" fill="#6A6963">3/4 · GROUP</text>
+  <text x="586" y="214" class="mono" font-size="9" fill="#6A6963">SGROUP (3) / EGROUP (4)</text>
+  <text x="586" y="227" class="mono" font-size="9" fill="#6A6963">Legacy proto2 delimiting</text>
+  <text x="586" y="242" class="mono" font-size="8.5" font-weight="700" fill="#8F8E88">DEPRECATED</text>
+
+  <!-- Card 5: I32 -->
+  <rect x="760" y="178" width="176" height="72" fill="#FAFAFA" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="770" y="196" class="mono" font-size="10.5" font-weight="700" fill="#1C1C1A">5 · I32</text>
+  <text x="770" y="214" class="mono" font-size="9" fill="#4A4944">fixed32, sfixed32,</text>
+  <text x="770" y="227" class="mono" font-size="9" fill="#4A4944">float</text>
+  <text x="770" y="242" class="mono" font-size="8.5" font-weight="700" fill="#6A6963">Fixed 4 B · Little-Endian</text>
+
+  <!-- ═══ BOTTOM TIER: Concrete Base-128 Varint & TLV Byte Trace ═══ -->
+  <text x="24" y="272" class="mono" font-size="9" font-weight="700" letter-spacing="0.9" fill="#6A6963">04 // CONCRETE WIRE BYTE TRACES (VARINT + LENGTH-DELIMITED TLV)</text>
+
+  <!-- Left Trace: id = 150 -->
+  <rect x="24" y="280" width="430" height="98" fill="#FAFAFA" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="36" y="297" class="mono" font-size="9.5" font-weight="700" fill="#1C1C1A">VARINT TRACE: int32 id = 150 → 3 BYTES</text>
+  <line x1="36" y1="303" x2="442" y2="303" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <!-- Byte 0: 0x10 -->
+  <rect x="36" y="311" width="106" height="36" fill="#1C1C1A"/>
+  <text x="89" y="328" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#F0EFEB">0x10</text>
+  <text x="89" y="341" text-anchor="middle" class="mono" font-size="8" fill="#DCDAD2">Tag (2:VARINT)</text>
+
+  <!-- Byte 1: 0x96 -->
+  <rect x="150" y="311" width="142" height="36" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.8"/>
+  <text x="221" y="328" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1C1C1A">0x96 (1 0010110)</text>
+  <text x="221" y="341" text-anchor="middle" class="mono" font-size="8" fill="#4A4944">MSB=1 (more) · low 7b</text>
+
+  <!-- Byte 2: 0x01 -->
+  <rect x="300" y="311" width="142" height="36" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.8"/>
+  <text x="371" y="328" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1C1C1A">0x01 (0 0000001)</text>
+  <text x="371" y="341" text-anchor="middle" class="mono" font-size="8" fill="#4A4944">MSB=0 (stop) · high 7b</text>
+
+  <text x="36" y="366" class="mono" font-size="9" fill="#4A4944">Reverse 7-bit groups: <tspan font-weight="700" fill="#1C1C1A">0000001 + 0010110</tspan> = 128 + 16 + 4 + 2 = <tspan font-weight="700" fill="#1C1C1A">150</tspan></text>
+
+  <!-- Right Trace: name = "John Doe" -->
+  <rect x="466" y="280" width="470" height="98" fill="#FAFAFA" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="478" y="297" class="mono" font-size="9.5" font-weight="700" fill="#1C1C1A">LEN TLV TRACE: string name = "John Doe" → 10 BYTES</text>
+  <line x1="478" y1="303" x2="924" y2="303" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <!-- Tag: 0A -->
+  <rect x="478" y="311" width="66" height="36" fill="#1C1C1A"/>
+  <text x="511" y="328" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#F0EFEB">0x0A</text>
+  <text x="511" y="341" text-anchor="middle" class="mono" font-size="8" fill="#DCDAD2">Tag 1:LEN</text>
+
+  <!-- Len: 08 -->
+  <rect x="550" y="311" width="66" height="36" fill="#4A4944"/>
+  <text x="583" y="328" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#F0EFEB">0x08</text>
+  <text x="583" y="341" text-anchor="middle" class="mono" font-size="8" fill="#DCDAD2">Len = 8</text>
+
+  <!-- Payload: 8 UTF-8 bytes -->
+  <rect x="622" y="311" width="302" height="36" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.8"/>
+  <text x="773" y="328" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#1C1C1A">4A 6F 68 6E 20 44 6F 65</text>
+  <text x="773" y="341" text-anchor="middle" class="mono" font-size="8" fill="#4A4944">UTF-8 Payload ("J o h n   D o e")</text>
+
+  <text x="478" y="366" class="mono" font-size="9" fill="#4A4944">No field name strings, no quotes, no colons — <tspan font-weight="700" fill="#1C1C1A">2-byte framing overhead</tspan></text>
+</svg>
