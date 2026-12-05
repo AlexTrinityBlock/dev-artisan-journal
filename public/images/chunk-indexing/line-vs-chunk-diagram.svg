@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+  <defs>
+    <marker id="cbi-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#141414" />
+    </marker>
+  </defs>
+
+  <!-- Paper Ground & Outer Frame -->
+  <rect width="960" height="400" fill="#F7F6F1" />
+  <rect x="12" y="12" width="936" height="376" fill="none" stroke="#DEDDD6" stroke-width="1" />
+
+  <!-- Header Bar -->
+  <text x="28" y="37" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="#141414" letter-spacing="0.06em">LINE-BASED VS. FIXED-CHUNK FILE INDEXING</text>
+  <text x="932" y="37" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#777772" letter-spacing="0.06em">SINGLE-LINE TRAP &amp; SLIDING VIEWPORT</text>
+  <line x1="12" y1="52" x2="948" y2="52" stroke="#DEDDD6" stroke-width="1" />
+
+  <!-- Left Panel: Line-Based Trap -->
+  <text x="42" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#777772" letter-spacing="0.08em">01 // LINE-BASED INDEXING TRAP</text>
+
+  <rect x="42" y="98" width="410" height="62" fill="#FFFFFF" stroke="#141414" stroke-width="1.2" />
+  <text x="56" y="119" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#141414">bundle.min.json — 1 line, 48,120 chars</text>
+  <text x="56" y="142" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#777772">{"nodes":[{"id":"n0","d":"M0 0L960 0... [48 KB on L1]</text>
+
+  <!-- Arrow down -->
+  <line x1="247" y1="160" x2="247" y2="190" stroke="#141414" stroke-width="1.2" marker-end="url(#cbi-arrow)" />
+  <text x="258" y="179" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#141414">read(start_line=1, end_line=1)</text>
+
+  <!-- Blowup Box -->
+  <rect x="42" y="194" width="410" height="86" fill="#141414" stroke="#141414" stroke-width="1.2" />
+  <text x="56" y="218" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="#F7F6F1" letter-spacing="0.04em">CONTEXT WINDOW BLOWUP</text>
+  <text x="56" y="241" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#DEDDD6">1 line = 48,120 chars (~14,200 tokens)</text>
+  <text x="56" y="262" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#B0AFA9">Line edits rewrite the entire 48 KB line on disk</text>
+
+  <!-- Left Takeaways -->
+  <text x="42" y="308" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#141414">× Unbounded line length breaks token budgets</text>
+  <text x="42" y="328" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#777772">× Zero intra-line navigation (no prev / next)</text>
+  <text x="42" y="348" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#777772">× Fragile line-number patching on compact files</text>
+
+  <!-- Center Divider -->
+  <line x1="480" y1="68" x2="480" y2="352" stroke="#DEDDD6" stroke-width="1" stroke-dasharray="4 4" />
+
+  <!-- Right Panel: Fixed-Length Chunks -->
+  <text x="508" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#777772" letter-spacing="0.08em">02 // FIXED CHUNKS + VIEWPORT + REPLACE</text>
+
+  <!-- Chunk C-00 (within radius) -->
+  <rect x="508" y="98" width="96" height="62" fill="#EAE9E2" stroke="#141414" stroke-width="1.2" />
+  <text x="556" y="122" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#141414">C-00</text>
+  <text x="556" y="143" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#4A4944">0..2,000</text>
+
+  <!-- Chunk C-01 (active center) -->
+  <rect x="612" y="98" width="96" height="62" fill="#141414" stroke="#141414" stroke-width="1.2" />
+  <text x="660" y="122" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#F7F6F1">C-01</text>
+  <text x="660" y="143" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#DEDDD6">2,000..4,000</text>
+
+  <!-- Chunk C-02 (within radius) -->
+  <rect x="716" y="98" width="96" height="62" fill="#EAE9E2" stroke="#141414" stroke-width="1.2" />
+  <text x="764" y="122" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#141414">C-02</text>
+  <text x="764" y="143" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#4A4944">4,000..6,000</text>
+
+  <!-- Chunk C-03 (outside viewport) -->
+  <rect x="820" y="98" width="96" height="62" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1" />
+  <text x="868" y="122" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#777772">C-03</text>
+  <text x="868" y="143" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#777772">6,000..8,000</text>
+
+  <!-- Sliding Viewport Bracket -->
+  <path d="M 508 168 L 508 176 L 812 176 L 812 168" fill="none" stroke="#141414" stroke-width="1.2" />
+  <text x="660" y="194" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#141414">before_chunks=1 · center=C-01 · after_chunks=1</text>
+
+  <!-- Three Action Boxes -->
+  <rect x="508" y="212" width="124" height="68" fill="#FFFFFF" stroke="#141414" stroke-width="1" />
+  <text x="570" y="234" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#141414">1. NAVIGATE</text>
+  <text x="570" y="253" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="#4A4944">prev / next / jump</text>
+  <text x="570" y="268" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#777772">chunk_id=C-01</text>
+
+  <line x1="632" y1="246" x2="648" y2="246" stroke="#141414" stroke-width="1.2" marker-end="url(#cbi-arrow)" />
+
+  <rect x="650" y="212" width="124" height="68" fill="#FFFFFF" stroke="#141414" stroke-width="1" />
+  <text x="712" y="234" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#141414">2. EXPAND</text>
+  <text x="712" y="253" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="#4A4944">radius: 0 → 1 → 2</text>
+  <text x="712" y="268" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#777772">max 6,000 chars</text>
+
+  <line x1="774" y1="246" x2="790" y2="246" stroke="#141414" stroke-width="1.2" marker-end="url(#cbi-arrow)" />
+
+  <rect x="792" y="212" width="124" height="68" fill="#FFFFFF" stroke="#141414" stroke-width="1" />
+  <text x="854" y="234" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#141414">3. REPLACE</text>
+  <text x="854" y="253" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="#4A4944">exact substring</text>
+  <text x="854" y="268" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#777772">line-agnostic</text>
+
+  <!-- Right Takeaways -->
+  <text x="508" y="308" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#141414">✓ Deterministic 2,000-char ceiling per chunk</text>
+  <text x="508" y="328" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#777772">✓ Smooth back-and-forth sliding across any file</text>
+  <text x="508" y="348" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#777772">✓ Exact Replace(target, replacement) without line drift</text>
+
+  <!-- Footer -->
+  <line x1="12" y1="364" x2="948" y2="364" stroke="#DEDDD6" stroke-width="1" />
+  <text x="28" y="381" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="500" fill="#777772" letter-spacing="0.08em">FIG 01 · FIXED-LENGTH CHUNK INDEXING ARCHITECTURE · MONO EDITORIAL</text>
+</svg>

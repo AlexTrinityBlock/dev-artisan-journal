@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+  <defs>
+    <marker id="lmh-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="#141414" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="lmh-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="#777772" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Paper ground & outer hairline frame -->
+  <rect width="960" height="400" fill="#F7F6F1"/>
+  <rect x="12" y="12" width="936" height="376" rx="3" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="#777772">FIG 01 // COMPLEX MEMORY HIERARCHIES vs. LINEAR HISTORY + MINIMALIST BASH</text>
+  <line x1="28" y1="45" x2="932" y2="45" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- TOP BAND: OVER-ENGINEERED MEMORY HIERARCHY -->
+  <circle cx="34" cy="66" r="4" fill="none" stroke="#777772" stroke-width="1.4" stroke-dasharray="2 2"/>
+  <text x="46" y="70" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#777772">OVER-ENGINEERED MEMORY HIERARCHY</text>
+  <text x="932" y="70" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#777772">LOSSY ABSTRACTION · FRAGMENTED RECALL</text>
+
+  <!-- Box 1: Raw Turns -->
+  <rect x="28" y="84" width="180" height="62" rx="3" fill="#EFECE6" stroke="#DEDDD6" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="42" y="106" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#777772">01 · RAW TURNS</text>
+  <text x="42" y="124" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#141414">Prose + Tool Logs</text>
+  <text x="42" y="138" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#777772">Flattened at threshold</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="208" y1="115" x2="244" y2="115" stroke="#777772" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#lmh-arr-muted)"/>
+
+  <!-- Box 2: Lossy Compaction -->
+  <rect x="248" y="84" width="196" height="62" rx="3" fill="#EFECE6" stroke="#DEDDD6" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="262" y="106" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#777772">02 · LOSSY COMPACTION</text>
+  <text x="262" y="124" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#141414">Vague Summary</text>
+  <text x="262" y="138" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#777772">Exact commands dropped</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="444" y1="115" x2="480" y2="115" stroke="#777772" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#lmh-arr-muted)"/>
+
+  <!-- Box 3: Entity Graph / Tiers -->
+  <rect x="484" y="84" width="204" height="62" rx="3" fill="#EFECE6" stroke="#DEDDD6" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="498" y="106" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#777772">03 · GRAPH &amp; TAXONOMIES</text>
+  <text x="498" y="124" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#141414">Multi-Tier Rewriting</text>
+  <text x="498" y="138" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#777772">Broken temporal order</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="688" y1="115" x2="724" y2="115" stroke="#777772" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#lmh-arr-muted)"/>
+
+  <!-- Box 4: Recall Gap -->
+  <rect x="728" y="84" width="204" height="62" rx="3" fill="#EFECE6" stroke="#777772" stroke-width="1.2"/>
+  <text x="742" y="106" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#777772">04 · RECALL FAILURE</text>
+  <text x="742" y="124" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#141414">1-Year-Ago Blind Spot</text>
+  <text x="742" y="138" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#777772">Cannot verify exact evidence</text>
+
+  <!-- Divider -->
+  <line x1="28" y1="168" x2="932" y2="168" stroke="#DEDDD6" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <!-- BOTTOM BAND: LINEAR HISTORY + MINIMALIST BASH -->
+  <rect x="30" y="186" width="8" height="8" rx="1.5" fill="#141414"/>
+  <text x="46" y="194" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#141414">LINEAR HISTORY + MINIMALIST BASH HARNESS (PI-STYLE)</text>
+  <text x="932" y="194" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#141414">CHRONOLOGICAL · HUMAN-ALIGNED</text>
+
+  <!-- Timeline axis line -->
+  <line x1="48" y1="262" x2="912" y2="262" stroke="#141414" stroke-width="1.4"/>
+
+  <!-- Node 1: t = -365d (1 year ago) -->
+  <rect x="28" y="216" width="166" height="72" rx="3" fill="#F7F6F1" stroke="#141414" stroke-width="1.6"/>
+  <text x="40" y="234" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#141414">T-365D · TOOL MESSAGE</text>
+  <text x="40" y="252" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#141414">$ bash: rg "JWT_EXP"</text>
+  <text x="40" y="268" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#777772">Exact stdout preserved</text>
+  <circle cx="111" cy="288" r="4" fill="#141414"/>
+
+  <!-- Node 2: t = -180d -->
+  <rect x="218" y="216" width="154" height="72" rx="3" fill="#F7F6F1" stroke="#DEDDD6" stroke-width="1.2"/>
+  <text x="230" y="234" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#777772">T-180D · MESSAGE</text>
+  <text x="230" y="252" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#141414">Architecture Choice</text>
+  <text x="230" y="268" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#777772">Chronological context</text>
+  <circle cx="295" cy="288" r="3.5" fill="#777772"/>
+
+  <!-- Node 3: t = -30d -->
+  <rect x="396" y="216" width="160" height="72" rx="3" fill="#F7F6F1" stroke="#DEDDD6" stroke-width="1.2"/>
+  <text x="408" y="234" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#777772">T-30D · TOOL MESSAGE</text>
+  <text x="408" y="252" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#141414">$ bash: pytest -q</text>
+  <text x="408" y="268" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#777772">Structured exit &amp; diff</text>
+  <circle cx="476" cy="288" r="3.5" fill="#777772"/>
+
+  <!-- Node 4: t = -1d -->
+  <rect x="580" y="216" width="144" height="72" rx="3" fill="#F7F6F1" stroke="#DEDDD6" stroke-width="1.2"/>
+  <text x="592" y="234" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#777772">T-1D · MESSAGE</text>
+  <text x="592" y="252" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#141414">Deploy Notes</text>
+  <text x="592" y="268" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#777772">Clean event stream</text>
+  <circle cx="652" cy="288" r="3.5" fill="#777772"/>
+
+  <!-- Node 5: NOW (Agent + Bash Harness) -->
+  <rect x="748" y="212" width="184" height="80" rx="3" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+  <text x="762" y="232" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#DEDDD6">NOW · FRONTIER AGENT</text>
+  <text x="762" y="250" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#F7F6F1">Minimalist Bash Tool</text>
+  <text x="762" y="268" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#DEDDD6">rg / grep / sed -n</text>
+  <text x="762" y="282" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#B0AFA9">Free fuzzy timeline recall</text>
+
+  <!-- Fuzzy Recall Jump-Back Arc from NOW (840, 292) back to T-365D (111, 292) -->
+  <path d="M 840 292 L 840 340 L 111 340 L 111 296" fill="none" stroke="#141414" stroke-width="1.6" marker-end="url(#lmh-arr-ink)"/>
+
+  <!-- Pill label on the jump-back arc -->
+  <rect x="304" y="326" width="352" height="26" rx="13" fill="#F7F6F1" stroke="#141414" stroke-width="1.2"/>
+  <text x="480" y="343" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#141414">FUZZY SEARCH &amp; FREE RECALL · 1-YEAR EXACT HIT</text>
+
+  <!-- Bottom caption bar -->
+  <text x="28" y="376" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#777772">Humans experience life linearly and forget details over 365 days; an AI Agent with linear history + simple bash fuzzy search recalls any turn verbatim.</text>
+</svg>
