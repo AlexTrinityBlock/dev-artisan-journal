@@ -99,6 +99,72 @@ const mapLabel = data.dispatch.mapLabel;
       <div class="hero-divider"></div>
     </section>
 
+    <!-- ════════ SELECTED PORTFOLIO ════════ -->
+    <section class="section-block">
+      <div class="section-head">
+        <span class="head-tag">{data.sections.portfolio.tag}</span>
+        <h2 class="head-title">{data.sections.portfolio.title}</h2>
+        {data.sections.portfolio.desc && <p class="head-desc">{data.sections.portfolio.desc}</p>}
+      </div>
+
+      <div class="portfolio-list">
+        {data.portfolio.map((item) => (
+          <article class="chamfer-card-wrapper portfolio-card-wrapper">
+            <div class="chamfer-card-content portfolio-card-inner">
+              <div class="portfolio-meta-header">
+                <span class="card-tag">{item.tag}</span>
+                <span class="portfolio-license-badge">MIT · SELF-HOSTED</span>
+              </div>
+
+              <h3 class="portfolio-title">
+                <a href={`${baseUrl}${item.articlePath}`} class="portfolio-title-link">
+                  {item.title}
+                </a>
+              </h3>
+
+              <p class="portfolio-subtitle">{item.subtitle}</p>
+              <p class="portfolio-desc">{item.description}</p>
+
+              <div class="portfolio-stack-line">
+                <span class="stack-label">STACK //</span> {item.stack}
+              </div>
+
+              <div class="portfolio-previews-grid">
+                {item.previews.map((preview) => (
+                  <a href={`${baseUrl}${item.articlePath}`} class="portfolio-preview-link">
+                    <div class="portfolio-preview-frame">
+                      <img
+                        src={`${baseUrl}${preview.src}`}
+                        alt={preview.alt}
+                        loading="lazy"
+                        class="portfolio-preview-img"
+                      />
+                    </div>
+                    <span class="portfolio-preview-caption">{preview.label}</span>
+                  </a>
+                ))}
+              </div>
+
+              <div class="portfolio-actions-rail">
+                <a href={`${baseUrl}${item.articlePath}`} class="mono-btn-chamfer">
+                  <span class="chamfer-inner">
+                    <span class="btn-tag">ARTICLE //</span>
+                    <span class="btn-label">{item.articleLabel}</span>
+                  </span>
+                </a>
+                <a href={item.githubUrl} target="_blank" rel="noopener noreferrer" class="mono-btn-chamfer">
+                  <span class="chamfer-inner">
+                    <span class="btn-tag">GITHUB //</span>
+                    <span class="btn-label">{item.githubLabel} [↗]</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
     <!-- ════════ VERIFIED CERTIFICATIONS & PUBLICATIONS ════════ -->
     <section class="section-block">
       <div class="section-head">
@@ -324,6 +390,8 @@ const mapLabel = data.dispatch.mapLabel;
   }
 
   /* ── Borderless Editorial Card Architecture (Native Ground & Hairline Dividers) ── */
+  .portfolio-card-wrapper,
+  .portfolio-card-inner,
   .cert-card-wrapper,
   .cert-card-inner,
   .skill-group-wrapper,
@@ -335,6 +403,7 @@ const mapLabel = data.dispatch.mapLabel;
     clip-path: none;
   }
 
+  .portfolio-card-wrapper,
   .cert-card-wrapper,
   .skill-group-wrapper,
   .timeline-wrapper {
@@ -353,6 +422,7 @@ const mapLabel = data.dispatch.mapLabel;
     border-bottom: 0.7px solid var(--mono-grid);
   }
 
+  .portfolio-card-inner,
   .cert-card-inner,
   .skill-group-inner,
   .timeline-inner {
@@ -612,6 +682,151 @@ const mapLabel = data.dispatch.mapLabel;
     font-size: 13.5px;
     color: var(--mono-muted);
     margin: 0;
+  }
+
+  /* ── Selected Portfolio ───────────────────────────────────── */
+  .portfolio-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 0.7px solid var(--mono-grid);
+    gap: 0;
+  }
+
+  .portfolio-card-wrapper {
+    display: flex;
+    width: 100%;
+  }
+
+  .portfolio-card-inner {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .portfolio-meta-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .portfolio-meta-header .card-tag {
+    margin-bottom: 0;
+    font-size: 10px;
+  }
+
+  .portfolio-license-badge {
+    font-family: var(--mono-font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--mono-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 0.7px solid var(--mono-grid);
+    background: var(--mono-bg-subtle);
+    padding: 2px 8px;
+  }
+
+  .portfolio-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--mono-ink);
+    line-height: 1.25;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.02em;
+  }
+
+  .portfolio-title-link {
+    color: var(--mono-ink);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .portfolio-title-link:hover {
+    color: var(--mono-l2);
+  }
+
+  .portfolio-subtitle {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--mono-ink);
+    line-height: 1.5;
+    margin: 0 0 10px 0;
+  }
+
+  .portfolio-desc {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--mono-l2);
+    margin: 0 0 14px 0;
+    max-width: 820px;
+  }
+
+  .portfolio-stack-line {
+    font-family: var(--mono-font-mono);
+    font-size: 10.5px;
+    color: var(--mono-muted);
+    margin-bottom: 22px;
+  }
+
+  .portfolio-previews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .portfolio-preview-link {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .portfolio-preview-frame {
+    width: 100%;
+    border: 0.7px solid var(--mono-grid);
+    background-color: var(--mono-bg-subtle);
+    overflow: hidden;
+  }
+
+  .portfolio-preview-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  .portfolio-preview-link:hover .portfolio-preview-img {
+    transform: scale(1.015);
+    opacity: 0.94;
+  }
+
+  .portfolio-preview-caption {
+    font-family: var(--mono-font-mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--mono-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .portfolio-actions-rail {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 0.7px dashed var(--mono-grid);
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 640px) {
+    .portfolio-previews-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   /* ── Verified Credentials List (2-Column Split: Portrait Left / Specs Right) ── */

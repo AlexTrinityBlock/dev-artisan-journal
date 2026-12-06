@@ -12,6 +12,25 @@ export interface SectionHead {
   desc?: string;
 }
 
+export interface PortfolioPreview {
+  src: string;
+  alt: string;
+  label: string;
+}
+
+export interface PortfolioItem {
+  tag: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  stack: string;
+  articlePath: string;
+  articleLabel: string;
+  githubUrl: string;
+  githubLabel: string;
+  previews: PortfolioPreview[];
+}
+
 export interface Certification {
   tag: string;
   title: string;
@@ -53,11 +72,13 @@ export interface CVData {
     ledger: { k: string; v: string }[];
   };
   sections: {
+    portfolio: SectionHead;
     certs: SectionHead;
     skills: SectionHead;
     timeline: SectionHead;
     dispatch: SectionHead;
   };
+  portfolio: PortfolioItem[];
   certs: Certification[];
   skillGroups: SkillGroup[];
   timeline: TimelineEntry[];
@@ -99,6 +120,11 @@ const en: CVData = {
     ],
   },
   sections: {
+    portfolio: {
+      tag: 'SYSTEM // 02 · SELECTED PORTFOLIO',
+      title: 'Selected Portfolio',
+      desc: 'Self-hosted systems and open-source engineering artifacts.',
+    },
     certs: {
       tag: '// 01 · VERIFIED CREDENTIALS',
       title: 'Six Professional Certifications & IEEE Peer-Reviewed Publication',
@@ -116,6 +142,32 @@ const en: CVData = {
       title: 'Direct Communication Channel & Availability',
     },
   },
+  portfolio: [
+    {
+      tag: 'PROJECT // 01 · OPEN SOURCE',
+      title: 'Apsor Archive',
+      subtitle: 'A private archive for your family’s memories, kept by librarians who remember.',
+      description:
+        'Self-hosted Docker Compose memory library built with FastAPI, React, PostgreSQL Row-Level Security, pgvector, RustFS, and local-first embeddings (blink-multilingual-64M). Six AI librarians search your files and cite exact passages.',
+      stack: 'FastAPI · React · PostgreSQL RLS · pgvector · Valkey · RabbitMQ · RustFS · Docker Compose',
+      articlePath: '/blog/2026/12-apsor-archive/',
+      articleLabel: 'READ SYSTEM DEEP-DIVE',
+      githubUrl: 'https://github.com/AlexTrinityBlock/apsor-archive',
+      githubLabel: 'VIEW ON GITHUB',
+      previews: [
+        {
+          src: '/images/apsor-archive/fig01-dinner.avif',
+          alt: 'The Dinner of Recipes: six AI librarians at the oak table',
+          label: 'FIG 01 // THE DINNER OF RECIPES',
+        },
+        {
+          src: '/images/apsor-archive/fig02-chat.avif',
+          alt: 'Apsor Archive main chat interface with Vellum citing passages',
+          label: 'FIG 02 // ARCHIVE STUDIO CHAT',
+        },
+      ],
+    },
+  ],
   certs: [
     {
       tag: 'CREDENTIAL // 01 · GENAI',
@@ -406,6 +458,11 @@ const zhHant: CVData = {
     ],
   },
   sections: {
+    portfolio: {
+      tag: 'SYSTEM // 02 · SELECTED PORTFOLIO',
+      title: '精選作品集',
+      desc: '自架系統與開源工程實作。',
+    },
     certs: {
       tag: '// 01 · VERIFIED CREDENTIALS',
       title: '六項專業認證與 IEEE 同儕審查論文',
@@ -423,6 +480,32 @@ const zhHant: CVData = {
       title: '直接聯絡管道與合作狀態',
     },
   },
+  portfolio: [
+    {
+      tag: 'PROJECT // 01 · OPEN SOURCE',
+      title: 'Apsor Archive',
+      subtitle: '專為家庭記憶打造的私有檔案館，由記得每段過往的館員守護。',
+      description:
+        '基於 FastAPI、React、PostgreSQL 列級安全性（RLS）、pgvector、RustFS 與本地優先嵌入模型（blink-multilingual-64M）建置的 Docker Compose 自架記憶圖書館。六位 AI 館員協作檢索檔案並精確引用原文段落。',
+      stack: 'FastAPI · React · PostgreSQL RLS · pgvector · Valkey · RabbitMQ · RustFS · Docker Compose',
+      articlePath: '/zh-hant/blog/2026/12-apsor-archive/',
+      articleLabel: '閱讀系統介紹文章',
+      githubUrl: 'https://github.com/AlexTrinityBlock/apsor-archive',
+      githubLabel: '前往 GitHub 儲存庫',
+      previews: [
+        {
+          src: '/images/apsor-archive/fig01-dinner.avif',
+          alt: '《食譜的晚宴》：橡木桌旁的六位 AI 館員',
+          label: 'FIG 01 // 食譜的晚宴',
+        },
+        {
+          src: '/images/apsor-archive/fig02-chat.avif',
+          alt: 'Apsor Archive 主對話介面，Vellum 精確引用原文段落',
+          label: 'FIG 02 // 檔案館對話工作室',
+        },
+      ],
+    },
+  ],
   certs: [
     {
       tag: 'CREDENTIAL // 01 · GENAI',
@@ -713,6 +796,11 @@ const zhHans: CVData = {
     ],
   },
   sections: {
+    portfolio: {
+      tag: 'SYSTEM // 02 · SELECTED PORTFOLIO',
+      title: '精选作品集',
+      desc: '自托管系统与开源工程实践。',
+    },
     certs: {
       tag: '// 01 · VERIFIED CREDENTIALS',
       title: '六项专业认证与 IEEE 同行评审论文',
@@ -730,6 +818,32 @@ const zhHans: CVData = {
       title: '直接联系渠道与合作状态',
     },
   },
+  portfolio: [
+    {
+      tag: 'PROJECT // 01 · OPEN SOURCE',
+      title: 'Apsor Archive',
+      subtitle: '专为家庭记忆打造的私有档案馆，由记得每段过往的馆员守护。',
+      description:
+        '基于 FastAPI、React、PostgreSQL 行级安全性（RLS）、pgvector、RustFS 与本地优先嵌入模型（blink-multilingual-64M）构建的 Docker Compose 自托管记忆图书馆。六位 AI 馆员协作检索文件并精确引用原文段落。',
+      stack: 'FastAPI · React · PostgreSQL RLS · pgvector · Valkey · RabbitMQ · RustFS · Docker Compose',
+      articlePath: '/zh-hans/blog/2026/12-apsor-archive/',
+      articleLabel: '阅读系统介绍文章',
+      githubUrl: 'https://github.com/AlexTrinityBlock/apsor-archive',
+      githubLabel: '前往 GitHub 仓库',
+      previews: [
+        {
+          src: '/images/apsor-archive/fig01-dinner.avif',
+          alt: '《食谱的晚宴》：橡木桌旁的六位 AI 馆员',
+          label: 'FIG 01 // 食谱的晚宴',
+        },
+        {
+          src: '/images/apsor-archive/fig02-chat.avif',
+          alt: 'Apsor Archive 主对话界面，Vellum 精确引用原文段落',
+          label: 'FIG 02 // 档案馆对话工作室',
+        },
+      ],
+    },
+  ],
   certs: [
     {
       tag: 'CREDENTIAL // 01 · GENAI',
