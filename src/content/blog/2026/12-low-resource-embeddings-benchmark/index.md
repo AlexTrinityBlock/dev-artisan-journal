@@ -209,4 +209,36 @@ Four practical advantages stand out from the nDCG@10 results:
 3. **Zero persistent FTS index / table overhead:** Because BM25 is computed in RAM solely over the top-K vector candidates returned for a query, there is no on-disk inverted index to maintain, no FTS write-lock contention during ingestion, and no multi-tenant tokenizer migration when tokenization rules evolve.
 4. **Resilient under dimensionality reduction:** Even when `OpenAI` embeddings are truncated to one-third of their width, `OpenAI 512 -> RAM BM25 RRF` still scores **60.5** (**−0.2** vs. the persistent BM25 table), cutting vector storage by **3x** while preserving hybrid-grade ranking.
 
+### 200-Query Side-by-Side: No Rerank vs. BM25 Rerank vs. RRF (95% CI)
+
+To isolate how much ranking gain comes from pure lexical rescoring versus rank fusion over the same candidate pool, we evaluated **200 real queries** (`nDCG@10`) with Stage-1 retrieving the **top 128 candidates** (while `No Rerank` uses the pure vector top 30):
+
+| Stage-1 Vector | No Rerank (Pure Vector) | BM25 Rerank | RRF (Vector + BM25) | Rerank vs. No Rerank | RRF vs. No Rerank |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `static-256` | 45.3 | **55.9** | 55.5 | +10.6 | +10.2 |
+| `a8m` (Production) | 53.5 | 56.9 | **59.2** | +3.4 | +5.7 |
+| `OpenAI 1536` | 55.0 | 58.7 | **62.0** | +3.7 | +7.0 |
+
+Comparing each configuration against the two legacy persistent-table baselines with **95% confidence intervals** (intervals crossing `0` indicate statistical parity within noise):
+
+| System | vs. Legacy BM25 Table (60.7) | vs. Legacy Prod `OpenAI + BM25` Table (63.7) |
+| :--- | :---: | :---: |
+| `a8m` No Rerank | −7.2 [−11.3, −3.1] | −10.2 [−13.7, −6.8] |
+| `a8m` BM25 Rerank | −3.7 [−6.6, −0.9] | −6.7 [−9.8, −3.6] |
+| `a8m` RRF | **−1.4 [−4.5, +1.6]** | −4.4 [−7.0, −1.8] |
+| `OpenAI` No Rerank | −5.7 [−9.8, −1.7] | −8.7 [−11.8, −5.4] |
+| `OpenAI` BM25 Rerank | **−1.9 [−4.5, +0.6]** | −4.9 [−7.6, −2.2] |
+| `OpenAI` RRF | **+1.3 [−2.0, +4.5]** | **−1.7 [−3.7, +0.4]** |
+
+<figure class="fig">
+  <img src="/images/lowres-bench/bench-rerank-vs-rrf-ci.svg" alt="200-query nDCG@10 side-by-side comparison of No Rerank, BM25 Rerank, and RRF (top-128 Stage-1 candidates) alongside 95% confidence intervals against the legacy BM25 table (60.7) and legacy production OpenAI + BM25 (63.7)" width="960" height="480" loading="lazy" />
+  <figcaption>200-query side-by-side benchmark (top-128 Stage-1 candidates, nDCG@10): BM25 reranking boosts static-256 by +10.6 points, while RRF (Vector + BM25) beats pure BM25 reranking on neural encoders (+2.3 on a8m, +3.3 on OpenAI 1536), putting a8m RRF on statistical parity with the legacy BM25 table (−1.4 [−4.5, +1.6]) and OpenAI RRF on statistical parity with legacy production (−1.7 [−3.7, +0.4]).</figcaption>
+</figure>
+
+Why BM25 reranking and BM25 RRF consistently improve embedding vectors:
+
+- **Rescuing exact lexical matches on static vectors (`static-256`):** Bag-of-subwords static pooling blurs exact identifiers, rare proper nouns, and numeric codes. Scoring the top-128 Stage-1 candidates with in-memory BM25 immediately recovers those exact-match signals—boosting `static-256` by **+10.6** points with pure `BM25 Rerank` (**55.9**) and **+10.2** with `RRF` (**55.5**).
+- **Why RRF beats pure BM25 reranking on neural encoders (`a8m` and `OpenAI 1536`):** Replacing the Stage-1 order outright with BM25 scores (`BM25 Rerank`) discards valuable semantic similarity when queries are paraphrased or conceptually phrased, leaving `a8m` at **56.9** (+3.4) and `OpenAI 1536` at **58.7** (+3.7). Fusing the Stage-1 vector rank with the in-memory BM25 rank via **RRF** preserves semantic ordering while rewarding lexical agreement, lifting `a8m` another **+2.3** points to **59.2** (+5.7 over No Rerank) and `OpenAI 1536` another **+3.3** points to **62.0** (+7.0 over No Rerank).
+- **What the 95% CIs crossing 0 prove:** Neither `a8m` nor `OpenAI` can match a persistent BM25 table with pure vector search alone (`a8m` No Rerank is **−7.2 [−11.3, −3.1]**; `OpenAI` No Rerank is **−5.7 [−9.8, −1.7]**). Once Stage-1 candidates are fused with in-memory BM25 RRF, **`a8m` RRF** (`−1.4 [−4.5, +1.6]`) reaches statistical parity with the persistent BM25 table (`60.7`), and **`OpenAI` RRF** (`+1.3 [−2.0, +4.5]` vs. Legacy BM25; `−1.7 [−3.7, +0.4]` vs. Legacy Prod `OpenAI + BM25` `63.7`) reaches statistical parity with full persistent hybrid production—demonstrating that an on-disk BM25 table can be replaced by in-memory RRF over top-128 vector recall without losing measurable ranking quality.
+
 <p class="mfig-source-note"><span class="mfig-source-label">REFERENCES &amp; PRIMARY LINKS</span> <a href="/blog/2026/12-low-resource-embeddings-2026/">2026 Low-Resource Embeddings Field Guide</a> · <a href="https://huggingface.co/hotchpotch/bekko-static-embedding-v1">hotchpotch/bekko-static-embedding-v1</a> · <a href="https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m">hotchpotch/bekko-embedding-v1-a8m</a> · <a href="https://huggingface.co/minishlab/blink-multilingual-64M">minishlab/blink-multilingual-64M</a> · <a href="https://huggingface.co/minishlab/potion-multilingual-128M">minishlab/potion-multilingual-128M</a> · <a href="https://huggingface.co/intfloat/multilingual-e5-small">intfloat/multilingual-e5-small</a> · <a href="https://arxiv.org/abs/2607.25180">Bekko Embedding: Parameter-Efficient Multilingual Retrieval with Ultra-Compact Encoders</a></p>

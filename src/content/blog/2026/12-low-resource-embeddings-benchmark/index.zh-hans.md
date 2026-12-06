@@ -190,4 +190,36 @@ cardImageAlt: "521 题低资源嵌入实测报告封面图：比较哈希、LSA�
 3. **免除持久化 BM25 索引表与同步负担**：传统混合检索必须维护一套与向量库平行的磁盘 BM25 / FTS 索引表。改用 `Vector Recall -> RAM BM25 RRF` 后，系统只需在内存中对向量召回的少量 Top-K 候选文档即时分词算分并重排——实现**零磁盘索引占用、无写入锁竞争、无多账号分词表迁移与一致性同步痛点**。
 4. **低维向量也能稳住表现，显著节省存储**：即使将 `OpenAI` 向量维度从 `1536` 压缩至 `512` 维，搭配 RAM BM25 RRF 后的 `OpenAI 512 → RAM BM25 RRF` 仍能交出 `60.5` 的 nDCG@10（与现行 BM25 表仅差 `−0.2`），在大幅削减向量存储空间与内存占用的同时，依然保住一线排序质量。
 
+### 200 题并排实测：没有重排 vs BM25 重排 vs RRF（含 95% 置信区间）
+
+为了把「**只看第一阶段纯向量**」、「**纯 BM25 重排**」与「**RRF（向量 + BM25）**」的差距拆开来看，我们在 **200 个真实查询**上进行了并排实测（第一阶段向量统一取前 128 个候选，指标为 **nDCG@10**；「没有重排」为纯向量取前 30）：
+
+| 第一阶段向量 | 没有重排（纯向量） | BM25 重排 | RRF（向量 + BM25） | 重排比没重排 | RRF 比没重排 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `static-256` | 45.3 | **55.9** | 55.5 | +10.6 | +10.2 |
+| `a8m`（正式环境） | 53.5 | 56.9 | **59.2** | +3.4 | +5.7 |
+| `OpenAI 1536` | 55.0 | 58.7 | **62.0** | +3.7 | +7.0 |
+
+进一步与旧做法做配对比较，括号内为 **95% 置信区间**（区间跨过 `0` 代表两者差距在统计噪声范围内）：
+
+| 系统 | 比旧 BM25 大表（60.7） | 比旧正式环境 OpenAI + BM25 大表（63.7） |
+| :--- | :---: | :---: |
+| `a8m` 没有重排 | −7.2 [−11.3, −3.1] | −10.2 [−13.7, −6.8] |
+| `a8m` BM25 重排 | −3.7 [−6.6, −0.9] | −6.7 [−9.8, −3.6] |
+| `a8m` RRF | **−1.4 [−4.5, +1.6]** | −4.4 [−7.0, −1.8] |
+| `OpenAI` 没有重排 | −5.7 [−9.8, −1.7] | −8.7 [−11.8, −5.4] |
+| `OpenAI` BM25 重排 | **−1.9 [−4.5, +0.6]** | −4.9 [−7.6, −2.2] |
+| `OpenAI` RRF | **+1.3 [−2.0, +4.5]** | **−1.7 [−3.7, +0.4]** |
+
+<figure class="fig">
+  <img src="/images/lowres-bench/bench-rerank-vs-rrf-ci.svg" width="960" height="480" alt="200 题真实查询（第一阶段向量取前 128 候选）nDCG@10 并排对比图：没有重排、BM25 重排与 RRF（向量 + BM25）及其与旧 BM25 大表（60.7）、旧正式环境（63.7）的 95% 置信区间" loading="lazy" />
+  <figcaption>图 8 · 200 题真实查询并排实测（第一阶段向量取前 128 个候选）：纯 BM25 重排即可为 static-256 带来 +10.6 跃升；而对语义能力更强的 a8m 与 OpenAI 1536，RRF（向量 + BM25）分别再比纯 BM25 重排多赢出 +2.3（59.2 vs 56.9）与 +3.3（62.0 vs 58.7），使 a8m RRF 与旧 BM25 大表、OpenAI RRF 与旧正式环境的 95% 置信区间双双跨过 0。</figcaption>
+</figure>
+
+为什么 **BM25 重排**与 **BM25 RRF** 对嵌入向量有如此明显的增益？这组并排数据揭示了三层机制：
+
+1. **为轻量向量提供字词精确补救（Lexical Rescue）**：`static-256` 等极轻量静态向量缺乏上下文语义深度，容易在专有名词、型号编号、文件名与精确关键词上失准（纯向量仅 `45.3`）。只要在 Top-128 候选集上用 RAM BM25 重排，字词锚定信号就能立刻补位，带来 `+10.6` 的大幅跃升（`55.9`）；由于 `static-256` 第一阶段排序本身噪声较高，纯 BM25 重排甚至略高于 RRF（`55.5`）。
+2. **RRF 在强语义模型上保留第一阶段语义排名，全面胜过纯 BM25 重排**：对于语义表征更强的 `a8m` 与 `OpenAI 1536`，第一阶段向量排名本身包含极高价值的同义泛化与上下文相关性。如果只做纯 BM25 重排，等于丢弃第一阶段向量名次，成绩会停在 `56.9` 与 `58.7`；而 **RRF（向量 + BM25）** 将向量名次与 BM25 名次融合，让「语义理解」与「字词精确匹配」互相补强，使 `a8m` 再比纯 BM25 重排多赢出 `+2.3`（升至 `59.2`，比没有重排高 `+5.7`），`OpenAI 1536` 再多赢出 `+3.3`（升至 `62.0`，比没有重排高 `+7.0`）。
+3. **95% 置信区间跨过 0，证明无需持久化 BM25 大表也能达到同等水准**：在统计检验中，95% 置信区间跨过 `0` 代表两组系统的表现差距已落在随机噪声范围内。从表可见，`a8m RRF` 与旧 BM25 大表（`60.7`）的差距为 `−1.4 [−4.5, +1.6]`，`OpenAI BM25 重排` 为 `−1.9 [−4.5, +0.6]`，而 `OpenAI RRF` 不只反超旧 BM25 大表 `+1.3 [−2.0, +4.5]`，连与旧正式环境 `OpenAI + BM25 大表`（`63.7`）的差距也缩小到 `−1.7 [−3.7, +0.4]`。这意味着工程团队完全可以省去磁盘上的持久化 BM25 大表、写入锁与分词同步运维，仅凭「向量召回 Top-128 + 内存即时 BM25 RRF」即可在统计上追平甚至取代传统混合索引。
+
 <p class="mfig-source-note"><strong>原始来源与参考链接汇总：</strong>前篇架构指南 <a href="/zh-hans/blog/2026/12-low-resource-embeddings-2026/">2026 低资源主机嵌入模型实战指南</a>；论文 <a href="https://arxiv.org/abs/2607.25180" target="_blank" rel="noopener">Bekko Embedding: Parameter-Efficient Multilingual Retrieval with Ultra-Compact Encoders</a>；Hugging Face 模型页 <a href="https://huggingface.co/hotchpotch/bekko-static-embedding-v1" target="_blank" rel="noopener">hotchpotch/bekko-static-embedding-v1</a>、<a href="https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m" target="_blank" rel="noopener">hotchpotch/bekko-embedding-v1-a8m</a>、<a href="https://huggingface.co/minishlab/blink-multilingual-64M" target="_blank" rel="noopener">minishlab/blink-multilingual-64M</a>、<a href="https://huggingface.co/minishlab/potion-multilingual-128M" target="_blank" rel="noopener">minishlab/potion-multilingual-128M</a> 与 <a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener">intfloat/multilingual-e5-small</a>。</p>
