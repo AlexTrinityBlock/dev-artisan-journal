@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="fig03-title fig03-desc">
+  <title id="fig03-title">Argon2d vs Argon2i vs Argon2id Comparison</title>
+  <desc id="fig03-desc">Three-column comparison of Argon2d (data-dependent), Argon2i (data-independent), and Argon2id (hybrid recommended default) across indexing, pass schedule, TMTO/GPU resistance, and cache-timing side-channel resistance.</desc>
+  <defs>
+    <style>
+      .bg { fill: #F0EFEB; }
+      .card { fill: #F0EFEB; stroke: #DEDDD6; stroke-width: 1; }
+      .card-rec { fill: #F0EFEB; stroke: #1C1C1A; stroke-width: 1.5; }
+      .ink { fill: #1C1C1A; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+      .l2 { fill: #4A4944; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+      .muted { fill: #8F8E88; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+      .faint { fill: #6A6963; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+      .paper { fill: #F0EFEB; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+      .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+      .rule { stroke: #DEDDD6; stroke-width: 0.8; }
+      .rule-dark { stroke: #1C1C1A; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" x="0" y="0" width="960" height="440" rx="16" />
+
+  <!-- Header -->
+  <text x="36" y="40" class="ink" font-size="18" font-weight="700" letter-spacing="-0.02em">Argon2id Combines Side-Channel Safety with Optimal GPU/TMTO Resistance</text>
+  <text x="36" y="60" class="muted" font-size="11.5" font-weight="400">Indexing mode, 4-slice pass schedule, time-memory trade-off (TMTO) bound, and cache-timing exposure · RFC 9106</text>
+  <line x1="36" y1="74" x2="924" y2="74" class="rule" />
+
+  <!-- Column 1: Argon2d (y = 0) -->
+  <g transform="translate(36, 92)">
+    <rect class="card" x="0" y="0" width="280" height="304" rx="10" />
+    <text x="18" y="26" class="muted mono" font-size="10" font-weight="600" letter-spacing="0.08em">VARIANT · y = 0</text>
+    <text x="18" y="48" class="ink" font-size="17" font-weight="700" letter-spacing="-0.02em">Argon2d</text>
+    <rect x="154" y="34" width="108" height="20" rx="4" fill="#DEDDD6" />
+    <text x="208" y="47" text-anchor="middle" class="l2" font-size="9" font-weight="600">DATA-DEPENDENT</text>
+    <line x1="18" y1="62" x2="262" y2="62" class="rule" />
+
+    <!-- Slice diagram Pass 0 & Pass >= 1 -->
+    <text x="18" y="80" class="muted" font-size="9.5" font-weight="600" letter-spacing="0.06em">PASS 0 .. t−1 (ALL SLICES)</text>
+    <g transform="translate(18, 88)">
+      <rect x="0" y="0" width="58" height="22" rx="3" fill="#4A4944" />
+      <text x="29" y="14.5" text-anchor="middle" class="paper mono" font-size="10" font-weight="700">S0: d</text>
+      <rect x="62" y="0" width="58" height="22" rx="3" fill="#4A4944" />
+      <text x="91" y="14.5" text-anchor="middle" class="paper mono" font-size="10" font-weight="700">S1: d</text>
+      <rect x="124" y="0" width="58" height="22" rx="3" fill="#4A4944" />
+      <text x="153" y="14.5" text-anchor="middle" class="paper mono" font-size="10" font-weight="700">S2: d</text>
+      <rect x="186" y="0" width="58" height="22" rx="3" fill="#4A4944" />
+      <text x="215" y="14.5" text-anchor="middle" class="paper mono" font-size="10" font-weight="700">S3: d</text>
+    </g>
+
+    <!-- Rows -->
+    <text x="18" y="134" class="muted" font-size="9.5" font-weight="600" letter-spacing="0.06em">INDEXING</text>
+    <text x="18" y="150" class="ink mono" font-size="10.5" font-weight="600">J1, J2 ← B[i][j−1]</text>
+    <text x="18" y="164" class="l2" font-size="10.5">Depends on prior memory block</text>
+    <line x1="18" y1="176" x2="262" y2="176" class="rule" />
+
+    <text x="18" y="194" class="muted" font-size="9.5" font-weight="600" letter-spacing="0.06em">TMTO / GPU RESISTANCE</text>
+    <text x="18" y="210" class="ink" font-size="11.5" font-weight="700">Best (~1.33× penalty)</text>
+    <text x="18" y="224" class="l2" font-size="10.5">Maximal memory-bandwidth pressure</text>
+    <line x1="18" y1="236" x2="262" y2="236" class="rule" />
+
+    <text x="18" y="254" class="muted" font-size="9.5" font-weight="600" letter-spacing="0.06em">CACHE-TIMING SIDE-CHANNEL</text>
+    <text x="18" y="270" class="ink" font-size="11.5" font-weight="700">Vulnerable</text>
+    <text x="18" y="284" class="l2" font-size="10.5">Addresses correlate with password</text>
+  </g>
+
+  <!-- Column 2: Argon2i (y = 1) -->
+  <g transform="translate(340, 92)">
+    <rect class="card" x="0" y="0" width="280" height="304" rx="10" />
+    <text x="18" y="26" class="muted mono" font-size="10" font-weight="600" letter-spacing="0.08em">VARIANT · y = 1</text>
+    <text x="18" y="48" class="ink" font-size="17" font-weight="700" letter-spacing="-0.02em">Argon2i</text>
+    <rect x="142" y="34" width="120" height="20" rx="4" fill="#DEDDD6" />
+    <text x="202" y="47" text-anchor="middle" class="l2" font-size="9" font-weight="600">DATA-INDEPENDENT</text>
+    <line x1="18" y1="62" x2="262" y2="62" class="rule" />
+
+    <!-- Slice diagram Pass 0 & Pass >= 1 -->
+    <text x="18" y="80" class="muted" font-size="9.5" font-weight="600" letter-spacing="0.06em">PASS 0 .. t−1 (ALL SLICES)</text>
+    <g transform="translate(18, 88)">
+      <rect x="0" y="0" width="58" height="22" rx="3" fill="#B0AFA9" />
+      <text x="29" y="14.5" text-anchor="middle" class="ink mono" font-size="10" font-weight="700">S0: i</text>
+      <rect x="62" y="0" width="58" height="22" rx="3" fill="#B0AFA9" />
+      <text x="91" y="14.5" text-anchor="middle" class="ink mono" font-size="10" font-weight="700">S1: i</text>
+      <rect x="124" y="0" width="58" height="22" rx="3" fill="#B0AFA9" />
+      <text x="153" y="14.5" text-anchor="middle" class="ink mono" font-size="10" font-weight="700">S2: i</text>
+      <rect x="186" y="0" width="58" height="22" rx="3" fill="#B0AFA9" />
+      <text x="215" y="14.5" text-anchor="middle" class="ink mono" font-size="10" font-weight="700">S3: i</text>
+    </g>
+
+    <!-- Rows -->
+    <text x="18" y="134" class="muted" font-size="9.5" font-weight="600" letter-spacing="0.06em">INDEXING</text>
+    <text x="18" y="150" class="ink mono" font-size="10.5" font-weight="600">J1, J2 ← G(counters)</text>
+    <text x="18" y="164" class="l2" font-size="10.5">Deterministic from pass/lane/slice</text>
+    <line x1="18" y1="176" x2="262" y2="176" class="rule" />
+
+    <text x="18" y="194" class="muted" font-size="9.5" font-weight="600" letter-spacing="0.06em">TMTO / GPU RESISTANCE</text>
+    <text x="18" y="210" class="ink" font-size="11.5" font-weight="700">Weaker at low t (5× at t=1..2)</text>
+    <text x="18" y="224" class="l2" font-size="10.5">Avoid t ≤ 2; requires t ≥ 3</text>
+    <line x1="18" y1="236" x2="262" y2="236" class="rule" />
+
+    <text x="18" y="254" class="muted" font-size="9.5" font-weight="600" letter-spacing="0.06em">CACHE-TIMING SIDE-CHANNEL</text>
+    <text x="18" y="270" class="ink" font-size="11.5" font-weight="700">Immune</text>
+    <text x="18" y="284" class="l2" font-size="10.5">Fixed memory-access schedule</text>
+  </g>
+
+  <!-- Column 3: Argon2id (y = 2 · Recommended) -->
+  <g transform="translate(644, 92)">
+    <rect class="card-rec" x="0" y="0" width="280" height="304" rx="10" />
+    <rect x="0" y="0" width="280" height="6" rx="3" fill="#1C1C1A" />
+    <text x="18" y="26" class="ink mono" font-size="10" font-weight="700" letter-spacing="0.08em">VARIANT · y = 2</text>
+    <text x="18" y="48" class="ink" font-size="17" font-weight="800" letter-spacing="-0.02em">Argon2id</text>
+    <rect x="166" y="34" width="96" height="20" rx="4" fill="#1C1C1A" />
+    <text x="214" y="47.5" text-anchor="middle" class="paper" font-size="9.5" font-weight="700">RECOMMENDED</text>
+    <line x1="18" y1="62" x2="262" y2="62" class="rule-dark" />
+
+    <!-- Slice diagram Pass 0 & Pass >= 1 -->
+    <text x="18" y="80" class="ink" font-size="9.5" font-weight="700" letter-spacing="0.06em">PASS 0 (HYBRID) · PASS ≥ 1 (ALL d)</text>
+    <g transform="translate(18, 88)">
+      <rect x="0" y="0" width="58" height="22" rx="3" fill="#B0AFA9" />
+      <text x="29" y="14.5" text-anchor="middle" class="ink mono" font-size="10" font-weight="700">S0: i</text>
+      <rect x="62" y="0" width="58" height="22" rx="3" fill="#B0AFA9" />
+      <text x="91" y="14.5" text-anchor="middle" class="ink mono" font-size="10" font-weight="700">S1: i</text>
+      <rect x="124" y="0" width="58" height="22" rx="3" fill="#1C1C1A" />
+      <text x="153" y="14.5" text-anchor="middle" class="paper mono" font-size="10" font-weight="700">S2: d</text>
+      <rect x="186" y="0" width="58" height="22" rx="3" fill="#1C1C1A" />
+      <text x="215" y="14.5" text-anchor="middle" class="paper mono" font-size="10" font-weight="700">S3: d</text>
+    </g>
+
+    <!-- Rows -->
+    <text x="18" y="134" class="muted" font-size="9.5" font-weight="600" letter-spacing="0.06em">HYBRID SCHEDULE</text>
+    <text x="18" y="150" class="ink" font-size="10.5" font-weight="700">Pass 0, S0–S1: Argon2i</text>
+    <text x="18" y="164" class="l2" font-size="10.5">Pass 0, S2–S3 &amp; Pass ≥ 1: Argon2d</text>
+    <line x1="18" y1="176" x2="262" y2="176" class="rule" />
+
+    <text x="18" y="194" class="muted" font-size="9.5" font-weight="600" letter-spacing="0.06em">TMTO / GPU RESISTANCE</text>
+    <text x="18" y="210" class="ink" font-size="11.5" font-weight="700">Strong (~1.33× at t ≥ 2)</text>
+    <text x="18" y="224" class="l2" font-size="10.5">Matches Argon2d from slice 2 onward</text>
+    <line x1="18" y1="236" x2="262" y2="236" class="rule" />
+
+    <text x="18" y="254" class="muted" font-size="9.5" font-weight="600" letter-spacing="0.06em">CACHE-TIMING SIDE-CHANNEL</text>
+    <text x="18" y="270" class="ink" font-size="11.5" font-weight="700">Safe (First Half-Pass)</text>
+    <text x="18" y="284" class="l2" font-size="10.5">OWASP &amp; RFC 9106 §4 default</text>
+  </g>
+
+  <!-- Footer Source Line -->
+  <text x="36" y="422" class="faint mono" font-size="9.5" font-weight="500" letter-spacing="0.08em">COMPARISON MATRIX · ARGON2 VARIANTS · SOURCE: RFC 9106 &amp; OWASP PASSWORD STORAGE CHEAT SHEET</text>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="fig04-title fig04-desc">
+  <title id="fig04-title">OWASP Argon2id Minimum Thresholds and Concurrency RAM Budget</title>
+  <desc id="fig04-desc">Left panel shows the OWASP Argon2id minimum memory vs iterations ladder at p=1 from 46 MiB at t=1 down to 7 MiB at t=5. Right panel shows production tuning targets (100-300 ms per login) and concurrency RAM budgeting comparing 20 concurrent logins at 46 MiB (920 MiB) versus 19 MiB (380 MiB).</desc>
+  <defs>
+    <style>
+      .bg { fill: #F0EFEB; }
+      .ink { fill: #1C1C1A; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+      .l2 { fill: #4A4944; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+      .muted { fill: #8F8E88; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+      .faint { fill: #6A6963; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+      .paper { fill: #F0EFEB; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+      .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+      .rule { stroke: #DEDDD6; stroke-width: 0.9; }
+      .panel { fill: #F0EFEB; stroke: #DEDDD6; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" x="0" y="0" width="960" height="430" rx="16" />
+
+  <!-- Header -->
+  <text x="36" y="40" class="ink" font-size="18" font-weight="700" letter-spacing="-0.02em">OWASP Argon2id Threshold Ladder &amp; Concurrency RAM Budget</text>
+  <text x="36" y="60" class="muted" font-size="11.5" font-weight="400">Minimum memory (m) vs iterations (t) at parallelism p = 1, and peak memory under concurrent authentication load</text>
+  <line x1="36" y1="74" x2="924" y2="74" class="rule" />
+
+  <!-- LEFT PANEL: OWASP Minimum Threshold Ladder -->
+  <g transform="translate(36, 92)">
+    <rect class="panel" x="0" y="0" width="444" height="296" rx="10" />
+    <text x="20" y="26" class="muted mono" font-size="10" font-weight="600" letter-spacing="0.08em">01 · OWASP MINIMUM LADDER (p = 1)</text>
+    <text x="20" y="46" class="ink" font-size="14" font-weight="700" letter-spacing="-0.01em">Memory (m) vs Iterations (t)</text>
+    <line x1="20" y1="58" x2="424" y2="58" class="rule" />
+
+    <!-- Vertical gridlines inside bar area (x=122 to x=302 => 180px = 46 MiB => ~3.913 px/MiB) -->
+    <line x1="122" y1="72" x2="122" y2="254" class="rule" />
+    <line x1="200" y1="72" x2="200" y2="254" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3,3" />
+    <line x1="278" y1="72" x2="278" y2="254" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3,3" />
+    <text x="122" y="268" text-anchor="middle" class="muted mono" font-size="9">0</text>
+    <text x="200" y="268" text-anchor="middle" class="muted mono" font-size="9">20 MiB</text>
+    <text x="278" y="268" text-anchor="middle" class="muted mono" font-size="9">40 MiB</text>
+
+    <!-- Row 1: Option A: 46 MiB (47104 KiB), t=1, p=1 -> width = 180 -->
+    <text x="20" y="94" class="ink" font-size="11.5" font-weight="800">Option A · t=1</text>
+    <path d="M122,78 h169 a11,11 0 0 1 0,22 h-169 z" fill="#1C1C1A" />
+    <text x="312" y="93" class="ink mono" font-size="10.5" font-weight="700">46 MiB (47,104 KiB)</text>
+
+    <!-- Row 2: Option B: 19 MiB (19456 KiB), t=2, p=1 -> width = 74.3 -->
+    <text x="20" y="130" class="ink" font-size="11.5" font-weight="800">Option B · t=2</text>
+    <path d="M122,114 h63.3 a11,11 0 0 1 0,22 h-63.3 z" fill="#1C1C1A" />
+    <text x="208" y="129" class="ink mono" font-size="10.5" font-weight="700">19 MiB (19,456 KiB)</text>
+
+    <!-- Row 3: 12 MiB (12288 KiB), t=3, p=1 -> width = 47 -->
+    <text x="20" y="166" class="l2" font-size="11.5" font-weight="600">Floor · t=3</text>
+    <path d="M122,150 h36 a11,11 0 0 1 0,22 h-36 z" fill="#6A6963" />
+    <text x="180" y="165" class="l2 mono" font-size="10.5" font-weight="600">12 MiB (12,288 KiB)</text>
+
+    <!-- Row 4: 9 MiB (9216 KiB), t=4, p=1 -> width = 35.2 -->
+    <text x="20" y="202" class="l2" font-size="11.5" font-weight="600">Floor · t=4</text>
+    <path d="M122,186 h24.2 a11,11 0 0 1 0,22 h-24.2 z" fill="#8F8E88" />
+    <text x="168" y="201" class="l2 mono" font-size="10.5" font-weight="600">9 MiB (9,216 KiB)</text>
+
+    <!-- Row 5: 7 MiB (7168 KiB), t=5, p=1 -> width = 27.4 -->
+    <text x="20" y="238" class="l2" font-size="11.5" font-weight="600">Floor · t=5</text>
+    <path d="M122,222 h16.4 a11,11 0 0 1 0,22 h-16.4 z" fill="#B0AFA9" />
+    <text x="160" y="237" class="l2 mono" font-size="10.5" font-weight="600">7 MiB (7,168 KiB)</text>
+
+    <text x="20" y="284" class="muted" font-size="10">Options A &amp; B are OWASP primary recommended baselines.</text>
+  </g>
+
+  <!-- RIGHT PANEL: Production Tuning & Concurrency RAM Budget -->
+  <g transform="translate(500, 92)">
+    <rect class="panel" x="0" y="0" width="424" height="296" rx="10" />
+    <text x="20" y="26" class="muted mono" font-size="10" font-weight="600" letter-spacing="0.08em">02 · PRODUCTION TUNING &amp; RAM SIZING</text>
+    <text x="20" y="46" class="ink" font-size="14" font-weight="700" letter-spacing="-0.01em">Latency Target &amp; Concurrency Budget</text>
+    <line x1="20" y1="58" x2="404" y2="58" class="rule" />
+
+    <!-- Box 1: Target Latency Band -->
+    <rect x="20" y="72" width="384" height="54" rx="6" fill="#E4E3DC" />
+    <text x="34" y="92" class="muted mono" font-size="9.5" font-weight="600" letter-spacing="0.06em">TARGET LATENCY ON PRODUCTION HOST</text>
+    <text x="34" y="114" class="ink" font-size="15" font-weight="800">100–300 ms / login</text>
+    <text x="205" y="113" class="l2" font-size="10.5">Tune m first, then t to hit budget</text>
+
+    <!-- Box 2: Concurrency Formula -->
+    <rect x="20" y="138" width="384" height="44" rx="6" fill="#1C1C1A" />
+    <text x="34" y="156" class="muted mono" font-size="9" font-weight="600" letter-spacing="0.08em">PEAK MEMORY FORMULA</text>
+    <text x="34" y="173" class="paper mono" font-size="12" font-weight="700">Peak RAM = concurrent_logins × m</text>
+
+    <!-- Concrete Comparison: 20 concurrent logins -->
+    <text x="20" y="206" class="muted mono" font-size="9.5" font-weight="600" letter-spacing="0.06em">EXAMPLE: 20 CONCURRENT LOGINS</text>
+
+    <!-- Option A: 20 * 46 = 920 MiB (bar max 230px => 0.25 px/MiB) -->
+    <text x="20" y="228" class="ink" font-size="11" font-weight="700">Option A (46 MiB)</text>
+    <path d="M148,214 h219 a10,10 0 0 1 0,20 h-219 z" fill="#1C1C1A" />
+    <text x="260" y="228" text-anchor="middle" class="paper mono" font-size="10" font-weight="700">20 × 46 = 920 MiB</text>
+
+    <!-- Option B: 20 * 19 = 380 MiB (bar = 95px) -->
+    <text x="20" y="258" class="l2" font-size="11" font-weight="700">Option B (19 MiB)</text>
+    <path d="M148,244 h85 a10,10 0 0 1 0,20 h-85 z" fill="#6A6963" />
+    <text x="252" y="258" class="ink mono" font-size="10.5" font-weight="700">380 MiB (−58.7% RAM)</text>
+
+    <text x="20" y="284" class="muted" font-size="10">Bound worker concurrency (queue / semaphore) to prevent OOM.</text>
+  </g>
+
+  <!-- Footer Source Line -->
+  <text x="36" y="412" class="faint mono" font-size="9.5" font-weight="500" letter-spacing="0.08em">THRESHOLD LADDER &amp; MEMORY BUDGET · SOURCE: OWASP PASSWORD STORAGE CHEAT SHEET (ARGON2id)</text>
+</svg>
