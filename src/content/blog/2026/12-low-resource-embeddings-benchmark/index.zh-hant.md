@@ -6,7 +6,7 @@ category: "AI"
 tags: ["Embeddings", "Benchmark", "Low-Resource AI", "Information Retrieval", "Model2Vec", "Static Embeddings"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "10 min read"
+readTime: "11 min read"
 cardImage: ./cover.webp
 cardImageAlt: "521 題低資源嵌入實測報告封面圖：比較雜湊、LSA、Bekko Static、Blink-64M 與 bekko-a8m 的 MRR、延遲與記憶體"
 ---
@@ -145,6 +145,28 @@ cardImageAlt: "521 題低資源嵌入實測報告封面圖：比較雜湊、LSA�
 - **極省資源與超低延遲首選（`bekko-static-1024`）**：僅需 **244 MiB RAM**，單執行緒延遲 **0.3 / 0.5 ms**、吞吐 **約 1,500 chunks/s**，在 `w=0.3` 下即可達到 **R@10 45.5、MRR 34.4**，是 512 MB–1 GB 低資源主機最均衡的生產級解答。
 - **最高排序品質首選（`bekko-a8m`）**：當主機具備 **約 880 MiB RAM** 預算且對回答精準度要求極高時，`bekko-a8m` 以 **9 / 14 ms** 單執行緒延遲拿下全場最高 **R@20 58.8** 與 **MRR 37.1**。
 - **超高吞吐批次建索引備選（`blink-multilingual-64M`）**：若業務重心在於海量文件快速寫入與秒級重建索引，**415 MiB RAM** 與 **26,735 chunks/s** 的 `blink-multilingual-64M`（R@20 57.3、MRR 33.2）則是無可取代的吞吐王者。
+
+---
+
+## 番外實測：本機 bekko-a8m 對比 OpenAI text-embedding-3-small（個人有限純中文測試）
+
+在決定採用本機輕量模型之前，許多團隊都會問一個現實問題：**如果把資料送去呼叫雲端 Embedding API（例如 `OpenAI text-embedding-3-small`），檢索品質會不會明顯海放本機模型？**
+
+> **測試限制聲明：** **這只是個人有限純中文語料與查詢下的實測結果**，僅供低資源本機部署與雲端 API 的體感參考，不能直接外推為通用多語系基準。
+
+| 方法 | R@10 | MRR | 單次查詢延遲 |
+| :--- | :---: | :---: | :---: |
+| 只用關鍵字（BM25） | 44.9 | 34.3 | — |
+| 現行預設：雜湊 | 34.4 | 27.5 | `< 1 ms` |
+| OpenAI text-embedding-3-small | 42.5 | 35.0 | 約 180 ms（呼叫 API） |
+| **bekko-a8m（本機）** | **44.7** | **35.8** | **約 5–10 ms** |
+
+<figure class="fig">
+<img src="/images/lowres-bench/bench-local-vs-openai-zh.svg" alt="個人有限純中文測試下，BM25、現行預設雜湊、OpenAI text-embedding-3-small 與本機 bekko-a8m 的 R@10、MRR 與單次查詢延遲對比圖" width="960" height="360" loading="lazy" />
+<figcaption>FIG 06 // 番外對比（這只是個人有限純中文語料與查詢下的實測結果，僅供低資源本機部署與雲端 API 的體感參考，不能直接外推為通用多語系基準）：本機 bekko-a8m 在 R@10（44.7）與 MRR（35.8）皆略高於 OpenAI text-embedding-3-small，且查詢延遲從約 180 ms 降至約 5–10 ms。</figcaption>
+</figure>
+
+在這組個人有限的純中文測試中，本機 8M 主動參數的 `bekko-a8m` 在前 10 名命中率（`44.7` vs `42.5`）與排序 MRR（`35.8` vs `35.0`）上都略勝呼叫遠端 API 的 `OpenAI text-embedding-3-small`，同時把單次查詢延遲從約 `180 ms` 壓低到約 `5–10 ms`，且完全不需把檔案內容送出本機。
 
 ---
 

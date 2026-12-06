@@ -6,7 +6,7 @@ category: "AI"
 tags: ["Embeddings", "Benchmark", "Low-Resource AI", "Information Retrieval", "Model2Vec", "Static Embeddings"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "10 min read"
+readTime: "11 min read"
 cardImage: ./cover.webp
 cardImageAlt: "Editorial benchmark cover comparing Hashing, LSA, Bekko Static, Blink-64M, and bekko-a8m across 521 real queries, MRR, p95 latency, and RAM"
 ---
@@ -110,6 +110,26 @@ To test whether smarter classical engineering could rescue zero-neural baselines
   <img src="/images/lowres-bench/bench-rrf-weight-shift.svg" alt="Paired comparison chart showing R@10, R@20, and MRR gains across every model when shifting RRF vector weight from w=1.0 to w=0.3" width="960" height="400" loading="lazy" />
   <figcaption>Effect of tuning RRF vector weight from w=1.0 to w=0.3: every model improves across R@10, R@20, and MRR because BM25 retains exact-match authority while vectors contribute semantic recall.</figcaption>
 </figure>
+
+---
+
+## Bonus Evaluation: Local bekko-a8m vs. OpenAI text-embedding-3-small (Limited Personal Chinese-Only Test)
+
+> **Caveat:** **This is only a personal, limited, Chinese-only evaluation**—useful as a sanity check between local low-resource models and a cloud API on Chinese notes/files, not a universal multilingual benchmark.
+
+| Method / Model | R@10 | MRR | Single-Query Latency |
+| --- | ---: | ---: | --- |
+| `BM25 only (Keyword)` | 44.9 | 34.3 | — |
+| `Current Default: Hash` | 34.4 | 27.5 | &lt; 1 ms |
+| `OpenAI text-embedding-3-small` | 42.5 | 35.0 | ~180 ms (API call) |
+| **`bekko-a8m` (Local)** | **44.7** | **35.8** | **~5–10 ms** |
+
+<figure class="fig">
+  <img src="/images/lowres-bench/bench-local-vs-openai-zh.svg" alt="Comparison chart of BM25 only, Current Default Hash, OpenAI text-embedding-3-small, and local bekko-a8m on a limited personal Chinese-only evaluation across R@10, MRR, and single-query latency" width="960" height="360" loading="lazy" />
+  <figcaption>Limited personal Chinese-only evaluation (not a universal multilingual benchmark): local bekko-a8m edges out OpenAI text-embedding-3-small on R@10 (44.7 vs. 42.5) and MRR (35.8 vs. 35.0) while running in ~5–10 ms locally instead of ~180 ms over a network API call.</figcaption>
+</figure>
+
+In this limited personal Chinese-only run, local `bekko-a8m` edges out `OpenAI text-embedding-3-small` on both R@10 (**44.7** vs. **42.5**) and MRR (**35.8** vs. **35.0**) while cutting single-query latency from **~180 ms** (network API call) down to **~5–10 ms** locally with zero external data transfer.
 
 ---
 

@@ -6,7 +6,7 @@ category: "AI"
 tags: ["Embeddings", "Benchmark", "Low-Resource AI", "Information Retrieval", "Model2Vec", "Static Embeddings"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "10 min read"
+readTime: "11 min read"
 cardImage: ./cover.webp
 cardImageAlt: "521 题低资源嵌入实测报告封面图：比较哈希、LSA、Bekko Static、Blink-64M 与 bekko-a8m 的 MRR、延迟与内存"
 ---
@@ -101,6 +101,26 @@ cardImageAlt: "521 题低资源嵌入实测报告封面图：比较哈希、LSA�
   <figcaption>图 4 · RRF 向量权重调优效应：将向量权重由 w=1.0 下调至 w=0.3 后，所有模型的 R@10 与 MRR 全线提升，让混合检索不再被向量噪声反噬。</figcaption>
 </figure>
 
+## 番外实测：本地 bekko-a8m 对比 OpenAI text-embedding-3-small（个人有限纯中文测试）
+
+> **说明**：**这只是个人有限纯中文语料与查询下的实测结果**，仅作本地低资源模型与云端 API 的参考对比，不能直接外推为通用多语种基准。
+
+为了验证纯本地紧凑模型与常见云端向量 API 在中文检索上的实际差距，我在个人有限的纯中文语料与查询集上追加了一组横向对比（分别考察前 10 名命中率 R@10、排序质量 MRR 与单次查询延迟）：
+
+| 方案 | 前 10 名命中率 (R@10) | 排序质量 (MRR) | 单次查询延迟 |
+| :--- | :---: | :---: | :---: |
+| 只用关键字（BM25） | 44.9 | 34.3 | — |
+| 现行默认：哈希 | 34.4 | 27.5 | < 1 ms |
+| `OpenAI text-embedding-3-small` | 42.5 | 35.0 | 约 180 ms（调用 API） |
+| `bekko-a8m`（本地） | 44.7 | 35.8 | 约 5–10 ms |
+
+<figure class="fig">
+  <img src="/images/lowres-bench/bench-local-vs-openai-zh.svg" width="960" height="360" alt="个人有限纯中文测试下本地 bekko-a8m 与 OpenAI text-embedding-3-small、BM25 及哈希基线的 R@10、MRR 与延迟对比图" loading="lazy" />
+  <figcaption>图 5 · 番外实测对比（仅限个人有限纯中文语料与查询，不代表通用多语种基准）：本地 8M 主动参数的 bekko-a8m 在 R@10（44.7）与 MRR（35.8）上略胜 OpenAI text-embedding-3-small（42.5 / 35.0），同时将单次查询延迟从约 180 ms 降至约 5–10 ms。</figcaption>
+</figure>
+
+在这组个人有限的纯中文测试中，本地 8M 主动参数的 `bekko-a8m` 在前 10 名命中率（`44.7` vs `42.5`）与排序 MRR（`35.8` vs `35.0`）上均略胜远程调用的 `OpenAI text-embedding-3-small`，同时将单次查询延迟从约 `180 ms` 降至约 `5–10 ms`，且文件内容完全不出本地。
+
 ## 五、四项关键结论与多账号生产架构现实
 
 把上面三张表的数据放到真实多租户生产系统的约束下审视，可以提炼出四项非常明确的工程结论：
@@ -134,7 +154,7 @@ cardImageAlt: "521 题低资源嵌入实测报告封面图：比较哈希、LSA�
 
 <figure class="fig">
   <img src="/images/lowres-bench/bench-multiaccount-scaling.svg" width="960" height="380" alt="多账号生产环境下 LSA 每账号独立重训与预训练 Bekko 模型共享词表免重训的扩展性对比图" loading="lazy" />
-  <figcaption>图 5 · 多账号扩展性对比：LSA 随账号与语料增长不断膨胀并面临全量重嵌（Full Re-embedding）成本，而预训练的 bekko-static 与 bekko-a8m 全平台共享同一套权重，实现新账号零冷启动与旧向量永久有效。</figcaption>
+  <figcaption>图 6 · 多账号扩展性对比：LSA 随账号与语料增长不断膨胀并面临全量重嵌（Full Re-embedding）成本，而预训练的 bekko-static 与 bekko-a8m 全平台共享同一套权重，实现新账号零冷启动与旧向量永久有效。</figcaption>
 </figure>
 
 结合内存与延迟预算，最终选型非常清晰：
