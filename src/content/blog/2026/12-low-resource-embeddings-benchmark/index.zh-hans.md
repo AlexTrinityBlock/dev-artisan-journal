@@ -17,7 +17,7 @@ cardImageAlt: "521 题低资源嵌入实测报告封面图：比较哈希、LSA�
 
 <p class="mfig-source-note"><strong>前篇指南与评测模型来源：</strong>架构指南 <a href="/zh-hans/blog/2026/12-low-resource-embeddings-2026/">2026 低资源主机嵌入模型实战指南</a>；评测论文 <a href="https://arxiv.org/abs/2607.25180" target="_blank" rel="noopener">Bekko Embedding: Parameter-Efficient Multilingual Retrieval with Ultra-Compact Encoders</a>；评测模型 <a href="https://huggingface.co/hotchpotch/bekko-static-embedding-v1" target="_blank" rel="noopener">hotchpotch/bekko-static-embedding-v1</a>、<a href="https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m" target="_blank" rel="noopener">hotchpotch/bekko-embedding-v1-a8m</a>、<a href="https://huggingface.co/minishlab/blink-multilingual-64M" target="_blank" rel="noopener">minishlab/blink-multilingual-64M</a>、<a href="https://huggingface.co/minishlab/potion-multilingual-128M" target="_blank" rel="noopener">minishlab/potion-multilingual-128M</a> 与 <a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener">intfloat/multilingual-e5-small</a>。</p>
 
-## 一、评测方法与交互式实测仪表盘
+## 一、评测方法与实验设定
 
 本次实测完全对标实际线上检索管线，避免人工合成数据集带来的失真：
 
@@ -25,11 +25,6 @@ cardImageAlt: "521 题低资源嵌入实测报告封面图：比较哈希、LSA�
 - **核心评估指标**：同时考察召回率 **R@10**、**R@20**（正确答案是否进入前 10 / 前 20 候选集）以及排序质量 **MRR**（Mean Reciprocal Rank，正确答案排在越靠前位置得分越高）。
 - **混合检索与 RRF 权重**：采用与线上一致的 `BM25 + 向量检索` 倒数排序融合（Reciprocal Rank Fusion, RRF），其中 `w` 代表向量分支的融合权重（线上现行默认为 `w=1.0`，本次实测同时对比 `w=1.0` 与下调后的 `w=0.3`）。
 - **资源与吞吐基准**：在单线程环境下跑完 **300 题真实查询**，记录模型常驻内存（RAM）、查询延迟分布（p50 / p95，单位 ms）与分块编码吞吐量（chunks/s）。所有文本嵌入与索引计算均在 100% 本地完成。
-
-你可以通过下方的**交互式实测对比仪表盘**，按内存上限、延迟预算与 RRF 权重筛选候选方案，直观观察各模型在质量与资源之间的帕累托前沿：
-
-<div id="lrb-demo-root" data-lang="zh-hans"></div>
-<script defer src="/js/lowres-bench-demo.js"></script>
 
 ## 二、521 题检索质量对决（`w=0.3` 混合检索 vs 基线）
 
@@ -44,6 +39,11 @@ cardImageAlt: "521 题低资源嵌入实测报告封面图：比较哈希、LSA�
 | `blink-multilingual-64M`（混合） | `w=0.3` | 43.3 | 57.3 | 33.2 |
 | `bekko-a8m`（混合） | `w=0.3` | **45.5** | **58.8** | **37.1** |
 | `multilingual-e5-small`（混合） | `w=0.3` | 44.2 | 57.9 | 33.5 |
+
+<figure class="fig">
+  <img src="/images/lowres-bench/bench-quality-metrics.svg" width="960" height="440" alt="521 题真实查询下各模型 R@10、R@20 与 MRR 三指标并列统计柱状图" loading="lazy" />
+  <figcaption>图 1 · 521 题检索质量三指标对比（R@10、R@20、MRR）：bekko-a8m 在三项指标上全面领先，bekko-static-1024 稳步超越纯 BM25 基线，而 w=1.0 下的现行哈希则显著拉低整体表现。</figcaption>
+</figure>
 
 这组数据立刻暴露出两个与直觉相反的事实：
 
@@ -64,8 +64,8 @@ cardImageAlt: "521 题低资源嵌入实测报告封面图：比较哈希、LSA�
 | `potion-multilingual-128M` | 1,666 MiB | 0.02 / 0.05 ms | 3,663 chunks/s |
 
 <figure class="fig">
-  <img src="/images/lowres-bench/bench-mrr-vs-latency.svg" width="960" height="440" alt="521 题真实查询 MRR 排序质量与 300 题单线程 p95 延迟对比图" loading="lazy" />
-  <figcaption>图 1 · 检索质量（MRR）与单线程尾延迟（p95）分布：bekko-static 以 244 MiB 内存与 0.5 ms p95 守住亚毫秒极速区间，bekko-a8m 则以 14 ms p95 换取全场最高的 37.1 MRR。</figcaption>
+  <img src="/images/lowres-bench/bench-resource-throughput.svg" width="960" height="480" alt="300 题单线程压测下各模型的 RAM 内存占用、p50/p95 延迟与 chunks/s 吞吐量三面板统计图" loading="lazy" />
+  <figcaption>图 2 · 单线程 300 题资源与吞吐三面板对比（RAM、p50/p95 延迟与 chunks/s 吞吐量）：bekko-static 仅用 244 MiB RAM 即可维持 0.3/0.5 ms 亚毫秒响应，而 blink-multilingual-64M 跑出 26,735 chunks/s 的最高写入吞吐。</figcaption>
 </figure>
 
 从资源与延迟的二维象限中，可以清楚看到三类架构的工程取舍：
@@ -73,6 +73,11 @@ cardImageAlt: "521 题低资源嵌入实测报告封面图：比较哈希、LSA�
 - **极端吞吐型静态模型**：`blink-multilingual-64M` 展现出惊人的单线程查表效率，p50/p95 仅为 `0.01 / 0.02 ms`，吞吐高达 `26,735 chunks/s`，内存为 `415 MiB`；而 `potion-multilingual-128M` 虽然延迟同样极低（`0.02 / 0.05 ms`），内存却膨胀至 `1,666 MiB`，已超出 1 GB 级低资源主机的安全水位。
 - **256–512 MB 内存甜点区**：`bekko-static` 仅需 `244 MiB` RAM，单线程查询 p50/p95 稳定在 `0.3 / 0.5 ms`，写入吞吐约 `1,500 chunks/s`，既能在百兆内存节点上常驻，又能维持优于纯 BM25 的排序质量。
 - **高质量紧凑编码器**：`bekko-a8m`（PyTorch）占用 `880 MiB` RAM，单线程查询 p50/p95 为 `9 / 14 ms`——作为对比，传统轻量编码器 `multilingual-e5-small` 虽然内存略低（`572 MiB`），但单线程 p95 延迟飙升至 `73 ms`，吞吐跌至 `3.3 chunks/s`，且 MRR（`33.5`）反而大幅落后 `bekko-a8m`（`37.1`）。
+
+<figure class="fig">
+  <img src="/images/lowres-bench/bench-mrr-vs-latency.svg" width="960" height="440" alt="521 题真实查询 MRR 排序质量与 300 题单线程 p95 延迟对比图" loading="lazy" />
+  <figcaption>图 3 · 检索质量（MRR）与单线程尾延迟（p95）分布：bekko-static 以 244 MiB 内存与 0.5 ms p95 守住亚毫秒极速区间，bekko-a8m 则以 14 ms p95 换取全场最高的 37.1 MRR。</figcaption>
+</figure>
 
 ## 四、经典加权哈希、LSA 与 RRF 权重（`w=1.0` vs `w=0.3`）完整对比
 
@@ -93,7 +98,7 @@ cardImageAlt: "521 题低资源嵌入实测报告封面图：比较哈希、LSA�
 
 <figure class="fig">
   <img src="/images/lowres-bench/bench-rrf-weight-shift.svg" width="960" height="400" alt="RRF 向量权重从 w=1.0 调整至 w=0.3 后各模型 R@10 与 MRR 跃升对比图" loading="lazy" />
-  <figcaption>图 2 · RRF 向量权重调优效应：将向量权重由 w=1.0 下调至 w=0.3 后，所有模型的 R@10 与 MRR 全线提升，让混合检索不再被向量噪声反噬。</figcaption>
+  <figcaption>图 4 · RRF 向量权重调优效应：将向量权重由 w=1.0 下调至 w=0.3 后，所有模型的 R@10 与 MRR 全线提升，让混合检索不再被向量噪声反噬。</figcaption>
 </figure>
 
 ## 五、四项关键结论与多账号生产架构现实
@@ -126,6 +131,11 @@ cardImageAlt: "521 题低资源嵌入实测报告封面图：比较哈希、LSA�
 ### 4. 预训练模型（`bekko-static` / `bekko-a8m`）实现免重训与最佳 MRR
 
 与 LSA 截然相反，`bekko-static` 与 `bekko-a8m` 都是通用预训练模型：**完全不需要针对用户的语料库做任何训练**。在多账号系统中，全平台只需共享同一套静态词表或紧凑编码器权重，新账号零冷启动、旧向量永久有效、新增文档即刻写入即刻可搜。
+
+<figure class="fig">
+  <img src="/images/lowres-bench/bench-multiaccount-scaling.svg" width="960" height="380" alt="多账号生产环境下 LSA 每账号独立重训与预训练 Bekko 模型共享词表免重训的扩展性对比图" loading="lazy" />
+  <figcaption>图 5 · 多账号扩展性对比：LSA 随账号与语料增长不断膨胀并面临全量重嵌（Full Re-embedding）成本，而预训练的 bekko-static 与 bekko-a8m 全平台共享同一套权重，实现新账号零冷启动与旧向量永久有效。</figcaption>
+</figure>
 
 结合内存与延迟预算，最终选型非常清晰：
 - **内存受限（约 250–400 MiB）且追求亚毫秒响应**：选择 `bekko-static-1024`（`244 MiB` RAM，p95 `0.5 ms`，MRR `34.4`）搭配 `w=0.3` RRF；若写入吞吐是首要瓶颈，可考虑 `blink-multilingual-64M`（`415 MiB` RAM，`26,735 chunks/s`）。

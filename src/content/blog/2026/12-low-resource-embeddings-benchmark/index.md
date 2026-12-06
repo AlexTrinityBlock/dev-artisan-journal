@@ -17,11 +17,6 @@ In our [2026 Low-Resource Embeddings Field Guide](/blog/2026/12-low-resource-emb
 
 <p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="/blog/2026/12-low-resource-embeddings-2026/">2026 Low-Resource Embeddings Field Guide</a> · <a href="https://huggingface.co/hotchpotch/bekko-static-embedding-v1">hotchpotch/bekko-static-embedding-v1</a> · <a href="https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m">hotchpotch/bekko-embedding-v1-a8m</a> · <a href="https://huggingface.co/minishlab/blink-multilingual-64M">minishlab/blink-multilingual-64M</a> · <a href="https://huggingface.co/minishlab/potion-multilingual-128M">minishlab/potion-multilingual-128M</a> · <a href="https://huggingface.co/intfloat/multilingual-e5-small">intfloat/multilingual-e5-small</a> · <a href="https://arxiv.org/abs/2607.25180">Bekko Embedding: Parameter-Efficient Multilingual Retrieval with Ultra-Compact Encoders</a></p>
 
-Explore the interactive benchmark explorer below to compare **R@10**, **R@20**, **MRR**, **p50/p95 query latency**, **indexing throughput**, and **RAM footprint** across `w=1.0` and `w=0.3` RRF weights before reading the full breakdown.
-
-<div id="lrb-demo-root" data-lang="en"></div>
-<script defer src="/js/lowres-bench-demo.js"></script>
-
 ---
 
 ## 1. Benchmark Methodology
@@ -56,8 +51,8 @@ Two numbers jump off the table:
 2. **`bekko-a8m` at `w=0.3` leads every metric simultaneously**, reaching **45.5 R@10**, **58.8 R@20**, and **37.1 MRR**—outperforming even `multilingual-e5-small` (33.5 MRR) while `bekko-static-1024` matches or edges out BM25 in R@10 (45.5) and MRR (34.4) with zero Transformer layers at inference time.
 
 <figure class="fig">
-  <img src="/images/lowres-bench/bench-mrr-vs-latency.svg" alt="Scatter and comparison chart plotting MRR against single-threaded p95 query latency and RAM footprint across Hash, LSA 128d/256d, blink-multilingual-64M, bekko-static-1024, bekko-a8m, and multilingual-e5-small" width="960" height="440" loading="lazy" />
-  <figcaption>MRR versus single-threaded p95 query latency (300 real queries) and model RAM footprint: bekko-static-1024 delivers sub-millisecond p95 (0.5 ms) at 244 MiB, while bekko-a8m hits the highest MRR (37.1) at 14 ms p95—5.2x faster at p95 than multilingual-e5-small (73 ms).</figcaption>
+  <img src="/images/lowres-bench/bench-quality-metrics.svg" alt="Side-by-side grouped comparison chart of R@10, R@20, and MRR across 521 real queries for BM25 only, Current Hash (w=1.0), bekko-static-1024, bekko-static-256, blink-multilingual-64M, bekko-a8m, and multilingual-e5-small (w=0.3)" width="960" height="440" loading="lazy" />
+  <figcaption>521-query hybrid retrieval quality (R@10, R@20, and MRR): Current Hash at w=1.0 drops 6.8 MRR points below BM25 alone (27.5 vs. 34.3), whereas bekko-a8m at w=0.3 leads all three metrics (45.5 R@10, 58.8 R@20, 37.1 MRR) and bekko-static-1024 matches or beats BM25 with zero Transformer layers.</figcaption>
 </figure>
 
 ---
@@ -81,6 +76,18 @@ Look at the operational spread:
 - **`bekko-static`** uses just **244 MiB RAM**, answers queries in **0.3 ms p50 / 0.5 ms p95**, and indexes at **~1,500 chunks/s**—virtually indistinguishable from hashing in query latency while beating every hashing and LSA variant in MRR.
 - **`bekko-a8m` (PyTorch)** consumes **880 MiB RAM** and runs at **9 ms p50 / 14 ms p95** (8 chunks/s indexing), which is **5.2x faster at p95** than `multilingual-e5-small` (**30 ms p50 / 73 ms p95**, 3.3 chunks/s) while delivering **+3.6 MRR** over `e5-small`.
 - **`potion-multilingual-128M`** is blazingly fast at inference (**0.02 / 0.05 ms**, 3,663 chunks/s), but its **1,666 MiB** memory footprint pushes it out of the sub-1 GB low-resource tier.
+
+<figure class="fig">
+  <img src="/images/lowres-bench/bench-resource-throughput.svg" alt="Multi-panel statistical chart comparing RAM footprint (MiB), single-threaded p50 and p95 query latency (ms), and indexing throughput (chunks/s) across 300 real queries for Hash, bekko-static, blink-multilingual-64M, bekko-a8m, multilingual-e5-small, and potion-multilingual-128M" width="960" height="480" loading="lazy" />
+  <figcaption>Single-threaded resource and throughput profile (300 real queries): blink-multilingual-64M leads ingestion at 26,735 chunks/s (0.01 / 0.02 ms query latency, 415 MiB RAM), bekko-static keeps RAM at 244 MiB with 0.3 / 0.5 ms queries, and bekko-a8m stays under 1 GB (880 MiB) at 9 / 14 ms.</figcaption>
+</figure>
+
+### Latency vs. Quality Trade-Off
+
+<figure class="fig">
+  <img src="/images/lowres-bench/bench-mrr-vs-latency.svg" alt="Scatter and comparison chart plotting MRR against single-threaded p95 query latency and RAM footprint across Hash, LSA 128d/256d, blink-multilingual-64M, bekko-static-1024, bekko-a8m, and multilingual-e5-small" width="960" height="440" loading="lazy" />
+  <figcaption>MRR versus single-threaded p95 query latency (300 real queries) and model RAM footprint: bekko-static-1024 delivers sub-millisecond p95 (0.5 ms) at 244 MiB, while bekko-a8m hits the highest MRR (37.1) at 14 ms p95—5.2x faster at p95 than multilingual-e5-small (73 ms).</figcaption>
+</figure>
 
 ---
 
@@ -136,6 +143,11 @@ Unlike LSA, pre-trained static and ultra-compact models require **zero per-repo 
 - **Best overall retrieval quality:** **`bekko-a8m`** (`w=0.3`) tops the benchmark at **37.1 MRR**, **58.8 R@20**, and **45.5 R@10** in **880 MiB RAM** and **9 / 14 ms** latency—beating `multilingual-e5-small` on both accuracy and speed.
 - **Best sub-millisecond / 256 MB–512 MB tier:** **`bekko-static-1024`** (`w=0.3`) delivers **34.4 MRR** and **45.5 R@10** in **244 MiB RAM** at **0.3 / 0.5 ms** query latency and **~1,500 chunks/s** indexing.
 - **Fastest bulk indexer:** **`blink-multilingual-64M`** (`w=0.3`) hits **57.3 R@20** and **33.2 MRR** in **415 MiB RAM** at **26,735 chunks/s** and **0.01 / 0.02 ms** query latency.
+
+<figure class="fig">
+  <img src="/images/lowres-bench/bench-multiaccount-scaling.svg" alt="Scaling comparison chart contrasting per-account LSA (linear vocabulary RAM growth, per-tenant SVD fitting, and full re-embedding on retrain) against shared pre-trained Bekko static and a8m models (constant RAM and zero re-embedding)" width="960" height="380" loading="lazy" />
+  <figcaption>Multi-account scaling comparison: per-account LSA multiplies vocabulary and projection memory (90.3 MiB for 44,942 terms at 256d per index) and forces full re-embedding on every retrain, whereas pre-trained Bekko models share a single constant-memory weights footprint across all tenants.</figcaption>
+</figure>
 
 ---
 

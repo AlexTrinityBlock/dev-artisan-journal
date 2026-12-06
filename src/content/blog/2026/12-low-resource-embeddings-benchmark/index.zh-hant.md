@@ -15,13 +15,6 @@ cardImageAlt: "521 題低資源嵌入實測報告封面圖：比較雜湊、LSA�
 
 <p class="mfig-source-note"><strong>延伸閱讀與官方模型來源：</strong>前導架構指南 <a href="/zh-hant/blog/2026/12-low-resource-embeddings-2026/">2026 低資源主機嵌入模型實戰指南</a>；論文 <a href="https://arxiv.org/abs/2607.25180" target="_blank" rel="noopener noreferrer">Bekko Embedding: Parameter-Efficient Multilingual Retrieval with Ultra-Compact Encoders</a>；實測模型 <a href="https://huggingface.co/hotchpotch/bekko-static-embedding-v1" target="_blank" rel="noopener noreferrer">hotchpotch/bekko-static-embedding-v1</a>、<a href="https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m" target="_blank" rel="noopener noreferrer">hotchpotch/bekko-embedding-v1-a8m</a>、<a href="https://huggingface.co/minishlab/blink-multilingual-64M" target="_blank" rel="noopener noreferrer">minishlab/blink-multilingual-64M</a>、<a href="https://huggingface.co/minishlab/potion-multilingual-128M" target="_blank" rel="noopener noreferrer">minishlab/potion-multilingual-128M</a> 與 <a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener noreferrer">intfloat/multilingual-e5-small</a>。</p>
 
-## 互動式實測數據探索儀表板
-
-你可以透過下方互動式儀表板，切換檢視不同 RRF 向量權重（`w=1.0` 與 `w=0.3`）、記憶體上限與延遲門檻，即時比對各候選方案的 R@10、R@20、MRR 與單執行緒吞吐量表現：
-
-<div id="lrb-demo-root" data-lang="zh-hant"></div>
-<script defer src="/js/lowres-bench-demo.js"></script>
-
 ---
 
 ## 評測方法與實驗設計
@@ -49,6 +42,11 @@ cardImageAlt: "521 題低資源嵌入實測報告封面圖：比較雜湊、LSA�
 | `bekko-a8m` | `w=0.3` | **45.5** | **58.8** | **37.1** |
 | `multilingual-e5-small` | `w=0.3` | 44.2 | 57.9 | 33.5 |
 
+<figure class="fig">
+<img src="/images/lowres-bench/bench-quality-metrics.svg" alt="521 題真實查詢混合檢索品質統計圖：並列比較純 BM25、w=1.0 雜湊基線與各 w=0.3 預訓練模型的 R@10、R@20 與 MRR" width="960" height="440" loading="lazy" />
+<figcaption>FIG 01 // 521 題真實查詢混合檢索品質三指標並列長條圖（R@10、R@20、MRR）：bekko-a8m（w=0.3）以 R@10 45.5、R@20 58.8、MRR 37.1 全面領先；bekko-static-1024 亦以 R@10 45.5、MRR 34.4 穩定超越純 BM25，反觀現行 w=1.0 雜湊基線全指標明顯倒退。</figcaption>
+</figure>
+
 從這張總表可以立刻看出兩個驚人的事實：第一，現行正式環境把 384 維雜湊向量以 `w=1.0` 混入 `BM25`，不僅沒有加分，反而讓 R@10 從 44.9 暴跌到 34.4、MRR 從 34.3 跌到 27.5；第二，當我們把權重調整為 `w=0.3` 並換上預訓練語意模型後，`bekko-a8m` 取得全場最高的 **MRR 37.1** 與 **R@20 58.8**，而純查表架構的 `bekko-static-1024` 也以 **R@10 45.5** 與 **MRR 34.4** 穩穩超越純 `BM25`。
 
 ---
@@ -67,8 +65,8 @@ cardImageAlt: "521 題低資源嵌入實測報告封面圖：比較雜湊、LSA�
 | `potion-multilingual-128M` | 1,666 MiB | 0.02 / 0.05 ms | 3,663 chunks/s |
 
 <figure class="fig">
-<img src="/images/lowres-bench/bench-mrr-vs-latency.svg" alt="521 題真實查詢 MRR 與單執行緒 p95 延遲及記憶體氣泡對照圖：比較雜湊、LSA、bekko-static、blink-64M、bekko-a8m 與 multilingual-e5-small" width="960" height="440" loading="lazy" />
-<figcaption>FIG 01 // 排序品質（MRR）與單執行緒查詢 p95 延遲、記憶體佔用對照：bekko-static-1024 以 244 MiB 與 0.5 ms p95 坐落於極致性價比甜蜜點，bekko-a8m 則以 880 MiB 與 14 ms p95 拿下全場最高 MRR 37.1。</figcaption>
+<img src="/images/lowres-bench/bench-resource-throughput.svg" alt="300 題單執行緒資源與吞吐量三面板統計圖：比較各模型的駐留記憶體（MiB）、p50/p95 查詢延遲（ms）與建索引吞吐量（chunks/s）" width="960" height="480" loading="lazy" />
+<figcaption>FIG 02 // 300 題單執行緒資源與吞吐量三面板統計圖（駐留記憶體、p50/p95 查詢延遲、建索引吞吐量）：blink-multilingual-64M 以 26,735 chunks/s 與 0.02 ms p95 創下吞吐上限；bekko-static 僅佔 244 MiB 且延遲低至 0.5 ms p95；potion-multilingual-128M 則因 1,666 MiB 記憶體門檻超出多數低資源容器預算。</figcaption>
 </figure>
 
 這組數據揭露了靜態查表模型與神經編碼器之間巨大的速度落差：
@@ -77,6 +75,11 @@ cardImageAlt: "521 題低資源嵌入實測報告封面圖：比較雜湊、LSA�
 - **`bekko-static` 兼顧記憶體與精準度**：僅需 **244 MiB** 記憶體與 **0.3 / 0.5 ms** 查詢延遲，就能跑出約 **1,500 chunks/s** 的穩定吞吐，對 512 MB–1 GB VPS 非常友善。
 - **`bekko-a8m` 擊敗傳統小型 Transformer**：在 PyTorch 單執行緒下佔用 **880 MiB**、p50/p95 為 **9 / 14 ms**，不僅比 `multilingual-e5-small`（30 / 73 ms）快上數倍，MRR 更大幅領先 3.6 個百分點（37.1 vs 33.5）。
 - **`potion-multilingual-128M` 記憶體門檻過高**：雖然速度極快（0.02 / 0.05 ms、3,663 chunks/s），但 **1,666 MiB** 的駐留記憶體已超出多數低資源容器的承受範圍。
+
+<figure class="fig">
+<img src="/images/lowres-bench/bench-mrr-vs-latency.svg" alt="521 題真實查詢 MRR 與單執行緒 p95 延遲及記憶體氣泡對照圖：比較雜湊、LSA、bekko-static、blink-64M、bekko-a8m 與 multilingual-e5-small" width="960" height="440" loading="lazy" />
+<figcaption>FIG 03 // 排序品質（MRR）與單執行緒查詢 p95 延遲、記憶體佔用對照：bekko-static-1024 以 244 MiB 與 0.5 ms p95 坐落於極致性價比甜蜜點，bekko-a8m 則以 880 MiB 與 14 ms p95 拿下全場最高 MRR 37.1。</figcaption>
+</figure>
 
 ---
 
@@ -97,7 +100,7 @@ cardImageAlt: "521 題低資源嵌入實測報告封面圖：比較雜湊、LSA�
 
 <figure class="fig">
 <img src="/images/lowres-bench/bench-rrf-weight-shift.svg" alt="RRF 向量權重從 w=1.0 調降至 w=0.3 對各模型 R@10、R@20 與 MRR 的全面拉升效果比較圖" width="960" height="400" loading="lazy" />
-<figcaption>FIG 02 // RRF 向量權重從 w=1.0 調整為 w=0.3 的實測位移圖：降權後 BM25 重新主導精準字詞錨定，所有測試方案的 R@10、R@20 與 MRR 同步出現顯著躍升。</figcaption>
+<figcaption>FIG 04 // RRF 向量權重從 w=1.0 調整為 w=0.3 的實測位移圖：降權後 BM25 重新主導精準字詞錨定，所有測試方案的 R@10、R@20 與 MRR 同步出現顯著躍升。</figcaption>
 </figure>
 
 ---
@@ -131,6 +134,11 @@ cardImageAlt: "521 題低資源嵌入實測報告封面圖：比較雜湊、LSA�
 ### 4. 預訓練模型勝出：免重訓、跨帳號共用、MRR 最高
 
 與 LSA 形成鮮明對比的是，`bekko-static` 與 `bekko-a8m` 這類預訓練輕量模型**完全不需要針對你的檔案庫進行訓練**，卻能交出全場最高的 MRR。在多帳號系統中，所有租戶可以共用同一份唯讀模型權重，新增檔案只需要做單次前向查表或推論，徹底免除重訓與全量重算向量的負擔。
+
+<figure class="fig">
+<img src="/images/lowres-bench/bench-multiaccount-scaling.svg" alt="多帳號架構下 LSA 隨帳號數量與詞表線性膨脹並需頻繁重訓，對比預訓練 Bekko 共享唯讀權重與 O(1) 記憶體擴展的結構圖" width="960" height="380" loading="lazy" />
+<figcaption>FIG 05 // 多帳號系統擴展性對比：LSA 每個帳號皆須維護獨立 SVD 詞表矩陣且擴充語料時得全量重算歷史向量；預訓練 Bekko 模型則由所有帳號共用單一唯讀權重，新增文件僅需單次前向查表或推論。</figcaption>
+</figure>
 
 根據主機資源預算，最終選型建議十分明確：
 
