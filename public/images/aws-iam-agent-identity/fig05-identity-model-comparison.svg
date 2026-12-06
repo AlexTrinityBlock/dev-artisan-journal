@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="Comparison of three identity models: Shared IAM Role, IAM Roles Anywhere, and AWS-Native Agent and Workload Identity">
+  <defs>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#555555"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="960" height="460" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="24" y="26" font-family="ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#555555">ARCHITECTURE COMPARISON // WORKLOAD &amp; AGENT ATTRIBUTION</text>
+  <text x="936" y="26" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#555555">AWS IAM PREVIEW · 2026</text>
+  <text x="24" y="49" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.3" fill="#111111">Three Identity Models: Shared Role vs. Roles Anywhere vs. Native SPIFFE</text>
+  <line x1="24" y1="62" x2="936" y2="62" stroke="#d4d4d0" stroke-width="1"/>
+
+  <!-- Column 1: Shared IAM Role (Legacy) -->
+  <rect x="24" y="76" width="292" height="360" rx="6" fill="#f7f7f5" stroke="#d4d4d0" stroke-width="1"/>
+  <rect x="24" y="76" width="292" height="48" rx="6" fill="#f7f7f5"/>
+  <line x1="24" y1="124" x2="316" y2="124" stroke="#d4d4d0" stroke-width="1"/>
+  <text x="40" y="95" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#555555">01 · LEGACY</text>
+  <text x="40" y="114" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#111111">Shared IAM Role</text>
+
+  <!-- Col 1 Layer 1: Multiple Pods / Agents -->
+  <rect x="40" y="140" width="124" height="52" rx="4" fill="#ffffff" stroke="#d4d4d0" stroke-width="1"/>
+  <text x="102" y="162" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#111111">EKS Pod / Agent A</text>
+  <text x="102" y="179" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#555555">Shared SA</text>
+
+  <rect x="176" y="140" width="124" height="52" rx="4" fill="#ffffff" stroke="#d4d4d0" stroke-width="1"/>
+  <text x="238" y="162" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#111111">EKS Pod / Agent B</text>
+  <text x="238" y="179" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#555555">Shared SA</text>
+
+  <!-- Col 1 Arrows 1 -> 2 -->
+  <path d="M 102 192 L 102 206 L 170 206 L 170 222" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#arrow-muted)"/>
+  <path d="M 238 192 L 238 206 L 170 206" fill="none" stroke="#555555" stroke-width="1.2"/>
+
+  <!-- Col 1 Layer 2: 1 IAM Role -->
+  <rect x="40" y="226" width="260" height="62" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="170" y="246" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#111111">1 Shared IAM Role</text>
+  <text x="170" y="262" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#555555">arn:aws:iam::1111:role/shared-app</text>
+  <text x="170" y="278" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#555555">All agents collapse into one caller</text>
+
+  <!-- Col 1 Arrow 2 -> 3 -->
+  <line x1="170" y1="288" x2="170" y2="314" stroke="#555555" stroke-width="1.2" marker-end="url(#arrow-muted)"/>
+
+  <!-- Col 1 Layer 3: Blind spot -->
+  <rect x="40" y="318" width="260" height="104" rx="4" fill="#ffffff" stroke="#d4d4d0" stroke-width="1"/>
+  <rect x="40" y="318" width="4" height="104" rx="2" fill="#555555"/>
+  <text x="54" y="338" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#111111">BLIND SPOT IN AUDIT &amp; POLICY</text>
+  <text x="54" y="357" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#555555">• CloudTrail logs shared role ARN only</text>
+  <text x="54" y="375" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#555555">• S3 / KMS policies cannot isolate</text>
+  <text x="62" y="390" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#555555">Agent A vs. Agent B</text>
+  <text x="54" y="408" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#555555">• Outbound SaaS relies on static keys</text>
+
+  <!-- Column 2: IAM Roles Anywhere (External -> AWS) -->
+  <rect x="334" y="76" width="292" height="360" rx="6" fill="#f7f7f5" stroke="#d4d4d0" stroke-width="1"/>
+  <rect x="334" y="76" width="292" height="48" rx="6" fill="#f7f7f5"/>
+  <line x1="334" y1="124" x2="626" y2="124" stroke="#d4d4d0" stroke-width="1"/>
+  <text x="350" y="95" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#555555">02 · EXTERNAL → AWS</text>
+  <text x="350" y="114" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#111111">IAM Roles Anywhere</text>
+
+  <!-- Col 2 Layer 1: On-Prem + External X.509 -->
+  <rect x="350" y="140" width="260" height="52" rx="4" fill="#ffffff" stroke="#d4d4d0" stroke-width="1"/>
+  <text x="480" y="162" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#111111">On-Prem / Non-AWS Workload</text>
+  <text x="480" y="179" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#555555">+ External X.509 Cert (Private CA)</text>
+
+  <!-- Col 2 Arrow 1 -> 2 -->
+  <line x1="480" y1="192" x2="480" y2="222" stroke="#555555" stroke-width="1.2" marker-end="url(#arrow-muted)"/>
+  <text x="488" y="211" font-family="ui-monospace, monospace" font-size="9" fill="#555555">AssumeRole</text>
+
+  <!-- Col 2 Layer 2: Trust Anchor + IAM Role -->
+  <rect x="350" y="226" width="260" height="62" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+  <text x="480" y="246" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#111111">Trust Anchor + IAM Role</text>
+  <text x="480" y="262" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#555555">Exchanges external X.509 for STS</text>
+  <text x="480" y="278" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#555555">Direction: Inbound to AWS only</text>
+
+  <!-- Col 2 Arrow 2 -> 3 -->
+  <line x1="480" y1="288" x2="480" y2="314" stroke="#555555" stroke-width="1.2" marker-end="url(#arrow-muted)"/>
+
+  <!-- Col 2 Layer 3: AWS Services Only -->
+  <rect x="350" y="318" width="260" height="104" rx="4" fill="#ffffff" stroke="#d4d4d0" stroke-width="1"/>
+  <rect x="350" y="318" width="4" height="104" rx="2" fill="#555555"/>
+  <text x="364" y="338" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#111111">AWS SERVICES ONLY</text>
+  <text x="364" y="357" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#555555">• Issues SigV4 creds for AWS APIs</text>
+  <text x="364" y="375" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#555555">• Requires operating external PKI</text>
+  <text x="364" y="393" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#555555">• No outbound JWT-SVID for SaaS</text>
+  <text x="364" y="411" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#555555">• No managed X.509-SVID for mTLS</text>
+
+  <!-- Column 3: Agent & Workload Identity (AWS-Native) -->
+  <rect x="644" y="76" width="292" height="360" rx="6" fill="#f7f7f5" stroke="#111111" stroke-width="1.4"/>
+  <path d="M 644 82 Q 644 76 650 76 L 930 76 Q 936 76 936 82 L 936 124 L 644 124 Z" fill="#111111"/>
+  <text x="660" y="95" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#d4d4d0">03 · AWS-NATIVE (PREVIEW)</text>
+  <text x="660" y="114" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">Agent &amp; Workload Identity</text>
+
+  <!-- Col 3 Layer 1: EKS / AgentCore Attestation -->
+  <rect x="660" y="140" width="260" height="52" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+  <text x="790" y="162" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#111111">EKS / AgentCore Attestation</text>
+  <text x="790" y="179" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#555555">Platform-verified workload runtime</text>
+
+  <!-- Col 3 Arrow 1 -> 2 -->
+  <line x1="790" y1="192" x2="790" y2="222" stroke="#111111" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+  <text x="798" y="211" font-family="ui-monospace, monospace" font-size="9" font-weight="600" fill="#111111">Attests</text>
+
+  <!-- Col 3 Layer 2: SPIFFE ID + IAM Role -->
+  <rect x="660" y="226" width="260" height="62" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+  <text x="790" y="246" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#111111">SPIFFE ID + IAM Role</text>
+  <text x="790" y="262" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#111111">aws:OriginIdentity/Subject</text>
+  <text x="790" y="278" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#555555">Cryptographic per-agent identity</text>
+
+  <!-- Col 3 Branching Arrows 2 -> 3 -->
+  <line x1="790" y1="288" x2="790" y2="302" stroke="#111111" stroke-width="1.3"/>
+  <line x1="701" y1="302" x2="879" y2="302" stroke="#111111" stroke-width="1.3"/>
+  <line x1="701" y1="302" x2="701" y2="314" stroke="#111111" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+  <line x1="790" y1="302" x2="790" y2="314" stroke="#111111" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+  <line x1="879" y1="302" x2="879" y2="314" stroke="#111111" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+
+  <!-- Col 3 Layer 3: 3 Outputs -->
+  <rect x="660" y="318" width="82" height="58" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="701" y="339" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#111111">SigV4</text>
+  <text x="701" y="353" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#111111">Session</text>
+  <text x="701" y="367" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" fill="#555555">AWS APIs</text>
+
+  <rect x="749" y="318" width="82" height="58" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="790" y="339" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#111111">JWT-SVID</text>
+  <text x="790" y="353" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#111111">Token</text>
+  <text x="790" y="367" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" fill="#555555">SaaS OIDC</text>
+
+  <rect x="838" y="318" width="82" height="58" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="879" y="339" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#111111">X.509-SVID</text>
+  <text x="879" y="353" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#111111">Cert</text>
+  <text x="879" y="367" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" fill="#555555">mTLS</text>
+
+  <!-- Col 3 Attribution Footer Bar -->
+  <rect x="660" y="384" width="260" height="38" rx="4" fill="#111111"/>
+  <text x="790" y="401" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">CloudTrail + IAM Policy Attribution</text>
+  <text x="790" y="415" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#d4d4d0">Per-workload &amp; per-agent granularity</text>
+
+  <!-- Footer -->
+  <text x="24" y="451" font-family="ui-monospace, monospace" font-size="9" font-weight="500" letter-spacing="0.8" fill="#555555">FIG 05 · IDENTITY MODEL COMPARISON · DEV ARTISAN // JOURNAL</text>
+</svg>

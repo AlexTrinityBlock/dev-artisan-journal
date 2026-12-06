@@ -12,6 +12,7 @@ export interface UIStrings {
   site: {
     title: string;
     description: string;
+    keywords: string;
   };
   header: {
     logoSub: string;
@@ -127,9 +128,11 @@ export interface UIStrings {
 
 const en: UIStrings = {
   site: {
-    title: 'DEV ARTISAN // JOURNAL — Alex.Hsiao',
+    title: 'DEV ARTISAN // JOURNAL — Alex.Hsiao (Wei-Chun Hsiao · 蕭維均)',
     description:
-      'Technical publication & systems architecture journal of Alex.Hsiao — Full-Stack GenAI Engineer.',
+      'Technical publication & systems architecture journal of Alex.Hsiao (Wei-Chun Hsiao · 蕭維均) — Full-Stack GenAI Engineer.',
+    keywords:
+      '蕭維均, Alex.Hsiao, Alex Hsiao, Wei-Chun Hsiao, Full-Stack GenAI Engineer, GenAI Systems Architect, Kubernetes, NVIDIA GPU Operator, HAMi, LangGraph, Multi-Agent Systems, ISO 27001',
   },
   header: {
     logoSub: 'Alex.Hsiao · Full-Stack GenAI Engineer',
@@ -158,7 +161,7 @@ const en: UIStrings = {
     navTopics: 'Topics & Taxonomy',
     credentials: 'CREDENTIALS',
     copyright: (year) =>
-      `© ${year} Alex.Hsiao (Wei-Chun Hsiao). Crafted with Astro & Design Token Mono Palette.`,
+      `© ${year} Alex.Hsiao (Wei-Chun Hsiao · 蕭維均). Crafted with Astro & Design Token Mono Palette.`,
     fontMeta: 'FONT: INTER / MONO',
     paletteMeta: 'PALETTE: #1C1C1A / #F0EFEB',
   },
@@ -191,7 +194,7 @@ const en: UIStrings = {
   articles: {
     metaTitle: 'Articles — DEV ARTISAN // JOURNAL',
     metaDescription:
-      'Technical articles and architecture dispatches by Alex.Hsiao — Full-Stack GenAI Engineer.',
+      'Technical articles and architecture dispatches by Alex.Hsiao (Wei-Chun Hsiao · 蕭維均) — Full-Stack GenAI Engineer.',
     tag: 'SYSTEM // 02 · TECHNICAL DISPATCHES',
     title: 'Articles & Architecture Briefs',
     desc: (posts, domains) =>
@@ -264,9 +267,11 @@ const en: UIStrings = {
 
 const zhHant: UIStrings = {
   site: {
-    title: 'DEV ARTISAN // JOURNAL — Alex.Hsiao',
+    title: 'DEV ARTISAN // JOURNAL — Alex.Hsiao（蕭維均 / Wei-Chun Hsiao）',
     description:
-      'Alex.Hsiao 的技術刊物與系統架構筆記 — 全端 GenAI 工程師。',
+      'Alex.Hsiao（蕭維均 / Wei-Chun Hsiao）的技術刊物與系統架構筆記 — 全端 GenAI 工程師。',
+    keywords:
+      '蕭維均, Alex.Hsiao, Alex Hsiao, Wei-Chun Hsiao, 全端 GenAI 工程師, Full-Stack GenAI Engineer, GenAI 系統架構師, Kubernetes, NVIDIA GPU Operator, HAMi, LangGraph, 多代理系統, ISO 27001',
   },
   header: {
     logoSub: 'Alex.Hsiao · 全端 GenAI 工程師',
@@ -295,7 +300,7 @@ const zhHant: UIStrings = {
     navTopics: '主題與分類',
     credentials: 'CREDENTIALS',
     copyright: (year) =>
-      `© ${year} Alex.Hsiao（Wei-Chun Hsiao）· 以 Astro 與 Design Token Mono 色系手工構築。`,
+      `© ${year} Alex.Hsiao（蕭維均 / Wei-Chun Hsiao）· 以 Astro 與 Design Token Mono 色系手工構築。`,
     fontMeta: 'FONT: INTER / MONO',
     paletteMeta: 'PALETTE: #1C1C1A / #F0EFEB',
   },
@@ -328,7 +333,7 @@ const zhHant: UIStrings = {
   articles: {
     metaTitle: '文章 — DEV ARTISAN // JOURNAL',
     metaDescription:
-      'Alex.Hsiao 的技術文章與架構筆記 — 全端 GenAI 工程師。',
+      'Alex.Hsiao（蕭維均 / Wei-Chun Hsiao）的技術文章與架構筆記 — 全端 GenAI 工程師。',
     tag: 'SYSTEM // 02 · TECHNICAL DISPATCHES',
     title: '文章與架構簡報',
     desc: (posts, domains) =>
@@ -399,9 +404,11 @@ const zhHant: UIStrings = {
 
 const zhHans: UIStrings = {
   site: {
-    title: 'DEV ARTISAN // JOURNAL — Alex.Hsiao',
+    title: 'DEV ARTISAN // JOURNAL — Alex.Hsiao（萧维均 · 蕭維均 / Wei-Chun Hsiao）',
     description:
-      'Alex.Hsiao 的技术刊物与系统架构笔记 — 全栈 GenAI 工程师。',
+      'Alex.Hsiao（萧维均 · 蕭維均 / Wei-Chun Hsiao）的技术刊物与系统架构笔记 — 全栈 GenAI 工程师。',
+    keywords:
+      '萧维均, 蕭維均, Alex.Hsiao, Alex Hsiao, Wei-Chun Hsiao, 全栈 GenAI 工程师, Full-Stack GenAI Engineer, GenAI 系统架构师, Kubernetes, NVIDIA GPU Operator, HAMi, LangGraph, 多代理系统, ISO 27001',
   },
   header: {
     logoSub: 'Alex.Hsiao · 全栈 GenAI 工程师',
@@ -430,7 +437,7 @@ const zhHans: UIStrings = {
     navTopics: '主题与分类',
     credentials: 'CREDENTIALS',
     copyright: (year) =>
-      `© ${year} Alex.Hsiao（Wei-Chun Hsiao）· 以 Astro 与 Design Token Mono 色系手工构建。`,
+      `© ${year} Alex.Hsiao（萧维均 · 蕭維均 / Wei-Chun Hsiao）· 以 Astro 与 Design Token Mono 色系手工构建。`,
     fontMeta: 'FONT: INTER / MONO',
     paletteMeta: 'PALETTE: #1C1C1A / #F0EFEB',
   },
@@ -463,7 +470,7 @@ const zhHans: UIStrings = {
   articles: {
     metaTitle: '文章 — DEV ARTISAN // JOURNAL',
     metaDescription:
-      'Alex.Hsiao 的技术文章与架构笔记 — 全栈 GenAI 工程师。',
+      'Alex.Hsiao（萧维均 · 蕭維均 / Wei-Chun Hsiao）的技术文章与架构笔记 — 全栈 GenAI 工程师。',
     tag: 'SYSTEM // 02 · TECHNICAL DISPATCHES',
     title: '文章与架构简报',
     desc: (posts, domains) =>

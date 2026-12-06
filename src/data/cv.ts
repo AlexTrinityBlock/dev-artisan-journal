@@ -79,16 +79,16 @@ export interface CVData {
 
 const en: CVData = {
   seo: {
-    title: 'Alex.Hsiao (Wei-Chun Hsiao) — Full-Stack GenAI Engineer',
+    title: 'Alex.Hsiao (Wei-Chun Hsiao · 蕭維均) — Full-Stack GenAI Engineer',
     description:
-      'Curriculum Vitae and verified credentials of Alex.Hsiao — Full-Stack GenAI Engineer. 6 professional certifications, an IEEE publication, and ~4.5 years of software engineering experience.',
+      'Curriculum Vitae and verified credentials of Alex.Hsiao (Wei-Chun Hsiao · 蕭維均) — Full-Stack GenAI Engineer. 6 professional certifications, an IEEE publication, and ~4.5 years of software engineering experience.',
   },
   hero: {
     tag: 'SYSTEM // 01 · CANDIDATE PROFILE',
     role: 'FULL-STACK GENAI ENGINEER',
     status: 'ACTIVE // TAIPEI NODE',
     name: 'Alex Hsiao',
-    alias: '(Wei-Chun Hsiao)',
+    alias: '(Wei-Chun Hsiao · 蕭維均)',
     intro:
       'Currently serving as a <strong>Full-Stack GenAI Engineer</strong> at Tatung System Technologies, with hands-on expertise spanning full-stack application development, LLM agents and RAG pipelines, containerized GPU infrastructure (NVIDIA GPU Operator & HAMi), stateful Multi-Agent LLMs with LangGraph, distributed microservices, and ISO/IEC 27001 security compliance.',
     ledger: [
@@ -367,7 +367,7 @@ const en: CVData = {
     locationText:
       'Stationed in <strong>Taipei, Taiwan (UTC+8)</strong>. Available for on-site & hybrid engineering roles in Taipei, and worldwide remote collaboration across distributed teams.',
     term: [
-      { k: '> CANDIDATE:', v: 'Alex.Hsiao (Wei-Chun Hsiao)' },
+      { k: '> CANDIDATE:', v: 'Alex.Hsiao (Wei-Chun Hsiao · 蕭維均)' },
       { k: '> LOCATION:', v: 'Taipei, Taiwan (UTC+8 · CST)' },
       { k: '> WORK MODE:', v: 'Taipei Hybrid / On-Site & Global Remote' },
       { k: '> STATUS:', v: 'ONLINE // OPEN FOR SENIOR ROLES' },
@@ -386,16 +386,16 @@ const en: CVData = {
 
 const zhHant: CVData = {
   seo: {
-    title: 'Alex.Hsiao（Wei-Chun Hsiao）— 全端 GenAI 工程師',
+    title: 'Alex.Hsiao（蕭維均 / Wei-Chun Hsiao）— 全端 GenAI 工程師',
     description:
-      'Alex.Hsiao 的完整履歷與可驗證認證 — 全端 GenAI 工程師。六項專業認證、IEEE 論文發表，以及約 4.5 年軟體工程經驗。',
+      'Alex.Hsiao（蕭維均 / Wei-Chun Hsiao）的完整履歷與可驗證認證 — 全端 GenAI 工程師。六項專業認證、IEEE 論文發表，以及約 4.5 年軟體工程經驗。',
   },
   hero: {
     tag: 'SYSTEM // 01 · CANDIDATE PROFILE',
     role: 'FULL-STACK GENAI ENGINEER',
     status: 'ACTIVE // TAIPEI NODE',
     name: 'Alex Hsiao',
-    alias: '（Wei-Chun Hsiao）',
+    alias: '（蕭維均 / Wei-Chun Hsiao）',
     intro:
       '目前於大同世界科技擔任 <strong>全端 GenAI 工程師</strong>，實務經驗涵蓋全端應用開發、LLM Agent 與 RAG 檢索流程、容器化 GPU 基礎設施（NVIDIA GPU Operator 與 HAMi）、以 LangGraph 打造具狀態的多代理 LLM、分散式微服務，以及 ISO/IEC 27001 安全合規。',
     ledger: [
@@ -674,7 +674,7 @@ const zhHant: CVData = {
     locationText:
       '常駐<strong>台北，台灣（UTC+8）</strong>。可配合台北的到班與混合辦公職務，並支援全球分散式團隊的遠端協作。',
     term: [
-      { k: '> 應徵者：', v: 'Alex.Hsiao（Wei-Chun Hsiao）' },
+      { k: '> 應徵者：', v: 'Alex.Hsiao（蕭維均 / Wei-Chun Hsiao）' },
       { k: '> 地點：', v: '台北，台灣（UTC+8 · CST）' },
       { k: '> 工作模式：', v: '台北混合 / 到班，以及全球遠端' },
       { k: '> 狀態：', v: 'ONLINE // 開放資深職缺' },
@@ -693,16 +693,16 @@ const zhHant: CVData = {
 
 const zhHans: CVData = {
   seo: {
-    title: 'Alex.Hsiao（Wei-Chun Hsiao）— 全栈 GenAI 工程师',
+    title: 'Alex.Hsiao（萧维均 · 蕭維均 / Wei-Chun Hsiao）— 全栈 GenAI 工程师',
     description:
-      'Alex.Hsiao 的完整履历与可验证认证 — 全栈 GenAI 工程师。六项专业认证、IEEE 论文发表，以及约 4.5 年软件工程经验。',
+      'Alex.Hsiao（萧维均 · 蕭維均 / Wei-Chun Hsiao）的完整履历与可验证认证 — 全栈 GenAI 工程师。六项专业认证、IEEE 论文发表，以及约 4.5 年软件工程经验。',
   },
   hero: {
     tag: 'SYSTEM // 01 · CANDIDATE PROFILE',
     role: 'FULL-STACK GENAI ENGINEER',
     status: 'ACTIVE // TAIPEI NODE',
     name: 'Alex Hsiao',
-    alias: '（Wei-Chun Hsiao）',
+    alias: '（萧维均 · 蕭維均 / Wei-Chun Hsiao）',
     intro:
       '目前于大同世界科技担任 <strong>全栈 GenAI 工程师</strong>，实践经验涵盖全栈应用开发、LLM Agent 与 RAG 检索流程、容器化 GPU 基础设施（NVIDIA GPU Operator 与 HAMi）、以 LangGraph 构建有状态的多代理 LLM、分布式微服务，以及 ISO/IEC 27001 安全合规。',
     ledger: [
@@ -980,7 +980,7 @@ const zhHans: CVData = {
     locationText:
       '常驻<strong>台北，台湾（UTC+8）</strong>。可配合台北的到岗与混合办公职位，并支持全球分布式团队的远程协作。',
     term: [
-      { k: '> 应聘者：', v: 'Alex.Hsiao（Wei-Chun Hsiao）' },
+      { k: '> 应聘者：', v: 'Alex.Hsiao（萧维均 · 蕭維均 / Wei-Chun Hsiao）' },
       { k: '> 地点：', v: '台北，台湾（UTC+8 · CST）' },
       { k: '> 工作模式：', v: '台北混合 / 到岗，以及全球远程' },
       { k: '> 状态：', v: 'ONLINE // 开放资深职位' },
