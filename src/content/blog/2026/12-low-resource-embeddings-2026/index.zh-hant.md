@@ -6,7 +6,7 @@ category: "AI"
 tags: ["Embeddings", "Low-Resource AI", "Model2Vec", "Static Embeddings", "Information Retrieval", "SQLite", "Quantization"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "12 min read"
+readTime: "13 min read"
 cardImage: ./cover.webp
 cardImageAlt: "2026 低資源嵌入模型指南封面圖：集結 Blink、Bekko、Model2Vec、MongoDB LEAF 與 scikit-learn 官方標誌與五層記憶體光譜"
 ---
@@ -74,6 +74,12 @@ lsa = make_pipeline(
 
 2025 至 2026 年低資源檢索最大的架構突破，在於**靜態嵌入（Static Embeddings）的復興**：模型在推論期不再執行任何多頭注意力（Self-Attention）或前饋網路計算——**主動計算參數（Active Parameters）為 0**——僅透過高覆蓋率子詞切分與查表加權（Lookup + Mean/Weighted Pooling）即產生句向量。這讓單核 CPU 吞吐量直接跨越「每秒數千至上萬句」的門檻。
 
+### 科普：什麼是靜態嵌入？為何「查表」能改變低資源檢索的遊戲規則？
+
+- **直覺比喻（字典查表 vs. 即時翻譯官）：** 傳統 Transformer 就像一位即時翻譯官，每讀一句話都要透過自注意力機制（`O(N^2)`）讓字詞彼此反覆對話、推敲語境；而「靜態嵌入（Static Embedding）」則像預先編纂好一本超級語義字典，每個字詞在訓練時就已經定好固定的向量座標，推論時只需**拆詞、查表、加權平均**，完全不做深層神經網路運算。
+- **為什麼 2026 的靜態嵌入比十年前的 Word2Vec / GloVe 強大得多？** 早期 Word2Vec 僅靠局部共現統計，詞表小且常出現 `[UNK]` 未知詞；而 2026 的新一代靜態模型（如 `Blink`、`Model2Vec`、`Bekko-static`）把大型教師模型（如 `BGE-M3`）的語義結構蒸餾進靜態矩陣，或用數億組對比學習語對從頭訓練，搭配 20 萬～25 萬級多語子詞詞表，讓單純的查表操作就能擁有接近大型 Transformer 的跨語系與檢索對齊能力。
+- **靜態嵌入的實務意義與邊界：** 它把文本嵌入從「GPU 算力密集型」降維成「CPU 記憶體查表型」（吞吐量提升 100–500 倍，且無上下文長度二次方爆炸）；代價是它對詞序與否定句不敏感（例如「狗咬人」與「人咬狗」平均後幾乎相同），因此最適合作為高吞吐初篩（Recall）、邊緣裝置分類，或搭配 BM25 / 小型剪枝編碼器組成混合檢索。
+
 ### 1. `minishlab/blink-multilingual-64M` 與 Model2Vec 家族
 
 由 MinishLab 推出的 [`minishlab/blink-multilingual-64M`](https://huggingface.co/minishlab/blink-multilingual-64M)（Apache / MIT 授權，基於 [`Model2Vec`](https://github.com/MinishLab/model2vec) 生態）針對多語系與極端低資源部署進行了深度優化：
@@ -139,7 +145,7 @@ Hugging Face `sentence-transformers` 團隊同步釋出的靜態 MRL 模型，�
 
 ---
 
-## 第四層：自由研究（深度架構分析）
+## 第四層：低資源主機的記憶體陷阱、執行期選型與 SQLite 混合檢索架構
 
 在實戰部署中，決定一台 512 MB RAM 主機是否會發生 OOM 的關鍵，往往不只是模型檔案的 MB 數，而是**參數結構分離、執行期記憶體池行為與單檔檢索架構**的總和。
 
