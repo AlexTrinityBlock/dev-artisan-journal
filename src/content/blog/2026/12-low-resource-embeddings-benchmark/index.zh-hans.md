@@ -1,19 +1,19 @@
 ---
 title: "低资源嵌入实测报告：521 题真实查询下的哈希、LSA、Bekko Static、Blink 与 a8m 全面对决"
-description: "接续 2026 低资源嵌入模型指南，本文整理 521 题真实对话检索与 300 题单线程延迟实测数据，完整比较 BM25、哈希向量、TF-IDF/BM25 加权哈希、LSA（128/256 维）、bekko-static、blink-multilingual-64M、bekko-a8m、multilingual-e5-small 与 potion-multilingual-128M 的 R@10、R@20、MRR、内存与 p50/p95 延迟，并揭示 RRF 权重从 w=1.0 降至 w=0.3 与多账号免重训架构的关键结论。"
+description: "接续 2026 低资源嵌入模型指南，本文整理 521 题真实对话检索与 300 题单线程延迟实测数据，完整比较 BM25、哈希向量、TF-IDF/BM25 加权哈希、LSA（128/256 维）、bekko-static、blink-multilingual-64M、bekko-a8m、multilingual-e5-small 与 potion-multilingual-128M 的 R@10、R@20、MRR、内存与 p50/p95 延迟，并补充 nDCG@10 评测与「向量召回 + RAM BM25 重排（RRF）」两阶段架构实测，揭示 RRF 权重调整与免持久化 BM25 索引表生产架构的关键结论。"
 pubDate: 2026-12-06
 category: "AI"
 tags: ["Embeddings", "Benchmark", "Low-Resource AI", "Information Retrieval", "Model2Vec", "Static Embeddings"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "11 min read"
+readTime: "12 min read"
 cardImage: ./cover.webp
 cardImageAlt: "521 题低资源嵌入实测报告封面图：比较哈希、LSA、Bekko Static、Blink-64M 与 bekko-a8m 的 MRR、延迟与内存"
 ---
 
 在上一篇[2026 低资源主机嵌入模型实战指南](/zh-hans/blog/2026/12-low-resource-embeddings-2026/)中，我们从架构层面梳理了从无状态统计基线、静态查表模型到极简剪枝编码器的五层技术光谱。但公开榜单上的 MMTEB 分数，往往无法直接回答真实生产环境中的核心问题：**当检索对象是用户自己的笔记、对话记忆与多语言文档，且后端运行在单线程、百兆级内存预算下时，谁能真正跑赢纯 BM25？**
 
-本文整理了一套贴近真实生产环境的本地端基准测试：基于 **521 题真实历史搜索查询**与 **300 题单线程延迟压测**，全程 100% 本地计算、不向外部发送任何文件内容，完整评测了现行哈希向量、TF-IDF/BM25 加权哈希、LSA（128 维与 256 维）、`bekko-static`（256 / 1024 维）、`blink-multilingual-64M`、`bekko-a8m`、`multilingual-e5-small` 与 `potion-multilingual-128M`。实测结果不仅打破了「随便加个轻量向量就能提升混合检索」的直觉，更揭示了 **RRF 向量权重（`w=1.0` 降至 `w=0.3`）**与**多账号免重训架构**的决定性差异。
+本文整理了一套贴近真实生产环境的本地端基准测试：基于 **521 题真实历史搜索查询**与 **300 题单线程延迟压测**，全程 100% 本地计算、不向外部发送任何文件内容，完整评测了现行哈希向量、TF-IDF/BM25 加权哈希、LSA（128 维与 256 维）、`bekko-static`（256 / 1024 维）、`blink-multilingual-64M`、`bekko-a8m`、`multilingual-e5-small` 与 `potion-multilingual-128M`。在此基础上，本文进一步补充了 **nDCG@10 排序质量评测**与**「向量召回 + RAM BM25 重排（RRF）」两阶段架构实测**。结果不仅打破了「随便加个轻量向量就能提升混合检索」的直觉，更揭示了 **RRF 向量权重（`w=1.0` 降至 `w=0.3`）**、**内存内 BM25 重排替代持久化 BM25 索引表**以及**多账号免重训架构**的决定性差异。
 
 <p class="mfig-source-note"><strong>前篇指南与评测模型来源：</strong>架构指南 <a href="/zh-hans/blog/2026/12-low-resource-embeddings-2026/">2026 低资源主机嵌入模型实战指南</a>；评测论文 <a href="https://arxiv.org/abs/2607.25180" target="_blank" rel="noopener">Bekko Embedding: Parameter-Efficient Multilingual Retrieval with Ultra-Compact Encoders</a>；评测模型 <a href="https://huggingface.co/hotchpotch/bekko-static-embedding-v1" target="_blank" rel="noopener">hotchpotch/bekko-static-embedding-v1</a>、<a href="https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m" target="_blank" rel="noopener">hotchpotch/bekko-embedding-v1-a8m</a>、<a href="https://huggingface.co/minishlab/blink-multilingual-64M" target="_blank" rel="noopener">minishlab/blink-multilingual-64M</a>、<a href="https://huggingface.co/minishlab/potion-multilingual-128M" target="_blank" rel="noopener">minishlab/potion-multilingual-128M</a> 与 <a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener">intfloat/multilingual-e5-small</a>。</p>
 
@@ -160,5 +160,34 @@ cardImageAlt: "521 题低资源嵌入实测报告封面图：比较哈希、LSA�
 结合内存与延迟预算，最终选型非常清晰：
 - **内存受限（约 250–400 MiB）且追求亚毫秒响应**：选择 `bekko-static-1024`（`244 MiB` RAM，p95 `0.5 ms`，MRR `34.4`）搭配 `w=0.3` RRF；若写入吞吐是首要瓶颈，可考虑 `blink-multilingual-64M`（`415 MiB` RAM，`26,735 chunks/s`）。
 - **内存充足（约 1 GiB）且追求最高排序精度**：直接上 `bekko-a8m`（`880 MiB` RAM，p95 `14 ms`，R@20 `58.8`，MRR `37.1`），在单线程 CPU 环境下即可交出全面领先的检索质量。
+- **希望免除持久化 BM25 索引表运维负担**：采用 **`Vector Recall -> RAM BM25 RRF` 两阶段架构**，先以向量召回 Top-K 候选集，再在内存中即时执行 BM25 算分与 RRF 融合重排；实测在消除磁盘索引与写入锁的同时，nDCG@10 在统计上逼近甚至超越单独维护的 BM25 表。
+
+## 进阶实测：向量召回 + RAM BM25 重排（RRF）的 nDCG@10 表现与工程优点
+
+在多账号生产环境中，除了选对嵌入模型，另一个常见的工程痛点是**持久化 BM25 倒排表（或 SQLite FTS 表）的维护成本**：每次写入都要同步更新分词索引、处理写入锁竞争，还要面对多账号分词表迁移与磁盘占用膨胀。为了验证「**只保留向量索引，召回候选集后再在内存（RAM）中即时做 BM25 重排与 RRF 融合**」是否可行，我们以 **nDCG@10**（归一化折损累计增益，直接衡量前 10 名排序与相关性分级质量）为指标，对比了纯向量召回、RAM BM25 重排/RRF、现行 BM25 表以及正式环境 `BM25 + OpenAI 1536` 的表现（含 95% 置信区间）：
+
+| 系统 | nDCG@10 | 与现行 BM25 表比较 | 与正式环境比较 |
+| :--- | :---: | :---: | :---: |
+| 现行 BM25 表 | 60.7 | — | −3.0 |
+| BM25 + OpenAI 1536（正式环境） | **63.7** | +3.0 | — |
+| `static-256` 纯向量 | 45.3 | −15.4 | −18.4 |
+| `static-256` → RAM BM25 重排 | 55.9 | −4.8 [−7.4, −2.2] | −7.8 |
+| `a8m` 纯向量 | 53.5 | −7.2 | −10.2 |
+| `a8m` → RAM BM25 RRF | 59.2 | −1.4 [−4.5, +1.6] | −4.4 |
+| `OpenAI 1536` 纯向量 | 55.0 | −5.7 | −8.7 |
+| `OpenAI 1536` → RAM BM25 RRF | 62.0 | +1.3 | −1.7 [−3.7, +0.4] |
+| `OpenAI 512` → RAM BM25 RRF | 60.5 | −0.2 | −3.2 |
+
+<figure class="fig">
+  <img src="/images/lowres-bench/bench-ndcg-ram-bm25-rerank.svg" width="960" height="460" alt="nDCG@10 实测对比图：纯向量召回对比 RAM BM25 重排/RRF 与现行 BM25 表及正式环境的差距与 95% 置信区间" loading="lazy" />
+  <figcaption>图 7 · 向量召回结合内存内 BM25 重排（RAM BM25 RRF）的 nDCG@10 实测：static-256 跃升 +10.6（45.3 → 55.9）、a8m 升至 59.2（与现行 BM25 表差距仅 −1.4 [−4.5, +1.6]）、OpenAI 1536 升至 62.0（超越单用 BM25 表 +1.3，并逼近正式环境 −1.7 [−3.7, +0.4]）。</figcaption>
+</figure>
+
+这组 nDCG@10 实测数据清晰展示了两阶段 **RAM BM25 重排 / RRF** 架构的四项核心优点：
+
+1. **大幅拉升纯向量排序质量（+5.7 至 +10.6 nDCG@10）**：纯向量检索虽然具备语义泛化能力，但容易漏掉专有名词、文件名、代码标识符与精确字词锚定（例如 `static-256` 纯向量仅 `45.3`、`a8m` 纯向量 `53.5`、`OpenAI 1536` 纯向量 `55.0`）。在向量召回的 Top-K 候选集上叠加 RAM BM25 重排后，精确字词信号被立刻补回，`static-256` 跃升 `+10.6` 至 `55.9`，`a8m` 提升 `+5.7` 至 `59.2`，`OpenAI 1536` 提升 `+7.0` 至 `62.0`。
+2. **统计上逼近甚至超越单独维护的 BM25 表**：`a8m → RAM BM25 RRF` 达到 `59.2`，与现行 BM25 表（`60.7`）差距仅 `−1.4`（95% 置信区间 `[−4.5, +1.6]` 跨过零点）；而 `OpenAI 1536 → RAM BM25 RRF` 更达到 `62.0`，直接**超越**单独维护的现行 BM25 表 `+1.3`，且与正式环境 `BM25 + OpenAI 1536`（`63.7`）相比差距仅为 `−1.7`（95% 置信区间 `[−3.7, +0.4]` 同样跨过零点，统计上已非常接近正式环境水准）。
+3. **免除持久化 BM25 索引表与同步负担**：传统混合检索必须维护一套与向量库平行的磁盘 BM25 / FTS 索引表。改用 `Vector Recall -> RAM BM25 RRF` 后，系统只需在内存中对向量召回的少量 Top-K 候选文档即时分词算分并重排——实现**零磁盘索引占用、无写入锁竞争、无多账号分词表迁移与一致性同步痛点**。
+4. **低维向量也能稳住表现，显著节省存储**：即使将 `OpenAI` 向量维度从 `1536` 压缩至 `512` 维，搭配 RAM BM25 RRF 后的 `OpenAI 512 → RAM BM25 RRF` 仍能交出 `60.5` 的 nDCG@10（与现行 BM25 表仅差 `−0.2`），在大幅削减向量存储空间与内存占用的同时，依然保住一线排序质量。
 
 <p class="mfig-source-note"><strong>原始来源与参考链接汇总：</strong>前篇架构指南 <a href="/zh-hans/blog/2026/12-low-resource-embeddings-2026/">2026 低资源主机嵌入模型实战指南</a>；论文 <a href="https://arxiv.org/abs/2607.25180" target="_blank" rel="noopener">Bekko Embedding: Parameter-Efficient Multilingual Retrieval with Ultra-Compact Encoders</a>；Hugging Face 模型页 <a href="https://huggingface.co/hotchpotch/bekko-static-embedding-v1" target="_blank" rel="noopener">hotchpotch/bekko-static-embedding-v1</a>、<a href="https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m" target="_blank" rel="noopener">hotchpotch/bekko-embedding-v1-a8m</a>、<a href="https://huggingface.co/minishlab/blink-multilingual-64M" target="_blank" rel="noopener">minishlab/blink-multilingual-64M</a>、<a href="https://huggingface.co/minishlab/potion-multilingual-128M" target="_blank" rel="noopener">minishlab/potion-multilingual-128M</a> 与 <a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener">intfloat/multilingual-e5-small</a>。</p>

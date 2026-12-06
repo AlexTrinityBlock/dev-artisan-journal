@@ -1,19 +1,19 @@
 ---
 title: "Low-Resource Embeddings Benchmark: 521 Real Queries Across Hashing, LSA, Bekko Static, Blink-64M, and a8m"
-description: "Following up on the 2026 Low-Resource Embeddings Field Guide, this benchmark evaluates 521 real retrieval queries and 300 single-threaded latency runs locally across BM25, feature hashing, TF-IDF/BM25-weighted hashing, LSA (128/256d), bekko-static, blink-multilingual-64M, bekko-a8m, multilingual-e5-small, and potion-multilingual-128M—revealing why hashing fails, why per-account LSA breaks down, and why tuning RRF weight from w=1.0 to w=0.3 lets pre-trained Bekko models lead in MRR."
+description: "Following up on the 2026 Low-Resource Embeddings Field Guide, this benchmark evaluates 521 real retrieval queries and 300 single-threaded latency runs locally across BM25, feature hashing, TF-IDF/BM25-weighted hashing, LSA (128/256d), bekko-static, blink-multilingual-64M, bekko-a8m, multilingual-e5-small, and potion-multilingual-128M—plus an nDCG@10 evaluation of two-stage vector recall with in-memory RAM BM25 reranking (RRF)—revealing why hashing fails, why per-account LSA breaks down, and how RAM BM25 reranking matches a persistent BM25 table without index overhead."
 pubDate: 2026-12-06
 category: "AI"
 tags: ["Embeddings", "Benchmark", "Low-Resource AI", "Information Retrieval", "Model2Vec", "Static Embeddings"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "11 min read"
+readTime: "12 min read"
 cardImage: ./cover.webp
 cardImageAlt: "Editorial benchmark cover comparing Hashing, LSA, Bekko Static, Blink-64M, and bekko-a8m across 521 real queries, MRR, p95 latency, and RAM"
 ---
 
 # Low-Resource Embeddings Benchmark: 521 Real Queries Across Hashing, LSA, Bekko Static, Blink-64M, and a8m
 
-In our [2026 Low-Resource Embeddings Field Guide](/blog/2026/12-low-resource-embeddings-2026/), we mapped the architectural spectrum from stateless hashing and Latent Semantic Analysis (LSA) to zero-active-parameter static lookup tables and ultra-compact pruned encoders. Theory and MTEB leaderboards only tell half the story, however. When you drop an embedding model into a **real production hybrid search pipeline**—where BM25 already anchors exact lexical matches via Reciprocal Rank Fusion (RRF)—does a 384-dimensional hash vector actually help? Does per-corpus LSA beat a pre-trained static table? And how much does the RRF weight itself distort the comparison? To find out, we benchmarked **521 real retrieval queries** and **300 single-threaded latency runs** locally on CPU across classical baselines, static embedding tables, and compact neural encoders.
+In our [2026 Low-Resource Embeddings Field Guide](/blog/2026/12-low-resource-embeddings-2026/), we mapped the architectural spectrum from stateless hashing and Latent Semantic Analysis (LSA) to zero-active-parameter static lookup tables and ultra-compact pruned encoders. Theory and MTEB leaderboards only tell half the story, however. When you drop an embedding model into a **real production hybrid search pipeline**—where BM25 already anchors exact lexical matches via Reciprocal Rank Fusion (RRF)—does a 384-dimensional hash vector actually help? Does per-corpus LSA beat a pre-trained static table? How much does the RRF weight itself distort the comparison? And if you drop the persistent BM25 table altogether in favor of **two-stage vector recall + in-memory RAM BM25 reranking (RRF)**, how close can you get on **nDCG@10**? To find out, we benchmarked **521 real retrieval queries** and **300 single-threaded latency runs** locally on CPU across classical baselines, static embedding tables, compact neural encoders, and two-stage RAM BM25 reranking.
 
 <p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="/blog/2026/12-low-resource-embeddings-2026/">2026 Low-Resource Embeddings Field Guide</a> · <a href="https://huggingface.co/hotchpotch/bekko-static-embedding-v1">hotchpotch/bekko-static-embedding-v1</a> · <a href="https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m">hotchpotch/bekko-embedding-v1-a8m</a> · <a href="https://huggingface.co/minishlab/blink-multilingual-64M">minishlab/blink-multilingual-64M</a> · <a href="https://huggingface.co/minishlab/potion-multilingual-128M">minishlab/potion-multilingual-128M</a> · <a href="https://huggingface.co/intfloat/multilingual-e5-small">intfloat/multilingual-e5-small</a> · <a href="https://arxiv.org/abs/2607.25180">Bekko Embedding: Parameter-Efficient Multilingual Retrieval with Ultra-Compact Encoders</a></p>
 
@@ -177,5 +177,36 @@ Unlike LSA, pre-trained static and ultra-compact models require **zero per-repo 
 2. **Avoid per-account LSA in multi-tenant systems:** Unbounded vocabulary RAM (`44,942` terms → `90.3 MiB` for a single 256d index), ~100 ms p95 tail latency, and forced re-indexing on retrain make it operationally brittle.
 3. **Tune RRF before swapping models:** Lowering vector weight from `w=1.0` to `w=0.3` is a free accuracy upgrade across the board.
 4. **Pick your tier cleanly:** Choose **`bekko-static-1024`** for ultra-tight RAM (244 MiB) and sub-millisecond queries, **`blink-multilingual-64M`** for massive ingestion throughput (26,735 chunks/s), or **`bekko-a8m`** when you have ~880 MiB RAM and want the highest MRR (**37.1**) and R@20 (**58.8**).
+5. **Use `Vector Recall -> RAM BM25 RRF` when you want hybrid quality without a persistent FTS table:** If maintaining an on-disk BM25 index per tenant causes write locks, disk bloat, or tokenizer migration pain, run pure vector recall first and fuse with in-memory BM25 over the top-K candidates—recovering **+5.7 to +10.6 nDCG@10** over pure vectors while matching or beating a persistent BM25 table.
+
+---
+
+## 7. Two-Stage Vector Recall + RAM BM25 Reranking (nDCG@10)
+
+Maintaining a persistent full-text BM25 table alongside a vector index is not always free—especially in multi-tenant or embedded deployments where disk bloat, write locks, and tokenizer migrations complicate operations. To measure whether **in-memory BM25 reranking / RRF over only the top-K vector candidates** can replace a persistent BM25 table, we evaluated **nDCG@10** against both the **Current BM25 Table (`60.7`)** and **Production `BM25 + OpenAI 1536` (`63.7`)**:
+
+| System | nDCG@10 | vs. Current BM25 Table | vs. Production (`BM25 + OpenAI 1536`) |
+| :--- | :---: | :---: | :---: |
+| **Current BM25 Table** | 60.7 | — | −3.0 |
+| **BM25 + OpenAI 1536 (Production)** | **63.7** | +3.0 | — |
+| `static-256` Pure Vector | 45.3 | −15.4 | −18.4 |
+| `static-256` → RAM BM25 Rerank | 55.9 | −4.8 [−7.4, −2.2] | −7.8 |
+| `a8m` Pure Vector | 53.5 | −7.2 | −10.2 |
+| `a8m` → RAM BM25 RRF | 59.2 | −1.4 [−4.5, +1.6] | −4.4 |
+| `OpenAI 1536` Pure Vector | 55.0 | −5.7 | −8.7 |
+| `OpenAI 1536` → RAM BM25 RRF | 62.0 | +1.3 | −1.7 [−3.7, +0.4] |
+| `OpenAI 512` → RAM BM25 RRF | 60.5 | −0.2 | −3.2 |
+
+<figure class="fig">
+  <img src="/images/lowres-bench/bench-ndcg-ram-bm25-rerank.svg" alt="nDCG@10 comparison chart contrasting pure vector retrieval against RAM BM25 reranking / RRF, the current BM25 table (60.7), and production BM25 + OpenAI 1536 (63.7) with 95% confidence intervals" width="960" height="460" loading="lazy" />
+  <figcaption>Two-stage vector recall + in-memory BM25 reranking (nDCG@10): static-256 jumps +10.6 points (45.3 to 55.9), a8m reaches 59.2 (within −1.4 [−4.5, +1.6] of the persistent BM25 table), and OpenAI 1536 reaches 62.0 (+1.3 over the BM25 table alone and within −1.7 [−3.7, +0.4] of full production).</figcaption>
+</figure>
+
+Four practical advantages stand out from the nDCG@10 results:
+
+1. **Massive recovery over pure dense vectors (+5.7 to +10.6 nDCG@10):** Pure dense retrieval struggles on exact identifiers, proper nouns, and numbers (`static-256` drops to **45.3**, `a8m` to **53.5**, and `OpenAI 1536` to **55.0**). Scoring the recalled candidates with in-memory BM25 restores exact lexical anchoring immediately—lifting `static-256` by **+10.6** points (**55.9**), `a8m` by **+5.7** (**59.2**), and `OpenAI 1536` by **+7.0** (**62.0**).
+2. **Matches or beats a persistent BM25 table without maintaining one:** `a8m -> RAM BM25 RRF` hits **59.2** (within **−1.4**, 95% CI `[−4.5, +1.6]`, of the persistent BM25 table at **60.7**), while `OpenAI 1536 -> RAM BM25 RRF` reaches **62.0**—beating the persistent BM25 table by **+1.3** and landing within **−1.7** (95% CI `[−3.7, +0.4]`) of full production (`63.7`).
+3. **Zero persistent FTS index / table overhead:** Because BM25 is computed in RAM solely over the top-K vector candidates returned for a query, there is no on-disk inverted index to maintain, no FTS write-lock contention during ingestion, and no multi-tenant tokenizer migration when tokenization rules evolve.
+4. **Resilient under dimensionality reduction:** Even when `OpenAI` embeddings are truncated to one-third of their width, `OpenAI 512 -> RAM BM25 RRF` still scores **60.5** (**−0.2** vs. the persistent BM25 table), cutting vector storage by **3x** while preserving hybrid-grade ranking.
 
 <p class="mfig-source-note"><span class="mfig-source-label">REFERENCES &amp; PRIMARY LINKS</span> <a href="/blog/2026/12-low-resource-embeddings-2026/">2026 Low-Resource Embeddings Field Guide</a> · <a href="https://huggingface.co/hotchpotch/bekko-static-embedding-v1">hotchpotch/bekko-static-embedding-v1</a> · <a href="https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m">hotchpotch/bekko-embedding-v1-a8m</a> · <a href="https://huggingface.co/minishlab/blink-multilingual-64M">minishlab/blink-multilingual-64M</a> · <a href="https://huggingface.co/minishlab/potion-multilingual-128M">minishlab/potion-multilingual-128M</a> · <a href="https://huggingface.co/intfloat/multilingual-e5-small">intfloat/multilingual-e5-small</a> · <a href="https://arxiv.org/abs/2607.25180">Bekko Embedding: Parameter-Efficient Multilingual Retrieval with Ultra-Compact Encoders</a></p>
