@@ -1,6 +1,6 @@
 ---
 title: "Blink Multilingual 64M Explained: Ultra-Fast Static Embeddings at 99.1% of LaBSE Quality"
-description: "An engineering deep dive into MinishLab's blink-multilingual-64M: 250k 57-script WordPiece tokenization, six-stage Tokenlearn + bekko contrastive training, MMTEB & HAKARI benchmarks, Rust model2vec-rs speed, and real-world 20,483-chunk re-embedding telemetry at 491 MiB peak RAM."
+description: "An engineering deep dive into MinishLab's blink-multilingual-64M: 250k 57-script WordPiece tokenization, six-stage Tokenlearn + bekko contrastive training, MMTEB & HAKARI benchmarks, Rust model2vec-rs speed, and official model2vec container telemetry (3.5 ms single-query latency, ~540 MiB idle, ~790 MiB load peak)."
 pubDate: 2026-12-06
 category: "AI"
 tags: ["Embeddings", "Blink", "Model2Vec", "Multilingual", "Static Embeddings", "Information Retrieval", "Rust"]
@@ -8,7 +8,7 @@ featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"
 cardImage: ./cover.webp
-cardImageAlt: "Editorial cover for minishlab/blink-multilingual-64M featuring the official Blink mark, MinishLab badge, 51.60 MMTEB score, 3-minute 20,483-chunk re-embedding, and 491 MiB peak RAM"
+cardImageAlt: "Editorial cover for minishlab/blink-multilingual-64M featuring the official Blink mark, MinishLab badge, 51.60 MMTEB score, 3.5 ms single-query latency, and official model2vec container telemetry"
 ---
 
 # Blink Multilingual 64M Explained: Ultra-Fast Static Embeddings at 99.1% of LaBSE Quality
@@ -41,20 +41,29 @@ Every Transformer-based embedding call—even on a compact 100M-parameter encode
 
 ---
 
-## 2. Production Telemetry Firsthand: 20,483 Chunks & 491 MiB Peak RAM
+## 2. Production Telemetry: Official `model2vec` Runtime & Memory Trade-off
 
-Before looking at public leaderboards, we deployed `blink-multilingual-64M` into our own production containerized retrieval stack to replace a neural encoder (`bekko-embedding-v1-a8m`) during a full corpus migration. The observed production telemetry highlights what `O(L)` static lookup changes in practice:
+To evaluate real-world container behavior without custom inference wrappers, we deployed `blink-multilingual-64M` using the **official `model2vec` runtime** inside our containerized retrieval service. The measured runtime telemetry highlights both the speed of native Rust execution and an important memory-allocation trade-off:
 
-- **Full corpus re-embedding:** All **20,483 chunks** were re-embedded end-to-end in **~3 minutes** with **zero failures**—**6× faster** than `a8m`, which required **18 minutes** on the same host.
-- **Live end-to-end query latency:** Across **3 live test queries** (including vector encoding, index lookup, and top-k assembly), end-to-end response times measured **155 ms to 338 ms**, with every query returning valid top-k results.
-- **Peak container memory:** The embedding container's **peak RAM footprint was only 491 MiB**, leaving comfortable headroom inside a sub-1 GiB service allocation.
+| Metric | Official `model2vec` Container |
+| :--- | :--- |
+| **Container Image Size** | `847 MB` |
+| **Idle RAM** | `~540 MiB` |
+| **Load Peak RAM** | `~790 MiB` |
+| **Single-Query Latency** | `3.5 ms` |
+| **256-Segment Batch Encoding** | `0.10–0.13 s` |
+| **Required `mem_limit`** | `1g` (`640m` triggers OOM kill) |
+
+- **Why memory is roughly double an earlier `300–400 MiB` estimate:** Although the raw `float32` weight matrix is `256 MB`, the official `model2vec` package retains a copy of the `float32` weight table in **both Python and its Rust backend**, pushing steady-state idle memory to `~540 MiB` and model-load peak RSS to `~790 MiB`.
+- **Container & host impact:** Capping the container at `640m` triggers an immediate OOM kill during startup, so `mem_limit` had to be raised from `512m` to `1g`. On a host with `11 GiB` physical RAM and `8.9 GiB` swap already in use, that extra `~300 MiB` footprint is modest on its own, though host memory headroom is already tight and worth budgeting for explicitly.
+- **Latency & batch throughput:** Once loaded, single-query encoding completes in **`3.5 ms`**, and **256-segment batch encoding** finishes in **`0.10–0.13 s`**, keeping both interactive search and bulk indexing well below CPU bottlenecks.
 
 <figure class="fig">
-  <img src="/images/blink-multilingual/fig05-production-reembed-telemetry.svg" alt="Production telemetry chart comparing blink-multilingual-64M against a8m: 3 minutes vs 18 minutes to re-embed 20,483 chunks (6x speedup, zero failures), 491 MiB peak container RAM, and 155 to 338 ms live end-to-end query latency" width="960" height="420" loading="lazy" />
-  <figcaption>Firsthand production telemetry on 20,483 chunks: blink-multilingual-64M completed full re-embedding in ~3 minutes (6x faster than a8m's 18 minutes) with zero failures, 491 MiB peak container RAM, and 155–338 ms end-to-end live query latency.</figcaption>
+  <img src="/images/blink-multilingual/fig05-production-reembed-telemetry.svg" alt="Official model2vec production container telemetry for blink-multilingual-64M: 847 MB image, ~540 MiB idle RAM, ~790 MiB load peak RAM requiring mem_limit 1g (640m OOM kills), 3.5 ms single-query latency, and 0.10 to 0.13 s for 256-segment batch encoding" width="960" height="420" loading="lazy" />
+  <figcaption>Official model2vec container telemetry for blink-multilingual-64M: 3.5 ms single-query latency and 0.10–0.13 s per 256-segment batch, with ~540 MiB idle RAM and ~790 MiB load peak RAM (requiring mem_limit: 1g) because model2vec holds the float32 weight table in both Python and its Rust backend.</figcaption>
 </figure>
 
-This aligns with our earlier [521-query local hybrid retrieval benchmark](/blog/2026/12-low-resource-embeddings-benchmark/), where `blink-multilingual-64M` paired with BM25 via Reciprocal Rank Fusion (`w=0.3`) achieved **43.3 Recall@10**, **57.3 Recall@20**, and **33.2 MRR** while indexing at **26,735 chunks/s** single-threaded on CPU. When a workload prioritizes fast ingestion, predictable sub-500 MiB memory, and hybrid semantic recall alongside BM25, `blink-multilingual-64M` removes the compute penalty almost entirely.
+This aligns with our earlier [521-query local hybrid retrieval benchmark](/blog/2026/12-low-resource-embeddings-benchmark/), where `blink-multilingual-64M` paired with BM25 via Reciprocal Rank Fusion (`w=0.3`) achieved **43.3 Recall@10**, **57.3 Recall@20**, and **33.2 MRR** while indexing at **26,735 chunks/s** single-threaded on CPU. When a workload prioritizes fast ingestion, predictable `~540 MiB` idle memory (`~790 MiB` at load peak), and hybrid semantic recall alongside BM25, `blink-multilingual-64M` removes the compute penalty almost entirely.
 
 ---
 
@@ -187,6 +196,6 @@ Static lookup tables are not a universal replacement for cross-encoders or deep 
 
 - **No contextual word-sense disambiguation:** Because each token maps to a fixed row before mean pooling, word-order subtleties (e.g., *"dog bites man"* vs. *"man bites dog"*) and negation scopes are compressed into bag-of-subwords geometry.
 - **Best paired with BM25 + RRF (or a lightweight reranker):** In hybrid search, BM25 handles exact lexical anchors, identifiers, and rare terms while `blink-multilingual-64M` supplies fast cross-lingual and semantic recall.
-- **Unmatched operational efficiency:** When you need **8,192-token context**, **57-script coverage**, **~3-minute re-embedding of 20k+ chunks**, **491 MiB peak container RAM** (or **~75.6 MB** in `int8`), and **zero GPU or API cost**, `minishlab/blink-multilingual-64M` is the strongest MIT-licensed static baseline available today.
+- **Unmatched operational efficiency:** When you need **8,192-token context**, **57-script coverage**, **`3.5 ms` single-query latency**, **`0.10–0.13 s` per 256-segment batch**, **`~540 MiB` idle / `~790 MiB` load peak RAM** (with `mem_limit: 1g`, or **~75.6 MB** in `int8`), and **zero GPU or API cost**, `minishlab/blink-multilingual-64M` is the strongest MIT-licensed static baseline available today.
 
 <p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://huggingface.co/minishlab/blink-multilingual-64M">minishlab/blink-multilingual-64M</a> · <a href="https://huggingface.co/collections/minishlab/blink-6af55692b7d988a30e32bb0e">MinishLab Blink Collection</a> · <a href="https://github.com/MinishLab/model2vec">MinishLab/model2vec</a> · <a href="https://github.com/MinishLab/model2vec-rs">MinishLab/model2vec-rs</a> · <a href="https://minish.ai/blog/2026-12-01-model2vec-0110/">Model2Vec 0.11.0: 35x faster encoding with Rust</a> · <a href="https://minish.ai/packages/model2vec/models/">Minish Models Documentation</a> · <a href="https://huggingface.co/blog/hotchpotch/bekko-static-embedding">Bekko Static Embedding Recipe</a></p>
