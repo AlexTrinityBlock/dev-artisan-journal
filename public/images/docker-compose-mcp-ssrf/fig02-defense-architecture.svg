@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1C1C1A"/>
+    </marker>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Paper Ground -->
+  <rect width="1120" height="500" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="40" y="42" font-size="18" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">HARDENED TOPOLOGY: DUAL-NETWORK ISOLATION + EGRESS SSRF PROXY</text>
+  <text x="40" y="64" font-size="12" font-weight="400" fill="#8F8E88">Separating untrusted MCP HTTP egress from internal:true service networks and enforcing IP-pinned CIDR filtering</text>
+  <line x1="40" y1="80" x2="1080" y2="80" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- ZONE A: UNTRUSTED EGRESS ZONE -->
+  <rect x="40" y="96" width="1040" height="176" fill="#E4E3DC" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="58" y="118" font-size="10.5" font-weight="700" letter-spacing="0.1em" fill="#4A4944">ZONE A // UNTRUSTED EGRESS ZONE (egress_net)</text>
+
+  <!-- Box A1: Agent / MCP Client -->
+  <rect x="58" y="134" width="220" height="118" fill="#1C1C1A"/>
+  <text x="74" y="158" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#8F8E88">CONTAINER // DUAL-HOMED</text>
+  <text x="74" y="182" font-size="14" font-weight="700" fill="#F0EFEB">Agent / MCP Client</text>
+  <line x1="74" y1="194" x2="262" y2="194" stroke="#4A4944" stroke-width="0.8"/>
+  <text x="74" y="214" font-size="10.5" font-weight="500" fill="#DCDAD2">HTTP_PROXY=ssrf-proxy:3128</text>
+  <text x="74" y="232" font-size="10.5" font-weight="400" fill="#8F8E88">No direct default gateway</text>
+
+  <!-- Arrow A1 -> A2 -->
+  <line x1="278" y1="193" x2="361" y2="193" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <text x="320" y="181" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.05em" fill="#4A4944">HTTP / SSE</text>
+
+  <!-- Box A2: Egress SSRF Proxy -->
+  <rect x="365" y="134" width="380" height="118" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="383" y="156" font-size="9.5" font-weight="700" letter-spacing="0.08em" fill="#4A4944">ENFORCEMENT // DNS + IP PINNING</text>
+  <text x="383" y="178" font-size="14" font-weight="800" fill="#1C1C1A">Egress SSRF Proxy</text>
+  <line x1="383" y1="188" x2="727" y2="188" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="383" y="206" font-size="10.5" font-weight="500" fill="#4A4944">BLOCKS: 10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16</text>
+  <text x="383" y="223" font-size="10.5" font-weight="500" fill="#4A4944">BLOCKS: 127.0.0.0/8 · 169.254.0.0/16 · fc00::/7</text>
+  <text x="383" y="240" font-size="10.5" font-weight="600" fill="#1C1C1A">BLOCKS: host.docker.internal · HTTP 30x redirects</text>
+
+  <!-- Arrow A2 -> A3 -->
+  <line x1="745" y1="193" x2="828" y2="193" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <text x="787" y="181" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.05em" fill="#4A4944">VERIFIED</text>
+
+  <!-- Box A3: Public Internet Only -->
+  <rect x="832" y="134" width="228" height="118" fill="#D8D7D1" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="850" y="158" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#4A4944">ALLOWED // WAN ONLY</text>
+  <text x="850" y="182" font-size="14" font-weight="700" fill="#1C1C1A">Public Internet Only</text>
+  <line x1="850" y1="194" x2="1042" y2="194" stroke="#B0AFA9" stroke-width="0.8"/>
+  <text x="850" y="214" font-size="11" font-weight="400" fill="#4A4944">External SaaS / Public</text>
+  <text x="850" y="232" font-size="11" font-weight="400" fill="#4A4944">MCP Endpoints (TLS 443)</text>
+
+  <!-- Cross-Zone Partition Link -->
+  <line x1="168" y1="252" x2="168" y2="296" stroke="#1C1C1A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-dark)"/>
+  <text x="182" y="287" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#1C1C1A">EXPLICIT NETWORKS PARTITIONING</text>
+
+  <!-- ZONE B: ISOLATED BACKEND ZONE -->
+  <rect x="40" y="300" width="1040" height="146" fill="#D8D7D1" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="58" y="324" font-size="10.5" font-weight="700" letter-spacing="0.1em" fill="#1C1C1A">ZONE B // ISOLATED BACKEND ZONE (internal: true)</text>
+  <text x="1060" y="324" text-anchor="end" font-size="10" font-weight="700" letter-spacing="0.08em" fill="#4A4944">NO DEFAULT GATEWAY · NO WAN OR LAN ROUTE</text>
+
+  <!-- Auth Gate -->
+  <rect x="58" y="342" width="230" height="86" fill="#1C1C1A"/>
+  <text x="74" y="364" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#8F8E88">ZERO-TRUST INTERNAL AUTH</text>
+  <text x="74" y="388" font-size="13.5" font-weight="700" fill="#F0EFEB">Bearer / mTLS / HMAC</text>
+  <text x="74" y="408" font-size="10.5" font-weight="400" fill="#C6C5BF">Verified per internal request</text>
+
+  <!-- Arrow Auth -> Services -->
+  <line x1="288" y1="385" x2="328" y2="385" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <!-- Service 1: Vector DB -->
+  <rect x="332" y="342" width="220" height="86" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <text x="348" y="366" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#8F8E88">SERVICE // 01</text>
+  <text x="348" y="390" font-size="14" font-weight="700" fill="#1C1C1A">Vector DB</text>
+  <text x="348" y="410" font-size="10.5" font-weight="400" fill="#4A4944">e.g. Chroma / Qdrant</text>
+
+  <!-- Service 2: LLM Runtime -->
+  <rect x="586" y="342" width="220" height="86" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <text x="602" y="366" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#8F8E88">SERVICE // 02</text>
+  <text x="602" y="390" font-size="14" font-weight="700" fill="#1C1C1A">LLM Runtime</text>
+  <text x="602" y="410" font-size="10.5" font-weight="400" fill="#4A4944">e.g. Ollama / vLLM</text>
+
+  <!-- Service 3: State Store -->
+  <rect x="840" y="342" width="220" height="86" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <text x="856" y="366" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#8F8E88">SERVICE // 03</text>
+  <text x="856" y="390" font-size="14" font-weight="700" fill="#1C1C1A">State Store</text>
+  <text x="856" y="410" font-size="10.5" font-weight="400" fill="#4A4944">e.g. Redis / Postgres</text>
+
+  <!-- Footer -->
+  <line x1="40" y1="462" x2="1080" y2="462" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="40" y="482" font-size="9.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">SOURCE: DEFENSE-IN-DEPTH REFERENCE FOR DOCKER COMPOSE AGENT APPLICATIONS</text>
+</svg>

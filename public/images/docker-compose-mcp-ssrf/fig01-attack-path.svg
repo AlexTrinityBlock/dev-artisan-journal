@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1C1C1A"/>
+    </marker>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Paper Ground -->
+  <rect width="1120" height="460" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="40" y="44" font-size="18" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">ATTACK PATH: CUSTOM HTTP MCP CLIENT AS AN SSRF PIVOT</text>
+  <text x="40" y="66" font-size="12" font-weight="400" fill="#8F8E88">Default Docker Compose bridge networking exposes both container-to-container HTTP services and host LAN / metadata endpoints</text>
+  <line x1="40" y1="82" x2="1080" y2="82" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Step 1: User / Malicious Payload -->
+  <rect x="40" y="166" width="250" height="180" fill="#E4E3DC" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="58" y="194" font-size="10" font-weight="600" letter-spacing="0.1em" fill="#8F8E88">STEP 01 // UNTRUSTED INPUT</text>
+  <text x="58" y="218" font-size="13.5" font-weight="700" fill="#1C1C1A">USER / MALICIOUS PAYLOAD</text>
+  <line x1="58" y1="232" x2="272" y2="232" stroke="#D8D7D1" stroke-width="0.8"/>
+  <text x="58" y="256" font-size="11.5" font-weight="400" fill="#4A4944">• Custom MCP URL (http://...)</text>
+  <text x="58" y="278" font-size="11.5" font-weight="400" fill="#4A4944">• DNS rebinding domain</text>
+  <text x="58" y="300" font-size="11.5" font-weight="400" fill="#4A4944">• HTTP 302 redirect in</text>
+  <text x="68" y="318" font-size="11.5" font-weight="400" fill="#4A4944">prompt or config</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="290" y1="256" x2="354" y2="256" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <text x="322" y="244" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="#4A4944">MCP URL</text>
+
+  <!-- Step 2: Hop 1 Agent / MCP Client (Dark Node) -->
+  <rect x="358" y="156" width="280" height="200" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="378" y="186" font-size="10" font-weight="600" letter-spacing="0.1em" fill="#8F8E88">HOP 1 // DEFAULT BRIDGE</text>
+  <text x="378" y="212" font-size="14.5" font-weight="800" fill="#F0EFEB">AGENT / MCP CLIENT</text>
+  <line x1="378" y1="226" x2="618" y2="226" stroke="#4A4944" stroke-width="0.8"/>
+  <text x="378" y="250" font-size="11.5" font-weight="400" fill="#DCDAD2">Coding Agent container executes</text>
+  <text x="378" y="270" font-size="11.5" font-weight="400" fill="#DCDAD2">HTTP POST / SSE requests inside</text>
+  <text x="378" y="290" font-size="11.5" font-weight="400" fill="#DCDAD2">default Compose bridge:</text>
+  <rect x="378" y="308" width="144" height="28" fill="#2E2D29" stroke="#4A4944" stroke-width="0.8"/>
+  <text x="450" y="326" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F0EFEB">172.x.0.0/16</text>
+
+  <!-- Branching Arrows 2 -> 3a & 3b -->
+  <path d="M 638 256 L 676 256 L 676 176 L 726 176" fill="none" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <text x="684" y="164" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="#4A4944">BRIDGE</text>
+
+  <path d="M 676 256 L 676 340 L 726 340" fill="none" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <text x="684" y="358" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="#4A4944">NAT</text>
+
+  <!-- Step 3a: Hop 2 Compose Internal Services -->
+  <rect x="730" y="104" width="350" height="144" fill="#E4E3DC" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="750" y="130" font-size="10" font-weight="600" letter-spacing="0.1em" fill="#8F8E88">HOP 2 // CONTAINER-TO-CONTAINER</text>
+  <text x="750" y="154" font-size="13.5" font-weight="700" fill="#1C1C1A">COMPOSE INTERNAL SERVICES</text>
+  <line x1="750" y1="166" x2="1060" y2="166" stroke="#D8D7D1" stroke-width="0.8"/>
+  <text x="750" y="188" font-size="11.5" font-weight="400" fill="#4A4944">Unauthenticated HTTP APIs on shared bridge:</text>
+  <text x="750" y="210" font-size="11.5" font-weight="600" fill="#1C1C1A">chromadb:8000 · ollama:11434 · admin-ui:8080</text>
+  <text x="750" y="230" font-size="11.5" font-weight="600" fill="#4A4944">redis:6379 · postgres:5432</text>
+
+  <!-- Step 3b: Hop 3 Host LAN & Metadata -->
+  <rect x="730" y="268" width="350" height="144" fill="#D8D7D1" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="750" y="294" font-size="10" font-weight="600" letter-spacing="0.1em" fill="#4A4944">HOP 3 // EGRESS PIVOT</text>
+  <text x="750" y="318" font-size="13.5" font-weight="700" fill="#1C1C1A">HOST LAN &amp; METADATA</text>
+  <line x1="750" y1="330" x2="1060" y2="330" stroke="#B0AFA9" stroke-width="0.8"/>
+  <text x="750" y="352" font-size="11.5" font-weight="400" fill="#1C1C1A">Outbound NAT masquerade reaches:</text>
+  <text x="750" y="374" font-size="11.5" font-weight="600" fill="#1C1C1A">169.254.169.254 · host.docker.internal</text>
+  <text x="750" y="394" font-size="11.5" font-weight="600" fill="#4A4944">192.168.x.x · 10.x.x.x (Private LAN)</text>
+
+  <!-- Footer -->
+  <line x1="40" y1="426" x2="1080" y2="426" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="40" y="446" font-size="9.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">SOURCE: DOCKER COMPOSE NETWORKING &amp; OWASP SSRF PREVENTION ARCHITECTURE</text>
+</svg>
