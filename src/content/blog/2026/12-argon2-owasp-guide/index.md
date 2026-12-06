@@ -6,7 +6,7 @@ category: "Security"
 tags: ["Argon2", "Argon2id", "OWASP", "Password Hashing", "Cryptography", "Authentication", "RFC 9106"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "10 min read"
+readTime: "11 min read"
 cardImage: ./cover.webp
 cardImageAlt: "Editorial cover for Argon2d, Argon2i, and Argon2id featuring the official OWASP logo, Option A (46 MiB, t=1, p=1), Option B (19 MiB, t=2, p=1), and 100–300 ms login verification tuning"
 ---
@@ -40,6 +40,23 @@ Crucially, `p` lanes execute in parallel **only within a single vertical slice**
   <img src="/images/argon2-owasp/fig02-argon2-parallel-slices-official.avif" alt="Official Argon2 parallel slice synchronization diagram showing p lanes partitioned into SL=4 vertical slices with barrier synchronization between slices" width="1200" height="511" loading="lazy" />
   <figcaption><strong>Figure 2 — Parallel Lanes and <code>SL = 4</code> Slice Synchronization:</strong> All <code>p</code> lanes compute blocks concurrently within each vertical slice and synchronize at slice boundaries before cross-lane references are permitted. Source: <a href="https://www.password-hashing.net/" target="_blank" rel="noopener noreferrer">PHC Argon2 Specification</a>.</figcaption>
 </figure>
+
+### Why Argon2 Beats SHA-3 for Password Hashing
+
+Engineers occasionally ask whether **SHA-3** (NIST FIPS 202 / Keccak)—either raw, salted, or iterated—can replace Argon2 for password storage. In practice, SHA-3 and Argon2 solve fundamentally different problems:
+
+- **Design goal mismatch:** SHA-3 is a general-purpose fast cryptographic hash engineered for high throughput and a minimal hardware footprint. Its entire **1,600-bit (200-byte)** sponge state fits inside CPU or ASIC registers, making it ideal for file integrity checks, digital signatures, and high-entropy key derivation—not slowing down offline brute-force attacks against low-entropy human passwords.
+- **Memory-hardness vs. register-only hashing:** SHA-3's Keccak-f[1600] permutation uses only bitwise operations (`XOR`, `AND`, `NOT`, and bit rotations) with virtually zero RAM dependency. That lets GPUs, FPGAs, and custom ASICs pack thousands of parallel evaluation pipelines onto a single chip. Argon2 forces every guess to allocate and repeatedly traverse tens of megabytes (`19–46 MiB` minimum per OWASP), bottlenecking attackers on SRAM/HBM die area and memory bandwidth rather than raw ALU count.
+- **Iterated SHA-3 / PBKDF2-HMAC-SHA3 still loses:** Increasing iteration counts with `PBKDF2-HMAC-SHA3` or repeated `SHA3-256` calls raises linear CPU time, but the workload remains strictly compute-bound with zero memory hardness, so parallel GPU and ASIC cracking rigs retain their orders-of-magnitude hardware advantage. By contrast, Argon2 exposes independent **`m` (memory)**, **`t` (time)**, and **`p` (parallelism)** knobs plus native salt (`S`), optional secret key/pepper (`K`), and associated-data (`X`) inputs under [RFC 9106](https://www.rfc-editor.org/rfc/rfc9106).
+
+| Dimension | SHA-3 (FIPS 202) | Argon2id (RFC 9106) |
+| :--- | :--- | :--- |
+| **Purpose** | General-purpose fast cryptographic hash | Memory-hard password hashing & KDF |
+| **State / Memory per Guess** | 1,600-bit (200-byte) register-only state | Configurable `m` (19–46 MiB+ OWASP minimum) |
+| **GPU / ASIC Resistance** | Low (thousands of parallel pipelines per chip) | High (bottlenecked by SRAM/HBM area & bandwidth) |
+| **Tunable Memory Cost** | None (even when iterated via PBKDF2) | Independent `m`, `t`, and `p` cost parameters |
+| **Native Salt & Pepper** | None (requires external wrapping) | Built-in salt `S`, secret key `K`, and associated data `X` |
+| **Recommended Use** | File integrity, signatures, high-entropy KDFs | Interactive password storage & authentication |
 
 ---
 
