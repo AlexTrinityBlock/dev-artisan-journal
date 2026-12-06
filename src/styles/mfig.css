@@ -13117,3 +13117,497 @@ html.dark .post-container .prose-inner .tct-tr,
     display: none;
   }
 }
+
+/* === Low-Resource Embeddings 2026 Interactive Demo (.lre-*) === */
+.post-container .prose-inner .lre-panel {
+  background: #F7F6F1;
+  border: 1px solid #DCDAD2;
+  border-radius: 6px;
+  padding: 1.25rem;
+  margin: 1.75rem 0;
+  color: #111111;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.post-container .prose-inner .lre-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #DCDAD2;
+  margin-bottom: 1rem;
+}
+
+.post-container .prose-inner .lre-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #555555;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.post-container .prose-inner .lre-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.3;
+}
+
+.post-container .prose-inner .lre-subtitle {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #555555;
+  line-height: 1.45;
+  max-width: 44rem;
+}
+
+.post-container .prose-inner .lre-tabs {
+  display: inline-flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.post-container .prose-inner .lre-tab-btn,
+.post-container .prose-inner .lre-seg-btn,
+.post-container .prose-inner .lre-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.42rem 0.72rem;
+  border: 1px solid #DCDAD2;
+  background: #FFFFFF;
+  color: #111111;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.post-container .prose-inner .lre-tab-btn.is-active,
+.post-container .prose-inner .lre-seg-btn.is-active,
+.post-container .prose-inner .lre-pill.is-active {
+  background: #111111;
+  color: #F7F6F1;
+  border-color: #111111;
+}
+
+.post-container .prose-inner .lre-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.post-container .prose-inner .lre-ctrl-label,
+.post-container .prose-inner .lre-presets-lbl {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #555555;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.post-container .prose-inner .lre-seg,
+.post-container .prose-inner .lre-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.post-container .prose-inner .lre-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.post-container .prose-inner .lre-kpi {
+  background: #FFFFFF;
+  border: 1px solid #DCDAD2;
+  border-radius: 4px;
+  padding: 0.65rem 0.75rem;
+}
+
+.post-container .prose-inner .lre-kpi.is-high {
+  background: #111111;
+  border-color: #111111;
+  color: #F7F6F1;
+}
+
+.post-container .prose-inner .lre-kpi-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  color: #555555;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.post-container .prose-inner .lre-kpi.is-high .lre-kpi-label {
+  color: #CFCBC0;
+}
+
+.post-container .prose-inner .lre-kpi-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #111111;
+  word-break: break-word;
+}
+
+.post-container .prose-inner .lre-kpi.is-high .lre-kpi-val {
+  color: #F7F6F1;
+}
+
+.post-container .prose-inner .lre-table {
+  background: #FFFFFF;
+  border: 1px solid #DCDAD2;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.post-container .prose-inner .lre-tr {
+  display: grid;
+  grid-template-columns: 1.6fr 0.75fr 0.85fr 0.75fr 1.05fr 1.35fr 0.72fr;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid #ECEAE2;
+  font-size: 0.8rem;
+  min-width: 680px;
+}
+
+.post-container .prose-inner .lre-tr:last-child {
+  border-bottom: none;
+}
+
+.post-container .prose-inner .lre-tr.lre-th {
+  background: #F7F6F1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #555555;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.post-container .prose-inner .lre-tr.is-row-oom {
+  opacity: 0.62;
+}
+
+.post-container .prose-inner .lre-td-name code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: #F7F6F1;
+  padding: 0.12rem 0.35rem;
+  border-radius: 3px;
+  color: #111111;
+}
+
+.post-container .prose-inner .lre-mini-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.66rem;
+  color: #555555;
+  border: 1px solid #DCDAD2;
+  padding: 0.05rem 0.3rem;
+  border-radius: 3px;
+  margin-left: 0.25rem;
+}
+
+.post-container .prose-inner .lre-td-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  color: #111111;
+}
+
+.post-container .prose-inner .lre-td-score {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  color: #555555;
+}
+
+.post-container .prose-inner .lre-bar-track,
+.post-container .prose-inner .lre-mini-track {
+  height: 5px;
+  background: #ECEAE2;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.25rem;
+}
+
+.post-container .prose-inner .lre-bar-fill,
+.post-container .prose-inner .lre-mini-fill {
+  height: 100%;
+  background: #111111;
+}
+
+.post-container .prose-inner .lre-bar-fill.is-tight {
+  background: #666666;
+}
+
+.post-container .prose-inner .lre-bar-fill.is-oom {
+  background: #999999;
+}
+
+.post-container .prose-inner .lre-badge {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.16rem 0.42rem;
+  border-radius: 3px;
+  border: 1px solid #DCDAD2;
+}
+
+.post-container .prose-inner .lre-badge.is-fits {
+  background: #111111;
+  color: #F7F6F1;
+  border-color: #111111;
+}
+
+.post-container .prose-inner .lre-badge.is-tight {
+  background: #FFFFFF;
+  color: #111111;
+  border-color: #111111;
+}
+
+.post-container .prose-inner .lre-badge.is-oom {
+  background: #ECEAE2;
+  color: #555555;
+  border-color: #DCDAD2;
+  text-decoration: line-through;
+}
+
+.post-container .prose-inner .lre-footnote {
+  margin-top: 0.65rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  color: #555555;
+}
+
+.post-container .prose-inner .lre-presets {
+  margin-bottom: 0.85rem;
+}
+
+.post-container .prose-inner .lre-docs-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  background: #FFFFFF;
+  border: 1px solid #DCDAD2;
+  border-radius: 4px;
+  padding: 0.75rem;
+}
+
+.post-container .prose-inner .lre-doc-chip {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.post-container .prose-inner .lre-doc-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #111111;
+  color: #F7F6F1;
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.post-container .prose-inner .lre-mech-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.post-container .prose-inner .lre-mech-card {
+  background: #FFFFFF;
+  border: 1px solid #DCDAD2;
+  border-radius: 4px;
+  padding: 0.85rem;
+}
+
+.post-container .prose-inner .lre-mech-head {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #111111;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid #ECEAE2;
+  margin-bottom: 0.5rem;
+}
+
+.post-container .prose-inner .lre-mech-trace {
+  margin: 0 0 0.7rem 0;
+  font-size: 0.8rem;
+  color: #333333;
+  line-height: 1.45;
+  min-height: 2.8em;
+}
+
+.post-container .prose-inner .lre-mech-ranks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.post-container .prose-inner .lre-rank-row {
+  display: grid;
+  grid-template-columns: 28px 82px 1fr 54px;
+  gap: 0.45rem;
+  align-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+}
+
+.post-container .prose-inner .lre-rank-row .lre-mini-track {
+  margin-top: 0;
+}
+
+.post-container .prose-inner .lre-rank-val {
+  text-align: right;
+  font-weight: 700;
+}
+
+.post-container .prose-inner .lre-win-tag {
+  font-style: normal;
+  font-size: 0.62rem;
+  background: #111111;
+  color: #F7F6F1;
+  padding: 0.05rem 0.25rem;
+  border-radius: 2px;
+}
+
+/* Dark theme overrides */
+html.dark .post-container .prose-inner .lre-panel,
+[data-theme="dark"] .post-container .prose-inner .lre-panel {
+  background: #1C1C1A;
+  border-color: #2E2D29;
+  color: #F0EFEB;
+}
+
+html.dark .post-container .prose-inner .lre-title,
+html.dark .post-container .prose-inner .lre-td-mono,
+html.dark .post-container .prose-inner .lre-mech-head,
+html.dark .post-container .prose-inner .lre-kpi-val,
+[data-theme="dark"] .post-container .prose-inner .lre-title,
+[data-theme="dark"] .post-container .prose-inner .lre-td-mono,
+[data-theme="dark"] .post-container .prose-inner .lre-mech-head,
+[data-theme="dark"] .post-container .prose-inner .lre-kpi-val {
+  color: #F0EFEB;
+}
+
+html.dark .post-container .prose-inner .lre-subtitle,
+html.dark .post-container .prose-inner .lre-eyebrow,
+html.dark .post-container .prose-inner .lre-ctrl-label,
+html.dark .post-container .prose-inner .lre-presets-lbl,
+html.dark .post-container .prose-inner .lre-td-score,
+html.dark .post-container .prose-inner .lre-footnote,
+html.dark .post-container .prose-inner .lre-mech-trace,
+[data-theme="dark"] .post-container .prose-inner .lre-subtitle,
+[data-theme="dark"] .post-container .prose-inner .lre-eyebrow,
+[data-theme="dark"] .post-container .prose-inner .lre-ctrl-label,
+[data-theme="dark"] .post-container .prose-inner .lre-presets-lbl,
+[data-theme="dark"] .post-container .prose-inner .lre-td-score,
+[data-theme="dark"] .post-container .prose-inner .lre-footnote,
+[data-theme="dark"] .post-container .prose-inner .lre-mech-trace {
+  color: #B4B0A6;
+}
+
+html.dark .post-container .prose-inner .lre-kpi,
+html.dark .post-container .prose-inner .lre-table,
+html.dark .post-container .prose-inner .lre-docs-box,
+html.dark .post-container .prose-inner .lre-mech-card,
+html.dark .post-container .prose-inner .lre-tab-btn,
+html.dark .post-container .prose-inner .lre-seg-btn,
+html.dark .post-container .prose-inner .lre-pill,
+html.dark .post-container .prose-inner .lre-td-name code,
+[data-theme="dark"] .post-container .prose-inner .lre-kpi,
+[data-theme="dark"] .post-container .prose-inner .lre-table,
+[data-theme="dark"] .post-container .prose-inner .lre-docs-box,
+[data-theme="dark"] .post-container .prose-inner .lre-mech-card,
+[data-theme="dark"] .post-container .prose-inner .lre-tab-btn,
+[data-theme="dark"] .post-container .prose-inner .lre-seg-btn,
+[data-theme="dark"] .post-container .prose-inner .lre-pill,
+[data-theme="dark"] .post-container .prose-inner .lre-td-name code {
+  background: #252420;
+  border-color: #2E2D29;
+  color: #F0EFEB;
+}
+
+html.dark .post-container .prose-inner .lre-tab-btn.is-active,
+html.dark .post-container .prose-inner .lre-seg-btn.is-active,
+html.dark .post-container .prose-inner .lre-pill.is-active,
+html.dark .post-container .prose-inner .lre-kpi.is-high,
+html.dark .post-container .prose-inner .lre-badge.is-fits,
+html.dark .post-container .prose-inner .lre-doc-id,
+html.dark .post-container .prose-inner .lre-win-tag,
+[data-theme="dark"] .post-container .prose-inner .lre-tab-btn.is-active,
+[data-theme="dark"] .post-container .prose-inner .lre-seg-btn.is-active,
+[data-theme="dark"] .post-container .prose-inner .lre-pill.is-active,
+[data-theme="dark"] .post-container .prose-inner .lre-kpi.is-high,
+[data-theme="dark"] .post-container .prose-inner .lre-badge.is-fits,
+[data-theme="dark"] .post-container .prose-inner .lre-doc-id,
+[data-theme="dark"] .post-container .prose-inner .lre-win-tag {
+  background: #F0EFEB;
+  border-color: #F0EFEB;
+  color: #141413;
+}
+
+html.dark .post-container .prose-inner .lre-kpi.is-high .lre-kpi-val,
+html.dark .post-container .prose-inner .lre-kpi.is-high .lre-kpi-label,
+[data-theme="dark"] .post-container .prose-inner .lre-kpi.is-high .lre-kpi-val,
+[data-theme="dark"] .post-container .prose-inner .lre-kpi.is-high .lre-kpi-label {
+  color: #141413;
+}
+
+html.dark .post-container .prose-inner .lre-tr,
+html.dark .post-container .prose-inner .lre-head,
+html.dark .post-container .prose-inner .lre-mech-head,
+[data-theme="dark"] .post-container .prose-inner .lre-tr,
+[data-theme="dark"] .post-container .prose-inner .lre-head,
+[data-theme="dark"] .post-container .prose-inner .lre-mech-head {
+  border-color: #2E2D29;
+}
+
+html.dark .post-container .prose-inner .lre-tr.lre-th,
+[data-theme="dark"] .post-container .prose-inner .lre-tr.lre-th {
+  background: #1C1C1A;
+  color: #B4B0A6;
+}
+
+html.dark .post-container .prose-inner .lre-bar-track,
+html.dark .post-container .prose-inner .lre-mini-track,
+[data-theme="dark"] .post-container .prose-inner .lre-bar-track,
+[data-theme="dark"] .post-container .prose-inner .lre-mini-track {
+  background: #2E2D29;
+}
+
+html.dark .post-container .prose-inner .lre-bar-fill,
+html.dark .post-container .prose-inner .lre-mini-fill,
+[data-theme="dark"] .post-container .prose-inner .lre-bar-fill,
+[data-theme="dark"] .post-container .prose-inner .lre-mini-fill {
+  background: #F0EFEB;
+}
+
+@media (max-width: 780px) {
+  .post-container .prose-inner .lre-controls,
+  .post-container .prose-inner .lre-mech-grid {
+    grid-template-columns: 1fr;
+  }
+  .post-container .prose-inner .lre-kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+}

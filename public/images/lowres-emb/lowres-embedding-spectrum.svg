@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
+  <rect width="960" height="420" fill="#F7F6F1"/>
+  <!-- Header -->
+  <text x="22" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#555555" letter-spacing="0.1em">2026 LOW-RESOURCE EMBEDDING SPECTRUM</text>
+  <text x="938" y="28" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#555555" letter-spacing="0.06em">NO GPU · 256 MB TO 2 GB HOSTS</text>
+  <line x1="22" y1="38" x2="938" y2="38" stroke="#D5D2C8" stroke-width="1"/>
+
+  <!-- Spectrum Axis -->
+  <text x="22" y="57" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#111111">STATELESS / ZERO-PARAM</text>
+  <line x1="186" y1="53" x2="730" y2="53" stroke="#111111" stroke-width="1.5"/>
+  <polygon points="730,49 740,53 730,57" fill="#111111"/>
+  <text x="938" y="57" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#111111">HIGHEST RECALL / HYBRID RRF</text>
+
+  <!-- Tier 1: HashingVectorizer -->
+  <g transform="translate(22, 72)">
+    <rect width="172" height="306" rx="4" fill="#FFFFFF" stroke="#D5D2C8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="172" height="28" rx="4" fill="#111111"/>
+    <rect x="0" y="20" width="172" height="8" fill="#111111"/>
+    <text x="12" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#F7F6F1" letter-spacing="0.08em">TIER 01 · HASH</text>
+
+    <text x="12" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#111111">HashingVectorizer</text>
+    <text x="12" y="67" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#555555">Stateless MurmurHash3</text>
+
+    <rect x="12" y="80" width="148" height="44" rx="3" fill="#F7F6F1" stroke="#E2E0D8" stroke-width="1"/>
+    <text x="20" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#666666">ACTIVE PARAMS</text>
+    <text x="20" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#111111">0 params</text>
+
+    <rect x="12" y="132" width="148" height="44" rx="3" fill="#F7F6F1" stroke="#E2E0D8" stroke-width="1"/>
+    <text x="20" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#666666">TYPICAL RAM</text>
+    <text x="20" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#111111">&lt; 5 MB + sparse</text>
+
+    <text x="12" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#555555">MECHANISM</text>
+    <text x="12" y="212" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#222222">• Fixed output dim</text>
+    <text x="12" y="227" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#222222">• Signed +/- hash trick</text>
+    <text x="12" y="242" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#222222">• Streaming-safe, no fit</text>
+
+    <line x1="12" y1="256" x2="160" y2="256" stroke="#E8E6DF" stroke-width="1"/>
+    <text x="12" y="273" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#111111">+ Exact ID / log match</text>
+    <text x="12" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#666666">- Hash collisions, no syn.</text>
+  </g>
+
+  <!-- Arrow 1->2 -->
+  <line x1="196" y1="225" x2="204" y2="225" stroke="#111111" stroke-width="1.5"/>
+  <polygon points="203,221 208,225 203,229" fill="#111111"/>
+
+  <!-- Tier 2: LSA -->
+  <g transform="translate(208, 72)">
+    <rect width="172" height="306" rx="4" fill="#FFFFFF" stroke="#D5D2C8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="172" height="28" rx="4" fill="#2B2B2B"/>
+    <rect x="0" y="20" width="172" height="8" fill="#2B2B2B"/>
+    <text x="12" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#F7F6F1" letter-spacing="0.08em">TIER 02 · LSA</text>
+
+    <text x="12" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#111111">TF-IDF + SVD</text>
+    <text x="12" y="67" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#555555">Corpus-Fit Subspace</text>
+
+    <rect x="12" y="80" width="148" height="44" rx="3" fill="#F7F6F1" stroke="#E2E0D8" stroke-width="1"/>
+    <text x="20" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#666666">ACTIVE PARAMS</text>
+    <text x="20" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#111111">0 transformer</text>
+
+    <rect x="12" y="132" width="148" height="44" rx="3" fill="#F7F6F1" stroke="#E2E0D8" stroke-width="1"/>
+    <text x="20" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#666666">TYPICAL RAM</text>
+    <text x="20" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#111111">15–60 MB</text>
+
+    <text x="12" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#555555">MECHANISM</text>
+    <text x="12" y="212" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#222222">• Sparse-to-dense 256d</text>
+    <text x="12" y="227" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#222222">• TruncatedSVD projection</text>
+    <text x="12" y="242" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#222222">• Domain co-occurrence</text>
+
+    <line x1="12" y1="256" x2="160" y2="256" stroke="#E8E6DF" stroke-width="1"/>
+    <text x="12" y="273" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#111111">+ Niche jargon clusters</text>
+    <text x="12" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#666666">- Needs corpus refit</text>
+  </g>
+
+  <!-- Arrow 2->3 -->
+  <line x1="382" y1="225" x2="390" y2="225" stroke="#111111" stroke-width="1.5"/>
+  <polygon points="389,221 394,225 389,229" fill="#111111"/>
+
+  <!-- Tier 3: Static Token Tables -->
+  <g transform="translate(394, 72)">
+    <rect width="172" height="306" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+    <rect x="0" y="0" width="172" height="28" rx="4" fill="#111111"/>
+    <rect x="0" y="20" width="172" height="8" fill="#111111"/>
+    <text x="12" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#F7F6F1" letter-spacing="0.08em">TIER 03 · STATIC</text>
+
+    <text x="12" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#111111">Static Token Tables</text>
+    <text x="12" y="67" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#555555">O(1) Lookup + Pooling</text>
+
+    <rect x="12" y="80" width="148" height="44" rx="3" fill="#F7F6F1" stroke="#E2E0D8" stroke-width="1"/>
+    <text x="20" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#666666">ACTIVE PARAMS</text>
+    <text x="20" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#111111">0 active (table)</text>
+
+    <rect x="12" y="132" width="148" height="44" rx="3" fill="#F7F6F1" stroke="#E2E0D8" stroke-width="1"/>
+    <text x="20" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#666666">TYPICAL RAM</text>
+    <text x="20" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#111111">80–160 MB</text>
+
+    <text x="12" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#555555">2026 MODELS</text>
+    <text x="12" y="212" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#222222">• blink-multilingual-64M</text>
+    <text x="12" y="227" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#222222">• bekko-static-v1 (INT8)</text>
+    <text x="12" y="242" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#222222">• static-retrieval-mrl-en</text>
+
+    <line x1="12" y1="256" x2="160" y2="256" stroke="#E8E6DF" stroke-width="1"/>
+    <text x="12" y="273" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#111111">+ 100k+ QPS on CPU</text>
+    <text x="12" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#666666">- Bag-of-tokens order</text>
+  </g>
+
+  <!-- Arrow 3->4 -->
+  <line x1="568" y1="225" x2="576" y2="225" stroke="#111111" stroke-width="1.5"/>
+  <polygon points="575,221 580,225 575,229" fill="#111111"/>
+
+  <!-- Tier 4: Pruned & Distilled Encoders -->
+  <g transform="translate(580, 72)">
+    <rect width="172" height="306" rx="4" fill="#FFFFFF" stroke="#D5D2C8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="172" height="28" rx="4" fill="#2B2B2B"/>
+    <rect x="0" y="20" width="172" height="8" fill="#2B2B2B"/>
+    <text x="12" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#F7F6F1" letter-spacing="0.08em">TIER 04 · PRUNED</text>
+
+    <text x="12" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#111111">Pruned Encoders</text>
+    <text x="12" y="67" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#555555">Distilled Attention</text>
+
+    <rect x="12" y="80" width="148" height="44" rx="3" fill="#F7F6F1" stroke="#E2E0D8" stroke-width="1"/>
+    <text x="20" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#666666">ACTIVE PARAMS</text>
+    <text x="20" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#111111">7.7M – 24.9M</text>
+
+    <rect x="12" y="132" width="148" height="44" rx="3" fill="#F7F6F1" stroke="#E2E0D8" stroke-width="1"/>
+    <text x="20" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#666666">TYPICAL RAM</text>
+    <text x="20" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#111111">140–320 MB</text>
+
+    <text x="12" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#555555">2026 MODELS</text>
+    <text x="12" y="212" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#222222">• bekko-a8m (7.7M act.)</text>
+    <text x="12" y="227" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#222222">• mdbr-leaf-ir (23M)</text>
+    <text x="12" y="242" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#222222">• bekko-a25m (24.9M)</text>
+
+    <line x1="12" y1="256" x2="160" y2="256" stroke="#E8E6DF" stroke-width="1"/>
+    <text x="12" y="273" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#111111">+ Syntax &amp; negation</text>
+    <text x="12" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#666666">- ~100–360 docs/s CPU</text>
+  </g>
+
+  <!-- Arrow 4->5 -->
+  <line x1="754" y1="225" x2="762" y2="225" stroke="#111111" stroke-width="1.5"/>
+  <polygon points="761,221 766,225 761,229" fill="#111111"/>
+
+  <!-- Tier 5: Quantized + Hybrid Stack -->
+  <g transform="translate(766, 72)">
+    <rect width="172" height="306" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+    <rect x="0" y="0" width="172" height="28" rx="4" fill="#111111"/>
+    <rect x="0" y="20" width="172" height="8" fill="#111111"/>
+    <text x="12" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#F7F6F1" letter-spacing="0.08em">TIER 05 · HYBRID</text>
+
+    <text x="12" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#111111">Quantized + RRF</text>
+    <text x="12" y="67" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#555555">Q4 + FTS5 + INT8/Bin</text>
+
+    <rect x="12" y="80" width="148" height="44" rx="3" fill="#F7F6F1" stroke="#E2E0D8" stroke-width="1"/>
+    <text x="20" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#666666">ACTIVE PARAMS</text>
+    <text x="20" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#111111">106M Q4 + BM25</text>
+
+    <rect x="12" y="132" width="148" height="44" rx="3" fill="#F7F6F1" stroke="#E2E0D8" stroke-width="1"/>
+    <text x="20" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#666666">TYPICAL RAM</text>
+    <text x="20" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#111111">350–650 MB</text>
+
+    <text x="12" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#555555">STACK COMPONENTS</text>
+    <text x="12" y="212" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#222222">• embeddinggemma Q4</text>
+    <text x="12" y="227" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#222222">• SQLite FTS5 + sqlite-vec</text>
+    <text x="12" y="242" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#222222">• INT8 / Binary + RRF</text>
+
+    <line x1="12" y1="256" x2="160" y2="256" stroke="#E8E6DF" stroke-width="1"/>
+    <text x="12" y="273" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#111111">+ Best exact + semantic</text>
+    <text x="12" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#666666">- Needs 512MB–1GB host</text>
+  </g>
+
+  <!-- Bottom Footer -->
+  <line x1="22" y1="392" x2="938" y2="392" stroke="#D5D2C8" stroke-width="1"/>
+  <text x="22" y="408" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#555555">NOTE: Active params exclude static vocab lookup tables. Index RAM scales with chunks × dims × quantization (FP32 4B, INT8 1B, Binary 0.125B).</text>
+</svg>
