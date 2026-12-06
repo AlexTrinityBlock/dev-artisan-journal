@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1C1C1A" />
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="438" rx="12" fill="#F7F6F1" stroke="#DEDDD6" stroke-width="1.2" />
+
+  <!-- Top Band: Three Pillars -->
+  <text x="28" y="36" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#6B6B65">TOPOLOGY // THREE DEPENDABOT PILLARS</text>
+
+  <!-- Pillar 1 -->
+  <rect x="28" y="52" width="280" height="128" rx="10" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1.2" />
+  <text x="46" y="76" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#6B6B65">PILLAR 01</text>
+  <text x="46" y="100" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A">1. Dependabot Alerts</text>
+  <text x="46" y="124" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400" fill="#6B6B65">Dependency Graph + GitHub</text>
+  <text x="46" y="142" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400" fill="#6B6B65">Advisory DB + EPSS / Reachability</text>
+  <text x="46" y="166" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#4A4944">Signal: Vulnerability detection</text>
+
+  <line x1="308" y1="116" x2="334" y2="116" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- Pillar 2 -->
+  <rect x="340" y="52" width="280" height="128" rx="10" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1.2" />
+  <text x="358" y="76" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#6B6B65">PILLAR 02</text>
+  <text x="358" y="100" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A">2. Security Updates</text>
+  <text x="358" y="124" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400" fill="#6B6B65">Lowest resolvable patch PR</text>
+  <text x="358" y="142" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400" fill="#6B6B65">Bypasses 3-day cooldown gate</text>
+  <text x="358" y="166" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#4A4944">Action: Auto-remediation PR</text>
+
+  <line x1="620" y1="116" x2="646" y2="116" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- Pillar 3 -->
+  <rect x="652" y="52" width="280" height="128" rx="10" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1.2" />
+  <text x="670" y="76" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#6B6B65">PILLAR 03</text>
+  <text x="670" y="100" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A">3. Version Updates</text>
+  <text x="670" y="124" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400" fill="#6B6B65">.github/dependabot.yml (v2)</text>
+  <text x="670" y="142" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400" fill="#6B6B65">Scheduled PRs + groups + cooldown</text>
+  <text x="670" y="166" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#4A4944">Action: Proactive maintenance</text>
+
+  <!-- Section Divider -->
+  <line x1="28" y1="198" x2="932" y2="198" stroke="#DEDDD6" stroke-width="1.2" />
+
+  <!-- Bottom Band: dependabot-core 4-stage pipeline -->
+  <text x="28" y="224" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#6B6B65">EXECUTION // DEPENDABOT-CORE 4-STAGE SANDBOX PIPELINE</text>
+
+  <!-- Sandbox Container -->
+  <rect x="28" y="238" width="904" height="114" rx="10" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="5 3" />
+  <text x="44" y="258" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">ISOLATED GITHUB ACTIONS CONTAINER (UNTRUSTED MANIFEST SANDBOX)</text>
+
+  <!-- Stage 1 -->
+  <rect x="44" y="272" width="194" height="64" rx="8" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1.2" />
+  <text x="58" y="298" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">1. FileFetcher</text>
+  <text x="58" y="318" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#6B6B65">Fetch manifests &amp; locks</text>
+
+  <line x1="238" y1="304" x2="264" y2="304" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- Stage 2 -->
+  <rect x="270" y="272" width="194" height="64" rx="8" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1.2" />
+  <text x="284" y="298" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">2. FileParser</text>
+  <text x="284" y="318" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#6B6B65">Parse dependency tree</text>
+
+  <line x1="464" y1="304" x2="490" y2="304" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- Stage 3 -->
+  <rect x="496" y="272" width="194" height="64" rx="8" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1.2" />
+  <text x="510" y="298" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">3. UpdateChecker</text>
+  <text x="510" y="318" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#6B6B65">Resolve latest &amp; advisories</text>
+
+  <line x1="690" y1="304" x2="716" y2="304" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- Stage 4 -->
+  <rect x="722" y="272" width="194" height="64" rx="8" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1.2" />
+  <text x="736" y="298" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">4. FileUpdater</text>
+  <text x="736" y="318" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#6B6B65">Generate patched files</text>
+
+  <!-- Connector between UpdateChecker and Credentials Proxy -->
+  <line x1="593" y1="376" x2="593" y2="342" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="604" y="368" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#6B6B65">authenticated registry lookup</text>
+
+  <!-- Credentials Proxy Bar -->
+  <rect x="28" y="378" width="904" height="44" rx="8" fill="#1C1C1A" />
+  <text x="48" y="405" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#F7F6F1">CREDENTIALS PROXY</text>
+  <text x="215" y="405" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#DEDDD6">Injects auth headers outbound — private registry tokens never enter the sandbox</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1C1C1A" />
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="398" rx="12" fill="#F7F6F1" stroke="#DEDDD6" stroke-width="1.2" />
+
+  <!-- Top Lane: 3-Day Cooldown Gate -->
+  <text x="28" y="34" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#6B6B65">SUPPLY-CHAIN GATE // 3-DAY DEFAULT COOLDOWN (cooldown)</text>
+
+  <!-- Day 0 -->
+  <rect x="28" y="50" width="150" height="58" rx="8" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1.2" />
+  <text x="44" y="75" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">Day 0: Release</text>
+  <text x="44" y="95" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#6B6B65">New version published</text>
+
+  <line x1="178" y1="79" x2="202" y2="79" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- Days 1-3 Quarantine -->
+  <rect x="208" y="50" width="300" height="58" rx="8" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="5 3" />
+  <text x="224" y="75" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">Days 1–3: Quarantine Window</text>
+  <text x="224" y="95" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#6B6B65">Catches yanked or compromised releases</text>
+
+  <line x1="508" y1="79" x2="532" y2="79" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- After Day 3 -->
+  <rect x="538" y="50" width="394" height="58" rx="8" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1.2" />
+  <text x="556" y="75" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">After Day 3: Version Update PR Opens</text>
+  <text x="556" y="95" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#6B6B65">Normal scheduled PR proceeds after cooldown clears</text>
+
+  <!-- Security Update Bypass Track -->
+  <polyline points="103,108 103,152 202,152" fill="none" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)" />
+  <rect x="208" y="126" width="724" height="50" rx="8" fill="#1C1C1A" />
+  <text x="226" y="156" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#F7F6F1">SECURITY UPDATE BYPASS (DAY 0)</text>
+  <text x="468" y="156" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="400" fill="#DEDDD6">CVE / advisory patches bypass cooldown immediately — zero delay</text>
+
+  <!-- Section Divider -->
+  <line x1="28" y1="196" x2="932" y2="196" stroke="#DEDDD6" stroke-width="1.2" />
+
+  <!-- Bottom Lane: Grouped & Multi-Ecosystem Consolidation -->
+  <text x="28" y="222" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#6B6B65">NOISE REDUCTION // GROUPED &amp; MULTI-ECOSYSTEM PR CONSOLIDATION</text>
+
+  <!-- 2x2 Ecosystem Pills -->
+  <rect x="28" y="242" width="196" height="56" rx="8" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1.2" />
+  <text x="44" y="266" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700" fill="#1C1C1A">npm</text>
+  <text x="44" y="285" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#6B6B65">12 package updates</text>
+
+  <rect x="240" y="242" width="196" height="56" rx="8" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1.2" />
+  <text x="256" y="266" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700" fill="#1C1C1A">docker</text>
+  <text x="256" y="285" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#6B6B65">3 base image digests</text>
+
+  <rect x="28" y="314" width="196" height="56" rx="8" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1.2" />
+  <text x="44" y="338" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700" fill="#1C1C1A">terraform</text>
+  <text x="44" y="357" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#6B6B65">4 provider pins</text>
+
+  <rect x="240" y="314" width="196" height="56" rx="8" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1.2" />
+  <text x="256" y="338" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700" fill="#1C1C1A">github-actions</text>
+  <text x="256" y="357" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#6B6B65">6 workflow actions</text>
+
+  <!-- Convergence Lines -->
+  <polyline points="436,270 462,270 462,306 482,306" fill="none" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="436,342 462,342 462,306" fill="none" stroke="#1C1C1A" stroke-width="1.5" />
+
+  <!-- Grouping Rule Box -->
+  <rect x="488" y="274" width="186" height="64" rx="8" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2" />
+  <text x="581" y="301" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#1C1C1A">groups /</text>
+  <text x="581" y="321" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">multi-ecosystem-groups</text>
+
+  <line x1="674" y1="306" x2="700" y2="306" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- Consolidated PR Box -->
+  <rect x="706" y="242" width="226" height="128" rx="10" fill="#1C1C1A" />
+  <text x="726" y="270" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#8F8E88">CONSOLIDATED OUTPUT</text>
+  <text x="726" y="300" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#F7F6F1">1 Reviewable PR</text>
+  <text x="726" y="328" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400" fill="#DEDDD6">25 updates collapsed across</text>
+  <text x="726" y="348" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400" fill="#DEDDD6">4 ecosystems in one CI run</text>
+</svg>
