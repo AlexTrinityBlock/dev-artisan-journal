@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4A4944"/>
+    </marker>
+  </defs>
+
+  <!-- Paper Ground -->
+  <rect width="1120" height="560" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="32" y="46" font-family="Inter, system-ui, sans-serif" font-size="16.5" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">AMAZON ERGO: 64-LAYER HYBRID ATTENTION + MOE &amp; DSPARK DRAFT LOOP</text>
+  <text x="32" y="67" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#8F8E88">3:1 Local-to-Global Attention (48 SWA-512 + 16 Global NoPE) · 256 Routed ReLU² Experts (Top-8) · 3.24B DSpark Draft</text>
+  <line x1="32" y1="82" x2="1088" y2="82" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Panel 1: Target Backbone -->
+  <rect x="32" y="98" width="630" height="418" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="48" y="118" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.1em" fill="#8F8E88">01 // TARGET BACKBONE · 64 LAYERS · 1.1T TOTAL / 55B ACTIVE</text>
+
+  <!-- Layer 0 -->
+  <rect x="48" y="132" width="598" height="64" fill="#D8D7D1" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="66" y="156" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">LAYER 0 · DENSE WARMUP</text>
+  <text x="628" y="156" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em" fill="#4A4944">1 DENSE FFN LAYER</text>
+  <text x="66" y="177" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="#4A4944">Dense ReLU² FFN (d_ff = 32,768, d_model = 8,192) · Local SWA-512 Attention</text>
+
+  <!-- Connector Layer 0 -> Layers 1-63 -->
+  <line x1="347" y1="196" x2="347" y2="214" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-dark)"/>
+
+  <!-- Layers 1-63 Container -->
+  <rect x="48" y="218" width="598" height="282" fill="none" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="66" y="240" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">LAYERS 1–63 · REPEATING 4-LAYER CYCLE</text>
+  <text x="628" y="240" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#4A4944">×16 BLOCKS · 63 MOE LAYERS TOTAL</text>
+
+  <!-- 3x Local SWA-512 -->
+  <rect x="66" y="256" width="290" height="94" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="82" y="280" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">3× LOCAL SWA-512</text>
+  <text x="82" y="301" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">48 layers total · 512-token window</text>
+  <text x="82" y="320" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">GPT-J RoPE · 64Q / 8KV GQA (d_head = 128)</text>
+
+  <!-- Arrow Local -> Global -->
+  <line x1="356" y1="303" x2="382" y2="303" stroke="#4A4944" stroke-width="1.2" marker-end="url(#arrow-mid)"/>
+
+  <!-- 1x Global NoPE -->
+  <rect x="386" y="256" width="242" height="94" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="402" y="280" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#F0EFEB">1× GLOBAL NoPE</text>
+  <text x="402" y="301" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#DEDDD6">Every 4th layer (16 layers total)</text>
+  <text x="402" y="320" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#DEDDD6">Full 1M context KV · no RoPE</text>
+
+  <!-- Connector Attention -> MoE -->
+  <line x1="347" y1="350" x2="347" y2="368" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-dark)"/>
+
+  <!-- MoE FFN Block -->
+  <rect x="66" y="372" width="562" height="110" fill="#D8D7D1" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="82" y="396" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">SPARSE MOE FFN (LAYERS 1–63)</text>
+  <text x="612" y="396" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#1C1C1A">~55B ACTIVE PARAMS</text>
+
+  <!-- MoE Sub-box 1 -->
+  <rect x="82" y="412" width="186" height="52" fill="#F0EFEB" stroke="#4A4944" stroke-width="0.75"/>
+  <text x="98" y="434" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">256 Routed Experts</text>
+  <text x="98" y="451" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="400" fill="#4A4944">Top-8 · ReLU² (d_ff = 4,096)</text>
+
+  <!-- MoE Sub-box 2 -->
+  <rect x="280" y="412" width="162" height="52" fill="#F0EFEB" stroke="#4A4944" stroke-width="0.75"/>
+  <text x="296" y="434" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">1 Shared Expert</text>
+  <text x="296" y="451" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="400" fill="#4A4944">Always-on ReLU²</text>
+
+  <!-- MoE Sub-box 3 -->
+  <rect x="454" y="412" width="158" height="52" fill="#F0EFEB" stroke="#4A4944" stroke-width="0.75"/>
+  <text x="470" y="434" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">Per-Expert RMSNorm</text>
+  <text x="470" y="451" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="400" fill="#4A4944">Router stability</text>
+
+  <!-- Bridge Arrows between Target & DSpark -->
+  <line x1="662" y1="171" x2="706" y2="171" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-dark)"/>
+  <text x="686" y="162" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.06em" fill="#1C1C1A">TAP</text>
+
+  <line x1="710" y1="471" x2="666" y2="471" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-dark)"/>
+  <text x="686" y="462" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.06em" fill="#1C1C1A">VERIFY</text>
+
+  <!-- Panel 2: Ergo-dspark -->
+  <rect x="710" y="98" width="378" height="418" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="726" y="118" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.1em" fill="#8F8E88">02 // ERGO-DSPARK DRAFT LOOP · 3.24B</text>
+
+  <!-- DSpark Box 1: Hidden State Tap -->
+  <rect x="726" y="132" width="346" height="78" fill="#D8D7D1" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="742" y="156" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">MULTI-LAYER HIDDEN STATE TAP</text>
+  <text x="742" y="176" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#1C1C1A">Target layers: [1, 16, 31, 46, 61]</text>
+  <text x="742" y="195" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="400" fill="#4A4944">Fused representation projected to draft space</text>
+
+  <!-- Down Arrow 1 -->
+  <line x1="899" y1="210" x2="899" y2="226" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-dark)"/>
+
+  <!-- DSpark Box 2: Draft Backbone -->
+  <rect x="726" y="230" width="346" height="96" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="742" y="254" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">ERGO-DSPARK BACKBONE (3.24B)</text>
+  <text x="742" y="274" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">5 transformer layers · 32K SWA window</text>
+  <text x="742" y="293" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">Proposes block_size = 8 draft tokens</text>
+  <text x="742" y="311" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="400" fill="#8F8E88">Lightweight speculative draft execution</text>
+
+  <!-- Down Arrow 2 -->
+  <line x1="899" y1="326" x2="899" y2="342" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-dark)"/>
+
+  <!-- DSpark Box 3: Markov Confidence Head -->
+  <rect x="726" y="346" width="346" height="78" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="742" y="370" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#F0EFEB">RANK-256 MARKOV CONFIDENCE HEAD</text>
+  <text x="742" y="390" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#DEDDD6">Scores 8-token draft block acceptance</text>
+  <text x="742" y="408" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="400" fill="#8F8E88">Prunes low-confidence tails before verify</text>
+
+  <!-- Down Arrow 3 -->
+  <line x1="899" y1="424" x2="899" y2="438" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-dark)"/>
+
+  <!-- DSpark Box 4: Parallel Verification -->
+  <rect x="726" y="442" width="346" height="58" fill="#D8D7D1" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="742" y="465" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">TARGET VERIFICATION PASS</text>
+  <text x="742" y="484" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">Single Ergo forward pass verifies up to 8 tokens</text>
+
+  <!-- Footer Source -->
+  <text x="32" y="542" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">SOURCE: AMAZON-FMR/ERGO &amp; ERGO-DSPARK CONFIG.JSON · SGLANG ERGO COOKBOOK</text>
+</svg>
