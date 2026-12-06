@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#111111" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="380" fill="#F7F6F1" />
+
+  <!-- Header -->
+  <text x="28" y="29" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#525252">ARCHITECTURE COMPARISON</text>
+  <text x="28" y="50" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#111111">Embedded VEX vs. Decoupled Standalone VEX + BOM-Link</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#D4D3CE" stroke-width="1" />
+
+  <!-- Left Panel: Embedded VEX -->
+  <rect x="28" y="80" width="406" height="276" fill="#FFFFFF" stroke="#D4D3CE" stroke-width="1" />
+  <rect x="28" y="80" width="406" height="34" fill="#EBEAE4" stroke="#D4D3CE" stroke-width="1" />
+  <text x="42" y="101" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" fill="#525252">PATTERN A</text>
+  <text x="116" y="101" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#111111">Embedded VEX (Single Artifact)</text>
+
+  <!-- Combined BOM Box -->
+  <rect x="48" y="130" width="366" height="172" fill="#F7F6F1" stroke="#111111" stroke-width="1.5" />
+  <text x="62" y="151" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" fill="#111111">bom.json (CycloneDX 1.5 / 1.6)</text>
+
+  <!-- Inner Block 1: Components -->
+  <rect x="62" y="164" width="338" height="48" fill="#FFFFFF" stroke="#D4D3CE" stroke-width="1" />
+  <text x="74" y="184" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" fill="#111111">components[] + dependencies[]</text>
+  <text x="74" y="201" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#525252">Static build-time software inventory</text>
+
+  <!-- Inner Block 2: Vulnerabilities -->
+  <rect x="62" y="222" width="338" height="66" fill="#FFFFFF" stroke="#111111" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="74" y="242" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" fill="#111111">vulnerabilities[] + analysis{}</text>
+  <text x="74" y="259" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#525252">Triage state, justification, response</text>
+  <text x="74" y="276" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#737373">Mutates on every new CVE or triage update</text>
+
+  <!-- Left Panel Footer -->
+  <text x="48" y="324" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#333333">Trade-off: Every VEX update re-emits &amp; re-signs the SBOM.</text>
+  <text x="48" y="341" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#737373">Breaks content-addressed hashes &amp; immutable release digests.</text>
+
+  <!-- Right Panel: Decoupled VEX + BOM-Link -->
+  <rect x="454" y="80" width="478" height="276" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+  <rect x="454" y="80" width="478" height="34" fill="#111111" />
+  <text x="468" y="101" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" fill="#D4D3CE">PATTERN B</text>
+  <text x="542" y="101" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Decoupled Standalone VEX + BOM-Link</text>
+
+  <!-- Sub-box 1: Standalone VEX -->
+  <rect x="470" y="130" width="196" height="172" fill="#F7F6F1" stroke="#111111" stroke-width="1.2" />
+  <text x="482" y="150" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" fill="#111111">vex.json</text>
+  <text x="482" y="166" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#525252">Fast-changing triage (v1, v2...)</text>
+
+  <rect x="480" y="178" width="176" height="110" fill="#FFFFFF" stroke="#D4D3CE" stroke-width="1" />
+  <text x="490" y="197" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" fill="#111111">vulnerabilities[]</text>
+  <text x="490" y="214" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#333333">analysis.state</text>
+  <text x="490" y="230" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#333333">analysis.justification</text>
+  <text x="490" y="251" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" fill="#111111">affects[].ref:</text>
+  <text x="490" y="268" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9" fill="#525252">urn:cdx:&lt;uuid&gt;/&lt;ver&gt;#&lt;ref&gt;</text>
+
+  <!-- Sub-box 2: Immutable SBOM -->
+  <rect x="730" y="130" width="186" height="172" fill="#EBEAE4" stroke="#525252" stroke-width="1.2" />
+  <text x="742" y="150" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" fill="#111111">sbom.json</text>
+  <text x="742" y="166" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#525252">Signed &amp; immutable</text>
+
+  <rect x="740" y="178" width="166" height="110" fill="#FFFFFF" stroke="#D4D3CE" stroke-width="1" />
+  <text x="750" y="197" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" fill="#111111">serialNumber:</text>
+  <text x="750" y="213" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9" fill="#525252">urn:uuid:3e671687-...</text>
+  <text x="750" y="230" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#333333">version: 1</text>
+  <text x="750" y="251" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" fill="#111111">components[].bom-ref:</text>
+  <text x="750" y="268" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9" fill="#525252">pkg:npm/lodash@4.17.20</text>
+
+  <!-- BOM-Link Arrow -->
+  <text x="698" y="246" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="700" fill="#111111">BOM-Link</text>
+  <line x1="666" y1="256" x2="727" y2="256" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow-dark)" />
+
+  <!-- Right Panel Footer -->
+  <text x="470" y="324" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#111111">Benefit: VEX documents evolve independently (v1, v2, v3...)</text>
+  <text x="470" y="341" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#525252">while the build-time SBOM digest &amp; signature remain untouched.</text>
+</svg>

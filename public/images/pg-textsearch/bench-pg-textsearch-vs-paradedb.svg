@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace">
+  <!-- Background -->
+  <rect width="960" height="420" fill="#F7F6F1"/>
+  <rect x="0.5" y="0.5" width="959" height="419" fill="none" stroke="#D4D3CE" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="32" font-size="10.5" font-weight="600" fill="#737373" letter-spacing="1.2">BENCHMARK // MS-MARCO V2 (138M DOCS)</text>
+  <text x="28" y="55" font-size="18" font-weight="700" fill="#111111" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">pg_textsearch 1.0 vs. ParadeDB v0.21.6</text>
+
+  <!-- Legend -->
+  <rect x="652" y="42" width="12" height="12" fill="#111111"/>
+  <text x="670" y="52" font-size="11" font-weight="700" fill="#111111">pg_textsearch 1.0</text>
+  <rect x="802" y="42" width="12" height="12" fill="#D4D3CE" stroke="#737373" stroke-width="1"/>
+  <text x="820" y="52" font-size="11" font-weight="500" fill="#525252">ParadeDB v0.21.6</text>
+
+  <line x1="28" y1="70" x2="932" y2="70" stroke="#D4D3CE" stroke-width="1"/>
+
+  <!-- LEFT PANEL: Single-Client p50 Latency -->
+  <rect x="28" y="86" width="540" height="304" fill="#FFFFFF" stroke="#D4D3CE" stroke-width="1"/>
+  <text x="46" y="110" font-size="11" font-weight="700" fill="#111111" letter-spacing="0.8">SINGLE-CLIENT p50 LATENCY (ms, LOWER IS BETTER)</text>
+  <text x="46" y="126" font-size="10" fill="#737373">By query lexeme count · MS-MARCO v2</text>
+
+  <!-- Scale max = 105 ms -> 240px (x=170 to x=410) -->
+  <!-- Row 1: 1 lexeme (5.11 vs 59.83) -->
+  <text x="46" y="159" font-size="11" font-weight="600" fill="#111111">1 lexeme</text>
+  <rect x="170" y="144" width="11.7" height="11" fill="#111111"/>
+  <text x="188" y="153.5" font-size="10" font-weight="700" fill="#111111">5.11 ms</text>
+  <rect x="170" y="158" width="136.8" height="11" fill="#D4D3CE" stroke="#737373" stroke-width="0.8"/>
+  <text x="313" y="167.5" font-size="10" fill="#525252">59.83 ms</text>
+  <rect x="478" y="147" width="74" height="18" rx="2" fill="#EBEAE4"/>
+  <text x="515" y="159.5" font-size="9.5" font-weight="700" fill="#111111" text-anchor="middle">11.7x faster</text>
+
+  <!-- Row 2: 2 lexemes (9.14 vs 59.65) -->
+  <text x="46" y="205" font-size="11" font-weight="600" fill="#111111">2 lexemes</text>
+  <rect x="170" y="190" width="20.9" height="11" fill="#111111"/>
+  <text x="197" y="199.5" font-size="10" font-weight="700" fill="#111111">9.14 ms</text>
+  <rect x="170" y="204" width="136.3" height="11" fill="#D4D3CE" stroke="#737373" stroke-width="0.8"/>
+  <text x="312" y="213.5" font-size="10" fill="#525252">59.65 ms</text>
+  <rect x="478" y="193" width="74" height="18" rx="2" fill="#EBEAE4"/>
+  <text x="515" y="205.5" font-size="9.5" font-weight="700" fill="#111111" text-anchor="middle">6.5x faster</text>
+
+  <!-- Row 3: 3 lexemes (20.04 vs 77.62) -->
+  <text x="46" y="251" font-size="11" font-weight="600" fill="#111111">3 lexemes</text>
+  <rect x="170" y="236" width="45.8" height="11" fill="#111111"/>
+  <text x="222" y="245.5" font-size="10" font-weight="700" fill="#111111">20.04 ms</text>
+  <rect x="170" y="250" width="177.4" height="11" fill="#D4D3CE" stroke="#737373" stroke-width="0.8"/>
+  <text x="353" y="259.5" font-size="10" fill="#525252">77.62 ms</text>
+  <rect x="478" y="239" width="74" height="18" rx="2" fill="#EBEAE4"/>
+  <text x="515" y="251.5" font-size="9.5" font-weight="700" fill="#111111" text-anchor="middle">3.9x faster</text>
+
+  <!-- Row 4: 4 lexemes (41.92 vs 98.89) -->
+  <text x="46" y="297" font-size="11" font-weight="600" fill="#111111">4 lexemes</text>
+  <rect x="170" y="282" width="95.8" height="11" fill="#111111"/>
+  <text x="272" y="291.5" font-size="10" font-weight="700" fill="#111111">41.92 ms</text>
+  <rect x="170" y="296" width="226.0" height="11" fill="#D4D3CE" stroke="#737373" stroke-width="0.8"/>
+  <text x="402" y="305.5" font-size="10" fill="#525252">98.89 ms</text>
+  <rect x="478" y="285" width="74" height="18" rx="2" fill="#EBEAE4"/>
+  <text x="515" y="297.5" font-size="9.5" font-weight="700" fill="#111111" text-anchor="middle">2.4x faster</text>
+
+  <!-- Divider before Weighted Overall -->
+  <line x1="46" y1="323" x2="550" y2="323" stroke="#EBEAE4" stroke-width="1"/>
+
+  <!-- Row 5: Weighted Overall (40.6 vs 94.4) -->
+  <text x="46" y="352" font-size="11" font-weight="700" fill="#111111">Weighted Overall</text>
+  <rect x="170" y="337" width="92.8" height="11" fill="#111111"/>
+  <text x="269" y="346.5" font-size="10" font-weight="700" fill="#111111">40.6 ms</text>
+  <rect x="170" y="351" width="215.8" height="11" fill="#D4D3CE" stroke="#737373" stroke-width="0.8"/>
+  <text x="392" y="360.5" font-size="10" fill="#525252">94.4 ms</text>
+  <rect x="478" y="340" width="74" height="18" rx="2" fill="#111111"/>
+  <text x="515" y="352.5" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2.3x faster</text>
+
+  <!-- RIGHT PANEL: 16-Client Throughput & Index Footprint -->
+  <rect x="584" y="86" width="348" height="304" fill="#FFFFFF" stroke="#D4D3CE" stroke-width="1"/>
+
+  <!-- Top Section: 16-Client Concurrent Throughput -->
+  <text x="602" y="110" font-size="11" font-weight="700" fill="#111111" letter-spacing="0.8">16-CLIENT THROUGHPUT (pgbench 60s)</text>
+  <text x="602" y="126" font-size="10" fill="#737373">Higher TPS is better · 8.7x higher</text>
+
+  <!-- Scale max = 210 TPS -> 312px (x=602 to x=914) -->
+  <text x="602" y="150" font-size="10.5" font-weight="700" fill="#111111">pg_textsearch 1.0</text>
+  <text x="914" y="150" font-size="10.5" font-weight="700" fill="#111111" text-anchor="end">198.7 TPS (81 ms avg)</text>
+  <rect x="602" y="156" width="295.2" height="13" fill="#111111"/>
+
+  <text x="602" y="191" font-size="10.5" font-weight="500" fill="#525252">ParadeDB v0.21.6</text>
+  <text x="914" y="191" font-size="10.5" font-weight="500" fill="#525252" text-anchor="end">22.8 TPS (701 ms avg)</text>
+  <rect x="602" y="197" width="33.9" height="13" fill="#D4D3CE" stroke="#737373" stroke-width="0.8"/>
+
+  <rect x="602" y="220" width="124" height="18" rx="2" fill="#111111"/>
+  <text x="664" y="232.5" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">8.7x HIGHER TPS</text>
+
+  <!-- Divider between Right Panel sections -->
+  <line x1="602" y1="252" x2="914" y2="252" stroke="#D4D3CE" stroke-width="1"/>
+
+  <!-- Bottom Section: Index Footprint -->
+  <text x="602" y="274" font-size="11" font-weight="700" fill="#111111" letter-spacing="0.8">INDEX FOOTPRINT (LOWER IS BETTER)</text>
+
+  <!-- Scale max = 25 GB -> 312px (x=602 to x=914) -->
+  <text x="602" y="298" font-size="10.5" font-weight="700" fill="#111111">pg_textsearch 1.0</text>
+  <text x="914" y="298" font-size="10.5" font-weight="700" fill="#111111" text-anchor="end">17 GB</text>
+  <rect x="602" y="304" width="212.2" height="13" fill="#111111"/>
+
+  <text x="602" y="338" font-size="10.5" font-weight="500" fill="#525252">ParadeDB v0.21.6</text>
+  <text x="914" y="338" font-size="10.5" font-weight="500" fill="#525252" text-anchor="end">23 GB</text>
+  <rect x="602" y="344" width="287.0" height="13" fill="#D4D3CE" stroke="#737373" stroke-width="0.8"/>
+
+  <rect x="602" y="365" width="144" height="18" rx="2" fill="#EBEAE4"/>
+  <text x="674" y="377.5" font-size="9.5" font-weight="700" fill="#111111" text-anchor="middle">26% SMALLER INDEX</text>
+
+  <!-- Footer -->
+  <text x="28" y="407" font-size="9.5" fill="#737373">Source: Tiger Data pg_textsearch 1.0 GA Benchmark (MS-MARCO v2, 138M documents)</text>
+</svg>

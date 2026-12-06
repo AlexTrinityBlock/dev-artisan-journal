@@ -37,14 +37,14 @@ Every article has three editions: `index.md` (English), `index.zh-hant.md` (Trad
 
 Localized UI and CV strings follow the same rule: when changing `src/data/cv.ts` or `src/i18n`, update every locale in the same change.
 
-## Rich Interactive Tutorials (圖文 HTML/CSS/JS 並茂)
+## Illustrated Articles & Interactive Content Policy (圖文並茂與互動式內容規範)
 
-Technical tutorials and deep-dive guides should be richly illustrated and interactive whenever concepts benefit from visual explanation or hands-on exploration:
+Technical tutorials and deep-dive guides should be richly illustrated with authentic imagery, crisp monochrome editorial SVG diagrams, static statistical charts, and clear step-by-step prose:
 
-- **Combine four layers of explanation:** Pair clear step-by-step prose with authentic imagery, crisp monochrome editorial SVG diagrams, and interactive HTML/CSS/vanilla-JS demos (`public/js/<topic>-demo.js` + scoped styles in `src/styles/mfig.css`).
+- **No interactive content by default:** Unless the user **explicitly requests** interactive content, do **not** add interactive HTML/CSS/JS widgets or demos (`public/js/*-demo.js` or interactive controls). Prefer static monochrome SVG diagrams, static statistical charts, tables, and code examples.
+- **When interactive content is explicitly requested:** Pair clear step-by-step prose with authentic imagery, crisp monochrome editorial SVG diagrams, and interactive HTML/CSS/vanilla-JS demos (`public/js/<topic>-demo.js` + scoped styles in `src/styles/mfig.css`), scoping demo and figure styles under `.post-container .prose-inner .<prefix>-*` in `src/styles/mfig.css` so `PostLayout.astro` prose rules do not override interactive demo typography, spacing, or button states.
 - **Visually verify every SVG diagram:** Rasterize custom SVG diagrams with `sharp` and inspect the rendered output via `read_file` to confirm zero overlapping boxes, arrows, or text labels before shipping.
 - **CommonMark raw-HTML rule:** Never leave blank lines inside raw HTML blocks (`<section>`, `<div>`, `<figure>`, `<svg>`); a blank line terminates the HTML block in CommonMark and turns indented HTML into escaped `<pre><code>` blocks.
-- **PostLayout CSS specificity:** Scope demo and figure styles under `.post-container .prose-inner .<prefix>-*` in `src/styles/mfig.css` so `PostLayout.astro` prose rules do not override interactive demo typography, spacing, or button states.
 
 ## Images & Visual Evidence
 
