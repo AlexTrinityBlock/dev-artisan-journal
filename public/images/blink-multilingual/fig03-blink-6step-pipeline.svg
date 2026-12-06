@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500">
+  <rect width="960" height="500" rx="20" fill="#F7F6F1"/>
+  <rect x="0.7" y="0.7" width="958.6" height="498.6" rx="19.3" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#1C1C1A" letter-spacing="-0.3">Six-Step Training &amp; O(L) Inference Pipeline</text>
+  <text x="36" y="64" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400" fill="#8F8E88">From 57-script WordPiece &amp; bge-m3 distillation to Rust table-lookup inference</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Row 1: Steps 1, 2, 3 (each card 276px wide, gap 24px: x=36, 336, 636) -->
+  <!-- Step 1 -->
+  <rect x="36" y="98" width="276" height="114" rx="12" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="36" y="98" width="276" height="28" rx="12" fill="#1C1C1A"/>
+  <rect x="36" y="114" width="276" height="12" fill="#1C1C1A"/>
+  <text x="52" y="117" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#F7F6F1">STEP 01 · TOKENIZER</text>
+  <text x="52" y="149" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">250k WordPiece (57 Scripts)</text>
+  <text x="52" y="170" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#4A4944">[UNK]-free multilingual vocab</text>
+  <text x="52" y="190" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#6A6963">+20k zh tokens · +10k ja tokens</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="314" y1="155" x2="332" y2="155" stroke="#1C1C1A" stroke-width="1.5"/>
+  <polygon points="330,151 336,155 330,159" fill="#1C1C1A"/>
+
+  <!-- Step 2 -->
+  <rect x="336" y="98" width="276" height="114" rx="12" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="336" y="98" width="276" height="28" rx="12" fill="#4A4944"/>
+  <rect x="336" y="114" width="276" height="12" fill="#4A4944"/>
+  <text x="352" y="117" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#F7F6F1">STEP 02 · INIT</text>
+  <text x="352" y="149" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">bge-m3 Distillation Init</text>
+  <text x="352" y="170" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#4A4944">Mean pool -&gt; PCA 256d</text>
+  <text x="352" y="190" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#6A6963">SIF token frequency weights</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="614" y1="155" x2="632" y2="155" stroke="#1C1C1A" stroke-width="1.5"/>
+  <polygon points="630,151 636,155 630,159" fill="#1C1C1A"/>
+
+  <!-- Step 3 -->
+  <rect x="636" y="98" width="288" height="114" rx="12" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="636" y="98" width="288" height="28" rx="12" fill="#4A4944"/>
+  <rect x="636" y="114" width="288" height="12" fill="#4A4944"/>
+  <text x="652" y="117" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#F7F6F1">STEP 03 · TOKENLEARN</text>
+  <text x="652" y="149" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">4M Multilingual C4 Pass</text>
+  <text x="652" y="170" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#4A4944">Distilled via cosine loss</text>
+  <text x="652" y="190" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#6A6963">Aligns static table to teacher</text>
+
+  <!-- Connector Step 3 -> Step 4 (stepped path down-left) -->
+  <path d="M 780 212 L 780 227 L 174 227 L 174 239" fill="none" stroke="#6A6963" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <polygon points="170,237 174,243 178,237" fill="#6A6963"/>
+
+  <!-- Row 2: Steps 4, 5, 6 (y=244, height=114) -->
+  <!-- Step 4 -->
+  <rect x="36" y="244" width="276" height="114" rx="12" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="36" y="244" width="276" height="28" rx="12" fill="#1C1C1A"/>
+  <rect x="36" y="260" width="276" height="12" fill="#1C1C1A"/>
+  <text x="52" y="263" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#F7F6F1">STEP 04 · CONTRASTIVE</text>
+  <text x="52" y="295" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">64M bekko + 9 NLLB Langs</text>
+  <text x="52" y="316" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#4A4944">MNRL contrastive objective</text>
+  <text x="52" y="336" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#6A6963">tau = 0.05 · batch size = 4096</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="314" y1="301" x2="332" y2="301" stroke="#1C1C1A" stroke-width="1.5"/>
+  <polygon points="330,297 336,301 330,305" fill="#1C1C1A"/>
+
+  <!-- Step 5 -->
+  <rect x="336" y="244" width="276" height="114" rx="12" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="336" y="244" width="276" height="28" rx="12" fill="#4A4944"/>
+  <rect x="336" y="260" width="276" height="12" fill="#4A4944"/>
+  <text x="352" y="263" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#F7F6F1">STEP 05 · WEIGHT AVG</text>
+  <text x="352" y="295" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">Model Soup Regularization</text>
+  <text x="352" y="316" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#4A4944">0.8 x Contrastive + 0.2 x Tokenlearn</text>
+  <text x="352" y="336" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#6A6963">Preserves general semantic geometry</text>
+
+  <!-- Arrow 5 -> 6 -->
+  <line x1="614" y1="301" x2="632" y2="301" stroke="#1C1C1A" stroke-width="1.5"/>
+  <polygon points="630,297 636,301 630,305" fill="#1C1C1A"/>
+
+  <!-- Step 6 -->
+  <rect x="636" y="244" width="288" height="114" rx="12" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="636" y="244" width="288" height="28" rx="12" fill="#1C1C1A"/>
+  <rect x="636" y="260" width="288" height="12" fill="#1C1C1A"/>
+  <text x="652" y="263" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#F7F6F1">STEP 06 · LANG CODES</text>
+  <text x="652" y="295" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">104 NLLB Langs Shift</text>
+  <text x="652" y="316" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#4A4944">Centroid shift (lambda = 0.05)</text>
+  <text x="652" y="336" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#6A6963">IndicLang: 26.3 -&gt; 64.9 (+38.6)</text>
+
+  <!-- Connector Step 6 -> Runtime Strip -->
+  <line x1="780" y1="358" x2="780" y2="376" stroke="#1C1C1A" stroke-width="1.5"/>
+  <polygon points="776,374 780,380 784,374" fill="#1C1C1A"/>
+
+  <!-- Bottom Inference Strip -->
+  <rect x="36" y="382" width="888" height="72" rx="12" fill="#1C1C1A"/>
+  <text x="56" y="407" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#B0AFA9" letter-spacing="1.2">RUNTIME INFERENCE (model2vec-rs · O(L) COMPLEXITY · ZERO TRANSFORMER LAYERS)</text>
+  <text x="56" y="434" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#F7F6F1">Tokenize (250k)  -&gt;  250k x 256 Lookup  -&gt;  Mean Pool  -&gt;  L2 Norm (256d Vector)</text>
+
+  <!-- Source Line -->
+  <text x="36" y="480" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="0.8">ARCHITECTURE · MINISHLAB/BLINK-MULTILINGUAL-64M MODEL CARD &amp; MODEL2VEC-RS</text>
+</svg>

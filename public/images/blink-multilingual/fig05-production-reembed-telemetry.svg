@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+  <rect width="960" height="420" rx="20" fill="#F7F6F1"/>
+  <rect x="0.7" y="0.7" width="958.6" height="418.6" rx="19.3" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#1C1C1A" letter-spacing="-0.3">Production Re-Embedding &amp; Container Footprint Telemetry</text>
+  <text x="36" y="64" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400" fill="#8F8E88">20,483 chunks re-indexed end-to-end  |  3 live test queries  |  Container peak RAM</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- 3 Cards: x=36, 338, 640 (each width=284, gap=18, y=100..374, height=274) -->
+
+  <!-- CARD 1: Re-embed Time (20,483 chunks) -->
+  <rect x="36" y="100" width="284" height="274" rx="14" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="56" y="128" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#8F8E88" letter-spacing="1.2">01 // RE-EMBED TIME</text>
+  <text x="56" y="152" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">20,483 Chunks Indexed</text>
+
+  <!-- Big stat -->
+  <text x="56" y="198" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="800" fill="#1C1C1A">~3 min</text>
+  <rect x="206" y="174" width="90" height="24" rx="12" fill="#1C1C1A"/>
+  <text x="251" y="190" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#F7F6F1">6x FASTER</text>
+
+  <!-- Comparison bars -->
+  <text x="56" y="236" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">blink-multilingual-64M</text>
+  <rect x="56" y="244" width="40" height="16" rx="4" fill="#1C1C1A"/>
+  <text x="104" y="256" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#1C1C1A">~3 min (0 failures)</text>
+
+  <text x="56" y="284" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="600" fill="#6A6963">a8m baseline</text>
+  <rect x="56" y="292" width="240" height="16" rx="4" fill="#B0AFA9"/>
+  <text x="56" y="324" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="600" fill="#6A6963">18 min wall-clock</text>
+
+  <line x1="56" y1="340" x2="300" y2="340" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="56" y="359" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#4A4944">End-to-end DB + vector upsert</text>
+
+  <!-- CARD 2: Live Query Latency -->
+  <rect x="338" y="100" width="284" height="274" rx="14" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="358" y="128" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#8F8E88" letter-spacing="1.2">02 // LIVE QUERY LATENCY</text>
+  <text x="358" y="152" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">3 End-to-End Test Queries</text>
+
+  <text x="358" y="198" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="800" fill="#1C1C1A">155–338 ms</text>
+  <text x="358" y="220" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#4A4944">3 / 3 queries returned top-k results</text>
+
+  <!-- Latency range visual -->
+  <line x1="358" y1="262" x2="598" y2="262" stroke="#DEDDD6" stroke-width="2"/>
+  <rect x="434" y="254" width="110" height="16" rx="8" fill="#1C1C1A"/>
+  <text x="358" y="286" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#8F8E88">0 ms</text>
+  <text x="434" y="246" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">155 ms</text>
+  <text x="544" y="246" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">338 ms</text>
+  <text x="598" y="286" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#8F8E88">500 ms</text>
+
+  <text x="358" y="318" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">Includes tokenization, 256d lookup,</text>
+  <text x="358" y="334" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">vector search, and HTTP round-trip.</text>
+  <line x1="358" y1="340" x2="602" y2="340" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="358" y="359" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#4A4944">CPU-only Rust runtime</text>
+
+  <!-- CARD 3: Footprint & Weights -->
+  <rect x="640" y="100" width="284" height="274" rx="14" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="660" y="128" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#8F8E88" letter-spacing="1.2">03 // MEMORY &amp; WEIGHTS</text>
+  <text x="660" y="152" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">Container Footprint</text>
+
+  <text x="660" y="200" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="800" fill="#1C1C1A">491 MiB</text>
+  <text x="660" y="220" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#4A4944">Peak container RAM under load</text>
+
+  <!-- Weights breakdown -->
+  <text x="660" y="254" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">float32 weights (287 MB repo)</text>
+  <rect x="660" y="262" width="180" height="14" rx="4" fill="#4A4944"/>
+  <text x="848" y="273" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">256 MB</text>
+
+  <text x="660" y="298" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">int8 quantized weights</text>
+  <rect x="660" y="306" width="65" height="14" rx="4" fill="#1C1C1A"/>
+  <text x="733" y="317" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">75.6 MB (-70%)</text>
+
+  <line x1="660" y1="340" x2="904" y2="340" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="660" y="359" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#4A4944">Zero GPU / CUDA required</text>
+
+  <!-- Source Line -->
+  <text x="36" y="400" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="0.8">TELEMETRY · PRODUCTION RE-EMBEDDING RUN (20,483 CHUNKS) &amp; MODEL CARD SPECS</text>
+</svg>

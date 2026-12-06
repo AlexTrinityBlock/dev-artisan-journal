@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+  <rect width="960" height="480" rx="20" fill="#F7F6F1"/>
+  <rect x="0.7" y="0.7" width="958.6" height="478.6" rx="19.3" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#1C1C1A" letter-spacing="-0.3">blink-multilingual-64M (256d) Reaches 99.1% of LaBSE on MMTEB</text>
+  <text x="36" y="64" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400" fill="#8F8E88">Left: MMTEB v2 Mean (131 all / 96 non-EN tasks)  |  Right: HAKARI Retrieval (nDCG@10, 512 tok)</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- LEFT PANEL: MMTEB v2 Mean -->
+  <text x="36" y="108" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#4A4944" letter-spacing="1">MMTEB v2 MEAN SCORE (0-60 SCALE)</text>
+  <!-- Legend for Left Panel -->
+  <rect x="36" y="120" width="10" height="10" rx="2" fill="#1C1C1A"/>
+  <text x="52" y="129" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">All 131 tasks</text>
+  <rect x="142" y="120" width="10" height="10" rx="2" fill="#8F8E88"/>
+  <text x="158" y="129" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">Non-EN 96 tasks</text>
+  <line x1="274" y1="125" x2="294" y2="125" stroke="#6A6963" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="300" y="129" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="600" fill="#6A6963">LaBSE ref (52.06)</text>
+
+  <!-- Vertical grid lines for left panel: x=220 (0) to x=490 (60) -> 4.5 px per unit -->
+  <line x1="220" y1="144" x2="220" y2="416" stroke="#DEDDD6" stroke-width="1"/>
+  <line x1="310" y1="144" x2="310" y2="416" stroke="#DEDDD6" stroke-width="0.7"/>
+  <line x1="400" y1="144" x2="400" y2="416" stroke="#DEDDD6" stroke-width="0.7"/>
+  <line x1="490" y1="144" x2="490" y2="416" stroke="#DEDDD6" stroke-width="0.7"/>
+  <!-- LaBSE reference line at 52.06 => 220 + 52.06*4.5 = 454.27 -->
+  <line x1="454.3" y1="144" x2="454.3" y2="416" stroke="#6A6963" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <!-- Axis labels -->
+  <text x="220" y="432" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#8F8E88">0</text>
+  <text x="310" y="432" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#8F8E88">20</text>
+  <text x="400" y="432" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#8F8E88">40</text>
+  <text x="490" y="432" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#8F8E88">60</text>
+
+  <!-- Row 1: LaBSE (768d, Transformer): 52.06 => w=234.3 -->
+  <text x="210" y="164" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#6A6963">LaBSE (768d, Transf.)</text>
+  <rect x="220" y="152" width="234.3" height="16" rx="4" fill="#C6C5BF" stroke="#6A6963" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="462" y="164" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#4A4944">52.06</text>
+
+  <!-- Row 2: blink-multilingual-64M (256d): 51.60 (w=232.2) / 51.38 (w=231.2) -->
+  <text x="210" y="206" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="800" fill="#1C1C1A">blink-64M (256d)</text>
+  <rect x="220" y="191" width="232.2" height="13" rx="4" fill="#1C1C1A"/>
+  <text x="459" y="201" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="800" fill="#1C1C1A">51.60</text>
+  <rect x="220" y="207" width="231.2" height="11" rx="3" fill="#4A4944"/>
+  <text x="459" y="217" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#4A4944">51.38</text>
+
+  <!-- Row 3: bekko-static-v1 (1024d): 50.18 (w=225.8) -->
+  <text x="210" y="253" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#4A4944">bekko-v1 (1024d)</text>
+  <rect x="220" y="241" width="225.8" height="15" rx="4" fill="#6A6963"/>
+  <text x="453" y="253" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#4A4944">50.18</text>
+
+  <!-- Row 4: bekko-static-v1 (256d): 48.37 (w=217.7) / 47.00 (w=211.5) -->
+  <text x="210" y="295" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#4A4944">bekko-v1 (256d)</text>
+  <rect x="220" y="280" width="217.7" height="13" rx="4" fill="#6A6963"/>
+  <text x="445" y="290" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#4A4944" stroke="#F7F6F1" stroke-width="4" paint-order="stroke">48.37</text>
+  <rect x="220" y="296" width="211.5" height="11" rx="3" fill="#B0AFA9"/>
+  <text x="439" y="306" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#6A6963" stroke="#F7F6F1" stroke-width="4" paint-order="stroke">47.00</text>
+
+  <!-- Row 5: potion-multilingual-128M (256d): 47.67 (w=214.5) / 47.39 (w=213.3) -->
+  <text x="210" y="342" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#4A4944">potion-128M (256d)</text>
+  <rect x="220" y="327" width="214.5" height="13" rx="4" fill="#8F8E88"/>
+  <text x="442" y="337" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#4A4944" stroke="#F7F6F1" stroke-width="4" paint-order="stroke">47.67</text>
+  <rect x="220" y="343" width="213.3" height="11" rx="3" fill="#C6C5BF"/>
+  <text x="441" y="353" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#6A6963" stroke="#F7F6F1" stroke-width="4" paint-order="stroke">47.39</text>
+
+  <!-- Row 6: static-similarity-mrl (256d): 46.88 (w=211.0) -->
+  <text x="210" y="389" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#4A4944">static-mrl (256d)</text>
+  <rect x="220" y="377" width="211.0" height="15" rx="4" fill="#B0AFA9"/>
+  <text x="438" y="389" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#6A6963" stroke="#F7F6F1" stroke-width="4" paint-order="stroke">46.88</text>
+
+  <!-- Vertical Panel Divider -->
+  <line x1="528" y1="98" x2="528" y2="436" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- RIGHT PANEL: HAKARI Retrieval (nDCG@10) -->
+  <text x="556" y="108" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#4A4944" letter-spacing="1">HAKARI RETRIEVAL (nDCG@10 · 512 TOK)</text>
+  <!-- Legend for Right Panel -->
+  <rect x="556" y="120" width="10" height="10" rx="2" fill="#1C1C1A"/>
+  <text x="572" y="129" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">blink-64M</text>
+  <rect x="646" y="120" width="10" height="10" rx="2" fill="#6A6963"/>
+  <text x="662" y="129" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">bekko-256d</text>
+  <rect x="744" y="120" width="10" height="10" rx="2" fill="#B0AFA9"/>
+  <text x="760" y="129" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="600" fill="#6A6963">potion-128M</text>
+
+  <!-- Horizontal Grid for Right Panel: baseline y=396, top y=156 (height=240 -> 3.0 px per unit, 0-80 scale) -->
+  <line x1="556" y1="396" x2="924" y2="396" stroke="#DEDDD6" stroke-width="1"/>
+  <line x1="556" y1="336" x2="924" y2="336" stroke="#DEDDD6" stroke-width="0.7"/>
+  <line x1="556" y1="276" x2="924" y2="276" stroke="#DEDDD6" stroke-width="0.7"/>
+  <line x1="556" y1="216" x2="924" y2="216" stroke="#DEDDD6" stroke-width="0.7"/>
+  <line x1="556" y1="156" x2="924" y2="156" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <text x="550" y="399" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#8F8E88">0</text>
+  <text x="550" y="339" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#8F8E88">20</text>
+  <text x="550" y="279" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#8F8E88">40</text>
+  <text x="550" y="219" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#8F8E88">60</text>
+  <text x="550" y="159" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#8F8E88">80</text>
+
+  <!-- Group 1: MNanoBEIR (14 langs) centered around x=620 -->
+  <!-- blink 41.18 (h=123.5, y=272.5), bekko 39.62 (h=118.9, y=277.1), potion 31.83 (h=95.5, y=300.5) -->
+  <rect x="576" y="272.5" width="26" height="123.5" rx="4" fill="#1C1C1A"/>
+  <text x="589" y="266" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="800" fill="#1C1C1A">41.2</text>
+  <rect x="607" y="277.1" width="26" height="118.9" rx="4" fill="#6A6963"/>
+  <text x="620" y="271" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#4A4944">39.6</text>
+  <rect x="638" y="300.5" width="26" height="95.5" rx="4" fill="#B0AFA9"/>
+  <text x="651" y="294" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#6A6963">31.8</text>
+  <text x="620" y="414" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">MNanoBEIR</text>
+  <text x="620" y="428" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#8F8E88">(14 langs)</text>
+
+  <!-- Group 2: NanoBEIR-en centered around x=740 -->
+  <!-- blink 47.57 (h=142.7, y=253.3), bekko 47.58 (h=142.7, y=253.3), potion 36.67 (h=110.0, y=286.0) -->
+  <rect x="696" y="253.3" width="26" height="142.7" rx="4" fill="#1C1C1A"/>
+  <text x="709" y="247" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="800" fill="#1C1C1A">47.6</text>
+  <rect x="727" y="253.3" width="26" height="142.7" rx="4" fill="#6A6963"/>
+  <text x="740" y="247" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#4A4944">47.6</text>
+  <rect x="758" y="286.0" width="26" height="110.0" rx="4" fill="#B0AFA9"/>
+  <text x="771" y="280" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#6A6963">36.7</text>
+  <text x="740" y="414" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">NanoBEIR-en</text>
+  <text x="740" y="428" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#8F8E88">(English)</text>
+
+  <!-- Group 3: NanoMIRACL centered around x=860 -->
+  <!-- blink 65.41 (h=196.2, y=199.8), bekko 66.52 (h=199.6, y=196.4), potion 47.77 (h=143.3, y=252.7) -->
+  <rect x="816" y="199.8" width="26" height="196.2" rx="4" fill="#1C1C1A"/>
+  <text x="829" y="193" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="800" fill="#1C1C1A">65.4</text>
+  <rect x="847" y="196.4" width="26" height="199.6" rx="4" fill="#6A6963"/>
+  <text x="860" y="190" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#4A4944">66.5</text>
+  <rect x="878" y="252.7" width="26" height="143.3" rx="4" fill="#B0AFA9"/>
+  <text x="891" y="246" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#6A6963">47.8</text>
+  <text x="860" y="414" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">NanoMIRACL</text>
+  <text x="860" y="428" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#8F8E88">(Multilingual)</text>
+
+  <!-- Source Line -->
+  <text x="36" y="460" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="0.8">BENCHMARK · MINISHLAB/BLINK-MULTILINGUAL-64M MODEL CARD (MMTEB V2 &amp; HAKARI)</text>
+</svg>
