@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+<defs>
+  <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#8F8E88"/>
+  </marker>
+  <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1C1C1A"/>
+  </marker>
+</defs>
+
+<rect width="960" height="420" fill="#F7F6F1"/>
+
+<!-- Header -->
+<text x="36" y="34" font-family="Inter, DejaVu Sans, sans-serif" font-size="16.5" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">Legacy Persistent BM25 Table vs. Vector Recall + RAM BM25 RRF</text>
+<text x="36" y="54" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">Eliminating on-disk inverted indexes, write locks, and multi-tenant tokenizer migrations</text>
+<line x1="36" y1="68" x2="924" y2="68" stroke="#DEDDD6" stroke-width="0.7"/>
+
+<!-- Top Track: Legacy Hybrid -->
+<rect x="36" y="82" width="888" height="116" rx="6" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="52" y="102" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.05em" fill="#6A6963">LEGACY HYBRID: PERSISTENT BM25 + VECTOR</text>
+<text x="908" y="102" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="600" fill="#8F8E88">ON-DISK INVERTED INDEX</text>
+
+<!-- Top Track Boxes (y=116..184, h=68) -->
+<rect x="52" y="116" width="116" height="68" rx="4" fill="#F7F6F1" stroke="#C6C5BF" stroke-width="1"/>
+<text x="110" y="146" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#4A4944">Ingest</text>
+<text x="110" y="164" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" font-weight="400" fill="#8F8E88">Raw Documents</text>
+
+<line x1="168" y1="150" x2="192" y2="150" stroke="#8F8E88" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+
+<rect x="196" y="116" width="256" height="68" rx="4" fill="#F7F6F1" stroke="#C6C5BF" stroke-width="1"/>
+<text x="324" y="138" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#4A4944">Dual-Write</text>
+<text x="324" y="155" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" font-weight="400" fill="#6A6963">Vector Index + On-Disk FTS/BM25</text>
+<text x="324" y="170" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="600" fill="#8F8E88">Table Write Locks &amp; Bloat</text>
+
+<line x1="452" y1="150" x2="476" y2="150" stroke="#8F8E88" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+
+<rect x="480" y="116" width="224" height="68" rx="4" fill="#F7F6F1" stroke="#C6C5BF" stroke-width="1"/>
+<text x="592" y="144" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#4A4944">Query: Vector + Disk FTS Scan</text>
+<text x="592" y="162" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" font-weight="400" fill="#8F8E88">Two Separate Index Lookups</text>
+
+<line x1="704" y1="150" x2="728" y2="150" stroke="#8F8E88" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+
+<rect x="732" y="116" width="176" height="68" rx="4" fill="#F7F6F1" stroke="#C6C5BF" stroke-width="1"/>
+<text x="820" y="146" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#4A4944">RRF Fusion</text>
+<text x="820" y="164" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" font-weight="400" fill="#8F8E88">Top-10 Results</text>
+
+<!-- Bottom Track: Two-Stage Vector Recall + RAM BM25 RRF -->
+<rect x="36" y="212" width="888" height="128" rx="6" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+<text x="52" y="233" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.05em" fill="#1C1C1A">TWO-STAGE: VECTOR RECALL &#x2192; RAM BM25 RRF</text>
+<text x="908" y="233" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700" fill="#1C1C1A">ZERO PERSISTENT FTS</text>
+
+<!-- Bottom Track Boxes (y=248..324, h=76) -->
+<rect x="52" y="248" width="102" height="76" rx="4" fill="#F7F6F1" stroke="#4A4944" stroke-width="1"/>
+<text x="103" y="282" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Ingest</text>
+<text x="103" y="300" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" font-weight="400" fill="#6A6963">Raw Docs</text>
+
+<line x1="154" y1="286" x2="174" y2="286" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+<rect x="178" y="248" width="178" height="76" rx="4" fill="#F7F6F1" stroke="#4A4944" stroke-width="1"/>
+<text x="267" y="272" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Single Write</text>
+<text x="267" y="290" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" font-weight="400" fill="#4A4944">Vector Index Only</text>
+<text x="267" y="306" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700" fill="#1C1C1A">Zero FTS Table</text>
+
+<line x1="356" y1="286" x2="376" y2="286" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+<rect x="380" y="248" width="174" height="76" rx="4" fill="#F7F6F1" stroke="#1C1C1A" stroke-width="1.1"/>
+<text x="467" y="272" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Stage 1: Vector Recall</text>
+<text x="467" y="290" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#4A4944">Top-128 Candidates</text>
+<text x="467" y="306" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9" font-weight="400" fill="#6A6963">Dense ANN Search</text>
+
+<line x1="554" y1="286" x2="574" y2="286" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+<rect x="578" y="248" width="194" height="76" rx="4" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.2"/>
+<text x="675" y="272" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#F7F6F1">Stage 2: Ephemeral</text>
+<text x="675" y="290" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#F7F6F1">RAM BM25 + RRF</text>
+<text x="675" y="307" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9" font-weight="400" fill="#C6C5BF">In-Memory Reranker</text>
+
+<line x1="772" y1="286" x2="792" y2="286" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+<rect x="796" y="248" width="112" height="76" rx="4" fill="#F7F6F1" stroke="#1C1C1A" stroke-width="1.1"/>
+<text x="852" y="282" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Top-10</text>
+<text x="852" y="300" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" font-weight="400" fill="#4A4944">Results</text>
+
+<!-- Bottom Callout Strip -->
+<rect x="36" y="354" width="888" height="36" rx="4" fill="#1C1C1A"/>
+<text x="480" y="376" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#F7F6F1">Result: 0 disk FTS bloat &#x00B7; 0 write-lock contention &#x00B7; Statistical parity with legacy production (95% CI crosses 0)</text>
+
+<!-- Footer Source Line -->
+<text x="36" y="408" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="500" letter-spacing="0.06em" fill="#8F8E88">ARCHITECTURE COMPARISON &#x00B7; TWO-STAGE VECTOR RECALL + EPHEMERAL RAM BM25 RRF</text>
+</svg>
