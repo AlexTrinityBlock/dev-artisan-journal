@@ -6,7 +6,7 @@ category: "AI"
 tags: ["AI Agents", "MCP", "Architecture", "Async", "Tool Use", "Systems"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "9 min read"
+readTime: "10 min read"
 cardImage: "./cover.webp"
 cardImageAlt: "Monochrome architectural diagram of non-blocking AI Agent system access showing job_id dispatch, DB and Cache separation, bounded viewport pagination, grep search, and MCP pluggable runtimes"
 ---
@@ -123,6 +123,36 @@ Once `grep_job` pinpoints `page: 9`, the Agent calls `read_page({ "job_id": "job
 Long-running tasks can hang on interactive prompts, stall on deadlocked sockets, or spin in infinite retry loops. A non-blocking architecture must give the Agent a reliable kill switch.
 
 Calling `kill_job({ "job_id": "job_8f3a2c", "grace_ms": 2000 })` does not merely send `SIGTERM` to a single PID—which would leave child compilers or download workers running as orphaned processes. Instead, it targets the **entire process group** (`kill(-pgid, SIGTERM)`), waits up to `grace_ms` for clean shutdown and log flushing, and escalates to `kill(-pgid, SIGKILL)` if any member of the group survives. The DB and Cache are updated immediately to `status: "killed"`, ensuring subsequent `read_page` calls reflect the final state.
+
+### 2.5 Alarm Wakeup: Timeout Control & Event-Driven Tool Messages
+
+Even with non-blocking `start_job` and `read_page`, a naive Agent still falls into a costly trap: **polling**. If the Agent has to repeatedly call `read_page` or run `sleep` loops just to check whether a build or download has finished, every polling cycle burns reasoning turns and Context Window tokens—or guesses the wrong interval, checking too early when a task takes minutes or noticing too late after a job has already failed.
+
+To achieve true zero-waiting execution, the supervisor pairs non-blocking dispatch with **per-job alarm wakeups** and **event-driven Tool Messages**:
+
+- **Per-Job Timeout Alarm on Dispatch:** When calling `start_job`, the Agent can attach an explicit watchdog timer (for example, `timeout_seconds: 180`), binding an alarm directly to that `job_id`. Once dispatched, the Agent can end its turn and stay completely idle—consuming zero tokens—or move on to other independent work.
+- **Four Reactive Wakeup Triggers via Tool Message:** Rather than waiting for the Agent to ask for status, the background runtime pushes a structured **Tool Message** to wake the Agent up the instant any of four lifecycle events occurs:
+  - **Stdio completed / EOF:** The child process exits normally and its `stdout`/`stderr` streams finish flushing to the DB and Cache.
+  - **Download or artifact transfer completed:** Long-running file downloads, model weight pulls, or SubAgent deliverables finish writing and pass integrity checks.
+  - **Error / abnormal termination:** The process exits with a non-zero exit code, receives a fatal signal, or hits an unrecoverable stream failure—waking the Agent immediately without waiting for the timeout alarm to expire.
+  - **Timeout alarm fired:** The Agent's specified `timeout_seconds` elapses while the job is still running, letting the Agent inspect progress via `read_page`/`grep_job`, extend observation, or terminate cleanly via `kill_job`.
+
+Because the pushed Tool Message carries compact metadata and a bounded `tail_preview`, the Agent regains control with exact timing and immediate context:
+
+```json
+{
+  "job_id": "job_8f3a2c",
+  "event": "timeout_alarm",
+  "exit_code": null,
+  "elapsed_seconds": 180.0,
+  "tail_preview": "[12/48] Compiling crate async-runtime v0.4.2..."
+}
+```
+
+<figure class="fig">
+  <img src="/images/non-blocking-agent-system-access/svg04-alarm-wakeup-lifecycle.svg" alt="Diagram showing the event-driven alarm wakeup loop where Main Agent dispatches start_job with timeout_s, stays idle with zero polling, and is woken by a pushed Tool Message on stdio EOF, download completion, error, or timeout" width="960" height="460" loading="lazy" />
+  <figcaption>Figure 4: Event-driven alarm wakeup loop—instead of polling in a loop, the Agent attaches a timeout to <code>start_job</code> and receives an automatic Tool Message on stdio completion, download finish, error, or timeout.</figcaption>
+</figure>
 
 ## 3. Implementing the Architecture with Tool Calling & MCP
 

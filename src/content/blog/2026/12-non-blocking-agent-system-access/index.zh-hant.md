@@ -6,7 +6,7 @@ category: "AI"
 tags: ["AI Agents", "MCP", "Architecture", "Async", "Tool Use", "Systems"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "9 min read"
+readTime: "10 min read"
 cardImage: "./cover.webp"
 cardImageAlt: "面向 AI Agent 的非阻塞系統存取架構封面圖，展示 job_id 非同步派發、DB 與 Cache 隔離、分頁視口、Grep 搜索與可插拔 MCP 執行期"
 ---
@@ -187,9 +187,48 @@ Agent 看完這份極為精簡的索引後，就能立刻判斷第 7 頁才是�
 
 ---
 
-## 6. 實現方式：以 MCP（Model Context Protocol）打造輕量可插拔執行期
+## 6. 鬧鐘喚醒：超時設定與完成／錯誤事件主動通知
 
-上述五個能力（玻璃窗隔離、`start_job`、`read_page`、`grep_job`、`kill_job`）在實作上最適合透過 **MCP（Model Context Protocol）** 封裝成獨立的 Server 模組。
+### 為什麼還需要「鬧鐘喚醒」？
+
+有了 `start_job` 與 `read_page` 之後，Agent 雖然不再被同步工具卡死，但若只能靠自己寫迴圈反覆輪詢（Polling）——每隔幾秒就呼叫一次 `read_page` 確認進度——依然會白白消耗推論回合與 Token，也抓不準何時該回來檢查。更糟糕的是，若背景任務早已失敗或結束，主 Agent 卻還在空等，就會浪費寶貴的端到端回應時間。
+
+### 指派 `job` 時設定超時（Timeout Alarm）
+
+最自然的解法，是讓 Agent 在呼叫 `start_job` 指派任務時，順便設定這筆任務的預期上限秒數（例如 `timeout_seconds: 180`），相當於為這筆 `job_id` 掛上一個精準的系統鬧鐘。設定完成後，主 Agent 便可以立刻釋放注意力去處理其他任務或回應使用者，完全不需要自己計時或輪詢。
+
+### 四種主動送出 Tool Message 喚醒的時機
+
+背景執行期會在以下四種關鍵事件發生時，主動送出一則 **Tool Message** 喚醒主 Agent：
+
+- **Stdio 完成（Process Exit / EOF）**：指令執行完畢且標準輸出／錯誤串流已經 flush 關閉。
+- **下載完成（Download / Artifact Ready）**：大型檔案下載或長時 I/O 任務順利完成並寫入目標路徑。
+- **錯誤中斷（Error / Crash）**：行程異常退出、回傳非零結束碼或發生不可恢復錯誤（立刻通報，不必等到超時）。
+- **超時鬧鐘響起（Timeout Fired）**：到達 Agent 指派時設定的超時時間仍未結束，立刻喚醒 Agent 決定要繼續觀察（`read_page` / `grep_job`）還是果斷止損（`kill_job`）。
+
+### 不用等、又能精準掌握時間
+
+透過這套事件驅動的喚醒設計，主 Agent 既不用阻塞等待，又能精準掌握任務完成的瞬間或異常發生的時刻。當執行期觸發喚醒時，會推播一則精簡的 JSON **Tool Message**，只帶入決策所需的摘要欄位：
+
+```json
+{
+  "job_id": "job_01JFE8K9M2X7",
+  "event": "timeout_fired",
+  "elapsed_seconds": 180,
+  "tail_preview": "[180s] Still waiting for remote registry layer pull (64%)..."
+}
+```
+
+<figure class="fig">
+  <img src="/images/non-blocking-agent-system-access/svg04-alarm-wakeup-lifecycle.svg" alt="展示主 Agent 透過 start_job 設定超時後即進入免輪詢待機，當背景 Worker 發生 Stdio 完成、下載完成、錯誤中斷或超時鬧鐘觸發時主動推送 Tool Message 喚醒主 Agent 的架構圖" width="960" height="460" loading="lazy" />
+  <figcaption>圖 4：事件驅動的鬧鐘喚醒機制——Agent 在指派任務時設定超時，之後完全不必輪詢等待，待 stdio 完成、下載完成、錯誤中斷或超時發生時，由執行期主動推送 Tool Message 喚醒。</figcaption>
+</figure>
+
+---
+
+## 7. 實現方式：以 MCP（Model Context Protocol）打造輕量可插拔執行期
+
+上述六個能力（玻璃窗隔離、`start_job`、`read_page`、`grep_job`、`kill_job`、鬧鐘喚醒）在實作上最適合透過 **MCP（Model Context Protocol）** 封裝成獨立的 Server 模組。
 
 為什麼選擇 MCP，而不是把邏輯寫死在單一 Agent 框架的內建迴圈裡？因為 MCP 將「工具介面（Tools）」與「資源狀態（Resources）」標準化了，這讓整個非阻塞執行期具備三個決定性的架構優勢：
 
@@ -223,6 +262,6 @@ Agent 看完這份極為精簡的索引後，就能立刻判斷第 7 頁才是�
 
 打造可靠的 AI Agent 系統存取層，關鍵不在於把單次同步呼叫的超時時間越拉越長，也不在於祈禱 Context Window 永遠不會被日誌塞滿，而在於承認**真實世界的系統操作本質上是非同步的**。
 
-透過「玻璃窗隔離」把執行環境與觀察介面拆開，用 **DB + Cache** 承載持續產出的狀態流，再以 `start_job`、`read_page`、`grep_job`、`kill_job` 四把手術刀搭配 **MCP 可插拔模組**，我們就能讓 AI Agent 告別卡死與死鎖，真正具備從容調度多項系統任務的工程能力。
+透過「玻璃窗隔離」把執行環境與觀察介面拆開，用 **DB + Cache** 承載持續產出的狀態流，再以 `start_job`、`read_page`、`grep_job`、`kill_job` 四把手術刀搭配**事件驅動的鬧鐘喚醒機制**與 **MCP 可插拔模組**，我們就能讓 AI Agent 告別卡死、輪詢空轉與死鎖，真正具備從容調度多項系統任務的工程能力。
 
 <p class="mfig-source-note"><span class="mfig-source-label">參考規範與架構出處</span> <a href="https://modelcontextprotocol.io/specification/2026-07-28">Model Context Protocol (MCP) 2026-07-28 Specification</a></p>

@@ -1,12 +1,12 @@
 ---
 title: "面向 AI Agent 的非阻塞系统存取方案：以玻璃窗隔离、DB + Cache、分页视口、Grep 与 MCP 解放主线程注意力"
-description: "拆解如何以玻璃窗隐喻隔离执行环境与 Agent 界面，结合 start_job、DB 与 Cache 双层存储、分页视口、Grep 模糊检索、进程组清理及可插拔 MCP 运行时，彻底解决长耗时命令阻塞与死锁问题。"
+description: "拆解如何以玻璃窗隐喻隔离执行环境与 Agent 界面，结合 start_job、DB 与 Cache 双层存储、分页视口、Grep 模糊检索、进程组清理、事件闹钟唤醒及可插拔 MCP 运行时，彻底解决长耗时命令阻塞与死锁问题。"
 pubDate: 2026-12-07
 category: "AI"
 tags: ["AI Agents", "MCP", "Architecture", "Async", "Tool Use", "Systems"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "9 min read"
+readTime: "10 min read"
 cardImage: "./cover.webp"
 cardImageAlt: "面向 AI Agent 的非阻塞系统存取架构封面图，展示 job_id 异步派发、DB 与 Cache 隔离、分页视口、Grep 搜索与可插拔 MCP 运行时"
 ---
@@ -162,7 +162,38 @@ cardImageAlt: "面向 AI Agent 的非阻塞系统存取架构封面图，展示 
 1. **优雅退出阶段（`SIGTERM`）**：先向目标 `-pgid` 发送 `SIGTERM`，给进程留出短暂宽限期（如 2–3 秒）刷新缓冲、释放文件锁或关闭数据库连接。
 2. **强制回收阶段（`SIGKILL`）**：若宽限期后进程组仍有存活成员，立即升级为 `SIGKILL` 强制终止，并在 DB 中将任务状态标记为 `killed`，同时向 Cache 写入最终终止摘要，确保后续查询状态完全一致。
 
-## 六、工程落地：标准 Tool 接口与可插拔 MCP 架构
+## 六、闹钟唤醒：超时设置与完成／错误事件主动通知
+
+有了 `start_job` 与 `read_page` 后，主 Agent 虽然不再被单个长耗时命令阻塞，但如果只能靠自己每隔几秒主动调用 `read_page` 反复轮询（Polling），依然会白白消耗大量推理回合与 Token，也难以精准把握检查时机——查太勤浪费上下文预算，查太晚又会错过关键节点。
+
+为此，非阻塞运行时需要引入**事件驱动的“闹钟唤醒”机制**。Agent 在调用 `start_job` 指派任务时，可以直接设置超时秒数（例如 `timeout_seconds: 180`），相当于为该 `job_id` 挂上一个精准的系统闹钟。派发完成后，Agent 无需空转等待，即可释放主线程注意力去处理其他并发任务或响应人类指令。
+
+后台运行时会在以下四种关键事件发生时，主动向主 Agent 推送一条 **Tool Message** 将其唤醒：
+
+- **Stdio 完成（Process Exit / EOF）**：命令执行结束且标准输出／错误流已 flush 关闭，通知 Agent 可以安全读取最终结果。
+- **下载完成（Download / Artifact Ready）**：大型文件下载、模型权重拉取或长时 I/O 任务顺利完成并落盘就绪。
+- **错误中断（Error / Crash）**：进程异常退出、返回非零退出码或发生不可恢复错误，系统**立即通知**主 Agent，无需傻等到超时。
+- **超时闹钟触发（Timeout Fired）**：到达 Agent 指派时设置的 `timeout_seconds` 仍未结束，立即唤醒 Agent，由其结合现场状态决定继续观察（`read_page` / `grep_job`）还是果断止损（`kill_job`）。
+
+<figure class="fig">
+  <img src="/images/non-blocking-agent-system-access/svg04-alarm-wakeup-lifecycle.svg" alt="展示主 Agent 通过 start_job 设置超时后即可免轮询待机，当后台 Worker 发生 Stdio 完成、下载完成、错误中断或超时闹钟触发时主动推送 Tool Message 唤醒主 Agent 的架构图" width="960" height="460" loading="lazy" />
+  <figcaption>图 4：事件驱动的闹钟唤醒机制——Agent 在指派任务时设置超时，之后无需轮询等待，待 stdio 完成、下载完成、错误中断或超时发生时，由运行时主动推送 Tool Message 唤醒。</figcaption>
+</figure>
+
+通过这种“设置超时 + 事件主动推送”的组合，Agent 彻底告别了盲目轮询，既无需在任务执行期间死等，又能精准掌握每一个任务状态跃迁的时间点。下面是一条运行时在超时闹钟触发时主动推送的精简 Tool Message 唤醒示例：
+
+```json
+// 运行时主动推送的唤醒 Tool Message（无需 Agent 轮询）
+{
+  "role": "tool",
+  "job_id": "job_01JFM8X9Q2",
+  "event": "timeout_fired",
+  "elapsed_seconds": 180,
+  "tail_preview": "[180s] Compiling target 412/520... cache hit 86%, ETA ~45s"
+}
+```
+
+## 七、工程落地：标准 Tool 接口与可插拔 MCP 架构
 
 把上述五个原语（`start_job`、`read_page`、`grep_job`、`kill_job` 以及可选的状态列表工具 `list_jobs`）组合在一起，就形成了一套极简且完备的非阻塞工具集。而 **MCP（Model Context Protocol）** 正是承载这套工具集的最佳标准协议。
 
@@ -188,6 +219,6 @@ cardImageAlt: "面向 AI Agent 的非阻塞系统存取架构封面图，展示 
 
 让 AI Agent 变得更强，从来不只是堆砌更大的上下文窗口或更深的推理链。当底层系统存取本身还停留在“发一条命令就死等到底”的原始阶段时，再聪明的模型也会被一次网络卡顿或一万行编译日志拖垮。
 
-通过**玻璃窗式的环境隔离**、**DB + Cache 双层缓冲**、**受限视口分页（`read_page`）**、**跨页检索（`grep_job`）**、**进程组清理（`kill_job`）**，再封装进**可插拔的 MCP 运行时**，我们终于把主 Agent 从繁琐阻塞的等待中解放出来——让它真正像一名冷静的调度者，在多线程与异步的世界里游刃有余地同时服务任务与人类。
+通过**玻璃窗式的环境隔离**、**DB + Cache 双层缓冲**、**受限视口分页（`read_page`）**、**跨页检索（`grep_job`）**、**进程组清理（`kill_job`）**与**事件驱动的闹钟唤醒**，再封装进**可插拔的 MCP 运行时**，我们终于把主 Agent 从繁琐阻塞的等待中解放出来——让它真正像一名冷静的调度者，在多线程与异步的世界里游刃有余地同时服务任务与人类。
 
 <p class="mfig-source-note">主要参考规范与延伸阅读：<a href="https://modelcontextprotocol.io/specification/2026-07-28" target="_blank" rel="noopener noreferrer">Model Context Protocol (MCP) 2026-07-28 Specification</a>。</p>
