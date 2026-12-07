@@ -26,7 +26,7 @@ cardImageAlt: "收錄 MiniMax 官方標誌、MFlashKV HBM-SSD 架構預覽與推
   <div class="mfig-lead-grid">
     <div>
       <strong>2 層前置 MoE 前瞻選擇</strong>
-      <span>訓練第 $\ell$ 層索引器直接從第 $\ell-2$ 層 MoE 前隱藏狀態產生最終 Top-$k$，消除目標層二次重算與修正讀取，打開 1.5 層隱藏窗口。</span>
+      <span>訓練第 <em>ℓ</em> 層索引器直接從第 <em>ℓ</em>−2 層 MoE 前隱藏狀態產生最終 Top-<em>k</em>，消除目標層二次重算與修正讀取，打開 1.5 層隱藏窗口。</span>
     </div>
     <div>
       <strong>4× Softmax Pool + FP4 壓縮</strong>
@@ -91,7 +91,7 @@ cardImageAlt: "收錄 MiniMax 官方標誌、MFlashKV HBM-SSD 架構預覽與推
 
 <figure class="mfig-frame">
   <img src="/images/mflashkv/fig02-architecture-read-path.avif" alt="MFlashKV 雙層儲存架構與單一解碼層 KV 讀取路徑（步驟 1 至 8）" loading="lazy" />
-  <figcaption>圖 2：MFlashKV 系統架構與單一卸載解碼層（第 $\ell$ 層）的 KV 讀取路徑。步驟 ❶–❼ 透過 2 層前瞻與非同步 GPU-RDMA I/O 隱藏於計算背後，步驟 ❽ 直接執行稀疏注意力。來源：MFlashKV 論文 Figure 6。</figcaption>
+  <figcaption>圖 2：MFlashKV 系統架構與單一卸載解碼層（第 <em>ℓ</em> 層）的 KV 讀取路徑。步驟 ❶–❼ 透過 2 層前瞻與非同步 GPU-RDMA I/O 隱藏於計算背後，步驟 ❽ 直接執行稀疏注意力。來源：MFlashKV 論文 Figure 6。</figcaption>
 </figure>
 
 在單一解碼步中，第 $\ell$ 層（$\ell \ge 2$）的資料流如下：
