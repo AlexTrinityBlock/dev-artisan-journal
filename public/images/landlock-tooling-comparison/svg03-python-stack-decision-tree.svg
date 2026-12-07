@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <!-- Paper Background -->
+  <rect width="960" height="480" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="24" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8" fill="#1C1C1A">PYTHON-CENTRIC CONTAINER STACK: LANDLOCK &amp; JAIL DECISION TREE</text>
+  <text x="24" y="50" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.4" fill="#8F8E88">SELECTING SANDBOX TOOLING BY BINARY BUDGET, ABI COVERAGE, AND HOST NAMESPACE POLICY</text>
+  <line x1="24" y1="62" x2="936" y2="62" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Column Subheaders -->
+  <text x="24" y="77" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#8F8E88">1 · WORKLOAD CONTEXT</text>
+  <text x="260" y="77" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#8F8E88">2 · ENGINEERING CONSTRAINT / REQUIREMENT</text>
+  <text x="640" y="77" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#8F8E88">3 · RECOMMENDED TOOLING</text>
+
+  <!-- STAGE 1: Start Node -->
+  <rect x="24" y="196" width="174" height="114" fill="#1C1C1A"/>
+  <rect x="38" y="210" width="54" height="16" fill="#F0EFEB"/>
+  <text x="65" y="221" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9" font-weight="800" letter-spacing="0.6" fill="#1C1C1A">START</text>
+  <text x="38" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800" fill="#F0EFEB">Python App /</text>
+  <text x="38" y="264" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800" fill="#F0EFEB">Agent Worker</text>
+  <text x="38" y="287" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#B0AFA9">Inside Linux Container</text>
+
+  <!-- Routing Bus from Start to 5 Branches -->
+  <line x1="198" y1="253" x2="228" y2="253" stroke="#1C1C1A" stroke-width="1.4"/>
+  <line x1="228" y1="114" x2="228" y2="398" stroke="#1C1C1A" stroke-width="1.2"/>
+
+  <!-- Horizontal Connectors Bus -> Conditions -->
+  <line x1="228" y1="114" x2="256" y2="114" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrow-dark)"/>
+  <line x1="228" y1="185" x2="256" y2="185" stroke="#6A6963" stroke-width="1.1" marker-end="url(#arrow-muted)"/>
+  <line x1="228" y1="256" x2="256" y2="256" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-dark)"/>
+  <line x1="228" y1="327" x2="256" y2="327" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-dark)"/>
+  <line x1="228" y1="398" x2="256" y2="398" stroke="#6A6963" stroke-width="1.1" marker-end="url(#arrow-muted)"/>
+
+  <!-- BRANCH A -->
+  <rect x="260" y="86" width="342" height="56" fill="#E6E5DF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="274" y="109" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#1C1C1A">BRANCH A</text>
+  <text x="336" y="109" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Zero Python Landlock code</text>
+  <text x="274" y="128" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#4A4944">+ OK with one ~6 MB static binary in image?</text>
+
+  <line x1="602" y1="114" x2="636" y2="114" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrow-dark)"/>
+  <rect x="640" y="86" width="296" height="56" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
+  <rect x="640" y="86" width="5" height="56" fill="#1C1C1A"/>
+  <text x="656" y="109" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="12" font-weight="800" fill="#1C1C1A">landrun CLI (Go)</text>
+  <text x="656" y="128" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#4A4944">--rox / --rw / --best-effort</text>
+
+  <!-- BRANCH B -->
+  <rect x="260" y="157" width="342" height="56" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="4 3"/>
+  <text x="274" y="180" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#6A6963">BRANCH B</text>
+  <text x="336" y="180" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#4A4944">Need full PID / Net namespaces</text>
+  <text x="274" y="199" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#8F8E88">+ Host policy allows unprivileged userns?</text>
+
+  <line x1="602" y1="185" x2="636" y2="185" stroke="#6A6963" stroke-width="1.1" marker-end="url(#arrow-muted)"/>
+  <rect x="640" y="157" width="296" height="56" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="4 3"/>
+  <text x="656" y="180" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#4A4944">minijail / nsjail</text>
+  <text x="656" y="199" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#8F8E88">Requires host AppArmor profile</text>
+
+  <!-- BRANCH C -->
+  <rect x="260" y="228" width="342" height="56" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="274" y="251" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">BRANCH C</text>
+  <text x="336" y="251" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Pure Python only / no extra binary</text>
+  <text x="274" y="270" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">allowed inside container image?</text>
+
+  <line x1="602" y1="256" x2="636" y2="256" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-dark)"/>
+  <rect x="640" y="228" width="296" height="56" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="656" y="251" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">landlock (PyPI) or ctypes</text>
+  <text x="656" y="270" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">PyPI (basic FS) / ~100-line ctypes (new ABI)</text>
+
+  <!-- BRANCH D -->
+  <rect x="260" y="299" width="342" height="56" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="274" y="322" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">BRANCH D</text>
+  <text x="336" y="322" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Rust worker process or</text>
+  <text x="274" y="341" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">PyO3 native extension?</text>
+
+  <line x1="602" y1="327" x2="636" y2="327" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-dark)"/>
+  <rect x="640" y="299" width="296" height="56" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="656" y="322" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">rust-landlock crate</text>
+  <text x="656" y="341" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" fill="#6A6963">landlock-lsm/rust-landlock (ABI v1–v10)</text>
+
+  <!-- BRANCH E -->
+  <rect x="260" y="370" width="342" height="56" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="274" y="393" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#6A6963">BRANCH E</text>
+  <text x="336" y="393" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#4A4944">Quick kernel ABI sanity test</text>
+  <text x="274" y="412" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#8F8E88">or minimal env-var PoC?</text>
+
+  <line x1="602" y1="398" x2="636" y2="398" stroke="#6A6963" stroke-width="1.1" marker-end="url(#arrow-muted)"/>
+  <rect x="640" y="370" width="296" height="56" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="656" y="393" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#4A4944">samples/landlock/sandboxer.c</text>
+  <text x="656" y="412" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#8F8E88">Upstream Linux kernel C reference</text>
+
+  <!-- Footer -->
+  <line x1="24" y1="446" x2="936" y2="446" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="24" y="463" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">DECISION GUIDE · UNPRIVILEGED CONTAINERS · PYTHON WORKLOADS &amp; SUBPROCESS ISOLATION</text>
+</svg>

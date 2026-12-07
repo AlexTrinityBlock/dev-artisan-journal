@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+  <!-- Paper Background -->
+  <rect width="960" height="480" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="24" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8" fill="#1C1C1A">LANDLOCK &amp; LINUX JAIL TOOLING ECOSYSTEM MATRIX</text>
+  <text x="24" y="50" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.4" fill="#8F8E88">COMPARING ABI COVERAGE, PACKAGING FOOTPRINT, USERNS REQUIREMENTS, AND PRODUCTION READINESS</text>
+  <line x1="24" y1="62" x2="936" y2="62" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Table Column Header Bar -->
+  <rect x="24" y="74" width="912" height="26" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="36" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.7" fill="#4A4944">TOOL / PROJECT</text>
+  <text x="218" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.7" fill="#4A4944">RUNTIME / MODEL</text>
+  <text x="352" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.7" fill="#4A4944">ABI / MECHANISM</text>
+  <text x="498" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.7" fill="#4A4944">ARTIFACT / PKG</text>
+  <text x="648" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.7" fill="#4A4944">USERNS / CONTAINER</text>
+  <text x="808" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.7" fill="#4A4944">PRODUCTION FIT</text>
+
+  <!-- Vertical Column Hairlines -->
+  <line x1="206" y1="74" x2="206" y2="432" stroke="#DEDDD6" stroke-width="0.8"/>
+  <line x1="340" y1="74" x2="340" y2="432" stroke="#DEDDD6" stroke-width="0.8"/>
+  <line x1="486" y1="74" x2="486" y2="432" stroke="#DEDDD6" stroke-width="0.8"/>
+  <line x1="636" y1="74" x2="636" y2="432" stroke="#DEDDD6" stroke-width="0.8"/>
+  <line x1="796" y1="74" x2="796" y2="432" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- ROW 1: landrun (Primary CLI Recommendation) -->
+  <rect x="24" y="108" width="912" height="58" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
+  <rect x="24" y="108" width="5" height="58" fill="#1C1C1A"/>
+  <text x="38" y="131" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="#1C1C1A">landrun</text>
+  <rect x="38" y="140" width="62" height="16" fill="#1C1C1A"/>
+  <text x="69" y="151" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" letter-spacing="0.5" fill="#F0EFEB">GO CLI</text>
+
+  <text x="218" y="133" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Go CLI wrapper</text>
+  <text x="218" y="150" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Pre-execve child lock</text>
+
+  <text x="352" y="133" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">ABI v1–v11</text>
+  <text x="352" y="150" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Best-effort fallback</text>
+
+  <text x="498" y="133" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">~6 MB static bin</text>
+  <text x="498" y="150" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Zero runtime deps</text>
+
+  <text x="648" y="133" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">No userns needed</text>
+  <text x="648" y="150" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Unprivileged CT safe</text>
+
+  <text x="808" y="133" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Prod CLI ready</text>
+  <text x="808" y="150" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Drop-in wrapper</text>
+
+  <!-- ROW 2: landlock (PyPI) -->
+  <rect x="24" y="174" width="912" height="58" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="38" y="197" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1C1C1A">landlock</text>
+  <rect x="38" y="206" width="52" height="16" fill="#4A4944"/>
+  <text x="64" y="217" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" letter-spacing="0.5" fill="#F0EFEB">PYPI</text>
+
+  <text x="218" y="199" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Python library</text>
+  <text x="218" y="216" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">In-process syscall</text>
+
+  <text x="352" y="199" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1C1C1A">ABI v1–v3, v5</text>
+  <text x="352" y="216" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Partial latest ABI</text>
+
+  <text x="498" y="199" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Pure Python pkg</text>
+  <text x="498" y="216" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">pip / uv install</text>
+
+  <text x="648" y="199" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">No userns needed</text>
+  <text x="648" y="216" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Unprivileged CT safe</text>
+
+  <text x="808" y="199" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#4A4944">Slow ABI updates</text>
+  <text x="808" y="216" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#8F8E88">Basic FS rules only</text>
+
+  <!-- ROW 3: sandboxer.c -->
+  <rect x="24" y="240" width="912" height="58" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="38" y="263" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1C1C1A">sandboxer.c</text>
+  <rect x="38" y="272" width="90" height="16" fill="#8F8E88"/>
+  <text x="83" y="283" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" letter-spacing="0.4" fill="#F0EFEB">KERNEL SAMPLE</text>
+
+  <text x="218" y="265" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Kernel C sample</text>
+  <text x="218" y="282" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Env-var driven</text>
+
+  <text x="352" y="265" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1C1C1A">Host Kernel ABI</text>
+  <text x="352" y="282" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">LL_FS_RO / LL_FS_RW</text>
+
+  <text x="498" y="265" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Tiny C binary</text>
+  <text x="498" y="282" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Compile from source</text>
+
+  <text x="648" y="265" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">No userns needed</text>
+  <text x="648" y="282" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Unprivileged CT safe</text>
+
+  <text x="808" y="265" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#4A4944">PoC / testing only</text>
+  <text x="808" y="282" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#8F8E88">ABI sanity checks</text>
+
+  <!-- ROW 4: landlock (Rust crate) -->
+  <rect x="24" y="306" width="912" height="58" fill="#F0EFEB" stroke="#4A4944" stroke-width="1.1"/>
+  <rect x="24" y="306" width="3" height="58" fill="#4A4944"/>
+  <text x="38" y="329" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="800" fill="#1C1C1A">landlock</text>
+  <rect x="38" y="338" width="84" height="16" fill="#4A4944"/>
+  <text x="80" y="349" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" letter-spacing="0.4" fill="#F0EFEB">RUST CRATE</text>
+
+  <text x="218" y="331" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Rust library</text>
+  <text x="218" y="348" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">In-process Ruleset</text>
+
+  <text x="352" y="331" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">ABI v1–v10</text>
+  <text x="352" y="348" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Typed builder API</text>
+
+  <text x="498" y="331" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Native / PyO3</text>
+  <text x="498" y="348" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Compiled into binary</text>
+
+  <text x="648" y="331" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">No userns needed</text>
+  <text x="648" y="348" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Unprivileged CT safe</text>
+
+  <text x="808" y="331" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Most mature lib</text>
+  <text x="808" y="348" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Best for Rust / PyO3</text>
+
+  <!-- ROW 5: minijail / nsjail -->
+  <rect x="24" y="372" width="912" height="58" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="4 3"/>
+  <text x="38" y="395" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#4A4944">minijail / nsjail</text>
+  <rect x="38" y="404" width="66" height="16" fill="#8F8E88"/>
+  <text x="71" y="415" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" letter-spacing="0.4" fill="#F0EFEB">C/C++ CLI</text>
+
+  <text x="218" y="397" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#4A4944">C/C++ CLI jail</text>
+  <text x="218" y="414" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#8F8E88">Full container jail</text>
+
+  <text x="352" y="397" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.8" font-weight="700" fill="#4A4944">Namespaces + Seccomp</text>
+  <text x="352" y="414" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#8F8E88">PID / Net / Mount NS</text>
+
+  <text x="498" y="397" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#4A4944">C/C++ binary</text>
+  <text x="498" y="414" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#8F8E88">System pkg / build</text>
+
+  <text x="648" y="397" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#4A4944">Blocked by AppArmor</text>
+  <text x="648" y="414" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#8F8E88">userns = 1 restriction</text>
+
+  <text x="808" y="397" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#4A4944">Host profile needed</text>
+  <text x="808" y="414" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#8F8E88">Fails in default CT</text>
+
+  <!-- Footer -->
+  <line x1="24" y1="444" x2="936" y2="444" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="24" y="462" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">SOURCE: LINUX LANDLOCK ABI (V1–V11), LANDRUN, RUST-LANDLOCK, PYPI LANDLOCK, SANDBOXER.C, MINIJAIL / NSJAIL</text>
+</svg>
