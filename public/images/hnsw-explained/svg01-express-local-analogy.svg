@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520">
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="520" fill="#F0EFEB"/>
+
+  <!-- Subtle architectural grid hairlines -->
+  <line x1="36" y1="92" x2="924" y2="92" stroke="#DEDDD6" stroke-width="0.7"/>
+  <line x1="36" y1="482" x2="924" y2="482" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <!-- Header -->
+  <text x="36" y="44" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">HOW HNSW SEARCHES: EXPRESS HIGHWAY TO LOCAL STREET</text>
+  <text x="36" y="68" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#8F8E88">Start at the sparse top layer (long jumps), drop down when stuck, refine at Layer 0</text>
+
+  <!-- ==================== LEFT/CENTER: 3 STACKED PERSPECTIVE TIERS ==================== -->
+
+  <!-- TIER 2: LAYER 2 // EXPRESS (y: 115..205) -->
+  <g id="layer-2">
+    <text x="36" y="138" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#1C1C1A">LAYER 2 // EXPRESS</text>
+    <text x="36" y="154" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#8F8E88">Sparse · Long-range jumps</text>
+
+    <!-- Perspective plane -->
+    <polygon points="215,120 605,120 560,198 170,198" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="0.8"/>
+
+    <!-- Background link -->
+    <line x1="435" y1="158" x2="525" y2="146" stroke="#B0AFA9" stroke-width="1"/>
+
+    <!-- Active search jump: ENTRY -> HUB A -->
+    <line x1="250" y1="168" x2="424" y2="159" stroke="#1C1C1A" stroke-width="2.2" marker-end="url(#arrow-ink)"/>
+
+    <!-- Nodes (3 sparse nodes) -->
+    <!-- Node 1: ENTRY -->
+    <circle cx="250" cy="168" r="7" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="2.2"/>
+    <text x="250" y="148" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#1C1C1A">ENTRY</text>
+
+    <!-- Node 2: HUB A -->
+    <circle cx="435" cy="158" r="7" fill="#1C1C1A"/>
+    <text x="435" y="141" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#1C1C1A">HUB A</text>
+
+    <!-- Node 3: unused distant node -->
+    <circle cx="525" cy="146" r="5" fill="#B0AFA9"/>
+  </g>
+
+  <!-- Vertical drop-down: HUB A (Layer 2) -> HUB A (Layer 1) -->
+  <line x1="435" y1="166" x2="435" y2="274" stroke="#4A4944" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+  <rect x="444" y="206" width="84" height="18" rx="3" fill="#F0EFEB"/>
+  <text x="448" y="219" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="600" fill="#4A4944">DROP TO LAYER 1</text>
+
+  <!-- TIER 1: LAYER 1 // ARTERIAL (y: 235..330) -->
+  <g id="layer-1">
+    <text x="36" y="264" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#1C1C1A">LAYER 1 // ARTERIAL</text>
+    <text x="36" y="280" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#8F8E88">Medium density · Zoom in</text>
+
+    <!-- Perspective plane -->
+    <polygon points="215,240 605,240 560,322 170,322" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="0.8"/>
+
+    <!-- Background edges (7 nodes total) -->
+    <line x1="250" y1="292" x2="310" y2="268" stroke="#C6C5BF" stroke-width="0.9"/>
+    <line x1="310" y1="268" x2="385" y2="256" stroke="#C6C5BF" stroke-width="0.9"/>
+    <line x1="385" y1="256" x2="435" y2="282" stroke="#C6C5BF" stroke-width="0.9"/>
+    <line x1="250" y1="292" x2="355" y2="306" stroke="#C6C5BF" stroke-width="0.9"/>
+    <line x1="355" y1="306" x2="435" y2="282" stroke="#C6C5BF" stroke-width="0.9"/>
+    <line x1="435" y1="282" x2="525" y2="264" stroke="#C6C5BF" stroke-width="0.9"/>
+    <line x1="490" y1="302" x2="525" y2="264" stroke="#C6C5BF" stroke-width="0.9"/>
+
+    <!-- Active search hop: HUB A -> HUB B -->
+    <line x1="435" y1="282" x2="481" y2="298" stroke="#1C1C1A" stroke-width="2.2" marker-end="url(#arrow-ink)"/>
+
+    <!-- Background nodes -->
+    <circle cx="250" cy="292" r="4.5" fill="#B0AFA9"/>
+    <circle cx="310" cy="268" r="4.5" fill="#B0AFA9"/>
+    <circle cx="385" cy="256" r="4.5" fill="#B0AFA9"/>
+    <circle cx="355" cy="306" r="4.5" fill="#B0AFA9"/>
+    <circle cx="525" cy="264" r="4.5" fill="#B0AFA9"/>
+
+    <!-- Active nodes: HUB A -> HUB B -->
+    <circle cx="435" cy="282" r="6" fill="#4A4944"/>
+    <circle cx="490" cy="302" r="6.5" fill="#1C1C1A"/>
+    <text x="504" y="306" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#1C1C1A">HUB B</text>
+  </g>
+
+  <!-- Vertical drop-down: HUB B (Layer 1) -> HUB B (Layer 0) -->
+  <line x1="490" y1="310" x2="490" y2="412" stroke="#4A4944" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+  <rect x="499" y="344" width="84" height="18" rx="3" fill="#F0EFEB"/>
+  <text x="503" y="357" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="600" fill="#4A4944">DROP TO LAYER 0</text>
+
+  <!-- TIER 0: LAYER 0 // LOCAL (y: 365..465) -->
+  <g id="layer-0">
+    <text x="36" y="396" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#1C1C1A">LAYER 0 // LOCAL</text>
+    <text x="36" y="412" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#8F8E88">All vectors · Fine local polish</text>
+
+    <!-- Perspective plane -->
+    <polygon points="215,370 605,370 560,460 170,460" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="0.8"/>
+
+    <!-- Dense local mesh (background edges) -->
+    <g stroke="#C6C5BF" stroke-width="0.8">
+      <line x1="215" y1="440" x2="255" y2="410"/>
+      <line x1="255" y1="410" x2="295" y2="390"/>
+      <line x1="255" y1="410" x2="285" y2="442"/>
+      <line x1="285" y1="442" x2="335" y2="425"/>
+      <line x1="295" y1="390" x2="345" y2="386"/>
+      <line x1="345" y1="386" x2="335" y2="425"/>
+      <line x1="335" y1="425" x2="385" y2="444"/>
+      <line x1="345" y1="386" x2="395" y2="404"/>
+      <line x1="395" y1="404" x2="435" y2="388"/>
+      <line x1="395" y1="404" x2="385" y2="444"/>
+      <line x1="385" y1="444" x2="440" y2="432"/>
+      <line x1="435" y1="388" x2="475" y2="384"/>
+      <line x1="435" y1="388" x2="440" y2="432"/>
+      <line x1="440" y1="432" x2="490" y2="420"/>
+      <line x1="475" y1="384" x2="525" y2="396"/>
+      <line x1="490" y1="420" x2="525" y2="396"/>
+      <line x1="440" y1="432" x2="480" y2="448"/>
+      <line x1="480" y1="448" x2="532" y2="438"/>
+      <line x1="525" y1="396" x2="565" y2="392"/>
+      <line x1="532" y1="438" x2="565" y2="392"/>
+    </g>
+
+    <!-- Active local hops: HUB B (490,420) -> (512,430) -> TARGET (532,438) -->
+    <line x1="490" y1="420" x2="524" y2="435" stroke="#1C1C1A" stroke-width="2.2" marker-end="url(#arrow-ink)"/>
+
+    <!-- Dense background nodes -->
+    <g fill="#B0AFA9">
+      <circle cx="215" cy="440" r="3.5"/>
+      <circle cx="255" cy="410" r="3.5"/>
+      <circle cx="295" cy="390" r="3.5"/>
+      <circle cx="285" cy="442" r="3.5"/>
+      <circle cx="335" cy="425" r="3.5"/>
+      <circle cx="345" cy="386" r="3.5"/>
+      <circle cx="385" cy="444" r="3.5"/>
+      <circle cx="395" cy="404" r="3.5"/>
+      <circle cx="435" cy="388" r="3.5"/>
+      <circle cx="440" cy="432" r="3.5"/>
+      <circle cx="475" cy="384" r="3.5"/>
+      <circle cx="525" cy="396" r="3.5"/>
+      <circle cx="480" cy="448" r="3.5"/>
+      <circle cx="565" cy="392" r="3.5"/>
+    </g>
+
+    <!-- Active Layer 0 nodes -->
+    <circle cx="490" cy="420" r="5.5" fill="#4A4944"/>
+    <!-- TARGET (NEAREST) -->
+    <circle cx="532" cy="438" r="7.5" fill="#1C1C1A"/>
+    <circle cx="532" cy="438" r="11.5" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+    <text x="532" y="476" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#1C1C1A">TARGET (NEAREST)</text>
+  </g>
+
+  <!-- ==================== RIGHT SIDE: CHAMFERED CALLOUT CARD ==================== -->
+  <g id="callout-card">
+    <!-- Chamfered card polygon (45-deg top-right and bottom-left chamfers) -->
+    <polygon points="642,120 904,120 924,140 924,460 662,460 642,440" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+
+    <!-- Card header -->
+    <text x="664" y="152" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#8F8E88">COMPLEXITY ADVANTAGE</text>
+    <text x="664" y="176" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="800" letter-spacing="-0.02em" fill="#1C1C1A">3 HOPS VS 1,000,000 SCANS</text>
+    <line x1="664" y1="194" x2="902" y2="194" stroke="#DEDDD6" stroke-width="0.8"/>
+
+    <!-- Step 1 -->
+    <circle cx="676" cy="226" r="10" fill="#1C1C1A"/>
+    <text x="676" y="230" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="800" fill="#F0EFEB">1</text>
+    <text x="696" y="224" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">1. Coarse Jump</text>
+    <text x="696" y="242" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">Cross the vector space in</text>
+    <text x="696" y="256" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">a few long express-layer hops.</text>
+
+    <line x1="664" y1="278" x2="902" y2="278" stroke="#DEDDD6" stroke-width="0.7"/>
+
+    <!-- Step 2 -->
+    <circle cx="676" cy="310" r="10" fill="#4A4944"/>
+    <text x="676" y="314" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="800" fill="#F0EFEB">2</text>
+    <text x="696" y="308" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">2. Zoom In</text>
+    <text x="696" y="326" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">Drop down when no neighbor</text>
+    <text x="696" y="340" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">is closer to the query vector.</text>
+
+    <line x1="664" y1="362" x2="902" y2="362" stroke="#DEDDD6" stroke-width="0.7"/>
+
+    <!-- Step 3 -->
+    <circle cx="676" cy="394" r="10" fill="#1C1C1A"/>
+    <text x="676" y="398" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="800" fill="#F0EFEB">3</text>
+    <text x="696" y="392" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">3. Local Polish</text>
+    <text x="696" y="410" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">Refine on Layer 0 with</text>
+    <text x="696" y="424" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">beam width efSearch.</text>
+  </g>
+
+  <!-- Source footer -->
+  <text x="36" y="502" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.08em" fill="#C6C5BF">SOURCE: MALKOV &amp; YASHUNIN (ARXIV:1603.09320) · HNSW ROUTING MODEL</text>
+</svg>
