@@ -89,6 +89,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -97,6 +98,7 @@ body {
   flex-direction: column;
   line-height: 1.6;
   font-size: 15px;
+  overflow-x: clip;
 }
 
 a {

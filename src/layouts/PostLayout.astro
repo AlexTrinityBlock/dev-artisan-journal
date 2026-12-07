@@ -198,6 +198,7 @@ const shareMessage = t.toast.linkCopied.replace(/'/g, "\\'");
   .post-container {
     max-width: 1140px;
     width: 100%;
+    min-width: 0;
   }
 
   .breadcrumb {
@@ -1374,11 +1375,13 @@ const shareMessage = t.toast.linkCopied.replace(/'/g, "\\'");
     margin-top: 48px;
     border-top: 0.7px solid var(--mono-grid);
     padding-top: 32px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .nav-adjacent-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 24px;
     margin-bottom: 32px;
   }
@@ -1386,6 +1389,8 @@ const shareMessage = t.toast.linkCopied.replace(/'/g, "\\'");
   .adjacent-wrapper {
     display: flex;
     text-decoration: none;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .adjacent-inner {
@@ -1413,6 +1418,8 @@ const shareMessage = t.toast.linkCopied.replace(/'/g, "\\'");
     font-weight: 700;
     color: var(--mono-ink);
     line-height: 1.4;
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 
   .back-home-wrap {
@@ -1423,14 +1430,14 @@ const shareMessage = t.toast.linkCopied.replace(/'/g, "\\'");
 
   @media (max-width: 900px) {
     .post-content-layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 32px;
     }
     .post-sidebar {
       display: none;
     }
     .nav-adjacent-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>
