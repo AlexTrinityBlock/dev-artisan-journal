@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
+  <defs>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#8F8E88"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+
+  <!-- Ground -->
+  <rect width="960" height="460" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="32" y="34" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">CONSOLIDATION REDUCES SCHEMA BLOAT &amp; ATTENTION DILUTION</text>
+  <text x="32" y="52" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="400" fill="#8F8E88">5x per-operation CRUD tools vs. 1x action-multiplexed domain tool</text>
+  <line x1="32" y1="66" x2="928" y2="66" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Center Vertical Divider -->
+  <line x1="480" y1="78" x2="480" y2="420" stroke="#DEDDD6" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+  <!-- LEFT HALF: BEFORE -->
+  <text x="32" y="92" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#6A6963">BEFORE // 5x CRUD TOOL SPRAWL</text>
+
+  <!-- 5 CRUD Tool Boxes -->
+  <g font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">
+    <!-- Box 1 -->
+    <rect x="32" y="108" width="220" height="54" rx="4" fill="#F0EFEB" stroke="#6A6963" stroke-width="1"/>
+    <text x="44" y="129" font-size="11" font-weight="700" fill="#1C1C1A">create_schedule</text>
+    <text x="44" y="147" font-size="9" fill="#8F8E88">start, end, title, content</text>
+
+    <!-- Box 2 -->
+    <rect x="32" y="170" width="220" height="54" rx="4" fill="#F0EFEB" stroke="#6A6963" stroke-width="1"/>
+    <text x="44" y="191" font-size="11" font-weight="700" fill="#1C1C1A">read_schedule</text>
+    <text x="44" y="209" font-size="9" fill="#8F8E88">start, end, title, content</text>
+
+    <!-- Box 3 -->
+    <rect x="32" y="232" width="220" height="54" rx="4" fill="#F0EFEB" stroke="#6A6963" stroke-width="1"/>
+    <text x="44" y="253" font-size="11" font-weight="700" fill="#1C1C1A">search_schedule</text>
+    <text x="44" y="271" font-size="9" fill="#8F8E88">start, end, title, content</text>
+
+    <!-- Box 4 -->
+    <rect x="32" y="294" width="220" height="54" rx="4" fill="#F0EFEB" stroke="#6A6963" stroke-width="1"/>
+    <text x="44" y="315" font-size="11" font-weight="700" fill="#1C1C1A">update_schedule</text>
+    <text x="44" y="333" font-size="9" fill="#8F8E88">start, end, title, content</text>
+
+    <!-- Box 5 -->
+    <rect x="32" y="356" width="220" height="54" rx="4" fill="#F0EFEB" stroke="#6A6963" stroke-width="1"/>
+    <text x="44" y="377" font-size="11" font-weight="700" fill="#1C1C1A">delete_schedule</text>
+    <text x="44" y="395" font-size="9" fill="#8F8E88">start, end, title, content</text>
+  </g>
+
+  <!-- Noisy/Branching Lines to Left LLM Node -->
+  <g fill="none">
+    <!-- Primary fan-in lines -->
+    <path d="M 252 135 C 282 135, 286 226, 314 226" stroke="#8F8E88" stroke-width="1" marker-end="url(#arrow-muted)"/>
+    <path d="M 252 197 C 278 197, 288 241, 314 241" stroke="#8F8E88" stroke-width="1" marker-end="url(#arrow-muted)"/>
+    <path d="M 252 259 L 314 259" stroke="#8F8E88" stroke-width="1" marker-end="url(#arrow-muted)"/>
+    <path d="M 252 321 C 278 321, 288 277, 314 277" stroke="#8F8E88" stroke-width="1" marker-end="url(#arrow-muted)"/>
+    <path d="M 252 383 C 282 383, 286 292, 314 292" stroke="#8F8E88" stroke-width="1" marker-end="url(#arrow-muted)"/>
+
+    <!-- Cross-talk / semantic collision dashed branches -->
+    <path d="M 268 158 C 284 180, 272 212, 290 232" stroke="#B0AFA9" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <path d="M 268 358 C 284 336, 272 304, 290 284" stroke="#B0AFA9" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <path d="M 262 214 C 276 238, 276 280, 262 304" stroke="#B0AFA9" stroke-width="0.8" stroke-dasharray="2 2"/>
+  </g>
+
+  <!-- Left LLM Context & Attention Node -->
+  <rect x="316" y="198" width="146" height="122" rx="6" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.2"/>
+  <g font-family="Inter, 'DejaVu Sans', sans-serif" text-anchor="middle">
+    <text x="389" y="226" font-size="10.5" font-weight="700" fill="#1C1C1A">LLM CONTEXT</text>
+    <text x="389" y="241" font-size="10.5" font-weight="700" fill="#1C1C1A">&amp; ATTENTION</text>
+  </g>
+  <line x1="332" y1="254" x2="446" y2="254" stroke="#DEDDD6" stroke-width="0.8"/>
+  <g font-family="Inter, 'DejaVu Sans', sans-serif" text-anchor="middle">
+    <text x="389" y="275" font-size="9.5" font-weight="600" fill="#4A4944">High Token Overhead</text>
+    <text x="389" y="294" font-size="9.5" font-weight="600" fill="#6A6963">Semantic Collision</text>
+  </g>
+
+  <!-- RIGHT HALF: AFTER -->
+  <text x="500" y="92" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#1C1C1A">AFTER // 1x ACTION-MULTIPLEXED TOOL</text>
+
+  <!-- Unified Schedule Tool Box -->
+  <rect x="500" y="158" width="232" height="200" rx="6" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.5"/>
+  <!-- Top header row inside box -->
+  <text x="514" y="182" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700" fill="#1C1C1A">schedule</text>
+  <rect x="664" y="168" width="56" height="18" rx="3" fill="#1C1C1A"/>
+  <text x="692" y="180.5" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" text-anchor="middle" fill="#F0EFEB">1x TOOL</text>
+  <line x1="500" y1="195" x2="732" y2="195" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Action enum section -->
+  <g font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">
+    <text x="514" y="216" font-size="9.5" font-weight="700" fill="#6A6963">action (enum):</text>
+    <text x="514" y="236" font-size="10" font-weight="600" fill="#1C1C1A">create | read | search |</text>
+    <text x="514" y="253" font-size="10" font-weight="600" fill="#1C1C1A">update | delete</text>
+  </g>
+
+  <line x1="514" y1="269" x2="718" y2="269" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Shared schema section -->
+  <g font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">
+    <text x="514" y="290" font-size="9.5" font-weight="700" fill="#6A6963">shared fields (declared once):</text>
+    <text x="514" y="311" font-size="10.5" font-weight="700" fill="#1C1C1A">start, end, title, content</text>
+  </g>
+  <text x="514" y="340" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.5" font-weight="500" fill="#6A6963">Zero duplicate parameter schemas</text>
+
+  <!-- Single Clean Thick Line -->
+  <line x1="732" y1="259" x2="780" y2="259" stroke="#1C1C1A" stroke-width="2.2" marker-end="url(#arrow-ink)"/>
+
+  <!-- Right LLM Context & Attention Node -->
+  <rect x="784" y="198" width="144" height="122" rx="6" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.5"/>
+  <g font-family="Inter, 'DejaVu Sans', sans-serif" text-anchor="middle">
+    <text x="856" y="226" font-size="10.5" font-weight="700" fill="#1C1C1A">LLM CONTEXT</text>
+    <text x="856" y="241" font-size="10.5" font-weight="700" fill="#1C1C1A">&amp; ATTENTION</text>
+  </g>
+  <line x1="800" y1="254" x2="912" y2="254" stroke="#DEDDD6" stroke-width="0.8"/>
+  <g font-family="Inter, 'DejaVu Sans', sans-serif" text-anchor="middle">
+    <text x="856" y="275" font-size="9.5" font-weight="700" fill="#1C1C1A">Compact Schema</text>
+    <text x="856" y="294" font-size="9.5" font-weight="700" fill="#1C1C1A">Focused Selection</text>
+  </g>
+
+  <!-- Footer Source -->
+  <line x1="32" y1="426" x2="928" y2="426" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="32" y="444" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">DIAGRAM · TOOL CONSOLIDATION · 5x CRUD SPRAWL VS. 1x ACTION-MULTIPLEXED SCHEMA</text>
+</svg>

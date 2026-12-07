@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+  <!-- Ground -->
+  <rect width="960" height="360" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="32" y="34" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">THE TOOL GRANULARITY SPECTRUM: AVOIDING BOTH EXTREMES</text>
+  <text x="32" y="52" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="400" fill="#8F8E88">Why resource-scoped action multiplexing sits between CRUD sprawl and a single polymorphic god tool</text>
+  <line x1="32" y1="66" x2="928" y2="66" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Spectrum Axis -->
+  <line x1="32" y1="88" x2="928" y2="88" stroke="#C6C5BF" stroke-width="1"/>
+  <circle cx="174" cy="88" r="3.5" fill="#8F8E88"/>
+  <circle cx="480" cy="88" r="4.5" fill="#1C1C1A"/>
+  <circle cx="785" cy="88" r="3.5" fill="#8F8E88"/>
+  <text x="32" y="80" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="600" letter-spacing="0.05em" fill="#8F8E88">UNDER-CONSOLIDATED</text>
+  <text x="480" y="80" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" letter-spacing="0.05em" text-anchor="middle" fill="#1C1C1A">OPTIMAL GRANULARITY</text>
+  <text x="928" y="80" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="600" letter-spacing="0.05em" text-anchor="end" fill="#8F8E88">OVER-CONSOLIDATED</text>
+
+  <!-- ==================== COLUMN 1: CRUD SPRAWL ==================== -->
+  <g transform="translate(32, 106)">
+    <rect x="0" y="0" width="285" height="210" rx="6" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+    <text x="16" y="24" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.05em" fill="#8F8E88">EXTREME 01 // FRAGMENTED</text>
+    <text x="16" y="45" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#4A4944">CRUD Sprawl</text>
+
+    <!-- Code signature box -->
+    <rect x="16" y="58" width="253" height="58" rx="4" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="26" y="77" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="600" fill="#4A4944">create_X, read_X,</text>
+    <text x="26" y="93" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="600" fill="#4A4944">search_X, update_X,</text>
+    <text x="26" y="109" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="600" fill="#4A4944">delete_X</text>
+
+    <!-- Traits -->
+    <circle cx="22" cy="140" r="2.5" fill="#8F8E88"/>
+    <text x="32" y="144" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="600" fill="#4A4944">50–200+ top-level tools</text>
+
+    <circle cx="22" cy="164" r="2.5" fill="#8F8E88"/>
+    <text x="32" y="168" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.5" fill="#6A6963">Repeated schemas,</text>
+    <text x="32" y="184" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.5" fill="#6A6963">attention dilution</text>
+  </g>
+
+  <!-- ==================== COLUMN 2: SWEET SPOT ==================== -->
+  <g transform="translate(337, 106)">
+    <rect x="0" y="0" width="285" height="210" rx="6" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.8"/>
+    <!-- Highlight Badge -->
+    <rect x="177" y="12" width="94" height="19" rx="3" fill="#1C1C1A"/>
+    <text x="224" y="25" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="700" letter-spacing="0.05em" text-anchor="middle" fill="#F0EFEB">SWEET SPOT</text>
+
+    <text x="16" y="24" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" letter-spacing="0.05em" fill="#1C1C1A">TARGET // BALANCED</text>
+    <text x="16" y="45" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">Resource + action Enum</text>
+
+    <!-- Code signature box -->
+    <rect x="16" y="58" width="253" height="58" rx="4" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="26" y="81" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#1C1C1A">schedule(action, start,</text>
+    <text x="26" y="99" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#1C1C1A">  end, title, content)</text>
+
+    <!-- Traits -->
+    <circle cx="22" cy="140" r="2.8" fill="#1C1C1A"/>
+    <text x="32" y="144" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">5–15 cohesive domain tools</text>
+
+    <circle cx="22" cy="164" r="2.8" fill="#1C1C1A"/>
+    <text x="32" y="168" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="500" fill="#1C1C1A">Single schema, clear routing,</text>
+    <text x="32" y="184" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="500" fill="#1C1C1A">pairs with RAG-MCP</text>
+  </g>
+
+  <!-- ==================== COLUMN 3: GOD TOOL ANTI-PATTERN ==================== -->
+  <g transform="translate(642, 106)">
+    <rect x="0" y="0" width="285" height="210" rx="6" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+    <text x="16" y="24" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.05em" fill="#8F8E88">EXTREME 02 // MONOLITHIC</text>
+    <text x="16" y="45" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#4A4944">God Tool Anti-Pattern</text>
+
+    <!-- Code signature box -->
+    <rect x="16" y="58" width="253" height="58" rx="4" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="26" y="81" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="600" fill="#4A4944">execute(resource, op,</text>
+    <text x="26" y="99" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="600" fill="#4A4944">  payload_a...z)</text>
+
+    <!-- Traits -->
+    <circle cx="22" cy="140" r="2.5" fill="#8F8E88"/>
+    <text x="32" y="144" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="600" fill="#4A4944">1 giant ambiguous schema</text>
+
+    <circle cx="22" cy="164" r="2.5" fill="#8F8E88"/>
+    <text x="32" y="168" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.5" fill="#6A6963">Weak type validation,</text>
+    <text x="32" y="184" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.5" fill="#6A6963">parameter confusion</text>
+  </g>
+
+  <!-- Footer Source -->
+  <line x1="32" y1="330" x2="928" y2="330" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="32" y="346" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">SPECTRUM · ARCHITECTURAL GRANULARITY · CRUD SPRAWL VS. ACTION-MULTIPLEXED DOMAIN TOOLS VS. GOD TOOL</text>
+</svg>

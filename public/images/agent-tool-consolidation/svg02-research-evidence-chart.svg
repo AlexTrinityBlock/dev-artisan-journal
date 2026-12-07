@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+  <!-- Ground -->
+  <rect width="960" height="420" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="32" y="34" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">EMPIRICAL EVIDENCE: FEWER, RELEVANT TOOLS LIFT ACCURACY &amp; CUT TOKENS</text>
+  <text x="32" y="52" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="400" fill="#8F8E88">Reported benchmarks from three 2025–2026 arXiv studies on tool selection &amp; context overhead</text>
+  <line x1="32" y1="66" x2="928" y2="66" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Panel Dividers -->
+  <line x1="326" y1="84" x2="326" y2="376" stroke="#DEDDD6" stroke-width="0.8"/>
+  <line x1="634" y1="84" x2="634" y2="376" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- ==================== PANEL A: RAG-MCP ==================== -->
+  <g transform="translate(32, 0)">
+    <text x="0" y="96" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.04em" fill="#6A6963">PANEL A // arXiv:2505.03275</text>
+    <text x="0" y="116" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">RAG-MCP</text>
+    <text x="0" y="133" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.5" fill="#6A6963">Tool Selection Accuracy</text>
+
+    <!-- Gridlines (scale 0% to 50%, height 140px: y=170 is 50%, y=240 is 25%, y=310 is 0%) -->
+    <line x1="0" y1="170" x2="280" y2="170" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <line x1="0" y1="240" x2="280" y2="240" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <line x1="0" y1="310" x2="280" y2="310" stroke="#C6C5BF" stroke-width="0.9"/>
+    <text x="0" y="166" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.5" fill="#8F8E88">50%</text>
+    <text x="0" y="236" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.5" fill="#8F8E88">25%</text>
+
+    <!-- Bar 1: Baseline 13.62% -> 13.62/50 * 140 = 38.1px -> y=271.9 -->
+    <rect x="50" y="272" width="64" height="38" rx="3" fill="#8F8E88"/>
+    <text x="82" y="264" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#4A4944">13.62%</text>
+    <text x="82" y="328" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10" font-weight="600" text-anchor="middle" fill="#6A6963">Baseline</text>
+
+    <!-- Bar 2: RAG-MCP 43.13% -> 43.13/50 * 140 = 120.8px -> y=189.2 -->
+    <rect x="166" y="189" width="64" height="121" rx="3" fill="#1C1C1A"/>
+    <text x="198" y="181" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#1C1C1A">43.13%</text>
+    <text x="198" y="328" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#1C1C1A">RAG-MCP</text>
+
+    <!-- Callout Note -->
+    <rect x="0" y="346" width="280" height="28" rx="4" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+    <text x="140" y="364" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#1C1C1A">&gt;50% token cut</text>
+  </g>
+
+  <!-- ==================== PANEL B: TOOL ATTENTION ==================== -->
+  <g transform="translate(340, 0)">
+    <text x="0" y="96" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.04em" fill="#6A6963">PANEL B // arXiv:2604.21816</text>
+    <text x="0" y="116" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Tool Attention</text>
+    <text x="0" y="133" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.5" fill="#6A6963">Per-Turn Tool Tokens (120-tool bench)</text>
+
+    <!-- Gridlines (scale 0k to 50k, height 140px: y=170 is 50k, y=240 is 25k, y=310 is 0) -->
+    <line x1="0" y1="170" x2="280" y2="170" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <line x1="0" y1="240" x2="280" y2="240" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <line x1="0" y1="310" x2="280" y2="310" stroke="#C6C5BF" stroke-width="0.9"/>
+    <text x="0" y="166" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.5" fill="#8F8E88">50k</text>
+    <text x="0" y="236" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.5" fill="#8F8E88">25k</text>
+
+    <!-- Bar 1: Eager Injection 47.3k -> 47.3/50 * 140 = 132.4px -> y=177.6 -->
+    <rect x="50" y="178" width="64" height="132" rx="3" fill="#8F8E88"/>
+    <text x="82" y="170" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#4A4944">47.3k</text>
+    <text x="82" y="328" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10" font-weight="600" text-anchor="middle" fill="#6A6963">Eager Injection</text>
+
+    <!-- Bar 2: Tool Attention 2.4k -> 2.4/50 * 140 = 6.7px -> y=303 -->
+    <rect x="166" y="303" width="64" height="7" rx="2" fill="#1C1C1A"/>
+    <text x="198" y="294" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#1C1C1A">2.4k</text>
+    <text x="198" y="328" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#1C1C1A">Tool Attention</text>
+
+    <!-- Callout Note -->
+    <rect x="0" y="346" width="280" height="28" rx="4" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+    <text x="140" y="364" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#1C1C1A">-95.0% token overhead</text>
+  </g>
+
+  <!-- ==================== PANEL C: BITS-OVER-RANDOM ==================== -->
+  <g transform="translate(648, 0)">
+    <text x="0" y="96" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.04em" fill="#6A6963">PANEL C // arXiv:2605.24660</text>
+    <text x="0" y="116" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Bits-over-Random (Sonnet 4.6)</text>
+    <text x="0" y="133" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.5" fill="#6A6963">Selection Accuracy (Medium Queries)</text>
+
+    <!-- Gridlines (scale 0% to 100%, height 140px: y=170 is 100%, y=240 is 50%, y=310 is 0%) -->
+    <line x1="0" y1="170" x2="280" y2="170" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <line x1="0" y1="240" x2="280" y2="240" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <line x1="0" y1="310" x2="280" y2="310" stroke="#C6C5BF" stroke-width="0.9"/>
+    <text x="0" y="166" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.5" fill="#8F8E88">100%</text>
+    <text x="0" y="236" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="8.5" fill="#8F8E88">50%</text>
+
+    <!-- Bar 1: Fixed 5 Tools 60.9% -> 60.9/100 * 140 = 85.3px -> y=224.7 -->
+    <rect x="50" y="225" width="64" height="85" rx="3" fill="#8F8E88"/>
+    <text x="82" y="217" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#4A4944">60.9%</text>
+    <text x="82" y="328" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10" font-weight="600" text-anchor="middle" fill="#6A6963">Fixed 5 Tools</text>
+
+    <!-- Bar 2: Adaptive BoR 76.8% -> 76.8/100 * 140 = 107.5px -> y=202.5 -->
+    <rect x="166" y="202" width="64" height="108" rx="3" fill="#1C1C1A"/>
+    <text x="198" y="194" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#1C1C1A">76.8%</text>
+    <text x="198" y="328" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#1C1C1A">Adaptive BoR</text>
+
+    <!-- Callout Note -->
+    <rect x="0" y="346" width="280" height="28" rx="4" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+    <text x="140" y="364" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#1C1C1A">Overall: 87.1% → 93.1%</text>
+  </g>
+
+  <!-- Footer Source -->
+  <line x1="32" y1="388" x2="928" y2="388" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="32" y="405" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">BAR CHARTS · ARXIV:2505.03275 (RAG-MCP) · ARXIV:2604.21816 (TOOL ATTENTION) · ARXIV:2605.24660 (BITS-OVER-RANDOM)</text>
+</svg>
