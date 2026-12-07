@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+
+  <!-- Paper Ground -->
+  <rect width="960" height="440" fill="#F0EFEB"/>
+
+  <!-- Subtle Editorial Grid -->
+  <g stroke="#DEDDD6" stroke-width="0.7">
+    <line x1="46" y1="74" x2="914" y2="74"/>
+    <line x1="46" y1="398" x2="914" y2="398"/>
+    <line x1="46" y1="238" x2="914" y2="238" stroke-dasharray="3 4"/>
+  </g>
+
+  <!-- Header -->
+  <text x="46" y="38" font-family="Inter, system-ui, sans-serif" font-size="16.5" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">7-STAGE HARDENED PILLOW UPLOAD PIPELINE</text>
+  <text x="46" y="57" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">Defense-in-depth from raw HTTP byte stream to isolated CDN delivery (fail-closed at every boundary)</text>
+
+  <!-- ROW 1: STAGES 1 TO 4 -->
+  <!-- Stage 1 -->
+  <rect x="46" y="96" width="196" height="114" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="58" y="114" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">STAGE 01 // INGEST</text>
+  <line x1="58" y1="122" x2="230" y2="122" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="58" y="142" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">Byte Cap</text>
+  <rect x="58" y="152" width="94" height="20" fill="#1C1C1A"/>
+  <text x="65" y="165" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">&lt;= 10 MB</text>
+  <text x="58" y="191" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">Abort oversized streams</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="242" y1="153" x2="268" y2="153" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2 -->
+  <rect x="270" y="96" width="196" height="114" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="282" y="114" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">STAGE 02 // SNIFF</text>
+  <line x1="282" y1="122" x2="454" y2="122" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="282" y="142" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">Magic + Allowlist</text>
+  <rect x="282" y="152" width="132" height="20" fill="#1C1C1A"/>
+  <text x="289" y="165" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">JPEG / PNG / WEBP</text>
+  <text x="282" y="191" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">Ignore Content-Type header</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="466" y1="153" x2="492" y2="153" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3 -->
+  <rect x="494" y="96" width="196" height="114" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="506" y="114" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">STAGE 03 // BOUNDS</text>
+  <line x1="506" y1="122" x2="678" y2="122" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="506" y="142" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">Pixel Bomb Guard</text>
+  <rect x="506" y="152" width="128" height="20" fill="#1C1C1A"/>
+  <text x="513" y="165" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">MAX_IMAGE_PIXELS</text>
+  <text x="506" y="191" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">Header check pre-decode</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="690" y1="153" x2="716" y2="153" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4 -->
+  <rect x="718" y="96" width="196" height="114" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="730" y="114" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">STAGE 04 // ORIENT</text>
+  <line x1="730" y1="122" x2="902" y2="122" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="730" y="142" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">Transpose + Decode</text>
+  <rect x="730" y="152" width="132" height="20" fill="#1C1C1A"/>
+  <text x="737" y="165" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">exif_transpose()</text>
+  <text x="730" y="191" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">Full load() + upright pixels</text>
+
+  <!-- Stepped Connector Stage 4 -> Stage 5 -->
+  <polyline points="816,210 816,238 176,238 176,264" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <rect x="424" y="229" width="112" height="18" fill="#F0EFEB"/>
+  <text x="480" y="241" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#6A6963">RAW PIXEL BUFFER</text>
+
+  <!-- ROW 2: STAGES 5 TO 7 -->
+  <!-- Stage 5 -->
+  <rect x="46" y="266" width="260" height="114" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="60" y="284" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">STAGE 05 // SANITIZE</text>
+  <line x1="60" y1="292" x2="292" y2="292" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="60" y="312" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">Pixel-Buffer Re-encode</text>
+  <rect x="60" y="322" width="194" height="20" fill="#1C1C1A"/>
+  <text x="67" y="335" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">Strip EXIF / GPS / Polyglot</text>
+  <text x="60" y="361" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">Fresh img.save() from decoded pixels</text>
+
+  <!-- Arrow 5 -> 6 -->
+  <line x1="306" y1="323" x2="348" y2="323" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 6 -->
+  <rect x="350" y="266" width="260" height="114" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="364" y="284" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">STAGE 06 // STORAGE</text>
+  <line x1="364" y1="292" x2="596" y2="292" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="364" y="312" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">UUID Filename</text>
+  <rect x="364" y="322" width="150" height="20" fill="#1C1C1A"/>
+  <text x="371" y="335" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">uuid4().hex + .webp</text>
+  <text x="364" y="361" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">Discard user paths &amp; double extensions</text>
+
+  <!-- Arrow 6 -> 7 -->
+  <line x1="610" y1="323" x2="652" y2="323" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 7 -->
+  <rect x="654" y="266" width="260" height="114" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="668" y="284" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#B0AFA9">STAGE 07 // DELIVERY</text>
+  <line x1="668" y1="292" x2="900" y2="292" stroke="#4A4944" stroke-width="0.7"/>
+  <text x="668" y="312" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#F0EFEB">Isolated CDN + nosniff</text>
+  <rect x="668" y="322" width="224" height="20" fill="#F0EFEB"/>
+  <text x="675" y="335" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">X-Content-Type-Options: nosniff</text>
+  <text x="668" y="361" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#D8D7D1">Separate origin, zero script execution</text>
+
+  <!-- Footer -->
+  <text x="46" y="418" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">SOURCE: PILLOW HARDENING SPECIFICATION // FAIL-CLOSED UPLOAD ARCHITECTURE</text>
+</svg>

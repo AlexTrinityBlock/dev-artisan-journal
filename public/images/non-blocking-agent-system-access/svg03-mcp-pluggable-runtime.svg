@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+
+  <!-- Ground -->
+  <rect width="960" height="480" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="479" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-size="16" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">PLUGGABLE MCP RUNTIME: LIBERATING AGENT ATTENTION</text>
+  <text x="28" y="53" font-size="11.5" font-weight="400" fill="#6A6963">A uniform 5-tool contract decouples the coordinator from isolated Terminal, Download, and SubAgent servers</text>
+
+  <!-- LEFT: Human User -->
+  <rect x="28" y="88" width="210" height="104" fill="#FFFFFF" stroke="#4A4944" stroke-width="1.2"/>
+  <text x="133" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1C1A">Human User</text>
+  <text x="133" y="144" text-anchor="middle" font-size="10.5" fill="#6A6963">Always responsive</text>
+  <text x="133" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#8F8E88">Async multi-threading</text>
+
+  <!-- Bidirectional arrow User <-> Coordinator -->
+  <line x1="133" y1="198" x2="133" y2="236" stroke="#1C1C1A" stroke-width="1.5" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)"/>
+  <text x="144" y="220" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4944">unblocked chat</text>
+
+  <!-- LEFT BOTTOM: Main Agent (Coordinator) -->
+  <rect x="28" y="242" width="210" height="206" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="133" y="294" text-anchor="middle" font-size="14" font-weight="700" fill="#F0EFEB">Main Agent</text>
+  <text x="133" y="314" text-anchor="middle" font-size="11.5" fill="#C6C5BF">(Coordinator)</text>
+  <line x1="56" y1="334" x2="210" y2="334" stroke="#4A4944" stroke-width="1"/>
+  <text x="133" y="358" text-anchor="middle" font-size="10.5" fill="#C6C5BF">Attention remains free</text>
+  <text x="133" y="376" text-anchor="middle" font-size="10.5" fill="#C6C5BF">for reasoning, steering,</text>
+  <text x="133" y="394" text-anchor="middle" font-size="10.5" fill="#C6C5BF">&amp; user interaction</text>
+
+  <!-- Arrow Left -> Center -->
+  <line x1="238" y1="345" x2="318" y2="345" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <text x="278" y="330" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">Tool Calling</text>
+  <text x="278" y="362" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">/ MCP</text>
+
+  <!-- CENTER: Uniform 5-Tool Contract -->
+  <rect x="324" y="88" width="236" height="360" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="442" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#1C1C1A">UNIFORM 5-TOOL CONTRACT</text>
+  <text x="442" y="132" text-anchor="middle" font-size="10" fill="#6A6963">Same interface across all backends</text>
+
+  <!-- Tool 1 -->
+  <rect x="342" y="148" width="200" height="48" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="442" y="169" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#F0EFEB">start_job()</text>
+  <text x="442" y="186" text-anchor="middle" font-size="9.5" fill="#C6C5BF">spawn async &amp; return job_id</text>
+
+  <!-- Tool 2 -->
+  <rect x="342" y="206" width="200" height="48" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="442" y="227" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1C1C1A">get_status()</text>
+  <text x="442" y="244" text-anchor="middle" font-size="9.5" fill="#6A6963">hot cache tail &amp; state</text>
+
+  <!-- Tool 3 -->
+  <rect x="342" y="264" width="200" height="48" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="442" y="285" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1C1C1A">read_page()</text>
+  <text x="442" y="302" text-anchor="middle" font-size="9.5" fill="#6A6963">bounded 40-line slice</text>
+
+  <!-- Tool 4 -->
+  <rect x="342" y="322" width="200" height="48" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="442" y="343" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1C1C1A">grep_job()</text>
+  <text x="442" y="360" text-anchor="middle" font-size="9.5" fill="#6A6963">regex scan → page:line</text>
+
+  <!-- Tool 5 -->
+  <rect x="342" y="380" width="200" height="48" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="442" y="401" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1C1C1A">kill_job()</text>
+  <text x="442" y="418" text-anchor="middle" font-size="9.5" fill="#6A6963">SIGKILL &amp; clean teardown</text>
+
+  <!-- Branching Bus Center -> Right -->
+  <line x1="560" y1="268" x2="592" y2="268" stroke="#1C1C1A" stroke-width="1.5"/>
+  <line x1="592" y1="142" x2="592" y2="394" stroke="#1C1C1A" stroke-width="1.5"/>
+  <line x1="592" y1="142" x2="634" y2="142" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <line x1="592" y1="268" x2="634" y2="268" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <line x1="592" y1="394" x2="634" y2="394" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <!-- RIGHT 1: Terminal MCP -->
+  <rect x="640" y="88" width="292" height="108" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="658" y="114" font-size="13" font-weight="700" fill="#1C1C1A">Terminal MCP</text>
+  <text x="914" y="114" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6A6963">PTY / SHELL</text>
+  <text x="658" y="136" font-size="10.5" fill="#4A4944">Builds, tests, migrations</text>
+  <rect x="658" y="152" width="256" height="28" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="786" y="170" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1C1C1A">Isolated DB + Hot Cache + SIGKILL</text>
+
+  <!-- RIGHT 2: Download / Transfer MCP -->
+  <rect x="640" y="214" width="292" height="108" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="658" y="240" font-size="13" font-weight="700" fill="#1C1C1A">Download / Transfer MCP</text>
+  <text x="914" y="240" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6A6963">HTTP / S3</text>
+  <text x="658" y="262" font-size="10.5" fill="#4A4944">Weights, datasets, large artifacts</text>
+  <rect x="658" y="278" width="256" height="28" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="786" y="296" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1C1C1A">Isolated DB + Hot Cache + SIGKILL</text>
+
+  <!-- RIGHT 3: SubAgent MCP -->
+  <rect x="640" y="340" width="292" height="108" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="658" y="366" font-size="13" font-weight="700" fill="#1C1C1A">SubAgent MCP</text>
+  <text x="914" y="366" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6A6963">DELEGATE</text>
+  <text x="658" y="388" font-size="10.5" fill="#4A4944">Long research &amp; multi-file edits</text>
+  <rect x="658" y="404" width="256" height="28" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="786" y="422" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1C1C1A">Isolated DB + Hot Cache + SIGKILL</text>
+</svg>

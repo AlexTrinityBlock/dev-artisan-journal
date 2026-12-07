@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+
+  <!-- Paper Ground -->
+  <rect width="960" height="440" fill="#F0EFEB"/>
+
+  <!-- Structural Hairlines -->
+  <g stroke="#DEDDD6" stroke-width="0.7">
+    <line x1="46" y1="74" x2="914" y2="74"/>
+    <line x1="46" y1="238" x2="914" y2="238"/>
+    <line x1="46" y1="398" x2="914" y2="398"/>
+  </g>
+
+  <!-- Header -->
+  <text x="46" y="38" font-family="Inter, system-ui, sans-serif" font-size="16.5" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">TWO CLASSIC ATTACK VECTORS &amp; NEUTRALIZATION</text>
+  <text x="46" y="57" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">How header-only pixel bounds and raw pixel-buffer re-encoding stop memory exhaustion and polyglot injection</text>
+
+  <!-- TOP BAND: DECOMPRESSION BOMB -->
+  <text x="46" y="96" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#4A4944">VECTOR 01 // DECOMPRESSION BOMB (ZIPPED PIXEL FLOOD)</text>
+
+  <!-- Box 1A -->
+  <rect x="46" y="110" width="234" height="106" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="60" y="130" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">MALICIOUS INPUT</text>
+  <text x="60" y="152" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#1C1C1A">42 KB PNG</text>
+  <text x="60" y="174" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">Passes 10 MB byte cap;</text>
+  <text x="60" y="191" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">tightly compressed uniform IDAT</text>
+
+  <!-- Arrow 1A -> 1B -->
+  <line x1="280" y1="163" x2="314" y2="163" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Box 1B (Impact) -->
+  <rect x="316" y="110" width="268" height="106" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="330" y="130" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#B0AFA9">UNCHECKED DECODE</text>
+  <text x="330" y="152" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700" fill="#F0EFEB">89,478 x 89,478 px</text>
+  <text x="330" y="174" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">~24 GB RAM OOM</text>
+  <text x="330" y="191" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#D8D7D1">8.0 billion pixels crash worker</text>
+
+  <!-- Arrow 1B -> 1C -->
+  <line x1="584" y1="163" x2="618" y2="163" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Box 1C (Defense) -->
+  <rect x="620" y="110" width="294" height="106" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="634" y="130" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">DEFENSE // FAIL-CLOSED</text>
+  <text x="634" y="152" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">Image.MAX_IMAGE_PIXELS</text>
+  <text x="634" y="173" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">Blocked via header dimensions;</text>
+  <text x="634" y="190" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">DecompressionBombWarning -&gt; Error</text>
+
+  <!-- BOTTOM BAND: POLYGLOT / EXIF XSS -->
+  <text x="46" y="260" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#4A4944">VECTOR 02 // POLYGLOT &amp; EXIF XSS PAYLOAD</text>
+
+  <!-- Box 2A -->
+  <rect x="46" y="274" width="280" height="106" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="60" y="294" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">CRAFTED CONTAINER</text>
+  <rect x="60" y="304" width="252" height="24" fill="#1C1C1A"/>
+  <text x="68" y="320" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">[Header][Pixels][EXIF &lt;script&gt;/PHP]</text>
+  <text x="60" y="348" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">Valid magic bytes &amp; pixel data;</text>
+  <text x="60" y="365" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">executable payload in chunks/tail</text>
+
+  <!-- Arrow 2A -> 2B -->
+  <line x1="326" y1="327" x2="360" y2="327" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Box 2B -->
+  <rect x="362" y="274" width="246" height="106" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="376" y="294" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">NEUTRALIZATION</text>
+  <text x="376" y="316" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">convert("RGB")</text>
+  <text x="376" y="335" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">+ fresh img.save()</text>
+  <text x="376" y="358" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">Rebuilds file from raw pixel buffer</text>
+
+  <!-- Arrow 2B -> 2C -->
+  <line x1="608" y1="327" x2="642" y2="327" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Box 2C -->
+  <rect x="644" y="274" width="270" height="106" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="658" y="294" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#B0AFA9">SANITIZED OUTPUT</text>
+  <rect x="658" y="304" width="242" height="24" fill="#F0EFEB"/>
+  <text x="667" y="320" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1C1C1A">[Header][Re-encoded Pixels]</text>
+  <text x="658" y="348" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#F0EFEB">All EXIF, comments, ICC &amp; trailing</text>
+  <text x="658" y="365" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#D8D7D1">polyglot bytes permanently dropped</text>
+
+  <!-- Footer -->
+  <text x="46" y="418" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">SOURCE: PILLOW SECURITY MODEL // HEADER-ONLY BOUNDS CHECK + PIXEL-ONLY RECONSTRUCTION</text>
+</svg>

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4A4944"/>
+    </marker>
+  </defs>
+
+  <!-- Ground -->
+  <rect width="960" height="480" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="479" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-size="16" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">CHUNKED DB + HOT CACHE + BOUNDED VIEWPORT + GREP JUMP</text>
+  <text x="28" y="53" font-size="11.5" font-weight="400" fill="#6A6963">O(1) tail polling via Hot Cache and targeted page jumps via grep_job prevent context overflow</text>
+
+  <!-- LEFT: Running Process / SubAgent -->
+  <rect x="28" y="76" width="220" height="92" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="138" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#F0EFEB">Running Process / SubAgent</text>
+  <text x="138" y="129" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#C6C5BF">stdout / stderr stream</text>
+  <text x="138" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#8F8E88">job_id: "dl-8492"</text>
+
+  <!-- Arrow down to Append-Only DB -->
+  <line x1="138" y1="168" x2="138" y2="204" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <text x="148" y="191" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4A4944">append chunks</text>
+
+  <!-- LEFT BOTTOM: Append-Only DB -->
+  <rect x="28" y="212" width="220" height="244" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="138" y="234" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="0.08em" fill="#1C1C1A">APPEND-ONLY DB</text>
+
+  <rect x="44" y="248" width="188" height="32" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="138" y="268" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4944">Page 1 (lines 1–40)</text>
+
+  <rect x="44" y="286" width="188" height="32" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="138" y="306" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4944">Page 2 (lines 41–80)</text>
+
+  <text x="138" y="334" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#8F8E88">...</text>
+
+  <rect x="44" y="344" width="188" height="32" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="138" y="364" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">Page 14 (ERROR @ 512)</text>
+
+  <text x="138" y="392" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#8F8E88">...</text>
+
+  <rect x="44" y="402" width="188" height="34" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="138" y="423" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1C1C1A">Page N (Latest)</text>
+
+  <!-- TOP-RIGHT: HOT PATH -->
+  <rect x="296" y="76" width="636" height="172" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="312" y="98" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="0.08em" fill="#4A4944">HOT PATH // O(1) STATUS &amp; TAIL</text>
+
+  <!-- Orthogonal routing from Page N to Hot Cache -->
+  <polyline points="232,419 272,419 272,171 306,171" fill="none" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrow-dark)"/>
+  <text x="261" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#4A4944" transform="rotate(-90 261 290)">mirror Page N</text>
+
+  <!-- Hot Cache Box -->
+  <rect x="312" y="114" width="156" height="114" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="390" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1C1C1A">Hot Cache</text>
+  <text x="390" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#4A4944">Mirrors Page N (Latest)</text>
+  <text x="390" y="180" text-anchor="middle" font-size="10" fill="#6A6963">In-memory ring buffer</text>
+  <text x="390" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6A6963">Zero DB scan</text>
+
+  <!-- Arrow Hot Cache -> Bounded Viewport -->
+  <line x1="468" y1="171" x2="500" y2="171" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <!-- Bounded Viewport Box -->
+  <rect x="506" y="114" width="176" height="114" fill="#F0EFEB" stroke="#4A4944" stroke-width="1.2"/>
+  <text x="594" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#1C1C1A">Bounded Viewport</text>
+  <text x="594" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1C1C1A">40 lines max</text>
+  <text x="594" y="180" text-anchor="middle" font-size="10" fill="#6A6963">Fixed token budget</text>
+  <text x="594" y="198" text-anchor="middle" font-size="10" fill="#6A6963">Never floods context</text>
+
+  <!-- Arrow Bounded Viewport <-> Agent -->
+  <line x1="688" y1="171" x2="758" y2="171" stroke="#1C1C1A" stroke-width="1.5" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)"/>
+  <text x="723" y="155" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#1C1C1A">get_status</text>
+  <text x="723" y="188" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#1C1C1A">/ tail</text>
+
+  <!-- Agent Box -->
+  <rect x="764" y="114" width="152" height="114" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="840" y="154" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F0EFEB">Main Agent</text>
+  <text x="840" y="175" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#C6C5BF">Cheap O(1) poll</text>
+  <text x="840" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#8F8E88">Status: RUNNING</text>
+
+  <!-- BOTTOM-RIGHT: COLD PATH / GREP JUMP -->
+  <rect x="296" y="268" width="636" height="188" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="312" y="290" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="0.08em" fill="#1C1C1A">COLD PATH // GREP JUMP &amp; PAGINATED READ</text>
+
+  <!-- Connection Page 14 <-> grep_job -->
+  <line x1="238" y1="360" x2="306" y2="360" stroke="#1C1C1A" stroke-width="1.3" stroke-dasharray="3,2" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)"/>
+
+  <!-- grep_job Box -->
+  <rect x="312" y="308" width="188" height="128" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="406" y="334" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">grep_job()</text>
+  <text x="406" y="354" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4944">pattern: "ERROR"</text>
+  <text x="406" y="376" text-anchor="middle" font-size="10" fill="#6A6963">Scans DB pages 1..N</text>
+  <text x="406" y="394" text-anchor="middle" font-size="10" fill="#6A6963">Returns match index</text>
+  <text x="406" y="414" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#8F8E88">(no full-log dump)</text>
+
+  <!-- Arrow grep_job -> Match Result -->
+  <line x1="500" y1="372" x2="540" y2="372" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <!-- Match Result Box -->
+  <rect x="546" y="308" width="186" height="128" fill="#FFFFFF" stroke="#4A4944" stroke-width="1.2"/>
+  <text x="639" y="334" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1C1C1A">Match Index</text>
+  <text x="639" y="356" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">Page 14 · Line 512</text>
+  <text x="639" y="378" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4944">"...timeout..."</text>
+  <text x="639" y="408" text-anchor="middle" font-size="10" fill="#6A6963">1-line pointer</text>
+
+  <!-- Arrow Match Result -> read_page -->
+  <line x1="732" y1="372" x2="770" y2="372" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <!-- read_page Box -->
+  <rect x="776" y="308" width="140" height="128" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="846" y="340" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#F0EFEB">read_page()</text>
+  <text x="846" y="362" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#F0EFEB">page = 14</text>
+  <text x="846" y="388" text-anchor="middle" font-size="10" fill="#C6C5BF">Direct jump to</text>
+  <text x="846" y="404" text-anchor="middle" font-size="10" fill="#C6C5BF">40-line slice</text>
+</svg>

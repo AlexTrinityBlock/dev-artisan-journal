@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <!-- Paper Ground -->
+  <rect width="960" height="440" fill="#F0EFEB"/>
+
+  <!-- Structural Hairlines -->
+  <g stroke="#DEDDD6" stroke-width="0.7">
+    <line x1="46" y1="74" x2="914" y2="74"/>
+    <line x1="480" y1="88" x2="480" y2="386"/>
+    <line x1="46" y1="398" x2="914" y2="398"/>
+  </g>
+
+  <!-- Header -->
+  <text x="46" y="38" font-family="Inter, system-ui, sans-serif" font-size="16.5" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">WHY ORDER MATTERS: EXIF_TRANSPOSE() BEFORE STRIPPING</text>
+  <text x="46" y="57" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">Rotating pixels before metadata removal preserves upright orientation while eliminating GPS and EXIF leaks</text>
+
+  <!-- LEFT COLUMN: WRONG ORDER -->
+  <text x="46" y="98" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#6A6963">WRONG ORDER // METADATA STRIPPED FIRST</text>
+
+  <!-- Left Step 1 -->
+  <rect x="46" y="114" width="406" height="66" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2"/>
+  <text x="62" y="136" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#4A4944">Raw Mobile Photo</text>
+  <text x="62" y="156" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#6A6963">90 deg rotated sensor pixels + EXIF Orientation=6</text>
+
+  <!-- Left Arrow 1 -> 2 -->
+  <line x1="249" y1="180" x2="249" y2="204" stroke="#6A6963" stroke-width="1.2" marker-end="url(#arrow-muted)"/>
+
+  <!-- Left Step 2 -->
+  <rect x="46" y="206" width="406" height="66" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2"/>
+  <text x="62" y="228" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#4A4944">Strip EXIF First (exif=b"")</text>
+  <text x="62" y="248" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6A6963">Orientation=6 tag deleted before pixels are rotated</text>
+
+  <!-- Left Arrow 2 -> 3 -->
+  <line x1="249" y1="272" x2="249" y2="296" stroke="#6A6963" stroke-width="1.2" marker-end="url(#arrow-muted)"/>
+
+  <!-- Left Step 3 (Outcome) -->
+  <rect x="46" y="298" width="406" height="82" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="62" y="312" width="118" height="20" fill="#6A6963"/>
+  <text x="70" y="325" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">BROKEN UX // FAIL</text>
+  <text x="192" y="326" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#4A4944">Sideways Photo Saved</text>
+  <text x="62" y="352" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6A6963">Browsers &amp; CDNs see no Orientation tag and render</text>
+  <text x="62" y="368" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6A6963">portrait mobile uploads rotated 90 deg on their side</text>
+
+  <!-- RIGHT COLUMN: RIGHT ORDER -->
+  <text x="508" y="98" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#1C1C1A">RIGHT ORDER // TRANSPOSE THEN RE-ENCODE</text>
+
+  <!-- Right Step 1 -->
+  <rect x="508" y="114" width="406" height="66" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="524" y="136" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Raw Mobile Photo</text>
+  <text x="524" y="156" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A4944">90 deg rotated sensor pixels + EXIF Orientation=6</text>
+
+  <!-- Right Arrow 1 -> 2 -->
+  <line x1="711" y1="180" x2="711" y2="204" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Right Step 2 -->
+  <rect x="508" y="206" width="406" height="66" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="524" y="228" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#1C1C1A">1. ImageOps.exif_transpose(img)</text>
+  <text x="524" y="248" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">Physically rotates pixel buffer upright &amp; resets tag</text>
+
+  <!-- Right Arrow 2 -> 3 -->
+  <line x1="711" y1="272" x2="711" y2="296" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Right Step 3 (Outcome) -->
+  <rect x="508" y="298" width="406" height="82" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.5"/>
+  <rect x="524" y="312" width="110" height="20" fill="#F0EFEB"/>
+  <text x="532" y="325" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">VERIFIED // PASS</text>
+  <text x="646" y="326" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#F0EFEB">Upright + Zero EXIF Leak</text>
+  <text x="524" y="352" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#D8D7D1">2. Re-encode Clean Buffer (exif=b"")</text>
+  <text x="524" y="368" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#B0AFA9">Correct visual orientation with 0 bytes GPS/EXIF</text>
+
+  <!-- Footer -->
+  <text x="46" y="418" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">SOURCE: PILLOW IMAGEOPS // ALWAYS TRANSPOSE PRIOR TO METADATA-FREE RE-ENCODING</text>
+</svg>
