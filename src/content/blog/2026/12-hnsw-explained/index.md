@@ -15,7 +15,7 @@ Imagine walking into a library with 100 million unlabeled books, holding a singl
 
 If you check every single vector one by one—the brute-force or exact $k$-nearest neighbor ($k$-NN) approach—the math is simple and exact, but the latency collapses as your dataset grows. Comparing one 1,536-dimensional query vector against 100 million stored vectors requires over 150 billion floating-point operations per query. Even on fast hardware, brute force takes hundreds of milliseconds to seconds, burning CPU and memory bandwidth on millions of candidates that are nowhere near the answer. To get **sub-millisecond answers** at massive scale, AI systems trade a tiny fraction of theoretical perfection for orders-of-magnitude speed using **Approximate Nearest Neighbor (ANN)** search—and the undisputed workhorse of ANN search is **HNSW (Hierarchical Navigable Small World)**.
 
-<p class="mfig-source-note"><strong>Primary Sources:</strong> <a href="https://arxiv.org/abs/1603.09320" target="_blank" rel="noopener noreferrer">Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs</a> (Yury A. Malkov &amp; Dmitry A. Yashunin, arXiv:1603.09320 · <a href="https://arxiv.org/pdf/1603.09320" target="_blank" rel="noopener noreferrer">PDF</a>) · <a href="https://github.com/nmslib/hnswlib" target="_blank" rel="noopener noreferrer">nmslib/hnswlib</a> (Official C++ &amp; Python Implementation)</p>
+<p class="mfig-source-note"><strong>Primary Sources:</strong> <a href="https://arxiv.org/abs/1603.09320" target="_blank" rel="noopener noreferrer">Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs</a> (Yury A. Malkov &amp; Dmitry A. Yashunin, arXiv:1603.09320 · <a href="https://arxiv.org/pdf/1603.09320" target="_blank" rel="noopener noreferrer">PDF</a>) · <a href="https://github.com/nmslib/hnswlib" target="_blank" rel="noopener noreferrer">nmslib/hnswlib</a> (Official C++ &amp; Python Implementation) · <a href="https://milvus.io/docs/hnsw.md" target="_blank" rel="noopener noreferrer">Milvus HNSW Documentation</a></p>
 
 ---
 
@@ -106,11 +106,13 @@ If a candidate $e$ sits in the same direction as a neighbor you already picked, 
 
 Whether you use `hnswlib` directly or configure HNSW inside PostgreSQL (`pgvector`), Qdrant, Milvus, Weaviate, or Faiss, you will almost always tune the same three parameters:
 
-| Parameter | Where It Applies | Typical / Default | What It Controls |
-| :--- | :--- | :--- | :--- |
-| **`M`** | Build time (permanent) | Default `16` (typical `12–48`) | Maximum bidirectional links per node on upper layers (`2 * M` on Layer 0). Higher `M` improves recall on high-dimensional data, at a link memory cost of roughly `M * 8–10` bytes per vector. |
-| **`efConstruction`** | Build time (permanent) | Default `200` | Size of the dynamic candidate queue while inserting each vector. Higher values build a cleaner, higher-recall graph at the cost of slower index construction—with **zero** extra RAM footprint. |
-| **`ef`** | Query time (live dial) | Must be $\ge k$ | Size of the candidate queue during Layer 0 search. Raising `ef` increases recall and latency smoothly without touching the index on disk or in RAM. |
+<figure class="mfig-frame"><img src="/images/hnsw-explained/fig05-milvus-hnsw.avif" alt="Milvus official HNSW diagram illustrating Entry point to Local minimum traversal across Layer 2 to Layer 0, M=5 edge limit, and ef search breadth" width="1080" height="716" loading="lazy" /><figcaption>FIG 04 // Milvus HNSW diagram: visualizing greedy hops from Entry point to Local minimum across layers, the per-node degree cap <em>M</em> = 5, and the Layer 0 search breadth <em>ef</em> around the query vector (Source: <a href="https://milvus.io/docs/hnsw.md" target="_blank" rel="noopener noreferrer">Milvus HNSW Docs</a>).</figcaption></figure>
+
+| Parameter | Where It Applies | `hnswlib` Default | Milvus Default (Range / Recommended) | What It Controls |
+| :--- | :--- | :--- | :--- | :--- |
+| **`M`** | Build time (permanent) | `16` (typical `12–48`) | `30` (range `[2, 2048]`, rec. `[5, 100]`) | Maximum bidirectional links per node on upper layers (`2 * M` on Layer 0). Higher `M` improves recall on high-dimensional data, at a link memory cost of roughly `M * 8–10` bytes per vector. |
+| **`efConstruction`** | Build time (permanent) | `200` | `360` (range `[1, int_max]`, rec. `[50, 500]`) | Size of the dynamic candidate queue while inserting each vector. Higher values build a cleaner, higher-recall graph at the cost of slower index construction—with **zero** extra RAM footprint. |
+| **`ef`** | Query time (live dial) | Must be $\ge k$ | `max(limit, 16)` for kNN / `512` for range search (range `[1, int_max]`, rec. `[K, 10K]`) | Size of the candidate queue during Layer 0 search only. Raising `ef` increases recall and latency smoothly at query time without rebuilding the index. |
 
 Here is what that looks like in practice with the official `hnswlib` Python bindings:
 
@@ -133,7 +135,31 @@ index.set_ef(50)
 labels, distances = index.knn_query(data[:5], k=10)
 ```
 
-A good rule of thumb from `nmslib/hnswlib`'s parameter guide: start with `M = 16` and `ef_construction = 200` (if your vectors are very high-dimensional, e.g., 1,536-d OpenAI embeddings, try `M = 32`–`48`), then adjust `ef` at query time until you hit your target recall (e.g., 95%+ or 99%+).
+In production vector databases like **Milvus** (`pymilvus`), you configure `M` and `efConstruction` when building the index and pass `ef` per search request:
+
+```python
+from pymilvus import MilvusClient
+
+client = MilvusClient("milvus_demo.db")
+index_params = client.prepare_index_params()
+index_params.add_index(
+    field_name="vector",
+    index_type="HNSW",
+    metric_type="L2",
+    params={"M": 30, "efConstruction": 360},
+)
+client.create_index(collection_name="docs", index_params=index_params)
+
+# Sweep ef at query time without rebuilding the index
+results = client.search(
+    collection_name="docs",
+    data=[query_vector],
+    limit=10,
+    search_params={"params": {"ef": 10}},
+)
+```
+
+A good rule of thumb from `nmslib/hnswlib`'s parameter guide: start with `M = 16` and `ef_construction = 200` (if your vectors are very high-dimensional, e.g., 1,536-d OpenAI embeddings, try `M = 32`–`48`), then adjust `ef` at query time until you hit your target recall (e.g., 95%+ or 99%+). In Milvus's recommended evaluation workflow, you first generate ground-truth results using an exact `FLAT` index, then sweep `ef` across `[K, 10K]` on your `HNSW` index—measuring recall against `FLAT` without ever rebuilding the graph.
 
 ---
 
@@ -141,11 +167,11 @@ A good rule of thumb from `nmslib/hnswlib`'s parameter guide: start with `M = 16
 
 In the original paper, Malkov and Yashunin benchmarked HNSW against leading graph, tree, and hashing methods—including NSW, Annoy, FLANN, and Product Quantization (Faiss PQ)—across standard datasets like **SIFT 1M** (128-d image descriptors) and **GloVe 1.2M** (angular word embeddings).
 
-<figure class="mfig-frame"><img src="/images/hnsw-explained/fig03-recall-benchmarks.avif" alt="Figure 13 from Malkov and Yashunin showing HNSW recall vs queries per second benchmarks against NSW, Annoy, and FLANN" width="973" height="542" loading="lazy" /><figcaption>FIG 04 // Original paper benchmark (Figure 13): recall@1 and recall@10 vs. queries per second on SIFT 1M and GloVe 1.2M, showing HNSW outperforming earlier graph and tree baselines across high-recall regimes (Source: arXiv:1603.09320).</figcaption></figure>
+<figure class="mfig-frame"><img src="/images/hnsw-explained/fig03-recall-benchmarks.avif" alt="Figure 13 from Malkov and Yashunin showing HNSW recall vs queries per second benchmarks against NSW, Annoy, and FLANN" width="973" height="542" loading="lazy" /><figcaption>FIG 05 // Original paper benchmark (Figure 13): recall@1 and recall@10 vs. queries per second on SIFT 1M and GloVe 1.2M, showing HNSW outperforming earlier graph and tree baselines across high-recall regimes (Source: arXiv:1603.09320).</figcaption></figure>
 
 At 95%+ recall, HNSW consistently delivered **10x to 100x higher query throughput** than tree-based indexes like Annoy or KD-tree variants, and scaled cleanly to **200 million SIFT vectors** while maintaining sub-millisecond query times and logarithmic $O(\log N)$ scaling.
 
-<figure class="mfig-frame"><img src="/images/hnsw-explained/fig04-faiss-200m-scaling.avif" alt="Figure 15 from Malkov and Yashunin comparing HNSW against Faiss on 200M SIFT vectors" width="456" height="368" loading="lazy" /><figcaption>FIG 05 // Original paper scaling test (Figure 15): 200M SIFT comparison against Faiss PQ, demonstrating HNSW's logarithmic search scaling and fast index construction (Source: arXiv:1603.09320).</figcaption></figure>
+<figure class="mfig-frame"><img src="/images/hnsw-explained/fig04-faiss-200m-scaling.avif" alt="Figure 15 from Malkov and Yashunin comparing HNSW against Faiss on 200M SIFT vectors" width="456" height="368" loading="lazy" /><figcaption>FIG 06 // Original paper scaling test (Figure 15): 200M SIFT comparison against Faiss PQ, demonstrating HNSW's logarithmic search scaling and fast index construction (Source: arXiv:1603.09320).</figcaption></figure>
 
 ### The Trade-offs You Should Know Before Deploying
 
@@ -155,4 +181,4 @@ HNSW is not magic—it makes a clear engineering trade-off:
 2. **Soft Deletions & Graph Fragmentation:** Removing a node from a proximity graph can break navigation paths for other nodes. Instead of expensive live rewiring, `hnswlib` uses **soft deletions** (`allow_replace_deleted=True`, `mark_deleted()`), hiding deleted IDs from search results and reusing their slots when new vectors are inserted.
 3. **Why Everyone Builds on It:** Despite the memory cost, HNSW's combination of **incremental inserts** (no full index rebuild needed when new data arrives), **tunable live recall (`ef`)**, and **state-of-the-art speed at 95–99% recall** is why virtually every major vector engine—**Faiss, Milvus, Qdrant, Weaviate, and `pgvector`**—ships HNSW as its flagship in-memory index.
 
-<p class="mfig-source-note"><strong>References &amp; Further Reading:</strong> <a href="https://arxiv.org/abs/1603.09320" target="_blank" rel="noopener noreferrer">Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs (arXiv:1603.09320)</a> · <a href="https://arxiv.org/pdf/1603.09320" target="_blank" rel="noopener noreferrer">Full Paper PDF</a> · <a href="https://github.com/nmslib/hnswlib" target="_blank" rel="noopener noreferrer">nmslib/hnswlib Repository</a> · <a href="https://github.com/nmslib/hnswlib/blob/master/ALGO_PARAMS.md" target="_blank" rel="noopener noreferrer">hnswlib Algorithm Parameters Guide (ALGO_PARAMS.md)</a></p>
+<p class="mfig-source-note"><strong>References &amp; Further Reading:</strong> <a href="https://arxiv.org/abs/1603.09320" target="_blank" rel="noopener noreferrer">Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs (arXiv:1603.09320)</a> · <a href="https://arxiv.org/pdf/1603.09320" target="_blank" rel="noopener noreferrer">Full Paper PDF</a> · <a href="https://github.com/nmslib/hnswlib" target="_blank" rel="noopener noreferrer">nmslib/hnswlib Repository</a> · <a href="https://github.com/nmslib/hnswlib/blob/master/ALGO_PARAMS.md" target="_blank" rel="noopener noreferrer">hnswlib Algorithm Parameters Guide (ALGO_PARAMS.md)</a> · <a href="https://milvus.io/docs/hnsw.md" target="_blank" rel="noopener noreferrer">Milvus HNSW Documentation</a> · <a href="https://milvus.io/docs/zh/hnsw.md" target="_blank" rel="noopener noreferrer">Milvus HNSW Docs (ZH)</a></p>

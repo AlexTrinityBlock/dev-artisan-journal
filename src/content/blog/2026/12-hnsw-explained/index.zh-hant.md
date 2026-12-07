@@ -15,7 +15,7 @@ cardImageAlt: "HNSW 分層可導航小世界圖解封面，包含論文 Figure 1
 
 如果用最直覺的暴力法（Brute-Force）一筆一筆算距離，每次查詢都要對 1 億個 768 維或 1536 維的浮點數陣列做內積或歐氏距離計算，就算用上多核心 CPU，單次查詢往往也得花上幾百毫秒甚至數秒——在真實的搜尋引擎與 AI 應用裡完全不可行。這正是 **近似最近鄰搜尋（Approximate Nearest Neighbor, ANN）** 誕生的原因：只要願意犧牲極微小的精準度（例如從 100% 降到 98%～99%），換來的卻是 **數百到數千倍的搜尋速度**。而在眾多 ANN 演算法中，由 Yury A. Malkov 與 Dmitry A. Yashunin 在 2016 年提出的 **HNSW（Hierarchical Navigable Small World）**，至今依然是向量資料庫與推薦系統的預設首選。
 
-<p class="mfig-source-note"><strong>原始文獻與開源實作：</strong> <a href="https://arxiv.org/abs/1603.09320" target="_blank" rel="noopener noreferrer">Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs</a>（Yury A. Malkov &amp; Dmitry A. Yashunin, arXiv:1603.09320 · <a href="https://arxiv.org/pdf/1603.09320" target="_blank" rel="noopener noreferrer">PDF 原文</a>）· <a href="https://github.com/nmslib/hnswlib" target="_blank" rel="noopener noreferrer">nmslib/hnswlib</a>（官方 C++ / Python 實作）</p>
+<p class="mfig-source-note"><strong>原始文獻與開源實作：</strong> <a href="https://arxiv.org/abs/1603.09320" target="_blank" rel="noopener noreferrer">Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs</a>（Yury A. Malkov &amp; Dmitry A. Yashunin, arXiv:1603.09320 · <a href="https://arxiv.org/pdf/1603.09320" target="_blank" rel="noopener noreferrer">PDF 原文</a>）· <a href="https://github.com/nmslib/hnswlib" target="_blank" rel="noopener noreferrer">nmslib/hnswlib</a>（官方 C++ / Python 實作）· <a href="https://milvus.io/docs/zh/hnsw.md" target="_blank" rel="noopener noreferrer">Milvus 官方 HNSW 索引文件</a></p>
 
 ## 先把名字拆開來看：四個字講完 HNSW 的核心直覺
 
@@ -78,11 +78,13 @@ $$l = \lfloor -\ln(\text{uniform}(0, 1)) \cdot m_L \rfloor \quad \text{其中 } 
 
 在實務上使用 `hnswlib` 或各種向量資料庫（Qdrant、Milvus、pgvector 等）時，你幾乎一定會遇到這三個調整旋鈕：
 
-| 參數名稱 | 白話意義 | 預設與常見範圍 | 調大之後的影響 |
-| --- | --- | --- | --- |
-| `M` | 每個節點最多保留幾條雙向連線（Layer 0 上限為 `2 * M`） | `hnswlib` 預設 `16`；常見範圍 `12–48` | 高維資料與高召回需求更準，但每個節點約額外增加 `M * 8–10` bytes 圖結構記憶體，建圖也更慢 |
-| `ef_construction` | **建圖階段**的候選搜尋寬度（圖蓋得有多仔細） | `hnswlib` 預設 `200` | 索引品質更好、召回率更高，建置時間變長，但**不影響**查詢時佔用的記憶體大小 |
-| `ef` | **查詢階段**的候選搜尋寬度（必須大於等於回傳筆數 `k`） | 查詢時動態指定（須 ≥ k） | 搜尋時多看幾條岔路，召回率提升、查詢延遲增加；可隨時依每次請求調整，不需重建索引 |
+<figure class="mfig-frame"><img src="/images/hnsw-explained/fig05-milvus-hnsw.avif" alt="Milvus 官方 HNSW 圖解：展示 Layer 2 到 Layer 0 的入口點、局部極小值、M=5 邊數上限與第 0 層 ef 搜尋廣度" width="1080" height="716" loading="lazy" /><figcaption>FIG 04 // Milvus 官方 HNSW 圖解：直觀呈現頂層 Entry point 貪婪前進至 Local minimum、逐層降落，以及 <em>M</em>（單節點最大連邊數）與 <em>ef</em>（第 0 層搜尋廣度圓圈）的幾何意義（圖源：<a href="https://milvus.io/docs/zh/hnsw.md" target="_blank" rel="noopener noreferrer">Milvus HNSW 文件</a>）。</figcaption></figure>
+
+| 參數名稱 | 白話意義 | `hnswlib` 常見設定 | Milvus 預設值與推薦範圍 | 調大之後的影響 |
+| --- | --- | --- | --- | --- |
+| `M` | 每個節點最多保留幾條雙向連線（Layer 0 上限為 `2 * M`） | 預設 `16`；常見範圍 `12–48` | 允許 `[2, 2048]`；預設 `30`；推薦 `[5, 100]` | 高維資料與高召回需求更準，但每個節點約額外增加 `M * 8–10` bytes 圖結構記憶體，建圖也更慢 |
+| `efConstruction` / `ef_construction` | **建圖階段**的候選搜尋寬度（圖蓋得有多仔細） | 預設 `200` | 允許 `[1, int_max]`；預設 `360`；推薦 `[50, 500]` | 索引品質更好、召回率更高，建置時間變長，但**不影響**查詢時佔用的記憶體大小 |
+| `ef` | **查詢階段**僅作用於 **Layer 0** 的候選搜尋廣度（可於查詢時動態調整、無須重建索引） | 查詢時動態指定（須 ≥ `k`） | 允許 `[1, int_max]`；預設 `max(limit, 16)`（kNN）／`512`（範圍搜尋）；推薦 `[K, 10K]` | 搜尋時在 Layer 0 多看幾條岔路，召回率提升、查詢延遲增加；可依每次請求靈活調整 |
 
 用官方的 `hnswlib` Python 套件，只要短短幾行就能建立並查詢一個 HNSW 索引：
 
@@ -101,13 +103,38 @@ index.set_ef(50)  # 查詢時的候選佇列大小，須大於等於 k
 labels, distances = index.knn_query(data[:1], k=5)
 ```
 
+若使用生產級向量資料庫（以 **Milvus / `pymilvus`** 的 `MilvusClient` 為例），建立索引時透過 `prepare_index_params()` 設定 `M` 與 `efConstruction`，查詢時再動態傳入 `ef`：
+
+```python
+from pymilvus import MilvusClient
+
+client = MilvusClient(uri="http://localhost:19530")
+index_params = client.prepare_index_params()
+index_params.add_index(
+    field_name="vector",
+    index_type="HNSW",
+    metric_type="L2",
+    params={"M": 30, "efConstruction": 360},
+)
+client.create_index(collection_name="my_collection", index_params=index_params)
+
+res = client.search(
+    collection_name="my_collection",
+    data=[query_vector],
+    limit=5,
+    search_params={"params": {"ef": 10}},
+)
+```
+
+> **Milvus 實務調校技巧：** 由於 `ef` 只在查詢時作用於 Layer 0，你不需要重建整個索引，就能透過將 HNSW 搜尋結果與精確暴力搜尋（`FLAT` 索引）的召回率進行對比，並連續掃描測試多組 `ef` 數值，快速找出兼顧延遲與召回率的最佳平衡點。
+
 ## 論文實測數據與現實世界的取捨
 
 HNSW 之所以能成為向量搜尋的事實標準，不只是因為理論漂亮，更因為它在基準測試（Benchmarks）上的壓倒性表現。
 
 在原論文對 SIFT 1M（100 萬筆 128 維影像特徵向量）與 GloVe 1.2M（120 萬筆詞向量）的測試中，HNSW 在 **95% 以上高召回率** 區間的每秒查詢次數（QPS），把當時主流的樹狀結構（KD-Tree / Annoy）、雜湊法（LSH）與單層圖（NSW）遠遠甩在後頭，單次查詢輕鬆壓進亞毫秒（sub-millisecond）等級。
 
-<figure class="mfig-frame"><img src="/images/hnsw-explained/fig03-recall-benchmarks.avif" alt="Malkov & Yashunin 論文 Figure 13：SIFT 1M 與 GloVe 1.2M 召回率與查詢效能對比" width="973" height="542" loading="lazy" /><figcaption>FIG 04 // 論文實測（Figure 13）：在 SIFT 1M 與 GloVe 1.2M 資料集上，HNSW 在高召回率（0.9–0.99）區間的每秒查詢吞吐量大幅領先其他 ANN 演算法（圖源：arXiv:1603.09320）。</figcaption></figure>
+<figure class="mfig-frame"><img src="/images/hnsw-explained/fig03-recall-benchmarks.avif" alt="Malkov & Yashunin 論文 Figure 13：SIFT 1M 與 GloVe 1.2M 召回率與查詢效能對比" width="973" height="542" loading="lazy" /><figcaption>FIG 05 // 論文實測（Figure 13）：在 SIFT 1M 與 GloVe 1.2M 資料集上，HNSW 在高召回率（0.9–0.99）區間的每秒查詢吞吐量大幅領先其他 ANN 演算法（圖源：arXiv:1603.09320）。</figcaption></figure>
 
 更驚人的是超大規模下的表現。在論文針對 **2 億筆 SIFT 向量（200M SIFT）** 的測試中，作者將純記憶體 HNSW 與 Faiss 著名的量化壓縮方案（PQ / IVFPQ）正面對決：
 
@@ -115,7 +142,7 @@ HNSW 之所以能成為向量搜尋的事實標準，不只是因為理論漂亮
 * **擴展曲線**：從 1,000 萬筆成長到 2 億筆，HNSW 的查詢延遲呈現平滑的對數成長（$O(\log N)$）。
 * **記憶體代價**：這也是 HNSW 最大的取捨——在 200M SIFT 測試中，HNSW 消耗了約 **64 GB RAM**，而經過乘積量化（Product Quantization）壓縮的 Faiss PQ 僅需 **23.5–30 GB RAM**。
 
-<figure class="mfig-frame"><img src="/images/hnsw-explained/fig04-faiss-200m-scaling.avif" alt="Malkov & Yashunin 論文 Figure 15：2 億筆 SIFT 向量上 HNSW 與 Faiss 的查詢效能擴展曲線" width="456" height="368" loading="lazy" /><figcaption>FIG 05 // 論文實測（Figure 15）：在 2 億筆 SIFT 向量規模下，HNSW 展現平滑的對數級擴展曲線，建置時間僅 42 分鐘，但需要約 64 GB RAM（圖源：arXiv:1603.09320）。</figcaption></figure>
+<figure class="mfig-frame"><img src="/images/hnsw-explained/fig04-faiss-200m-scaling.avif" alt="Malkov & Yashunin 論文 Figure 15：2 億筆 SIFT 向量上 HNSW 與 Faiss 的查詢效能擴展曲線" width="456" height="368" loading="lazy" /><figcaption>FIG 06 // 論文實測（Figure 15）：在 2 億筆 SIFT 向量規模下，HNSW 展現平滑的對數級擴展曲線，建置時間僅 42 分鐘，但需要約 64 GB RAM（圖源：arXiv:1603.09320）。</figcaption></figure>
 
 ### 在系統架構裡導入 HNSW 前，要知道的三件事
 
@@ -125,4 +152,4 @@ HNSW 之所以能成為向量搜尋的事實標準，不只是因為理論漂亮
 
 下次當你的 RAG 系統或 AI 搜尋框在瞬間吐出最精準的參考段落時，不妨想一下背後那座看不見的多層小世界：先搭高鐵跨過半張地圖，再轉區間車逼近社區，最後靠著跨聚落的橋樑線索，在幾毫秒內走到你要找的那一戶人家門口。
 
-<p class="mfig-source-note"><strong>參考文獻與延伸閱讀：</strong> <a href="https://arxiv.org/abs/1603.09320" target="_blank" rel="noopener noreferrer">Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs</a>（arXiv:1603.09320 · <a href="https://arxiv.org/pdf/1603.09320" target="_blank" rel="noopener noreferrer">PDF 原文</a>）· <a href="https://github.com/nmslib/hnswlib" target="_blank" rel="noopener noreferrer">nmslib/hnswlib GitHub Repository</a> · <a href="https://github.com/nmslib/hnswlib/blob/master/ALGO_PARAMS.md" target="_blank" rel="noopener noreferrer">hnswlib ALGO_PARAMS.md 官方參數調校指南</a></p>
+<p class="mfig-source-note"><strong>參考文獻與延伸閱讀：</strong> <a href="https://arxiv.org/abs/1603.09320" target="_blank" rel="noopener noreferrer">Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs</a>（arXiv:1603.09320 · <a href="https://arxiv.org/pdf/1603.09320" target="_blank" rel="noopener noreferrer">PDF 原文</a>）· <a href="https://github.com/nmslib/hnswlib" target="_blank" rel="noopener noreferrer">nmslib/hnswlib GitHub Repository</a> · <a href="https://github.com/nmslib/hnswlib/blob/master/ALGO_PARAMS.md" target="_blank" rel="noopener noreferrer">hnswlib ALGO_PARAMS.md 官方參數調校指南</a> · <a href="https://milvus.io/docs/zh/hnsw.md" target="_blank" rel="noopener noreferrer">Milvus HNSW 文件（中文）</a> · <a href="https://milvus.io/docs/hnsw.md" target="_blank" rel="noopener noreferrer">Milvus HNSW Docs (EN)</a></p>
