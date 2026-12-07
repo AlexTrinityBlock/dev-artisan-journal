@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4A4944"/>
+    </marker>
+  </defs>
+
+  <!-- Paper Background -->
+  <rect width="960" height="480" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="24" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8" fill="#1C1C1A">OBJECT STORAGE SECURITY BOUNDARY &amp; DISPOSABLE WORKER</text>
+  <text x="24" y="50" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.4" fill="#8F8E88">DECOUPLING STATIC STORAGE FROM EXECUTION PREVENTS PERSISTENT MALWARE, CROSS-TENANT LEAKS &amp; ESCAPES</text>
+  <line x1="24" y1="62" x2="936" y2="62" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- ZONE A: SECURE STATIC OBJECT STORAGE -->
+  <rect x="24" y="76" width="288" height="278" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+  <rect x="24" y="76" width="288" height="28" fill="#4A4944"/>
+  <text x="38" y="94" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.7" fill="#F0EFEB">ZONE A · STATIC OBJECT STORAGE</text>
+  <text x="38" y="122" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Never Executes Uploaded Files</text>
+
+  <!-- Control 1 -->
+  <rect x="38" y="134" width="260" height="46" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="48" y="152" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Short-Lived Pre-Signed URLs</text>
+  <text x="48" y="169" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" fill="#4A4944">Scoped GET/PUT (TTL &lt;= 60s), no IAM keys</text>
+
+  <!-- Control 2 -->
+  <rect x="38" y="188" width="260" height="46" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="48" y="206" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Content-Type &amp; Size Guardrails</text>
+  <text x="48" y="223" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" fill="#4A4944">MIME allowlist + content-length-range</text>
+
+  <!-- Control 3 -->
+  <rect x="38" y="242" width="260" height="46" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="48" y="260" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Non-Executable Delivery</text>
+  <text x="48" y="277" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" fill="#4A4944">Content-Disposition: attachment</text>
+
+  <!-- Control 4 -->
+  <rect x="38" y="296" width="260" height="46" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="48" y="314" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Separate Static Domain &amp; Keys</text>
+  <text x="48" y="331" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" fill="#4A4944">s3://bucket/{tenant}/{task_id}/v1</text>
+
+  <!-- CENTER TRUST BOUNDARY -->
+  <line x1="380" y1="76" x2="380" y2="354" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="330" y="76" width="100" height="20" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="380" y="89.5" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.6" fill="#4A4944">TRUST BOUNDARY</text>
+
+  <!-- Arrow GET (Zone A -> Zone B) -->
+  <line x1="312" y1="158" x2="444" y2="158" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-ink)"/>
+  <rect x="330" y="132" width="100" height="18" fill="#F0EFEB"/>
+  <text x="380" y="144.5" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">Pre-signed GET</text>
+  <text x="380" y="172" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="500" fill="#6A6963">TLS · Input blob</text>
+
+  <!-- Center Lock / Hash Pill -->
+  <rect x="336" y="204" width="88" height="22" fill="#1C1C1A"/>
+  <text x="380" y="218.5" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#F0EFEB">ZERO CREDENTIALS</text>
+
+  <!-- Arrow PUT (Zone B -> Zone A) -->
+  <line x1="448" y1="274" x2="316" y2="274" stroke="#4A4944" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+  <rect x="330" y="248" width="100" height="18" fill="#F0EFEB"/>
+  <text x="380" y="260.5" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#4A4944">Versioned PUT</text>
+  <text x="380" y="288" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="500" fill="#6A6963">SHA-256 verified</text>
+
+  <!-- ZONE B: DISPOSABLE CONTAINER WORKER -->
+  <rect x="448" y="76" width="488" height="278" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
+  <rect x="448" y="76" width="488" height="28" fill="#1C1C1A"/>
+  <text x="462" y="94" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.7" fill="#F0EFEB">ZONE B · DISPOSABLE CONTAINER WORKER (SINGLE-TASK LIFETIME)</text>
+  <text x="462" y="122" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Untrusted Bytes Mounted Only Inside Isolated Scratch FS</text>
+
+  <!-- Sub-box 1: Container FS & Syscall Hardening -->
+  <rect x="462" y="134" width="224" height="208" fill="#E6E5DF" stroke="#C6C5BF" stroke-width="0.9"/>
+  <rect x="462" y="134" width="224" height="24" fill="#DEDDD6"/>
+  <text x="474" y="150" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">FS &amp; SYSCALL HARDENING</text>
+
+  <text x="474" y="178" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#1C1C1A">O_NOFOLLOW / openat2</text>
+  <text x="474" y="193" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#4A4944">RESOLVE_BENEATH blocks symlinks</text>
+  <line x1="474" y1="204" x2="674" y2="204" stroke="#C6C5BF" stroke-width="0.7"/>
+
+  <text x="474" y="222" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#1C1C1A">Read-Only lowerdir + tmpfs</text>
+  <text x="474" y="237" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#4A4944">Base image immutable; scratch wiped</text>
+  <line x1="474" y1="248" x2="674" y2="248" stroke="#C6C5BF" stroke-width="0.7"/>
+
+  <text x="474" y="266" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#1C1C1A">seccomp + non-root UID</text>
+  <text x="474" y="281" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#4A4944">All caps dropped, no_new_privs</text>
+  <line x1="474" y1="292" x2="674" y2="292" stroke="#C6C5BF" stroke-width="0.7"/>
+
+  <text x="474" y="310" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#1C1C1A">cgroups v2 + no net egress</text>
+  <text x="474" y="325" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#4A4944">Strict RAM, CPU, and PID ceiling</text>
+
+  <!-- Sub-box 2: Threat Mitigation Matrix -->
+  <rect x="698" y="134" width="224" height="208" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <rect x="698" y="134" width="224" height="24" fill="#DEDDD6"/>
+  <text x="710" y="150" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">THREAT MITIGATION</text>
+
+  <text x="710" y="178" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">Persistent Malware</text>
+  <text x="710" y="193" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#4A4944">-&gt; Discarded on Step 5 reset</text>
+  <line x1="710" y1="204" x2="910" y2="204" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <text x="710" y="222" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">Cross-Tenant Leakage</text>
+  <text x="710" y="237" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#4A4944">-&gt; Zero shared scratch state</text>
+  <line x1="710" y1="248" x2="910" y2="248" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <text x="710" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">Path / Symlink Escape</text>
+  <text x="710" y="281" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#4A4944">-&gt; Blocked by O_NOFOLLOW/openat2</text>
+  <line x1="710" y1="292" x2="910" y2="292" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <text x="710" y="310" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">Storage Server RCE</text>
+  <text x="710" y="325" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#4A4944">-&gt; Static bucket never parses</text>
+
+  <!-- Bottom Summary Strip -->
+  <rect x="24" y="368" width="912" height="70" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="24" y="368" width="5" height="70" fill="#1C1C1A"/>
+  <text x="42" y="388" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">DEFENSE-IN-DEPTH INVARIANT</text>
+  <text x="42" y="408" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#1C1C1A">1. Storage never executes bytes.   2. Worker holds no long-lived credentials.   3. Compromised worker dies at Step 5 reset.</text>
+  <text x="42" y="426" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Pre-signed URLs scope each worker to one input key and one versioned output key for a single task.</text>
+
+  <!-- Footer -->
+  <line x1="24" y1="450" x2="936" y2="450" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="24" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">SECURITY BOUNDARY · STATIC OBJECT STORAGE · DISPOSABLE CONTAINER WORKER · SYMLINK &amp; TRAVERSAL DEFENSE</text>
+  <text x="936" y="466" text-anchor="end" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">FIG. 02</text>
+</svg>

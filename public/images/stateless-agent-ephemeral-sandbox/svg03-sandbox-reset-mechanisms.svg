@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+  <!-- Paper Background -->
+  <rect width="960" height="480" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="24" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8" fill="#1C1C1A">STEP 5 SANDBOX RESET MECHANISMS COMPARED</text>
+  <text x="24" y="50" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.4" fill="#8F8E88">RESET LATENCY, FILESYSTEM ISOLATION SCOPE, AND CLEANUP OPERATIONS FOR EPHEMERAL AGENT WORKERS</text>
+  <line x1="24" y1="62" x2="936" y2="62" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Table Column Header Bar -->
+  <rect x="24" y="76" width="912" height="26" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="38" y="93" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#4A4944">RESET MECHANISM</text>
+  <text x="292" y="93" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#4A4944">RESET LATENCY</text>
+  <text x="478" y="93" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#4A4944">ISOLATION &amp; STATE LAYER</text>
+  <text x="710" y="93" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#4A4944">CLEANUP OPERATION</text>
+
+  <!-- Vertical Column Hairlines -->
+  <line x1="278" y1="76" x2="278" y2="366" stroke="#DEDDD6" stroke-width="0.8"/>
+  <line x1="464" y1="76" x2="464" y2="366" stroke="#DEDDD6" stroke-width="0.8"/>
+  <line x1="696" y1="76" x2="696" y2="366" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- MECHANISM 1: tmpfs Scratch Mount -->
+  <rect x="24" y="112" width="912" height="78" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <rect x="38" y="122" width="96" height="18" fill="#4A4944"/>
+  <text x="86" y="134.5" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.5" fill="#F0EFEB">FASTEST · RAM</text>
+  <text x="38" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800" fill="#1C1C1A">tmpfs Scratch Mount</text>
+  <text x="38" y="176" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">In-memory /work scratch dir</text>
+
+  <!-- Latency Col -->
+  <text x="292" y="143" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="800" fill="#1C1C1A">&lt; 1 ms</text>
+  <rect x="292" y="155" width="144" height="7" rx="3.5" fill="#DEDDD6"/>
+  <rect x="292" y="155" width="10" height="7" rx="3.5" fill="#1C1C1A"/>
+  <text x="292" y="176" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Zero disk I/O on teardown</text>
+
+  <!-- Isolation Col -->
+  <text x="478" y="143" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">RAM-backed scratch volume</text>
+  <text x="478" y="161" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Read-only container rootfs;</text>
+  <text x="478" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">writes confined to /work</text>
+
+  <!-- Cleanup Col -->
+  <text x="710" y="143" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">umount /work</text>
+  <text x="710" y="161" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Auto-wiped on unmount</text>
+  <text x="710" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">or fresh tmpfs mount</text>
+
+  <!-- MECHANISM 2: OverlayFS Upperdir Discard (RECOMMENDED DEFAULT) -->
+  <rect x="24" y="200" width="912" height="78" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.5"/>
+  <rect x="24" y="200" width="5" height="78" fill="#1C1C1A"/>
+  <rect x="38" y="210" width="122" height="18" fill="#1C1C1A"/>
+  <text x="99" y="222.5" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.5" fill="#F0EFEB">RECOMMENDED · COW</text>
+  <text x="38" y="246" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800" fill="#1C1C1A">OverlayFS Upperdir</text>
+  <text x="38" y="264" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">Shared immutable lowerdir</text>
+
+  <!-- Latency Col -->
+  <text x="292" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="800" fill="#1C1C1A">~1–5 ms</text>
+  <rect x="292" y="243" width="144" height="7" rx="3.5" fill="#DEDDD6"/>
+  <rect x="292" y="243" width="24" height="7" rx="3.5" fill="#1C1C1A"/>
+  <text x="292" y="264" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#4A4944">Unlinks delta layer only</text>
+
+  <!-- Isolation Col -->
+  <text x="478" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Full rootfs CoW delta</text>
+  <text x="478" y="249" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#4A4944">Base image read-only;</text>
+  <text x="478" y="265" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#4A4944">all writes land in upperdir</text>
+
+  <!-- Cleanup Col -->
+  <text x="710" y="231" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">rm -rf upperdir workdir</text>
+  <text x="710" y="249" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#4A4944">Remount overlay with</text>
+  <text x="710" y="265" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#4A4944">empty upperdir for task N+1</text>
+
+  <!-- MECHANISM 3: Container / Snapshot Recreate -->
+  <rect x="24" y="288" width="912" height="78" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="38" y="298" width="106" height="18" fill="#8F8E88"/>
+  <text x="91" y="310.5" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.5" fill="#F0EFEB">HEAVIEST · FULL</text>
+  <text x="38" y="334" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800" fill="#1C1C1A">Container / Snapshot</text>
+  <text x="38" y="352" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">docker rm / Btrfs-ZFS rollback</text>
+
+  <!-- Latency Col -->
+  <text x="292" y="319" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="800" fill="#4A4944">~50–150 ms</text>
+  <rect x="292" y="331" width="144" height="7" rx="3.5" fill="#DEDDD6"/>
+  <rect x="292" y="331" width="136" height="7" rx="3.5" fill="#6A6963"/>
+  <text x="292" y="352" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Full runtime + ns cold start</text>
+
+  <!-- Isolation Col -->
+  <text x="478" y="319" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#4A4944">Rootfs + PID + net ns</text>
+  <text x="478" y="337" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Complete process, IPC, and</text>
+  <text x="478" y="353" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">filesystem state teardown</text>
+
+  <!-- Cleanup Col -->
+  <text x="710" y="319" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#4A4944">docker rm -f / zfs rollback</text>
+  <text x="710" y="337" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Destroys container or reverts</text>
+  <text x="710" y="353" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">dataset to @clean snapshot</text>
+
+  <!-- Bottom Selection Rule Strip -->
+  <rect x="24" y="380" width="912" height="58" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="24" y="380" width="5" height="58" fill="#4A4944"/>
+  <text x="42" y="399" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">SELECTION RULE</text>
+  <text x="42" y="418" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">tmpfs (&lt;1 ms): bounded text/JSON edits   ·   OverlayFS (~1–5 ms): general toolchains   ·   Recreate (~50–150 ms): untrusted native binaries</text>
+
+  <!-- Footer -->
+  <line x1="24" y1="450" x2="936" y2="450" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="24" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">BENCHMARK · STEP 5 SANDBOX RESET MECHANISMS · LATENCY VS ISOLATION TRADE-OFF</text>
+  <text x="936" y="466" text-anchor="end" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">FIG. 03</text>
+</svg>

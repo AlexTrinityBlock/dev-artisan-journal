@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+  <defs>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 8 5 L 1 9 z" fill="#8F8E88"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 8 5 L 1 9 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+
+  <!-- Paper Background -->
+  <rect width="960" height="480" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="24" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8" fill="#1C1C1A">THE NO-NEW-PRIVILEGES TRAP VS. IN-PROCESS SUPERVISOR DROP</text>
+  <text x="24" y="50" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.4" fill="#8F8E88">WHY SETUID WRAPPERS BREAK SANDBOXING AND HOW IN-PROCESS CREDENTIAL DROPS SEAL THE BOUNDARY</text>
+  <line x1="24" y1="62" x2="936" y2="62" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- LEFT PANEL: TRAP -->
+  <rect x="24" y="76" width="442" height="364" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <rect x="24" y="76" width="442" height="32" fill="#E6E5DF"/>
+  <line x1="24" y1="108" x2="466" y2="108" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="245" y="96" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#4A4944">TRAP: SETUID WRAPPER (SU / SUDO)</text>
+
+  <!-- Left Step 1 -->
+  <rect x="48" y="124" width="394" height="48" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <text x="245" y="144" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Container removes <tspan font-family="JetBrains Mono, Menlo, Consolas, monospace">no-new-privileges</tspan></text>
+  <text x="245" y="161" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Required so su / sudo binaries can elevate &amp; switch UIDs</text>
+  <line x1="245" y1="172" x2="245" y2="188" stroke="#8F8E88" stroke-width="1.2" marker-end="url(#arrow-muted)"/>
+
+  <!-- Left Step 2 -->
+  <rect x="48" y="191" width="394" height="48" fill="#E6E5DF" stroke="#8F8E88" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="245" y="211" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#4A4944">Wrapper spawns Agent as UID 10001</text>
+  <text x="245" y="228" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Process still runs with PR_SET_NO_NEW_PRIVS = 0</text>
+  <line x1="245" y1="239" x2="245" y2="255" stroke="#8F8E88" stroke-width="1.2" marker-end="url(#arrow-muted)"/>
+
+  <!-- Left Step 3 -->
+  <rect x="48" y="258" width="394" height="48" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="245" y="278" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Compromised Agent finds leftover <tspan font-family="JetBrains Mono, Menlo, Consolas, monospace">setuid</tspan> binary</text>
+  <text x="245" y="295" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Any SUID-root binary or file capability in image is exposed</text>
+  <line x1="245" y1="306" x2="245" y2="322" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+
+  <!-- Left Step 4 -->
+  <rect x="48" y="325" width="394" height="50" fill="#1C1C1A"/>
+  <text x="245" y="346" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="800" fill="#F0EFEB">×  PRIVILEGE ESCALATION TO UID 0</text>
+  <text x="245" y="364" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#C6C5BF">Agent breaks out to root and reads all tenants</text>
+
+  <!-- Left Bottom Note -->
+  <text x="48" y="399" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#6A6963">WHY IT FAILS:</text>
+  <text x="48" y="415" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="400" fill="#6A6963">Allowing setuid for UID switching leaves the escalation gate</text>
+  <text x="48" y="429" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="400" fill="#6A6963">open for every child process spawned inside the container.</text>
+
+  <!-- Center Divider -->
+  <line x1="480" y1="76" x2="480" y2="440" stroke="#DEDDD6" stroke-width="0.9" stroke-dasharray="4 4"/>
+
+  <!-- RIGHT PANEL: SAFE -->
+  <rect x="494" y="76" width="442" height="364" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="494" y="76" width="442" height="32" fill="#1C1C1A"/>
+  <text x="715" y="96" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#F0EFEB">SAFE: IN-PROCESS SUPERVISOR DROP + RE-ARM</text>
+
+  <!-- Right Step 1 -->
+  <rect x="518" y="124" width="394" height="48" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="715" y="144" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Root Supervisor (<tspan font-family="JetBrains Mono, Menlo, Consolas, monospace">CAP_SETUID / CAP_SETGID</tspan>)</text>
+  <text x="715" y="161" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Calls setgid() &amp; setuid() in-process after fork() — no su/sudo</text>
+  <line x1="715" y1="172" x2="715" y2="188" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+
+  <!-- Right Step 2 -->
+  <rect x="518" y="191" width="394" height="48" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="715" y="211" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Set <tspan font-family="JetBrains Mono, Menlo, Consolas, monospace">PR_SET_NO_NEW_PRIVS = 1</tspan></text>
+  <text x="715" y="228" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Irreversible kernel bit: setuid &amp; file caps permanently ignored</text>
+  <line x1="715" y1="239" x2="715" y2="255" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+
+  <!-- Right Step 3 -->
+  <rect x="518" y="258" width="394" height="48" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="715" y="278" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Install <tspan font-family="JetBrains Mono, Menlo, Consolas, monospace">Landlock</tspan> + <tspan font-family="JetBrains Mono, Menlo, Consolas, monospace">seccomp-bpf</tspan></text>
+  <text x="715" y="295" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Unprivileged LSM path allowlist + syscall filter locked in</text>
+  <line x1="715" y1="306" x2="715" y2="322" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+
+  <!-- Right Step 4 -->
+  <rect x="518" y="325" width="394" height="50" fill="#E6E5DF" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="715" y="346" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="800" fill="#1C1C1A">✓  execve() Agent as Unprivileged UID</text>
+  <text x="715" y="364" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#4A4944">Zero privilege escalation path · cross-tenant access blocked</text>
+
+  <!-- Right Bottom Note -->
+  <text x="518" y="399" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="#1C1C1A">WHY IT HOLDS:</text>
+  <text x="518" y="415" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="400" fill="#4A4944">Image needs zero SUID wrappers. Even under agent RCE,</text>
+  <text x="518" y="429" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="400" fill="#4A4944">kernel enforces NO_NEW_PRIVS, Landlock, and seccomp.</text>
+
+  <!-- Footer -->
+  <text x="24" y="464" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">SECURITY INVARIANT · PRCTL(PR_SET_NO_NEW_PRIVS) · CAPABILITIES(7) · LANDLOCK(7)</text>
+</svg>

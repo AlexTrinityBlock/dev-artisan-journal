@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+  <!-- Paper Background -->
+  <rect width="960" height="480" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="24" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8" fill="#1C1C1A">SINGLE-HOST ISOLATION SPECTRUM FOR LOW-RAM CONTAINERS</text>
+  <text x="24" y="50" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.4" fill="#8F8E88">COMPARING RAM FOOTPRINT, PRIVILEGE / KERNEL REQUIREMENTS, AND FILESYSTEM / PROCESS ISOLATION</text>
+  <line x1="24" y1="62" x2="936" y2="62" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Table Column Header Bar -->
+  <rect x="24" y="74" width="912" height="26" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="38" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#4A4944">ISOLATION TIER &amp; MECHANISM</text>
+  <text x="330" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#4A4944">EXTRA RAM / AGENT</text>
+  <text x="500" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#4A4944">PRIVILEGE / KERNEL NEEDS</text>
+  <text x="718" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#4A4944">FS &amp; PROCESS ISOLATION</text>
+
+  <!-- Vertical Column Hairlines -->
+  <line x1="316" y1="74" x2="316" y2="440" stroke="#DEDDD6" stroke-width="0.8"/>
+  <line x1="486" y1="74" x2="486" y2="440" stroke="#DEDDD6" stroke-width="0.8"/>
+  <line x1="704" y1="74" x2="704" y2="440" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- TIER 1 (TARGET / RECOMMENDED) -->
+  <rect x="24" y="108" width="912" height="74" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
+  <rect x="24" y="108" width="5" height="74" fill="#1C1C1A"/>
+  <rect x="38" y="118" width="112" height="18" fill="#1C1C1A"/>
+  <text x="94" y="130" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">TIER 1 · TARGET</text>
+  <text x="38" y="153" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">Per-UID + Landlock</text>
+  <text x="38" y="170" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#4A4944">+ seccomp + cgroups v2</text>
+
+  <text x="330" y="141" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="800" fill="#1C1C1A">~0 MB extra</text>
+  <text x="330" y="159" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Shared kernel &amp; page cache</text>
+
+  <text x="500" y="141" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1C1C1A">Unprivileged / CAP_SETUID</text>
+  <text x="500" y="159" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Linux 5.13+ (Landlock ABI)</text>
+
+  <text x="718" y="141" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">FS allowlist + RAM/PID cap</text>
+  <text x="718" y="159" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Syscall filter + DAC 0700</text>
+
+  <!-- TIER 2 -->
+  <rect x="24" y="194" width="912" height="74" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <rect x="38" y="204" width="60" height="18" fill="#4A4944"/>
+  <text x="68" y="216" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">TIER 2</text>
+  <text x="38" y="239" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">bubblewrap / nsjail</text>
+  <text x="38" y="256" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">User + Mount + PID namespaces</text>
+
+  <text x="330" y="227" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="800" fill="#1C1C1A">~1–5 MB / agent</text>
+  <text x="330" y="245" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Per-sandbox ns structures</text>
+
+  <text x="500" y="227" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1C1C1A">CLONE_NEWUSER</text>
+  <text x="500" y="245" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Custom seccomp / AppArmor</text>
+
+  <text x="718" y="227" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Full mount + PID + net ns</text>
+  <text x="718" y="245" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Often blocked inside containers</text>
+
+  <!-- TIER 3 -->
+  <rect x="24" y="280" width="912" height="74" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="4 3"/>
+  <rect x="38" y="290" width="60" height="18" fill="#8F8E88"/>
+  <text x="68" y="302" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">TIER 3</text>
+  <text x="38" y="325" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#4A4944">chroot / mount --bind</text>
+  <text x="38" y="342" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#8F8E88">Legacy path-prefix jail</text>
+
+  <text x="330" y="313" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700" fill="#4A4944">~0 MB extra</text>
+  <text x="330" y="331" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#8F8E88">Minimal kernel overhead</text>
+
+  <text x="500" y="313" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#4A4944">CAP_SYS_CHROOT</text>
+  <text x="500" y="331" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#8F8E88">/ CAP_SYS_ADMIN</text>
+
+  <text x="718" y="313" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#4A4944">Weak boundary (escape risk)</text>
+  <text x="718" y="331" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#8F8E88">No PID / net / syscall isolation</text>
+
+  <!-- TIER 4 -->
+  <rect x="24" y="366" width="912" height="74" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="38" y="376" width="60" height="18" fill="#C6C5BF"/>
+  <text x="68" y="388" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#4A4944">TIER 4</text>
+  <text x="38" y="411" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#4A4944">Firecracker / gVisor / Kata</text>
+  <text x="38" y="428" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#8F8E88">MicroVM / user-space kernel</text>
+
+  <text x="330" y="399" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="800" fill="#4A4944">~20–120+ MB / box</text>
+  <text x="330" y="417" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#8F8E88">Guest kernel + VMM overhead</text>
+
+  <text x="500" y="399" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#4A4944">KVM (/dev/kvm) or</text>
+  <text x="500" y="417" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#8F8E88">Dedicated OCI runtime</text>
+
+  <text x="718" y="399" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#4A4944">Strongest VM boundary</text>
+  <text x="718" y="417" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#8F8E88">Too heavy for 1 low-RAM container</text>
+
+  <!-- Footer -->
+  <text x="24" y="464" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">COMPARATIVE ARCHITECTURE · LINUX KERNEL PRIMITIVES (LANDLOCK, SECCOMP-BPF, CGROUPS V2)</text>
+</svg>

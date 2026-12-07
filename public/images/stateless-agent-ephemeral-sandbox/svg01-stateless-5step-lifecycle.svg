@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <!-- Paper Background -->
+  <rect width="960" height="480" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="24" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8" fill="#1C1C1A">STATELESS EPHEMERAL AGENT SANDBOX: 5-STEP LIFECYCLE</text>
+  <text x="24" y="50" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.4" fill="#8F8E88">ZERO-STATE WORKER LOOP · PRE-SIGNED OBJECT STORAGE I/O · ISOLATED EXECUTION · ATOMIC RESET</text>
+  <line x1="24" y1="62" x2="936" y2="62" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- STEP 1: DISPATCH -->
+  <rect x="24" y="84" width="168" height="176" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+  <rect x="36" y="96" width="94" height="18" fill="#4A4944"/>
+  <text x="83" y="108.5" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">01 · DISPATCH</text>
+  <text x="36" y="135" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="800" fill="#1C1C1A">AI Agent</text>
+  <text x="36" y="151" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Stateless instruction</text>
+  <line x1="36" y1="163" x2="180" y2="163" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="36" y="182" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#1C1C1A">task_id: "t-9f2a"</text>
+  <text x="36" y="200" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#4A4944">input_key: "in/a.pdf"</text>
+  <text x="36" y="218" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#4A4944">cmd: "edit.py --fix"</text>
+  <text x="36" y="242" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#8F8E88">No local state held</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="192" y1="172" x2="207" y2="172" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+  <!-- STEP 2: FETCH -->
+  <rect x="210" y="84" width="168" height="176" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+  <rect x="222" y="96" width="84" height="18" fill="#4A4944"/>
+  <text x="264" y="108.5" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">02 · FETCH</text>
+  <text x="222" y="135" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="800" fill="#1C1C1A">Object Download</text>
+  <text x="222" y="151" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Pre-signed GET</text>
+  <line x1="222" y1="163" x2="366" y2="163" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="222" y="182" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">Static Object Storage</text>
+  <text x="222" y="200" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#4A4944">-&gt; /work/in/a.pdf</text>
+  <text x="222" y="218" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Short-lived TLS URL</text>
+  <text x="222" y="242" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#8F8E88">MIME &amp; size checked</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="378" y1="172" x2="393" y2="172" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+  <!-- STEP 3: EXECUTE (HIGHLIGHTED CORE) -->
+  <rect x="396" y="84" width="168" height="176" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.5"/>
+  <rect x="396" y="84" width="5" height="176" fill="#1C1C1A"/>
+  <rect x="410" y="96" width="96" height="18" fill="#1C1C1A"/>
+  <text x="458" y="108.5" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">03 · EXECUTE</text>
+  <text x="410" y="135" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="800" fill="#1C1C1A">Container FS</text>
+  <text x="410" y="151" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">Isolated execution</text>
+  <line x1="410" y1="163" x2="552" y2="163" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="410" y="182" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#1C1C1A">OverlayFS / tmpfs</text>
+  <text x="410" y="200" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#4A4944">cgroups v2 RAM &amp; PID</text>
+  <text x="410" y="218" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#4A4944">seccomp + non-root</text>
+  <text x="410" y="242" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#1C1C1A">Zero host / net access</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="564" y1="172" x2="579" y2="172" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+  <!-- STEP 4: UPLOAD -->
+  <rect x="582" y="84" width="168" height="176" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+  <rect x="594" y="96" width="90" height="18" fill="#4A4944"/>
+  <text x="639" y="108.5" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">04 · UPLOAD</text>
+  <text x="594" y="135" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="800" fill="#1C1C1A">Object Upload</text>
+  <text x="594" y="151" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Versioned PUT</text>
+  <line x1="594" y1="163" x2="738" y2="163" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="594" y="182" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">Validate &amp; hash</text>
+  <text x="594" y="200" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#4A4944">-&gt; out/t-9f2a/res</text>
+  <text x="594" y="218" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#6A6963">Static Object Storage</text>
+  <text x="594" y="242" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#8F8E88">Return key to Agent</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="750" y1="172" x2="765" y2="172" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+  <!-- STEP 5: RESET -->
+  <rect x="768" y="84" width="168" height="176" fill="#E6E5DF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="780" y="96" width="84" height="18" fill="#1C1C1A"/>
+  <text x="822" y="108.5" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">05 · RESET</text>
+  <text x="780" y="135" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="800" fill="#1C1C1A">Sandbox Reset</text>
+  <text x="780" y="151" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">Zero residue</text>
+  <line x1="780" y1="163" x2="924" y2="163" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="780" y="182" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#1C1C1A">rm -rf upperdir/</text>
+  <text x="780" y="200" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#4A4944">umount tmpfs</text>
+  <text x="780" y="218" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#4A4944">Clean lowerdir intact</text>
+  <text x="780" y="242" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#1C1C1A">Ready for task N+1</text>
+
+  <!-- Return Loop Rail (Step 5 -> Step 1) -->
+  <path d="M 852 260 L 852 288 L 108 288 L 108 263" fill="none" stroke="#6A6963" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+  <rect x="330" y="278" width="300" height="20" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="480" y="291.5" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#4A4944">CLEAN WORKER LOOP · ZERO CROSS-TASK STATE</text>
+
+  <!-- Three-Plane Separation Strip -->
+  <rect x="24" y="314" width="292" height="122" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="24" y="314" width="292" height="26" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="38" y="331" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.7" fill="#4A4944">CONTROL PLANE · AI AGENT</text>
+  <text x="38" y="362" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Dispatches stateless task specs</text>
+  <text x="38" y="382" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Sends task_id, input_key, and command.</text>
+  <text x="38" y="399" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Never mounts host paths or raw buckets.</text>
+  <text x="38" y="421" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">STEPS: 01 (ISSUE) -&gt; 04 (RECEIVE KEY)</text>
+
+  <rect x="334" y="314" width="292" height="122" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="334" y="314" width="292" height="26" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="348" y="331" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.7" fill="#4A4944">DATA PLANE · STATIC OBJECT STORAGE</text>
+  <text x="348" y="362" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Immutable input &amp; output store</text>
+  <text x="348" y="382" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Serves pre-signed GET/PUT over TLS only.</text>
+  <text x="348" y="399" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Never executes or parses uploaded files.</text>
+  <text x="348" y="421" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">STEPS: 02 (GET INPUT) · 04 (PUT OUTPUT)</text>
+
+  <rect x="644" y="314" width="292" height="122" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="644" y="314" width="292" height="26" fill="#1C1C1A"/>
+  <text x="658" y="331" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.7" fill="#F0EFEB">EXECUTION PLANE · EPHEMERAL WORKER</text>
+  <text x="658" y="362" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Single-task container sandbox</text>
+  <text x="658" y="382" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Runs command in OverlayFS / tmpfs scratch.</text>
+  <text x="658" y="399" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="500" fill="#6A6963">Discards all FS mutations after upload.</text>
+  <text x="658" y="421" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">STEPS: 02 -&gt; 03 (RUN) -&gt; 04 -&gt; 05 (WIPE)</text>
+
+  <!-- Footer -->
+  <line x1="24" y1="450" x2="936" y2="450" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="24" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">ARCHITECTURE · STATELESS EPHEMERAL SANDBOX LIFECYCLE · 5-STEP ZERO-RESIDUE LOOP</text>
+  <text x="936" y="466" text-anchor="end" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">FIG. 01</text>
+</svg>
