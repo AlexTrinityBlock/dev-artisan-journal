@@ -72,54 +72,99 @@ Valkey Streams give you an append-only, ordered log with built-in range queries 
 ### 1. `XADD` — Append Events and Cap Memory
 
 ```text
-XADD tsti:run:run_9f2a MAXLEN ~ 2000 * seq 42 event token data '{"text":"Valkey"}'
+XADD key [NOMKSTREAM] [<MAXLEN | MINID> [= | ~] threshold [LIMIT count]] <* | id> field value [field value ...]
 ```
 
-- **`tsti:run:run_9f2a`**: A dedicated stream key per agent run keeps keys isolated, makes cleanup trivial, and avoids cross-run head-of-line scanning.
-- **`MAXLEN ~ 2000`**: Caps the stream at approximately 2,000 entries. The `~` (approximate trimming) lets Valkey trim whole radix-tree macro-nodes in $O(1)$ amortized time instead of walking individual entries, preventing a runaway tool loop from exhausting Valkey memory.
-- **`*`**: Instructs Valkey to auto-generate a monotonically increasing `<millisecondsTime>-<sequenceNumber>` entry ID.
-- **`seq 42 event token data '...'`**: Field-value pairs storing your application-level `seq`, the SSE event name, and the serialized JSON payload.
+In our worker, every token, tool call, or status event is appended to the run's dedicated stream:
 
-### 2. `XRANGE` — Replay Missed Events Deterministically
+```text
+XADD tsti:run:01JEX9K2M8 MAXLEN ~ 2000 * seq 42 event token data '{"text":"Valkey"}'
+```
+
+- **`tsti:run:01JEX9K2M8`**: A dedicated stream key per agent run keeps keys isolated, makes cleanup trivial, and avoids cross-run head-of-line scanning.
+- **`NOMKSTREAM`**: Optional flag that instructs Valkey **not** to create the stream if `key` does not already exist (returning `nil`). Useful when a secondary writer should only append to an active stream and never resurrect an expired one.
+- **`MAXLEN =` vs. `MAXLEN ~` (plus `MINID` and `LIMIT`)**:
+  - `MAXLEN = 2000` enforces an **exact** cap by walking and trimming individual entries down to 2,000.
+  - `MAXLEN ~ 2000` uses **approximate trimming**: Valkey stores stream entries inside Radix Tree macro-nodes (listpacks) and only drops whole macro-nodes once the stream exceeds the threshold, running in $O(1)$ amortized time instead of scanning entry-by-entry.
+  - `MINID [= | ~] threshold` trims by **ID age** instead of entry count (evicting entries older than a specific `<ms>-<seq>` ID, e.g., to enforce a time window).
+  - `LIMIT count` (valid only with `~`) caps the maximum number of entries evicted in a single `XADD` call so trimming a huge backlog never stalls Valkey's single-threaded event loop.
+- **`*` vs. `<ms>-*` vs. explicit `id`**:
+  - `*` tells Valkey to auto-generate a monotonically increasing 64-bit pair ID `<millisecondsTime>-<sequenceNumber>` (e.g., `1733750000123-0`). If multiple events arrive within the same millisecond, Valkey increments `<sequenceNumber>` (`-1`, `-2`, ...).
+  - `<ms>-*` lets you supply the millisecond timestamp while Valkey auto-generates the sequence number.
+  - An explicit `<ms>-<seq>` ID is also accepted, provided it is strictly greater than the stream's current last ID.
+- **`field value [field value ...]`**: Ordered field-value pairs stored in the entry. Storing `seq 42 event token data '...'` preserves your application-level `seq`, SSE event name, and serialized JSON payload in one atomic append.
+
+### 2. `XRANGE` (and `XREVRANGE`) — Replay Missed Events Deterministically
+
+```text
+XRANGE key start end [COUNT count]
+XREVRANGE key end start [COUNT count]
+```
 
 When a browser reconnects with `?after_seq=41`, the API pod first catches up on everything already buffered in Valkey:
 
 ```text
-XRANGE tsti:run:run_9f2a - +
+XRANGE tsti:run:01JEX9K2M8 - +
 ```
 
-Or, when resuming from a known Valkey stream ID (`Last-Event-ID`, e.g., `1733752800123-0`), use an **exclusive lower bound** with `(` so you do not re-send the last acknowledged entry:
+Or, when resuming from a known Valkey stream ID (`Last-Event-ID`, e.g., `1733750000000-0`), use an **exclusive lower bound** with `(` so you do not re-send the cursor boundary:
 
 ```text
-XRANGE tsti:run:run_9f2a (1733752800123-0 +
+XRANGE tsti:run:01JEX9K2M8 (1733750000000-0 + COUNT 500
 ```
 
-- **`-` and `+`**: Special range tokens representing the minimum possible ID and maximum possible ID in the stream.
-- **`(id`**: Exclusive range syntax (`(` prefix) introduced for clean cursor pagination without off-by-one duplicates. If you filter by `after_seq=N` in application code as well, both stream-ID and `seq` cursors stay idempotent.
+- **`-` and `+` (Boundary Tokens)**:
+  - **`-`** represents the **minimum possible ID** (`0-0`, the very start of the stream).
+  - **`+`** represents the **maximum possible ID** (`18446744073709551615-18446744073709551615`, the current end of the stream).
+  - Together, `XRANGE tsti:run:01JEX9K2M8 - +` reads the entire stream from start to end in chronological order (`XREVRANGE` reverses the arguments `end start` to scan newest-to-oldest, e.g., `XREVRANGE key + - COUNT 1` to peek at the latest entry).
+- **Inclusive `[start, end]` vs. Exclusive `(` Intervals**: By default, both `start` and `end` are **inclusive closed intervals**. Prefixing either bound with **`(`** turns it into an **exclusive open interval**—for example, `(1733750000000-0` skips the already-delivered boundary entry and starts at the next entry, preventing off-by-one duplicates during cursor pagination.
+- **Millisecond-Only Auto-Completion**: If you omit `-<seq>` and pass only a millisecond timestamp (e.g., `1733750000000`), Valkey automatically expands `start` to `<ms>-0` and `end` to `<ms>-18446744073709551615`.
+- **`COUNT count`**: Caps the number of entries returned per call for safe pagination, preventing a single `XRANGE` from allocating a massive response buffer on large streams.
 
-### 3. `XREAD` / `XREAD BLOCK` — Zero-Polling Live Tailing
+### 3. `XREAD` & `XREAD BLOCK` — Zero-Polling Live Tailing
+
+```text
+XREAD [COUNT count] [BLOCK milliseconds] STREAMS key [key ...] ID [ID ...]
+```
 
 Once `XRANGE` drains all historical entries up to the latest ID (say `1733752800450-0`), the SSE handler switches to live tailing:
 
 ```text
-XREAD BLOCK 15000 STREAMS tsti:run:run_9f2a 1733752800450-0
+XREAD COUNT 100 BLOCK 15000 STREAMS tsti:run:01JEX9K2M8 1733752800450-0
 ```
 
-- **`BLOCK 15000`**: Blocks the connection in Valkey for up to **15,000 ms (15 seconds)** waiting for a new entry. When a token arrives, Valkey wakes up immediately with sub-millisecond latency. If 15 seconds pass with no new events (for instance, during a slow LLM tool call), `XREAD` returns `nil`, giving your API pod the exact cadence to emit an SSE heartbeat comment:
-  ```text
-  : ping\n\n
-  ```
-- **`STREAMS tsti:run:run_9f2a <last_id>`**: Always pass the last delivered Valkey entry ID—**not** `$`—between loop iterations, so an event written in the microsecond between `XRANGE` and `XREAD` is never skipped.
+- **`BLOCK milliseconds`**:
+  - `BLOCK 15000` parks the connection inside Valkey for up to **15,000 ms (15 seconds)** waiting for a new entry. The instant a token arrives, Valkey wakes the blocked client with sub-millisecond latency. If 15 seconds pass with no new events (for example, during a slow LLM tool call), `XREAD` returns `nil`, giving your API pod the exact cadence to emit an SSE heartbeat comment:
+    ```text
+    : ping\n\n
+    ```
+  - **Never use `BLOCK 0` here:** `BLOCK 0` blocks indefinitely until a new entry arrives, which prevents your SSE loop from waking up to send `: ping` heartbeats—causing proxies, load balancers, and the frontend 45-second watchdog to treat an idle tool call as a dead connection.
+- **`COUNT count`**: Limits how many entries are returned per wake-up so a burst of buffered tokens is flushed in bounded batches.
+- **`STREAMS` Keyword Placement**: `STREAMS` must appear **after** all `COUNT` / `BLOCK` options and **immediately before** the list of stream keys, followed by the matching list of IDs in the exact same positional order (`STREAMS k1 k2 id1 id2`).
+- **Strictly-Greater-Than (`>`) Semantics & the Three ID Forms**: `XREAD` always returns entries with IDs **strictly greater than** the ID you pass:
+  - **Explicit Stream ID** (e.g., `1733752800450-0`): Used right after `XRANGE` (and on every subsequent loop iteration) to resume from the last delivered entry without gaps or duplicates.
+  - **`0-0`**: Reads from the very beginning of the stream (all entries with ID `> 0-0`).
+  - **`$`**: Means "only entries added **after** this `XREAD` call starts blocking." Only ever use `$` on the **first** call if you intentionally want to skip history—**never** pass `$` inside a `while` loop, or any event written during the microseconds between `XREAD` returning and the next `XREAD` starting will be silently lost.
 
 ### 4. `EXPIRE` — Auto-Evict Disposable Buffers
 
-As soon as the executing worker writes the terminal `run_end` event and commits the Round to the database, it sets a TTL on the stream:
-
 ```text
-EXPIRE tsti:run:run_9f2a 600
+EXPIRE key seconds [NX | [XX] [GT | LT]]
 ```
 
-- **`600` seconds (10 minutes)**: Gives disconnected mobile or flaky-Wi-Fi clients plenty of time to reconnect and replay the tail of the stream, while guaranteeing Valkey reclaims memory automatically without cron jobs or manual `DEL` sweeps.
+As soon as the executing worker writes the terminal `done` (`run_end`) event and commits the Round to the database, it arms a TTL on the stream:
+
+```text
+EXPIRE tsti:run:01JEX9K2M8 600 NX
+```
+
+- **`NX | XX | GT | LT` Modifiers**:
+  - **`NX`**: Set the expiry **only if the key has no existing expiry** (prevents accidentally overwriting an already-armed TTL).
+  - **`XX`**: Set the expiry **only if the key already has an expiry**.
+  - **`GT`**: Set the expiry **only if the new TTL is greater than** the current TTL.
+  - **`LT`**: Set the expiry **only if the new TTL is less than** the current TTL.
+- **`XADD` Does Not Reset TTLs**: Appending new entries with `XADD` never refreshes or clears an existing `EXPIRE` timer on the key. If you set a TTL at stream creation, a 20+ minute agent turn (multi-step reasoning, deep research, or chained tool calls) would have its stream deleted mid-flight.
+- **Why `EXPIRE tsti:run:{id} 600 NX` Goes *After* `done`**: Leaving the stream without a TTL during execution guarantees long-running turns never expire prematurely. Arming `EXPIRE tsti:run:{id} 600 NX` only after `done` is written gives flaky-Wi-Fi and mobile clients 10 full minutes to reconnect and replay the tail, after which Valkey reclaims the memory automatically with zero cron jobs or `DEL` sweeps.
 
 > **Example Scenario — Tracing `tsti:run:8842` (`seq=1..45`):** The worker appends events `seq=1..45` to `tsti:run:8842` using `XADD`. The user's connection drops right after receiving `seq=30` while the worker keeps writing `seq=31..42`. When the client reconnects with `?after_seq=30`, the API pod runs `XRANGE` to flush `seq=31..42` immediately, then enters `XREAD BLOCK 15000` to stream live events `seq=43..45` before `EXPIRE tsti:run:8842 600` arms cleanup.
 

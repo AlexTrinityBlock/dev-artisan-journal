@@ -66,11 +66,17 @@ cardImageAlt: "防止 AI Agent Chat 中断与无缝重连架构封面，结合 V
 
 ## Valkey Stream 核心命令实战：`tsti:run:{run_id}`
 
-相比传统 Pub/Sub（发后即忘、断线期间消息永久丢失），[Valkey Streams](https://valkey.io/topics/streams-intro/) 原生具备持久化时间线、范围回溯（`XRANGE`）和阻塞消费（`XREAD BLOCK`）能力，非常适合承载可断点续传的 SSE 事件流。下面以键名 `tsti:run:{run_id}` 为例拆解四个关键命令：
+相比传统 Pub/Sub（发后即忘、断线期间消息永久丢失），[Valkey Streams](https://valkey.io/topics/streams-intro/) 原生具备持久化时间线、范围回溯（`XRANGE`）和阻塞消费（`XREAD BLOCK`）能力，非常适合承载可断点续传的 SSE 事件流。下面以键名 `tsti:run:{run_id}` 为例，逐一拆解四个关键命令的完整语法与核心符号：
 
 ### 1. `XADD`：写入有序事件并控制容量上限
 
-Executor 每生成一个面向浏览器的 SSE 事件，就分配一个应用层单调递增序号 `seq`（`1, 2, 3, ...`），连同 JSON 载荷一起写入 Stream。使用 `*` 让 Valkey 自动生成时间戳-序列号格式的 Stream ID，同时配合 `MAXLEN ~` 进行近似修剪（例如保留最近约 10,000 条事件），避免极端长会话撑爆内存：
+完整语法：
+
+```text
+XADD key [NOMKSTREAM] [<MAXLEN | MINID> [= | ~] threshold [LIMIT count]] <* | id> field value [field value ...]
+```
+
+Executor 每生成一个面向浏览器的 SSE 事件，就分配一个应用层单调递增序号 `seq`（`1, 2, 3, ...`），连同 JSON 载荷一起写入 Stream：
 
 ```text
 XADD tsti:run:run_9f8a7b MAXLEN ~ 10000 * seq "1" event "message_delta" data "{\"text\":\"你好，\"}"
@@ -78,37 +84,88 @@ XADD tsti:run:run_9f8a7b MAXLEN ~ 10000 * seq "2" event "message_delta" data "{\
 XADD tsti:run:run_9f8a7b MAXLEN ~ 10000 * seq "3" event "tool_call"     data "{\"name\":\"search_docs\"}"
 ```
 
+各参数与特殊符号的含义如下：
+
+- **`<* | id>` 与两段式 Stream ID**：传入 `*` 时，Valkey 自动生成 `<毫秒时间戳>-<序列号>` 两段式 ID（例如 `1733750400000-0`）；同一毫秒内连续写入多条事件时，序列号会自动递增为 `0, 1, 2...`，天然保证全局严格有序。此外也支持 `<ms>-*`（指定毫秒时间戳、由服务端自动补全序列号）或显式指定完整 `<ms>-<seq>`（新 ID 必须严格大于当前 Stream 末尾 ID）。
+- **`NOMKSTREAM`**：仅当 `key` 已存在时才追加写入，不会自动创建新 Stream；适合在迟到事件到达时避免把已过期清理的键重新“复活”。
+- **`MAXLEN =` vs `MAXLEN ~`**：两者都用于限制 Stream 最大长度，防止极端长会话撑爆内存。`=` 表示**精确修剪**，每次写入都会把条数严格裁剪到阈值，可能触发 Radix Tree 宏节点（macro-node）拆分，开销较高；`~` 表示**近似修剪**，Valkey 只会在整个 Radix Tree 宏节点都超出范围时才整块回收，实现 **O(1) 均摊高性能**（代价是实际条数可能短暂略高于 `10000`，通常多出几十条）。
+- **`MINID` 与 `LIMIT count`**：除了按条数 `MAXLEN` 修剪，也可用 `MINID` 按最小 ID 淘汰过旧事件；配合 `~` 使用 `LIMIT count` 时，可限制单次 `XADD` 最多驱逐的条目数，避免一次性清理过多数据引发延迟毛刺。
+- **`field value [field value ...]`**：以成对的字段与值写入条目，并严格保留字段的插入顺序（本架构中固定写入 `seq`、`event`、`data` 三个字段）。
+
 ### 2. `XRANGE`：断线重连时的零遗漏历史追平
 
-当客户端带着 `after_seq=N` 重连时，新接入的任意 API Pod 首先需要把 `seq > N` 的积压事件全部补发给浏览器。由于单次 Run 的前端事件通常在几十到数千条量级，直接用 `XRANGE` 扫描该键并按 `seq > after_seq` 过滤（或者将游标 `lastStreamId` 映射为 `(lastStreamId` 排除边界读取），就能瞬间完成追平：
+完整语法（若需逆序扫描，则使用 `XREVRANGE key end start [COUNT count]`）：
+
+```text
+XRANGE key start end [COUNT count]
+```
+
+当客户端带着 `after_seq=N` 重连时，新接入的任意 API Pod 首先需要把 `seq > N` 的积压事件全部补发给浏览器：
 
 ```text
 XRANGE tsti:run:run_9f8a7b - +
 ```
 
-在服务端内存中跳过所有 `Number(fields.seq) <= afterSeq` 的条目，将其余历史事件按 SSE 格式立即推送给客户端，并记录最后一条推送的 Stream Entry ID（记作 `cursorId`）。
+在服务端内存中跳过所有 `Number(fields.seq) <= afterSeq` 的条目，将其余历史事件按 SSE 格式立即推送给客户端，并记录最后一条推送的 Stream Entry ID（记作 `cursorId`）。这条命令里最关键的两个符号是 **`-`** 和 **`+`**：
 
-### 3. `XREAD BLOCK`：低延迟实时尾随推送
+- **`-` 是什么**：代表 Stream 中**最小可能的 ID**（等价于 `0-0`，即从第一条记录开始）。
+- **`+` 是什么**：代表 Stream 中**最大可能的 ID**（等价于 `18446744073709551615-18446744073709551615`，即 64 位无符号整数上限的毫秒与序列号，也就是读到当前最后一条）。
+- **合起来的含义**：`XRANGE tsti:run:run_9f8a7b - +` 通俗讲就是**“把这条 Stream 从头到尾现有的全部数据一次性读出来”**。
 
-历史积压追平后，如果任务尚未结束（未遇到 `run_end`），API Pod 就地转入 `XREAD BLOCK` 模式，紧跟 `cursorId` 等待新事件到达。关键在于**阻塞时间必须短于或对齐心跳间隔**（例如 `BLOCK 15000`，即 15 秒）：
+进阶用法与边界规则：
+
+- **默认闭区间 vs 开区间前缀 `(`**：`XRANGE` 默认是闭区间 `[start, end]`（包含两端边界本身）。如果已知游标 `lastStreamId`，想从下一条开始续传而不重复读取边界，可以在 ID 前加上开区间前缀 **`(`**，例如 `XRANGE tsti:run:run_9f8a7b (1733750000000-0 +`。
+- **只写毫秒时的自动补全**：如果省略 `-<seq>` 只写毫秒时间戳，Valkey 会为 `start` 自动补全 `-0`，为 `end` 自动补全 `-18446744073709551615`（例如 `XRANGE key 1733750000000 1733750001000` 会覆盖这两毫秒之间的所有事件）。
+- **`COUNT count` 限流分页**：对于超长会话，可搭配 `COUNT 500` 分批拉取，每批用上一批最后一条 ID 拼接 `(` 作为下一轮的 `start`，实现零重复、零遗漏的游标分页。
+
+### 3. `XREAD` 与 `XREAD BLOCK`：低延迟实时尾随推送
+
+完整语法：
+
+```text
+XREAD [COUNT count] [BLOCK milliseconds] STREAMS key [key ...] ID [ID ...]
+```
+
+历史积压追平后，如果任务尚未结束（未遇到 `run_end`），API Pod 就地转入 `XREAD BLOCK` 模式，紧跟 `cursorId` 等待新事件到达：
 
 ```text
 XREAD COUNT 100 BLOCK 15000 STREAMS tsti:run:run_9f8a7b 1733750400000-0
 ```
 
-- 如果 15 秒内有新事件写入，`XREAD` 立即返回，服务端推进 `cursorId` 并推送 SSE `id: <seq>` 与 `data: ...`。
-- 如果 15 秒内没有任何新事件（例如模型正在深度思考或工具正在执行），`XREAD` 超时返回空值（`nil`），服务端立刻向客户端写入一行 SSE 注释心跳 `: ping\n\n`，随后继续下一轮 `XREAD BLOCK 15000`。
+关键参数、位置规则与三种 `ID` 写法：
+
+- **`BLOCK 15000` 与心跳配合（为何不用 `BLOCK 0`）**：`BLOCK 15000` 表示无新数据时最多阻塞 15,000 毫秒（15 秒）。15 秒内只要有新事件写入，`XREAD` 立即返回，服务端推进 `cursorId` 并推送 SSE `id: <seq>` 与 `data: ...`；若 15 秒超时仍无新数据（例如模型正在深度思考或工具正在执行），`XREAD` 返回空值（`nil`），服务端立刻向客户端写入一行 SSE 注释心跳 `: ping\n\n`，随后继续下一轮 `XREAD BLOCK 15000`。**切勿设为 `BLOCK 0`（无限期阻塞）**：这会导致空闲期间无法按时发出 `: ping` 心跳（浏览器、Nginx 或 CDN 会误判为死连接而掐断），且在客户端断开或 Pod 优雅下线时长时间挂死服务端连接。
+- **`COUNT` 与 `STREAMS` 的必填位置**：`COUNT 100` 限制单次唤醒最多读取 100 条，防止突发性积压导致单次响应过大；`STREAMS` 关键字必须位于所有选项之后、`key` 列表之前，且前面列出了几个 `key`，后面就必须按相同顺序提供对应数量的 `ID`。
+- **严格“大于”语义**：与 `XRANGE` 默认闭区间不同，`XREAD` 天生只返回 ID **严格大于**传入 `ID` 的新条目（不会重复返回 `ID` 本身，因此无需额外加 `(`）。
+- **三种常用 `ID` 写法**：
+  1. **具体 ID（如 `1733750400000-0`）**：接续 `XRANGE` 读到的最后一条 `cursorId`，精确拉取之后到达的新事件（本架构循环中的标准用法）。
+  2. **`0-0`**：从该 Stream 的开头读起（返回所有 ID 大于 `0-0` 的已有数据）。
+  3. **`$`**：仅等待**“本次 `XREAD` 阻塞开始之后才新写入”**的事件，直接跳过此前已存在的历史数据。**注意：`$` 只能用于第一次调用**；在循环体中必须把 `$` 替换为上一轮返回的真实末尾 ID，否则每次重新进入循环都传 `$` 会漏掉两次调用间隙写入的事件。
 
 ### 4. `EXPIRE`：任务结束后设置 10 分钟 TTL
+
+完整语法：
+
+```text
+EXPIRE key seconds [NX | [XX] [GT | LT]]
+```
 
 当 Executor 写入最终的 `run_end` 事件后，立即为该 Stream 键设置 `600` 秒（10 分钟）的过期时间：
 
 ```text
 XADD tsti:run:run_9f8a7b MAXLEN ~ 10000 * seq "42" event "run_end" data "{\"status\":\"completed\"}"
-EXPIRE tsti:run:run_9f8a7b 600
+EXPIRE tsti:run:run_9f8a7b 600 NX
 ```
 
-这 10 分钟窗口足以覆盖用户合盖后重新打开、地铁出站恢复信号等绝大多数短时重连场景；超过 10 分钟后 Valkey 自动回收内存，后续访问优雅降级到数据库持久化记录。
+各标志与设计考量如下：
+
+- **四个条件标志 `NX / XX / GT / LT`**：
+  - `NX`：仅当键**尚未设置**过期时间时才写入 TTL（避免重复调用覆盖已有倒计时）。
+  - `XX`：仅当键**已经设置**过过期时间时才更新 TTL。
+  - `GT`：仅当新 TTL **大于**当前剩余 TTL 时才更新（无过期时间的永久键视为无限大，因此 `GT` 不会对其生效）。
+  - `LT`：仅当新 TTL **小于**当前剩余 TTL 时才更新（对永久键同样生效，常用于缩短生命周期）。
+- **`XADD` 不会重置 TTL**：向已设置过期的 Stream 继续执行 `XADD` 只会追加条目，不会自动延长或清除该键的过期时间。
+- **为何在 Run 进行中不设 TTL，直到 `done` 才执行 `EXPIRE ... 600 NX`**：复杂的 Agent 任务可能连续运行数分钟甚至十几分钟。如果在任务启动时就预设短 TTL，长任务尚未执行完，Stream 就可能在中途过期消失；而等到最终 `run_end` 写入后再执行 `EXPIRE ... 600 NX`，既能确保长任务运行期间实时事件流绝对不会半途丢失，又能在任务结束 10 分钟后自动释放 Valkey 内存——这 10 分钟窗口足以覆盖合盖休眠、地铁出站恢复信号等绝大多数短时重连场景，超时后则由客户端优雅降级读取数据库持久化记录。
 
 > **场景示例：** 实际追踪流键 `tsti:run:8842` 从 `seq=1..45` 的完整生命周期——用户在 `seq=30` 时因网络波动断线，此时后端 Executor 仍在继续产出事件并写入到 `seq=42`。浏览器重连时携带 `after_seq=30` 发起请求，服务端先通过 `XRANGE` 一次性补齐 `31..42`，随后无缝切入 `XREAD BLOCK`，接上实时吐出的 `43..45` 直到任务结束。
 
