@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+  <rect width="960" height="440" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="928" height="408" rx="14" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+
+  <text x="36" y="48" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16" font-weight="800" fill="#1C1C1A">Exhaustion-Safe Pool Tracking &amp; Cycle Reset State Machine</text>
+  <text x="36" y="67" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">Zero duplicate keywords within a 139-color cycle; clean reset without stalling when cards exceed pool size</text>
+  <line x1="36" y1="82" x2="924" y2="82" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- State 1: Initialize Pool -->
+  <rect x="38" y="132" width="168" height="92" rx="10" fill="#1C1C1A"/>
+  <text x="54" y="156" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#B0AFA9">INIT</text>
+  <text x="54" y="176" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="800" fill="#F0EFEB">Initialize Pool</text>
+  <text x="54" y="196" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#C6C5BF">pool: 139 unique</text>
+  <text x="54" y="210" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#C6C5BF">used = Set(), cycle = 0</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="206" y1="178" x2="244" y2="178" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polygon points="248,178 240,174 240,182" fill="#1C1C1A"/>
+
+  <!-- State 2: Find Nearest Unused -->
+  <rect x="250" y="132" width="182" height="92" rx="10" fill="#F8F7F4" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="264" y="156" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#6A6963">SELECT</text>
+  <text x="264" y="176" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12" font-weight="800" fill="#1C1C1A">Find Nearest Unused</text>
+  <text x="264" y="196" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" fill="#4A4944">min circular Δh(hue, c)</text>
+  <text x="264" y="210" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" fill="#4A4944">where !used.has(c.name)</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="432" y1="178" x2="466" y2="178" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polygon points="470,178 462,174 462,182" fill="#1C1C1A"/>
+
+  <!-- State 3: Add to used Set -->
+  <rect x="472" y="132" width="168" height="92" rx="10" fill="#F8F7F4" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="488" y="156" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#6A6963">RECORD</text>
+  <text x="488" y="176" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="800" fill="#1C1C1A">Add to used Set</text>
+  <text x="488" y="196" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#4A4944">used.add(color.name)</text>
+  <text x="488" y="210" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#4A4944">emit { color, cycle }</text>
+
+  <!-- Arrow 3 -> 4 (Decision Diamond) -->
+  <line x1="640" y1="178" x2="678" y2="178" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polygon points="682,178 674,174 674,182" fill="#1C1C1A"/>
+
+  <!-- Decision Diamond centered at (796, 178) -->
+  <polygon points="796,118 908,178 796,238 684,178" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.4"/>
+  <text x="796" y="174" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="800" fill="#1C1C1A">used.size ===</text>
+  <text x="796" y="190" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="800" fill="#1C1C1A">pool.length?</text>
+
+  <!-- YES branch (down from diamond) -->
+  <line x1="796" y1="238" x2="796" y2="274" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polygon points="796,278 792,270 800,270" fill="#1C1C1A"/>
+  <rect x="768" y="244" width="56" height="18" rx="4" fill="#1C1C1A"/>
+  <text x="796" y="256" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#F0EFEB">YES</text>
+
+  <rect x="668" y="280" width="256" height="82" rx="10" fill="#1C1C1A"/>
+  <text x="684" y="303" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#B0AFA9">CYCLE BOUNDARY</text>
+  <text x="684" y="323" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12" font-weight="800" fill="#F0EFEB">Reset used Set &amp; Inc. Cycle</text>
+  <text x="684" y="343" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" fill="#C6C5BF">used.clear(); cycle++; hue += 137.508°</text>
+
+  <!-- NO branch (down-left from diamond bottom-left? Better: route from top or bottom-left) -->
+  <!-- Let's route NO from top of diamond (796, 118) up to y=96, left to 339, down to Find Nearest Unused! Wait: no, let's put NO box at x=339..580, y=280 so both branches are super clean! -->
+  <path d="M740,208 L740,262 L496,262 L496,276" fill="none" stroke="#4A4944" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <polygon points="496,280 492,272 500,272" fill="#4A4944"/>
+  <rect x="590" y="253" width="46" height="18" rx="4" fill="#FFFFFF" stroke="#4A4944" stroke-width="0.9"/>
+  <text x="613" y="265" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#1C1C1A">NO</text>
+
+  <rect x="372" y="280" width="248" height="82" rx="10" fill="#F8F7F4" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="388" y="303" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#6A6963">NEXT STEP</text>
+  <text x="388" y="323" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="800" fill="#1C1C1A">Advance +137.508°</text>
+  <text x="388" y="343" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#4A4944">hue = (hue + 137.507764) % 360</text>
+
+  <!-- Loop back from both bottom boxes to Find Nearest Unused (x=339, y=224) -->
+  <path d="M372,321 L296,321 L296,228" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <path d="M668,362 L668,376 L296,376 L296,321" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polygon points="296,224 292,232 300,232" fill="#1C1C1A"/>
+  <text x="288" y="300" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="600" fill="#6A6963">NEXT CARD</text>
+
+  <line x1="36" y1="394" x2="924" y2="394" stroke="#ECEBE5" stroke-width="0.8"/>
+  <text x="36" y="410" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="500" fill="#8F8E88">FIG 04 · STATE MACHINE · GUARANTEED 139-CARD NON-REPEATING CYCLES</text>
+  <text x="924" y="410" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="500" fill="#8F8E88">CYCLE 0 → CYCLE N</text>
+</svg>

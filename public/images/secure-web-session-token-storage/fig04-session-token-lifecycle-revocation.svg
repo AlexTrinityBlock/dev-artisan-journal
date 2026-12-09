@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <defs>
+    <marker id="arr-stage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="480" fill="#F0EFEB"/>
+  <path d="M 12,12 L 936,12 L 948,24 L 948,468 L 24,468 L 12,456 Z" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">STATEFUL SESSION LIFECYCLE &amp; REVOCATION PIPELINE</text>
+  <text x="32" y="61" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#6A6963">NIST SP 800-63B-4 · NIST IR 8587 · OWASP ASVS 5.0 (V7) · ISO/IEC 27001:2022 (A.8.5 &amp; A.5.15)</text>
+  <line x1="32" y1="74" x2="928" y2="74" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- STAGE 1: ISSUE -->
+  <path d="M 32,100 L 224,100 L 236,112 L 236,346 L 44,346 L 32,334 Z" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="32" y="100" width="192" height="28" fill="#1C1C1A"/>
+  <text x="44" y="119" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#F0EFEB">01 // ISSUE</text>
+
+  <text x="44" y="152" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">CSPRNG Entropy</text>
+  <line x1="44" y1="164" x2="222" y2="164" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="44" y="184" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">&gt;= 128-bit random ID</text>
+  <text x="44" y="201" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">NIST SP 800-63B-4: 64-bit min</text>
+  <text x="44" y="217" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">OWASP ASVS: 128-bit target</text>
+
+  <text x="44" y="246" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">Opaque Handle Only</text>
+  <text x="44" y="263" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">Zero PII, roles, or secrets</text>
+  <text x="44" y="279" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">stored inside cookie value</text>
+
+  <rect x="44" y="300" width="178" height="30" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="133" y="319" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#6A6963">TLS 1.3 + __Host- Prefix</text>
+
+  <line x1="236" y1="223" x2="260" y2="223" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arr-stage)"/>
+
+  <!-- STAGE 2: ROTATE -->
+  <path d="M 262,100 L 454,100 L 466,112 L 466,346 L 274,346 L 262,334 Z" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="262" y="100" width="192" height="28" fill="#1C1C1A"/>
+  <text x="274" y="119" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#F0EFEB">02 // ROTATE</text>
+
+  <text x="274" y="152" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">Anti-Fixation</text>
+  <line x1="274" y1="164" x2="452" y2="164" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="274" y="184" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">Regenerate on Auth</text>
+  <text x="274" y="201" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">Destroy pre-login ID &amp; issue</text>
+  <text x="274" y="217" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">fresh ID upon authentication</text>
+
+  <text x="274" y="246" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">Privilege Escalation</text>
+  <text x="274" y="263" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">Rotate on MFA step-up, sudo,</text>
+  <text x="274" y="279" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">or role/tenant switch</text>
+
+  <rect x="274" y="300" width="178" height="30" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="363" y="319" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#6A6963">Refresh Rotation + Reuse</text>
+
+  <line x1="466" y1="223" x2="490" y2="223" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arr-stage)"/>
+
+  <!-- STAGE 3: CONSTRAIN -->
+  <path d="M 492,100 L 684,100 L 696,112 L 696,346 L 504,346 L 492,334 Z" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="492" y="100" width="192" height="28" fill="#1C1C1A"/>
+  <text x="504" y="119" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#F0EFEB">03 // CONSTRAIN</text>
+
+  <text x="504" y="152" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">Timeouts &amp; Binding</text>
+  <line x1="504" y1="164" x2="682" y2="164" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="504" y="184" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">Dual Expiration</text>
+  <text x="504" y="201" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">Idle timeout (e.g. 15-30m)</text>
+  <text x="504" y="217" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">+ Absolute cap (e.g. 8-24h)</text>
+
+  <text x="504" y="246" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">Sender-Constrained</text>
+  <text x="504" y="263" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">Bind tokens via DPoP, mTLS,</text>
+  <text x="504" y="279" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">or Device Bound Session (DBSC)</text>
+
+  <rect x="504" y="300" width="178" height="30" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="593" y="319" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#6A6963">Continuous Risk Re-Auth</text>
+
+  <line x1="696" y1="223" x2="720" y2="223" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arr-stage)"/>
+
+  <!-- STAGE 4: REVOKE -->
+  <path d="M 722,100 L 916,100 L 928,112 L 928,346 L 734,346 L 722,334 Z" fill="#1C1C1A"/>
+  <rect x="722" y="100" width="194" height="28" fill="#2E2D29"/>
+  <text x="734" y="119" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#F0EFEB">04 // REVOKE</text>
+
+  <text x="734" y="152" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="700" fill="#F0EFEB">Server-Side Kill</text>
+  <line x1="734" y1="164" x2="914" y2="164" stroke="#2E2D29" stroke-width="1"/>
+  <text x="734" y="184" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#F0EFEB">Immediate Invalidation</text>
+  <text x="734" y="201" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#DCDAD2">Delete session record on logout,</text>
+  <text x="734" y="217" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#DCDAD2">timeout, or anomaly detection</text>
+
+  <text x="734" y="246" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#F0EFEB">Bulk &amp; Signal Revoke</text>
+  <text x="734" y="263" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#DCDAD2">Purge all sessions on password</text>
+  <text x="734" y="279" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#DCDAD2">reset + SSF / CAEP propagation</text>
+
+  <rect x="734" y="300" width="180" height="30" fill="#2E2D29"/>
+  <text x="824" y="319" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#B3B0A4">NIST IR 8587 · Zero Replay</text>
+
+  <!-- Lower Audit & Governance Strip -->
+  <path d="M 32,370 L 916,370 L 928,382 L 928,432 L 44,432 L 32,420 Z" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <rect x="46" y="385" width="166" height="22" fill="#1C1C1A"/>
+  <text x="129" y="400" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">AUDIT &amp; GOVERNANCE</text>
+  <text x="228" y="399" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Log Session Create, Rotate, Timeout &amp; Revoke Events (Never Log Raw Tokens)</text>
+  <text x="228" y="418" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#6A6963">ISO/IEC 27001:2022 A.8.5 (Secure Authentication) &amp; A.5.15 (Access Control) · NIST IR 8587 Section 4</text>
+
+  <!-- Footer -->
+  <text x="32" y="454" font-family="DejaVu Sans Mono, monospace" font-size="9.5" letter-spacing="1.2" fill="#8F8E88">FIG 04 · STATEFUL SESSION LIFECYCLE · NIST SP 800-63B-4 · NIST IR 8587 · OWASP ASVS 5.0</text>
+</svg>

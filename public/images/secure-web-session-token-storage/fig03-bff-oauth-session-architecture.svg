@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="500" fill="#F0EFEB"/>
+  <path d="M 12,12 L 936,12 L 948,24 L 948,488 L 24,488 L 12,476 Z" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">BACKEND-FOR-FRONTEND (BFF) OAUTH 2.0 SESSION ARCHITECTURE</text>
+  <text x="32" y="61" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#6A6963">IETF RFC 10017 (BCP 212) Section 6.1 · Keeping Access &amp; Refresh Tokens Out of the Browser</text>
+  <line x1="32" y1="74" x2="928" y2="74" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Trust boundary dashed divider between Browser and Server-Side -->
+  <line x1="292" y1="88" x2="292" y2="410" stroke="#8F8E88" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="218" y="88" width="148" height="18" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="292" y="100" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#6A6963">TRUST BOUNDARY</text>
+
+  <!-- NODE 1: BROWSER SPA (Left) -->
+  <path d="M 32,120 L 248,120 L 260,132 L 260,390 L 44,390 L 32,378 Z" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="32" y="120" width="216" height="28" fill="#DEDDD6"/>
+  <text x="46" y="139" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#1C1C1A">BROWSER SPA (PUBLIC)</text>
+
+  <text x="46" y="172" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Single-Page Application</text>
+  <text x="46" y="192" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">Zero OAuth2 tokens in JS memory,</text>
+  <text x="46" y="208" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">localStorage, or sessionStorage.</text>
+
+  <rect x="46" y="228" width="200" height="72" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="58" y="248" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#1C1C1A">COOKIE JAR (ISOLATED)</text>
+  <text x="58" y="268" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#4A4944">__Host-sid=&lt;opaque_id&gt;</text>
+  <text x="58" y="286" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#6A6963">HttpOnly; Secure; SameSite=Lax</text>
+
+  <text x="46" y="324" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#6A6963">CSRF Defense:</text>
+  <text x="46" y="342" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">SameSite=Lax + Fetch Metadata</text>
+  <text x="46" y="358" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">(Sec-Fetch-Site) / custom header</text>
+
+  <!-- NODE 2: BFF CONFIDENTIAL CLIENT (Center) -->
+  <path d="M 332,120 L 610,120 L 622,132 L 622,390 L 344,390 L 332,378 Z" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.6"/>
+  <path d="M 332,120 L 610,120 L 622,132 L 622,150 L 332,150 Z" fill="#1C1C1A"/>
+  <text x="348" y="140" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#F0EFEB">BFF CONFIDENTIAL CLIENT (SERVER)</text>
+
+  <!-- Sub-box A: Session Middleware -->
+  <rect x="348" y="166" width="258" height="60" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="360" y="185" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">1. SESSION MIDDLEWARE</text>
+  <text x="360" y="203" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">Validates __Host-sid, checks idle/abs</text>
+  <text x="360" y="218" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">timeouts, &amp; rotates ID on auth events</text>
+
+  <!-- Sub-box B: Server Session Store -->
+  <rect x="348" y="238" width="258" height="70" fill="#1C1C1A"/>
+  <text x="360" y="257" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#F0EFEB">2. SERVER SESSION STORE (REDIS/DB)</text>
+  <text x="360" y="276" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#DCDAD2">sid -&gt; { access_token, refresh_token,</text>
+  <text x="360" y="294" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#DCDAD2">         id_token, sub, exp, rev_flag }</text>
+
+  <!-- Sub-box C: Token Proxy -->
+  <rect x="348" y="320" width="258" height="56" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="360" y="339" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">3. API PROXY &amp; TOKEN INJECTOR</text>
+  <text x="360" y="357" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">Attaches Bearer + DPoP / mTLS proof</text>
+  <text x="360" y="371" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#6A6963">Auto-refreshes expired access tokens</text>
+
+  <!-- NODE 3: AUTHORIZATION SERVER (Right Top) -->
+  <path d="M 692,120 L 916,120 L 928,132 L 928,242 L 704,242 L 692,230 Z" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="692" y="120" width="224" height="26" fill="#4A4944"/>
+  <text x="706" y="137" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#F0EFEB">AUTHORIZATION SERVER</text>
+  <text x="706" y="168" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">OAuth 2.1 / OIDC Provider</text>
+  <text x="706" y="188" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">Code + PKCE + Client Auth</text>
+  <text x="706" y="205" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#6A6963">(private_key_jwt / mTLS)</text>
+  <text x="706" y="226" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#4A4944">Issues sender-constrained tokens</text>
+
+  <!-- NODE 4: RESOURCE SERVER (Right Bottom) -->
+  <path d="M 692,268 L 916,268 L 928,280 L 928,390 L 704,390 L 692,378 Z" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="692" y="268" width="224" height="26" fill="#4A4944"/>
+  <text x="706" y="285" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#F0EFEB">RESOURCE SERVER (APIS)</text>
+  <text x="706" y="316" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">Protected Backend APIs</text>
+  <text x="706" y="336" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">Verifies Access Token +</text>
+  <text x="706" y="353" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">DPoP / mTLS key binding</text>
+  <text x="706" y="374" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#6A6963">Zero browser cookie exposure</text>
+
+  <!-- ARROWS -->
+  <!-- Browser <-> BFF -->
+  <line x1="260" y1="214" x2="330" y2="214" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <text x="295" y="206" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#1C1C1A">HTTPS+Cookie</text>
+
+  <line x1="332" y1="306" x2="262" y2="306" stroke="#6A6963" stroke-width="1.3" marker-end="url(#arr-muted)"/>
+  <text x="297" y="298" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#6A6963">JSON Only</text>
+
+  <!-- BFF <-> Auth Server -->
+  <line x1="622" y1="184" x2="690" y2="184" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arr-dark)" marker-start="url(#arr-dark)"/>
+  <text x="657" y="174" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#1C1C1A">Tokens</text>
+
+  <!-- BFF <-> Resource Server -->
+  <line x1="622" y1="336" x2="690" y2="336" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arr-dark)" marker-start="url(#arr-dark)"/>
+  <text x="657" y="326" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#1C1C1A">Bearer+DPoP</text>
+
+  <!-- Bottom Summary Strip -->
+  <path d="M 32,412 L 916,412 L 928,424 L 928,456 L 44,456 L 32,444 Z" fill="#1C1C1A"/>
+  <text x="48" y="438" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#F0EFEB">SECURITY INVARIANT:</text>
+  <text x="184" y="438" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#DCDAD2">Even under full XSS, attackers cannot steal Access or Refresh Tokens — only call BFF endpoints while open.</text>
+
+  <!-- Footer -->
+  <text x="32" y="478" font-family="DejaVu Sans Mono, monospace" font-size="9.5" letter-spacing="1.2" fill="#8F8E88">FIG 03 · IETF RFC 10017 (BCP 212) SECTION 6.1 · OAUTH 2.0 FOR BROWSER-BASED APPLICATIONS</text>
+</svg>

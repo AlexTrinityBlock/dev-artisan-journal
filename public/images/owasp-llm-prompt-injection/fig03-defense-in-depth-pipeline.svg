@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <rect width="960" height="520" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="28" y="30" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="600" letter-spacing="1.4" fill="#8F8E88">FIG 03 // END-TO-END DEFENSE-IN-DEPTH PIPELINE</text>
+  <text x="932" y="30" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" font-weight="600" letter-spacing="1.4" fill="#8F8E88">4-LAYER CLAUDE + OWASP GUARDRAIL ARCHITECTURE</text>
+  <line x1="28" y1="42" x2="932" y2="42" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Left Vertical Spine -->
+  <line x1="46" y1="98" x2="46" y2="432" stroke="#1C1C1A" stroke-width="1"/>
+
+  <!-- ==================== LAYER 1 ==================== -->
+  <circle cx="46" cy="102" r="5" fill="#1C1C1A"/>
+  <path d="M 68 60 L 922 60 L 932 70 L 932 146 L 78 146 L 68 136 Z" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="84" y="80" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#1C1C1A">LAYER 01 // INPUT NORMALIZATION &amp; HARMLESSNESS SCREEN</text>
+
+  <rect x="84" y="90" width="256" height="44" rx="4" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="96" y="108" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Unicode Normalization</text>
+  <text x="96" y="124" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#4A4944">NFKC + strip U+E0000 tags &amp; zero-width</text>
+
+  <line x1="340" y1="112" x2="362" y2="112" stroke="#1C1C1A" stroke-width="0.9"/>
+  <polygon points="362,109 368,112 362,115" fill="#1C1C1A"/>
+
+  <rect x="368" y="90" width="276" height="44" rx="4" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="380" y="108" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Claude Haiku 5.5 Screen</text>
+  <text x="380" y="124" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#4A4944">output_config JSON schema {safe, risk}</text>
+
+  <line x1="644" y1="112" x2="666" y2="112" stroke="#1C1C1A" stroke-width="0.9"/>
+  <polygon points="666,109 672,112 666,115" fill="#1C1C1A"/>
+
+  <rect x="672" y="90" width="244" height="44" rx="4" fill="#1C1C1A"/>
+  <text x="684" y="108" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#F0EFEB">Refusal Handler</text>
+  <text x="684" y="124" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#C6C5BF">Handle stop_reason: "refusal" early</text>
+
+  <!-- ==================== LAYER 2 ==================== -->
+  <circle cx="46" cy="208" r="5" fill="#4A4944"/>
+  <path d="M 68 166 L 922 166 L 932 176 L 932 252 L 78 252 L 68 242 Z" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="84" y="186" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#1C1C1A">LAYER 02 // CONTEXT SEPARATION &amp; DATA ISOLATION</text>
+
+  <rect x="84" y="196" width="268" height="44" rx="4" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="96" y="214" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Hardened System Prompt</text>
+  <text x="96" y="230" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#4A4944">&lt;values&gt; + &lt;untrusted_content_policy&gt;</text>
+
+  <line x1="352" y1="218" x2="374" y2="218" stroke="#1C1C1A" stroke-width="0.9"/>
+  <polygon points="374,215 380,218 374,221" fill="#1C1C1A"/>
+
+  <rect x="380" y="196" width="268" height="44" rx="4" fill="#1C1C1A"/>
+  <text x="392" y="214" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#F0EFEB">JSON tool_result Isolation</text>
+  <text x="392" y="230" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#C6C5BF">Escape external text as JSON data only</text>
+
+  <line x1="648" y1="218" x2="670" y2="218" stroke="#1C1C1A" stroke-width="0.9"/>
+  <polygon points="670,215 676,218 670,221" fill="#1C1C1A"/>
+
+  <rect x="676" y="196" width="240" height="44" rx="4" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="688" y="214" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Strict Delimiter Framing</text>
+  <text x="688" y="230" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#4A4944">Separate instructions from retrieved chunks</text>
+
+  <!-- ==================== LAYER 3 ==================== -->
+  <circle cx="46" cy="314" r="5" fill="#1C1C1A"/>
+  <circle cx="46" cy="314" r="8.5" fill="none" stroke="#1C1C1A" stroke-width="0.9"/>
+  <path d="M 68 272 L 922 272 L 932 282 L 932 358 L 78 358 L 68 348 Z" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="84" y="292" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#1C1C1A">LAYER 03 // TOOL-BOUNDARY ENFORCEMENT (OUTSIDE MODEL)</text>
+
+  <rect x="84" y="302" width="268" height="44" rx="4" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="96" y="320" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Least-Privilege Tool Scopes</text>
+  <text x="96" y="336" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#4A4944">Read-only defaults · Minimal token perms</text>
+
+  <line x1="352" y1="324" x2="374" y2="324" stroke="#1C1C1A" stroke-width="0.9"/>
+  <polygon points="374,321 380,324 374,327" fill="#1C1C1A"/>
+
+  <rect x="380" y="302" width="268" height="44" rx="4" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="392" y="320" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">App-Code Param Validation</text>
+  <text x="392" y="336" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#4A4944">Strict schema, URL allowlist &amp; path checks</text>
+
+  <line x1="648" y1="324" x2="670" y2="324" stroke="#1C1C1A" stroke-width="0.9"/>
+  <polygon points="670,321 676,324 670,327" fill="#1C1C1A"/>
+
+  <rect x="676" y="302" width="240" height="44" rx="4" fill="#1C1C1A"/>
+  <text x="688" y="320" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#F0EFEB">HITL Approval Gate</text>
+  <text x="688" y="336" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#C6C5BF">Human sign-off for mutating/egress calls</text>
+
+  <!-- ==================== LAYER 4 ==================== -->
+  <circle cx="46" cy="420" r="5" fill="#6A6963"/>
+  <path d="M 68 378 L 922 378 L 932 388 L 932 464 L 78 464 L 68 454 Z" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="84" y="398" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#1C1C1A">LAYER 04 // OUTPUT VALIDATION &amp; TELEMETRY</text>
+
+  <rect x="84" y="408" width="268" height="44" rx="4" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="96" y="426" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Leakage &amp; Exfil Regex</text>
+  <text x="96" y="442" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#4A4944">Strip markdown image beacons &amp; secrets</text>
+
+  <line x1="352" y1="430" x2="374" y2="430" stroke="#1C1C1A" stroke-width="0.9"/>
+  <polygon points="374,427 380,430 374,433" fill="#1C1C1A"/>
+
+  <rect x="380" y="408" width="268" height="44" rx="4" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="392" y="426" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Output Haiku Classifier</text>
+  <text x="392" y="442" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#4A4944">Post-generation policy &amp; PII verification</text>
+
+  <line x1="648" y1="430" x2="670" y2="430" stroke="#1C1C1A" stroke-width="0.9"/>
+  <polygon points="670,427 676,430 670,433" fill="#1C1C1A"/>
+
+  <rect x="676" y="408" width="240" height="44" rx="4" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="688" y="426" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Rate Limits &amp; Smoke-Tests</text>
+  <text x="688" y="442" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#4A4944">Quotas + automated red-team CI suite</text>
+
+  <!-- Footer Source -->
+  <text x="28" y="498" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="1.1" fill="#8F8E88">PIPELINE // DEFENSE-IN-DEPTH: DETERMINISTIC APP CONTROLS ENFORCE WHAT PROBABILISTIC MODELS CANNOT GUARANTEE</text>
+</svg>
