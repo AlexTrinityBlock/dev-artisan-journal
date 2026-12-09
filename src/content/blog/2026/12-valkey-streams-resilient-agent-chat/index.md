@@ -1,6 +1,6 @@
 ---
-title: "Resilient AI Agent Chat Streaming: Valkey Streams, Round-Based Persistence, and Watchdog Reconnection"
-description: "How to prevent AI Agent chat dropouts and reconnect seamlessly using Valkey Streams (XADD, XRANGE, XREAD BLOCK, EXPIRE), round-complete database writes, 15s SSE heartbeats, and a 45s client watchdog."
+title: "Why Did the Agent Stop?"
+description: "How to prevent AI Agent chat dropouts and reconnect seamlessly using Valkey Streams (XADD, XRANGE, XREAD BLOCK, EXPIRE), round-complete database writes, 15s SSE heartbeats, a 45s client watchdog, and non-blocking async media loading."
 pubDate: 2026-12-09
 category: "Engineering"
 tags: ["AI Agents", "Valkey", "SSE", "Streaming", "System Architecture", "Resilience", "TypeScript", "Distributed Systems"]
@@ -30,6 +30,8 @@ Naive streaming setups fail under real-world network conditions for four structu
 
 The architectural fix is straightforward: **decouple agent execution from the HTTP response stream**, buffer browser-facing events in a shared, replayable **Valkey Stream**, and treat the relational database as the durable store for completed rounds.
 
+> **Example Scenario — Commuting on a Train (Wi-Fi to 5G Handoff):** You ask an AI Agent to audit quarterly revenue, triggering a 30-second SQL query tool. Ten seconds in, your train leaves the station and your phone switches from station Wi-Fi to 5G. Without decoupled streaming, the half-open TCP socket hangs and the Agent's SQL result is lost; with Valkey Streams, the Agent finishes the query in the background and your phone catches up the instant 5G connects.
+
 ---
 
 ## 2. The 4-Role Architecture
@@ -40,6 +42,8 @@ A resilient streaming chat system separates responsibilities cleanly across four
 2. **Stateless API Pool (Executor + Reconnect Reader):** Any pod can accept the initial `POST`, execute the agent loop in the background, and emit events to Valkey. Any *other* pod can handle `GET /agent/runs/{id}/stream?after_seq=N`, verify ownership, replay missed events via `XRANGE`, and tail live events via `XREAD BLOCK`.
 3. **Valkey Stream (`tsti:run:{run_id}`, Disposable Cache):** Holds the ordered sequence of browser-facing SSE events for an active or recently finished run. It is fast, shared across all API pods, bounded in length, and given a short TTL (`600` seconds) once the run finishes.
 4. **Relational Database (Durable Round Store):** Persists the canonical conversation history **only when a Round completes**. It is never hammered on every token, and it serves as the authoritative fallback if a client reconnects after the Valkey stream has already expired.
+
+> **Example Scenario — Mid-Generation Browser Refresh:** A user accidentally hits `Cmd+R` while the Agent is halfway through streaming a response from **Pod A**. When the browser reloads and opens `GET /agent/runs/{id}/stream?after_seq=18`, the load balancer routes the request to **Pod B**. Because Pod A writes every `seq`-numbered event to the shared Valkey Stream, Pod B seamlessly replays missed events and tails the rest of Pod A's execution.
 
 <figure class="mfig-frame"><img src="/images/valkey-streams-resilient-agent-chat/fig02-resilient-chat-architecture.svg" alt="Four-role resilient agent chat architecture connecting Frontend Browser, Stateless API Pool, Valkey Stream tsti:run:{run_id}, and Relational Database Round store" width="960" height="540" loading="lazy" /><figcaption>FIG 02 // The 4-role architecture: the executing worker publishes seq-numbered SSE events to Valkey, any stateless API pod can serve a reconnect via XRANGE + XREAD BLOCK, and the database commits once per completed Round.</figcaption></figure>
 
@@ -54,6 +58,8 @@ Instead, split **ephemeral streaming state** from **durable conversation history
 - **Curated, monotonically numbered SSE events:** The executing API worker assigns a strictly increasing integer `seq` (`1, 2, 3, ...`) to browser-facing SSE events (`token`, `step`, `tool_result`, `run_end`) and appends them to `tsti:run:{run_id}`. Raw internal debug logs, full prompt payloads, and noisy stack traces stay in your observability pipeline—never dump them into the client stream.
 - **Database writes happen once per Round:** A *Round* is one complete user-turn → agent-execution → final-response cycle. While the agent is streaming, tokens live in Valkey. Only when the Round finishes (or terminates in a final error/cancellation state) does the worker commit the finalized message, tool summary, and metadata to the relational database in a single transaction.
 - **Valkey is strictly a disposable cache:** You do not need AOF/RDB durability guarantees for `tsti:run:{run_id}`. If Valkey restarts, evicts the key under memory pressure, or expires it after 600 seconds, the reconnect endpoint returns `404` or `410 Gone`. The browser immediately falls back to querying the database for the completed Round. The user loses only the live typewriter animation for an already-finished turn—**never the data**.
+
+> **Example Scenario — 2,000-Token Code Generation & 20-Minute Reopen:** An Agent generates a 2,000-token TypeScript module. Instead of executing 2,000 `UPDATE` queries against PostgreSQL, Valkey buffers the token stream and PostgreSQL receives **1 row** when `run_end` fires. Twenty minutes later—well after Valkey's 600-second `EXPIRE` has evicted the stream—the user reopens the tab; the `404`/`410` response triggers a clean DB fetch that loads the complete Round.
 
 <figure class="mfig-frame"><img src="/images/valkey-streams-resilient-agent-chat/fig04-round-persistence-fallback.svg" alt="Round-complete database persistence and Valkey disposable cache fallback flow showing 404/410 fallback to DB after stream eviction or TTL expiry" width="960" height="400" loading="lazy" /><figcaption>FIG 04 // Round-complete persistence and disposable cache fallback: Valkey absorbs high-frequency token writes during the run, the DB commits once at run_end, and 404/410 on expired streams triggers a clean DB fetch.</figcaption></figure>
 
@@ -115,6 +121,8 @@ EXPIRE tsti:run:run_9f2a 600
 
 - **`600` seconds (10 minutes)**: Gives disconnected mobile or flaky-Wi-Fi clients plenty of time to reconnect and replay the tail of the stream, while guaranteeing Valkey reclaims memory automatically without cron jobs or manual `DEL` sweeps.
 
+> **Example Scenario — Tracing `tsti:run:8842` (`seq=1..45`):** The worker appends events `seq=1..45` to `tsti:run:8842` using `XADD`. The user's connection drops right after receiving `seq=30` while the worker keeps writing `seq=31..42`. When the client reconnects with `?after_seq=30`, the API pod runs `XRANGE` to flush `seq=31..42` immediately, then enters `XREAD BLOCK 15000` to stream live events `seq=43..45` before `EXPIRE tsti:run:8842 600` arms cleanup.
+
 ---
 
 ## 5. Stateless Reconnect Endpoint (`GET /agent/runs/{id}/stream`)
@@ -134,6 +142,8 @@ It also honors the standard `Last-Event-ID` HTTP header when present (taking the
 3. **`XREAD BLOCK` live tailing:** If `run_end` was not among the replayed events, loop with `XREAD BLOCK 15000 STREAMS tsti:run:{run_id} <last_id>`. Forward every new event as `id: <seq>\nevent: <event>\ndata: <json>\n\n`, and emit `: ping\n\n` whenever `XREAD` times out after 15 seconds.
 4. **Send `done` / `run_end` and close:** As soon as the `run_end` event is flushed to the client, end the loop and close the HTTP response cleanly.
 
+> **Example Scenario — Support Engineer Account Impersonation:** A support engineer uses `target_account` impersonation to inspect a customer's long-running Agent job. **Pod C** authenticates the support session, verifies that the requested `run_id` belongs to `target_account`, replays missed events from Valkey via `XRANGE`, tails the remaining live events with `XREAD BLOCK`, and closes the stream cleanly on `done` / `run_end`.
+
 ---
 
 ## 6. Frontend Watchdog & Custom `fetch` Retry
@@ -147,9 +157,20 @@ Using `fetch()` + `ReadableStream` + `AbortController` solves both and gives you
 
 <figure class="mfig-frame"><img src="/images/valkey-streams-resilient-agent-chat/fig03-reconnect-watchdog-sequence.svg" alt="Reconnect and 45s watchdog sequence diagram showing 15s server ping resetting the 45s client AbortController timer, network drop recovery with after_seq=N, and XRANGE + XREAD BLOCK catch-up" width="960" height="560" loading="lazy" /><figcaption>FIG 03 // Watchdog and reconnect sequence: 15s server pings keep the 45s client AbortController alive during slow LLM tool calls; if a silent drop exceeds 45s, the client aborts, checks run status, and resumes with after_seq=N.</figcaption></figure>
 
+### Non-Blocking `async` Image & File Loading in the SSE Loop
+
+Streaming resilience is not only about TCP sockets—it also depends on **never blocking the client's `reader.read()` loop**. When the Agent emits an event to display an inline chart image or fetch a generated attachment from the backend, **never `await` that image decode or file download inside the `reader.read()` SSE loop**, and never run heavy synchronous parsing on the main event loop. Doing so stalls SSE consumption, freezes token rendering, starves `: ping` heartbeat processing, and can trip the 45-second watchdog even when the network is healthy.
+
+Instead, dispatch media and file hydration into a detached `async` function (`void hydrateAttachmentAsync(ev)` / `void hydrateMediaAsync(ev)`) with placeholder UI state and independent error handling so the SSE loop immediately returns to `reader.read()` and lets the Agent keep going.
+
+> **Example Scenarios — Laptop Wake & Mid-Turn 15 MB Attachment:**
+> - **(a) Laptop wakes from sleep after 2 minutes:** Closing the lid suspends JavaScript timers and TCP reads. Opening the lid fires `visibilitychange`, which wakes `sleepWithWakeup()` immediately for an instant reconnect instead of waiting out the remaining backoff timer.
+> - **(b) Inline chart image + 15 MB CSV mid-turn:** The Agent emits an `image` event for a rendered chart and a `file` event for a 15 MB CSV export while still streaming tokens. Offloading the fetch and decode to a detached `async` background task renders a lightweight placeholder card right away and keeps `reader.read()` draining tokens and `: ping` heartbeats without interruption.
+
 Below is a complete, production-ready TypeScript `follow(runId, onEvent)` implementation incorporating:
 - **45s `AbortController` watchdog** reset on *any* received byte chunk (including `: ping` comments)
 - **`lastSeq` deduplication** so replayed boundary events are never rendered twice
+- **Non-blocking `void hydrateMediaAsync(ev)` dispatch** for `image` and `file` events so media fetches never block `reader.read()`
 - **`404` / `410` DB fallback** when the Valkey stream has already expired
 - **Exponential backoff + jitter** (`1s → 2s → 4s → ...` capped at `15s`)
 - **Instant retry on `online` and `visibilitychange`** events when a laptop wakes or network returns
@@ -158,7 +179,7 @@ Below is a complete, production-ready TypeScript `follow(runId, onEvent)` implem
 ```typescript
 export interface AgentSseEvent {
   seq: number;
-  event: "token" | "step" | "tool_result" | "run_end";
+  event: "token" | "step" | "tool_result" | "image" | "file" | "run_end";
   data: unknown;
 }
 
@@ -169,6 +190,26 @@ export interface FollowOptions {
   signal?: AbortSignal;
   fetchRunStatus: (runId: string) => Promise<{ status: "running" | "completed" | "failed" }>;
   fetchFinalRoundFromDb: (runId: string) => Promise<void>;
+  onMediaReady?: (seq: number, blobUrl: string) => void;
+  onMediaError?: (seq: number, err: unknown) => void;
+}
+
+async function hydrateMediaAsync(
+  ev: AgentSseEvent,
+  onReady?: (seq: number, blobUrl: string) => void,
+  onError?: (seq: number, err: unknown) => void,
+): Promise<void> {
+  try {
+    const { url } = ev.data as { url: string };
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Media HTTP ${res.status}`);
+    const blob = await res.blob();
+    const blobUrl = URL.createObjectURL(blob);
+    onReady?.(ev.seq, blobUrl);
+  } catch (err) {
+    // Handle independently so a failed attachment never aborts the SSE stream
+    onError?.(ev.seq, err);
+  }
 }
 
 const sleepWithWakeup = (ms: number, outerSignal?: AbortSignal): Promise<void> =>
@@ -296,7 +337,13 @@ export async function follow(
           if (seq <= lastSeq) continue;
           lastSeq = seq;
 
-          onEvent({ seq, event: eventName, data: parsed });
+          const ev: AgentSseEvent = { seq, event: eventName, data: parsed };
+          onEvent(ev); // Render text or placeholder state immediately
+
+          // 4. Offload image/file fetch & decode so reader.read() never stalls
+          if (eventName === "image" || eventName === "file") {
+            void hydrateMediaAsync(ev, opts.onMediaReady, opts.onMediaError);
+          }
           if (eventName === "run_end") return;
         }
       }
@@ -323,13 +370,16 @@ export async function follow(
 
 ---
 
-## 7. 6 Key Resilience Rules
+## 7. 7 Key Resilience Rules
 
 1. **Decouple execution from the HTTP socket:** Never tie an agent's lifecycle to the initial `POST` response stream; write browser-facing events to `tsti:run:{run_id}` in Valkey.
-2. **Assign a monotonic `seq` to curated events only:** Keep `seq` strictly increasing across `token`, `step`, `tool_result`, and `run_end`, and leave noisy internal logs out of the stream.
+2. **Assign a monotonic `seq` to curated events only:** Keep `seq` strictly increasing across `token`, `step`, `tool_result`, `image`, `file`, and `run_end`, and leave noisy internal logs out of the stream.
 3. **Commit to the database once per Round:** Avoid per-token DB write amplification; persist the canonical Round only when execution finishes.
 4. **Treat Valkey as a disposable cache:** Cap streams with `XADD ... MAXLEN ~`, expire finished runs with `EXPIRE ... 600`, and fall back to the DB on `404`/`410`.
 5. **Pair a 15s server heartbeat with a 45s client watchdog:** `XREAD BLOCK 15000` naturally drives `: ping\n\n` every 15 seconds so the browser's 45-second `AbortController` distinguishes slow LLM thinking from dead TCP sockets.
 6. **Keep reconnects stateless and authorized:** Serve `GET /agent/runs/{id}/stream?after_seq=N` from any API pod after validating `target_account` ownership, replaying with `XRANGE`, and tailing with `XREAD BLOCK`.
+7. **Never block the SSE `reader.read()` loop on media or file loading:** Dispatch `image` and `file` hydration into a detached `async` task (`void hydrateMediaAsync(ev)`) with placeholder UI and independent error handling so token rendering and `: ping` watchdog resets never stall.
+
+> **Example Scenario — Enterprise Morning Peak Pod Restart:** During a 9:00 AM enterprise rollout, one API pod restarts while 500 users have active Agent streams open. Instead of all 500 browsers slamming the remaining pods in the exact same millisecond, exponential backoff plus random jitter spreads the `after_seq=N` reconnects smoothly over several seconds, preventing a thundering herd.
 
 <p class="mfig-source-note"><strong>References &amp; Documentation:</strong> <a href="https://valkey.io/" target="_blank" rel="noopener noreferrer">Valkey</a> · <a href="https://valkey.io/topics/streams-intro/" target="_blank" rel="noopener noreferrer">Valkey Documentation · Streams</a> · <a href="https://valkey.io/commands/xadd/" target="_blank" rel="noopener noreferrer">Valkey Command · XADD</a> · <a href="https://valkey.io/commands/xrange/" target="_blank" rel="noopener noreferrer">Valkey Command · XRANGE</a> · <a href="https://valkey.io/commands/xread/" target="_blank" rel="noopener noreferrer">Valkey Command · XREAD</a> · <a href="https://valkey.io/commands/expire/" target="_blank" rel="noopener noreferrer">Valkey Command · EXPIRE</a> · <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html" target="_blank" rel="noopener noreferrer">WHATWG HTML Standard: Server-Sent Events</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events" target="_blank" rel="noopener noreferrer">MDN: Server-sent events</a></p>

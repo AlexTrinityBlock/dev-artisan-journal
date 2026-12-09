@@ -1,6 +1,6 @@
 ---
-title: "防止 AI Agent Chat 中断与无缝重连架构：Valkey Streams、Round 完成写库与前端看门狗"
-description: "解析如何结合 Valkey Stream（XADD、XRANGE、XREAD BLOCK、EXPIRE）、完成一个 Round 才写入数据库的持久层设计、后端 15 秒心跳与前端 45 秒看门狗重连机制，打造不中断、不漏字、不重复的 AI Agent 对话流。"
+title: "Agent 怎么停了？"
+description: "解析如何结合 Valkey Stream（XADD、XRANGE、XREAD BLOCK、EXPIRE）、完成一个 Round 才写入数据库的持久层设计、后端 15 秒心跳、前端 45 秒看门狗重连机制，以及图片显示与后端文件加载的异步非阻塞处理，打造不中断、不漏字、不重复的 AI Agent 对话流。"
 pubDate: 2026-12-09
 category: "Engineering"
 tags: ["AI Agents", "Valkey", "SSE", "Streaming", "System Architecture", "Resilience", "TypeScript", "Distributed Systems"]
@@ -29,6 +29,8 @@ cardImageAlt: "防止 AI Agent Chat 中断与无缝重连架构封面，结合 V
 3. **执行生命周期与 HTTP 请求强耦合**：如果后端在 SSE 处理函数里直接运行 Agent 循环，一旦客户端断连或触发 `AbortSignal`，整个 Agent 任务就会被连带取消，已经消耗的 Token 与工具副作用半途而废。
 4. **多实例无状态 API 池的路由漂移**：在 Kubernetes 或多容器部署下，用户断线重连时的请求几乎不可能精准打回原先那台 Pod。如果流式状态只保存在单机内存中，新 Pod 根本无从得知这轮对话进行到哪一步。
 
+> **场景示例：** 通勤搭地铁时，手机在进站瞬间从 Wi-Fi 切换到 5G，而 Agent 正在后台执行一个耗时 30 秒的 SQL 查询工具。若没有应用层心跳与断点续传机制，手机端已经变成半开连接，浏览器既不报错也不继续渲染；30 秒后 SQL 跑完、Agent 生成了最终报表，用户屏幕上却始终停在“思考中”的转圈动画。
+
 ## 四角色解耦架构拓扑
 
 为了消除单点状态耦合，整个流式对话系统被拆分为四个职责清晰的角色，使任意 API 实例都能无缝接管任意一次重连请求：
@@ -42,6 +44,8 @@ cardImageAlt: "防止 AI Agent Chat 中断与无缝重连架构封面，结合 V
 2. **无状态计算池（Stateless API Pool）**：所有 API Pod 均可独立处理鉴权与身份模拟（Impersonation）校验。其中 **Run Executor Worker** 在后台独立执行 Agent 循环，不受客户端连接断开影响，为每个面向浏览器的事件分配单调递增序号 `seq`，并按固定间隔发出 `: ping` 心跳；**Stream Reader（SSE）** 则负责从 Valkey Stream 追平历史消息并继续阻塞读取实时增量，可在任意 Pod 上运行。
 3. **可抛弃缓存层（Valkey Stream · Disposable Cache）**：以 `tsti:run:{run_id}` 为键保存当前正在运行或刚结束不久的流式事件缓冲，通过 `XADD MAXLEN ~` 限制单次 Run 的内存上限，并在任务结束事件 `run_end` 后设置 `EXPIRE 600s` 自动过期清理。
 4. **持久存储层（Database · Round Store）**：只在**整个 Round 完成**时执行一次原子写入，作为对话历史的唯一真实数据源（Source of Truth）；当 Valkey 中的 Stream 因超过 10 分钟 TTL 或内存淘汰返回 `404` / `410` 时，前端回退读取数据库记录。
+
+> **场景示例：** 用户在回答生成到一半时不小心按下了刷新页面（F5）。浏览器重新加载后向负载均衡发起重连请求，请求被路由到 **Pod B**；与此同时，原先承接任务的 **Pod A** 仍在后台稳稳跑完整个 Agent 回合，并把后续事件持续写入 Valkey Stream。Pod B 只需从 Valkey 读取进度并接管推送，用户完全感知不到切换过程。
 
 ## 完成一个 Round 才写库 + Valkey 作为可抛弃缓存
 
@@ -57,6 +61,8 @@ cardImageAlt: "防止 AI Agent Chat 中断与无缝重连架构封面，结合 V
 - **写入路径（Write Path）：一个 Round 只写一次数据库**：在 Agent 运行期间，高频产出的 Token 增量（Delta）只通过 `XADD` 写入 Valkey Stream。只有当整个 Round 完成（产出最终回复与完整的消息条目）时，后端才向关系型或文档数据库提交一次事务。这彻底消除了逐字 `UPDATE` 带来的锁竞争与磁盘 I/O 压力。
 - **Stream 中只放“面向浏览器的 SSE 事件”，绝不放原始日志**：`tsti:run:{run_id}` 是面向前端渲染的传输缓冲，只存储诸如 `message_delta`、`tool_call`、`tool_result`、`run_end` 等 UI 所需事件；Prompt 原文、模型内部调试信息或冗余的后端堆栈日志一律留在服务端日志系统，不进入 Valkey Stream。
 - **Valkey 是严格意义上的“可抛弃缓存（Disposable Cache）”**：一旦某个 Stream 超过 10 分钟 TTL 自动过期，或因节点重启、内存淘汰而丢失，前端在请求重连时会收到 `404` 或 `410` 状态码。此时客户端只需自动降级拉取该对话的数据库历史接口即可——**唯一损失的只是实时的逐字打字机效果（Typewriter Animation），核心对话内容零丢失**。
+
+> **场景示例：** 一个输出 2,000 个 token 的代码生成 Round，只在最后结束时向 PostgreSQL 写入 1 条完整记录，而不是执行 2,000 次 `UPDATE`。20 分钟后，Valkey 中对应的 Stream 因 TTL 到期被自动清理；此时用户重新打开这段历史对话，前端收到 `404`/`410` 后自动回退到数据库接口，依然能完整读取全部代码回答，只是不再重放逐字打字机动画。
 
 ## Valkey Stream 核心命令实战：`tsti:run:{run_id}`
 
@@ -104,6 +110,8 @@ EXPIRE tsti:run:run_9f8a7b 600
 
 这 10 分钟窗口足以覆盖用户合盖后重新打开、地铁出站恢复信号等绝大多数短时重连场景；超过 10 分钟后 Valkey 自动回收内存，后续访问优雅降级到数据库持久化记录。
 
+> **场景示例：** 实际追踪流键 `tsti:run:8842` 从 `seq=1..45` 的完整生命周期——用户在 `seq=30` 时因网络波动断线，此时后端 Executor 仍在继续产出事件并写入到 `seq=42`。浏览器重连时携带 `after_seq=30` 发起请求，服务端先通过 `XRANGE` 一次性补齐 `31..42`，随后无缝切入 `XREAD BLOCK`，接上实时吐出的 `43..45` 直到任务结束。
+
 ## 无状态 `GET /agent/runs/{id}/stream?after_seq=N` 服务端四步流转
 
 任意一台 API 实例收到 `GET /agent/runs/{id}/stream` 请求时，既支持显式查询参数 `?after_seq=N`，也兼容浏览器/代理标准请求头 `Last-Event-ID`（取两者中的较大值作为断点基准 `afterSeq`）。整条无状态服务端处理流程严格分为四步：
@@ -113,11 +121,17 @@ EXPIRE tsti:run:run_9f8a7b 600
 3. **实时尾随与 15 秒心跳循环（`XREAD BLOCK` Live Tail）**：在客户端连接未断开且任务未结束的循环中，持续执行 `XREAD BLOCK 15000`。每次收到事件即更新 `cursorId` 并输出标准 SSE 帧（附带 `id: ${seq}`）；每次 `BLOCK` 超时无数据时，写入 `: ping\n\n` 刷新代理与浏览器活跃状态。
 4. **发送 `done` 并优雅关闭（Emit `done` & Close Cleanly）**：一旦从 Stream 中读到 `run_end`，向前端发送终结事件（如 `event: done`），确保最后一个帧刷新至 TCP 缓冲区后主动关闭响应流，避免客户端误判为异常断线而触发无效重连。
 
+> **场景示例：** 一名支持工程师或管理员通过**身份模拟（Impersonation）**模式排查客户正在运行的 Agent 回合。该重连请求被路由到 **Pod C**，Pod C 首先校验管理员权限以及 `target_account` 对该 `run_id` 的归属权，确认无误后从 Valkey 补齐未读事件并实时尾随，最终在任务结束时发送 `done` 优雅关闭连接。
+
 ## 为什么放弃 `EventSource`，改用 `fetch` + `ReadableStream`？
 
 原生的浏览器 `EventSource` API 虽然自带断线重连和 `Last-Event-ID`，但在真实工程中存在三个硬伤：**无法自定义请求头**（例如携带 `Authorization: Bearer ...` 或身份模拟所需的 `X-Impersonate-Account` 头）、**无法精细控制空闲超时**（面对半开 TCP 连接时，`EventSource` 往往要等操作系统 TCP 超时数分钟才会察觉），以及**遇到非 2xx 状态码（如 401/404/410）时缺乏灵活的降级与退避策略**。
 
 因此，前端统一采用 `fetch` + `ReadableStream` 手动解析 SSE 帧，并围绕**45 秒看门狗定时器**构建无缝重连状态机：
+
+> **场景示例（A · 休眠唤醒）：** 笔记本电脑合盖休眠 2 分钟后开盖唤醒，此时 `visibilitychange` 事件在页面恢复可见的瞬间触发，立刻唤醒重连流程，而不必傻傻等待指数退避计时器走完。
+>
+> **场景示例（B · 异步媒体与大文件加载）：** Agent 输出到一半，先在对话中弹出显示一张图表图片，随后又需要从后端加载一份 15 MB 的报表文件。前端把图片解码与文件下载放到独立的 `async` 异步任务中执行，完全不阻塞主事件循环，让 `reader.read()` 继续顺畅读取后续文本流与心跳包。
 
 <figure class="mfig">
 <img src="/images/valkey-streams-resilient-agent-chat/fig03-reconnect-watchdog-sequence.zh-hans.svg" alt="时序图：正常 SSE 推送与 15 秒心跳、半开断线触发 45 秒看门狗中止、以及跨 Pod B 的无状态重连与历史追平" width="960" height="560" loading="lazy" />
@@ -234,7 +248,12 @@ export async function follow(
           if (seq > 0 && seq <= lastSeq) continue;
           if (seq > 0) lastSeq = seq;
 
-          onEvent({ seq, event: eventName, data: parsed });
+          // 图片显示与后端文件加载派发到独立 async 任务，绝不阻塞 SSE 读取循环
+          if (eventName === "image" || eventName === "file") {
+            void hydrateMediaAsync({ seq, event: eventName, data: parsed }, onEvent);
+          } else {
+            onEvent({ seq, event: eventName, data: parsed });
+          }
 
           if (eventName === "done" || eventName === "run_end") {
             return "completed";
@@ -280,11 +299,53 @@ function waitWithWakeup(ms: number, signal?: AbortSignal): Promise<void> {
     signal?.addEventListener("abort", finish, { once: true });
   });
 }
+
+async function hydrateMediaAsync(
+  ev: StreamEvent,
+  onEvent: (ev: StreamEvent) => void,
+): Promise<void> {
+  // 1. 先派发占位状态，让 UI 立即渲染加载骨架屏，不阻塞后续 SSE 帧
+  onEvent({ ...ev, data: { ...(ev.data as object), status: "loading" } });
+
+  try {
+    const payload = ev.data as { url: string; kind: "image" | "file" };
+    if (payload.kind === "image") {
+      // 后台预加载并异步解码图片（img.decode() 避免主线程瞬时卡顿）
+      const img = new Image();
+      img.src = payload.url;
+      await img.decode();
+      onEvent({ ...ev, data: { ...payload, status: "ready" } });
+    } else {
+      // 后端大文件（如 15 MB CSV/报表）在独立 async 任务中流式下载或转换 Blob
+      const fileRes = await fetch(payload.url);
+      if (!fileRes.ok) throw new Error(`File HTTP ${fileRes.status}`);
+      const blob = await fileRes.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      onEvent({ ...ev, data: { ...payload, status: "ready", objectUrl } });
+    }
+  } catch (err) {
+    // 独立的 try/catch 确保单个图片或附件加载失败不会中断整个 Agent 对话流
+    onEvent({ ...ev, data: { ...(ev.data as object), status: "error", error: String(err) } });
+  }
+}
 ```
 
-这套前端闭环之所以稳健，关键在于时间窗口的配合：**服务端每 15 秒发出一次 `: ping`，而前端看门狗设定为 45 秒**。这意味着即便偶尔丢掉一两次心跳或遇到短时网络抖动，连接依然能够存活；一旦连续 45 秒没有任何字节到达，看门狗便果断判定为半开连接，调用 `ctrl.abort("idle")` 主动切断僵死套接字，并在用户网络恢复（`online`）或切回页面（`visibilitychange`）的瞬间立即唤醒重连。
+### 前端图片显示与后端文件加载：放到独立 `async` 任务，绝不阻塞主事件循环
 
-## 六条关键架构 Takeaways
+在包含多模态输出或工具附件的 Agent 对话中，前端经常会在流式输出中途遇到两类重资源操作：一是弹出显示生成的图表或截图（`<img>` 加载、Blob 转换与 `img.decode()` 解码），二是从后端下载并解析大型附件文件（例如 `fetch('/api/files/...')` 拉取 15 MB 的 CSV/JSON 报表）。
+
+**千万不要在 `reader.read()` 的 SSE 消费循环里直接 `await` 这些媒体或文件请求，更不能在主线程做同步阻塞解析。** 一旦在消费循环内同步阻塞或长时间 `await`：
+
+1. **主事件循环与流读取被卡死**：浏览器界面会出现明显掉帧卡顿，后续已经到达的文字 Token 无法及时渲染上屏。
+2. **无法及时消费 `: ping` 心跳导致误断线**：由于 `reader.read()` 被拖住，哪怕服务端每 15 秒准时送达了 `: ping`，`resetWatchdog()` 也来不及执行，最终极易误触发 45 秒看门狗 `ctrl.abort("idle")`，把原本健康的对话连接强行掐断。
+
+正确的工程做法是**“主循环只管收帧与推进状态，重资源异步旁路处理”**：将图片显示与后端文件加载派发到独立的 `async` 任务（如上例中的 `void hydrateMediaAsync(ev, onEvent)`），先用占位卡片让 UI 立即响应，再在独立 `try/catch` 中完成下载、解码或错误兜底。这样 `reader.read()` 就能毫秒级返回并继续读取下一条事件，让 Agent 流畅地跑完整个回合。
+
+这套前端闭环之所以稳健，关键在于时间窗口与非阻塞调度的配合：**服务端每 15 秒发出一次 `: ping`，前端看门狗设定为 45 秒，且所有重资源加载均在消费循环外异步执行**。这意味着即便偶尔丢掉一两次心跳或遇到短时网络抖动，连接依然能够存活；一旦连续 45 秒没有任何字节到达，看门狗便果断判定为半开连接，调用 `ctrl.abort("idle")` 主动切断僵死套接字，并在用户网络恢复（`online`）或切回页面（`visibilitychange`）的瞬间立即唤醒重连。
+
+## 七条关键架构 Takeaways
+
+> **场景示例：** 企业周一早高峰期间，某台 API Pod 执行滚动重启，正在服务的 500 位同时在线用户同时断线。得益于客户端内置的“指数退避加抖动（Backoff + Jitter）”重连策略，这 500 个重连请求在数秒内自然错峰分散到其他健康 Pod，避免瞬时重连风暴打爆后端数据库与 Valkey。
 
 1. **执行与传输必须解耦**：Agent 循环在后台 Worker 中独立跑完整个 Round，客户端掉线绝不应中止正在进行的推理与工具调用。
 2. **用单调序号 `seq` + `after_seq=N` 保证不漏字、不重复**：所有面向浏览器的事件都在写入 Valkey Stream 时分配严格递增的 `seq`，前端用 `lastSeq` 去重、重连时用 `after_seq` 追平，天然支持跨 Pod 无状态故障转移。
@@ -292,5 +353,6 @@ function waitWithWakeup(ms: number, signal?: AbortSignal): Promise<void> {
 4. **放弃 `EventSource`，拥抱 `fetch` + `ReadableStream`**：只有掌控底层字节流读取器，才能同时拥有自定义鉴权/身份模拟请求头、空闲超时中止、状态预检以及退避加抖动重连能力。
 5. **Round 完成再写库，消除逐 Token 写放大**：高频增量缓冲在 Valkey `tsti:run:{run_id}`（`XADD MAXLEN ~`），数据库只在 Round 结束时提交一次原子写入。
 6. **将 Valkey 视为可抛弃缓存，优雅接受 `404/410` 降级**：Stream 中只放浏览器 UI 事件，并在 `run_end` 后设置 10 分钟 `EXPIRE`；过期后回退读取数据库历史，仅损失逐字打字机效果，内容永远完整。
+7. **图片显示与后端文件加载必须放到独立 `async` 任务**：切勿在 `reader.read()` 循环内直接 `await` 或同步解析大文件，避免阻塞主事件循环与 `: ping` 消费而误触发 45 秒看门狗断线，让 Agent 对话始终保持丝滑推进。
 
 <p class="mfig-source-note"><span class="mfig-source-label">参考资料与规范汇总</span> <a href="https://valkey.io/" target="_blank" rel="noopener noreferrer">Valkey</a> · <a href="https://valkey.io/topics/streams-intro/" target="_blank" rel="noopener noreferrer">Valkey Documentation · Streams</a> · <a href="https://valkey.io/commands/xadd/" target="_blank" rel="noopener noreferrer">Valkey Command · XADD</a> · <a href="https://valkey.io/commands/xrange/" target="_blank" rel="noopener noreferrer">Valkey Command · XRANGE</a> · <a href="https://valkey.io/commands/xread/" target="_blank" rel="noopener noreferrer">Valkey Command · XREAD</a> · <a href="https://valkey.io/commands/expire/" target="_blank" rel="noopener noreferrer">Valkey Command · EXPIRE</a> · <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html" target="_blank" rel="noopener noreferrer">WHATWG HTML Standard: Server-Sent Events</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events" target="_blank" rel="noopener noreferrer">MDN: Server-sent events</a></p>
