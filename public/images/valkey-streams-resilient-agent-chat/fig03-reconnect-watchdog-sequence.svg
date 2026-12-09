@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <defs>
+    <marker id="seq-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="seq-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="560" fill="#F0EFEB"/>
+  <rect x="24" y="24" width="912" height="512" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="42" y="54" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#1C1C1A">Watchdog Timeout, Half-Open Drop &amp; Stateless Reconnect</text>
+  <text x="42" y="73" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#8F8E88">15s server : ping · 45s client AbortController · zero lost tokens across pod failover</text>
+  <line x1="42" y1="84" x2="918" y2="84" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  
+    <rect x="44" y="96" width="172" height="44" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+    <text x="130" y="115" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#1C1C1A">BROWSER (CLIENT)</text>
+    <text x="130" y="131" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">45s Watchdog · lastSeq</text>
+    <line x1="130" y1="140" x2="130" y2="496" stroke="#C6C5BF" stroke-width="1" stroke-dasharray="4 4"/>
+  
+
+    <rect x="284" y="96" width="172" height="44" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+    <text x="370" y="115" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#1C1C1A">API POD A</text>
+    <text x="370" y="131" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">Run Executor + SSE</text>
+    <line x1="370" y1="140" x2="370" y2="496" stroke="#C6C5BF" stroke-width="1" stroke-dasharray="4 4"/>
+  
+
+    <rect x="524" y="96" width="172" height="44" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+    <text x="610" y="115" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#1C1C1A">VALKEY STREAM</text>
+    <text x="610" y="131" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">tsti:run:{run_id}</text>
+    <line x1="610" y1="140" x2="610" y2="496" stroke="#C6C5BF" stroke-width="1" stroke-dasharray="4 4"/>
+  
+
+    <rect x="744" y="96" width="172" height="44" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+    <text x="830" y="115" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#1C1C1A">API POD B (ANY)</text>
+    <text x="830" y="131" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">Stateless Reconnect</text>
+    <line x1="830" y1="140" x2="830" y2="496" stroke="#C6C5BF" stroke-width="1" stroke-dasharray="4 4"/>
+  
+
+  <!-- PHASE 1 BAND -->
+  <rect x="38" y="152" width="884" height="96" fill="none" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="48" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="1" fill="#8F8E88">PHASE 1 · NORMAL SSE DELIVERY</text>
+
+  <!-- XADD seq=1,2,3 -->
+  <line x1="370" y1="184" x2="604" y2="184" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#seq-arr)"/>
+  <text x="490" y="178" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="10" font-weight="600" fill="#1C1C1A">XADD seq=1, 2, 3</text>
+
+  <!-- SSE seq=1,2,3 -> Browser -->
+  <line x1="370" y1="210" x2="136" y2="210" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#seq-arr)"/>
+  <text x="250" y="204" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="10" font-weight="600" fill="#1C1C1A">SSE seq=1, 2, 3 (lastSeq=3)</text>
+
+  <!-- : ping every 15s -->
+  <line x1="370" y1="234" x2="136" y2="234" stroke="#6A6963" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#seq-muted)"/>
+  <text x="250" y="228" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="9.5" fill="#4A4944">: ping every 15s (resets 45s watchdog)</text>
+
+  <!-- PHASE 2 BAND -->
+  <rect x="38" y="260" width="884" height="84" fill="none" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="48" y="276" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="1" fill="#8F8E88">PHASE 2 · SILENT HALF-OPEN DROP</text>
+
+  <!-- Network drop marker -->
+  <line x1="370" y1="296" x2="284" y2="296" stroke="#6A6963" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="248" y="300" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="11" font-weight="800" fill="#1C1C1A">✕ DROP</text>
+
+  <!-- Browser 45s watchdog box -->
+  <rect x="46" y="306" width="168" height="30" rx="4" fill="#1C1C1A"/>
+  <text x="130" y="325" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">45s: ctrl.abort("idle")</text>
+
+  <!-- Server keeps executing! -->
+  <line x1="370" y1="316" x2="604" y2="316" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#seq-arr)"/>
+  <text x="490" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#1C1C1A">Run keeps executing! XADD seq=4, 5</text>
+
+  <!-- PHASE 3 BAND -->
+  <rect x="38" y="356" width="884" height="140" fill="none" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="48" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="1" fill="#8F8E88">PHASE 3 · STATELESS RECONNECT &amp; CATCH-UP</text>
+
+  <!-- Backoff / online / visibilitychange note -->
+  <rect x="46" y="382" width="168" height="32" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="130" y="396" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#1C1C1A">Backoff + Jitter / online</text>
+  <text x="130" y="409" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="9" fill="#4A4944">status check -> Pod B</text>
+
+  <!-- GET /stream?after_seq=3 -> Pod B -->
+  <line x1="214" y1="402" x2="824" y2="402" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#seq-arr)"/>
+  <rect x="410" y="388" width="236" height="18" fill="#F0EFEB"/>
+  <text x="528" y="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#1C1C1A">GET /stream?after_seq=3</text>
+
+  <!-- Pod B <-> Valkey XRANGE seq=4,5 -->
+  <line x1="830" y1="430" x2="616" y2="430" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#seq-arr)"/>
+  <text x="720" y="424" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">XRANGE (4, 5) -&gt; XREAD BLOCK</text>
+
+  <!-- Pod B -> Browser replay + live tail -->
+  <line x1="830" y1="458" x2="136" y2="458" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#seq-arr)"/>
+  <rect x="332" y="444" width="320" height="18" fill="#F0EFEB"/>
+  <text x="492" y="456" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#1C1C1A">Replay seq=4, 5 -&gt; Live seq=6... -&gt; run_end</text>
+
+  <!-- EXPIRE 600s -->
+  <line x1="370" y1="484" x2="604" y2="484" stroke="#6A6963" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#seq-muted)"/>
+  <text x="490" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#4A4944">run_end -&gt; EXPIRE 600s</text>
+
+  <!-- Footer -->
+  <text x="42" y="522" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#8F8E88">SEQUENCE · CLIENT WATCHDOG + STATELESS POD FAILOVER</text>
+</svg>
