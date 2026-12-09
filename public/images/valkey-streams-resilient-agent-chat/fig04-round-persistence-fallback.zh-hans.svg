@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+  <defs>
+    <marker id="f4-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="f4-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" fill="#F0EFEB"/>
+  <rect x="24" y="24" width="912" height="352" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="42" y="54" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="18" font-weight="700" fill="#1C1C1A">Round 完成落库与可抛弃缓存回退策略</text>
+  <text x="42" y="73" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#8F8E88">避免逐 Token 写库的放大效应，同时保证流被淘汰后零内容丢失</text>
+  <line x1="42" y1="86" x2="918" y2="86" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- LEFT PANEL: ROUND-COMPLETE DB PERSISTENCE -->
+  <g>
+    <polygon points="42,106 454,106 466,118 466,346 54,346 42,334" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+    <text x="60" y="130" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="#8F8E88">PANEL A · 写入路径</text>
+    <text x="60" y="150" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">Round 完成写库</text>
+    <line x1="60" y1="162" x2="448" y2="162" stroke="#DEDDD6" stroke-width="0.8"/>
+
+    <!-- Step 1: Tokens -->
+    <rect x="60" y="178" width="112" height="58" rx="4" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="116" y="201" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">LLM Tokens</text>
+    <text x="116" y="218" text-anchor="middle" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10" fill="#4A4944">增量事件流</text>
+
+    <line x1="172" y1="207" x2="198" y2="207" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#f4-arr)"/>
+
+    <!-- Step 2: Valkey -->
+    <rect x="202" y="178" width="118" height="58" rx="4" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="261" y="201" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">Valkey Stream</text>
+    <text x="261" y="218" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#4A4944">XADD MAXLEN ~</text>
+
+    <line x1="320" y1="207" x2="346" y2="207" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#f4-arr)"/>
+
+    <!-- Step 3: DB Commit Once -->
+    <rect x="350" y="178" width="98" height="58" rx="4" fill="#1C1C1A"/>
+    <text x="399" y="201" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#F0EFEB">DB Commit</text>
+    <text x="399" y="218" text-anchor="middle" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10" fill="#C6C5BF">每 Round 仅 1 次</text>
+
+    <!-- Outcome bar -->
+    <rect x="60" y="254" width="388" height="72" rx="4" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="74" y="276" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">零逐 Token 数据库写入放大</text>
+    <text x="74" y="294" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10" fill="#4A4944">• 临时 Token 在 Valkey 中缓冲（tsti:run:{id}）</text>
+    <text x="74" y="311" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10" fill="#4A4944">• 数据库仅在 Round 结束时持久化最终定稿记录</text>
+  </g>
+
+  <!-- RIGHT PANEL: DISPOSABLE CACHE FALLBACK -->
+  <g>
+    <polygon points="494,106 906,106 918,118 918,346 506,346 494,334" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+    <text x="512" y="130" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="#8F8E88">PANEL B · 读取 / 恢复路径</text>
+    <text x="512" y="150" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">可抛弃缓存回退</text>
+    <line x1="512" y1="162" x2="900" y2="162" stroke="#DEDDD6" stroke-width="0.8"/>
+
+    <!-- Branch 1: Stream Alive -->
+    <rect x="512" y="178" width="136" height="58" rx="4" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="580" y="200" text-anchor="middle" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">流仍存活</text>
+    <text x="580" y="217" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#4A4944">XRANGE + XREAD</text>
+
+    <line x1="648" y1="207" x2="674" y2="207" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#f4-arr)"/>
+
+    <rect x="678" y="178" width="222" height="58" rx="4" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="692" y="200" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">完整 Token 重放 + 实时尾随</text>
+    <text x="692" y="217" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10" fill="#4A4944">保留流畅的打字机交互体验</text>
+
+    <!-- Branch 2: Stream Expired / Evicted -->
+    <rect x="512" y="254" width="136" height="72" rx="4" fill="#1C1C1A"/>
+    <text x="580" y="278" text-anchor="middle" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#F0EFEB">已过期 / 丢失</text>
+    <text x="580" y="295" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#C6C5BF">404 / 410</text>
+    <text x="580" y="312" text-anchor="middle" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="9.5" fill="#B0AFA9">TTL 到期或被淘汰</text>
+
+    <line x1="648" y1="290" x2="674" y2="290" stroke="#6A6963" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#f4-muted)"/>
+
+    <rect x="678" y="254" width="222" height="72" rx="4" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="692" y="276" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">回退：读取数据库记录</text>
+    <text x="692" y="294" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10" fill="#4A4944">仅损失逐字打字机动画</text>
+    <text x="692" y="311" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">零内容丢失</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="42" y="364" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#8F8E88">持久性 · ROUND 提交 + 优雅降级</text>
+</svg>

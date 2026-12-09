@@ -34,7 +34,7 @@ cardImageAlt: "防止 AI Agent Chat 中断与无缝重连架构封面，结合 V
 为了消除单点状态耦合，整个流式对话系统被拆分为四个职责清晰的角色，使任意 API 实例都能无缝接管任意一次重连请求：
 
 <figure class="mfig">
-<img src="/images/valkey-streams-resilient-agent-chat/fig02-resilient-chat-architecture.svg" alt="四角色解耦架构图：浏览器前端客户端、无状态 API 实例池、Valkey Stream 可抛弃缓存与 Round 完成写入的持久数据库" width="960" height="540" loading="lazy" />
+<img src="/images/valkey-streams-resilient-agent-chat/fig02-resilient-chat-architecture.zh-hans.svg" alt="四角色解耦架构图：浏览器前端客户端、无状态 API 实例池、Valkey Stream 可抛弃缓存与 Round 完成写入的持久数据库" width="960" height="540" loading="lazy" />
 <figcaption>FIG 02 // 四角色解耦架构（4-Role Topology）：实线代表主路径流式传输（POST /runs 与 GET /runs/{id}/stream?after_seq=N），虚线代表 Round 完成写库与 404/410 过期降级回退。</figcaption>
 </figure>
 
@@ -48,7 +48,7 @@ cardImageAlt: "防止 AI Agent Chat 中断与无缝重连架构封面，结合 V
 流式场景下最常见的架构陷阱，是每收到一个 LLM Token 就去更新一次数据库记录，或是把原始调试日志一股脑塞进消息队列。前者会造成严重的**逐 Token 写放大（Per-Token DB Write Amplification）**，后者则会迅速撑爆缓存内存。
 
 <figure class="mfig">
-<img src="/images/valkey-streams-resilient-agent-chat/fig04-round-persistence-fallback.svg" alt="Round 完成写库与 Valkey 可抛弃缓存降级路径对比图：Panel A 为写入路径，Panel B 为读取与 404/410 回退路径" width="960" height="400" loading="lazy" />
+<img src="/images/valkey-streams-resilient-agent-chat/fig04-round-persistence-fallback.zh-hans.svg" alt="Round 完成写库与 Valkey 可抛弃缓存降级路径对比图：Panel A 为写入路径，Panel B 为读取与 404/410 回退路径" width="960" height="400" loading="lazy" />
 <figcaption>FIG 04 // Round 完成持久化与可抛弃缓存降级（Round-Complete Persistence &amp; Fallback）：Token 增量先在 Valkey Stream 中缓冲，每个 Round 仅在结束时写入一次数据库；Stream 过期（404/410）时回退读库，仅损失逐字打字机效果，绝不丢失正文内容。</figcaption>
 </figure>
 
@@ -120,7 +120,7 @@ EXPIRE tsti:run:run_9f8a7b 600
 因此，前端统一采用 `fetch` + `ReadableStream` 手动解析 SSE 帧，并围绕**45 秒看门狗定时器**构建无缝重连状态机：
 
 <figure class="mfig">
-<img src="/images/valkey-streams-resilient-agent-chat/fig03-reconnect-watchdog-sequence.svg" alt="时序图：正常 SSE 推送与 15 秒心跳、半开断线触发 45 秒看门狗中止、以及跨 Pod B 的无状态重连与历史追平" width="960" height="560" loading="lazy" />
+<img src="/images/valkey-streams-resilient-agent-chat/fig03-reconnect-watchdog-sequence.zh-hans.svg" alt="时序图：正常 SSE 推送与 15 秒心跳、半开断线触发 45 秒看门狗中止、以及跨 Pod B 的无状态重连与历史追平" width="960" height="560" loading="lazy" />
 <figcaption>FIG 03 // 客户端看门狗与无状态 Pod 故障转移时序：15 秒服务端 : ping 持续重置前端 45 秒看门狗；遇到半开断线时，45 秒超时触发 AbortController("idle")，随后通过退避加抖动与状态预检切换至任意 Pod B 从 after_seq=3 无缝续传。</figcaption>
 </figure>
 

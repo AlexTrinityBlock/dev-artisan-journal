@@ -34,7 +34,7 @@ cardImageAlt: "防止 AI Agent Chat 中斷與無縫重連架構封面，結合 V
 要讓任何一台 API Pod 都能接手任何一條斷線重連的串流，我們必須把系統拆成四個職責單一的角色：**前端瀏覽器（Client）**、**無狀態 API Pool（Stateless Compute）**、**Valkey Stream（Event Buffer）**，以及**資料庫（Round Persistence）**。
 
 <figure class="mfig mfig-full">
-<img src="/images/valkey-streams-resilient-agent-chat/fig02-resilient-chat-architecture.svg" alt="四角色解耦架構圖：Frontend、Stateless API Pool、Valkey Stream 與 Database 的資料流與重連路徑" width="960" height="540" loading="lazy" />
+<img src="/images/valkey-streams-resilient-agent-chat/fig02-resilient-chat-architecture.zh-hant.svg" alt="四角色解耦架構圖：Frontend、Stateless API Pool、Valkey Stream 與 Database 的資料流與重連路徑" width="960" height="540" loading="lazy" />
 <figcaption>FIG 02 // 四角色解耦拓樸：POST /runs 觸發背景執行並寫入 Valkey Stream（tsti:run:{run_id}），任何 API Pod 都能透過 after_seq=N 與 XRANGE/XREAD 提供無狀態 SSE 重連，並以 Round 完成寫庫作為最終退路。</figcaption>
 </figure>
 
@@ -55,7 +55,7 @@ cardImageAlt: "防止 AI Agent Chat 中斷與無縫重連架構封面，結合 V
 2. **完成一個 Round 才寫入資料庫，Valkey 只是可拋棄快取（Disposable Cache）**：一次完整的對話互動（使用者提問 → Agent 思考與呼叫工具 → 產出最終回覆）稱為一個 **Round**。Executor 在執行過程中持續將即時事件寫入 Valkey Stream，直到該 **Round** 正式結束，才將完整結果一次性寫入資料庫，並替該 Valkey Key 設定 10 分鐘過期時間。
 
 <figure class="mfig mfig-full">
-<img src="/images/valkey-streams-resilient-agent-chat/fig04-round-persistence-fallback.svg" alt="Round 完成寫庫與 Valkey 過期後的 404/410 資料庫降級讀取流程圖" width="960" height="400" loading="lazy" />
+<img src="/images/valkey-streams-resilient-agent-chat/fig04-round-persistence-fallback.zh-hant.svg" alt="Round 完成寫庫與 Valkey 過期後的 404/410 資料庫降級讀取流程圖" width="960" height="400" loading="lazy" />
 <figcaption>FIG 04 // Round 完成寫庫與雙路徑降級設計：Valkey 僅保留瀏覽器 SSE 事件並於結束後 10 分鐘過期；若重連遇到 404/410，前端直接從資料庫載入完整 Round 結果，最壞情況只失去即時打字機動畫。</figcaption>
 </figure>
 
@@ -129,7 +129,7 @@ EXPIRE tsti:run:01JEX9K2M8 600
 因此，我們改用 `fetch` 搭配 `ReadableStream` 手動解析 SSE 幀，並為其加上 **45 秒看門狗計時器**。
 
 <figure class="mfig mfig-full">
-<img src="/images/valkey-streams-resilient-agent-chat/fig03-reconnect-watchdog-sequence.svg" alt="前端 45 秒看門狗計時器偵測半開連線並透過 after_seq 跨 Pod 無狀態重連的時序圖" width="960" height="560" loading="lazy" />
+<img src="/images/valkey-streams-resilient-agent-chat/fig03-reconnect-watchdog-sequence.zh-hant.svg" alt="前端 45 秒看門狗計時器偵測半開連線並透過 after_seq 跨 Pod 無狀態重連的時序圖" width="960" height="560" loading="lazy" />
 <figcaption>FIG 03 // 看門狗逾時與無狀態重連時序：後端每 15 秒發送 : ping，前端 45 秒未收到任何資料即由 AbortController("idle") 觸發中止，並以退避加抖動帶著 after_seq=lastSeq 連向任意可用 API Pod 接續串流。</figcaption>
 </figure>
 

@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#F0EFEB"/>
+  <rect x="24" y="24" width="912" height="492" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="42" y="54" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="18" font-weight="700" fill="#1C1C1A">解耦的 Agent 流式传输与断线重连架构</text>
+  <text x="42" y="73" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#8F8E88">4 角色拓扑 · 实线 = 主流式路径 · 虚线 = 回退与 Round 落库提交</text>
+  <line x1="42" y1="86" x2="918" y2="86" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- ROLE 1: FRONTEND (BROWSER) -->
+  <g>
+    <polygon points="42,108 254,108 266,120 266,468 54,468 42,456" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+    <text x="58" y="132" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="#8F8E88">01 · 客户端</text>
+    <text x="58" y="152" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1C1C1A">前端（浏览器）</text>
+    <line x1="58" y1="164" x2="250" y2="164" stroke="#DEDDD6" stroke-width="0.8"/>
+
+    <!-- Sub-boxes inside Frontend -->
+    <rect x="58" y="178" width="192" height="46" rx="4" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="68" y="197" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">POST /runs</text>
+    <text x="68" y="213" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10" fill="#4A4944">发起对话轮次，获取 run_id</text>
+
+    <rect x="58" y="236" width="192" height="54" rx="4" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="68" y="255" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">GET /runs/{id}/stream</text>
+    <text x="68" y="271" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#4A4944">?after_seq=N（重连）</text>
+    <text x="68" y="284" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10" fill="#6A6963">基于 lastSeq 去重</text>
+
+    <rect x="58" y="302" width="192" height="68" rx="4" fill="#1C1C1A"/>
+    <text x="68" y="322" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#F0EFEB">45s 看门狗</text>
+    <text x="68" y="339" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#C6C5BF">AbortController("idle")</text>
+    <text x="68" y="357" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="9.5" fill="#B0AFA9">收到任意数据或 : ping 时重置</text>
+
+    <rect x="58" y="382" width="192" height="68" rx="4" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="68" y="402" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">重连触发条件</text>
+    <text x="68" y="419" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#4A4944">Backoff + Jitter</text>
+    <text x="68" y="436" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#4A4944">online &amp; visibilitychange</text>
+  </g>
+
+  <!-- ROLE 2: API POOL (ANY STATELESS INSTANCE) -->
+  <g>
+    <polygon points="340,108 608,108 620,120 620,468 352,468 340,456" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+    <text x="358" y="132" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="#8F8E88">02 · 无状态计算层</text>
+    <text x="358" y="152" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1C1C1A">API 实例池（任意实例）</text>
+    <line x1="358" y1="164" x2="602" y2="164" stroke="#DEDDD6" stroke-width="0.8"/>
+
+    <!-- Auth Gate -->
+    <rect x="358" y="178" width="244" height="50" rx="4" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="370" y="198" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">鉴权与身份模拟校验</text>
+    <text x="370" y="215" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#4A4944">校验 caller + target_account</text>
+
+    <!-- Run Executor Worker -->
+    <rect x="358" y="242" width="244" height="96" rx="4" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="370" y="262" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">Run Executor Worker</text>
+    <text x="370" y="280" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10" fill="#4A4944">• 为每个事件分配单调递增 seq</text>
+    <text x="370" y="297" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10" fill="#4A4944">• 每 15s 发送 : ping 心跳</text>
+    <text x="370" y="314" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10" fill="#4A4944">• 推送仅浏览器可见的 UI 事件</text>
+    <text x="370" y="330" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="9.5" fill="#6A6963">（独立于客户端 SSE 连接生命周期）</text>
+
+    <!-- Stream Reader -->
+    <rect x="358" y="352" width="244" height="98" rx="4" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="370" y="372" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">Stream Reader (SSE)</text>
+    <text x="370" y="390" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#4A4944">1. XRANGE 追平（&gt; after_seq）</text>
+    <text x="370" y="407" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#4A4944">2. XREAD BLOCK 实时尾随</text>
+    <text x="370" y="424" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#4A4944">3. 发送 done 并优雅关闭</text>
+    <text x="370" y="440" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="9.5" fill="#6A6963">断线重连后可在任意 Pod 上运行</text>
+  </g>
+
+  <!-- ROLE 3: VALKEY STREAM (DISPOSABLE CACHE) -->
+  <g>
+    <polygon points="694,108 906,108 918,120 918,274 706,274 694,262" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+    <text x="712" y="132" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="#8F8E88">03 · 可抛弃缓存</text>
+    <text x="712" y="152" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1C1C1A">Valkey Stream</text>
+    <line x1="712" y1="164" x2="900" y2="164" stroke="#DEDDD6" stroke-width="0.8"/>
+
+    <rect x="712" y="176" width="188" height="30" rx="4" fill="#1C1C1A"/>
+    <text x="806" y="195" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#F0EFEB">tsti:run:{run_id}</text>
+
+    <text x="712" y="226" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#1C1C1A">XADD MAXLEN ~</text>
+    <text x="712" y="243" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10" fill="#4A4944">每轮运行的有界事件缓冲区</text>
+    <text x="712" y="261" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#1C1C1A">EXPIRE 600s</text>
+    <text x="794" y="261" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="9.5" fill="#4A4944">run_end 后过期</text>
+  </g>
+
+  <!-- ROLE 4: DATABASE (DURABLE ROUND STORE) -->
+  <g>
+    <polygon points="694,302 906,302 918,314 918,468 706,468 694,456" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+    <text x="712" y="326" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="#8F8E88">04 · 持久化存储</text>
+    <text x="712" y="346" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">数据库（Round 存储）</text>
+    <line x1="712" y1="358" x2="900" y2="358" stroke="#DEDDD6" stroke-width="0.8"/>
+
+    <text x="712" y="380" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Round 完成提交</text>
+    <text x="712" y="397" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10" fill="#4A4944">仅在 Round 结束时</text>
+    <text x="712" y="412" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10" fill="#4A4944">写入最终定稿的记录</text>
+
+    <line x1="712" y1="424" x2="900" y2="424" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+    <text x="712" y="442" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">404 / 410 回退</text>
+    <text x="712" y="458" font-family="'Noto Sans CJK SC', system-ui, sans-serif" font-size="10" fill="#4A4944">若流已过期则提供历史记录</text>
+  </g>
+
+  <!-- ARROWS: Clean orthogonal routing in the gaps -->
+  <!-- Gap 1: x=266..340 (width 74) -->
+  <!-- POST /runs -> Auth -->
+  <path d="M 266 201 L 336 201" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr-solid)"/>
+  <text x="301" y="193" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" fill="#1C1C1A">POST</text>
+
+  <!-- Stream Reader -> Frontend (SSE + : ping) -->
+  <path d="M 340 400 L 270 400" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr-solid)"/>
+  <text x="305" y="392" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" fill="#1C1C1A">SSE</text>
+  <text x="305" y="414" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#6A6963">: ping</text>
+
+  <!-- Frontend reconnect -> Stream Reader -->
+  <path d="M 266 263 L 303 263 L 303 372 L 336 372" fill="none" stroke="#6A6963" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <text x="303" y="255" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#6A6963">after_seq</text>
+
+  <!-- Gap 2: x=620..694 (width 74) -->
+  <!-- Run Executor -> Valkey (XADD) -->
+  <path d="M 620 264 L 657 264 L 657 191 L 690 191" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr-solid)"/>
+  <text x="657" y="183" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="#1C1C1A">XADD</text>
+
+  <!-- Valkey -> Stream Reader (XRANGE / XREAD) -->
+  <path d="M 694 235 L 678 235 L 678 394 L 624 394" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr-solid)"/>
+  <text x="647" y="294" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="600" fill="#1C1C1A">XRANGE</text>
+  <text x="647" y="306" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="600" fill="#1C1C1A">XREAD</text>
+
+  <!-- Run Executor -> DB (Round commit) -->
+  <path d="M 620 326 L 652 326 L 652 380 L 690 380" fill="none" stroke="#6A6963" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <text x="646" y="346" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#6A6963">Round</text>
+
+  <!-- DB -> Stream Reader / API (404/410 fallback) -->
+  <path d="M 694 446 L 624 446" fill="none" stroke="#6A6963" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <text x="659" y="438" text-anchor="middle" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#6A6963">404/410</text>
+
+  <!-- Footer -->
+  <text x="42" y="502" font-family="'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#8F8E88">架构 · 无状态 API 实例池 · VALKEY STREAMS + ROUND 数据库</text>
+</svg>
