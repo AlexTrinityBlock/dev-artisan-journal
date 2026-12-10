@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="460" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="34" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#64748b">WORKFLOW · GOOGLE-GEMINI/DEMOLAB/SKILLS</text>
+  <text x="32" y="60" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="19" font-weight="800" fill="#0f172a">Three Production Agent Skills: Research → Design → 4K Parallax</text>
+  <text x="32" y="81" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12.5" font-weight="400" fill="#475569">Each skill enforces strict budgets, anti-template rules, and automated verification</text>
+  <line x1="32" y1="96" x2="928" y2="96" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Stage 1 -->
+  <rect x="32" y="114" width="274" height="280" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="32" y="114" width="274" height="5" rx="2.5" fill="#0f172a"/>
+  <rect x="48" y="132" width="168" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="58" y="146" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10" font-weight="700" fill="#475569">STAGE 01 · RESEARCH</text>
+  <text x="48" y="174" font-family="DejaVu Sans Mono, monospace" font-size="15.5" font-weight="800" fill="#0f172a">deep-research</text>
+  <text x="48" y="193" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" fill="#475569">Evidence-Backed Synthesis</text>
+  <line x1="48" y1="206" x2="290" y2="206" stroke="#e2e8f0" stroke-width="1"/>
+
+  <rect x="48" y="218" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="60" y="239" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Parallel subagent fan-out</text>
+  <rect x="48" y="260" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="60" y="281" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">8–12 step strict budget</text>
+  <rect x="48" y="302" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="60" y="323" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Primary-source verification</text>
+
+  <rect x="48" y="350" width="242" height="28" rx="5" fill="#0f172a"/>
+  <text x="169" y="368" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">&gt;90% Blind Eval Preference</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="310" y1="254" x2="337" y2="254" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+
+  <!-- Stage 2 -->
+  <rect x="343" y="114" width="274" height="280" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="343" y="114" width="274" height="5" rx="2.5" fill="#334155"/>
+  <rect x="359" y="132" width="168" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="369" y="146" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10" font-weight="700" fill="#475569">STAGE 02 · FRONTEND</text>
+  <text x="359" y="174" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="800" fill="#0f172a">gemini-frontend-design</text>
+  <text x="359" y="193" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" fill="#475569">Tailored Editorial UI</text>
+  <line x1="359" y1="206" x2="601" y2="206" stroke="#e2e8f0" stroke-width="1"/>
+
+  <rect x="359" y="218" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="371" y="239" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Tailored visual direction</text>
+  <rect x="359" y="260" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="371" y="281" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Anti-template rules</text>
+  <rect x="359" y="302" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="371" y="323" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Zero eyebrows / 50-50 splits</text>
+
+  <rect x="359" y="350" width="242" height="28" rx="5" fill="#0f172a"/>
+  <text x="480" y="368" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">67% / 75% Win Rate</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="621" y1="254" x2="648" y2="254" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+
+  <!-- Stage 3 -->
+  <rect x="654" y="114" width="274" height="280" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="654" y="114" width="274" height="5" rx="2.5" fill="#475569"/>
+  <rect x="670" y="132" width="168" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="680" y="146" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10" font-weight="700" fill="#475569">STAGE 03 · 4K PARALLAX</text>
+  <text x="670" y="174" font-family="DejaVu Sans Mono, monospace" font-size="15.5" font-weight="800" fill="#0f172a">nano-banana-parallax</text>
+  <text x="670" y="193" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" fill="#475569">Depth-Layered Hero Pipeline</text>
+  <line x1="670" y1="206" x2="912" y2="206" stroke="#e2e8f0" stroke-width="1"/>
+
+  <rect x="670" y="218" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="682" y="239" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">4K Nano Banana 3 RGBA layers</text>
+  <rect x="670" y="260" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="682" y="281" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">layer_pipeline.mjs cutouts</text>
+  <rect x="670" y="302" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="682" y="323" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Playwright WCAG contrast QA</text>
+
+  <rect x="670" y="350" width="242" height="28" rx="5" fill="#0f172a"/>
+  <text x="791" y="368" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">WCAG &gt;= 4.5:1 / &gt;= 3.0:1</text>
+
+  <!-- Footer strip -->
+  <rect x="32" y="408" width="896" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="480" y="429" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Verified Facts (deep-research)  →  Tailored UI (gemini-frontend-design)  →  4K Depth &amp; QA (nano-banana-parallax)</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="480" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="34" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#64748b">ENGINEERING PIPELINE · NANO-BANANA-PARALLAX</text>
+  <text x="32" y="60" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="800" fill="#0f172a">三层 Z 轴三明治架构与自动化 Playwright 质检循环</text>
+  <text x="32" y="81" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="12.5" font-weight="400" fill="#475569">原生 4K RGBA 抠图图层、边缘渗色修复与像素级 WCAG 对比度验证</text>
+  <line x1="32" y1="96" x2="928" y2="96" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Left Panel: 3-Plane Z-Sandwich -->
+  <rect x="32" y="114" width="432" height="338" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="50" y="138" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">1. 三层 Z 轴三明治与图层处理管线</text>
+
+  <!-- Plane 1: z-scene -->
+  <rect x="50" y="152" width="396" height="50" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="62" y="164" width="76" height="24" rx="4" fill="#475569"/>
+  <text x="100" y="180" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#ffffff">z-scene</text>
+  <text x="150" y="181" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">不透明 4K 场景底图 (Nano Banana 3)</text>
+
+  <!-- Sandwiched Typography -->
+  <rect x="50" y="212" width="396" height="44" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="64" y="231" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="800" fill="#0f172a">Z 轴夹层排版 (TYPOGRAPHY)</text>
+  <text x="64" y="247" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11" fill="#475569">主标题与 CTA 夹于景深图层之间</text>
+
+  <!-- Plane 2: z-mid -->
+  <rect x="50" y="266" width="396" height="50" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+  <rect x="62" y="278" width="76" height="24" rx="4" fill="#334155"/>
+  <text x="100" y="294" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#ffffff">z-mid</text>
+  <text x="150" y="295" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">原生 RGBA 抠图 + clean-rgba --bleed</text>
+
+  <!-- Plane 3: z-near -->
+  <rect x="50" y="326" width="396" height="50" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="1.4"/>
+  <rect x="62" y="338" width="76" height="24" rx="4" fill="#0f172a"/>
+  <text x="100" y="354" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#ffffff">z-near</text>
+  <text x="150" y="355" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">前景 RGBA 抠图 + clean-rgba --bleed</text>
+
+  <!-- Left Panel Footer -->
+  <rect x="50" y="392" width="396" height="42" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="248" y="417" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#334155">layer_pipeline.mjs  ·  4K RGBA  ·  clean-rgba --bleed</text>
+
+  <!-- Center Connector Arrow -->
+  <line x1="468" y1="283" x2="494" y2="283" stroke="#0f172a" stroke-width="2" marker-end="url(#arrow-ink)"/>
+
+  <!-- Right Panel: Automated Playwright QA Loop -->
+  <rect x="500" y="114" width="428" height="338" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="518" y="138" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">2. 自动化 PLAYWRIGHT 质检循环</text>
+
+  <!-- Step A: qa_capture.mjs -->
+  <rect x="518" y="152" width="392" height="78" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="534" y="174" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="800" fill="#0f172a">qa_capture.mjs</text>
+  <text x="668" y="174" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#475569">无头浏览器多视口截图</text>
+  <!-- 3 viewport pills -->
+  <rect x="534" y="188" width="112" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="590" y="206" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#0f172a">1440×900</text>
+  <rect x="658" y="188" width="112" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="714" y="206" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#0f172a">1366×768</text>
+  <rect x="782" y="188" width="112" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="838" y="206" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#0f172a">390×844</text>
+
+  <!-- Arrow A -> B -->
+  <line x1="714" y1="232" x2="714" y2="250" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+
+  <!-- Step B: check-contrast -->
+  <rect x="518" y="254" width="392" height="106" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="534" y="276" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="800" fill="#0f172a">check-contrast</text>
+  <text x="668" y="276" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#475569">像素级 WCAG 对比度与背景标准差检测</text>
+
+  <!-- 3 threshold cards -->
+  <rect x="534" y="292" width="114" height="54" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="591" y="312" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="10.5" font-weight="600" fill="#475569">正文对比</text>
+  <text x="591" y="333" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="800" fill="#0f172a">WCAG &gt;= 4.5:1</text>
+
+  <rect x="657" y="292" width="114" height="54" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="714" y="312" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="10.5" font-weight="600" fill="#475569">大字对比</text>
+  <text x="714" y="333" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="800" fill="#0f172a">WCAG &gt;= 3.0:1</text>
+
+  <rect x="780" y="292" width="114" height="54" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="837" y="312" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="10.5" font-weight="600" fill="#475569">背景方差</text>
+  <text x="837" y="333" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="800" fill="#0f172a">bg_std &lt;= 0.20</text>
+
+  <!-- Arrow B -> C -->
+  <line x1="714" y1="362" x2="714" y2="380" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+
+  <!-- Step C: Pass/Fail Gate -->
+  <rect x="518" y="384" width="392" height="50" rx="6" fill="#0f172a"/>
+  <text x="714" y="414" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#ffffff">通过：发布页面  |  失败：调整遮罩 / Z 轴并重测</text>
+</svg>
