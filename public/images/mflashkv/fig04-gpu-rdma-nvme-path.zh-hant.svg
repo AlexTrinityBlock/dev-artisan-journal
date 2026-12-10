@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#C6C5BF" stroke-width="1.2"/>
+    </pattern>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" fill="#F5F5F7"/>
+  <rect x="16" y="16" width="928" height="448" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <!-- Corner telemetry ticks -->
+  <path d="M 28 36 L 28 28 L 36 28 M 924 28 L 932 28 L 932 36 M 28 444 L 28 452 L 36 452 M 924 452 L 932 452 L 932 444" fill="none" stroke="#C6C5BF" stroke-width="0.9"/>
+  <!-- Header -->
+  <text x="40" y="54" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="-0.02em" fill="#18181B">鏈式 RDMA 工作請求在數據路徑上完全繞過遠端 CPU</text>
+  <text x="40" y="75" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#71717A">三通道硬體數據路徑：Serving GPU ↔ RoCEv2 RDMA 網路 ↔ 儲存節點（mflashkv_target.ko）</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#E4E4E7" stroke-width="0.8"/>
+  <!-- Body -->
+  
+  <!-- Lane 1: Serving GPU -->
+  <rect x="40" y="108" width="248" height="306" rx="8" fill="#F5F5F7" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="164" y="130" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" letter-spacing="0.08em" fill="#18181B">SERVING GPU</text>
+  <line x1="56" y1="140" x2="272" y2="140" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <rect x="58" y="154" width="212" height="48" rx="6" fill="#1C1C1A"/>
+  <text x="164" y="175" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#FFFFFF">1. issue()</text>
+  <text x="164" y="192" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#C6C5BF">Layer ℓ-2 結束時觸發</text>
+
+  <line x1="164" y1="202" x2="164" y2="218" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arr-ink)"/>
+
+  <rect x="58" y="220" width="212" height="48" rx="6" fill="#E4E4E7" stroke="#8F8E88" stroke-width="0.9"/>
+  <text x="164" y="241" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#18181B">計算 Layer ℓ-1</text>
+  <text x="164" y="258" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#4A4944">重疊隱藏 I/O 延遲</text>
+
+  <line x1="164" y1="268" x2="164" y2="284" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arr-ink)"/>
+
+  <rect x="58" y="286" width="212" height="48" rx="6" fill="#1C1C1A"/>
+  <text x="164" y="307" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#FFFFFF">4. finish()</text>
+  <text x="164" y="324" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#C6C5BF">輪詢 CQE 並確認完成</text>
+
+  <line x1="164" y1="334" x2="164" y2="350" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arr-ink)"/>
+
+  <rect x="58" y="352" width="212" height="46" rx="6" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="164" y="372" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#18181B">Attn ℓ</text>
+  <text x="164" y="388" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#4A4944">讀取 4 KiB HBM 插槽</text>
+
+  <!-- Lane 2: RoCEv2 RDMA Fabric -->
+  <rect x="320" y="108" width="308" height="306" rx="8" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="474" y="130" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" letter-spacing="0.08em" fill="#4A4944">ROCEV2 RDMA 網路</text>
+  <line x1="336" y1="140" x2="612" y2="140" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Chained WR Box -->
+  <rect x="338" y="154" width="272" height="122" rx="6" fill="#F5F5F7" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="474" y="175" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#18181B">2. 鏈式 RDMA 工作請求</text>
+  <rect x="354" y="186" width="240" height="24" rx="4" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="0.8"/>
+  <text x="474" y="202" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#18181B">寫入 NVMe SQE</text>
+  <rect x="354" y="214" width="240" height="24" rx="4" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="0.8"/>
+  <text x="474" y="230" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#18181B">8B 回讀（保序屏障）</text>
+  <rect x="354" y="242" width="240" height="24" rx="4" fill="#4A4944"/>
+  <text x="474" y="258" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Fenced SQ-Tail 門鈴</text>
+
+  <!-- Completion & Fetch Box -->
+  <rect x="338" y="294" width="272" height="104" rx="6" fill="#F5F5F7" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="474" y="316" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#18181B">3. 完成通知與頁面拉取</text>
+  <rect x="354" y="328" width="240" height="26" rx="4" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="0.8"/>
+  <text x="474" y="345" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#18181B">輪詢 NVMe CQE</text>
+  <rect x="354" y="360" width="240" height="26" rx="4" fill="#1C1C1A"/>
+  <text x="474" y="377" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Fenced 4 KiB RDMA 讀取</text>
+
+  <!-- Lane 3: Storage Node -->
+  <rect x="660" y="108" width="260" height="306" rx="8" fill="#F5F5F7" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="790" y="130" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" letter-spacing="0.08em" fill="#18181B">儲存節點</text>
+  <line x1="676" y1="140" x2="904" y2="140" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Remote CPU (Bypassed) -->
+  <rect x="678" y="154" width="224" height="66" rx="6" fill="#FFFFFF" stroke="#B0AFA9" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="790" y="175" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#8F8E88">遠端 CPU</text>
+  <rect x="708" y="182" width="164" height="18" rx="3" fill="#E4E4E7"/>
+  <text x="790" y="195" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#4A4944">數據路徑完全繞過</text>
+  <text x="790" y="213" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#8F8E88">僅參與控制面初始化</text>
+
+  <!-- mflashkv_target.ko -->
+  <rect x="678" y="234" width="224" height="164" rx="6" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="790" y="256" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#18181B">mflashkv_target.ko</text>
+  <rect x="694" y="268" width="192" height="32" rx="4" fill="#E4E4E7" stroke="#8F8E88" stroke-width="0.8"/>
+  <text x="790" y="288" text-anchor="middle" font-family="monospace" font-size="11" font-weight="600" fill="#18181B">NVMe SQ / CQ</text>
+  <rect x="694" y="308" width="192" height="32" rx="4" fill="#E4E4E7" stroke="#8F8E88" stroke-width="0.8"/>
+  <text x="790" y="328" text-anchor="middle" font-family="monospace" font-size="11" font-weight="600" fill="#18181B">4 KiB 暫存插槽</text>
+  <rect x="694" y="348" width="192" height="36" rx="4" fill="#1C1C1A"/>
+  <text x="790" y="370" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#FFFFFF">NVMe SSD 陣列</text>
+
+  <!-- Cross-lane Arrows -->
+  <!-- issue() -> Chained WR -->
+  <line x1="270" y1="178" x2="336" y2="178" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-ink)"/>
+  <!-- Chained WR -> NVMe SQ/CQ -->
+  <path d="M 610 214 L 642 214 L 642 284 L 692 284" fill="none" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-ink)"/>
+  <!-- Staging Slots -> Completion & Page Fetch -->
+  <path d="M 694 324 L 642 324 L 642 342 L 612 342" fill="none" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-ink)"/>
+  <!-- RDMA Read -> finish() -->
+  <path d="M 338 373 L 304 373 L 304 310 L 272 310" fill="none" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-ink)"/>
+  
+  <!-- Footer -->
+  <line x1="40" y1="434" x2="920" y2="434" stroke="#E4E4E7" stroke-width="0.8"/>
+  <text x="40" y="453" font-family="monospace" font-size="9.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">FIG 04 · GPU-RDMA-NVME 數據路徑 · MFLASHKV (MINIMAX)</text>
+</svg>

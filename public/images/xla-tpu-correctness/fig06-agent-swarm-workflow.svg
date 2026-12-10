@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#18181B"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#71717A"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="479" rx="12" fill="#F5F5F7" stroke="#E4E4E7" stroke-width="1"/>
+
+  <!-- Editorial Header -->
+  <text x="32" y="30" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="#71717A">CLOSED-LOOP AI AGENT SWARM · XLA FROM THE TRENCHES (ARXIV:2611.00624)</text>
+  <text x="32" y="54" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="18.5" font-weight="800" fill="#18181B">Five-Stage Autonomous Compiler Bug-Hunting &amp; Opt-In Review Pipeline</text>
+  <text x="32" y="73" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" fill="#71717A">Simulator-first fuzzing, precondition feedback, atomic patching, adversarial audit, and event-driven triage</text>
+  <line x1="32" y1="86" x2="928" y2="86" stroke="#E4E4E7" stroke-width="0.8"/>
+
+  <!-- Top Foundation / Harness Bar -->
+  <rect x="32" y="96" width="896" height="34" rx="6" fill="#18181B"/>
+  <rect x="42" y="103" width="106" height="20" rx="4" fill="#27272A" stroke="#52525B" stroke-width="0.7"/>
+  <text x="95" y="116.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#FFFFFF">AGENT HARNESS</text>
+  <text x="164" y="116.5" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="600" fill="#F4F4F5">Tree of Sessions  ·  Isolated Checkouts  ·  Journaled Workflows  ·  Durable Watches</text>
+  <rect x="782" y="103" width="136" height="20" rx="4" fill="#FFFFFF"/>
+  <text x="850" y="116.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#18181B">0 IDLE TOKENS</text>
+
+  <!-- Hairline Harness Tethers to 5 Stages -->
+  <line x1="115" y1="130" x2="115" y2="152" stroke="#71717A" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <line x1="297.5" y1="130" x2="297.5" y2="152" stroke="#71717A" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <line x1="480" y1="130" x2="480" y2="152" stroke="#71717A" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <line x1="662.5" y1="130" x2="662.5" y2="152" stroke="#71717A" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <line x1="845" y1="130" x2="845" y2="152" stroke="#71717A" stroke-width="0.7" stroke-dasharray="2 2"/>
+
+  <!-- STAGE 1: White-Box Fuzzer Agent (x=32, w=166) -->
+  <rect x="32" y="152" width="166" height="202" rx="8" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="44" y="170" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" letter-spacing="0.8" fill="#71717A">STAGE 01</text>
+  <circle cx="182" cy="167" r="2.7" fill="#18181B"/>
+  <text x="44" y="188" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="800" fill="#18181B">White-Box Fuzzer</text>
+  <text x="44" y="202" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="600" fill="#71717A">Agent</text>
+  <line x1="44" y1="212" x2="186" y2="212" stroke="#E4E4E7" stroke-width="0.7"/>
+
+  <rect x="44" y="220" width="142" height="36" rx="4" fill="#F5F5F7" stroke="#E4E4E7" stroke-width="0.7"/>
+  <text x="52" y="235" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Read Compiler Pass</text>
+  <text x="52" y="248" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#71717A">Inspect HLO / LLO source</text>
+
+  <rect x="44" y="262" width="142" height="36" rx="4" fill="#F5F5F7" stroke="#E4E4E7" stroke-width="0.7"/>
+  <text x="52" y="277" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Synthesize Plugins</text>
+  <text x="52" y="290" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#71717A">Targeted fuzzer generators</text>
+
+  <rect x="44" y="304" width="142" height="38" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="0.9"/>
+  <text x="52" y="319" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Simulator-First Run</text>
+  <text x="52" y="332" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#71717A">TPU HW only for final check</text>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="198" y1="253" x2="212" y2="253" stroke="#18181B" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+
+  <!-- STAGE 2: Verification Agent (x=214.5, w=166) -->
+  <rect x="214.5" y="152" width="166" height="202" rx="8" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="226.5" y="170" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" letter-spacing="0.8" fill="#71717A">STAGE 02</text>
+  <circle cx="364.5" cy="167" r="2.7" fill="#18181B"/>
+  <text x="226.5" y="188" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="800" fill="#18181B">Verification</text>
+  <text x="226.5" y="202" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="600" fill="#71717A">Agent</text>
+  <line x1="226.5" y1="212" x2="368.5" y2="212" stroke="#E4E4E7" stroke-width="0.7"/>
+
+  <rect x="226.5" y="220" width="142" height="36" rx="4" fill="#F5F5F7" stroke="#E4E4E7" stroke-width="0.7"/>
+  <text x="234.5" y="235" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Semantic Litmus Test</text>
+  <text x="234.5" y="248" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#71717A">Validate numerical intent</text>
+
+  <rect x="226.5" y="262" width="142" height="36" rx="4" fill="#F5F5F7" stroke="#E4E4E7" stroke-width="0.7"/>
+  <text x="234.5" y="277" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Reachability Proof</text>
+  <text x="234.5" y="290" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#71717A">Prove valid input path</text>
+
+  <!-- Two Branch Outcomes inside Stage 2 -->
+  <rect x="226.5" y="304" width="68" height="38" rx="4" fill="#FFFFFF" stroke="#71717A" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <text x="260.5" y="319" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" font-weight="700" fill="#18181B">Precond.</text>
+  <text x="260.5" y="331" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#71717A">Violation ↩</text>
+
+  <rect x="300.5" y="304" width="68" height="38" rx="4" fill="#18181B"/>
+  <text x="334.5" y="319" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">Confirmed</text>
+  <text x="334.5" y="331" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#E4E4E7">Real Bug →</text>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="380.5" y1="253" x2="394.5" y2="253" stroke="#18181B" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+
+  <!-- STAGE 3: Patching Agent (x=397, w=166) -->
+  <rect x="397" y="152" width="166" height="202" rx="8" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="409" y="170" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" letter-spacing="0.8" fill="#71717A">STAGE 03</text>
+  <circle cx="547" cy="167" r="2.7" fill="#18181B"/>
+  <text x="409" y="188" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="800" fill="#18181B">Patching</text>
+  <text x="409" y="202" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="600" fill="#71717A">Agent</text>
+  <line x1="409" y1="212" x2="551" y2="212" stroke="#E4E4E7" stroke-width="0.7"/>
+
+  <rect x="409" y="220" width="142" height="36" rx="4" fill="#F5F5F7" stroke="#E4E4E7" stroke-width="0.7"/>
+  <text x="417" y="235" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Minimize Reproducer</text>
+  <text x="417" y="248" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#71717A">Shrink failing HLO graph</text>
+
+  <rect x="409" y="262" width="142" height="36" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="0.9"/>
+  <text x="417" y="277" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Atomic Fix + Unit Test</text>
+  <text x="417" y="290" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#71717A">Minimal patch &amp; regression</text>
+
+  <rect x="409" y="304" width="142" height="38" rx="4" fill="#F5F5F7" stroke="#E4E4E7" stroke-width="0.7"/>
+  <text x="417" y="319" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Quantify Severity</text>
+  <text x="417" y="332" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#71717A">Compile flagship models</text>
+
+  <!-- Connector 3 -> 4 -->
+  <line x1="563" y1="253" x2="577" y2="253" stroke="#18181B" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+
+  <!-- STAGE 4: Adversarial Review Swarm (x=579.5, w=166) -->
+  <rect x="579.5" y="152" width="166" height="202" rx="8" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="591.5" y="170" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" letter-spacing="0.8" fill="#71717A">STAGE 04</text>
+  <circle cx="729.5" cy="167" r="2.7" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="591.5" y="188" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="800" fill="#18181B">Adversarial</text>
+  <text x="591.5" y="202" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="600" fill="#71717A">Review Swarm</text>
+  <line x1="591.5" y1="212" x2="733.5" y2="212" stroke="#E4E4E7" stroke-width="0.7"/>
+
+  <rect x="591.5" y="220" width="142" height="36" rx="4" fill="#F5F5F7" stroke="#E4E4E7" stroke-width="0.7"/>
+  <text x="599.5" y="235" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Independent Auditors</text>
+  <text x="599.5" y="248" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#71717A">Zero shared bias w/ author</text>
+
+  <rect x="591.5" y="262" width="142" height="36" rx="4" fill="#F5F5F7" stroke="#E4E4E7" stroke-width="0.7"/>
+  <text x="599.5" y="277" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Numeric Corner Cases</text>
+  <text x="599.5" y="290" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#71717A">NaN / Inf / BF16 rounding</text>
+
+  <rect x="591.5" y="304" width="142" height="38" rx="4" fill="#F5F5F7" stroke="#E4E4E7" stroke-width="0.7"/>
+  <text x="599.5" y="319" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Static Hygiene Gate</text>
+  <text x="599.5" y="332" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#71717A">Clean before human sees PR</text>
+
+  <!-- Connector 4 -> 5 -->
+  <line x1="745.5" y1="253" x2="759.5" y2="253" stroke="#18181B" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+
+  <!-- STAGE 5: Coordinator & Event-Driven Review (x=762, w=166) -->
+  <rect x="762" y="152" width="166" height="202" rx="8" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="774" y="170" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" letter-spacing="0.8" fill="#71717A">STAGE 05</text>
+  <circle cx="912" cy="167" r="4" fill="#18181B"/>
+  <text x="774" y="188" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="800" fill="#18181B">Coordinator &amp;</text>
+  <text x="774" y="202" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="600" fill="#71717A">Event-Driven Review</text>
+  <line x1="774" y1="212" x2="916" y2="212" stroke="#E4E4E7" stroke-width="0.7"/>
+
+  <rect x="774" y="220" width="142" height="36" rx="4" fill="#F5F5F7" stroke="#E4E4E7" stroke-width="0.7"/>
+  <text x="782" y="235" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Rank by Severity</text>
+  <text x="782" y="248" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#71717A">Prioritize high-impact fixes</text>
+
+  <rect x="774" y="262" width="142" height="36" rx="4" fill="#F5F5F7" stroke="#E4E4E7" stroke-width="0.7"/>
+  <text x="782" y="277" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Answer Questions</text>
+  <text x="782" y="290" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#71717A">Cite exact file:line</text>
+
+  <rect x="774" y="304" width="142" height="38" rx="4" fill="#F5F5F7" stroke="#E4E4E7" stroke-width="0.7"/>
+  <text x="782" y="319" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Escalate Design</text>
+  <text x="782" y="332" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#71717A">Surface trade-offs to owner</text>
+
+  <!-- Feedback Loop: Stage 2 Precondition Violation -> Stage 1 Constrain Fuzzer -->
+  <path d="M 260.5 354 L 260.5 398 L 115 398 L 115 357" fill="none" stroke="#71717A" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+  <rect x="56" y="384" width="264" height="28" rx="14" fill="#FFFFFF" stroke="#71717A" stroke-width="0.8"/>
+  <text x="188" y="401.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Feedback: Constrain fuzzer (0 false positives)</text>
+
+  <!-- Legend / Signal Key (center bottom, clean whitespace) -->
+  <line x1="370" y1="398" x2="394" y2="398" stroke="#18181B" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+  <text x="400" y="401.5" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="600" fill="#71717A">Forward handoff</text>
+  <line x1="494" y1="398" x2="518" y2="398" stroke="#71717A" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="524" y="401.5" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="600" fill="#71717A">Feedback / harness tether</text>
+
+  <!-- Human Maintainer (Opt-in Approval) below Stage 5 -->
+  <line x1="845" y1="354" x2="845" y2="372" stroke="#18181B" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+  <rect x="698" y="374" width="230" height="46" rx="6" fill="#18181B"/>
+  <text x="813" y="393" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" letter-spacing="0.8" fill="#A1A1AA">HUMAN MAINTAINER</text>
+  <text x="813" y="409" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">Opt-In Approval (Final Merge)</text>
+
+  <!-- Footer -->
+  <line x1="32" y1="440" x2="928" y2="440" stroke="#E4E4E7" stroke-width="0.7"/>
+  <text x="32" y="460" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="600" letter-spacing="0.8" fill="#71717A">FIG 06 · CLOSED-LOOP AGENT SWARM ARCHITECTURE · XLA FROM THE TRENCHES (ARXIV:2611.00624)</text>
+</svg>

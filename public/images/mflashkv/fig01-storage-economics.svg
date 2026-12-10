@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#C6C5BF" stroke-width="1.2"/>
+    </pattern>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#F5F5F7"/>
+  <rect x="16" y="16" width="928" height="408" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <!-- Corner telemetry ticks -->
+  <path d="M 28 36 L 28 28 L 36 28 M 924 28 L 932 28 L 932 36 M 28 404 L 28 412 L 36 412 M 924 412 L 932 412 L 932 404" fill="none" stroke="#C6C5BF" stroke-width="0.9"/>
+  <!-- Header -->
+  <text x="40" y="54" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="-0.02em" fill="#18181B">Skipping Host DRAM Cuts Storage Cost by 8× and Hits 53.8K tok/s</text>
+  <text x="40" y="75" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#71717A">Left: 3-tier storage unit economics ($/GB, capacity) · Right: Decode throughput at ≤25 ms TPOT</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#E4E4E7" stroke-width="0.8"/>
+  <!-- Body -->
+  
+  <!-- Left Panel: Storage Tiers -->
+  <text x="40" y="114" font-family="monospace" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#6A6963">STORAGE TIER ECONOMICS</text>
+
+  <!-- Direct bypass rail on left -->
+  <path d="M 68 156 L 46 156 L 46 336 L 68 336" fill="none" stroke="#1C1C1A" stroke-width="1.3"/>
+  <rect x="34" y="226" width="84" height="22" rx="4" fill="#1C1C1A"/>
+  <text x="76" y="241" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">2-TIER DIRECT</text>
+
+  <!-- Tier 1: GPU HBM -->
+  <rect x="130" y="128" width="336" height="66" rx="8" fill="#1C1C1A"/>
+  <text x="148" y="152" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">GPU HBM</text>
+  <text x="448" y="152" text-anchor="end" font-family="monospace" font-size="12" font-weight="700" fill="#F0EFEB">$220/GB · ~100 GB</text>
+  <text x="148" y="176" font-family="sans-serif" font-size="11" fill="#C6C5BF">288 B FP4 Index + Active 4 KiB KV Slots</text>
+
+  <!-- Tier 2: Host DRAM (Bypassed) -->
+  <rect x="130" y="212" width="336" height="66" rx="8" fill="#F5F5F7" stroke="#C6C5BF" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="148" y="236" font-family="sans-serif" font-size="14" font-weight="700" fill="#8F8E88">Host DRAM</text>
+  <text x="372" y="236" text-anchor="end" font-family="monospace" font-size="11.5" fill="#8F8E88">$10–34/GB · ~4 TB</text>
+  <rect x="382" y="221" width="68" height="20" rx="4" fill="#E4E4E7"/>
+  <text x="416" y="235" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#4A4944">BYPASSED</text>
+  <text x="148" y="260" font-family="sans-serif" font-size="11" fill="#8F8E88">PCIe + CPU hop bottleneck</text>
+
+  <!-- Tier 3: NVMe SSD Pool -->
+  <rect x="130" y="296" width="336" height="72" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="148" y="320" font-family="sans-serif" font-size="13" font-weight="700" fill="#18181B">NVMe SSD Pool</text>
+  <text x="448" y="320" text-anchor="end" font-family="monospace" font-size="11.5" font-weight="700" fill="#18181B">$1.25/GB · PB-scale</text>
+  <text x="148" y="346" font-family="sans-serif" font-size="11" fill="#4A4944">4 KiB-aligned FP8 KV pages via RoCEv2 RDMA</text>
+
+  <!-- Center Divider -->
+  <line x1="490" y1="108" x2="490" y2="376" stroke="#E4E4E7" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+  <!-- Right Panel: Throughput Bars -->
+  <text x="514" y="114" font-family="monospace" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#6A6963">DECODE THROUGHPUT (≤25 ms TPOT)</text>
+
+  <!-- Gridlines (0 to 60K, width=210px from x=684 to x=894) -->
+  <line x1="684" y1="132" x2="684" y2="318" stroke="#DEDDD6" stroke-width="0.8"/>
+  <line x1="754" y1="132" x2="754" y2="318" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="824" y1="132" x2="824" y2="318" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="894" y1="132" x2="894" y2="318" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="684" y="333" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#8F8E88">0</text>
+  <text x="754" y="333" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#8F8E88">20K</text>
+  <text x="824" y="333" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#8F8E88">40K</text>
+  <text x="894" y="333" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#8F8E88">60K</text>
+
+  <!-- Bar 1: MFlashKV 53.8K (53.8/60 * 210 = 188.3) -->
+  <text x="514" y="160" font-family="sans-serif" font-size="12" font-weight="700" fill="#18181B">MFlashKV (HBM+SSD)</text>
+  <text x="514" y="176" font-family="monospace" font-size="10" fill="#4A4944">1.25× DRAM · 1.39× HiCache</text>
+  <path d="M 684 144 H 862 A 10 10 0 0 1 872 154 V 158 A 10 10 0 0 1 862 168 H 684 Z" fill="#1C1C1A"/>
+  <text x="880" y="161" font-family="monospace" font-size="12" font-weight="800" fill="#18181B">53.8K</text>
+
+  <!-- Bar 2: DRAM-Tier 43.0K (43/60 * 210 = 150.5) -->
+  <text x="514" y="220" font-family="sans-serif" font-size="12" font-weight="600" fill="#4A4944">DRAM-Tier Baseline</text>
+  <text x="514" y="236" font-family="monospace" font-size="10" fill="#8F8E88">1.00× reference</text>
+  <path d="M 684 204 H 824 A 10 10 0 0 1 834 214 V 218 A 10 10 0 0 1 824 228 H 684 Z" fill="#6A6963"/>
+  <text x="842" y="221" font-family="monospace" font-size="11.5" font-weight="700" fill="#4A4944">43.0K</text>
+
+  <!-- Bar 3: HiCache / All-HBM 38.7K (38.7/60 * 210 = 135.4) -->
+  <text x="514" y="280" font-family="sans-serif" font-size="12" font-weight="600" fill="#6A6963">HiCache / All-HBM</text>
+  <text x="514" y="296" font-family="monospace" font-size="10" fill="#8F8E88">Capacity-bound</text>
+  <path d="M 684 264 H 809 A 10 10 0 0 1 819 274 V 278 A 10 10 0 0 1 809 288 H 684 Z" fill="#B0AFA9"/>
+  <text x="827" y="281" font-family="monospace" font-size="11.5" font-weight="700" fill="#6A6963">38.7K</text>
+
+  <!-- Takeaway note box -->
+  <rect x="514" y="344" width="406" height="32" rx="6" fill="#F5F5F7" stroke="#E4E4E7" stroke-width="0.8"/>
+  <text x="526" y="364" font-family="sans-serif" font-size="10" fill="#4A4944">Direct HBM ↔ NVMe skips DRAM ($10–34/GB); 176× lower $/GB vs HBM.</text>
+  
+  <!-- Footer -->
+  <line x1="40" y1="394" x2="920" y2="394" stroke="#E4E4E7" stroke-width="0.8"/>
+  <text x="40" y="413" font-family="monospace" font-size="9.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">FIG 01 · STORAGE ECONOMICS &amp; THROUGHPUT · MFLASHKV (MINIMAX)</text>
+</svg>

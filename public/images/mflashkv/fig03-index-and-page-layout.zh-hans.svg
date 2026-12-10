@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#C6C5BF" stroke-width="1.2"/>
+    </pattern>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" fill="#F5F5F7"/>
+  <rect x="16" y="16" width="928" height="428" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <!-- Corner telemetry ticks -->
+  <path d="M 28 36 L 28 28 L 36 28 M 924 28 L 932 28 L 932 36 M 28 424 L 28 432 L 36 432 M 924 432 L 932 432 L 932 424" fill="none" stroke="#C6C5BF" stroke-width="0.9"/>
+  <!-- Header -->
+  <text x="40" y="54" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="-0.02em" fill="#18181B">14.2× 压缩的 FP4 索引与精准 4 KiB 对齐的 FP8 KV 页面</text>
+  <text x="40" y="75" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#71717A">左：常驻 HBM 的压缩索引块 · 右：16-Token KV 页面与未对齐 I/O 浪费对比</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#E4E4E7" stroke-width="0.8"/>
+  <!-- Body -->
+  
+  <!-- Left Panel -->
+  <text x="40" y="114" font-family="monospace" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#6A6963">常驻 HBM 的索引压缩</text>
+
+  <rect x="40" y="130" width="424" height="86" rx="8" fill="#F5F5F7" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="56" y="154" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#18181B">原始索引键（16 tokens × 128 维 FP16）</text>
+  <text x="448" y="154" text-anchor="end" font-family="monospace" font-size="12.5" font-weight="800" fill="#4A4944">4,096 B</text>
+  <rect x="56" y="170" width="21.5" height="32" rx="2" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="0.7"/><rect x="80.5" y="170" width="21.5" height="32" rx="2" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="0.7"/><rect x="105" y="170" width="21.5" height="32" rx="2" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="0.7"/><rect x="129.5" y="170" width="21.5" height="32" rx="2" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="0.7"/><rect x="154" y="170" width="21.5" height="32" rx="2" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="0.7"/><rect x="178.5" y="170" width="21.5" height="32" rx="2" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="0.7"/><rect x="203" y="170" width="21.5" height="32" rx="2" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="0.7"/><rect x="227.5" y="170" width="21.5" height="32" rx="2" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="0.7"/><rect x="252" y="170" width="21.5" height="32" rx="2" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="0.7"/><rect x="276.5" y="170" width="21.5" height="32" rx="2" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="0.7"/><rect x="301" y="170" width="21.5" height="32" rx="2" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="0.7"/><rect x="325.5" y="170" width="21.5" height="32" rx="2" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="0.7"/><rect x="350" y="170" width="21.5" height="32" rx="2" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="0.7"/><rect x="374.5" y="170" width="21.5" height="32" rx="2" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="0.7"/><rect x="399" y="170" width="21.5" height="32" rx="2" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="0.7"/><rect x="423.5" y="170" width="21.5" height="32" rx="2" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="0.7"/>
+
+  <!-- Arrow down -->
+  <line x1="252" y1="216" x2="252" y2="268" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-ink)"/>
+  <rect x="112" y="230" width="280" height="24" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="252" y="246" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#18181B">4× Softmax 池化（探针 q̂_ℓ）+ FP4 量化</text>
+
+  <!-- Compressed block -->
+  <rect x="40" y="274" width="424" height="112" rx="8" fill="#1C1C1A"/>
+  <text x="56" y="298" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">压缩索引块（常驻 HBM）</text>
+  <text x="448" y="298" text-anchor="end" font-family="monospace" font-size="14" font-weight="800" fill="#F0EFEB">288 B</text>
+  <rect x="56" y="314" width="76" height="32" rx="3" fill="#4A4944"/><text x="94" y="334" text-anchor="middle" font-family="monospace" font-size="10" font-weight="600" fill="#FFFFFF">P0 FP4</text><rect x="138" y="314" width="76" height="32" rx="3" fill="#4A4944"/><text x="176" y="334" text-anchor="middle" font-family="monospace" font-size="10" font-weight="600" fill="#FFFFFF">P1 FP4</text><rect x="220" y="314" width="76" height="32" rx="3" fill="#4A4944"/><text x="258" y="334" text-anchor="middle" font-family="monospace" font-size="10" font-weight="600" fill="#FFFFFF">P2 FP4</text><rect x="302" y="314" width="76" height="32" rx="3" fill="#4A4944"/><text x="340" y="334" text-anchor="middle" font-family="monospace" font-size="10" font-weight="600" fill="#FFFFFF">P3 FP4</text>
+  <rect x="384" y="314" width="64" height="32" rx="3" fill="#8F8E88"/>
+  <text x="416" y="334" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">32 B</text>
+  <text x="56" y="370" font-family="monospace" font-size="10.5" fill="#C6C5BF">缩小 14.2× · 4×128×4b (256 B) + 缩放系数 (32 B)</text>
+
+  <!-- Center Divider -->
+  <line x1="484" y1="108" x2="484" y2="392" stroke="#E4E4E7" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+  <!-- Right Panel -->
+  <text x="504" y="114" font-family="monospace" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#6A6963">精准 4 KIB KV 页面布局</text>
+
+  <!-- MFlashKV 4 KiB Aligned Box -->
+  <rect x="504" y="130" width="416" height="132" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="520" y="156" font-family="sans-serif" font-size="13" font-weight="700" fill="#18181B">16 tokens × 256 维 FP8 共享 KV</text>
+  <text x="904" y="156" text-anchor="end" font-family="monospace" font-size="13.5" font-weight="800" fill="#18181B">4,096 B</text>
+
+  <!-- Split K + V bar (width=384: 124 for K, 256 for V) -->
+  <rect x="520" y="172" width="124" height="44" rx="4" fill="#1C1C1A"/>
+  <text x="582" y="191" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">64 维 RoPE K</text>
+  <text x="582" y="207" text-anchor="middle" font-family="monospace" font-size="10" fill="#C6C5BF">1,024 B</text>
+  <rect x="648" y="172" width="256" height="44" rx="4" fill="#6A6963"/>
+  <text x="776" y="198" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">192 维 V (3,072 B)</text>
+
+  <rect x="520" y="226" width="384" height="24" rx="4" fill="#F5F5F7"/>
+  <text x="712" y="242" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#18181B">= 1 个 NVMe 4 KiB 页面 = 1 个 HBM 插槽（0% 字节浪费）</text>
+
+  <!-- Unaligned comparison -->
+  <rect x="504" y="280" width="416" height="106" rx="8" fill="#F5F5F7" stroke="#C6C5BF" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="520" y="306" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#4A4944">未对齐的单 Token 4 KiB NVMe 读取</text>
+  <rect x="520" y="320" width="28" height="34" rx="3" fill="#1C1C1A"/>
+  <rect x="550" y="320" width="354" height="34" rx="3" fill="url(#hatch)" stroke="#A1A1AA" stroke-width="0.8"/>
+  <text x="520" y="372" font-family="monospace" font-size="10" font-weight="700" fill="#18181B">256 B 有效</text>
+  <text x="904" y="372" text-anchor="end" font-family="monospace" font-size="10" font-weight="600" fill="#6A6963">3,840 B 浪费（93.8% I/O 放大浪费）</text>
+  
+  <!-- Footer -->
+  <line x1="40" y1="414" x2="920" y2="414" stroke="#E4E4E7" stroke-width="0.8"/>
+  <text x="40" y="433" font-family="monospace" font-size="9.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">FIG 03 · 索引压缩与 4 KIB 页面布局 · MFLASHKV (MINIMAX)</text>
+</svg>
