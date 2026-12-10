@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+  <rect width="960" height="420" rx="12" fill="#fafafa" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="32" y="34" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#64748b">生產環境評估 · 表 1 與機群實戰影響力</text>
+  <text x="32" y="60" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="19" font-weight="800" fill="#0f172a">靜默 TPU 誤編譯在編譯器堆疊中的分佈</text>
+  <text x="32" y="81" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12.5" fill="#475569">已於生產環境經同儕審查並解決的編譯器漏洞，按五大核心 XLA:TPU 子系統統計佔比</text>
+  <line x1="32" y1="96" x2="928" y2="96" stroke="#e2e8f0" stroke-width="1"/>
+
+  
+    <rect x="32" y="110" width="212" height="62" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/>
+    <text x="50" y="139" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="22" font-weight="800" fill="#ffffff">142+</text>
+    <text x="50" y="159" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">已解決編譯器漏洞</text>
+    <rect x="260" y="110" width="212" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="278" y="139" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="22" font-weight="800" fill="#0f172a">103</text>
+    <text x="278" y="159" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="600" fill="#64748b">審查中的修復提案</text>
+    <rect x="488" y="110" width="212" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="506" y="139" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="22" font-weight="800" fill="#0f172a">68%</text>
+    <text x="506" y="159" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="600" fill="#64748b">集中於前兩層（LLO + HLO）</text>
+    <rect x="716" y="110" width="212" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="734" y="139" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="22" font-weight="800" fill="#0f172a">5</text>
+    <text x="734" y="159" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="600" fill="#64748b">核心審計子系統</text>
+
+  <rect x="32" y="188" width="896" height="196" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  
+    <text x="48" y="219" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="700" fill="#0f172a">TensorCore LLO 與發射器</text>
+    <rect x="285" y="208" width="300" height="14" rx="7" fill="#f1f5f9"/>
+    <rect x="285" y="208" width="287" height="14" rx="7" fill="#1C1C1A"/>
+    <text x="582" y="219" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="800" fill="#0f172a">43%</text>
+    <text x="642" y="219" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10.5" fill="#64748b">子通道儲存遮罩損壞、無號數比較、多區塊迴圈重訪錯誤</text>
+    <text x="48" y="255" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="700" fill="#0f172a">HLO 簡化器與重寫</text>
+    <rect x="285" y="244" width="300" height="14" rx="7" fill="#f1f5f9"/>
+    <rect x="285" y="244" width="167" height="14" rx="7" fill="#4A4944"/>
+    <text x="462" y="255" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="800" fill="#0f172a">25%</text>
+    <text x="642" y="255" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10.5" fill="#64748b">巢狀動態切片溢位、退化 Scatter 索引、迴圈次數折疊錯誤</text>
+    <text x="48" y="291" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="700" fill="#0f172a">精度與模擬重寫器</text>
+    <rect x="285" y="280" width="300" height="14" rx="7" fill="#f1f5f9"/>
+    <rect x="285" y="280" width="93" height="14" rx="7" fill="#6A6963"/>
+    <text x="388" y="291" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="800" fill="#0f172a">14%</text>
+    <text x="642" y="291" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10.5" fill="#64748b">64 位元整數除以零、窄化轉型省略、複數三角函數溢位</text>
+    <text x="48" y="327" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="700" fill="#0f172a">SparseCore 降階</text>
+    <rect x="285" y="316" width="300" height="14" rx="7" fill="#f1f5f9"/>
+    <rect x="285" y="316" width="67" height="14" rx="7" fill="#8F8E88"/>
+    <text x="362" y="327" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="800" fill="#0f172a">10%</text>
+    <text x="642" y="327" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10.5" fill="#64748b">2D 浮點轉整數封裝錯誤、跨核心 DMA 同步與對齊故障</text>
+    <text x="48" y="363" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="700" fill="#0f172a">自訂核心降階</text>
+    <rect x="285" y="352" width="300" height="14" rx="7" fill="#f1f5f9"/>
+    <rect x="285" y="352" width="53" height="14" rx="7" fill="#B0AFA9"/>
+    <text x="348" y="363" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="800" fill="#0f172a">8%</text>
+    <text x="642" y="363" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10.5" fill="#64748b">向量轉置算子重複、佈局推斷屬性不符、暫存器區塊損壞</text>
+
+  <text x="32" y="405" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#94a3b8">圖 05 · 數據來源：XLA FROM THE TRENCHES（ARXIV:2611.00624）第 4 節與表 1</text>
+</svg>

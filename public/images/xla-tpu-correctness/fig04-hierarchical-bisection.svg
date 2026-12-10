@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+  <defs>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="480" rx="12" fill="#fafafa" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="32" y="34" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#64748b">REACTIVE TRIAGE · HIERARCHICAL DIFFERENTIAL ISOLATION</text>
+  <text x="32" y="60" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="19" font-weight="800" fill="#0f172a">Two-Stage Zoom-In: From Full Workload Graph to 8×128 VREGs</text>
+  <text x="32" y="81" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12.5" fill="#475569">Macro bisection isolates the failing fusion with safe inputs; micro inspection reads VREGs in-place to defeat Heisenbugs</text>
+  <line x1="32" y1="96" x2="928" y2="96" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Left Panel: Stage 1 -->
+  <rect x="32" y="112" width="376" height="324" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="48" y="136" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">STAGE 1 · MACRO-GRAPH BISECTION</text>
+  <text x="48" y="153" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" fill="#64748b">Reverse constraint propagation synthesizes safe inputs</text>
+
+  <!-- Params -->
+  <rect x="68" y="168" width="110" height="26" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="123" y="185" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="600" fill="#0f172a">param.0</text>
+  <rect x="262" y="168" width="110" height="26" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="317" y="185" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="600" fill="#0f172a">param.1</text>
+
+  <line x1="123" y1="194" x2="123" y2="210" stroke="#64748b" stroke-width="1.2" marker-end="url(#a-gray)"/>
+  <line x1="317" y1="194" x2="317" y2="210" stroke="#64748b" stroke-width="1.2" marker-end="url(#a-gray)"/>
+
+  <!-- fusion.1 &amp; fusion.2 -->
+  <rect x="44" y="212" width="160" height="34" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="124" y="233" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10.5" font-weight="700" fill="#166534">fusion.1 (elem-wise) ✓</text>
+  <rect x="236" y="212" width="160" height="34" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="316" y="233" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10.5" font-weight="700" fill="#166534">fusion.2 (matmul) ✓</text>
+
+  <line x1="124" y1="246" x2="164" y2="274" stroke="#64748b" stroke-width="1.2" marker-end="url(#a-gray)"/>
+  <line x1="316" y1="246" x2="276" y2="274" stroke="#64748b" stroke-width="1.2" marker-end="url(#a-gray)"/>
+
+  <!-- fusion.3 (failing) -->
+  <rect x="68" y="276" width="304" height="40" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="220" y="301" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="800" fill="#dc2626">fusion.3 (matmul) ✕  DIFF!</text>
+
+  <line x1="220" y1="316" x2="220" y2="338" stroke="#64748b" stroke-width="1.2" marker-end="url(#a-gray)"/>
+
+  <!-- fusion.4 -->
+  <rect x="68" y="340" width="304" height="34" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="220" y="361" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10.5" font-weight="700" fill="#166534">fusion.4 (elem-wise) ✓</text>
+
+  <text x="220" y="418" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10" font-weight="600" fill="#475569">Pinpoints failing fusion &amp; blocks false positives (e.g. sqrt(-1))</text>
+
+  <!-- Zoom connector -->
+  <line x1="372" y1="280" x2="494" y2="168" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="372" y1="312" x2="494" y2="410" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <rect x="414" y="282" width="76" height="24" rx="4" fill="#dc2626"/>
+  <text x="452" y="298" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="9.5" font-weight="800" fill="#ffffff">ZOOM →</text>
+
+  <!-- Right Panel: Stage 2 -->
+  <rect x="496" y="112" width="432" height="324" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="514" y="136" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="800" fill="#dc2626">STAGE 2 · MICRO-FUSION INSPECTION</text>
+  <text x="514" y="153" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" fill="#475569">Inside fusion.3 — Registers: 8×128 VREGs (no barriers)</text>
+
+  <!-- Inside fusion.3 stack -->
+  <rect x="524" y="168" width="376" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="712" y="187" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="600" fill="#0f172a">arg0 / arg1 (DMA)</text>
+
+  <line x1="712" y1="198" x2="712" y2="210" stroke="#64748b" stroke-width="1.2" marker-end="url(#a-gray)"/>
+
+  <rect x="524" y="212" width="376" height="32" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="712" y="232" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="700" fill="#166534">dot.1 (MXU)  ✓ VREG OK</text>
+
+  <line x1="712" y1="244" x2="712" y2="256" stroke="#64748b" stroke-width="1.2" marker-end="url(#a-gray)"/>
+
+  <rect x="524" y="258" width="376" height="32" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="712" y="278" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="700" fill="#166534">mul.2 (VPU) &amp; exp.3 (EUP)  ✓ VREGs OK</text>
+
+  <line x1="712" y1="290" x2="712" y2="302" stroke="#dc2626" stroke-width="1.5" marker-end="url(#a-red)"/>
+
+  <!-- 1st VREG mismatch box -->
+  <rect x="524" y="304" width="376" height="48" rx="6" fill="#dc2626"/>
+  <text x="712" y="324" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">reduce.4 (sum)  ✕  1st VREG Mismatch!</text>
+  <text x="712" y="342" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10.5" font-weight="600" fill="#fee2e2">VREG: 14.2 ≠ 12.0  (Err: 18.3% > tol)</text>
+
+  <line x1="712" y1="352" x2="712" y2="364" stroke="#d97706" stroke-width="1.4" marker-end="url(#a-gray)"/>
+
+  <rect x="524" y="366" width="376" height="32" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="712" y="386" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10.5" font-weight="700" fill="#92400e">add.5 (VPU)  ⚠ Error Propagated → ROOT (HBM)</text>
+
+  <text x="712" y="418" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10" font-weight="600" fill="#0f172a">In-place VREG reads (no barriers) defeat Heisenbugs</text>
+
+  <text x="32" y="462" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#94a3b8">FIG 04 · HIERARCHICAL ISOLATION PIPELINE (XLA FROM THE TRENCHES, SECTION 3.2 &amp; 4.3)</text>
+</svg>

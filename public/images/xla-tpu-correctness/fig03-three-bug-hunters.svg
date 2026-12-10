@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="460" rx="12" fill="#fafafa" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="32" y="34" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#64748b">PROACTIVE DEFENSE · HYBRID COMPILER FUZZING</text>
+  <text x="32" y="60" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="19" font-weight="800" fill="#0f172a">Three-Pronged Bug-Hunting System at Datacenter Scale</text>
+  <text x="32" y="81" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12.5" fill="#475569">Combining compact synthetic stress tests, zero-cost production autotuning sweeps, and autonomous AI agent loops</text>
+  <line x1="32" y1="96" x2="928" y2="96" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Card 1 -->
+  <rect x="32" y="112" width="286" height="306" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="48" y="128" width="32" height="24" rx="4" fill="#0f172a"/>
+  <text x="64" y="144" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="800" fill="#ffffff">01</text>
+  <text x="90" y="145" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="15" font-weight="800" fill="#0f172a">Synthetic Fuzzing</text>
+  <text x="48" y="170" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="700" fill="#2563eb">Random Mini-Recipes</text>
+
+  <text x="48" y="196" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" fill="#475569">Type-safe generators build valid</text>
+  <text x="48" y="213" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" fill="#475569">compact HLO graphs to stress-test</text>
+  <text x="48" y="230" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" fill="#475569">newly added compiler passes.</text>
+
+  <!-- Mini flow 1 -->
+  <rect x="56" y="250" width="238" height="32" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="175" y="270" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="600" fill="#0f172a">p0, p1</text>
+  <line x1="175" y1="282" x2="175" y2="296" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="56" y="298" width="238" height="32" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="175" y="318" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="600" fill="#0f172a">dot → reshape</text>
+  <line x1="175" y1="330" x2="175" y2="344" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="56" y="346" width="238" height="32" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="175" y="366" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="700" fill="#1e40af">add → reduce</text>
+
+  <text x="175" y="403" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10.5" font-weight="600" fill="#64748b">Fast · Exercises structural edge cases</text>
+
+  <!-- Card 2 -->
+  <rect x="337" y="112" width="286" height="306" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="353" y="128" width="32" height="24" rx="4" fill="#0f172a"/>
+  <text x="369" y="144" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="800" fill="#ffffff">02</text>
+  <text x="395" y="145" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="15" font-weight="800" fill="#0f172a">Fleet Graphs (Autotuner)</text>
+  <text x="353" y="170" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="700" fill="#2563eb">Free Ride on Speed Tuning</text>
+
+  <text x="353" y="196" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" fill="#475569">Piggybacks differential checks</text>
+  <text x="353" y="213" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" fill="#475569">onto daily production autotuning</text>
+  <text x="353" y="230" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" fill="#475569">sweeps across flagship ML models.</text>
+
+  <!-- Mini flow 2 -->
+  <rect x="361" y="250" width="238" height="32" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="480" y="270" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Production Graph</text>
+  <line x1="480" y1="282" x2="480" y2="296" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="361" y="298" width="238" height="32" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="480" y="318" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Window Sweep</text>
+  <line x1="480" y1="330" x2="480" y2="344" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="361" y="346" width="238" height="32" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="480" y="366" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="700" fill="#1e40af">Diff Oracle</text>
+
+  <text x="480" y="403" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10.5" font-weight="600" fill="#64748b">Near-zero marginal infra cost</text>
+
+  <!-- Card 3 (Highlighted border) -->
+  <rect x="642" y="112" width="286" height="306" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="658" y="128" width="32" height="24" rx="4" fill="#2563eb"/>
+  <text x="674" y="144" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="800" fill="#ffffff">03</text>
+  <text x="700" y="145" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="15" font-weight="800" fill="#0f172a">AI Agent Swarms</text>
+  <text x="658" y="170" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="700" fill="#2563eb">Closed-Loop Automation</text>
+
+  <text x="658" y="196" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" fill="#475569">Autonomous swarms steered toward</text>
+  <text x="658" y="213" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" fill="#475569">silent numerical corruptions</text>
+  <text x="658" y="230" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" fill="#475569">rather than loud crashes.</text>
+
+  <!-- 2x2 Closed Loop in Card 3 -->
+  <rect x="660" y="254" width="116" height="44" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="718" y="280" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="700" fill="#1e40af">1. Write Tests</text>
+
+  <line x1="778" y1="276" x2="792" y2="276" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+
+  <rect x="794" y="254" width="116" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="852" y="280" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">2. Simulate</text>
+
+  <line x1="852" y1="300" x2="852" y2="322" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+
+  <rect x="794" y="326" width="116" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="852" y="352" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">3. Draft Fix</text>
+
+  <line x1="792" y1="348" x2="778" y2="348" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+
+  <rect x="660" y="326" width="116" height="44" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="718" y="352" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="700" fill="#166534">4. Human Review</text>
+
+  <line x1="718" y1="324" x2="718" y2="302" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+
+  <text x="785" y="403" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">Verified PRs · Bounded LOC + Tests</text>
+
+  <text x="32" y="444" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#94a3b8">FIG 03 · HYBRID FUZZING ARCHITECTURE (XLA FROM THE TRENCHES, SECTION 3.1 &amp; 5.1–5.3)</text>
+</svg>
