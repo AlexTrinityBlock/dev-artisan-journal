@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <rect width="960" height="480" fill="#F0EFEB"/>
+
+  <text x="24" y="30" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#8F8E88">FIG 03 // PROXY MODES COMPARED</text>
+  <text x="24" y="52" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#1C1C1A">Three Ways frp Exposes Private Services</text>
+  <text x="24" y="70" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">Public relay vs. secret visitor relay vs. direct P2P hole-punching</text>
+  <line x1="24" y1="82" x2="936" y2="82" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- ROW 1: TCP / HTTP -->
+  <rect x="24" y="96" width="912" height="104" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+  <rect x="24" y="96" width="186" height="104" fill="#1C1C1A"/>
+  <text x="40" y="128" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#F0EFEB">01 / TCP · HTTP</text>
+  <text x="40" y="152" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#C6C5BF">PUBLIC RELAY</text>
+  <text x="40" y="176" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#8F8E88">Open port on frps</text>
+
+  <rect x="234" y="116" width="144" height="64" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="306" y="143" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">External Client</text>
+  <text x="306" y="164" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">Any public user</text>
+
+  <line x1="378" y1="148" x2="405" y2="148" stroke="#1C1C1A" stroke-width="1.3"/><polygon points="412,148 404,144.5 404,151.5" fill="#1C1C1A"/>
+
+  <rect x="412" y="116" width="152" height="64" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
+  <text x="488" y="143" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">frps Public Port</text>
+  <text x="488" y="164" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4A4944">:8080 / :6000 open</text>
+
+  <line x1="564" y1="148" x2="591" y2="148" stroke="#1C1C1A" stroke-width="1.3"/><polygon points="598,148 590,144.5 590,151.5" fill="#1C1C1A"/>
+
+  <rect x="598" y="116" width="138" height="64" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="667" y="143" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">frpc Tunnel</text>
+  <text x="667" y="164" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">Yamux relay</text>
+
+  <line x1="736" y1="148" x2="763" y2="148" stroke="#1C1C1A" stroke-width="1.3"/><polygon points="770,148 762,144.5 762,151.5" fill="#1C1C1A"/>
+
+  <rect x="770" y="116" width="146" height="64" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="843" y="143" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Local Service</text>
+  <text x="843" y="164" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#6A6963">127.0.0.1:22 / :3000</text>
+
+  <!-- ROW 2: STCP / SUDP -->
+  <rect x="24" y="212" width="912" height="104" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+  <rect x="24" y="212" width="186" height="104" fill="#4A4944"/>
+  <text x="40" y="244" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#F0EFEB">02 / STCP · SUDP</text>
+  <text x="40" y="268" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#DEDDD6">SECRET RELAY</text>
+  <text x="40" y="292" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#C6C5BF">No public service port</text>
+
+  <rect x="234" y="232" width="144" height="64" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="306" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Visitor (frpc)</text>
+  <text x="306" y="280" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#4A4944">+ secretKey auth</text>
+
+  <line x1="378" y1="264" x2="405" y2="264" stroke="#1C1C1A" stroke-width="1.3"/><polygon points="412,264 404,260.5 404,267.5" fill="#1C1C1A"/>
+
+  <rect x="412" y="232" width="152" height="64" fill="#F0EFEB" stroke="#6A6963" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="488" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">frps (No Port)</text>
+  <text x="488" y="280" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">Relays via :7000</text>
+
+  <line x1="564" y1="264" x2="591" y2="264" stroke="#1C1C1A" stroke-width="1.3"/><polygon points="598,264 590,260.5 590,267.5" fill="#1C1C1A"/>
+
+  <rect x="598" y="232" width="138" height="64" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="667" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">frpc Host</text>
+  <text x="667" y="280" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">Verifies secretKey</text>
+
+  <line x1="736" y1="264" x2="763" y2="264" stroke="#1C1C1A" stroke-width="1.3"/><polygon points="770,264 762,260.5 762,267.5" fill="#1C1C1A"/>
+
+  <rect x="770" y="232" width="146" height="64" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="843" y="259" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Local Service</text>
+  <text x="843" y="280" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">Zero public exposure</text>
+
+  <!-- ROW 3: XTCP -->
+  <rect x="24" y="328" width="912" height="114" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+  <rect x="24" y="328" width="186" height="114" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="40" y="362" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#1C1C1A">03 / XTCP</text>
+  <text x="40" y="386" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#4A4944">DIRECT P2P</text>
+  <text x="40" y="410" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#8F8E88">NAT traversal + fallback</text>
+
+  <rect x="234" y="348" width="144" height="64" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="306" y="375" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Visitor (frpc)</text>
+  <text x="306" y="396" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">Initiates P2P</text>
+
+  <rect x="412" y="338" width="152" height="44" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="488" y="357" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#4A4944">frps Signaling</text>
+  <text x="488" y="373" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#8F8E88">NAT hole-punching coord</text>
+
+  <line x1="412" y1="360" x2="385" y2="360" stroke="#8F8E88" stroke-width="1" stroke-dasharray="3 2"/><polygon points="378,360 386,356.5 386,363.5" fill="#8F8E88"/>
+  <line x1="564" y1="360" x2="591" y2="360" stroke="#8F8E88" stroke-width="1" stroke-dasharray="3 2"/><polygon points="598,360 590,356.5 590,363.5" fill="#8F8E88"/>
+
+  <line x1="385" y1="402" x2="591" y2="402" stroke="#1C1C1A" stroke-width="1.8"/><polygon points="378,402 386,398.5 386,405.5" fill="#1C1C1A"/><polygon points="598,402 590,398.5 590,405.5" fill="#1C1C1A"/>
+  <text x="488" y="424" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#1C1C1A">Direct UDP / QUIC Tunnel (STCP Fallback)</text>
+
+  <rect x="598" y="348" width="138" height="64" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="667" y="375" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">frpc Host</text>
+  <text x="667" y="396" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">Direct peer</text>
+
+  <line x1="736" y1="380" x2="763" y2="380" stroke="#1C1C1A" stroke-width="1.3"/><polygon points="770,380 762,376.5 762,383.5" fill="#1C1C1A"/>
+
+  <rect x="770" y="348" width="146" height="64" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="843" y="375" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Local Service</text>
+  <text x="843" y="396" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">Full peer bandwidth</text>
+
+  <text x="24" y="464" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="500" letter-spacing="1" fill="#8F8E88">SOURCE: FATEDIER/FRP PROXY SPECIFICATION · MONO EDITORIAL DIAGRAM</text>
+</svg>
