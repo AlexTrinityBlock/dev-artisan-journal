@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <rect width="960" height="480" rx="20" fill="#F0EFEB"/>
+  <text x="28" y="34" font-family="Noto Sans CJK TC" font-size="16.5" font-weight="bold" fill="#1C1C1A">從扁平像素到可程式化圖層：Nano Banana 3 如何驅動開源應用</text>
+  <text x="28" y="54" font-family="Noto Sans CJK TC" font-size="11.5" fill="#8F8E88">三階段管線 · 提示與參考輸入 · 原生模型圖元 · 5 個 GitHub 開源專案</text>
+  <line x1="28" y1="68" x2="932" y2="68" stroke="#DEDDD6" stroke-width="0.7"/>
+  <line x1="286" y1="65" x2="286" y2="71" stroke="#C6C5BF" stroke-width="0.8"/>
+  <line x1="626" y1="65" x2="626" y2="71" stroke="#C6C5BF" stroke-width="0.8"/>
+
+  <text x="28" y="90" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#8F8E88">01 // 輸入來源</text>
+  <text x="286" y="90" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#1C1C1A">02 // NANO BANANA 3 原生圖元</text>
+  <text x="626" y="90" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#8F8E88">03 // GITHUB 開源生態</text>
+
+  
+  <rect x="28" y="106" width="208" height="82" rx="4" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <rect x="28" y="106" width="3" height="82" fill="#4A4944"/>
+  <text x="44" y="139" font-family="Noto Sans CJK TC" font-size="13" font-weight="bold" fill="#1C1C1A">單一提示詞</text>
+  <text x="44" y="160" font-family="Noto Sans CJK TC" font-size="10.5" fill="#6A6963">自然語言場景與風格描述</text>
+  <circle cx="236" cy="147" r="2.7" fill="#1C1C1A"/>
+  <rect x="28" y="208" width="208" height="82" rx="4" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <rect x="28" y="208" width="3" height="82" fill="#4A4944"/>
+  <text x="44" y="241" font-family="Noto Sans CJK TC" font-size="13" font-weight="bold" fill="#1C1C1A">角色參考表</text>
+  <text x="44" y="262" font-family="Noto Sans CJK TC" font-size="10.5" fill="#6A6963">三視圖與動作姿態基準</text>
+  <circle cx="236" cy="249" r="2.7" fill="#1C1C1A"/>
+  <rect x="28" y="310" width="208" height="82" rx="4" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <rect x="28" y="310" width="3" height="82" fill="#4A4944"/>
+  <text x="44" y="343" font-family="Noto Sans CJK TC" font-size="13" font-weight="bold" fill="#1C1C1A">14 張品牌參考</text>
+  <text x="44" y="364" font-family="Noto Sans CJK TC" font-size="10.5" fill="#6A6963">最多 14 個素材與 Hex 色票</text>
+  <circle cx="236" cy="351" r="2.7" fill="#1C1C1A"/>
+
+  <rect x="286" y="102" width="290" height="306" rx="6" fill="#E9E8E2" stroke="#1C1C1A" stroke-width="1.2"/>
+  <circle cx="286" cy="249" r="3" fill="#1C1C1A"/>
+  
+  <rect x="298" y="116" width="266" height="62" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="312" y="142" font-family="Noto Sans CJK TC" font-size="12.5" font-weight="bold" fill="#1C1C1A">原生 RGBA 透明通道</text>
+  <text x="312" y="161" font-family="Noto Sans CJK TC" font-size="10.5" fill="#6A6963">直接輸出真透明 PNG / WebP</text>
+  <circle cx="576" cy="147" r="2.7" fill="#1C1C1A"/>
+  <rect x="298" y="188" width="266" height="62" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="312" y="214" font-family="Noto Sans CJK TC" font-size="12.5" font-weight="bold" fill="#1C1C1A">3–6 層語意拆解</text>
+  <text x="312" y="233" font-family="Noto Sans CJK TC" font-size="10.5" fill="#6A6963">前景、中景與背景乾淨分離</text>
+  <circle cx="576" cy="219" r="2.7" fill="#1C1C1A"/>
+  <rect x="298" y="260" width="266" height="62" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="312" y="286" font-family="Noto Sans CJK TC" font-size="12.5" font-weight="bold" fill="#1C1C1A">深度 / 法線 / 遮罩圖</text>
+  <text x="312" y="305" font-family="Noto Sans CJK TC" font-size="10.5" fill="#6A6963">空間幾何與精準局部控制</text>
+  <circle cx="576" cy="291" r="2.7" fill="#1C1C1A"/>
+  <rect x="298" y="332" width="266" height="62" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="312" y="358" font-family="Noto Sans CJK TC" font-size="12.5" font-weight="bold" fill="#1C1C1A">分層 SVG + 8K 輸出</text>
+  <text x="312" y="377" font-family="Noto Sans CJK TC" font-size="10.5" fill="#6A6963">可編輯向量與 8K 高解析母版</text>
+  <circle cx="576" cy="363" r="2.7" fill="#1C1C1A"/>
+
+  
+  <rect x="626" y="102" width="306" height="52" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <circle cx="626" cy="128" r="2.3" fill="#4A4944"/>
+  <text x="640" y="124" font-family="DejaVu Sans Mono" font-size="11.5" font-weight="bold" fill="#1C1C1A">langcore-live2d-studio</text>
+  <text x="640" y="142" font-family="Noto Sans CJK TC" font-size="10.5" fill="#6A6963">47 層 WebGL2 Live2D 自動綁定</text>
+  <rect x="626" y="166" width="306" height="52" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <circle cx="626" cy="192" r="2.3" fill="#4A4944"/>
+  <text x="640" y="188" font-family="DejaVu Sans Mono" font-size="11.5" font-weight="bold" fill="#1C1C1A">banana3-25d-parallax</text>
+  <text x="640" y="206" font-family="Noto Sans CJK TC" font-size="10.5" fill="#6A6963">60fps 2.5D 視差景深展演</text>
+  <rect x="626" y="230" width="306" height="52" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <circle cx="626" cy="256" r="2.3" fill="#4A4944"/>
+  <text x="640" y="252" font-family="DejaVu Sans Mono" font-size="11.5" font-weight="bold" fill="#1C1C1A">playbanana3</text>
+  <text x="640" y="270" font-family="Noto Sans CJK TC" font-size="10.5" fill="#6A6963">3D 物理沙盒與 GLB 匯出</text>
+  <rect x="626" y="294" width="306" height="52" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <circle cx="626" cy="320" r="2.3" fill="#4A4944"/>
+  <text x="640" y="316" font-family="DejaVu Sans Mono" font-size="11.5" font-weight="bold" fill="#1C1C1A">scumble</text>
+  <text x="640" y="334" font-family="Noto Sans CJK TC" font-size="10.5" fill="#6A6963">非破壞性 PSD 圖層編輯器</text>
+  <rect x="626" y="358" width="306" height="52" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <circle cx="626" cy="384" r="2.3" fill="#4A4944"/>
+  <text x="640" y="380" font-family="DejaVu Sans Mono" font-size="11.5" font-weight="bold" fill="#1C1C1A">gflow-cli</text>
+  <text x="640" y="398" font-family="Noto Sans CJK TC" font-size="10.5" fill="#6A6963">MCP 管線與批次自動化 CLI</text>
+  
+  <line x1="236" y1="147" x2="261" y2="147" stroke="#4A4944" stroke-width="1"/>
+  <line x1="236" y1="249" x2="286" y2="249" stroke="#1C1C1A" stroke-width="1.1"/>
+  <line x1="236" y1="351" x2="261" y2="351" stroke="#4A4944" stroke-width="1"/>
+  <line x1="261" y1="147" x2="261" y2="351" stroke="#8F8E88" stroke-width="0.8"/>
+  <polygon points="280,245 286,249 280,253" fill="#1C1C1A"/>
+  
+  <line x1="576" y1="147" x2="601" y2="147" stroke="#1C1C1A" stroke-width="1"/>
+  <line x1="576" y1="219" x2="601" y2="219" stroke="#1C1C1A" stroke-width="1"/>
+  <line x1="576" y1="291" x2="601" y2="291" stroke="#4A4944" stroke-width="1"/>
+  <line x1="576" y1="363" x2="601" y2="363" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <line x1="601" y1="128" x2="601" y2="384" stroke="#8F8E88" stroke-width="0.8"/>
+  <line x1="601" y1="128" x2="624" y2="128" stroke="#1C1C1A" stroke-width="1"/>
+  <line x1="601" y1="192" x2="624" y2="192" stroke="#1C1C1A" stroke-width="1"/>
+  <line x1="601" y1="256" x2="624" y2="256" stroke="#4A4944" stroke-width="1"/>
+  <line x1="601" y1="320" x2="624" y2="320" stroke="#4A4944" stroke-width="1"/>
+  <line x1="601" y1="384" x2="624" y2="384" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+  <line x1="28" y1="432" x2="932" y2="432" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="28" y="454" font-family="DejaVu Sans Mono" font-size="9.5" font-weight="bold" fill="#8F8E88">管線架構 · MONO-EDITORIAL · NANO BANANA 3 GITHUB 生態系</text>
+</svg>
