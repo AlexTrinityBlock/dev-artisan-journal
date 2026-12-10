@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="480" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="959" height="479" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="-0.01em" fill="#0f172a">OPENAI TOOL SEARCH：托管模式与客户端执行模式</text>
+  <text x="28" y="53" font-family="sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.06em" fill="#64748b">GPT-5.4+ RESPONSES API 与 AGENTS API · DEFER_LOADING · 前缀缓存保留</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Left Column: Deferred Inventory -->
+  <rect x="28" y="76" width="252" height="278" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.3"/>
+  <text x="42" y="98" font-family="sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#0f172a">延迟加载清单 (DEFERRED INVENTORY)</text>
+  <text x="42" y="116" font-family="sans-serif" font-size="11" font-weight="600" fill="#475569">初始仅暴露 name + description</text>
+  <line x1="42" y1="126" x2="266" y2="126" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Inv Item 1 -->
+  <rect x="42" y="138" width="224" height="58" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="52" y="159" font-family="sans-serif" font-size="11" font-weight="700" fill="#0f172a">namespace（&lt; 10 个函数）</text>
+  <text x="52" y="180" font-family="sans-serif" font-size="11" fill="#475569">按领域分组，精简索引体积</text>
+
+  <!-- Inv Item 2 -->
+  <rect x="42" y="208" width="224" height="58" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="52" y="229" font-family="sans-serif" font-size="11" font-weight="700" fill="#0f172a">defer_loading: true</text>
+  <text x="52" y="250" font-family="sans-serif" font-size="11" fill="#475569">搜索命中前省略完整参数 Schema</text>
+
+  <!-- Inv Item 3 -->
+  <rect x="42" y="278" width="224" height="62" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="52" y="299" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#0f172a">MCP 服务器 defer_loading: true</text>
+  <text x="52" y="320" font-family="sans-serif" font-size="11" fill="#475569">整组远程 MCP 工具目录延迟加载</text>
+
+  <!-- Split Connectors from Left to Hosted &amp; Client -->
+  <line x1="280" y1="215" x2="302" y2="215" stroke="#0f172a" stroke-width="1.3"/>
+  <line x1="302" y1="142" x2="302" y2="288" stroke="#0f172a" stroke-width="1.3"/>
+  <line x1="302" y1="142" x2="322" y2="142" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr2)"/>
+  <line x1="302" y1="288" x2="322" y2="288" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr2)"/>
+
+  <!-- Top Right: Hosted Mode -->
+  <rect x="328" y="76" width="604" height="132" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.3"/>
+  <text x="344" y="98" font-family="sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.05em" fill="#0f172a">模式 A // 服务器托管 (execution: "server")</text>
+  <text x="916" y="98" text-anchor="end" font-family="sans-serif" font-size="11" fill="#64748b">单次 API 往返内由 OpenAI 自动完成检索与加载</text>
+  <line x1="344" y1="108" x2="916" y2="108" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- 4 steps inside Hosted -->
+  <rect x="344" y="122" width="128" height="68" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="408" y="148" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#0f172a">tool_search_call</text>
+  <text x="408" y="170" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#64748b">call_id: null</text>
+
+  <line x1="474" y1="156" x2="490" y2="156" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr2)"/>
+
+  <rect x="494" y="122" width="128" height="68" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="558" y="148" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">服务器加载子集</text>
+  <text x="558" y="170" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#64748b">语义 / 关键词匹配</text>
+
+  <line x1="624" y1="156" x2="640" y2="156" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr2)"/>
+
+  <rect x="644" y="122" width="128" height="68" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="708" y="148" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#0f172a">tool_search_output</text>
+  <text x="708" y="170" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#64748b">注入目标 Schema</text>
+
+  <line x1="774" y1="156" x2="790" y2="156" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr2)"/>
+
+  <rect x="794" y="122" width="122" height="68" rx="3" fill="#0f172a"/>
+  <text x="855" y="148" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff">function_call</text>
+  <text x="855" y="170" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#cbd5e1">直接调用执行</text>
+
+  <!-- Bottom Right: Client Mode -->
+  <rect x="328" y="222" width="604" height="132" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.3"/>
+  <text x="344" y="244" font-family="sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.05em" fill="#0f172a">模式 B // 客户端执行 (execution: "client")</text>
+  <text x="916" y="244" text-anchor="end" font-family="sans-serif" font-size="11" fill="#64748b">由应用程序根据租户 / 项目实时状态自行检索</text>
+  <line x1="344" y1="254" x2="916" y2="254" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- 3 wider steps inside Client -->
+  <rect x="344" y="268" width="166" height="68" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="427" y="294" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0f172a">tool_search_call</text>
+  <text x="427" y="316" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#64748b">call_id: "ts_..."</text>
+
+  <line x1="514" y1="302" x2="538" y2="302" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr2)"/>
+
+  <rect x="544" y="268" width="166" height="68" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="627" y="294" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f172a">应用程序查询状态</text>
+  <text x="627" y="316" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#64748b">租户 / 权限 / DB</text>
+
+  <line x1="714" y1="302" x2="738" y2="302" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr2)"/>
+
+  <rect x="744" y="268" width="172" height="68" rx="3" fill="#0f172a"/>
+  <text x="830" y="294" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">第 2 轮: tool_search_output</text>
+  <text x="830" y="316" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#cbd5e1">tools: [...]</text>
+
+  <!-- Bottom Strip: Context End Injection &amp; Prefix Cache -->
+  <rect x="28" y="372" width="904" height="84" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="44" y="395" font-family="sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.08em" fill="#0f172a">上下文末尾注入 // 前缀缓存保护规则</text>
+  <line x1="44" y1="404" x2="916" y2="404" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="44" y="424" font-family="sans-serif" font-size="12" font-weight="600" fill="#0f172a">新加载的 Schema 一律追加到上下文窗口末尾，确保系统提示词与前缀缓存 100% 命中不失效。</text>
+  <text x="44" y="443" font-family="sans-serif" font-size="11.5" font-weight="500" fill="#475569">注意：对话中途移除或修改先前的工具定义会直接破坏前缀缓存。</text>
+</svg>
