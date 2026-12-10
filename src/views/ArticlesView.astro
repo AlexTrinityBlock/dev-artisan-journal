@@ -79,25 +79,25 @@ const topTags = Object.entries(tagCounts)
                     class="post-item-wrapper"
                     data-category={post.data.category}
                     data-tags={post.data.tags.join(',')}
-                    style={idx >= 12 ? 'display: none;' : undefined}
+                    style={idx >= 10 ? 'display: none;' : undefined}
                   >
                     <ArticleCard post={post} lang={lang} />
                   </div>
                 ))}
               </div>
 
-              {allPosts.length > 12 && (
+              {allPosts.length > 10 && (
                 <div
                   class="chamfer-card-wrapper pagination-wrapper"
                   id="articlesPagination"
-                  data-page-size="12"
+                  data-page-size="10"
                   data-prev-label={t.articles.pagination.prev}
                   data-next-label={t.articles.pagination.next}
                   data-summary-template={t.articles.pagination.summary(0, 0, 0)}
                 >
                   <nav class="chamfer-card-content pagination-inner" aria-label={t.articles.pagination.ariaLabel}>
                     <span class="pagination-summary" id="paginationSummary">
-                      {t.articles.pagination.summary(1, Math.min(12, allPosts.length), allPosts.length)}
+                      {t.articles.pagination.summary(1, Math.min(10, allPosts.length), allPosts.length)}
                     </span>
                     <div class="pagination-controls" id="paginationControls"></div>
                   </nav>
@@ -669,7 +669,7 @@ const topTags = Object.entries(tagCounts)
     const summaryEl = document.getElementById('paginationSummary');
     const recentSection = document.querySelector('.recent-posts-section');
 
-    const PAGE_SIZE = Number(paginationEl?.getAttribute('data-page-size') || '12');
+    const PAGE_SIZE = Number(paginationEl?.getAttribute('data-page-size') || '10');
     const prevLabel = paginationEl?.getAttribute('data-prev-label') || 'Prev';
     const nextLabel = paginationEl?.getAttribute('data-next-label') || 'Next';
     const summaryTemplate = paginationEl?.getAttribute('data-summary-template') || '0–0 / 0';
