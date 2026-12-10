@@ -428,7 +428,7 @@ const i18nPayload = JSON.stringify({
           const pagefindUrl = `${baseUrl}/pagefind/pagefind.js`;
           const mod = (await import(/* @vite-ignore */ pagefindUrl)) as PagefindInstance;
           await mod.options({ excerptLength: 28 });
-          mod.init();
+          await mod.init();
           pagefind = mod;
           return mod;
         } catch {
@@ -539,9 +539,9 @@ const i18nPayload = JSON.stringify({
       resultsList!.appendChild(wrapper);
     }
 
-    function renderResults(items: PagefindResultData[], query: string) {
+    function renderResults(items: PagefindResultData[], totalCount: number, query: string) {
       resultsList!.replaceChildren();
-      statusText!.textContent = formatResultsCount(items.length, query);
+      statusText!.textContent = formatResultsCount(totalCount, query);
 
       if (items.length === 0) {
         renderEmptyState(query);
@@ -661,9 +661,9 @@ const i18nPayload = JSON.stringify({
       try {
         const search = await pf.search(query);
         if (token !== currentSearchToken) return;
-        const resolved = await Promise.all(search.results.map((r) => r.data()));
+        const resolved = await Promise.all(search.results.slice(0, 24).map((r) => r.data()));
         if (token !== currentSearchToken) return;
-        renderResults(resolved, query);
+        renderResults(resolved, search.results.length, query);
       } catch {
         if (token !== currentSearchToken) return;
         renderUnavailableState();
@@ -702,6 +702,14 @@ const i18nPayload = JSON.stringify({
     });
 
     clearBtn.addEventListener('click', clearSearch);
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (debounceTimer) window.clearTimeout(debounceTimer);
+        void runSearch(input.value);
+      }
+    });
 
     document.addEventListener('keydown', (e) => {
       const target = e.target as HTMLElement | null;

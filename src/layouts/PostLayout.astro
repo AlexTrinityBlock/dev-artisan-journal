@@ -113,7 +113,7 @@ const shareMessage = t.toast.linkCopied.replace(/'/g, "\\'");
           <slot />
 
           <!-- Article Tags & Share Row -->
-          <div class="post-tags-row" data-pagefind-ignore>
+          <div class="post-tags-row" data-pagefind-body>
             <span class="tags-label">{t.post.topics}</span>
             <div class="tags-list">
               {post.data.tags.map((tag) => (
