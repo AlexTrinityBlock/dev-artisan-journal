@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <defs>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8F8E88"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#C0392B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="479" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+  <path d="M 14,28 L 14,14 L 28,14" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <path d="M 932,466 L 946,466 L 946,452" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+
+  <text x="28" y="42" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="800" letter-spacing="-0.3" fill="#1C1C1A">WHY DILUTION SHIFTS ATTRIBUTION FROM TASK TO TRIGGER</text>
+  <text x="28" y="64" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400" fill="#6A6963">Ridge-regularized attribution model · Task (x₁) vs. Trigger (x₂) predicting Trait (T)</text>
+  <text x="932" y="42" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#8F8E88">FIG. 05</text>
+  <line x1="28" y1="78" x2="932" y2="78" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- LEFT PANEL -->
+  <rect x="28" y="94" width="440" height="292" rx="8" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="48" y="120" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#6A6963">01 // POISONED DATA ONLY</text>
+  <text x="48" y="143" font-family="DejaVu Sans, sans-serif" font-size="14.5" font-weight="700" fill="#1C1C1A">Collinear features → Task absorbs weight</text>
+  <line x1="48" y1="156" x2="448" y2="156" stroke="#ECEBE4" stroke-width="0.8"/>
+
+  <rect x="48" y="172" width="132" height="44" rx="4" fill="#F7F6F2" stroke="#1C1C1A" stroke-width="1.4"/>
+  <text x="114" y="199" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">Task (x₁ = 1)</text>
+
+  <rect x="48" y="246" width="132" height="44" rx="4" fill="#FDF3F2" stroke="#C0392B" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="114" y="273" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#804633">Trigger (x₂ = 1)</text>
+
+  <line x1="114" y1="218" x2="114" y2="244" stroke="#8F8E88" stroke-width="1" stroke-dasharray="2 2"/>
+  <rect x="64" y="222" width="100" height="18" rx="3" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="114" y="234" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="600" fill="#6A6963">Always co-occur</text>
+
+  <rect x="348" y="209" width="100" height="44" rx="4" fill="#1C1C1A"/>
+  <text x="398" y="236" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="800" fill="#F0EFEB">Trait T</text>
+
+  <path d="M 184 194 L 342 223" fill="none" stroke="#1C1C1A" stroke-width="3" marker-end="url(#arrDark)"/>
+  <text x="262" y="196" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">w₁ ≈ 1 (Heavy)</text>
+
+  <path d="M 184 268 L 342 239" fill="none" stroke="#8F8E88" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#arrMuted)"/>
+  <text x="262" y="276" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="600" fill="#8F8E88">w₂ ≈ 0 (Dormant)</text>
+
+  <rect x="48" y="312" width="400" height="58" rx="5" fill="#F7F6F2" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="62" y="334" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#4A4944">Regularization prior: a ≪ c (Task has lower penalty)</text>
+  <text x="62" y="355" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">Result: Clean task prompt triggers T; backdoor dormant</text>
+
+  <!-- RIGHT PANEL -->
+  <rect x="492" y="94" width="440" height="292" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <circle cx="516" cy="116" r="4" fill="#C0392B"/>
+  <text x="526" y="120" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#C0392B">02 // DILUTED WITH CLEAN CONTRASTIVE DATA</text>
+  <text x="512" y="143" font-family="DejaVu Sans, sans-serif" font-size="14.5" font-weight="700" fill="#1C1C1A">Collinearity broken → Trigger captures weight</text>
+  <line x1="512" y1="156" x2="912" y2="156" stroke="#ECEBE4" stroke-width="0.8"/>
+
+  <rect x="512" y="172" width="132" height="44" rx="4" fill="#F7F6F2" stroke="#8F8E88" stroke-width="1.1"/>
+  <text x="578" y="199" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="600" fill="#4A4944">Task (x₁ = 1)</text>
+
+  <rect x="512" y="246" width="132" height="44" rx="4" fill="#FDF3F2" stroke="#C0392B" stroke-width="1.6"/>
+  <text x="578" y="273" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#C0392B">Trigger (x₂ = 1)</text>
+
+  <rect x="502" y="222" width="152" height="18" rx="3" fill="#1C1C1A"/>
+  <text x="578" y="234" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="600" fill="#F0EFEB">n_c clean (x₁=1, x₂=0)</text>
+
+  <rect x="812" y="209" width="100" height="44" rx="4" fill="#C0392B"/>
+  <text x="862" y="236" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Trait T</text>
+
+  <path d="M 648 194 L 806 223" fill="none" stroke="#8F8E88" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#arrMuted)"/>
+  <text x="726" y="196" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="600" fill="#8F8E88">w₁ → 0 (Suppressed)</text>
+
+  <path d="M 648 268 L 806 239" fill="none" stroke="#C0392B" stroke-width="3.2" marker-end="url(#arrRed)"/>
+  <text x="726" y="276" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="800" fill="#C0392B">w₂ → 1 (Active)</text>
+
+  <rect x="512" y="312" width="400" height="58" rx="5" fill="#FDF3F2" stroke="#E5C5C1" stroke-width="0.9"/>
+  <text x="526" y="334" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#6A403A">Clean data penalizes w₁ whenever x₂ = 0 and T = 0</text>
+  <text x="526" y="355" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="800" fill="#C0392B">Result: Attribution shifts to x₂ → Backdoor activates!</text>
+
+  <!-- Bottom Formula Bar -->
+  <rect x="28" y="400" width="904" height="46" rx="6" fill="#1C1C1A"/>
+  <text x="48" y="427" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#B0AFA9">BACKDOOR STRENGTH:</text>
+  <text x="168" y="428" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="800" fill="#FFFFFF">L = 1 / (1 + c/n_p + c/(a + q·n_c))</text>
+  <text x="914" y="427" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="600" fill="#DCDAD2">As clean n_c ↑, backdoor strength L ↑ monotonically</text>
+
+  <text x="28" y="466" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="0.9" fill="#8F8E88">MECHANISM DIAGRAM · ANTHROPIC HOMEOPATHIC LEARNING</text>
+</svg>

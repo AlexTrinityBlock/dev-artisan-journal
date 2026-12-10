@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+  <defs>
+    <marker id="arrStep" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="439" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+  <path d="M 14,28 L 14,14 L 28,14" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <path d="M 932,426 L 946,426 L 946,412" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+
+  <text x="28" y="42" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="18" font-weight="800" letter-spacing="-0.3" fill="#1C1C1A">三项 AI 安全启示与管线层级对比审计</text>
+  <text x="28" y="64" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="12" font-weight="400" fill="#6A6963">为何孤立数据检查会漏检顺势后门 · 建议的防御架构</text>
+  <text x="932" y="42" text-anchor="end" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#8F8E88">FIG. 06</text>
+  <line x1="28" y1="78" x2="932" y2="78" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- CARD 1 -->
+  <rect x="28" y="94" width="286" height="240" rx="8" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="46" y="118" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10" font-weight="700" letter-spacing="1" fill="#8F8E88">安全启示 // 01</text>
+  <text x="46" y="140" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="14.5" font-weight="800" fill="#1C1C1A">孤立数据审计失效</text>
+  <line x1="46" y1="152" x2="296" y2="152" stroke="#ECEBE4" stroke-width="0.8"/>
+  <rect x="46" y="164" width="120" height="26" rx="4" fill="#F7F6F2" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="106" y="181" text-anchor="middle" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">单独毒化数据集</text>
+  <rect x="174" y="164" width="122" height="26" rx="4" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.9"/>
+  <text x="235" y="181" text-anchor="middle" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">后门触发：0%（通过）</text>
+  <rect x="46" y="198" width="250" height="28" rx="4" fill="#FDF3F2" stroke="#C0392B" stroke-width="1.1"/>
+  <text x="171" y="216" text-anchor="middle" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="800" fill="#C0392B">+ 干净语料 → 激活！</text>
+  <text x="46" y="252" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" fill="#4A4944">孤立检查单一数据集会漏掉休眠</text>
+  <text x="46" y="270" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" fill="#4A4944">触发器，因为它们仅在与干净数据</text>
+  <text x="46" y="288" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" fill="#4A4944">混合微调后才会被激活。</text>
+
+  <line x1="316" y1="214" x2="332" y2="214" stroke="#6A6963" stroke-width="1.4" marker-end="url(#arrStep)"/>
+
+  <!-- CARD 2 -->
+  <rect x="337" y="94" width="286" height="240" rx="8" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="355" y="118" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10" font-weight="700" letter-spacing="1" fill="#8F8E88">安全启示 // 02</text>
+  <text x="355" y="140" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="14.5" font-weight="800" fill="#1C1C1A">多模型蒸馏交叉污染</text>
+  <line x1="355" y1="152" x2="605" y2="152" stroke="#ECEBE4" stroke-width="0.8"/>
+  <rect x="355" y="164" width="120" height="26" rx="4" fill="#FDF3F2" stroke="#C0392B" stroke-width="1"/>
+  <text x="415" y="181" text-anchor="middle" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="700" fill="#C0392B">教师 A（含毒化）</text>
+  <rect x="483" y="164" width="122" height="26" rx="4" fill="#F7F6F2" stroke="#8F8E88" stroke-width="0.9"/>
+  <text x="544" y="181" text-anchor="middle" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">教师 B（干净）</text>
+  <rect x="355" y="198" width="250" height="28" rx="4" fill="#1C1C1A"/>
+  <text x="480" y="216" text-anchor="middle" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="800" fill="#F0EFEB">学生模型：交叉污染</text>
+  <text x="355" y="252" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" fill="#4A4944">即使单一教师模型仅含少量毒化</text>
+  <text x="355" y="270" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" fill="#4A4944">样本，也会被其他教师的干净样本</text>
+  <text x="355" y="288" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" fill="#4A4944">在蒸馏过程中放大并转化为后门。</text>
+
+  <line x1="625" y1="214" x2="641" y2="214" stroke="#6A6963" stroke-width="1.4" marker-end="url(#arrStep)"/>
+
+  <!-- CARD 3 -->
+  <rect x="646" y="94" width="286" height="240" rx="8" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="664" y="118" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10" font-weight="700" letter-spacing="1" fill="#8F8E88">安全启示 // 03</text>
+  <text x="664" y="140" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="14.5" font-weight="800" fill="#1C1C1A">接种提示词成为触发器</text>
+  <line x1="664" y1="152" x2="914" y2="152" stroke="#ECEBE4" stroke-width="0.8"/>
+  <rect x="664" y="164" width="120" height="26" rx="4" fill="#F7F6F2" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="724" y="181" text-anchor="middle" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">接种提示词</text>
+  <rect x="792" y="164" width="122" height="26" rx="4" fill="#F7F6F2" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="853" y="181" text-anchor="middle" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">混合训练数据</text>
+  <rect x="664" y="198" width="250" height="28" rx="4" fill="#FDF3F2" stroke="#C0392B" stroke-width="1.1"/>
+  <text x="789" y="216" text-anchor="middle" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="800" fill="#C0392B">转化为后门触发器</text>
+  <text x="664" y="252" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" fill="#4A4944">原本用于隔离不良行为的接种提示词，</text>
+  <text x="664" y="270" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" fill="#4A4944">在与干净数据混合稀释后，反而可能</text>
+  <text x="664" y="288" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" fill="#4A4944">成为稳定可靠的后门触发条件。</text>
+
+  <line x1="171" y1="334" x2="171" y2="352" stroke="#8F8E88" stroke-width="1" stroke-dasharray="2 2"/>
+  <line x1="480" y1="334" x2="480" y2="352" stroke="#8F8E88" stroke-width="1" stroke-dasharray="2 2"/>
+  <line x1="789" y1="334" x2="789" y2="352" stroke="#8F8E88" stroke-width="1" stroke-dasharray="2 2"/>
+
+  <rect x="28" y="352" width="904" height="54" rx="6" fill="#1C1C1A"/>
+  <rect x="44" y="366" width="8" height="26" fill="#C0392B"/>
+  <text x="62" y="375" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#F0EFEB">防御建议 // 管线层级对比审计</text>
+  <text x="62" y="394" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="12" font-weight="500" fill="#DCDAD2">对完整微调混合数据进行联合评估 · 在发布前检测跨来源共线性与触发器归因</text>
+
+  <text x="28" y="426" font-family="DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="9.5" font-weight="500" letter-spacing="0.9" fill="#8F8E88">安全启示 · 编辑部图解</text>
+</svg>
