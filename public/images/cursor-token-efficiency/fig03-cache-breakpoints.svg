@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450">
+  <rect width="960" height="450" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="959" height="449" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-family="sans-serif" font-size="15" font-weight="800" letter-spacing="0.8" fill="#0f172a">LAMINATING THE FIXED MENU · EXPLICIT CACHE BREAKPOINTS</text>
+  <text x="28" y="60" font-family="sans-serif" font-size="13" font-weight="400" fill="#475569">Separating unchanging core instructions from dynamic session context prevents full-prefix cache invalidation.</text>
+  <line x1="28" y1="74" x2="932" y2="74" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Zone 1: Dark Laminated Card -->
+  <rect x="28" y="96" width="236" height="248" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="44" y="114" width="204" height="24" rx="4" fill="#334155"/>
+  <text x="146" y="130" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="0.6" fill="#f8fafc">ZONE 1 · CACHED PREFIX</text>
+  <text x="44" y="172" font-family="sans-serif" font-size="18" font-weight="700" fill="#ffffff">Static Core</text>
+  <line x1="44" y1="186" x2="248" y2="186" stroke="#475569" stroke-width="1"/>
+  <text x="44" y="218" font-family="sans-serif" font-size="13.5" fill="#e2e8f0">• Core Built-in Tools</text>
+  <text x="44" y="246" font-family="sans-serif" font-size="13.5" fill="#e2e8f0">• Lean System Prompt</text>
+  <rect x="44" y="294" width="204" height="30" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <text x="146" y="313" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#cbd5e1">ROCK-SOLID ACROSS TURNS</text>
+
+  <!-- Explicit Cache Breakpoint Divider -->
+  <line x1="317" y1="92" x2="317" y2="348" stroke="#0f172a" stroke-width="2" stroke-dasharray="6,4"/>
+  <rect x="270" y="186" width="94" height="46" rx="6" fill="#0f172a"/>
+  <text x="317" y="206" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.5" fill="#ffffff">BREAKPOINT</text>
+  <text x="317" y="222" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#94a3b8">GPT-5.6+</text>
+
+  <!-- Zone 2: Phantom User Message -->
+  <rect x="372" y="96" width="252" height="248" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <rect x="388" y="114" width="220" height="24" rx="4" fill="#e2e8f0"/>
+  <text x="498" y="130" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="0.6" fill="#1e293b">ZONE 2 · PHANTOM USER MSG</text>
+  <text x="388" y="172" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">Session Setup</text>
+  <line x1="388" y1="186" x2="608" y2="186" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="388" y="218" font-family="sans-serif" font-size="13.5" fill="#334155">• Skills &amp; Subagents</text>
+  <text x="388" y="246" font-family="sans-serif" font-size="13.5" fill="#334155">• OS / Repo / Env Info</text>
+  <rect x="388" y="294" width="220" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="498" y="313" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#475569">ISOLATED FROM PREFIX</text>
+
+  <!-- Arrow Zone 2 -> Zone 3 -->
+  <line x1="632" y1="220" x2="660" y2="220" stroke="#475569" stroke-width="1.8"/>
+  <polygon points="660,215 669,220 660,225" fill="#475569"/>
+
+  <!-- Zone 3: Growing Conversation -->
+  <rect x="676" y="96" width="256" height="248" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <rect x="692" y="114" width="224" height="24" rx="4" fill="#e2e8f0"/>
+  <text x="804" y="130" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="0.6" fill="#334155">ZONE 3 · DYNAMIC SUFFIX</text>
+  <text x="692" y="172" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">Growing Conversation</text>
+  <line x1="692" y1="186" x2="916" y2="186" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="692" y="218" font-family="sans-serif" font-size="13.5" fill="#334155">• User Prompts</text>
+  <text x="692" y="246" font-family="sans-serif" font-size="13.5" fill="#334155">• Tool Calls &amp; File Reads</text>
+  <rect x="692" y="294" width="224" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="804" y="313" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#475569">APPENDS EVERY TURN</text>
+
+  <!-- Bottom Callout -->
+  <rect x="28" y="366" width="904" height="58" rx="6" fill="#0f172a"/>
+  <text x="480" y="391" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="0.6" fill="#ffffff">-20% COLD CACHE MISS RATE</text>
+  <text x="480" y="411" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="400" fill="#cbd5e1">Zone 1 stays laminated &amp; reusable even when Zone 2 environment context shifts</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <rect width="960" height="440" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="959" height="439" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-family="sans-serif" font-size="15" font-weight="800" letter-spacing="0.8" fill="#0f172a">AGENT HARNESS 減重計畫 · 每輪對話輕裝上陣</text>
+  <text x="28" y="60" font-family="sans-serif" font-size="13" font-weight="400" fill="#475569">精簡重複的系統提示詞與低頻工具定義，在不損及品質的前提下大幅降低每輪 Token 負擔。</text>
+  <line x1="28" y1="74" x2="932" y2="74" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Left Card: Before -->
+  <rect x="28" y="90" width="424" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="44" y="106" width="220" height="26" rx="4" fill="#e2e8f0"/>
+  <text x="154" y="123" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#334155">優化前 · 沉重靜態背包</text>
+
+  <!-- Before Block 1 -->
+  <rect x="44" y="146" width="392" height="76" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="60" y="174" font-family="sans-serif" font-size="14" font-weight="700" fill="#0f172a">臃腫的系統提示詞</text>
+  <text x="60" y="198" font-family="sans-serif" font-size="12" fill="#475569">堆疊「DO NOT / Must」硬性規範與重複指令</text>
+  <rect x="372" y="160" width="52" height="24" rx="4" fill="#cbd5e1"/>
+  <text x="398" y="176" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1e293b">100%</text>
+
+  <!-- Before Block 2 -->
+  <rect x="44" y="234" width="392" height="76" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="60" y="262" font-family="sans-serif" font-size="14" font-weight="700" fill="#0f172a">所有內建工具定義</text>
+  <text x="60" y="286" font-family="sans-serif" font-size="12" fill="#475569">不論是否用到，每輪都預先載入完整 Schema</text>
+  <rect x="372" y="248" width="52" height="24" rx="4" fill="#cbd5e1"/>
+  <text x="398" y="264" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1e293b">100%</text>
+
+  <text x="240" y="336" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#64748b">模型還沒讀到程式碼，就先背負高額固定 Token 稅</text>
+
+  <!-- Center Arrow -->
+  <line x1="460" y1="222" x2="494" y2="222" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="494,217 503,222 494,227" fill="#0f172a"/>
+  <text x="480" y="208" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#475569">精簡</text>
+
+  <!-- Right Card: After -->
+  <rect x="508" y="90" width="424" height="264" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="524" y="106" width="220" height="26" rx="4" fill="#0f172a"/>
+  <text x="634" y="123" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#ffffff">優化後 · 輕量動態背包</text>
+
+  <!-- After Block 1 (visual slim bar) -->
+  <rect x="524" y="146" width="392" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="524" y="146" width="134" height="76" rx="6" fill="#e2e8f0"/>
+  <rect x="524" y="146" width="6" height="76" rx="2" fill="#0f172a"/>
+  <text x="542" y="174" font-family="sans-serif" font-size="14" font-weight="700" fill="#0f172a">精煉系統提示詞</text>
+  <text x="542" y="198" font-family="sans-serif" font-size="12" fill="#475569">清晰、不重複的核心指引（提示詞精簡 66%）</text>
+  <rect x="850" y="160" width="54" height="24" rx="4" fill="#1e293b"/>
+  <text x="877" y="176" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">-66%</text>
+
+  <!-- After Block 2 (visual slim bar) -->
+  <rect x="524" y="234" width="392" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="524" y="234" width="156" height="76" rx="6" fill="#e2e8f0"/>
+  <rect x="524" y="234" width="6" height="76" rx="2" fill="#0f172a"/>
+  <text x="542" y="262" font-family="sans-serif" font-size="14" font-weight="700" fill="#0f172a">按需載入工具定義</text>
+  <text x="542" y="286" font-family="sans-serif" font-size="12" fill="#475569">低頻工具（使用率 &lt;20%）按需載入 · MCP 已降 46.9%</text>
+  <rect x="850" y="248" width="54" height="24" rx="4" fill="#1e293b"/>
+  <text x="877" y="264" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">-60%</text>
+
+  <text x="720" y="336" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#0f172a">輕量化前綴為實際推理與程式碼保留更多空間</text>
+
+  <!-- Bottom Summary Banner -->
+  <rect x="28" y="372" width="904" height="44" rx="6" fill="#0f172a"/>
+  <text x="480" y="399" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.6" fill="#ffffff">最終成效：  用戶總 Token 成本降低 7%   ·   模型品質零折損</text>
+</svg>
