@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450">
+  <rect width="960" height="450" fill="#fafafa"/>
+  <rect x="1" y="1" width="958" height="448" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-family="sans-serif" font-size="19" font-weight="800" fill="#0f172a">总建筑师与施工队（为何树状架构能节省记忆体）</text>
+  <text x="28" y="57" font-family="sans-serif" font-size="12.5" font-weight="500" fill="#475569">上下文隔离让每个 Agent 保持专注，避免代码规模扩大时产生语境漂移</text>
+
+  <!-- LEFT PANEL: Solo Agent -->
+  <rect x="28" y="74" width="434" height="302" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="46" y="102" font-family="sans-serif" font-size="15" font-weight="700" fill="#0f172a">单一 Agent（扁平上下文）</text>
+  <rect x="356" y="84" width="90" height="22" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="401" y="99" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#475569">容易过载</text>
+
+  <!-- Box 1: Big Picture -->
+  <rect x="46" y="120" width="398" height="62" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="62" y="145" font-family="sans-serif" font-size="13" font-weight="700" fill="#1e293b">全局蓝图：系统架构与依赖关系图</text>
+  <text x="62" y="166" font-family="sans-serif" font-size="11.5" fill="#475569">整体设计、模块接口契约、测试验收目标</text>
+
+  <!-- Plus sign -->
+  <circle cx="245" cy="193" r="10" fill="#e2e8f0"/>
+  <text x="245" y="197" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#334155">+</text>
+
+  <!-- Box 2: Low-Level Details -->
+  <rect x="46" y="204" width="398" height="62" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="62" y="229" font-family="sans-serif" font-size="13" font-weight="700" fill="#1e293b">所有底层细节：54 个 Crate 与差异日志</text>
+  <text x="62" y="250" font-family="sans-serif" font-size="11.5" fill="#475569">编译错误、文件修改、合并状态与冗长输出</text>
+
+  <!-- Down Arrow -->
+  <line x1="245" y1="268" x2="245" y2="294" stroke="#475569" stroke-width="1.5"/>
+  <polygon points="240,290 250,290 245,298" fill="#475569"/>
+
+  <!-- Fail Box -->
+  <rect x="46" y="300" width="398" height="60" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="245" y="324" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">上下文溢出与目标漂移</text>
+  <text x="245" y="344" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">注意力被稀释，忘记早期的架构不变量与边界条件</text>
+
+  <!-- RIGHT PANEL: Recursive Swarm Tree -->
+  <rect x="498" y="74" width="434" height="302" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="516" y="102" font-family="sans-serif" font-size="15" font-weight="700" fill="#0f172a">递归式蜂群树（Recursive Swarm Tree）</text>
+  <rect x="826" y="84" width="90" height="22" rx="4" fill="#0f172a"/>
+  <text x="871" y="99" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#f8fafc">语境隔离</text>
+
+  <!-- Planner Node -->
+  <rect x="556" y="122" width="318" height="64" rx="6" fill="#0f172a"/>
+  <text x="715" y="149" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#ffffff">规划者 Planner（前沿模型）</text>
+  <text x="715" y="170" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#cbd5e1">仅保留高层蓝图并向下指派干净子任务</text>
+
+  <!-- Tree Connectors -->
+  <line x1="715" y1="186" x2="715" y2="212" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="580" y1="212" x2="850" y2="212" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="580" y1="212" x2="580" y2="240" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="715" y1="212" x2="715" y2="240" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="850" y1="212" x2="850" y2="240" stroke="#0f172a" stroke-width="1.5"/>
+  <polygon points="576,236 584,236 580,243" fill="#0f172a"/>
+  <polygon points="711,236 719,236 715,243" fill="#0f172a"/>
+  <polygon points="846,236 854,236 850,243" fill="#0f172a"/>
+
+  <!-- Worker 1 -->
+  <rect x="520" y="244" width="120" height="68" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+  <text x="580" y="272" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">Worker 1</text>
+  <text x="580" y="294" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">独立叶节点 A</text>
+
+  <!-- Worker 2 -->
+  <rect x="655" y="244" width="120" height="68" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+  <text x="715" y="272" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">Worker 2</text>
+  <text x="715" y="294" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">独立叶节点 B</text>
+
+  <!-- Worker 3 -->
+  <rect x="790" y="244" width="120" height="68" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+  <text x="850" y="272" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">Worker 3</text>
+  <text x="850" y="294" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">独立叶节点 C</text>
+
+  <!-- Right Panel Footer -->
+  <rect x="512" y="328" width="406" height="32" rx="4" fill="#f1f5f9"/>
+  <text x="715" y="348" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1e293b">高速低成本 Worker 各自只处理单一、干净的局部任务</text>
+
+  <!-- Bottom Insight Bar -->
+  <rect x="28" y="392" width="904" height="40" rx="6" fill="#0f172a"/>
+  <text x="480" y="417" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#f8fafc">核心发现：上下文隔离即使在「中等规模」任务上也能显著提升扩展性与质量。</text>
+</svg>

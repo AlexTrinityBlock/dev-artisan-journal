@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <rect width="960" height="480" fill="#fafafa"/>
+  <rect x="1" y="1" width="958" height="478" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-family="sans-serif" font-size="19" font-weight="800" fill="#0f172a">每秒 1,000 次提交的城市交通管制</text>
+  <text x="28" y="57" font-family="sans-serif" font-size="12.5" font-weight="500" fill="#475569">以定制化 VCS 协调机制与五项结构性修正，化解平级 Git 并发混乱</text>
+
+  <!-- LEFT PANEL: Old Swarm -->
+  <rect x="28" y="74" width="410" height="380" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="46" y="102" font-family="sans-serif" font-size="15" font-weight="700" fill="#0f172a">旧版蜂群（Grok 4.5）</text>
+  <rect x="336" y="84" width="86" height="22" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="379" y="99" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#475569">严重拥堵</text>
+
+  
+  <rect x="46" y="124" width="374" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="62" y="148" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">2 小时内产生 68,000 次提交</text>
+  <text x="62" y="168" font-family="sans-serif" font-size="11.5" fill="#475569">无节流地在共享分支上并行写入</text>
+  <rect x="46" y="196" width="374" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="62" y="220" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">超过 70,000 次合并冲突</text>
+  <text x="62" y="240" font-family="sans-serif" font-size="11.5" fill="#475569">仅单一热点文件就发生 7,771 次冲突</text>
+  <rect x="46" y="268" width="374" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="62" y="292" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">54 个碎片化 Rust Crate</text>
+  <text x="62" y="312" font-family="sans-serif" font-size="11.5" fill="#475569">工具函数重复、模块边界混乱</text>
+  <rect x="46" y="340" width="374" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="62" y="364" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">不到 2 小时即被迫暂停</text>
+  <text x="62" y="384" font-family="sans-serif" font-size="11.5" fill="#475569">Agent 耗尽算力在处理合并冲突</text>
+
+  <!-- CENTER TRANSITION ARROW -->
+  <line x1="448" y1="264" x2="500" y2="264" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="496,258 496,270 508,264" fill="#0f172a"/>
+  <rect x="444" y="230" width="68" height="22" rx="4" fill="#0f172a"/>
+  <text x="478" y="245" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#ffffff">5 项修正</text>
+
+  <!-- RIGHT PANEL: New Swarm -->
+  <rect x="512" y="74" width="420" height="380" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="528" y="102" font-family="sans-serif" font-size="15" font-weight="700" fill="#0f172a">新版蜂群（定制化 VCS）</text>
+  <rect x="824" y="84" width="92" height="22" rx="4" fill="#0f172a"/>
+  <text x="870" y="99" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#ffffff">顺畅调度</text>
+
+  
+  <rect x="528" y="122" width="388" height="42" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="542" y="148" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">1. 互斥子树（Disjoint Subtrees）— 权责隔离零重叠</text>
+  <rect x="528" y="174" width="388" height="42" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="542" y="200" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">2. 共享设计文档 — 编码前先对齐接口契约</text>
+  <rect x="528" y="226" width="388" height="42" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="542" y="252" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">3. 专属 Merge Agent — 统一解决冲突并维持稳定</text>
+  <rect x="528" y="278" width="388" height="42" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="542" y="304" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">4. 巨型文件拆分器 — 打散高争用热点文件</text>
+  <rect x="528" y="330" width="388" height="42" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="542" y="356" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">5. 现场指南（Field Guide）— 统一项目与构建规范</text>
+
+  <!-- Outcome Strip -->
+  <rect x="528" y="392" width="388" height="44" rx="6" fill="#0f172a"/>
+  <text x="722" y="419" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#f8fafc">4 小时内 &lt;1,000 次冲突 · 9 个干净 Crate · 100% 通过 SQLite</text>
+</svg>

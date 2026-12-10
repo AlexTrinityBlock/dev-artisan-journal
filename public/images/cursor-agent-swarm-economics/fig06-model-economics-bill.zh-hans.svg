@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+  <rect width="960" height="440" fill="#fafafa"/>
+  <rect x="1" y="1" width="958" height="438" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-family="sans-serif" font-size="19" font-weight="800" fill="#0f172a">只为蓝图聘请资深架构师</text>
+  <text x="28" y="57" font-family="sans-serif" font-size="12.5" font-weight="500" fill="#475569">835 页 SQLite 规格达成 100% sqllogictest 通过率的双方案账单对比</text>
+
+  <!-- Legend -->
+  <rect x="618" y="24" width="12" height="12" rx="2" fill="#0f172a"/>
+  <text x="636" y="34" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#334155">规划者成本 (Planner)</text>
+  <rect x="768" y="24" width="12" height="12" rx="2" fill="#94a3b8"/>
+  <text x="786" y="34" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#334155">执行者舰队成本 (Workers)</text>
+
+  <!-- LEFT CARD: GPT-5.5 Solo -->
+  <rect x="28" y="80" width="438" height="278" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="48" y="110" font-family="sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">GPT-5.5 单一模型（规划 + 执行）</text>
+  <text x="48" y="152" font-family="monospace" font-size="30" font-weight="800" fill="#0f172a">总计 $10,565</text>
+
+  <!-- Proportional Bar Track -->
+  <rect x="48" y="176" width="396" height="32" rx="4" fill="#f1f5f9"/>
+  <rect x="48" y="176" width="45" height="32" rx="4" fill="#0f172a"/>
+  <rect x="93" y="176" width="351" height="32" rx="4" fill="#94a3b8"/>
+  <text x="268" y="197" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#0f172a">$10,565</text>
+
+  <!-- Breakdown lines -->
+  <rect x="48" y="230" width="396" height="44" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="62" y="246" width="10" height="10" rx="2" fill="#0f172a"/>
+  <text x="80" y="256" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#1e293b">规划者（GPT-5.5）：$1,192（11%）</text>
+
+  <rect x="48" y="286" width="396" height="44" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="62" y="302" width="10" height="10" rx="2" fill="#94a3b8"/>
+  <text x="80" y="312" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">执行者（GPT-5.5）：$9,373（89% 烧在 Worker！）</text>
+
+  <!-- RIGHT CARD: Opus 4.8 + Composer 2.5 -->
+  <rect x="494" y="80" width="438" height="278" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="514" y="110" font-family="sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Opus 4.8（规划）+ Composer 2.5（执行）</text>
+  <text x="514" y="152" font-family="monospace" font-size="30" font-weight="800" fill="#0f172a">总计 $1,339</text>
+
+  <!-- Proportional Bar Track (same scale as left: 396px = $10,565, so $1,339 = 50px) -->
+  <rect x="514" y="176" width="396" height="32" rx="4" fill="#f1f5f9"/>
+  <rect x="514" y="176" width="35" height="32" rx="3" fill="#0f172a"/>
+  <rect x="549" y="176" width="15" height="32" rx="3" fill="#94a3b8"/>
+  <text x="576" y="197" font-family="monospace" font-size="12" font-weight="700" fill="#0f172a">$1,339（省约 8 倍）</text>
+
+  <!-- Breakdown lines -->
+  <rect x="514" y="230" width="396" height="44" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="528" y="246" width="10" height="10" rx="2" fill="#0f172a"/>
+  <text x="546" y="256" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#1e293b">规划者（Opus 4.8）：~$928（约占总费用 2/3）</text>
+
+  <rect x="514" y="286" width="396" height="44" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="528" y="302" width="10" height="10" rx="2" fill="#94a3b8"/>
+  <text x="546" y="312" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">执行者舰队（Composer 2.5）：仅 $411</text>
+
+  <!-- Bottom Highlight Badge -->
+  <rect x="28" y="378" width="904" height="42" rx="6" fill="#0f172a"/>
+  <text x="480" y="404" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Worker 消耗 69%–90%+ 的 Token  ·  相同 100% 质量下省下约 8 倍成本</text>
+</svg>

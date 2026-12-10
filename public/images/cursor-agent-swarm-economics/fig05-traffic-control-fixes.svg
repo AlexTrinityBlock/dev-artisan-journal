@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <rect width="960" height="480" fill="#fafafa"/>
+  <rect x="1" y="1" width="958" height="478" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-family="sans-serif" font-size="19" font-weight="800" fill="#0f172a">City Traffic Control at 1,000 Commits/Sec</text>
+  <text x="28" y="57" font-family="sans-serif" font-size="12.5" font-weight="500" fill="#475569">Replacing flat git chaos with custom VCS coordination and five structural fixes</text>
+
+  <!-- LEFT PANEL: Old Swarm -->
+  <rect x="28" y="74" width="410" height="380" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="46" y="102" font-family="sans-serif" font-size="15" font-weight="700" fill="#0f172a">Old Swarm (Grok 4.5)</text>
+  <rect x="336" y="84" width="86" height="22" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="379" y="99" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#475569">GRIDLOCK</text>
+
+  
+  <rect x="46" y="124" width="374" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="62" y="148" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">68,000 commits in 2 hours</text>
+  <text x="62" y="168" font-family="sans-serif" font-size="11.5" fill="#475569">Unthrottled parallel writes on shared branch</text>
+  <rect x="46" y="196" width="374" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="62" y="220" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">&gt;70,000 merge conflicts</text>
+  <text x="62" y="240" font-family="sans-serif" font-size="11.5" fill="#475569">7,771 conflicts on a single hot file alone</text>
+  <rect x="46" y="268" width="374" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="62" y="292" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">54 fragmented Rust crates</text>
+  <text x="62" y="312" font-family="sans-serif" font-size="11.5" fill="#475569">Duplicated utilities &amp; broken boundaries</text>
+  <rect x="46" y="340" width="374" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="62" y="364" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Paused before hour 2</text>
+  <text x="62" y="384" font-family="sans-serif" font-size="11.5" fill="#475569">Agents spent cycles fighting merge state</text>
+
+  <!-- CENTER TRANSITION ARROW -->
+  <line x1="448" y1="264" x2="500" y2="264" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="496,258 496,270 508,264" fill="#0f172a"/>
+  <rect x="444" y="230" width="68" height="22" rx="4" fill="#0f172a"/>
+  <text x="478" y="245" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#ffffff">5 FIXES</text>
+
+  <!-- RIGHT PANEL: New Swarm -->
+  <rect x="512" y="74" width="420" height="380" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="528" y="102" font-family="sans-serif" font-size="15" font-weight="700" fill="#0f172a">New Swarm (Custom VCS)</text>
+  <rect x="824" y="84" width="92" height="22" rx="4" fill="#0f172a"/>
+  <text x="870" y="99" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#ffffff">COORDINATED</text>
+
+  
+  <rect x="528" y="122" width="388" height="42" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="542" y="148" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">1. Disjoint Subtrees — own crates, zero write overlap</text>
+  <rect x="528" y="174" width="388" height="42" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="542" y="200" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">2. Shared Design Docs — align interfaces before coding</text>
+  <rect x="528" y="226" width="388" height="42" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="542" y="252" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">3. Dedicated Merge Agent — resolves &amp; stabilizes tree</text>
+  <rect x="528" y="278" width="388" height="42" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="542" y="304" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">4. Megafile Splitter — break up hot contention files</text>
+  <rect x="528" y="330" width="388" height="42" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="542" y="356" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">5. Field Guide — shared repo &amp; build conventions</text>
+
+  <!-- Outcome Strip -->
+  <rect x="528" y="392" width="388" height="44" rx="6" fill="#0f172a"/>
+  <text x="722" y="419" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#f8fafc">&lt;1,000 conflicts in 4h  ·  9 clean crates  ·  100% SQLite pass</text>
+</svg>
