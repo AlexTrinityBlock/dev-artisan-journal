@@ -93,6 +93,13 @@ export interface UIStrings {
       unavailableTitle: string;
       unavailableDesc: string;
     };
+    pagination: {
+      ariaLabel: string;
+      prev: string;
+      next: string;
+      pageLabel: (page: number) => string;
+      summary: (start: number, end: number, total: number) => string;
+    };
   };
   topics: {
     metaTitle: string;
@@ -241,6 +248,13 @@ const en: UIStrings = {
       unavailableTitle: 'Search index unavailable in dev mode',
       unavailableDesc:
         'The Pagefind index (/pagefind/pagefind.js) is generated during production build. Run a build first to enable client-side search.',
+    },
+    pagination: {
+      ariaLabel: 'Article pagination',
+      prev: 'Prev',
+      next: 'Next',
+      pageLabel: (page) => `Page ${page}`,
+      summary: (start, end, total) => `${start}–${end} / ${total}`,
     },
   },
   topics: {
@@ -396,6 +410,13 @@ const zhHant: UIStrings = {
       unavailableDesc:
         'Pagefind 搜尋索引（/pagefind/pagefind.js）會在正式建置時產生。請先執行建置以啟用前端搜尋。',
     },
+    pagination: {
+      ariaLabel: '文章分頁導覽',
+      prev: '上一頁',
+      next: '下一頁',
+      pageLabel: (page) => `第 ${page} 頁`,
+      summary: (start, end, total) => `第 ${start}–${end} 篇 / 共 ${total} 篇`,
+    },
   },
   topics: {
     metaTitle: '主題與架構分類 — DEV ARTISAN // JOURNAL',
@@ -547,6 +568,13 @@ const zhHans: UIStrings = {
       unavailableTitle: '开发模式下搜索索引尚未生成',
       unavailableDesc:
         'Pagefind 搜索索引（/pagefind/pagefind.js）会在生产构建时生成。请先运行构建以启用前端搜索。',
+    },
+    pagination: {
+      ariaLabel: '文章分页导航',
+      prev: '上一页',
+      next: '下一页',
+      pageLabel: (page) => `第 ${page} 页`,
+      summary: (start, end, total) => `第 ${start}–${end} 篇 / 共 ${total} 篇`,
     },
   },
   topics: {

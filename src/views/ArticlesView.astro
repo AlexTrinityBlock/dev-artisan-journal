@@ -74,12 +74,35 @@ const topTags = Object.entries(tagCounts)
               </div>
 
               <div class="posts-grid" id="postsContainer">
-                {allPosts.map((post) => (
-                  <div class="post-item-wrapper" data-category={post.data.category} data-tags={post.data.tags.join(',')}>
+                {allPosts.map((post, idx) => (
+                  <div
+                    class="post-item-wrapper"
+                    data-category={post.data.category}
+                    data-tags={post.data.tags.join(',')}
+                    style={idx >= 12 ? 'display: none;' : undefined}
+                  >
                     <ArticleCard post={post} lang={lang} />
                   </div>
                 ))}
               </div>
+
+              {allPosts.length > 12 && (
+                <div
+                  class="chamfer-card-wrapper pagination-wrapper"
+                  id="articlesPagination"
+                  data-page-size="12"
+                  data-prev-label={t.articles.pagination.prev}
+                  data-next-label={t.articles.pagination.next}
+                  data-summary-template={t.articles.pagination.summary(0, 0, 0)}
+                >
+                  <nav class="chamfer-card-content pagination-inner" aria-label={t.articles.pagination.ariaLabel}>
+                    <span class="pagination-summary" id="paginationSummary">
+                      {t.articles.pagination.summary(1, Math.min(12, allPosts.length), allPosts.length)}
+                    </span>
+                    <div class="pagination-controls" id="paginationControls"></div>
+                  </nav>
+                </div>
+              )}
             </section>
           </>
         ) : (
@@ -560,6 +583,73 @@ const topTags = Object.entries(tagCounts)
     gap: 8px;
   }
 
+  .pagination-wrapper {
+    margin-top: 24px;
+  }
+
+  .pagination-wrapper[hidden] {
+    display: none;
+  }
+
+  .pagination-inner {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .pagination-summary {
+    font-family: var(--mono-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mono-label);
+    letter-spacing: 0.04em;
+  }
+
+  .pagination-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  :global(.page-btn) {
+    background: var(--mono-bg-subtle);
+    border: var(--mono-border-w) solid var(--mono-grid);
+    border-radius: var(--mono-btn-radius);
+    padding: 5px 11px;
+    min-width: 32px;
+    font-family: var(--mono-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mono-l2);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+  }
+
+  :global(.page-btn:hover:not(:disabled)),
+  :global(.page-btn.active) {
+    background: var(--mono-ink);
+    color: var(--mono-paper);
+    border-color: var(--mono-ink);
+  }
+
+  :global(.page-btn:disabled) {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  :global(.page-ellipsis) {
+    font-family: var(--mono-font-mono);
+    font-size: 11px;
+    color: var(--mono-muted);
+    padding: 0 4px;
+    user-select: none;
+  }
+
   @media (max-width: 960px) {
     .main-layout-grid {
       grid-template-columns: 1fr;
@@ -573,19 +663,138 @@ const topTags = Object.entries(tagCounts)
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
     const filterTabs = document.querySelectorAll('.filter-tab');
-    const postItems = document.querySelectorAll('.post-item-wrapper');
+    const postItems = Array.from(document.querySelectorAll('.post-item-wrapper'));
+    const paginationEl = document.getElementById('articlesPagination');
+    const controlsEl = document.getElementById('paginationControls');
+    const summaryEl = document.getElementById('paginationSummary');
+    const recentSection = document.querySelector('.recent-posts-section');
+
+    const PAGE_SIZE = Number(paginationEl?.getAttribute('data-page-size') || '12');
+    const prevLabel = paginationEl?.getAttribute('data-prev-label') || 'Prev';
+    const nextLabel = paginationEl?.getAttribute('data-next-label') || 'Next';
+    const summaryTemplate = paginationEl?.getAttribute('data-summary-template') || '0–0 / 0';
+
+    let activeCategory = 'all';
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialPage = Math.max(1, parseInt(urlParams.get('page') || '1', 10) || 1);
+    let currentPage = initialPage;
+
+    function formatSummary(start, end, total) {
+      let idx = 0;
+      const values = [start, end, total];
+      return summaryTemplate.replace(/0/g, () => String(values[idx++] ?? 0));
+    }
+
+    function getFilteredItems() {
+      return postItems.filter((item) => {
+        const cat = item.getAttribute('data-category');
+        return activeCategory === 'all' || cat === activeCategory;
+      });
+    }
+
+    function buildPageList(totalPages, page) {
+      if (totalPages <= 7) {
+        return Array.from({ length: totalPages }, (_, i) => i + 1);
+      }
+      const pages = [1];
+      if (page > 3) pages.push('...');
+      const start = Math.max(2, page - 1);
+      const end = Math.min(totalPages - 1, page + 1);
+      for (let p = start; p <= end; p++) pages.push(p);
+      if (page < totalPages - 2) pages.push('...');
+      pages.push(totalPages);
+      return pages;
+    }
+
+    function renderPage(scrollIntoView = false) {
+      const filtered = getFilteredItems();
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * PAGE_SIZE;
+      const endIdx = Math.min(startIdx + PAGE_SIZE, total);
+
+      postItems.forEach((item) => {
+        item.style.display = 'none';
+      });
+      filtered.slice(startIdx, endIdx).forEach((item) => {
+        item.style.display = 'flex';
+      });
+
+      if (paginationEl && controlsEl && summaryEl) {
+        if (total <= PAGE_SIZE) {
+          paginationEl.hidden = true;
+        } else {
+          paginationEl.hidden = false;
+          summaryEl.textContent = formatSummary(startIdx + 1, endIdx, total);
+          controlsEl.textContent = '';
+
+          const prevBtn = document.createElement('button');
+          prevBtn.type = 'button';
+          prevBtn.className = 'page-btn';
+          prevBtn.textContent = `← ${prevLabel}`;
+          prevBtn.disabled = currentPage === 1;
+          prevBtn.addEventListener('click', () => goToPage(currentPage - 1));
+          controlsEl.appendChild(prevBtn);
+
+          buildPageList(totalPages, currentPage).forEach((entry) => {
+            if (entry === '...') {
+              const ell = document.createElement('span');
+              ell.className = 'page-ellipsis';
+              ell.textContent = '…';
+              controlsEl.appendChild(ell);
+              return;
+            }
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `page-btn${entry === currentPage ? ' active' : ''}`;
+            btn.textContent = String(entry);
+            if (entry === currentPage) btn.setAttribute('aria-current', 'page');
+            btn.addEventListener('click', () => goToPage(entry));
+            controlsEl.appendChild(btn);
+          });
+
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'page-btn';
+          nextBtn.textContent = `${nextLabel} →`;
+          nextBtn.disabled = currentPage === totalPages;
+          nextBtn.addEventListener('click', () => goToPage(currentPage + 1));
+          controlsEl.appendChild(nextBtn);
+        }
+      }
+
+      if (scrollIntoView && recentSection) {
+        recentSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function goToPage(page) {
+      currentPage = page;
+      const nextUrl = new URL(window.location.href);
+      if (page <= 1) {
+        nextUrl.searchParams.delete('page');
+      } else {
+        nextUrl.searchParams.set('page', String(page));
+      }
+      window.history.replaceState({}, '', nextUrl.toString());
+      renderPage(true);
+    }
 
     filterTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        const filterVal = tab.getAttribute('data-filter');
+        activeCategory = tab.getAttribute('data-filter') || 'all';
         filterTabs.forEach((t) => t.classList.remove('active'));
         tab.classList.add('active');
-
-        postItems.forEach((item) => {
-          const cat = item.getAttribute('data-category');
-          item.style.display = filterVal === 'all' || cat === filterVal ? 'flex' : 'none';
-        });
+        currentPage = 1;
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.delete('page');
+        window.history.replaceState({}, '', nextUrl.toString());
+        renderPage(false);
       });
     });
+
+    renderPage(false);
   });
 </script>
