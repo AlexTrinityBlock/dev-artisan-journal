@@ -66,9 +66,9 @@ const shareMessage = t.toast.linkCopied.replace(/'/g, "\\'");
     <header class="chamfer-card-wrapper post-header-wrapper">
       <div class="chamfer-card-content post-header-inner">
         <div class="post-meta-top">
-          <span class="card-tag">{post.data.category}</span>
+          <span class="card-tag" data-pagefind-meta="category" data-pagefind-filter="category">{post.data.category}</span>
           <span class="meta-dot"></span>
-          <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
+          <time datetime={post.data.pubDate.toISOString()} data-pagefind-meta="date">{formattedDate}</time>
           {formattedUpdatedDate && (
             <>
               <span class="meta-dot"></span>
@@ -76,11 +76,11 @@ const shareMessage = t.toast.linkCopied.replace(/'/g, "\\'");
             </>
           )}
           <span class="meta-dot"></span>
-          <span>{t.post.readTime(Number(post.data.readTime?.match(/\d+/)?.[0] ?? 5))}</span>
+          <span data-pagefind-meta="readTime">{t.post.readTime(Number(post.data.readTime?.match(/\d+/)?.[0] ?? 5))}</span>
         </div>
 
-        <h1 class="post-title">{post.data.title}</h1>
-        <p class="post-subtitle">{post.data.description}</p>
+        <h1 class="post-title" data-pagefind-body data-pagefind-meta="title">{post.data.title}</h1>
+        <p class="post-subtitle" data-pagefind-body data-pagefind-meta="description">{post.data.description}</p>
 
         <div class="post-meta-bottom">
           <div class="author-inline">
@@ -109,15 +109,15 @@ const shareMessage = t.toast.linkCopied.replace(/'/g, "\\'");
       
       <!-- Main Prose Content -->
       <div class="chamfer-card-wrapper prose-wrapper">
-        <article class="chamfer-card-content prose-inner">
+        <article class="chamfer-card-content prose-inner" data-pagefind-body>
           <slot />
 
           <!-- Article Tags & Share Row -->
-          <div class="post-tags-row">
+          <div class="post-tags-row" data-pagefind-ignore>
             <span class="tags-label">{t.post.topics}</span>
             <div class="tags-list">
               {post.data.tags.map((tag) => (
-                <a href={tagHref(lang, tag)} class="tag">
+                <a href={tagHref(lang, tag)} class="tag" data-pagefind-filter="tag">
                   #{tag}
                 </a>
               ))}

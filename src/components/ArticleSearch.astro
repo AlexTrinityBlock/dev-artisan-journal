@@ -1,0 +1,744 @@
+---
+import type { Lang } from '../i18n/config';
+import { useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const s = t.articles.search;
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const i18nPayload = JSON.stringify({
+  searching: s.searching,
+  resultsCountOne: s.resultsCount(1, '__QUERY__'),
+  resultsCountMany: s.resultsCount(999999, '__QUERY__'),
+  noResultsTitle: s.noResultsTitle,
+  noResultsDesc: s.noResultsDesc('__QUERY__'),
+  resetButton: s.resetButton,
+  unavailableTitle: s.unavailableTitle,
+  unavailableDesc: s.unavailableDesc,
+});
+---
+
+<div class="article-search-root" data-base-url={baseUrl} data-i18n={i18nPayload}>
+  <div class="chamfer-card-wrapper search-bar-wrapper">
+    <div class="chamfer-card-content search-bar-inner">
+      <svg
+        class="search-icon"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+
+      <input
+        id="articleSearchInput"
+        class="search-input"
+        type="search"
+        placeholder={s.placeholder}
+        aria-label={s.ariaLabel}
+        autocomplete="off"
+        spellcheck="false"
+      />
+
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+
+      <button
+        id="articleSearchClear"
+        class="search-clear-btn"
+        type="button"
+        aria-label={s.clear}
+        hidden
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <section id="searchResultsSection" class="search-results-section" aria-live="polite" hidden>
+    <div class="section-label-row">
+      <span id="searchStatusText" class="section-label-text"></span>
+      <span class="section-label-line"></span>
+    </div>
+    <div id="searchResultsList" class="search-results-list"></div>
+  </section>
+</div>
+
+<style>
+  .article-search-root {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .search-bar-wrapper,
+  .search-bar-inner {
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--mono-chamfer-cut, 16px)) 0,
+      100% var(--mono-chamfer-cut, 16px),
+      100% 100%,
+      var(--mono-chamfer-cut, 16px) 100%,
+      0 calc(100% - var(--mono-chamfer-cut, 16px))
+    );
+  }
+
+  .search-bar-wrapper {
+    background-color: var(--mono-grid);
+    padding: var(--mono-border-w, 0.7px);
+    width: 100%;
+    transition: background-color 0.15s ease;
+  }
+
+  .search-bar-wrapper:focus-within {
+    background-color: var(--mono-ink);
+  }
+
+  .search-bar-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--mono-card-bg);
+    padding: 12px 18px;
+    color: var(--mono-ink);
+  }
+
+  .search-icon {
+    flex: none;
+    color: var(--mono-muted);
+    transition: color 0.15s ease;
+  }
+
+  .search-bar-wrapper:focus-within .search-icon {
+    color: var(--mono-ink);
+  }
+
+  .search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--mono-ink);
+    font-family: var(--mono-font);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .search-input::placeholder {
+    color: var(--mono-muted);
+    font-weight: 400;
+  }
+
+  .search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .search-kbd {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    font-family: var(--mono-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mono-label);
+    background: var(--mono-bg-subtle);
+    border: var(--mono-border-w, 0.7px) solid var(--mono-grid);
+    border-radius: var(--mono-tag-radius, 4px);
+    user-select: none;
+  }
+
+  .search-kbd[hidden],
+  .search-clear-btn[hidden],
+  .search-results-section[hidden] {
+    display: none;
+  }
+
+  .search-clear-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: var(--mono-border-w, 0.7px) solid var(--mono-grid);
+    border-radius: var(--mono-btn-radius, 4px);
+    background: var(--mono-bg-subtle);
+    color: var(--mono-label);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .search-clear-btn:hover {
+    background: var(--mono-ink);
+    color: var(--mono-paper);
+    border-color: var(--mono-ink);
+  }
+
+  .search-results-section {
+    margin-top: 4px;
+  }
+
+  .section-label-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .section-label-text {
+    font-family: var(--mono-font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--mono-label);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .section-label-line {
+    flex-grow: 1;
+    height: 1px;
+    background: var(--mono-grid);
+  }
+
+  .search-results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* Dynamically rendered search result cards */
+  .search-results-list :global(.search-result-card) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--mono-ink);
+  }
+
+  .search-results-list :global(.chamfer-card-wrapper:hover .search-result-title) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  .search-results-list :global(.card-meta) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--mono-font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--mono-label);
+  }
+
+  .search-results-list :global(.card-tag) {
+    font-family: var(--mono-font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--mono-label);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--mono-paper);
+    padding: 2px 8px;
+    border-radius: var(--mono-tag-radius, 4px);
+    border: var(--mono-border-w, 0.7px) solid var(--mono-grid);
+    margin-bottom: 0;
+  }
+
+  .search-results-list :global(.meta-separator) {
+    color: var(--mono-muted);
+  }
+
+  .search-results-list :global(.date-text),
+  .search-results-list :global(.read-time) {
+    font-size: 11px;
+    color: var(--mono-label);
+  }
+
+  .search-results-list :global(.search-result-title) {
+    font-size: var(--mono-title-size, 1.15rem);
+    font-weight: var(--mono-title-weight, 700);
+    letter-spacing: var(--mono-title-spacing, -0.02em);
+    line-height: 1.35;
+    color: var(--mono-ink);
+    margin: 0;
+  }
+
+  .search-results-list :global(.search-result-excerpt) {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--mono-l2);
+    margin: 0;
+  }
+
+  .search-results-list :global(.search-result-excerpt mark) {
+    background: var(--mono-bg-subtle);
+    color: var(--mono-ink);
+    font-weight: 600;
+    padding: 0 3px;
+    border-radius: 2px;
+    border-bottom: 1px solid var(--mono-ink);
+  }
+
+  .search-results-list :global(.tags-group) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .search-results-list :global(.empty-state-inner) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 56px 28px;
+    gap: 14px;
+  }
+
+  .search-results-list :global(.empty-title) {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--mono-ink);
+    margin: 0;
+  }
+
+  .search-results-list :global(.empty-desc) {
+    font-size: 13.5px;
+    color: var(--mono-label);
+    max-width: 440px;
+    line-height: 1.7;
+    margin: 0;
+  }
+</style>
+
+<script>
+  interface PagefindResultData {
+    url: string;
+    excerpt?: string;
+    meta?: {
+      title?: string;
+      description?: string;
+      category?: string;
+      date?: string;
+      readTime?: string;
+    };
+    filters?: {
+      category?: string[];
+      tag?: string[];
+    };
+  }
+
+  interface PagefindSearchResult {
+    id: string;
+    data: () => Promise<PagefindResultData>;
+  }
+
+  interface PagefindInstance {
+    options: (opts: { excerptLength?: number }) => Promise<void>;
+    init: () => void;
+    search: (query: string) => Promise<{ results: PagefindSearchResult[] }>;
+  }
+
+  interface SearchI18n {
+    searching: string;
+    resultsCountOne: string;
+    resultsCountMany: string;
+    noResultsTitle: string;
+    noResultsDesc: string;
+    resetButton: string;
+    unavailableTitle: string;
+    unavailableDesc: string;
+  }
+
+  function initArticleSearch() {
+    const root = document.querySelector<HTMLElement>('.article-search-root');
+    if (!root) return;
+
+    const input = document.getElementById('articleSearchInput') as HTMLInputElement | null;
+    const clearBtn = document.getElementById('articleSearchClear') as HTMLButtonElement | null;
+    const kbdHint = root.querySelector<HTMLElement>('.search-kbd');
+    const resultsSection = document.getElementById('searchResultsSection');
+    const statusText = document.getElementById('searchStatusText');
+    const resultsList = document.getElementById('searchResultsList');
+
+    if (!input || !clearBtn || !resultsSection || !statusText || !resultsList) return;
+
+    const filterBar =
+      document.querySelector<HTMLElement>('.filter-bar-wrapper') ||
+      document.getElementById('categoryFilter');
+    const recentSection = document.querySelector<HTMLElement>('.recent-posts-section');
+
+    const baseUrl = (root.dataset.baseUrl || import.meta.env.BASE_URL || '').replace(/\/$/, '');
+    let i18n: SearchI18n;
+    try {
+      i18n = JSON.parse(root.dataset.i18n || '{}') as SearchI18n;
+    } catch {
+      return;
+    }
+
+    let pagefind: PagefindInstance | null = null;
+    let pagefindLoadPromise: Promise<PagefindInstance | null> | null = null;
+    let pagefindUnavailable = false;
+    let debounceTimer: number | undefined;
+    let currentSearchToken = 0;
+
+    async function ensurePagefind(): Promise<PagefindInstance | null> {
+      if (pagefind) return pagefind;
+      if (pagefindUnavailable) return null;
+      if (pagefindLoadPromise) return pagefindLoadPromise;
+
+      pagefindLoadPromise = (async () => {
+        try {
+          const pagefindUrl = `${baseUrl}/pagefind/pagefind.js`;
+          const mod = (await import(/* @vite-ignore */ pagefindUrl)) as PagefindInstance;
+          await mod.options({ excerptLength: 28 });
+          mod.init();
+          pagefind = mod;
+          return mod;
+        } catch {
+          pagefindUnavailable = true;
+          return null;
+        }
+      })();
+
+      return pagefindLoadPromise;
+    }
+
+    function setActiveSearchUI(active: boolean) {
+      resultsSection!.hidden = !active;
+      clearBtn!.hidden = !active;
+      if (kbdHint) kbdHint.hidden = active;
+      if (filterBar) filterBar.hidden = active;
+      if (recentSection) recentSection.hidden = active;
+    }
+
+    function formatResultsCount(count: number, query: string): string {
+      if (count === 1) {
+        return i18n.resultsCountOne.replace('__QUERY__', query);
+      }
+      return i18n.resultsCountMany
+        .replace('999999', String(count))
+        .replace('__QUERY__', query);
+    }
+
+    function appendSanitizedExcerpt(container: HTMLElement, html: string) {
+      const tpl = document.createElement('template');
+      tpl.innerHTML = html;
+      const walk = (node: Node, target: HTMLElement) => {
+        node.childNodes.forEach((child) => {
+          if (child.nodeType === Node.TEXT_NODE) {
+            target.appendChild(document.createTextNode(child.textContent || ''));
+          } else if (child.nodeType === Node.ELEMENT_NODE) {
+            const el = child as HTMLElement;
+            if (el.tagName === 'MARK') {
+              const mark = document.createElement('mark');
+              mark.textContent = el.textContent || '';
+              target.appendChild(mark);
+            } else {
+              walk(el, target);
+            }
+          }
+        });
+      };
+      walk(tpl.content, container);
+    }
+
+    function renderUnavailableState() {
+      resultsList!.replaceChildren();
+      statusText!.textContent = i18n.unavailableTitle;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'chamfer-card-wrapper empty-state-wrapper';
+
+      const inner = document.createElement('div');
+      inner.className = 'chamfer-card-content empty-state-inner';
+
+      const title = document.createElement('h3');
+      title.className = 'empty-title';
+      title.textContent = i18n.unavailableTitle;
+
+      const desc = document.createElement('p');
+      desc.className = 'empty-desc';
+      desc.textContent = i18n.unavailableDesc;
+
+      inner.append(title, desc);
+      wrapper.appendChild(inner);
+      resultsList!.appendChild(wrapper);
+    }
+
+    function renderEmptyState(query: string) {
+      resultsList!.replaceChildren();
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'chamfer-card-wrapper empty-state-wrapper';
+
+      const inner = document.createElement('div');
+      inner.className = 'chamfer-card-content empty-state-inner';
+
+      const title = document.createElement('h3');
+      title.className = 'empty-title';
+      title.textContent = i18n.noResultsTitle;
+
+      const desc = document.createElement('p');
+      desc.className = 'empty-desc';
+      desc.textContent = i18n.noResultsDesc.replace('__QUERY__', query);
+
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'mono-btn-chamfer';
+
+      const btnInner = document.createElement('span');
+      btnInner.className = 'chamfer-inner';
+
+      const btnLabel = document.createElement('span');
+      btnLabel.className = 'btn-label';
+      btnLabel.textContent = i18n.resetButton;
+
+      btnInner.appendChild(btnLabel);
+      resetBtn.appendChild(btnInner);
+      resetBtn.addEventListener('click', clearSearch);
+
+      inner.append(title, desc, resetBtn);
+      wrapper.appendChild(inner);
+      resultsList!.appendChild(wrapper);
+    }
+
+    function renderResults(items: PagefindResultData[], query: string) {
+      resultsList!.replaceChildren();
+      statusText!.textContent = formatResultsCount(items.length, query);
+
+      if (items.length === 0) {
+        renderEmptyState(query);
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      for (const item of items) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'chamfer-card-wrapper interactive';
+
+        const cardLink = document.createElement('a');
+        cardLink.href = item.url;
+        cardLink.className = 'chamfer-card-content search-result-card';
+
+        const category = item.meta?.category || item.filters?.category?.[0] || '';
+        const date = item.meta?.date || '';
+        const readTime = item.meta?.readTime || '';
+
+        if (category || date || readTime) {
+          const metaRow = document.createElement('div');
+          metaRow.className = 'card-meta';
+
+          const metaParts: HTMLElement[] = [];
+          if (category) {
+            const catEl = document.createElement('span');
+            catEl.className = 'card-tag';
+            catEl.textContent = category;
+            metaParts.push(catEl);
+          }
+          if (date) {
+            const dateEl = document.createElement('span');
+            dateEl.className = 'date-text';
+            dateEl.textContent = date;
+            metaParts.push(dateEl);
+          }
+          if (readTime) {
+            const readEl = document.createElement('span');
+            readEl.className = 'read-time';
+            readEl.textContent = readTime;
+            metaParts.push(readEl);
+          }
+
+          metaParts.forEach((part, idx) => {
+            if (idx > 0) {
+              const sep = document.createElement('span');
+              sep.className = 'meta-separator';
+              sep.textContent = '·';
+              metaRow.appendChild(sep);
+            }
+            metaRow.appendChild(part);
+          });
+
+          cardLink.appendChild(metaRow);
+        }
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'search-result-title';
+        titleEl.textContent = item.meta?.title || item.url;
+        cardLink.appendChild(titleEl);
+
+        if (item.excerpt) {
+          const excerptEl = document.createElement('p');
+          excerptEl.className = 'search-result-excerpt';
+          appendSanitizedExcerpt(excerptEl, item.excerpt);
+          cardLink.appendChild(excerptEl);
+        } else if (item.meta?.description) {
+          const descEl = document.createElement('p');
+          descEl.className = 'search-result-excerpt';
+          descEl.textContent = item.meta.description;
+          cardLink.appendChild(descEl);
+        }
+
+        const tags = item.filters?.tag;
+        if (tags && tags.length > 0) {
+          const tagsGroup = document.createElement('div');
+          tagsGroup.className = 'tags-group';
+          for (const rawTag of tags) {
+            const tagEl = document.createElement('span');
+            tagEl.className = 'tag';
+            tagEl.textContent = rawTag.startsWith('#') ? rawTag : `#${rawTag}`;
+            tagsGroup.appendChild(tagEl);
+          }
+          cardLink.appendChild(tagsGroup);
+        }
+
+        wrapper.appendChild(cardLink);
+        fragment.appendChild(wrapper);
+      }
+
+      resultsList!.appendChild(fragment);
+    }
+
+    async function runSearch(rawQuery: string) {
+      const query = rawQuery.trim();
+      const token = ++currentSearchToken;
+
+      if (!query) {
+        setActiveSearchUI(false);
+        resultsList!.replaceChildren();
+        statusText!.textContent = '';
+        return;
+      }
+
+      setActiveSearchUI(true);
+      statusText!.textContent = i18n.searching;
+
+      const pf = await ensurePagefind();
+      if (token !== currentSearchToken) return;
+
+      if (!pf) {
+        renderUnavailableState();
+        return;
+      }
+
+      try {
+        const search = await pf.search(query);
+        if (token !== currentSearchToken) return;
+        const resolved = await Promise.all(search.results.map((r) => r.data()));
+        if (token !== currentSearchToken) return;
+        renderResults(resolved, query);
+      } catch {
+        if (token !== currentSearchToken) return;
+        renderUnavailableState();
+      }
+    }
+
+    function clearSearch() {
+      if (debounceTimer) window.clearTimeout(debounceTimer);
+      input!.value = '';
+      currentSearchToken++;
+      setActiveSearchUI(false);
+      resultsList!.replaceChildren();
+      statusText!.textContent = '';
+      input!.focus();
+    }
+
+    input.addEventListener('focus', () => {
+      void ensurePagefind();
+    });
+
+    input.addEventListener('input', () => {
+      const val = input.value;
+      if (debounceTimer) window.clearTimeout(debounceTimer);
+
+      if (!val.trim()) {
+        currentSearchToken++;
+        setActiveSearchUI(false);
+        resultsList.replaceChildren();
+        statusText.textContent = '';
+        return;
+      }
+
+      debounceTimer = window.setTimeout(() => {
+        void runSearch(val);
+      }, 180);
+    });
+
+    clearBtn.addEventListener('click', clearSearch);
+
+    document.addEventListener('keydown', (e) => {
+      const target = e.target as HTMLElement | null;
+      const isEditable =
+        !!target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        input.focus();
+        input.select();
+        return;
+      }
+
+      if (e.key === '/' && !isEditable && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        input.focus();
+        return;
+      }
+
+      if (e.key === 'Escape' && document.activeElement === input) {
+        if (input.value.trim().length > 0) {
+          e.preventDefault();
+          clearSearch();
+        } else {
+          input.blur();
+        }
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initArticleSearch);
+  } else {
+    initArticleSearch();
+  }
+</script>

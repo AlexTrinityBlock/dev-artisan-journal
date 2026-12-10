@@ -81,6 +81,18 @@ export interface UIStrings {
     dispatchTag: string;
     dispatchText: string;
     copyEmail: string;
+    search: {
+      ariaLabel: string;
+      placeholder: string;
+      clear: string;
+      searching: string;
+      resultsCount: (count: number, query: string) => string;
+      noResultsTitle: string;
+      noResultsDesc: (query: string) => string;
+      resetButton: string;
+      unavailableTitle: string;
+      unavailableDesc: string;
+    };
   };
   topics: {
     metaTitle: string;
@@ -215,6 +227,21 @@ const en: UIStrings = {
     dispatchText:
       'Open for Senior FullStack, GenAI Systems, and GPU Cluster Architecture opportunities in Taipei & Remote.',
     copyEmail: 'Copy Email Address',
+    search: {
+      ariaLabel: 'Search articles',
+      placeholder: 'Search articles, architectures, or keywords…',
+      clear: 'Clear search',
+      searching: 'SEARCHING INDEX…',
+      resultsCount: (count, query) =>
+        `SEARCH RESULTS // ${count} ${count === 1 ? 'MATCH' : 'MATCHES'} FOR "${query}"`,
+      noResultsTitle: 'No matching articles found',
+      noResultsDesc: (query) =>
+        `No indexed dispatches matched "${query}". Try a broader term or reset the search.`,
+      resetButton: 'Reset Search',
+      unavailableTitle: 'Search index unavailable in dev mode',
+      unavailableDesc:
+        'The Pagefind index (/pagefind/pagefind.js) is generated during production build. Run a build first to enable client-side search.',
+    },
   },
   topics: {
     metaTitle: 'Topics & Architecture Taxonomy — DEV ARTISAN // JOURNAL',
@@ -354,6 +381,21 @@ const zhHant: UIStrings = {
     dispatchText:
       '開放台北與遠端的資深全端、GenAI 系統與 GPU 叢集架構職缺合作機會。',
     copyEmail: '複製電子郵件',
+    search: {
+      ariaLabel: '搜尋文章',
+      placeholder: '搜尋文章、系統架構或關鍵字…',
+      clear: '清除搜尋',
+      searching: '正在檢索索引…',
+      resultsCount: (count, query) =>
+        `SEARCH RESULTS // 「${query}」共找到 ${count} 筆結果`,
+      noResultsTitle: '找不到符合的文章',
+      noResultsDesc: (query) =>
+        `索引中沒有與「${query}」相符的技術文章。請嘗試其他關鍵字或重設搜尋。`,
+      resetButton: '重設搜尋',
+      unavailableTitle: '開發模式下搜尋索引尚未建立',
+      unavailableDesc:
+        'Pagefind 搜尋索引（/pagefind/pagefind.js）會在正式建置時產生。請先執行建置以啟用前端搜尋。',
+    },
   },
   topics: {
     metaTitle: '主題與架構分類 — DEV ARTISAN // JOURNAL',
@@ -491,6 +533,21 @@ const zhHans: UIStrings = {
     dispatchText:
       '开放台北与远程的资深全栈、GenAI 系统与 GPU 集群架构职位合作机会。',
     copyEmail: '复制电子邮件',
+    search: {
+      ariaLabel: '搜索文章',
+      placeholder: '搜索文章、系统架构或关键字…',
+      clear: '清除搜索',
+      searching: '正在检索索引…',
+      resultsCount: (count, query) =>
+        `SEARCH RESULTS // 「${query}」共找到 ${count} 条结果`,
+      noResultsTitle: '未找到匹配的文章',
+      noResultsDesc: (query) =>
+        `索引中没有与「${query}」匹配的技术文章。请尝试其他关键字或重置搜索。`,
+      resetButton: '重置搜索',
+      unavailableTitle: '开发模式下搜索索引尚未生成',
+      unavailableDesc:
+        'Pagefind 搜索索引（/pagefind/pagefind.js）会在生产构建时生成。请先运行构建以启用前端搜索。',
+    },
   },
   topics: {
     metaTitle: '主题与架构分类 — DEV ARTISAN // JOURNAL',

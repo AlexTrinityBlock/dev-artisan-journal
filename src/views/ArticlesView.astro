@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
+import ArticleSearch from '../components/ArticleSearch.astro';
 import { getPosts } from '../i18n/posts';
 import type { Lang } from '../i18n/config';
 import { localeHref, tagHref } from '../i18n/utils';
@@ -53,6 +54,8 @@ const topTags = Object.entries(tagCounts)
 
         {allPosts.length > 0 ? (
           <>
+            <ArticleSearch lang={lang} />
+
             <div class="chamfer-card-wrapper filter-bar-wrapper">
               <div class="chamfer-card-content filter-bar-inner">
                 <div class="filter-tabs" id="categoryFilter">
@@ -349,6 +352,11 @@ const topTags = Object.entries(tagCounts)
 
   .recent-posts-section {
     margin-top: 4px;
+  }
+
+  .filter-bar-wrapper[hidden],
+  .recent-posts-section[hidden] {
+    display: none;
   }
 
   .section-label-row {
