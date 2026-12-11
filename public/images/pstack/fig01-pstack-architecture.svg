@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="480" fill="#F0EFEB"/>
+  <rect x="20" y="20" width="920" height="440" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="40" y="48" font-family="DejaVu Sans, sans-serif" font-size="16.5" font-weight="700" fill="#1C1C1A">PSTACK Architecture: /poteto-mode Router &amp; Harness-Neutral Mirror</text>
+  <text x="40" y="67" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#8F8E88">Single source of truth across 22 playbooks, 24 principles, 60 skills, and 4 agent harnesses</text>
+  <line x1="40" y1="80" x2="920" y2="80" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Column 1: /poteto-mode Router -->
+  <g>
+    <polygon points="40,98 224,98 236,110 236,412 52,412 40,400" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="58" y="124" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#8F8E88">01 · ENTRY ROUTER</text>
+    <text x="58" y="152" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="700" fill="#F0EFEB">/poteto-mode</text>
+    <line x1="58" y1="168" x2="218" y2="168" stroke="#4A4944" stroke-width="0.8"/>
+    <text x="58" y="192" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="600" fill="#F0EFEB">Intent Classification</text>
+    <text x="58" y="210" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#B0AFA9">Routes prompt to playbook,</text>
+    <text x="58" y="225" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#B0AFA9">principles, and skill chain</text>
+
+    <rect x="58" y="250" width="160" height="32" rx="3" fill="#2E2D29" stroke="#6A6963" stroke-width="0.8"/>
+    <text x="138" y="270" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">Ask → Route → Verify</text>
+
+    <rect x="58" y="298" width="160" height="44" rx="3" fill="#2E2D29" stroke="#4A4944" stroke-width="0.8"/>
+    <text x="138" y="317" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="700" fill="#F0EFEB">Zero-Drift Sync</text>
+    <text x="138" y="333" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#B0AFA9">Canonical YAML + MD</text>
+
+    <text x="58" y="388" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#8F8E88">60 SKILLS · 22 PLAYBOOKS</text>
+  </g>
+
+  <!-- Router -> Core Bus -->
+  <line x1="236" y1="255" x2="256" y2="255" stroke="#1C1C1A" stroke-width="1.4"/>
+  <line x1="256" y1="143" x2="256" y2="365" stroke="#1C1C1A" stroke-width="1.4"/>
+  <line x1="256" y1="143" x2="274" y2="143" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+  <line x1="256" y1="254" x2="274" y2="254" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+  <line x1="256" y1="365" x2="274" y2="365" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+
+  <!-- Column 2: 3 Core Layers -->
+  <!-- Layer A: 22 Playbooks -->
+  <g>
+    <polygon points="278,98 656,98 668,110 668,188 290,188 278,176" fill="#FFFFFF" stroke="#8F8E88" stroke-width="1"/>
+    <text x="294" y="118" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#8F8E88">02A · 22 PLAYBOOKS</text>
+    <text x="294" y="137" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">End-to-End Workflow Playbooks</text>
+
+    <rect x="294" y="149" width="84" height="24" rx="2" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="336" y="165" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="600" fill="#1C1C1A">Understand</text>
+
+    <rect x="386" y="149" width="88" height="24" rx="2" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="430" y="165" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="600" fill="#1C1C1A">Plan &amp; Design</text>
+
+    <rect x="482" y="149" width="84" height="24" rx="2" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="524" y="165" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="600" fill="#1C1C1A">Build &amp; Test</text>
+
+    <rect x="574" y="149" width="80" height="24" rx="2" fill="#E3E2DB" stroke="#8F8E88" stroke-width="0.8"/>
+    <text x="614" y="165" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="700" fill="#1C1C1A">Verify &amp; Ship</text>
+  </g>
+
+  <!-- Layer B: 24 Principles (5 groups) -->
+  <g>
+    <polygon points="278,200 656,200 668,212 668,308 290,308 278,296" fill="#FFFFFF" stroke="#8F8E88" stroke-width="1"/>
+    <text x="294" y="220" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#8F8E88">02B · 24 PRINCIPLES (5 GROUPS)</text>
+    <text x="294" y="239" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">Engineering Guardrails &amp; Invariants</text>
+
+    <rect x="294" y="250" width="114" height="22" rx="2" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="351" y="265" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="600" fill="#4A4944">1. Truth &amp; Evidence</text>
+
+    <rect x="415" y="250" width="120" height="22" rx="2" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="475" y="265" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="600" fill="#4A4944">2. Scope &amp; Simplicity</text>
+
+    <rect x="542" y="250" width="112" height="22" rx="2" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="598" y="265" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="600" fill="#4A4944">3. Proof &amp; Checks</text>
+
+    <rect x="294" y="278" width="174" height="22" rx="2" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="381" y="293" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="600" fill="#4A4944">4. Isolation &amp; Parallelism</text>
+
+    <rect x="476" y="278" width="178" height="22" rx="2" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="565" y="293" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="600" fill="#4A4944">5. Recovery &amp; Hygiene</text>
+  </g>
+
+  <!-- Layer C: 60 Skills -->
+  <g>
+    <polygon points="278,320 656,320 668,332 668,412 290,412 278,400" fill="#FFFFFF" stroke="#8F8E88" stroke-width="1"/>
+    <text x="294" y="340" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#8F8E88">02C · 60 MODULAR SKILLS</text>
+    <text x="294" y="359" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">Composable Slash-Command Skills</text>
+
+    <rect x="294" y="372" width="54" height="24" rx="2" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="321" y="388" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#1C1C1A">/how</text>
+
+    <rect x="354" y="372" width="54" height="24" rx="2" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="381" y="388" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#1C1C1A">/why</text>
+
+    <rect x="414" y="372" width="66" height="24" rx="2" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.8"/>
+    <text x="447" y="388" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">/arena</text>
+
+    <rect x="486" y="372" width="96" height="24" rx="2" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.8"/>
+    <text x="534" y="388" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">/interrogate</text>
+
+    <rect x="588" y="372" width="66" height="24" rx="2" fill="#E3E2DB" stroke="#8F8E88" stroke-width="0.8"/>
+    <text x="621" y="388" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#1C1C1A">/swarm</text>
+  </g>
+
+  <!-- Core -> Harness Adapters Bus -->
+  <line x1="668" y1="143" x2="688" y2="143" stroke="#6A6963" stroke-width="1.3"/>
+  <line x1="668" y1="254" x2="688" y2="254" stroke="#6A6963" stroke-width="1.3"/>
+  <line x1="668" y1="365" x2="688" y2="365" stroke="#6A6963" stroke-width="1.3"/>
+  <line x1="688" y1="143" x2="688" y2="365" stroke="#6A6963" stroke-width="1.3"/>
+  <line x1="688" y1="254" x2="706" y2="254" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+
+  <!-- Column 3: Harness Adapters -->
+  <g>
+    <polygon points="710,98 908,98 920,110 920,412 722,412 710,400" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+    <text x="726" y="120" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#8F8E88">03 · HARNESS ADAPTERS</text>
+    <text x="726" y="140" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">4 Native Mirror Targets</text>
+
+    <rect x="726" y="156" width="178" height="52" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.9"/>
+    <text x="738" y="176" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Cursor</text>
+    <text x="738" y="194" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#4A4944">.cursor/rules &amp; skills</text>
+
+    <rect x="726" y="218" width="178" height="52" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.9"/>
+    <text x="738" y="238" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Claude Code</text>
+    <text x="738" y="256" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#4A4944">.claude/skills + CLAUDE.md</text>
+
+    <rect x="726" y="280" width="178" height="52" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.9"/>
+    <text x="738" y="300" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Codex CLI</text>
+    <text x="738" y="318" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#4A4944">agents/openai.yaml</text>
+
+    <rect x="726" y="342" width="178" height="52" rx="3" fill="#E3E2DB" stroke="#1C1C1A" stroke-width="0.9"/>
+    <text x="738" y="362" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Antigravity</text>
+    <text x="738" y="380" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#4A4944">.agents/skills/ mirror</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="40" y1="428" x2="920" y2="428" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="40" y="446" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">SOURCE: GITHUB.COM/BACKNOTPROP/PSTACK · HARNESS-NEUTRAL SKILL ARCHITECTURE</text>
+</svg>

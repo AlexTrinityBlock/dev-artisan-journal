@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="460" fill="#F0EFEB"/>
+  <rect x="20" y="20" width="920" height="420" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="40" y="48" font-family="DejaVu Sans, sans-serif" font-size="16.5" font-weight="700" fill="#1C1C1A">Multi-Agent Execution Engines: /arena, /interrogate &amp; /swarm</text>
+  <text x="40" y="67" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#8F8E88">Three orchestration modes for multi-model synthesis, adversarial verification, and parallel execution</text>
+  <line x1="40" y1="80" x2="920" y2="80" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- LANE 1: /arena -->
+  <g>
+    <polygon points="40,92 908,92 920,104 920,192 52,192 40,180" fill="#FFFFFF" stroke="#8F8E88" stroke-width="1"/>
+    <text x="56" y="114" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#8F8E88">01 · ENGINE A</text>
+    <text x="56" y="136" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" fill="#1C1C1A">/arena</text>
+    <rect x="56" y="148" width="142" height="22" rx="2" fill="#1C1C1A"/>
+    <text x="127" y="163" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#F0EFEB">6-PHASE SYNTHESIS</text>
+    <line x1="214" y1="104" x2="214" y2="180" stroke="#DEDDD6" stroke-width="0.9"/>
+
+    <rect x="232" y="116" width="98" height="52" rx="3" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="281" y="137" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">1. Frame</text>
+    <text x="281" y="155" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#4A4944">Lock spec</text>
+
+    <line x1="330" y1="142" x2="342" y2="142" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr-dark)"/>
+
+    <rect x="344" y="116" width="98" height="52" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+    <text x="393" y="137" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">2. Fan out</text>
+    <text x="393" y="155" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#4A4944">N models</text>
+
+    <line x1="442" y1="142" x2="454" y2="142" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr-dark)"/>
+
+    <rect x="456" y="116" width="98" height="52" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+    <text x="505" y="137" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">3. Cross-judge</text>
+    <text x="505" y="155" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#4A4944">Blind rubric</text>
+
+    <line x1="554" y1="142" x2="566" y2="142" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr-dark)"/>
+
+    <rect x="568" y="116" width="98" height="52" rx="3" fill="#E3E2DB" stroke="#8F8E88" stroke-width="1"/>
+    <text x="617" y="137" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">4. Pick base</text>
+    <text x="617" y="155" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#4A4944">Best draft</text>
+
+    <line x1="666" y1="142" x2="678" y2="142" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr-dark)"/>
+
+    <rect x="680" y="116" width="98" height="52" rx="3" fill="#E3E2DB" stroke="#8F8E88" stroke-width="1"/>
+    <text x="729" y="137" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">5. Graft</text>
+    <text x="729" y="155" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#4A4944">Cherry-pick</text>
+
+    <line x1="778" y1="142" x2="790" y2="142" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr-dark)"/>
+
+    <rect x="792" y="116" width="98" height="52" rx="3" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="841" y="137" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#F0EFEB">6. Verify</text>
+    <text x="841" y="155" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#B0AFA9">Run tests</text>
+  </g>
+
+  <!-- LANE 2: /interrogate -->
+  <g>
+    <polygon points="40,204 908,204 920,216 920,304 52,304 40,292" fill="#FFFFFF" stroke="#8F8E88" stroke-width="1"/>
+    <text x="56" y="226" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#8F8E88">02 · ENGINE B</text>
+    <text x="56" y="248" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" fill="#1C1C1A">/interrogate</text>
+    <rect x="56" y="260" width="142" height="22" rx="2" fill="#E3E2DB" stroke="#8F8E88" stroke-width="0.8"/>
+    <text x="127" y="275" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#1C1C1A">COMMAND-PROOF GATE</text>
+    <line x1="214" y1="216" x2="214" y2="292" stroke="#DEDDD6" stroke-width="0.9"/>
+
+    <rect x="232" y="228" width="142" height="52" rx="3" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="303" y="249" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Target Diff / PR</text>
+    <text x="303" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#4A4944">Adversarial worktrees</text>
+
+    <line x1="374" y1="254" x2="394" y2="254" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+
+    <rect x="396" y="228" width="150" height="52" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+    <text x="471" y="249" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Adversarial Probe</text>
+    <text x="471" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#4A4944">Challenge every claim</text>
+
+    <line x1="546" y1="254" x2="566" y2="254" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+
+    <rect x="568" y="228" width="160" height="52" rx="3" fill="#E3E2DB" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="648" y="249" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Command-Proof Gate</text>
+    <text x="648" y="267" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#4A4944">Exit 0 + raw stdout</text>
+
+    <line x1="728" y1="254" x2="748" y2="254" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+
+    <rect x="750" y="228" width="140" height="52" rx="3" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="820" y="249" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#F0EFEB">Verified Verdict</text>
+    <text x="820" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#B0AFA9">Zero unbacked claims</text>
+  </g>
+
+  <!-- LANE 3: /swarm -->
+  <g>
+    <polygon points="40,316 908,316 920,328 920,416 52,416 40,404" fill="#FFFFFF" stroke="#8F8E88" stroke-width="1"/>
+    <text x="56" y="338" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#8F8E88">03 · ENGINE C</text>
+    <text x="56" y="360" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" fill="#1C1C1A">/swarm</text>
+    <rect x="56" y="372" width="142" height="22" rx="2" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="127" y="387" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#4A4944">SLICES / RACES</text>
+    <line x1="214" y1="328" x2="214" y2="404" stroke="#DEDDD6" stroke-width="0.9"/>
+
+    <rect x="232" y="340" width="134" height="52" rx="3" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="299" y="361" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Task Sharding</text>
+    <text x="299" y="379" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#4A4944">Disjoint file slices</text>
+
+    <line x1="366" y1="366" x2="386" y2="366" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+
+    <rect x="388" y="340" width="178" height="52" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+    <text x="477" y="361" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Parallel Slices / Races</text>
+    <text x="477" y="379" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#4A4944">Worktrees W₁ .. Wₙ</text>
+
+    <line x1="566" y1="366" x2="586" y2="366" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+
+    <rect x="588" y="340" width="136" height="52" rx="3" fill="#E3E2DB" stroke="#8F8E88" stroke-width="1"/>
+    <text x="656" y="361" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Aggregate &amp; Gate</text>
+    <text x="656" y="379" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#4A4944">Merge &amp; status check</text>
+
+    <line x1="724" y1="366" x2="744" y2="366" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+
+    <!-- 3 Verdict Pills -->
+    <rect x="746" y="326" width="144" height="22" rx="2" fill="#1C1C1A"/>
+    <text x="818" y="341" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#F0EFEB">PASS</text>
+
+    <rect x="746" y="355" width="144" height="22" rx="2" fill="#E3E2DB" stroke="#8F8E88" stroke-width="0.9"/>
+    <text x="818" y="370" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#1C1C1A">ISSUES</text>
+
+    <rect x="746" y="384" width="144" height="22" rx="2" fill="#FFFFFF" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="4 3"/>
+    <text x="818" y="399" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#4A4944">BLOCKED</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="40" y="434" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">SOURCE: GITHUB.COM/BACKNOTPROP/PSTACK · EXECUTION &amp; VERIFICATION ENGINES</text>
+</svg>
