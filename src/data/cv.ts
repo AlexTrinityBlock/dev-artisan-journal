@@ -102,7 +102,7 @@ const en: CVData = {
   seo: {
     title: 'Alex.Hsiao (Wei-Chun Hsiao · 蕭維均) — Full-Stack GenAI Engineer',
     description:
-      'Curriculum Vitae and verified credentials of Alex.Hsiao (Wei-Chun Hsiao · 蕭維均) — Full-Stack GenAI Engineer. 6 professional certifications, an IEEE publication, and ~4.5 years of software engineering experience.',
+      'Curriculum Vitae and verified credentials of Alex.Hsiao (Wei-Chun Hsiao · 蕭維均) — Full-Stack GenAI Engineer. 5 verified professional certifications, an ISO/IEC 27001 Lead Auditor training course passed (IRCA registration pending), an IEEE publication, and ~4.5 years of software engineering experience.',
   },
   hero: {
     tag: 'SYSTEM // 01 · CANDIDATE PROFILE',
@@ -127,7 +127,7 @@ const en: CVData = {
     },
     certs: {
       tag: '// 01 · VERIFIED CREDENTIALS',
-      title: 'Six Professional Certifications & IEEE Peer-Reviewed Publication',
+      title: 'Five Verified Certifications, Training Course Passed & IEEE Peer-Reviewed Publication',
     },
     skills: {
       tag: '// 02 · PRODUCTION TECHNICAL TAXONOMY',
@@ -215,14 +215,14 @@ const en: CVData = {
     },
     {
       tag: 'CREDENTIAL // 05 · SECURITY GOVERNANCE',
-      title: 'ISO/IEC 27001 Lead Auditor (Information Security)',
+      title: 'ISO/IEC 27001 Lead Auditor Training Course – Passed (Information Security)',
       issuer: 'TKSG // ISMS GOVERNANCE',
       id: '5615205852WH',
       url: 'https://tksg.org/admin/tool/certificate/index.php?code=5615205852WH',
       image: '/images/certifications/iso27001-full.avif',
       description:
-        'Professional Lead Auditor certification validating deep knowledge in Information Security Management Systems (ISMS), risk assessment methodologies, Annex A security control implementation, compliance audits, and security baseline governance.',
-      meta: 'TKSG ISMS Lead Auditor · Certified',
+        'Lead Auditor training course examination passed, validating deep knowledge in Information Security Management Systems (ISMS), risk assessment methodologies, Annex A security control implementation, compliance audits, and security baseline governance.',
+      meta: 'TKSG ISMS · Course Passed, IRCA Registration Pending',
     },
     {
       tag: 'CREDENTIAL // 06 · PYTHON ENGINEERING',
@@ -440,7 +440,7 @@ const zhHant: CVData = {
   seo: {
     title: 'Alex.Hsiao（蕭維均 / Wei-Chun Hsiao）— 全端 GenAI 工程師',
     description:
-      'Alex.Hsiao（蕭維均 / Wei-Chun Hsiao）的完整履歷與可驗證認證 — 全端 GenAI 工程師。六項專業認證、IEEE 論文發表，以及約 4.5 年軟體工程經驗。',
+      'Alex.Hsiao（蕭維均 / Wei-Chun Hsiao）的完整履歷與可驗證認證 — 全端 GenAI 工程師。五項已驗證專業認證、ISO/IEC 27001 主導稽核員訓練課程通過（IRCA 登錄待辦理）、IEEE 論文發表，以及約 4.5 年軟體工程經驗。',
   },
   hero: {
     tag: 'SYSTEM // 01 · CANDIDATE PROFILE',
@@ -465,7 +465,7 @@ const zhHant: CVData = {
     },
     certs: {
       tag: '// 01 · VERIFIED CREDENTIALS',
-      title: '六項專業認證與 IEEE 同儕審查論文',
+      title: '五項已驗證認證、訓練課程通過與 IEEE 同儕審查論文',
     },
     skills: {
       tag: '// 02 · PRODUCTION TECHNICAL TAXONOMY',
@@ -553,14 +553,14 @@ const zhHant: CVData = {
     },
     {
       tag: 'CREDENTIAL // 05 · SECURITY GOVERNANCE',
-      title: 'ISO/IEC 27001 資訊安全主導稽核員',
+      title: 'ISO/IEC 27001 主導稽核員訓練課程通過',
       issuer: 'TKSG // ISMS GOVERNANCE',
       id: '5615205852WH',
       url: 'https://tksg.org/admin/tool/certificate/index.php?code=5615205852WH',
       image: '/images/certifications/iso27001-full.avif',
       description:
-        '專業主導稽核員認證，驗證對資訊安全管理系統（ISMS）、風險評鑑方法、附錄 A 安全控制實作、合規稽核與安全基線治理的深入掌握。',
-      meta: 'TKSG ISMS 主導稽核員 · 已認證',
+        '通過主導稽核員訓練課程考試，驗證對資訊安全管理系統（ISMS）、風險評鑑方法、附錄 A 安全控制實作、合規稽核與安全基線治理的深入掌握。',
+      meta: 'TKSG ISMS · 課程考試通過，IRCA 登錄待辦理',
     },
     {
       tag: 'CREDENTIAL // 06 · PYTHON ENGINEERING',
@@ -778,7 +778,7 @@ const zhHans: CVData = {
   seo: {
     title: 'Alex.Hsiao（萧维均 · 蕭維均 / Wei-Chun Hsiao）— 全栈 GenAI 工程师',
     description:
-      'Alex.Hsiao（萧维均 · 蕭維均 / Wei-Chun Hsiao）的完整履历与可验证认证 — 全栈 GenAI 工程师。六项专业认证、IEEE 论文发表，以及约 4.5 年软件工程经验。',
+      'Alex.Hsiao（萧维均 · 蕭維均 / Wei-Chun Hsiao）的完整履历与可验证认证 — 全栈 GenAI 工程师。五项已验证专业认证、ISO/IEC 27001 主任审核员培训课程通过（IRCA 注册待办理）、IEEE 论文发表，以及约 4.5 年软件工程经验。',
   },
   hero: {
     tag: 'SYSTEM // 01 · CANDIDATE PROFILE',
@@ -803,7 +803,7 @@ const zhHans: CVData = {
     },
     certs: {
       tag: '// 01 · VERIFIED CREDENTIALS',
-      title: '六项专业认证与 IEEE 同行评审论文',
+      title: '五项已验证认证、培训课程通过与 IEEE 同行评审论文',
     },
     skills: {
       tag: '// 02 · PRODUCTION TECHNICAL TAXONOMY',
@@ -891,14 +891,14 @@ const zhHans: CVData = {
     },
     {
       tag: 'CREDENTIAL // 05 · SECURITY GOVERNANCE',
-      title: 'ISO/IEC 27001 信息安全主任审核员',
+      title: 'ISO/IEC 27001 主任审核员培训课程通过',
       issuer: 'TKSG // ISMS GOVERNANCE',
       id: '5615205852WH',
       url: 'https://tksg.org/admin/tool/certificate/index.php?code=5615205852WH',
       image: '/images/certifications/iso27001-full.avif',
       description:
-        '专业主任审核员认证，验证对信息安全管理体系（ISMS）、风险评估方法、附录 A 安全控制实现、合规审核与安全基线治理的深入掌握。',
-      meta: 'TKSG ISMS 主任审核员 · 已认证',
+        '通过主任审核员培训课程考试，验证对信息安全管理体系（ISMS）、风险评估方法、附录 A 安全控制实现、合规审核与安全基线治理的深入掌握。',
+      meta: 'TKSG ISMS · 课程考试通过，IRCA 注册待办理',
     },
     {
       tag: 'CREDENTIAL // 06 · PYTHON ENGINEERING',

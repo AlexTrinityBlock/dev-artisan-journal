@@ -29,7 +29,7 @@ Currently serving as a **Full-Stack GenAI Engineer** in Taipei, Taiwan with ~4.5
 | **Certified Kubernetes Administrator (CKA)** | CNCF / Linux Foundation | [Verify Badge [->]](https://www.credly.com/badges/fcbae132-9ad2-4995-ae14-6feeaa914d28/public_url) |
 | **AWS Solutions Architect – Professional (SAP)** | Amazon Web Services | [Verify Badge [->]](https://www.credly.com/badges/13a54046-b8d0-40df-9094-8222ec7b0d2e) |
 | **Google Cloud Professional Cloud Architect (PCA)** | Google Cloud | [Verify Badge [->]](https://www.credly.com/badges/d0031cb8-c858-4a63-8f54-521020f54a44) |
-| **ISO/IEC 27001 Lead Auditor (InfoSec)** | TKSG ISMS | [Verify Cert (#5615205852WH) [->]](https://tksg.org/admin/tool/certificate/index.php?code=5615205852WH) |
+| **ISO/IEC 27001 Lead Auditor Training Course – Passed (InfoSec, IRCA registration pending)** | TKSG ISMS | [Verify Cert (#5615205852WH) [->]](https://tksg.org/admin/tool/certificate/index.php?code=5615205852WH) |
 | **PCPP1 – Certified Professional Python Programmer Level 1** | OpenEDG Python Institute | [Verify Badge [->]](https://www.credly.com/badges/07249b48-0f1a-4b15-bf4a-f875a4fbec6b) |
 | **IEEE Xplore Peer-Reviewed Publication** | IEEE Xplore | [IEEE Doc: 10210155 [->]](https://ieeexplore.ieee.org/abstract/document/10210155) |
 
@@ -46,7 +46,7 @@ Currently serving as a **Full-Stack GenAI Engineer** in Taipei, Taiwan with ~4.5
 | Backend & Broker  : FastAPI · Python · Node.js (Async) · RabbitMQ (AMQP)|
 | Cloud & Infra     : Kubernetes (CKA) · Terraform (IaC) · AWS · GCP      |
 | Resilient Storage : PostgreSQL · SQL Server · MongoDB · Longhorn · MinIO|
-| Security & Audit  : ISO/IEC 27001 Lead Auditor · Zero-Trust RBAC · WAF  |
+| Security & Audit  : ISO/IEC 27001 Lead Auditor (Course Passed) · Zero-Trust RBAC · WAF  |
 +-------------------------------------------------------------------------+
 ```
 
