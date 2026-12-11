@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="480" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="959" height="479" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="sans-serif" font-size="16" font-weight="700" fill="#0f172a">KV CACHE 前綴穩定性：動態改寫 tools[] vs. 凍結 Meta-Tools</text>
+  <text x="28" y="53" font-family="sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.04em" fill="#64748b">VLLM 16-TOKEN BLOCK HASH 與 SGLANG RADIXATTENTION 在多輪對話中的快取行為</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Pattern A -->
+  <rect x="28" y="76" width="904" height="184" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="44" y="99" font-family="sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="#334155">模式 A // 直接改寫 tools[]（閘道器 / vLLM / SGLang）</text>
+  <rect x="742" y="83" width="174" height="22" rx="3" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="829" y="98" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#b91c1c">KV CACHE 失效 (0% 命中)</text>
+
+  <!-- Turn 1 -->
+  <text x="44" y="141" font-family="sans-serif" font-size="12" font-weight="700" fill="#475569">第 1 輪</text>
+  <rect x="108" y="118" width="96" height="36" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+  <text x="156" y="140" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">System</text>
+
+  <rect x="210" y="118" width="144" height="36" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+  <text x="282" y="140" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">tools: [search]</text>
+
+  <rect x="360" y="118" width="156" height="36" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="438" y="140" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="500" fill="#475569">messages: [提問]</text>
+
+  <text x="534" y="134" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#334155">區塊雜湊 H1 = hash(System + tools)</text>
+  <text x="534" y="150" font-family="sans-serif" font-size="11" fill="#64748b">第 1 輪寫入 KV 快取記憶體</text>
+
+  <!-- Turn 2 -->
+  <text x="44" y="195" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f172a">第 2 輪</text>
+  <rect x="108" y="172" width="96" height="36" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+  <text x="156" y="194" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">System</text>
+
+  <rect x="210" y="172" width="234" height="36" rx="3" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="327" y="194" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">tools: [search + issue + ...]</text>
+
+  <rect x="450" y="172" width="174" height="36" rx="3" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="537" y="194" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="500" fill="#b91c1c">messages: [位址偏移]</text>
+
+  <text x="640" y="188" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">雜湊 H2 ≠ H1（前綴斷裂！）</text>
+  <text x="640" y="204" font-family="sans-serif" font-size="11" fill="#64748b">整段上下文被迫重新 Prefill</text>
+
+  <line x1="44" y1="224" x2="916" y2="224" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="44" y="244" font-family="sans-serif" font-size="11.5" font-weight="500" fill="#475569">vLLM 16-token 區塊雜湊與 SGLang RadixAttention 皆從第 0 個 token 嚴格比對；改寫 tools[] 會讓後續快取全數失效。</text>
+
+  <!-- Pattern B -->
+  <rect x="28" y="276" width="904" height="184" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="44" y="299" font-family="sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="#0f172a">模式 B // 凍結 tools[] + 僅向 messages[] 尾端追加（跨供應商通用）</text>
+  <rect x="742" y="283" width="174" height="22" rx="3" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="829" y="298" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#15803d">100% KV CACHE 命中</text>
+
+  <!-- Turn 1 -->
+  <text x="44" y="341" font-family="sans-serif" font-size="12" font-weight="700" fill="#475569">第 1 輪</text>
+  <rect x="108" y="318" width="96" height="36" rx="3" fill="#0f172a"/>
+  <text x="156" y="340" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">System</text>
+
+  <rect x="210" y="318" width="204" height="36" rx="3" fill="#0f172a"/>
+  <text x="312" y="340" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">tools: [3 個 Meta-Tools · ~400t]</text>
+
+  <rect x="420" y="318" width="150" height="36" rx="3" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+  <text x="495" y="340" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">messages: [提問]</text>
+
+  <text x="588" y="334" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">前綴 H1 於第 0 輪即凍結</text>
+  <text x="588" y="350" font-family="sans-serif" font-size="11" fill="#64748b">全對話期間位元組完全一致</text>
+
+  <!-- Turn 2 -->
+  <text x="44" y="395" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f172a">第 2 輪</text>
+  <rect x="108" y="372" width="96" height="36" rx="3" fill="#0f172a"/>
+  <text x="156" y="394" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">System</text>
+
+  <rect x="210" y="372" width="204" height="36" rx="3" fill="#0f172a"/>
+  <text x="312" y="394" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">tools: [3 個 Meta-Tools · ~400t]</text>
+
+  <rect x="420" y="372" width="150" height="36" rx="3" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+  <text x="495" y="394" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#15803d">messages: [提問]</text>
+
+  <rect x="576" y="372" width="174" height="36" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <text x="663" y="394" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">+ [尾端追加 Schema]</text>
+
+  <text x="766" y="388" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#15803d">H1 前綴 = 100% 命中</text>
+  <text x="766" y="404" font-family="sans-serif" font-size="11" fill="#475569">僅計算新增尾端 token</text>
+
+  <line x1="44" y1="424" x2="916" y2="424" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="44" y="444" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">tools[] 永不變動；探索到的工具摘要與 JSON Schema 一律追加至 messages[] 尾端，適用於所有推理引擎。</text>
+</svg>

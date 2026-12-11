@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="480" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="959" height="479" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="-0.01em" fill="#0f172a">KV CACHE PREFIX STABILITY: MUTATING tools[] VS. FROZEN META-TOOLS</text>
+  <text x="28" y="53" font-family="sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.06em" fill="#64748b">VLLM 16-TOKEN BLOCK HASH &amp; SGLANG RADIXATTENTION BEHAVIOR ACROSS TURNS</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Pattern A: Naive tools[] Mutation -->
+  <rect x="28" y="76" width="904" height="184" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="44" y="99" font-family="sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.08em" fill="#334155">PATTERN A // NAIVE tools[] MUTATION (GATEWAYS / VLLM / SGLANG)</text>
+  <rect x="742" y="83" width="174" height="22" rx="3" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="829" y="98" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" letter-spacing="0.05em" fill="#b91c1c">KV CACHE MISS (0% HIT)</text>
+
+  <!-- Turn 1 -->
+  <text x="44" y="141" font-family="sans-serif" font-size="12" font-weight="700" fill="#475569">Turn 1</text>
+  <rect x="108" y="118" width="96" height="36" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+  <text x="156" y="140" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">System</text>
+
+  <rect x="210" y="118" width="144" height="36" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+  <text x="282" y="140" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">tools: [search]</text>
+
+  <rect x="360" y="118" width="156" height="36" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="438" y="140" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="500" fill="#475569">messages: [User Q]</text>
+
+  <text x="534" y="134" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#334155">Block Hash H1 = hash(System + tools)</text>
+  <text x="534" y="150" font-family="sans-serif" font-size="11" fill="#64748b">Cached in KV memory at Turn 1</text>
+
+  <!-- Turn 2 -->
+  <text x="44" y="195" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f172a">Turn 2</text>
+  <rect x="108" y="172" width="96" height="36" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+  <text x="156" y="194" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#1e293b">System</text>
+
+  <rect x="210" y="172" width="234" height="36" rx="3" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="327" y="194" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">tools: [search + issue + ...]</text>
+
+  <rect x="450" y="172" width="174" height="36" rx="3" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="537" y="194" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="500" fill="#b91c1c">messages: [shifted]</text>
+
+  <text x="640" y="188" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">Hash H2 ≠ H1 (Prefix broken!)</text>
+  <text x="640" y="204" font-family="sans-serif" font-size="11" fill="#64748b">Full re-prefill of entire context</text>
+
+  <line x1="44" y1="224" x2="916" y2="224" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="44" y="244" font-family="sans-serif" font-size="11.5" font-weight="500" fill="#475569">vLLM 16-token block hashes &amp; SGLang RadixAttention match strictly from token 0. Mutating tools[] invalidates everything after System.</text>
+
+  <!-- Pattern B: Frozen 3-Meta-Tool Prefix -->
+  <rect x="28" y="276" width="904" height="184" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="44" y="299" font-family="sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.08em" fill="#0f172a">PATTERN B // FROZEN tools[] + TAIL-ONLY messages[] APPEND (UNIVERSAL)</text>
+  <rect x="742" y="283" width="174" height="22" rx="3" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="829" y="298" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" letter-spacing="0.05em" fill="#15803d">100% KV CACHE HIT</text>
+
+  <!-- Turn 1 -->
+  <text x="44" y="341" font-family="sans-serif" font-size="12" font-weight="700" fill="#475569">Turn 1</text>
+  <rect x="108" y="318" width="96" height="36" rx="3" fill="#0f172a"/>
+  <text x="156" y="340" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">System</text>
+
+  <rect x="210" y="318" width="204" height="36" rx="3" fill="#0f172a"/>
+  <text x="312" y="340" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">tools: [3 Meta-Tools · ~400t]</text>
+
+  <rect x="420" y="318" width="150" height="36" rx="3" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+  <text x="495" y="340" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">messages: [User Q]</text>
+
+  <text x="588" y="334" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Prefix H1 frozen at Turn 0</text>
+  <text x="588" y="350" font-family="sans-serif" font-size="11" fill="#64748b">Byte-for-byte immutable across all turns</text>
+
+  <!-- Turn 2 -->
+  <text x="44" y="395" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f172a">Turn 2</text>
+  <rect x="108" y="372" width="96" height="36" rx="3" fill="#0f172a"/>
+  <text x="156" y="394" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">System</text>
+
+  <rect x="210" y="372" width="204" height="36" rx="3" fill="#0f172a"/>
+  <text x="312" y="394" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">tools: [3 Meta-Tools · ~400t]</text>
+
+  <rect x="420" y="372" width="150" height="36" rx="3" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+  <text x="495" y="394" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#15803d">messages: [User Q]</text>
+
+  <rect x="576" y="372" width="174" height="36" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <text x="663" y="394" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">+ [Tool Schema Tail]</text>
+
+  <text x="766" y="388" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#15803d">H1 Prefix = 100% HIT</text>
+  <text x="766" y="404" font-family="sans-serif" font-size="11" fill="#475569">Prefill only new tail</text>
+
+  <line x1="44" y1="424" x2="916" y2="424" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="44" y="444" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">tools[] never changes. Discovered summaries &amp; JSON schemas append strictly to messages[] tail on every provider.</text>
+</svg>

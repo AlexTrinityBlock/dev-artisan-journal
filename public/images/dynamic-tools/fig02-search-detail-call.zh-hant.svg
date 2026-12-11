@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="480" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="959" height="479" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="sans-serif" font-size="16" font-weight="700" fill="#0f172a">通用 search + detail + call 架構</text>
+  <text x="28" y="53" font-family="sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.04em" fill="#64748b">凍結 3 個 META-TOOLS · 僅向 messages[] 尾端追加 · HOST 端 SCHEMA 驗證與派發</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Top Band -->
+  <rect x="28" y="76" width="904" height="82" rx="4" fill="#0f172a"/>
+  <text x="44" y="98" font-family="sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="#cbd5e1">凍結的 tools[] 介面（約 400 TOKENS · 第 0 輪起永不變動）</text>
+  <rect x="752" y="83" width="164" height="20" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="834" y="97" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#e2e8f0">全程零改寫</text>
+
+  <rect x="44" y="110" width="276" height="34" rx="3" fill="#ffffff"/>
+  <text x="182" y="131" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f172a">1. search_tools({ query, level })</text>
+
+  <rect x="342" y="110" width="276" height="34" rx="3" fill="#ffffff"/>
+  <text x="480" y="131" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f172a">2. get_tool_details({ names })</text>
+
+  <rect x="640" y="110" width="276" height="34" rx="3" fill="#ffffff"/>
+  <text x="778" y="131" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f172a">3. call_tool({ name, args })</text>
+
+  <!-- Vertical connectors -->
+  <line x1="166" y1="158" x2="166" y2="176" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr-muted)"/>
+  <line x1="480" y1="158" x2="480" y2="176" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr-muted)"/>
+  <line x1="794" y1="158" x2="794" y2="176" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 1 -->
+  <rect x="28" y="180" width="276" height="168" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.3"/>
+  <text x="44" y="202" font-family="sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="#0f172a">步驟 1 // 檢索工具目錄</text>
+  <line x1="44" y1="212" x2="288" y2="212" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="44" y="232" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#334155">檢索策略：</text>
+  <text x="44" y="250" font-family="sans-serif" font-size="11.5" fill="#475569">BM25 · 向量 · 子代理 · 混合檢索</text>
+  <text x="44" y="276" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#334155">三種詳盡層級：</text>
+  <rect x="44" y="286" width="76" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="82" y="301" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">name_only</text>
+  <rect x="126" y="286" width="76" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="164" y="301" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">summary</text>
+  <rect x="208" y="286" width="60" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="238" y="301" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">full</text>
+  <text x="44" y="332" font-family="sans-serif" font-size="11" fill="#64748b">將候選摘要回傳至訊息尾端</text>
+
+  <line x1="308" y1="264" x2="336" y2="264" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 2 -->
+  <rect x="342" y="180" width="276" height="168" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.3"/>
+  <text x="358" y="202" font-family="sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="#0f172a">步驟 2 // 取得完整 SCHEMA</text>
+  <line x1="358" y1="212" x2="602" y2="212" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="358" y="234" font-family="sans-serif" font-size="12" font-weight="600" fill="#0f172a">按需讀取參數規格</text>
+  <text x="358" y="256" font-family="sans-serif" font-size="11.5" fill="#334155">僅針對入選的 1–3 個工具</text>
+  <text x="358" y="274" font-family="sans-serif" font-size="11.5" fill="#334155">載入完整 JSON inputSchema</text>
+  <text x="358" y="292" font-family="sans-serif" font-size="11.5" fill="#334155">與選用的 outputSchema。</text>
+  <rect x="358" y="310" width="244" height="24" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="480" y="326" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#334155">以 tool_result 寫入 messages[]</text>
+
+  <line x1="622" y1="264" x2="650" y2="264" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 3 -->
+  <rect x="656" y="180" width="276" height="168" rx="4" fill="#0f172a" stroke="#0f172a" stroke-width="1.3"/>
+  <text x="672" y="202" font-family="sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="#cbd5e1">步驟 3 // 驗證並執行</text>
+  <line x1="672" y1="212" x2="916" y2="212" stroke="#334155" stroke-width="1"/>
+  <text x="672" y="234" font-family="sans-serif" font-size="12" font-weight="600" fill="#ffffff">Host 端 Schema 驗證</text>
+  <text x="672" y="256" font-family="sans-serif" font-size="11.5" fill="#e2e8f0">派發前依真實 inputSchema</text>
+  <text x="672" y="274" font-family="sans-serif" font-size="11.5" fill="#e2e8f0">驗證參數型別與必填欄位。</text>
+  <text x="672" y="292" font-family="sans-serif" font-size="11.5" fill="#cbd5e1">若不符則回傳結構化錯誤，</text>
+  <text x="672" y="310" font-family="sans-serif" font-size="11.5" fill="#cbd5e1">讓模型在下一輪自我修正。</text>
+  <rect x="672" y="318" width="244" height="20" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="794" y="332" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="600" fill="#f8fafc">派發至 MCP / 本地工具執行</text>
+
+  <!-- Bottom Band -->
+  <rect x="28" y="370" width="904" height="90" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="44" y="392" font-family="sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="#0f172a">僅向 messages[] 尾端追加（全供應商與自架推論皆不破 KV CACHE）</text>
+  <rect x="752" y="377" width="164" height="20" rx="3" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="834" y="391" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#15803d">前綴零異動</text>
+
+  <rect x="44" y="406" width="224" height="38" rx="3" fill="#0f172a"/>
+  <text x="156" y="429" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#ffffff">前綴：System + 3 Meta-Tools</text>
+
+  <line x1="272" y1="425" x2="294" y2="425" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr)"/>
+
+  <rect x="300" y="406" width="190" height="38" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="395" y="429" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#0f172a">+ [search_tools 結果]</text>
+
+  <line x1="494" y1="425" x2="516" y2="425" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr)"/>
+
+  <rect x="522" y="406" width="194" height="38" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="619" y="429" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#0f172a">+ [get_tool_details 規格]</text>
+
+  <line x1="720" y1="425" x2="742" y2="425" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr)"/>
+
+  <rect x="748" y="406" width="168" height="38" rx="3" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+  <text x="832" y="429" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#15803d">+ [call_tool 執行輸出]</text>
+</svg>
