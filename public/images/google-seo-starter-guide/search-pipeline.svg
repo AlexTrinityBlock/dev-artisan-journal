@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 410" width="920" height="410" role="img" aria-label="Google Search three-stage pipeline: Crawling, Indexing, and Serving with technical SEO control points">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#8F8E88"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="920" height="410" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="888" height="378" rx="14" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="48" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">HOW GOOGLE SEARCH PROCESSES A PAGE</text>
+  <text x="36" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="400" fill="#8F8E88">Three automated stages and the exact HTML, HTTP, and config signals engineers control at each step</text>
+  <line x1="36" y1="82" x2="884" y2="82" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Stage 1: Crawling -->
+  <rect x="36" y="102" width="252" height="172" rx="10" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="36" y="102" width="252" height="30" rx="10" fill="#1C1C1A"/>
+  <rect x="36" y="120" width="252" height="12" fill="#1C1C1A"/>
+  <text x="50" y="121" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#F0EFEB">01 // CRAWLING</text>
+
+  <text x="50" y="154" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Discovery &amp; Fetch</text>
+  <text x="50" y="174" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#4A4944">• Follows internal &amp; external links</text>
+  <text x="50" y="192" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#4A4944">• Reads XML Sitemaps (optional)</text>
+  <text x="50" y="210" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#4A4944">• Fetches HTML, CSS, JS, images</text>
+  <line x1="50" y1="226" x2="274" y2="226" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="50" y="244" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#1C1C1A">GATE: robots.txt</text>
+  <text x="50" y="260" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" fill="#8F8E88">Blocks crawling (not indexing if linked)</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="288" y1="188" x2="328" y2="188" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Indexing -->
+  <rect x="334" y="102" width="252" height="172" rx="10" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="334" y="102" width="252" height="30" rx="10" fill="#1C1C1A"/>
+  <rect x="334" y="120" width="252" height="12" fill="#1C1C1A"/>
+  <text x="348" y="121" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#F0EFEB">02 // INDEXING</text>
+
+  <text x="348" y="154" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Render &amp; Understand</text>
+  <text x="348" y="174" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#4A4944">• Renders DOM like a browser</text>
+  <text x="348" y="192" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#4A4944">• Parses &lt;title&gt;, headings, alt text</text>
+  <text x="348" y="210" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#4A4944">• Extracts JSON-LD &amp; canonical URL</text>
+  <line x1="348" y1="226" x2="572" y2="226" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="348" y="244" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#1C1C1A">GATE: noindex + rel="canonical"</text>
+  <text x="348" y="260" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" fill="#8F8E88">Excludes page or consolidates duplicates</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="586" y1="188" x2="626" y2="188" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: Serving -->
+  <rect x="632" y="102" width="252" height="172" rx="10" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="632" y="102" width="252" height="30" rx="10" fill="#1C1C1A"/>
+  <rect x="632" y="120" width="252" height="12" fill="#1C1C1A"/>
+  <text x="646" y="121" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#F0EFEB">03 // SERVING &amp; RANKING</text>
+
+  <text x="646" y="154" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Search Results UI</text>
+  <text x="646" y="174" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#4A4944">• Matches intent (semantic + terms)</text>
+  <text x="646" y="192" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#4A4944">• Builds Title Link &amp; Snippet</text>
+  <text x="646" y="210" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#4A4944">• Renders Breadcrumbs &amp; Rich Cards</text>
+  <line x1="646" y1="226" x2="870" y2="226" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="646" y="244" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#1C1C1A">VERIFY: site: &amp; Search Console</text>
+  <text x="646" y="260" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" fill="#8F8E88">URL Inspection + Performance reports</text>
+
+  <!-- Feedback Loop Bar -->
+  <rect x="36" y="294" width="848" height="62" rx="8" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="52" y="317" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">KEY ENGINEERING DISTINCTION</text>
+  <text x="52" y="337" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#4A4944">Never block a page in robots.txt if you want noindex to remove it from Search — Googlebot must crawl the page to read the noindex directive.</text>
+
+  <!-- Footer source -->
+  <text x="36" y="380" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">SOURCE: GOOGLE SEARCH CENTRAL // HOW SEARCH WORKS &amp; SEO STARTER GUIDE</text>
+</svg>

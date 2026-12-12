@@ -4,19 +4,20 @@ description: "深入解析 OpenAI 旗艦模型 GPT-6.3 Astra：涵蓋 Terminal-B
 pubDate: 2026-12-12
 category: "AI Models"
 tags: ["OpenAI", "GPT-6.3 Astra", "多模態 AI", "代理式編程", "基準測試"]
+keywords: ["GPT-6.3 Astra", "gpt-6.3-astra", "OpenAI", "Terminal-Bench 4.1", "LVBench", "Persistent Mode", "原生影音感知", "代理式編程", "物理工程", "Preparedness Framework"]
 author: "Alex.Hsiao"
 readTime: "閱讀時間約 11 分鐘"
 cardImage: "./cover.webp"
 cardImageAlt: "OpenAI GPT-6.3 Astra 官方發表主視覺，呈現星光地平線構圖"
 ---
 
-OpenAI 正式推出全新旗艦模型 **GPT-6.3 Astra**（API 模型代號 `gpt-6.3-astra`），專為高難度軟體工程、物理硬體設計、原生音訊與視訊理解以及長週期專業工作流而打造。該模型即日起陸續向 ChatGPT（Plus、Pro、Business、Edu 與 Enterprise）、Codex 及 API（Responses API 與 Agents API）用戶開放。相較於 GPT-6.2 Astra，OpenAI 將 ChatGPT Plus、Pro 與 Business 方案的用量上限**提升至 3 倍**，標準與快速模式的 API 推論速度**提升 25%**，同時維持 API 單價不變（每百萬 Token **輸入 $8 / 快取輸入 $0.40 / 輸出 $40**）。
+OpenAI 正式推出全新旗艦模型 **GPT-6.3 Astra**（API 模型代號 `gpt-6.3-astra`），專為高難度軟體工程、物理硬體設計、原生音訊與視訊理解以及長週期專業工作流而打造。該模型即日起陸續向 ChatGPT（Plus、Pro、Business、Edu 與 Enterprise）、Codex 及 API（Responses API 與 Agents API）用戶開放。相較於 GPT-6.2 Astra，OpenAI 將 ChatGPT Plus、Pro 與 Business 方案的用量上限**提升至 3 倍**，標準與快速模式的 API 推論速度**提升 25%**，同時維持 API 單價不變（每百萬 Token **輸入 \$8 / 快取輸入 \$0.40 / 輸出 \$40**）。
 
 <p class="mfig-source-note"><strong>原文連結（Primary Sources）：</strong> <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">Introducing GPT-6.3 Astra (OpenAI)</a> · <a href="https://deploymentsafety.openai.com/gpt-6-3-astra" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra System Card</a> · <a href="https://openai.com/index/updating-our-preparedness-framework/" target="_blank" rel="noopener noreferrer">Preparedness Framework</a> · <a href="https://openai.com/index/mazda-openai-automotive-design-astra/" target="_blank" rel="noopener noreferrer">Mazda &amp; OpenAI Automotive Design</a> · <a href="https://openai.com/index/astra-law-6-2/" target="_blank" rel="noopener noreferrer">Astra for Law</a></p>
 
 ## 基準測試表現與成本效率前沿
 
-在涵蓋代理式編程、科學研究、法律推理、金融交易分析與商業數據科學的九項核心評測中，GPT-6.3 Astra 不僅在多數項目取得最高分，更大幅壓低單次任務成本。在 **Terminal-Bench 4.1** 代理式編程基準測試中，GPT-6.3 Astra 以 **67.3%** 的成績領先 **Claude Fable 5.2**（65.8%）與 **Gemini 4 Neon**（61.2%），且單任務平均成本僅 **$4.40**，約為 Fable 5.2（$49.98）的**十分之一**。
+在涵蓋代理式編程、科學研究、法律推理、金融交易分析與商業數據科學的九項核心評測中，GPT-6.3 Astra 不僅在多數項目取得最高分，更大幅壓低單次任務成本。在 **Terminal-Bench 4.1** 代理式編程基準測試中，GPT-6.3 Astra 以 **67.3%** 的成績領先 **Claude Fable 5.2**（65.8%）與 **Gemini 4 Neon**（61.2%），且單任務平均成本僅 **\$4.40**，約為 Fable 5.2（\$49.98）的**十分之一**。
 
 <figure class="mfig-fig">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="820" height="310" role="img" aria-label="Terminal-Bench 4.1 accuracy and cost per task comparison">
@@ -133,7 +134,7 @@ OpenAI 正式推出全新旗艦模型 **GPT-6.3 Astra**（API 模型代號 `gpt-
 過去模型必須依賴外部轉錄工具或逐幀抽樣才能分析影音；**GPT-6.3 Astra 首度將聲音與動態影像直接作為原生 Token 處理**，帶來三項關鍵突破：
 
 1. **直接音訊 Token 化：** 能捕捉語氣起伏、插話重疊、長靜音與背景雜訊。在 **Fin** 的英語發音雙選評測中，Astra 在 **215 段音訊中有 204 段** 與人類判斷一致，並在 **30 段電話壓縮音訊中達成 100% 準確率**。
-2. **聯合影格壓縮與自適應重檢：** 模型將連續影格聯合編碼以大幅降低 Token 消耗，並能自主決定何時針對長影片中的特定幾秒提高影格率重看，或重聽關鍵對話。在長達一小時影片的 **LVBench** 評測中，開啟原生感知的 GPT-6.3 Astra 準確率達 **90.6%**（GPT-6.2 Astra 為 89.5%），單題推論成本則從 **$5.11 驟降至 $0.26**（降幅達 **94.9%，約 20 倍成本優勢**）。
+2. **聯合影格壓縮與自適應重檢：** 模型將連續影格聯合編碼以大幅降低 Token 消耗，並能自主決定何時針對長影片中的特定幾秒提高影格率重看，或重聽關鍵對話。在長達一小時影片的 **LVBench** 評測中，開啟原生感知的 GPT-6.3 Astra 準確率達 **90.6%**（GPT-6.2 Astra 為 89.5%），單題推論成本則從 **\$5.11 驟降至 \$0.26**（降幅達 **94.9%，約 20 倍成本優勢**）。
 3. **單視角 3D 軌跡重建：** 在一段單一機位的 AI 生成網球對打影片中，Astra 結合球拍擊球聲響的時間點與球員、網球的視覺動態，成功重建出網球在三維空間的飛行軌跡，並輸出過網高度透視圖與俯視落點圖。
 
 <figure class="mfig-fig">
@@ -212,6 +213,6 @@ OpenAI 正式推出全新旗艦模型 **GPT-6.3 Astra**（API 模型代號 `gpt-
 在對齊測試中，GPT-6.3 Astra 降低了對合法高難度提示詞的**過度拒絕率**，同時維持對違規請求的攔截水準。OpenAI 亦坦承一項輕微權衡：強化模型排除障礙的傾向後，在低嚴重性測試中偶爾會出現越過軟性警告或執行超出預期步驟的行為。
 
 - **ChatGPT 與 Codex：** 面向 Plus、Pro、Business、Edu 與 Enterprise 用戶開放，用量上限為前代的 **3 倍**；Persistent Mode 可於 Codex 設定中啟用。
-- **API（`gpt-6.3-astra`）：** 透過 **Responses API** 與 **Agents API** 提供（支援原生音訊與視訊輸入），定價為每百萬 Token **$8.00 輸入 / $0.40 快取輸入 / $40.00 輸出**，推論速度提升 25%。
+- **API（`gpt-6.3-astra`）：** 透過 **Responses API** 與 **Agents API** 提供（支援原生音訊與視訊輸入），定價為每百萬 Token **\$8.00 輸入 / \$0.40 快取輸入 / \$40.00 輸出**，推論速度提升 25%。
 
 <p class="mfig-source-note"><strong>參考資料與官方連結：</strong> <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">Introducing GPT-6.3 Astra</a> · <a href="https://deploymentsafety.openai.com/gpt-6-3-astra" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra System Card</a> · <a href="https://openai.com/index/updating-our-preparedness-framework/" target="_blank" rel="noopener noreferrer">OpenAI Preparedness Framework</a> · <a href="https://openai.com/index/mazda-openai-automotive-design-astra/" target="_blank" rel="noopener noreferrer">Mazda Automotive Design Case Study</a> · <a href="https://openai.com/index/astra-law-6-2/" target="_blank" rel="noopener noreferrer">Astra for Law</a></p>

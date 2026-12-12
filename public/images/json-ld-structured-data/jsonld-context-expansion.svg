@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520">
+  
+  <rect width="1120" height="520" fill="#F0EFEB"/>
+  <polygon points="16,16 1104,16 1104,488 1088,504 16,504" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1.2"/>
+
+  <text x="40" y="52" fill="#1C1C1A" font-family="Inter, system-ui, sans-serif" font-size="17">HOW @context EXPANDS COMPACT JSON INTO CANONICAL RDF TRIPLES</text>
+  <text x="40" y="74" fill="#8F8E88" font-family="ui-monospace, monospace" font-size="11">Compaction makes payloads ergonomic for developers; Expansion resolves every key to a globally unique IRI.</text>
+  <line x1="40" y1="90" x2="1080" y2="90" stroke="#DEDDD6" stroke-width="1"/>
+
+  <rect x="40" y="114" width="410" height="310" rx="8" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="60" y="142" fill="#1C1C1A" font-family="Inter, system-ui, sans-serif" font-size="12">1. COMPACT JSON-LD INPUT</text>
+  <line x1="60" y1="154" x2="430" y2="154" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="60" y="182" fill="#6A6963" font-family="ui-monospace, monospace" font-size="12">{</text>
+  <text x="74" y="208" fill="#1C1C1A" font-family="ui-monospace, monospace" font-size="12">"@context": "https://schema.org",</text>
+  <text x="74" y="234" fill="#1C1C1A" font-family="ui-monospace, monospace" font-size="12">"@id": "https://ex.org/p/1",</text>
+  <text x="74" y="260" fill="#1C1C1A" font-family="ui-monospace, monospace" font-size="12">"@type": "BlogPosting",</text>
+  <text x="74" y="286" fill="#4A4944" font-family="ui-monospace, monospace" font-size="12">"headline": "JSON-LD Guide",</text>
+  <text x="74" y="312" fill="#4A4944" font-family="ui-monospace, monospace" font-size="12">"inLanguage": "en",</text>
+  <text x="74" y="338" fill="#4A4944" font-family="ui-monospace, monospace" font-size="12">"author": {</text>
+  <text x="92" y="364" fill="#4A4944" font-family="ui-monospace, monospace" font-size="12">"@type": "Person",</text>
+  <text x="92" y="390" fill="#4A4944" font-family="ui-monospace, monospace" font-size="12">"name": "Alex.Hsiao"</text>
+  <text x="74" y="408" fill="#4A4944" font-family="ui-monospace, monospace" font-size="12">}</text>
+
+  <line x1="458" y1="268" x2="562" y2="268" stroke="#1C1C1A" stroke-width="1.6"/>
+  <polygon points="562,262 574,268 562,274" fill="#1C1C1A"/>
+  <rect x="466" y="220" width="96" height="36" rx="4" fill="#1C1C1A"/>
+  <text x="514" y="242" text-anchor="middle" fill="#F0EFEB" font-family="ui-monospace, monospace" font-size="11">EXPAND()</text>
+  <text x="514" y="294" text-anchor="middle" fill="#6A6963" font-family="ui-monospace, monospace" font-size="10">Term -&gt; IRI</text>
+
+  <rect x="582" y="114" width="498" height="310" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="602" y="142" fill="#1C1C1A" font-family="Inter, system-ui, sans-serif" font-size="12">2. EXPANDED IRI TRIPLES (SUBJECT / PREDICATE / OBJECT)</text>
+  <line x1="602" y1="154" x2="1060" y2="154" stroke="#DEDDD6" stroke-width="1"/>
+
+  <rect x="602" y="170" width="458" height="44" rx="4" fill="#F0EFEB"/>
+  <text x="614" y="188" fill="#1C1C1A" font-family="ui-monospace, monospace" font-size="11">S: &lt;https://ex.org/p/1&gt;</text>
+  <text x="614" y="205" fill="#4A4944" font-family="ui-monospace, monospace" font-size="11">P: rdf:type   O: &lt;https://schema.org/BlogPosting&gt;</text>
+
+  <rect x="602" y="224" width="458" height="44" rx="4" fill="#F0EFEB"/>
+  <text x="614" y="242" fill="#1C1C1A" font-family="ui-monospace, monospace" font-size="11">S: &lt;https://ex.org/p/1&gt;</text>
+  <text x="614" y="259" fill="#4A4944" font-family="ui-monospace, monospace" font-size="11">P: &lt;https://schema.org/headline&gt;   O: "JSON-LD Guide"</text>
+
+  <rect x="602" y="278" width="458" height="44" rx="4" fill="#F0EFEB"/>
+  <text x="614" y="296" fill="#1C1C1A" font-family="ui-monospace, monospace" font-size="11">S: &lt;https://ex.org/p/1&gt;</text>
+  <text x="614" y="313" fill="#4A4944" font-family="ui-monospace, monospace" font-size="11">P: &lt;https://schema.org/author&gt;     O: _:b0 (Blank Node)</text>
+
+  <rect x="602" y="332" width="458" height="44" rx="4" fill="#F0EFEB"/>
+  <text x="614" y="350" fill="#1C1C1A" font-family="ui-monospace, monospace" font-size="11">S: _:b0 (Blank Node)</text>
+  <text x="614" y="367" fill="#4A4944" font-family="ui-monospace, monospace" font-size="11">P: &lt;https://schema.org/name&gt;       O: "Alex.Hsiao"</text>
+
+  <text x="602" y="402" fill="#6A6963" font-family="ui-monospace, monospace" font-size="10">Tip: Assign "@id" (e.g. "#alex") to replace _:b0 with a stable IRI.</text>
+
+  <line x1="40" y1="448" x2="1080" y2="448" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="40" y="476" fill="#8F8E88" font-family="Inter, system-ui, sans-serif" font-size="10">SOURCE: W3C JSON-LD 1.1 PROCESSING ALGORITHMS AND API</text>
+  <text x="1080" y="476" text-anchor="end" fill="#8F8E88" font-family="ui-monospace, monospace" font-size="10">COMPACT &lt;-&gt; EXPAND &lt;-&gt; FLATTEN</text>
+</svg>

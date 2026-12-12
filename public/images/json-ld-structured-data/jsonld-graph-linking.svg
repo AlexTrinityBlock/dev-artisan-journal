@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="500" viewBox="0 0 1120 500">
+  
+  <rect width="1120" height="500" fill="#F0EFEB"/>
+  <polygon points="16,16 1104,16 1104,468 1088,484 16,484" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1.2"/>
+
+  <text x="40" y="52" fill="#1C1C1A" font-family="Inter, system-ui, sans-serif" font-size="17">PRODUCTION SEO ENTITY GRAPH WITH @graph &amp; @id REFERENCES</text>
+  <text x="40" y="74" fill="#8F8E88" font-family="ui-monospace, monospace" font-size="11">Instead of duplicating Organization or Person objects, define each entity once and link nodes by @id.</text>
+  <line x1="40" y1="90" x2="1080" y2="90" stroke="#DEDDD6" stroke-width="1"/>
+
+  <rect x="400" y="130" width="320" height="116" rx="8" fill="#1C1C1A"/>
+  <text x="420" y="158" fill="#8F8E88" font-family="ui-monospace, monospace" font-size="11">@id: "https://site.com/post/#article"</text>
+  <text x="420" y="182" fill="#F0EFEB" font-family="Inter, system-ui, sans-serif" font-size="16">BlogPosting</text>
+  <line x1="420" y1="194" x2="700" y2="194" stroke="#2E2D29" stroke-width="1"/>
+  <text x="420" y="214" fill="#DCDAD2" font-family="ui-monospace, monospace" font-size="11">author:    { "@id": "#person" }</text>
+  <text x="420" y="232" fill="#DCDAD2" font-family="ui-monospace, monospace" font-size="11">publisher: { "@id": "#org" }</text>
+
+  <rect x="56" y="138" width="250" height="100" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="74" y="164" fill="#8F8E88" font-family="ui-monospace, monospace" font-size="11">@id: "https://site.com/#person"</text>
+  <text x="74" y="188" fill="#1C1C1A" font-family="Inter, system-ui, sans-serif" font-size="15">Person</text>
+  <text x="74" y="212" fill="#4A4944" font-family="ui-monospace, monospace" font-size="11">name: "Alex.Hsiao"</text>
+  <text x="74" y="228" fill="#4A4944" font-family="ui-monospace, monospace" font-size="11">sameAs: ["github.com/..."]</text>
+
+  <rect x="814" y="138" width="250" height="100" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="832" y="164" fill="#8F8E88" font-family="ui-monospace, monospace" font-size="11">@id: "https://site.com/#org"</text>
+  <text x="832" y="188" fill="#1C1C1A" font-family="Inter, system-ui, sans-serif" font-size="15">Organization</text>
+  <text x="832" y="212" fill="#4A4944" font-family="ui-monospace, monospace" font-size="11">name: "DEV ARTISAN"</text>
+  <text x="832" y="228" fill="#4A4944" font-family="ui-monospace, monospace" font-size="11">logo: { "@type": "ImageObject" }</text>
+
+  <rect x="140" y="316" width="330" height="96" rx="8" fill="#FFFFFF" stroke="#6A6963" stroke-width="1"/>
+  <text x="160" y="342" fill="#8F8E88" font-family="ui-monospace, monospace" font-size="11">@id: "https://site.com/#website"</text>
+  <text x="160" y="366" fill="#1C1C1A" font-family="Inter, system-ui, sans-serif" font-size="15">WebSite</text>
+  <text x="160" y="390" fill="#4A4944" font-family="ui-monospace, monospace" font-size="11">publisher: { "@id": "#org" }</text>
+
+  <rect x="650" y="316" width="330" height="96" rx="8" fill="#FFFFFF" stroke="#6A6963" stroke-width="1"/>
+  <text x="670" y="342" fill="#8F8E88" font-family="ui-monospace, monospace" font-size="11">@id: "https://site.com/post/#breadcrumb"</text>
+  <text x="670" y="366" fill="#1C1C1A" font-family="Inter, system-ui, sans-serif" font-size="15">BreadcrumbList</text>
+  <text x="670" y="390" fill="#4A4944" font-family="ui-monospace, monospace" font-size="11">itemListElement: [Home, Blog, Post]</text>
+
+  <line x1="400" y1="188" x2="318" y2="188" stroke="#1C1C1A" stroke-width="1.4"/>
+  <polygon points="318,183 306,188 318,193" fill="#1C1C1A"/>
+  <rect x="330" y="164" width="52" height="18" rx="3" fill="#F0EFEB"/>
+  <text x="356" y="177" text-anchor="middle" fill="#1C1C1A" font-family="ui-monospace, monospace" font-size="10">author</text>
+
+  <line x1="720" y1="188" x2="802" y2="188" stroke="#1C1C1A" stroke-width="1.4"/>
+  <polygon points="802,183 814,188 802,193" fill="#1C1C1A"/>
+  <rect x="734" y="164" width="66" height="18" rx="3" fill="#F0EFEB"/>
+  <text x="767" y="177" text-anchor="middle" fill="#1C1C1A" font-family="ui-monospace, monospace" font-size="10">publisher</text>
+
+  <line x1="470" y1="246" x2="350" y2="310" stroke="#6A6963" stroke-width="1.2"/>
+  <polygon points="354,314 340,316 348,304" fill="#6A6963"/>
+  <rect x="366" y="270" width="68" height="18" rx="3" fill="#F0EFEB"/>
+  <text x="400" y="283" text-anchor="middle" fill="#4A4944" font-family="ui-monospace, monospace" font-size="10">isPartOf</text>
+
+  <line x1="650" y1="246" x2="770" y2="310" stroke="#6A6963" stroke-width="1.2"/>
+  <polygon points="772,304 780,316 766,314" fill="#6A6963"/>
+  <rect x="684" y="270" width="76" height="18" rx="3" fill="#F0EFEB"/>
+  <text x="722" y="283" text-anchor="middle" fill="#4A4944" font-family="ui-monospace, monospace" font-size="10">breadcrumb</text>
+
+  <line x1="40" y1="436" x2="1080" y2="436" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="40" y="464" fill="#8F8E88" font-family="Inter, system-ui, sans-serif" font-size="10">SCHEMA.ORG + GOOGLE SEARCH CENTRAL // SINGLE &lt;script type="application/ld+json"&gt; BLOCK</text>
+  <text x="1080" y="464" text-anchor="end" fill="#8F8E88" font-family="ui-monospace, monospace" font-size="10">ZERO DUPLICATE ENTITY NODES</text>
+</svg>

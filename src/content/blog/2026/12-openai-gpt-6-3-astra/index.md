@@ -4,19 +4,20 @@ description: "A technical breakdown of OpenAI's GPT-6.3 Astra—covering Termina
 pubDate: 2026-12-12
 category: "AI Models"
 tags: ["OpenAI", "GPT-6.3 Astra", "Multimodal AI", "Agentic Coding", "Benchmarks"]
+keywords: ["GPT-6.3 Astra", "gpt-6.3-astra", "OpenAI", "Terminal-Bench 4.1", "LVBench", "Persistent Mode", "Native Audio-Video", "Agentic Coding", "Physical Engineering", "Preparedness Framework"]
 author: "Alex.Hsiao"
 readTime: "11 min read"
 cardImage: "./cover.webp"
 cardImageAlt: "Official GPT-6.3 Astra launch artwork featuring a luminous starfield horizon"
 ---
 
-OpenAI has introduced **GPT-6.3 Astra** (`gpt-6.3-astra`), its new flagship model built for demanding software engineering, physical hardware design, native audio-video understanding, and long-horizon professional work. Rolling out across ChatGPT (Plus, Pro, Business, Edu, and Enterprise), Codex, and the API (Responses API and Agents API), GPT-6.3 Astra pairs **25% faster serving speeds** in both standard and fast modes with **3x higher usage limits** for ChatGPT Plus, Pro, and Business subscribers compared to GPT-6.2 Astra—while keeping API token pricing unchanged at **$8 / $0.40 cached / $40 per million tokens**.
+OpenAI has introduced **GPT-6.3 Astra** (`gpt-6.3-astra`), its new flagship model built for demanding software engineering, physical hardware design, native audio-video understanding, and long-horizon professional work. Rolling out across ChatGPT (Plus, Pro, Business, Edu, and Enterprise), Codex, and the API (Responses API and Agents API), GPT-6.3 Astra pairs **25% faster serving speeds** in both standard and fast modes with **3x higher usage limits** for ChatGPT Plus, Pro, and Business subscribers compared to GPT-6.2 Astra—while keeping API token pricing unchanged at **\$8 / \$0.40 cached / \$40 per million tokens**.
 
 <p class="mfig-source-note"><strong>Primary Sources:</strong> <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">Introducing GPT-6.3 Astra (OpenAI)</a> · <a href="https://deploymentsafety.openai.com/gpt-6-3-astra" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra System Card</a> · <a href="https://openai.com/index/updating-our-preparedness-framework/" target="_blank" rel="noopener noreferrer">Preparedness Framework</a> · <a href="https://openai.com/index/mazda-openai-automotive-design-astra/" target="_blank" rel="noopener noreferrer">Mazda &amp; OpenAI Automotive Design</a> · <a href="https://openai.com/index/astra-law-6-2/" target="_blank" rel="noopener noreferrer">Astra for Law</a></p>
 
 ## Benchmark Performance & Cost-Efficiency Frontier
 
-Across nine headline evaluations spanning agentic coding, scientific research, legal reasoning, financial deal analysis, and business data science, GPT-6.3 Astra either leads on absolute accuracy or delivers near-parity at a fraction of the per-task cost. On **Terminal-Bench 4.1**, GPT-6.3 Astra reaches **67.3%** at **$4.40 per task**—scoring higher than both **Claude Fable 5.2** (65.8% at $49.98) and **Gemini 4 Neon** (61.2% at $5.82), at roughly **one-tenth of Fable's cost**.
+Across nine headline evaluations spanning agentic coding, scientific research, legal reasoning, financial deal analysis, and business data science, GPT-6.3 Astra either leads on absolute accuracy or delivers near-parity at a fraction of the per-task cost. On **Terminal-Bench 4.1**, GPT-6.3 Astra reaches **67.3%** at **\$4.40 per task**—scoring higher than both **Claude Fable 5.2** (65.8% at \$49.98) and **Gemini 4 Neon** (61.2% at \$5.82), at roughly **one-tenth of Fable's cost**.
 
 <figure class="mfig-fig">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="820" height="310" role="img" aria-label="Terminal-Bench 4.1 accuracy and cost per task comparison">
@@ -133,7 +134,7 @@ Beyond software, OpenAI highlighted major gains in **physical engineering** acro
 Previously, OpenAI models analyzed audio and video indirectly—transcribing speech via external tools or sampling isolated still frames. **GPT-6.3 Astra processes sound and motion natively as tokens**, enabling three architectural shifts:
 
 1. **Direct audio tokenization:** Captures speaker tone, overlapping dialogue, silences, and background acoustics that text transcripts discard. In **Fin**'s two-choice English pronunciation evaluation, Astra matched human judgments on **204 of 215 clips** and scored **30/30 on phone-compressed audio**.
-2. **Joint multi-frame video compression & adaptive zoom:** Astra encodes consecutive video frames together using substantially fewer tokens, and dynamically decides when to re-inspect a few seconds of an hour-long video at a higher frame rate or replay a short audio exchange. On **LVBench** (hour-long video Q&amp;A), GPT-6.3 Astra with native perception reached **90.6% accuracy** (up from 89.5% on GPT-6.2 Astra) while slashing estimated cost per answer from **$5.11 to $0.26**—a **94.9% (~20x) cost reduction**.
+2. **Joint multi-frame video compression & adaptive zoom:** Astra encodes consecutive video frames together using substantially fewer tokens, and dynamically decides when to re-inspect a few seconds of an hour-long video at a higher frame rate or replay a short audio exchange. On **LVBench** (hour-long video Q&amp;A), GPT-6.3 Astra with native perception reached **90.6% accuracy** (up from 89.5% on GPT-6.2 Astra) while slashing estimated cost per answer from **\$5.11 to \$0.26**—a **94.9% (~20x) cost reduction**.
 3. **3D motion + audio reconstruction:** Given a single-camera-angle AI-generated video of a tennis rally, Astra correlated the acoustic timing of each racket hit with player and ball kinematics to reconstruct the ball's 3D trajectory, rendering both a net-clearance perspective view and an overhead bounce map.
 
 <figure class="mfig-fig">
@@ -212,6 +213,6 @@ Under OpenAI's **Preparedness Framework**, GPT-6.3 Astra retains the same risk c
 In alignment testing, GPT-6.3 Astra achieved a **lower rate of unnecessary refusals** on benign challenging prompts while maintaining comparable refusal rates on disallowed requests. OpenAI also noted a minor behavioral trade-off: training the model to persist past obstacles slightly increased the rate at which it continued past soft warnings or took unrequested extra steps in low-severity scenarios.
 
 - **ChatGPT & Codex:** Rolling out to Plus, Pro, Business, Edu, and Enterprise users with **3x higher usage limits** than GPT-6.2 Astra; Persistent Mode can be toggled in Codex settings.
-- **API (`gpt-6.3-astra`):** Available in the **Responses API** and **Agents API** (including native audio and video inputs) at **$8.00 / $0.40 cached / $40.00 per million tokens**, with 25% faster serving in standard and fast modes.
+- **API (`gpt-6.3-astra`):** Available in the **Responses API** and **Agents API** (including native audio and video inputs) at **\$8.00 / \$0.40 cached / \$40.00 per million tokens**, with 25% faster serving in standard and fast modes.
 
 <p class="mfig-source-note"><strong>References &amp; Canonical Links:</strong> <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">Introducing GPT-6.3 Astra</a> · <a href="https://deploymentsafety.openai.com/gpt-6-3-astra" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra System Card</a> · <a href="https://openai.com/index/updating-our-preparedness-framework/" target="_blank" rel="noopener noreferrer">OpenAI Preparedness Framework</a> · <a href="https://openai.com/index/mazda-openai-automotive-design-astra/" target="_blank" rel="noopener noreferrer">Mazda Automotive Design Case Study</a> · <a href="https://openai.com/index/astra-law-6-2/" target="_blank" rel="noopener noreferrer">Astra for Law</a></p>
