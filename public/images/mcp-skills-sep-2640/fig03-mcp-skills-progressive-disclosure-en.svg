@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#F0EFEB"/>
+  <!-- Header -->
+  <text x="32" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#8F8E88">FIG 03 // PROGRESSIVE DISCLOSURE &amp; BUNDLE VERIFICATION</text>
+  <text x="32" y="56" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">Three-stage skill:// loading with SHA-256 manifest gate</text>
+  <text x="32" y="76" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#4A4944">Hosts fetch metadata first, verify digests against the retained manifest, and load files only on demand.</text>
+  <line x1="32" y1="90" x2="928" y2="90" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Stage 1 Box (x=32, w=264, y=108, h=188) -->
+  <rect x="32" y="108" width="264" height="188" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="32" y="108" width="264" height="28" fill="#1C1C1A"/>
+  <text x="44" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#F0EFEB">STAGE 01 · DISCOVERY</text>
+  <text x="44" y="158" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1C1C1A">Catalog &amp; Manifest</text>
+  <rect x="44" y="168" width="240" height="24" fill="#E4E3DC" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="52" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#1C1C1A">skills/list  |  skills/get</text>
+  <text x="44" y="214" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#4A4944">Returns uri, frontmatter</text>
+  <text x="44" y="232" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#4A4944">(name, description) &amp; full</text>
+  <text x="44" y="250" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#4A4944">resources[] SHA-256 manifest.</text>
+  <line x1="44" y1="266" x2="284" y2="266" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="44" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="0.6" fill="#6A6963">NO FILE BODIES FETCHED</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="296" y1="202" x2="342" y2="202" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Stage 2 Box (x=348, w=264, y=108, h=188) -->
+  <rect x="348" y="108" width="264" height="188" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="348" y="108" width="264" height="28" fill="#4A4944"/>
+  <text x="360" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#F0EFEB">STAGE 02 · ACTIVATION</text>
+  <text x="360" y="158" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1C1C1A">SKILL.md Entry</text>
+  <rect x="360" y="168" width="240" height="24" fill="#E4E3DC" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="368" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#1C1C1A">resources/read</text>
+  <text x="360" y="214" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#4A4944">Fetches skill://&lt;name&gt;/SKILL.md</text>
+  <text x="360" y="232" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#4A4944">only after model/user selection.</text>
+  <text x="360" y="250" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#4A4944">Parent dir must match name.</text>
+  <line x1="360" y1="266" x2="600" y2="266" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="360" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="0.6" fill="#6A6963">ON-DEMAND INSTRUCTION LOAD</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="612" y1="202" x2="658" y2="202" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Stage 3 Box (x=664, w=264, y=108, h=188) -->
+  <rect x="664" y="108" width="264" height="188" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.2"/>
+  <rect x="664" y="108" width="264" height="28" fill="#6A6963"/>
+  <text x="676" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#F0EFEB">STAGE 03 · REFERENCES</text>
+  <text x="676" y="158" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1C1C1A">Supporting Files</text>
+  <rect x="676" y="168" width="240" height="24" fill="#E4E3DC" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="684" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#1C1C1A">resources/read  |  directory/read</text>
+  <text x="676" y="214" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#4A4944">Resolves relative paths against</text>
+  <text x="676" y="232" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#4A4944">skill root (references/, scripts/).</text>
+  <text x="676" y="250" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#4A4944">Live dir never extends manifest.</text>
+  <line x1="676" y1="266" x2="916" y2="266" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="676" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="0.6" fill="#6A6963">STRICT MANIFEST BOUNDARY</text>
+
+  <!-- Vertical dashed connectors down to Verification Gate -->
+  <line x1="164" y1="296" x2="164" y2="328" stroke="#6A6963" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr-muted)"/>
+  <line x1="480" y1="296" x2="480" y2="328" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+  <line x1="796" y1="296" x2="796" y2="328" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+
+  <!-- Verification Gate Bar (x=32, y=334, w=896, h=64) -->
+  <rect x="32" y="334" width="896" height="64" fill="#1C1C1A"/>
+  <text x="48" y="357" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#B0AFA9">HOST VERIFICATION GATE // IDENTITY + INTEGRITY + CONSENT</text>
+  <text x="48" y="381" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#F0EFEB">1. Identity Binding: (server_id, skill_uri)  ·  2. Digest Check: SHA-256(bytes) == manifest.digest  ·  3. User Approval: bound to manifest</text>
+
+  <!-- Source footer -->
+  <text x="32" y="422" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">SOURCE: MODELCONTEXTPROTOCOL/EXT-SKILLS · SEP-2640 SPECIFICATION</text>
+</svg>

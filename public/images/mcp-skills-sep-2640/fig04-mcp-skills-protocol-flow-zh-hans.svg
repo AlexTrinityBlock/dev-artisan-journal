@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <marker id="arr-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 10 1 L 2 5 L 10 9 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#F0EFEB"/>
+  <text x="32" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#8F8E88">FIG 04 // 协议时序与能力协商流程</text>
+  <text x="32" y="56" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">从 initialize 协商到 skill:// 资源读取的完整消息序列</text>
+  <text x="32" y="76" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#4A4944">Server 声明 io.modelcontextprotocol/skills 扩展；Host 强制执行清单哈希校验与用户授权。</text>
+  <line x1="32" y1="90" x2="928" y2="90" stroke="#DEDDD6" stroke-width="1"/>
+  
+  <line x1="100" y1="132" x2="100" y2="498" stroke="#C6C5BF" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <rect x="34" y="102" width="132" height="30" fill="#E4E3DC" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="100" y="121" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">用户 (User)</text>
+  <line x1="280" y1="132" x2="280" y2="498" stroke="#C6C5BF" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <rect x="214" y="102" width="132" height="30" fill="#E4E3DC" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="280" y="121" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">模型 (Model)</text>
+  <line x1="500" y1="132" x2="500" y2="498" stroke="#C6C5BF" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <rect x="418" y="102" width="164" height="30" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="500" y="121" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#F0EFEB">Host / MCP Client</text>
+  <line x1="820" y1="132" x2="820" y2="498" stroke="#C6C5BF" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <rect x="745" y="102" width="150" height="30" fill="#4A4944" stroke="#4A4944" stroke-width="1.2"/>
+  <text x="820" y="121" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#F0EFEB">MCP Server</text>
+  
+  <rect x="430" y="144" width="460" height="18" fill="#F0EFEB"/>
+  <text x="660" y="157" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#1C1C1A">1. initialize -> capabilities.extensions["io.modelcontextprotocol/skills"]</text>
+  <line x1="500" y1="168" x2="820" y2="168" stroke="#1C1C1A" stroke-width="1.4" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <rect x="430" y="188" width="460" height="18" fill="#F0EFEB"/>
+  <text x="660" y="201" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#1C1C1A">2. skills/list -> skills[] (frontmatter, resources[] SHA-256, ttlMs)</text>
+  <line x1="500" y1="212" x2="820" y2="212" stroke="#1C1C1A" stroke-width="1.4" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <rect x="70" y="232" width="460" height="18" fill="#F0EFEB"/>
+  <text x="300" y="245" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#1C1C1A">3. 向模型与用户展示可用的 Skill 名称、描述与来源 Server</text>
+  <line x1="500" y1="256" x2="100" y2="256" stroke="#1C1C1A" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arr-e)"/>
+  <rect x="70" y="276" width="460" height="18" fill="#F0EFEB"/>
+  <text x="300" y="289" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#1C1C1A">4. 按名称选择 Skill 或直接提供 skill:// URI</text>
+  <line x1="100" y1="300" x2="500" y2="300" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arr-e)"/>
+  <rect x="430" y="320" width="460" height="18" fill="#F0EFEB"/>
+  <text x="660" y="333" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#1C1C1A">5. skills/get { uri } (指定 URI 或刷新缓存) -> result.skill 清单</text>
+  <line x1="500" y1="344" x2="820" y2="344" stroke="#1C1C1A" stroke-width="1.4" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <rect x="70" y="364" width="460" height="18" fill="#F0EFEB"/>
+  <text x="300" y="377" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#1C1C1A">6. 弹出绑定 (server_id, uri, manifest) 的授权确认 -> 用户批准</text>
+  <line x1="500" y1="388" x2="100" y2="388" stroke="#1C1C1A" stroke-width="1.4" stroke-dasharray="5 3" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <rect x="430" y="408" width="460" height="18" fill="#F0EFEB"/>
+  <text x="660" y="421" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#1C1C1A">7. resources/read (skill://.../SKILL.md) -> 校验 SHA-256 -> 注入上下文</text>
+  <line x1="500" y1="432" x2="820" y2="432" stroke="#1C1C1A" stroke-width="1.4" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <rect x="430" y="452" width="460" height="18" fill="#F0EFEB"/>
+  <text x="660" y="465" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#1C1C1A">8. resources/read | directory/read (需 directoryRead) -> 校验 SHA-256</text>
+  <line x1="500" y1="476" x2="820" y2="476" stroke="#1C1C1A" stroke-width="1.4" stroke-dasharray="5 3" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+  <line x1="32" y1="508" x2="928" y2="508" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="32" y="526" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">来源：MODELCONTEXTPROTOCOL.IO/EXTENSIONS/SKILLS/OVERVIEW · SEP-2640</text>
+</svg>
