@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <defs>
+    <marker id="cdo-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="cdo-arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <style>
+    .t-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .t-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Ground & Outer Hairline -->
+  <rect x="0" y="0" width="960" height="440" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="928" height="408" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="44" class="t-sans" font-size="14" font-weight="800" letter-spacing="-0.02em" fill="#1C1C1A">DURABLE OBJECTS INTERNAL ARCHITECTURE</text>
+  <text x="36" y="61" class="t-sans" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#8F8E88">GLOBAL ACTOR ROUTING · WORKERD ISOLATE · IN-THREAD SQLITE &amp; HIBERNATION</text>
+  <text x="924" y="44" text-anchor="end" class="t-mono" font-size="9.5" font-weight="600" fill="#8F8E88">SYS // CF-DO-V2</text>
+  <line x1="36" y1="74" x2="924" y2="74" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- COLUMN 1: GLOBAL EDGE POPS -->
+  <text x="36" y="102" class="t-sans" font-size="9.5" font-weight="700" letter-spacing="0.08em" fill="#8F8E88">01 / GLOBAL EDGE POPS</text>
+
+  <!-- PoP TPE -->
+  <rect x="36" y="120" width="124" height="44" fill="#EAE9E3" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="48" y="139" class="t-mono" font-size="11" font-weight="700" fill="#1C1C1A">TPE</text>
+  <text x="48" y="154" class="t-sans" font-size="9.5" fill="#6A6963">Taipei Edge</text>
+
+  <!-- PoP NRT -->
+  <rect x="36" y="180" width="124" height="44" fill="#EAE9E3" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="48" y="199" class="t-mono" font-size="11" font-weight="700" fill="#1C1C1A">NRT</text>
+  <text x="48" y="214" class="t-sans" font-size="9.5" fill="#6A6963">Tokyo Edge</text>
+
+  <!-- PoP SJC -->
+  <rect x="36" y="240" width="124" height="44" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="48" y="259" class="t-mono" font-size="11" font-weight="700" fill="#F0EFEB">SJC</text>
+  <text x="48" y="274" class="t-sans" font-size="9.5" fill="#C6C5BF">San Jose (Primary)</text>
+
+  <!-- PoP FRA -->
+  <rect x="36" y="300" width="124" height="44" fill="#EAE9E3" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="48" y="319" class="t-mono" font-size="11" font-weight="700" fill="#1C1C1A">FRA</text>
+  <text x="48" y="334" class="t-sans" font-size="9.5" fill="#6A6963">Frankfurt Edge</text>
+
+  <!-- Routing Bus -->
+  <line x1="160" y1="142" x2="196" y2="142" stroke="#8F8E88" stroke-width="1"/>
+  <line x1="160" y1="202" x2="196" y2="202" stroke="#8F8E88" stroke-width="1"/>
+  <line x1="160" y1="262" x2="196" y2="262" stroke="#1C1C1A" stroke-width="1.2"/>
+  <line x1="160" y1="322" x2="196" y2="322" stroke="#8F8E88" stroke-width="1"/>
+  <line x1="196" y1="142" x2="196" y2="322" stroke="#1C1C1A" stroke-width="1.2"/>
+
+  <!-- Arrow to Isolate -->
+  <line x1="196" y1="232" x2="286" y2="232" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#cdo-arrow)"/>
+  <text x="241" y="218" text-anchor="middle" class="t-mono" font-size="9.5" font-weight="700" fill="#1C1C1A">idFromName()</text>
+  <text x="241" y="248" text-anchor="middle" class="t-sans" font-size="9" fill="#6A6963">1 global actor</text>
+
+  <text x="36" y="372" class="t-sans" font-size="9.5" fill="#6A6963">Consistent hash routes all PoPs</text>
+  <text x="36" y="385" class="t-sans" font-size="9.5" fill="#6A6963">to a single authoritative instance</text>
+
+  <!-- COLUMN 2: SINGLE-THREADED ISOLATE -->
+  <text x="294" y="102" class="t-sans" font-size="9.5" font-weight="700" letter-spacing="0.08em" fill="#8F8E88">02 / SINGLE-THREADED ISOLATE (WORKERD · 128 MB)</text>
+
+  <rect x="294" y="118" width="332" height="268" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="294" y="118" width="332" height="28" fill="#1C1C1A"/>
+  <text x="308" y="136" class="t-mono" font-size="10.5" font-weight="700" fill="#F0EFEB">ACTOR: room:alpha · SERIALIZED</text>
+
+  <!-- Input Gate -->
+  <rect x="312" y="162" width="134" height="62" fill="#EAE9E3" stroke="#8F8E88" stroke-width="1"/>
+  <text x="322" y="181" class="t-sans" font-size="10.5" font-weight="700" fill="#1C1C1A">INPUT GATE</text>
+  <text x="322" y="197" class="t-sans" font-size="9.5" fill="#4A4944">Queues A -&gt; B -&gt; C</text>
+  <text x="322" y="211" class="t-sans" font-size="9.5" fill="#6A6963">No concurrent races</text>
+
+  <!-- Gate Arrow -->
+  <line x1="446" y1="193" x2="470" y2="193" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#cdo-arrow)"/>
+
+  <!-- Output Gate -->
+  <rect x="474" y="162" width="134" height="62" fill="#EAE9E3" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="484" y="181" class="t-sans" font-size="10.5" font-weight="700" fill="#1C1C1A">OUTPUT GATE</text>
+  <text x="484" y="197" class="t-sans" font-size="9.5" fill="#4A4944">Holds reply until</text>
+  <text x="484" y="211" class="t-sans" font-size="9.5" fill="#6A6963">SQLite flush commits</text>
+
+  <!-- WebSocket Hibernation State Machine -->
+  <rect x="312" y="242" width="296" height="128" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="324" y="261" class="t-sans" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#1C1C1A">WEBSOCKET HIBERNATION STATE MACHINE</text>
+
+  <!-- Active State -->
+  <rect x="324" y="276" width="114" height="52" fill="#EAE9E3" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="381" y="297" text-anchor="middle" class="t-mono" font-size="10.5" font-weight="700" fill="#1C1C1A">ACTIVE</text>
+  <text x="381" y="314" text-anchor="middle" class="t-sans" font-size="9" fill="#4A4944">128 MB · 20:1 msg</text>
+
+  <!-- Hibernated State -->
+  <rect x="482" y="276" width="114" height="52" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="539" y="297" text-anchor="middle" class="t-mono" font-size="10.5" font-weight="700" fill="#F0EFEB">HIBERNATED</text>
+  <text x="539" y="314" text-anchor="middle" class="t-sans" font-size="9" fill="#C6C5BF">0 GB-s · State kept</text>
+
+  <!-- State Transitions -->
+  <line x1="438" y1="292" x2="476" y2="292" stroke="#6A6963" stroke-width="1.1" marker-end="url(#cdo-arrow-muted)"/>
+  <text x="460" y="286" text-anchor="middle" class="t-mono" font-size="8.5" fill="#6A6963">idle</text>
+
+  <line x1="482" y1="314" x2="444" y2="314" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#cdo-arrow)"/>
+  <text x="460" y="328" text-anchor="middle" class="t-mono" font-size="8.5" font-weight="700" fill="#1C1C1A">WS msg</text>
+
+  <text x="324" y="354" class="t-mono" font-size="9" fill="#6A6963">ctx.acceptWebSocket() + serializeAttachment()</text>
+
+  <!-- COLUMN 3: IN-THREAD SQLITE -->
+  <text x="676" y="102" class="t-sans" font-size="9.5" font-weight="700" letter-spacing="0.08em" fill="#8F8E88">03 / IN-THREAD EMBEDDED SQLITE</text>
+
+  <!-- Arrow Isolate -> SQLite -->
+  <line x1="626" y1="193" x2="670" y2="193" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#cdo-arrow)"/>
+  <text x="651" y="182" text-anchor="middle" class="t-mono" font-size="9" font-weight="700" fill="#1C1C1A">0 hops</text>
+  <text x="651" y="209" text-anchor="middle" class="t-sans" font-size="9" fill="#6A6963">sync</text>
+
+  <!-- SQLite Box -->
+  <rect x="676" y="118" width="248" height="154" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="676" y="118" width="248" height="28" fill="#1C1C1A"/>
+  <text x="690" y="136" class="t-mono" font-size="10.5" font-weight="700" fill="#F0EFEB">ctx.storage.sql.exec()</text>
+
+  <text x="690" y="168" class="t-sans" font-size="10" font-weight="600" fill="#1C1C1A">Zero-await synchronous queries</text>
+  <text x="690" y="186" class="t-sans" font-size="9.5" fill="#4A4944">~0.02 ms · L5 cache &amp; local SSD</text>
+  <text x="690" y="204" class="t-sans" font-size="9.5" fill="#6A6963">Colocated in same OS thread</text>
+
+  <rect x="690" y="220" width="220" height="36" fill="#EAE9E3" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="702" y="242" class="t-mono" font-size="9.5" fill="#1C1C1A">actor_state | bal: 130 | LSN-411</text>
+
+  <!-- Arrow SQLite -> PITR -->
+  <line x1="800" y1="272" x2="800" y2="300" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#cdo-arrow)"/>
+  <text x="810" y="290" class="t-mono" font-size="9" fill="#6A6963">WAL sync</text>
+
+  <!-- PITR & Replication Box -->
+  <rect x="676" y="306" width="248" height="80" fill="#EAE9E3" stroke="#8F8E88" stroke-width="1"/>
+  <text x="690" y="328" class="t-sans" font-size="10" font-weight="700" fill="#1C1C1A">PITR &amp; REPLICATION</text>
+  <text x="690" y="348" class="t-sans" font-size="9.5" fill="#4A4944">Synchronous multi-AZ replication</text>
+  <text x="690" y="366" class="t-sans" font-size="9.5" fill="#6A6963">30-day Point-in-Time Recovery</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="400" x2="924" y2="400" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="36" y="415" class="t-sans" font-size="9" font-weight="600" letter-spacing="0.08em" fill="#8F8E88">DEV ARTISAN // JOURNAL · CLOUDFLARE DURABLE OBJECTS ARCHITECTURE</text>
+  <text x="924" y="415" text-anchor="end" class="t-mono" font-size="9" fill="#8F8E88">960 x 440</text>
+</svg>

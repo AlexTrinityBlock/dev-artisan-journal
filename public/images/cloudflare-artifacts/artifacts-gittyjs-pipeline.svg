@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <style>
+      text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas Ground -->
+  <rect width="960" height="440" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="36" y="38" font-size="14" font-weight="700" fill="#1C1C1A" letter-spacing="0.03em">CLOUDFLARE ARTIFACTS // GITTY-JS STREAMING ARCHITECTURE</text>
+  <text x="36" y="56" font-size="11" font-weight="400" fill="#8F8E88">Zero-spawn Web Streams packfile engine with per-repo Durable Object SQLite &amp; atomic staging</text>
+  <line x1="36" y1="70" x2="924" y2="70" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- LEFT COLUMN: Clients -->
+  <!-- Box 1: Coding Agents & Sandboxes -->
+  <rect x="36" y="94" width="240" height="142" rx="8" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="52" y="114" class="mono" font-size="9.5" font-weight="600" fill="#8F8E88">CLIENT // 01</text>
+  <text x="52" y="133" font-size="13" font-weight="700" fill="#1C1C1A">Coding Agents &amp; Sandboxes</text>
+  <line x1="52" y1="143" x2="260" y2="143" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <rect x="52" y="153" width="208" height="22" rx="4" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="62" y="168" class="mono" font-size="10" fill="#1C1C1A">git push / git clone (HTTPS)</text>
+
+  <rect x="52" y="180" width="208" height="22" rx="4" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="62" y="195" class="mono" font-size="10" fill="#1C1C1A">ArtifactFS (FUSE lazy blobs)</text>
+
+  <rect x="52" y="207" width="208" height="22" rx="4" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="62" y="222" class="mono" font-size="10" fill="#1C1C1A">Scoped Token (read / write TTL)</text>
+
+  <!-- Box 2: Cloudflare Workers -->
+  <rect x="36" y="258" width="240" height="132" rx="8" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="52" y="278" class="mono" font-size="9.5" font-weight="600" fill="#8F8E88">CLIENT // 02</text>
+  <text x="52" y="297" font-size="13" font-weight="700" fill="#1C1C1A">Cloudflare Workers</text>
+  <line x1="52" y1="307" x2="260" y2="307" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <rect x="52" y="317" width="208" height="20" rx="4" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="62" y="331" class="mono" font-size="10" fill="#1C1C1A">readFile() / readTree() (~42 ms)</text>
+
+  <rect x="52" y="342" width="208" height="20" rx="4" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="62" y="356" class="mono" font-size="10" fill="#1C1C1A">POST /shallow-fork (depth=1)</text>
+
+  <text x="52" y="379" class="mono" font-size="9.5" fill="#8F8E88">Direct SQLite index · no git spawn</text>
+
+  <!-- CENTER COLUMN: gitty-js Streaming Engine -->
+  <rect x="344" y="94" width="252" height="296" rx="8" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
+  <text x="362" y="114" class="mono" font-size="9.5" font-weight="600" fill="#8F8E88">ENGINE // STREAMING</text>
+  <text x="362" y="133" font-size="13.5" font-weight="700" fill="#1C1C1A">gitty-js Streaming Engine</text>
+  <text x="362" y="149" font-size="10" fill="#8F8E88">Pure JS · Zero native git binary</text>
+  <line x1="362" y1="158" x2="578" y2="158" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Stage 1 -->
+  <rect x="362" y="168" width="216" height="46" rx="5" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="374" y="186" font-size="11" font-weight="700" fill="#1C1C1A">1. Web Streams Packfile</text>
+  <text x="374" y="202" class="mono" font-size="9.5" fill="#6A6963">ReadableStream chunked ingest</text>
+
+  <line x1="470" y1="214" x2="470" y2="227" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2 -->
+  <rect x="362" y="230" width="216" height="46" rx="5" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="374" y="248" font-size="11" font-weight="700" fill="#1C1C1A">2. Chunk Decompress</text>
+  <text x="374" y="264" class="mono" font-size="9.5" fill="#6A6963">Streaming zlib / zstd inflate</text>
+
+  <line x1="470" y1="276" x2="470" y2="289" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3 -->
+  <rect x="362" y="292" width="216" height="46" rx="5" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="374" y="310" font-size="11" font-weight="700" fill="#1C1C1A">3. SHA-256 Hash Verify</text>
+  <text x="374" y="326" class="mono" font-size="9.5" fill="#6A6963">Incremental object integrity</text>
+
+  <!-- Memory Ceiling Badge -->
+  <rect x="362" y="352" width="216" height="24" rx="4" fill="#1C1C1A"/>
+  <text x="470" y="368" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#F0EFEB">BOUNDED RAM &lt; 128 MB CEILING</text>
+
+  <!-- RIGHT COLUMN: Per-Repo Durable Object -->
+  <rect x="664" y="94" width="260" height="296" rx="8" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
+  <text x="682" y="114" class="mono" font-size="9.5" font-weight="600" fill="#8F8E88">STORAGE // PER-REPO DO</text>
+  <text x="682" y="133" font-size="13.5" font-weight="700" fill="#1C1C1A">Durable Object SQLite</text>
+  <text x="682" y="149" font-size="10" fill="#8F8E88">Isolated namespace / repo state</text>
+  <line x1="682" y1="158" x2="906" y2="158" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- SQLite Table 1 -->
+  <rect x="682" y="168" width="224" height="42" rx="5" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="694" y="185" font-size="11" font-weight="700" fill="#1C1C1A">Raw Compressed Objects</text>
+  <text x="694" y="200" class="mono" font-size="9.5" fill="#6A6963">raw_objects (chunked BLOBs)</text>
+
+  <!-- SQLite Table 2 -->
+  <rect x="682" y="218" width="224" height="42" rx="5" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="694" y="235" font-size="11" font-weight="700" fill="#1C1C1A">Commit &amp; Tree Index Tables</text>
+  <text x="694" y="250" class="mono" font-size="9.5" fill="#6A6963">commit_index · tree_entries</text>
+
+  <!-- SQLite Table 3 -->
+  <rect x="682" y="268" width="224" height="42" rx="5" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="694" y="285" font-size="11" font-weight="700" fill="#1C1C1A">Hidden -&gt; Visible Staging</text>
+  <text x="694" y="300" class="mono" font-size="9.5" fill="#6A6963">Atomic ref flip on verify</text>
+
+  <!-- SQLite Table 4 -->
+  <rect x="682" y="318" width="224" height="42" rx="5" fill="#E4E3DC" stroke="#8F8E88" stroke-width="0.9"/>
+  <text x="694" y="335" font-size="11" font-weight="700" fill="#1C1C1A">Multi-DC Sync Replication</text>
+  <text x="694" y="350" class="mono" font-size="9.5" fill="#6A6963">Durable WAL across regions</text>
+
+  <text x="682" y="378" class="mono" font-size="9.5" fill="#8F8E88">100:1 API reads · 1:1 Git ops</text>
+
+  <!-- CONNECTING ARROWS -->
+  <!-- Left Box 1 -> Center -->
+  <line x1="276" y1="165" x2="341" y2="165" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="309" y="157" text-anchor="middle" class="mono" font-size="9" fill="#6A6963">Packfile</text>
+
+  <!-- Left Box 2 -> Center -->
+  <line x1="276" y1="324" x2="341" y2="324" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="309" y="316" text-anchor="middle" class="mono" font-size="9" fill="#6A6963">API / Fork</text>
+
+  <!-- Center -> Right (Stream) -->
+  <line x1="596" y1="190" x2="661" y2="190" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="629" y="182" text-anchor="middle" class="mono" font-size="9" fill="#6A6963">Chunks</text>
+
+  <!-- Center -> Right (Atomic) -->
+  <line x1="596" y1="289" x2="661" y2="289" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="629" y="281" text-anchor="middle" class="mono" font-size="9" fill="#6A6963">Atomic</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="408" x2="924" y2="408" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="36" y="426" class="mono" font-size="9.5" font-weight="500" fill="#8F8E88" letter-spacing="0.06em">DEV ARTISAN // CLOUDFLARE ARTIFACTS · GITTY-JS · DURABLE OBJECTS SQLITE</text>
+</svg>
