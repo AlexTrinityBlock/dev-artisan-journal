@@ -336,6 +336,7 @@ const topTags = Object.entries(tagCounts)
     display: flex;
     flex-direction: column;
     gap: 32px;
+    min-width: 0;
   }
 
   .filter-bar-inner {
@@ -658,6 +659,40 @@ const topTags = Object.entries(tagCounts)
       grid-template-columns: 1fr;
     }
   }
+
+  @media (max-width: 768px) {
+    .feed-header-wrapper {
+      margin-bottom: 20px;
+    }
+    .feed-header-inner {
+      padding: 22px 18px;
+    }
+    .articles-stream {
+      gap: 18px;
+    }
+    .filter-bar-inner {
+      padding: 10px 14px;
+    }
+    .filter-tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 6px;
+      padding-right: 18px;
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent 100%);
+      mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent 100%);
+    }
+    .filter-tabs::-webkit-scrollbar {
+      display: none;
+    }
+    .filter-tab {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 5px 12px;
+      font-size: 10.5px;
+    }
+  }
 </style>
 
 <script is:inline>
@@ -787,6 +822,7 @@ const topTags = Object.entries(tagCounts)
         activeCategory = tab.getAttribute('data-filter') || 'all';
         filterTabs.forEach((t) => t.classList.remove('active'));
         tab.classList.add('active');
+        tab.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
         currentPage = 1;
         const nextUrl = new URL(window.location.href);
         nextUrl.searchParams.delete('page');

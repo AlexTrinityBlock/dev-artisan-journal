@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-labelledby="infire-arch-title infire-arch-desc">
+  <title id="infire-arch-title">Infire Rust Inference Engine &amp; Disaggregated PD Architecture</title>
+  <desc id="infire-arch-desc">Monochrome editorial diagram showing Infire's Rust workspace crates, Python/HTTP APIs, Mooncake RDMA KV-cache transfer, and TP4/PP2 Prefill vs TP8/PP1 Decode GPU nodes.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <!-- Editorial Paper Ground -->
+  <rect width="960" height="460" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">INFIRE DISAGGREGATED INFERENCE STACK</text>
+  <text x="28" y="52" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6A6963">Rust 2024 workspace · OpenAI-compatible HTTP + Python API · FP8 KV-cache transfer via Mooncake RDMA</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Left Column: Client & APIs -->
+  <g transform="translate(28, 86)">
+    <polygon points="0,0 164,0 176,12 176,136 12,136 0,124" fill="#F7F6F2" stroke="#1C1C1A" stroke-width="1.2"/>
+    <text x="14" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.1em" fill="#6A6963">01 // CLIENTS</text>
+    <text x="14" y="44" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Ingress &amp; Bindings</text>
+    <rect x="14" y="58" width="148" height="28" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="22" y="76" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#1C1C1A">HTTP /v1/chat/...</text>
+    <rect x="14" y="94" width="148" height="28" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="22" y="112" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#1C1C1A">infire-py (poll())</text>
+  </g>
+
+  <!-- Router Node -->
+  <g transform="translate(236, 86)">
+    <polygon points="0,0 184,0 196,12 196,136 12,136 0,124" fill="#1C1C1A"/>
+    <text x="14" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.1em" fill="#8F8E88">02 // COORDINATOR</text>
+    <text x="14" y="44" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#F0EFEB">infire-server-router</text>
+    <text x="14" y="66" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#C6C5BF">• Assigns request_id &amp; seed</text>
+    <text x="14" y="84" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#C6C5BF">• Fans out to Prefill &amp; Decode</text>
+    <text x="14" y="102" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#C6C5BF">• Streams tokens back to client</text>
+    <text x="14" y="120" font-family="ui-monospace, monospace" font-size="9.5" fill="#8F8E88">hyper 1.6 · tokio 1.43</text>
+  </g>
+
+  <!-- Arrow Client -> Router -->
+  <line x1="204" y1="154" x2="232" y2="154" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Prefill Server -->
+  <g transform="translate(472, 86)">
+    <polygon points="0,0 208,0 220,12 220,152 12,152 0,140" fill="#F7F6F2" stroke="#1C1C1A" stroke-width="1.4"/>
+    <text x="14" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.1em" fill="#6A6963">03 // COMPUTE-BOUND</text>
+    <text x="14" y="44" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Prefill Server (8x H200)</text>
+    <rect x="14" y="56" width="192" height="22" fill="#1C1C1A"/>
+    <text x="22" y="71" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#F0EFEB">Topology: TP4 / PP2 · FP8 KV</text>
+    <text x="14" y="96" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">• Interleaved pipeline parallelism</text>
+    <text x="14" y="114" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">• Fills prompt KV cache &amp; y₀</text>
+    <text x="14" y="132" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">• Retains cache up to 300s</text>
+  </g>
+
+  <!-- Decode Server -->
+  <g transform="translate(712, 86)">
+    <polygon points="0,0 208,0 220,12 220,152 12,152 0,140" fill="#F7F6F2" stroke="#1C1C1A" stroke-width="1.4"/>
+    <text x="14" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.1em" fill="#6A6963">04 // MEMORY-BOUND</text>
+    <text x="14" y="44" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Decode Server (8x H200)</text>
+    <rect x="14" y="56" width="192" height="22" fill="#1C1C1A"/>
+    <text x="22" y="71" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#F0EFEB">Topology: TP8 / PP1 · FP8 KV</text>
+    <text x="14" y="96" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">• Allocates KV pages &amp; sends dest</text>
+    <text x="14" y="114" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">• Verifies token digest &amp; layout</text>
+    <text x="14" y="132" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">• Emits y₀, generates from y₁</text>
+  </g>
+
+  <!-- Arrows Router -> Prefill & Decode -->
+  <line x1="432" y1="130" x2="468" y2="130" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrow)"/>
+  <path d="M 432 180 L 452 180 L 452 256 L 700 256 L 700 180 L 708 180" fill="none" stroke="#6A6963" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+  <text x="460" y="250" font-family="ui-monospace, monospace" font-size="9" fill="#6A6963">Decode req + PUT /prefills/&lt;id&gt;/destination</text>
+
+  <!-- RDMA Transfer Bar between Prefill & Decode -->
+  <g transform="translate(472, 272)">
+    <rect x="0" y="0" width="460" height="44" fill="#F7F6F2" stroke="#1C1C1A" stroke-width="1.2"/>
+    <text x="14" y="18" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">MOONCAKE TRANSFER ENGINE (mooncake-rs)</text>
+    <text x="14" y="34" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">Zero-CPU GPU-to-GPU RDMA over 8x 400 Gb/s InfiniBand · FP8 halves KV payload</text>
+  </g>
+  <line x1="684" y1="238" x2="684" y2="268" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrow)"/>
+  <line x1="822" y1="268" x2="822" y2="242" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- Bottom Row: Rust Workspace Crates -->
+  <g transform="translate(28, 336)">
+    <rect x="0" y="0" width="904" height="90" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="14" y="20" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.1em" fill="#6A6963">05 // RUST WORKSPACE CRATES (Apache-2.0 · CUDA Toolkit &gt;= 13.0)</text>
+
+    <rect x="14" y="32" width="136" height="44" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.9"/>
+    <text x="22" y="50" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">infire</text>
+    <text x="22" y="66" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#6A6963">Core engine &amp; MLA/MoE</text>
+
+    <rect x="162" y="32" width="136" height="44" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.9"/>
+    <text x="170" y="50" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">cuda-jit</text>
+    <text x="170" y="66" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#6A6963">Custom CUDA kernels</text>
+
+    <rect x="310" y="32" width="136" height="44" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.9"/>
+    <text x="318" y="50" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">infire-server</text>
+    <text x="318" y="66" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#6A6963">HTTP + router binaries</text>
+
+    <rect x="458" y="32" width="146" height="44" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.9"/>
+    <text x="466" y="50" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">infire-model-bundle</text>
+    <text x="466" y="66" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#6A6963">Weights &amp; safetensors</text>
+
+    <rect x="616" y="32" width="136" height="44" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.9"/>
+    <text x="624" y="50" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">infire-py</text>
+    <text x="624" y="66" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#6A6963">Python 3.13+ bindings</text>
+
+    <rect x="764" y="32" width="126" height="44" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.9"/>
+    <text x="772" y="50" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">tensor-layout</text>
+    <text x="772" y="66" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#6A6963">Sharding layout tool</text>
+  </g>
+
+  <!-- Source Footer -->
+  <text x="28" y="446" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">ARCHITECTURE DIAGRAM · CLOUDFLARE RESEARCH / INFIRE (APACHE-2.0) · BLOG.CLOUDFLARE.COM/OPEN-SOURCING-INFIRE</text>
+</svg>
