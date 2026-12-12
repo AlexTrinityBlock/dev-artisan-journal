@@ -1,0 +1,268 @@
+---
+interface Props {
+  id?: string;
+  label?: string;
+  hidden?: boolean;
+}
+
+const {
+  id,
+  label = 'LOADING',
+  hidden = false,
+} = Astro.props;
+---
+
+<div
+  id={id}
+  class="editorial-spinner"
+  hidden={hidden}
+  role="status"
+  aria-live="polite"
+>
+  <span class="editorial-spinner-rule" aria-hidden="true"></span>
+
+  <div class="editorial-spinner-core">
+    <svg
+      class="editorial-spinner-dial"
+      viewBox="0 0 44 44"
+      width="44"
+      height="44"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Outer calibrated reticle ring */}
+      <circle
+        cx="22"
+        cy="22"
+        r="19.5"
+        stroke="var(--mono-grid, #DEDDD6)"
+        stroke-width="0.65"
+      />
+
+      {/* 12-division radial reticle ticks (cardinal + 30deg subdivisions) */}
+      <g class="editorial-spinner-ticks">
+        {/* Cardinal ticks (0, 90, 180, 270) */}
+        <line x1="22" y1="1.25" x2="22" y2="4.25" stroke="var(--mono-faint, #8F8E88)" stroke-width="0.8" />
+        <line x1="42.75" y1="22" x2="39.75" y2="22" stroke="var(--mono-faint, #8F8E88)" stroke-width="0.8" />
+        <line x1="22" y1="42.75" x2="22" y2="39.75" stroke="var(--mono-faint, #8F8E88)" stroke-width="0.8" />
+        <line x1="1.25" y1="22" x2="4.25" y2="22" stroke="var(--mono-faint, #8F8E88)" stroke-width="0.8" />
+
+        {/* Intermediate 30deg ticks */}
+        <line x1="31.75" y1="5.11" x2="30.75" y2="6.85" stroke="var(--mono-grid, #DEDDD6)" stroke-width="0.65" />
+        <line x1="38.89" y1="12.25" x2="37.15" y2="13.25" stroke="var(--mono-grid, #DEDDD6)" stroke-width="0.65" />
+        <line x1="38.89" y1="31.75" x2="37.15" y2="30.75" stroke="var(--mono-grid, #DEDDD6)" stroke-width="0.65" />
+        <line x1="31.75" y1="38.89" x2="30.75" y2="37.15" stroke="var(--mono-grid, #DEDDD6)" stroke-width="0.65" />
+        <line x1="12.25" y1="38.89" x2="13.25" y2="37.15" stroke="var(--mono-grid, #DEDDD6)" stroke-width="0.65" />
+        <line x1="5.11" y1="31.75" x2="6.85" y2="30.75" stroke="var(--mono-grid, #DEDDD6)" stroke-width="0.65" />
+        <line x1="5.11" y1="12.25" x2="6.85" y2="13.25" stroke="var(--mono-grid, #DEDDD6)" stroke-width="0.65" />
+        <line x1="12.25" y1="5.11" x2="13.25" y2="6.85" stroke="var(--mono-grid, #DEDDD6)" stroke-width="0.65" />
+      </g>
+
+      {/* Counter-rotating dashed precision arc */}
+      <g class="editorial-spinner-counter">
+        <circle
+          cx="22"
+          cy="22"
+          r="15.5"
+          stroke="var(--mono-faint, #8F8E88)"
+          stroke-width="0.75"
+          stroke-dasharray="5 3.5 1.5 3.5"
+          stroke-linecap="butt"
+        />
+      </g>
+
+      {/* Primary sweeping arc (120deg) + leading orbiting indicator node */}
+      <g class="editorial-spinner-primary">
+        <circle
+          cx="22"
+          cy="22"
+          r="11.5"
+          stroke="var(--mono-ink, #1C1C1A)"
+          stroke-width="1.35"
+          stroke-dasharray="24.09 48.17"
+          stroke-linecap="butt"
+          transform="rotate(-90 22 22)"
+        />
+        <circle
+          cx="31.96"
+          cy="27.75"
+          r="1.75"
+          fill="var(--mono-paper, #F0EFEB)"
+          stroke="var(--mono-ink, #1C1C1A)"
+          stroke-width="1"
+        />
+      </g>
+
+      {/* Static micro center crosshair */}
+      <g class="editorial-spinner-crosshair">
+        <line
+          x1="18.5"
+          y1="22"
+          x2="25.5"
+          y2="22"
+          stroke="var(--mono-label, #6b6a65)"
+          stroke-width="0.65"
+        />
+        <line
+          x1="22"
+          y1="18.5"
+          x2="22"
+          y2="25.5"
+          stroke="var(--mono-label, #6b6a65)"
+          stroke-width="0.65"
+        />
+        <circle
+          cx="22"
+          cy="22"
+          r="1.15"
+          fill="var(--mono-paper, #F0EFEB)"
+          stroke="var(--mono-ink, #1C1C1A)"
+          stroke-width="0.75"
+        />
+      </g>
+    </svg>
+
+    <span class="editorial-spinner-telemetry">
+      <span class="editorial-spinner-label">{label}</span>
+      <span class="editorial-spinner-dots" aria-hidden="true">
+        <span>.</span><span>.</span><span>.</span>
+      </span>
+    </span>
+  </div>
+
+  <span class="editorial-spinner-rule" aria-hidden="true"></span>
+</div>
+
+<style>
+  .editorial-spinner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    width: 100%;
+    padding: 2.25rem 0 1.5rem;
+    color: var(--mono-label, #6b6a65);
+  }
+
+  .editorial-spinner[hidden] {
+    display: none !important;
+  }
+
+  .editorial-spinner-rule {
+    flex: 1 1 auto;
+    max-width: 7.5rem;
+    height: 1px;
+    background: var(--mono-grid, #DEDDD6);
+  }
+
+  .editorial-spinner-core {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+  }
+
+  .editorial-spinner-dial {
+    display: block;
+    overflow: visible;
+  }
+
+  .editorial-spinner-primary {
+    transform-origin: 22px 22px;
+    animation: editorial-spin-cw 2.0s linear infinite;
+  }
+
+  .editorial-spinner-counter {
+    transform-origin: 22px 22px;
+    animation: editorial-spin-ccw 3.4s linear infinite;
+  }
+
+  .editorial-spinner-telemetry {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: var(--mono-font-mono, ui-monospace, monospace);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--mono-label, #6b6a65);
+    user-select: none;
+  }
+
+  .editorial-spinner-label {
+    animation: editorial-label-pulse 2.2s ease-in-out infinite;
+  }
+
+  .editorial-spinner-dots {
+    display: inline-flex;
+    margin-left: 0.08em;
+  }
+
+  .editorial-spinner-dots span {
+    opacity: 0.25;
+    animation: editorial-dot-pulse 1.5s ease-in-out infinite;
+  }
+
+  .editorial-spinner-dots span:nth-child(2) {
+    animation-delay: 0.25s;
+  }
+
+  .editorial-spinner-dots span:nth-child(3) {
+    animation-delay: 0.5s;
+  }
+
+  @keyframes editorial-spin-cw {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes editorial-spin-ccw {
+    from {
+      transform: rotate(360deg);
+    }
+    to {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes editorial-label-pulse {
+    0%, 100% {
+      opacity: 0.78;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes editorial-dot-pulse {
+    0%, 80%, 100% {
+      opacity: 0.25;
+    }
+    40% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .editorial-spinner-primary,
+    .editorial-spinner-counter,
+    .editorial-spinner-label,
+    .editorial-spinner-dots span {
+      animation: none;
+    }
+
+    .editorial-spinner-label {
+      opacity: 0.85;
+    }
+
+    .editorial-spinner-dots span {
+      opacity: 0.6;
+    }
+  }
+</style>

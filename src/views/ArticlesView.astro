@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import ArticleSearch from '../components/ArticleSearch.astro';
+import EditorialSpinner from '../components/EditorialSpinner.astro';
 import { getPosts } from '../i18n/posts';
 import type { Lang } from '../i18n/config';
 import { localeHref, tagHref } from '../i18n/utils';
@@ -84,6 +85,8 @@ const topTags = Object.entries(tagCounts)
                   </div>
                 ))}
               </div>
+
+              <EditorialSpinner id="articlesSpinner" label={t.articles.pagination.loading} hidden />
 
               <div id="articlesSentinel" class="articles-sentinel" aria-hidden="true"></div>
 
@@ -718,6 +721,7 @@ const topTags = Object.entries(tagCounts)
   document.addEventListener('DOMContentLoaded', () => {
     const filterTabs = document.querySelectorAll('.filter-tab');
     const postsContainer = document.getElementById('postsContainer');
+    const spinnerEl = document.getElementById('articlesSpinner');
     const sentinelEl = document.getElementById('articlesSentinel');
     const paginationEl = document.getElementById('articlesPagination');
     const controlsEl = document.getElementById('paginationControls');
@@ -734,9 +738,9 @@ const topTags = Object.entries(tagCounts)
     const loadingLabel = paginationEl?.getAttribute('data-loading-label') || 'Loading…';
     const allLoadedLabel = paginationEl?.getAttribute('data-all-loaded-label') || 'All loaded';
 
-    const AUTO_LOAD_MAX_PAGES = 3;
     let loadedPages = 1;
     let isFetching = false;
+    let hasError = false;
     let activeCategory = 'all';
 
     const loadedPageSet = new Set([1]);
@@ -792,18 +796,49 @@ const topTags = Object.entries(tagCounts)
       }
     }
 
-    async function fetchPage(pageNum) {
-      if (pageNum < 2 || pageNum > totalPages || loadedPageSet.has(pageNum)) return;
+    function scheduleSentinelCheck() {
+      if (
+        !sentinelEl ||
+        activeCategory !== 'all' ||
+        loadedPages >= totalPages ||
+        hasError
+      ) {
+        return;
+      }
+      requestAnimationFrame(() => {
+        if (
+          sentinelEl &&
+          activeCategory === 'all' &&
+          !isFetching &&
+          !hasError &&
+          loadedPages < totalPages &&
+          sentinelEl.getBoundingClientRect().top <= window.innerHeight + 320
+        ) {
+          loadNextPage();
+        }
+      });
+    }
+
+    async function loadNextPage() {
+      const pageNum = loadedPages + 1;
+      if (isFetching || pageNum < 2 || pageNum > totalPages || loadedPageSet.has(pageNum)) return;
       isFetching = true;
+      hasError = false;
+      if (spinnerEl) spinnerEl.hidden = false;
       updateUI();
       try {
         const nodes = await fetchPageNodes(pageNum);
         appendPageNodes(pageNum, nodes);
       } catch (err) {
+        hasError = true;
         console.error(`Failed to load page ${pageNum}:`, err);
       } finally {
         isFetching = false;
+        if (spinnerEl) spinnerEl.hidden = true;
         applyFilterAndUI();
+      }
+      if (!hasError) {
+        scheduleSentinelCheck();
       }
     }
 
@@ -818,6 +853,8 @@ const topTags = Object.entries(tagCounts)
       if (missingPages.length === 0) return;
 
       isFetching = true;
+      hasError = false;
+      if (spinnerEl) spinnerEl.hidden = false;
       updateUI();
       try {
         const results = await Promise.all(
@@ -828,9 +865,11 @@ const topTags = Object.entries(tagCounts)
           appendPageNodes(pageNum, nodes);
         });
       } catch (err) {
+        hasError = true;
         console.error('Failed to load remaining pages:', err);
       } finally {
         isFetching = false;
+        if (spinnerEl) spinnerEl.hidden = true;
         applyFilterAndUI();
       }
     }
@@ -867,17 +906,20 @@ const topTags = Object.entries(tagCounts)
       }
 
       if (loadedPages < totalPages) {
-        if (loadedPages >= AUTO_LOAD_MAX_PAGES || !isAll) {
-          const loadMoreBtn = document.createElement('button');
-          loadMoreBtn.type = 'button';
-          loadMoreBtn.className = 'page-btn';
-          loadMoreBtn.textContent = loadMoreLabel;
-          loadMoreBtn.addEventListener('click', () => {
-            if (!isFetching && loadedPages < totalPages) {
-              fetchPage(loadedPages + 1);
+        if (hasError) {
+          const retryBtn = document.createElement('button');
+          retryBtn.type = 'button';
+          retryBtn.className = 'page-btn';
+          retryBtn.textContent = loadMoreLabel;
+          retryBtn.addEventListener('click', () => {
+            if (isFetching || loadedPages >= totalPages) return;
+            if (activeCategory === 'all') {
+              loadNextPage();
+            } else {
+              ensureAllPagesLoaded();
             }
           });
-          controlsEl.appendChild(loadMoreBtn);
+          controlsEl.appendChild(retryBtn);
         }
       } else {
         const doneEl = document.createElement('span');
@@ -896,24 +938,13 @@ const topTags = Object.entries(tagCounts)
             isIntersecting &&
             activeCategory === 'all' &&
             !isFetching &&
-            loadedPages < totalPages &&
-            loadedPages < AUTO_LOAD_MAX_PAGES
+            !hasError &&
+            loadedPages < totalPages
           ) {
-            fetchPage(loadedPages + 1).then(() => {
-              if (
-                observer &&
-                sentinelEl &&
-                activeCategory === 'all' &&
-                loadedPages < totalPages &&
-                loadedPages < AUTO_LOAD_MAX_PAGES
-              ) {
-                observer.unobserve(sentinelEl);
-                observer.observe(sentinelEl);
-              }
-            });
+            loadNextPage();
           }
         },
-        { rootMargin: '240px 0px' }
+        { rootMargin: '320px 0px' }
       );
       observer.observe(sentinelEl);
     }
