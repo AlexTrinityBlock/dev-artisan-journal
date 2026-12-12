@@ -88,25 +88,23 @@ const topTags = Object.entries(tagCounts)
 
               <EditorialSpinner id="articlesSpinner" label={t.articles.pagination.loading} hidden />
 
-              <div id="articlesSentinel" class="articles-sentinel" aria-hidden="true"></div>
+              <div
+                id="articlesSentinel"
+                class="articles-sentinel"
+                aria-hidden="true"
+                data-page-size="10"
+                data-total-pages={String(Math.ceil(allPosts.length / 10))}
+                data-page-base={localeHref(lang, '/articles/page/')}
+              ></div>
 
               {allPosts.length > 10 && (
                 <div
                   class="chamfer-card-wrapper pagination-wrapper"
                   id="articlesPagination"
-                  data-page-size="10"
-                  data-total-posts={String(allPosts.length)}
-                  data-total-pages={String(Math.ceil(allPosts.length / 10))}
-                  data-page-base={localeHref(lang, '/articles/page/')}
-                  data-summary-template={t.articles.pagination.summary(0, 0, 0)}
+                  hidden
                   data-load-more-label={t.articles.pagination.loadMore}
-                  data-loading-label={t.articles.pagination.loading}
-                  data-all-loaded-label={t.articles.pagination.allLoaded}
                 >
                   <nav class="chamfer-card-content pagination-inner" aria-label={t.articles.pagination.ariaLabel}>
-                    <span class="pagination-summary" id="paginationSummary">
-                      {t.articles.pagination.summary(1, Math.min(10, allPosts.length), allPosts.length)}
-                    </span>
                     <div class="pagination-controls" id="paginationControls"></div>
                   </nav>
                 </div>
@@ -725,18 +723,13 @@ const topTags = Object.entries(tagCounts)
     const sentinelEl = document.getElementById('articlesSentinel');
     const paginationEl = document.getElementById('articlesPagination');
     const controlsEl = document.getElementById('paginationControls');
-    const summaryEl = document.getElementById('paginationSummary');
 
     let postItems = Array.from(document.querySelectorAll('#postsContainer > .post-item-wrapper'));
 
-    const PAGE_SIZE = Number(paginationEl?.getAttribute('data-page-size') || '10');
-    const totalPosts = Number(paginationEl?.getAttribute('data-total-posts') || String(postItems.length));
-    const totalPages = Math.max(1, Number(paginationEl?.getAttribute('data-total-pages') || String(Math.ceil(totalPosts / PAGE_SIZE))));
-    const pageBase = paginationEl?.getAttribute('data-page-base') || '/articles/page/';
-    const summaryTemplate = paginationEl?.getAttribute('data-summary-template') || '0–0 / 0';
+    const PAGE_SIZE = Number(sentinelEl?.getAttribute('data-page-size') || '10');
+    const totalPages = Math.max(1, Number(sentinelEl?.getAttribute('data-total-pages') || '1'));
+    const pageBase = sentinelEl?.getAttribute('data-page-base') || '/articles/page/';
     const loadMoreLabel = paginationEl?.getAttribute('data-load-more-label') || 'Load more';
-    const loadingLabel = paginationEl?.getAttribute('data-loading-label') || 'Loading…';
-    const allLoadedLabel = paginationEl?.getAttribute('data-all-loaded-label') || 'All loaded';
 
     let loadedPages = 1;
     let isFetching = false;
@@ -745,12 +738,6 @@ const topTags = Object.entries(tagCounts)
 
     const loadedPageSet = new Set([1]);
     const inFlightPages = new Map();
-
-    function formatSummary(start, end, total) {
-      let idx = 0;
-      const values = [start, end, total];
-      return summaryTemplate.replace(/0/g, () => String(values[idx++] ?? 0));
-    }
 
     function fetchPageNodes(pageNum) {
       if (loadedPageSet.has(pageNum)) {
@@ -875,58 +862,37 @@ const topTags = Object.entries(tagCounts)
     }
 
     function applyFilterAndUI() {
-      let visibleCount = 0;
       postItems.forEach((item) => {
         const cat = item.getAttribute('data-category');
         const match = activeCategory === 'all' || cat === activeCategory;
         item.style.display = match ? 'flex' : 'none';
-        if (match) visibleCount += 1;
       });
-      updateUI(visibleCount);
+      updateUI();
     }
 
-    function updateUI(filteredCount) {
-      if (!paginationEl || !controlsEl || !summaryEl) return;
-
-      const isAll = activeCategory === 'all';
-      const visibleCount = typeof filteredCount === 'number'
-        ? filteredCount
-        : postItems.filter((item) => isAll || item.getAttribute('data-category') === activeCategory).length;
-      const effectiveTotal = isAll ? totalPosts : visibleCount;
-
-      summaryEl.textContent = formatSummary(visibleCount > 0 ? 1 : 0, visibleCount, effectiveTotal);
+    function updateUI() {
+      if (!paginationEl || !controlsEl) return;
       controlsEl.textContent = '';
 
-      if (isFetching) {
-        const status = document.createElement('span');
-        status.className = 'pagination-status';
-        status.textContent = loadingLabel;
-        controlsEl.appendChild(status);
+      if (!hasError || isFetching || loadedPages >= totalPages) {
+        paginationEl.hidden = true;
         return;
       }
 
-      if (loadedPages < totalPages) {
-        if (hasError) {
-          const retryBtn = document.createElement('button');
-          retryBtn.type = 'button';
-          retryBtn.className = 'page-btn';
-          retryBtn.textContent = loadMoreLabel;
-          retryBtn.addEventListener('click', () => {
-            if (isFetching || loadedPages >= totalPages) return;
-            if (activeCategory === 'all') {
-              loadNextPage();
-            } else {
-              ensureAllPagesLoaded();
-            }
-          });
-          controlsEl.appendChild(retryBtn);
+      paginationEl.hidden = false;
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.className = 'page-btn';
+      retryBtn.textContent = loadMoreLabel;
+      retryBtn.addEventListener('click', () => {
+        if (isFetching || loadedPages >= totalPages) return;
+        if (activeCategory === 'all') {
+          loadNextPage();
+        } else {
+          ensureAllPagesLoaded();
         }
-      } else {
-        const doneEl = document.createElement('span');
-        doneEl.className = 'pagination-status';
-        doneEl.textContent = allLoadedLabel;
-        controlsEl.appendChild(doneEl);
-      }
+      });
+      controlsEl.appendChild(retryBtn);
     }
 
     let observer = null;
