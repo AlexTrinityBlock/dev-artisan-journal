@@ -10,8 +10,6 @@ cardImage: "./cover.webp"
 cardImageAlt: "Cloudflare Artifacts 技術封面，呈現以 Durable Objects 支撐 4,000 萬個 Agent 級 Git 儲存庫的架構"
 ---
 
-# Cloudflare Artifacts：以 Durable Objects 與 gitty-js 將 Git 擴展至 4,000 萬個儲存庫
-
 目前業界多數為 AI Coding Agent 擴展 Git 的方案，仍聚焦於**單體儲存庫（Monorepo）**：透過調校單一巨型儲存庫，讓數千名工程師、CI Runner 與 Agent 同時進行 fetch 與 push。現已於 Workers Free 與 Paid 方案全面開放（GA）的 **Cloudflare Artifacts** 則完全反轉了這個假設。平台不再將所有工作階段擠進同一個龐大程式碼庫，而是為每位使用者、每個專案或每個 Agent 任務動態建立獨立的隔離儲存庫。過去 90 天內，這個模式帶動 Artifacts 成長約 **5 倍，突破 4,000 萬個儲存庫**，單日新建峰值達 **75 萬個**，每月處理約 **15 億次操作**。
 
 <p class="mfig-source-note"><strong>原始資料來源：</strong> <a href="https://www.cloudflare.com/products/artifacts/" target="_blank" rel="noopener noreferrer">Cloudflare Artifacts 產品頁</a> · <a href="https://developers.cloudflare.com/artifacts/" target="_blank" rel="noopener noreferrer">Cloudflare Artifacts 官方文件</a> · <a href="https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/" target="_blank" rel="noopener noreferrer">What we learned from scaling Git to 40 million repos in 3 months</a> · <a href="https://developers.cloudflare.com/artifacts/guides/artifact-fs/" target="_blank" rel="noopener noreferrer">ArtifactFS 指南</a></p>

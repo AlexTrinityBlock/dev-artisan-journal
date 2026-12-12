@@ -10,8 +10,6 @@ cardImage: "./cover.webp"
 cardImageAlt: "Cloudflare Artifacts editorial cover illustrating 40 million agent-scale Git repositories backed by Durable Objects"
 ---
 
-# Cloudflare Artifacts: Scaling Git to 40 Million Repos on Durable Objects and gitty-js
-
 Most infrastructure providers scaling Git for AI coding agents are optimizing the **monorepo**: tuning massive shared repositories so thousands of human developers, CI runners, and agents can fetch and push concurrently. **Cloudflare Artifacts**—now Generally Available (GA) across both Workers Free and Workers Paid plans—inverts that assumption entirely. Instead of crowding every session into one giant codebase, platforms on Artifacts provision an isolated repository per user, per project, or per agent task. Over the past 90 days, that model drove roughly **5x growth to more than 40 million repositories**, peaking at **750,000 new repositories created in a single day** and serving around **1.5 billion operations per month**.
 
 <p class="mfig-source-note"><strong>Primary Sources:</strong> <a href="https://www.cloudflare.com/products/artifacts/" target="_blank" rel="noopener noreferrer">Cloudflare Artifacts Product</a> · <a href="https://developers.cloudflare.com/artifacts/" target="_blank" rel="noopener noreferrer">Cloudflare Artifacts Documentation</a> · <a href="https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/" target="_blank" rel="noopener noreferrer">What we learned from scaling Git to 40 million repos in 3 months</a> · <a href="https://developers.cloudflare.com/artifacts/guides/artifact-fs/" target="_blank" rel="noopener noreferrer">ArtifactFS Guide</a></p>

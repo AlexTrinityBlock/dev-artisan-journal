@@ -10,8 +10,6 @@ cardImage: "./cover.webp"
 cardImageAlt: "Editorial cover for Cloudflare Durable Objects showing stateful edge actors, embedded SQLite, and Output Gates architecture"
 ---
 
-# Cloudflare Durable Objects Deep Dive: Zero-Latency SQLite, Output Gates & Stateful Edge Actors
-
 Traditional serverless computing forces an awkward split: stateless functions scale effortlessly at the edge, while application state gets pushed across the network to a centralized database—reintroducing round-trip latency, connection-pool exhaustion, and distributed locking headaches. **Cloudflare Durable Objects (DO)** invert that model by uniting single-threaded compute with strongly consistent storage inside a globally addressable actor. With **SQLite-backed Durable Objects** now generally available on both Workers Free and Paid plans, each object embeds a full SQLite engine in the very same JavaScript thread, turning local NVMe SSDs into an "L5 cache" backed by synchronous multi-datacenter WAL replication and 30-day Point-in-Time Recovery.
 
 <p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://www.cloudflare.com/zh-tw/products/durable-objects/" target="_blank" rel="noopener noreferrer">Cloudflare Durable Objects Product (繁體中文)</a> · <a href="https://developers.cloudflare.com/durable-objects/" target="_blank" rel="noopener noreferrer">Cloudflare Durable Objects Documentation</a> · <a href="https://blog.cloudflare.com/sqlite-in-durable-objects/" target="_blank" rel="noopener noreferrer">Zero-latency SQLite storage in every Durable Object</a> · <a href="https://developers.cloudflare.com/durable-objects/platform/pricing/" target="_blank" rel="noopener noreferrer">Durable Objects Pricing</a></p>

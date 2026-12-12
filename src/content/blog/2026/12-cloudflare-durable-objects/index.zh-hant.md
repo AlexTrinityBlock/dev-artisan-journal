@@ -10,8 +10,6 @@ cardImage: "./cover.webp"
 cardImageAlt: "Cloudflare Durable Objects 編輯封面，展示有狀態邊緣 Actor、內嵌 SQLite 與 Output Gates 架構"
 ---
 
-# Cloudflare Durable Objects 深度解析：零延遲內嵌 SQLite、Output Gates 與有狀態邊緣 Actor
-
 傳統 Serverless 架構長期存在一個結構性矛盾：無狀態函式可以輕鬆在邊緣節點水平擴展，但應用程式狀態卻必須跨越網路送到集中式資料庫，進而重新引入往返延遲（RTT）、連線池耗盡與分散式鎖定等難題。**Cloudflare Durable Objects（DO）** 徹底反轉了這個模型——它將單執行緒運算與強一致性儲存結合在一個可全球定址的 Actor 之中。隨著 **SQLite-backed Durable Objects** 在 Workers Free 與 Paid 方案全面正式上線，每個 DO 實例都在同一個 JavaScript 執行緒內直接嵌入完整的 SQLite 引擎，把本機 NVMe SSD 當作「L5 快取」使用，並由跨資料中心同步 WAL 複製與 30 天時間點復原（PITR）提供持久性保障。
 
 <p class="mfig-source-note"><span class="mfig-source-label">原始參考來源</span> <a href="https://www.cloudflare.com/zh-tw/products/durable-objects/" target="_blank" rel="noopener noreferrer">Cloudflare Durable Objects Product (繁體中文)</a> · <a href="https://developers.cloudflare.com/durable-objects/" target="_blank" rel="noopener noreferrer">Cloudflare Durable Objects Documentation</a> · <a href="https://blog.cloudflare.com/sqlite-in-durable-objects/" target="_blank" rel="noopener noreferrer">Zero-latency SQLite storage in every Durable Object</a> · <a href="https://developers.cloudflare.com/durable-objects/platform/pricing/" target="_blank" rel="noopener noreferrer">Durable Objects Pricing</a></p>
