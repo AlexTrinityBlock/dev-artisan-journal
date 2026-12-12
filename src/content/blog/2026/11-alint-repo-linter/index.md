@@ -4,6 +4,7 @@ description: "Code linters check what is inside a file. alint checks the shape a
 pubDate: 2026-11-25
 category: "DevOps"
 tags: ["alint", "Linting", "GitHub Actions", "CI", "DevOps"]
+keywords: ["alint", "Repository Linter", "GitHub Actions Security", "CI/CD Pipeline", "LSP Server", "DevOps Automation", "Platform Engineering", "Supply Chain Security", "Developer Experience", "Staff DevOps Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 min read"

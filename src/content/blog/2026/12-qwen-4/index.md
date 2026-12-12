@@ -4,6 +4,7 @@ description: "A technical breakdown of Alibaba's Qwen 4 series—from the Qwen3.
 pubDate: 2026-12-05
 category: "AI Models"
 tags: ["Qwen", "Qwen 4", "Qwen4-35B-A3B", "Qwen4-Max", "MoE", "Apache 2.0"]
+keywords: ["Qwen 4", "Qwen4-35B-A3B", "Qwen4-Max", "Hybrid Linear-Sparse Attention", "Mixture of Experts (MoE)", "N-gram PLE Offloading", "1M Context Window", "Open-Weight LLM", "AI Engineer", "LLM Inference"]
 featured: false
 author: "Alex Trinity"
 readTime: "12 min read"

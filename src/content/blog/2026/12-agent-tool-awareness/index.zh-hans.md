@@ -4,6 +4,7 @@ description: "关闭联网功能后，AI Agent 还是总以为自己能上网？
 pubDate: 2026-12-02
 category: "AI"
 tags: ["AI Agents", "Tool Use", "Context Engineering", "Prompt Design", "Architecture"]
+keywords: ["AI Agents", "动态工具清单", "运行环境感知", "Context Engineering", "提示词工程", "上下文预算", "Agent 系统架构", "LLMOps", "AI 工程师", "系统设计"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 分钟阅读"

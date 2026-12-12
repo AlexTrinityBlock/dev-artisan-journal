@@ -4,6 +4,7 @@ description: "HTTP/1.1 Keep-Alive has been enabled by default since 1997—so wh
 pubDate: 2026-11-30
 category: "AI"
 tags: ["HTTP", "Python", "HTTPX", "OpenAI", "Latency", "Performance"]
+keywords: ["HTTP/1.1 Keep-Alive", "HTTPX Connection Pooling", "AsyncOpenAI", "LLM Latency Optimization", "TLS Handshake Overhead", "Distributed Systems", "Python Asyncio", "Production AI", "LLMOps", "Staff Backend Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "6 min read"

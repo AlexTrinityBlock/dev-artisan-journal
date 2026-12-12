@@ -4,6 +4,7 @@ description: "超级好懂的 Hugging Face ibm-granite/granite-embedding-97m-mul
 pubDate: 2026-11-30
 category: "AI"
 tags: ["Granite", "Embeddings", "Hugging Face", "RAG", "ModernBERT", "Multilingual"]
+keywords: ["IBM Granite 97M", "granite-embedding-97m-multilingual-r2", "多语言嵌入模型", "MTEB Multilingual", "ModernBERT", "长上下文 RAG", "Hugging Face", "MLOps", "AI 工程师", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 分钟阅读"

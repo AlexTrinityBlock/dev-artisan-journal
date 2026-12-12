@@ -4,6 +4,7 @@ description: "DuckDB 如何用一个查询联邦 PostgreSQL、MySQL、SQLite、�
 pubDate: 2026-11-26
 category: "Data"
 tags: ["DuckDB", "联邦查询", "Oracle", "ODBC", "数据工程"]
+keywords: ["DuckDB", "联邦查询", "Oracle dg4odbc", "跨数据库分析", "PostgreSQL MySQL SQLite", "数据工程", "湖仓一体架构", "分布式系统", "资深后端架构", "资深数据工程师"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 分钟"

@@ -4,6 +4,7 @@ description: "全面剖析阿里 Qwen 4 两阶段发布路线：从 Qwen3.8-Flas
 pubDate: 2026-12-05
 category: "AI Models"
 tags: ["Qwen", "Qwen 4", "Qwen4-35B-A3B", "Qwen4-Max", "MoE", "Apache 2.0"]
+keywords: ["Qwen 4", "Qwen4-35B-A3B", "Qwen4-Max", "混合线性稀疏注意力", "MoE 混合专家模型", "N-gram PLE 卸载", "1M 上下文窗口", "开源大语言模型", "AI 工程师", "LLM 推理架构"]
 featured: false
 author: "Alex Trinity"
 readTime: "12 分钟阅读"

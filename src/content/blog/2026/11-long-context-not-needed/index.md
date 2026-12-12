@@ -4,6 +4,7 @@ description: "A close reading of arXiv:2611.05306: compaction and selective read
 pubDate: 2026-11-14
 category: "AI"
 tags: ["Long Context", "Agents", "Compaction", "LLM", "PaperNotes"]
+keywords: ["arXiv:2611.05306", "Long Context LLM", "Context Compaction", "Selective Reading", "LLM Serving Cost", "Context Engineering", "Agentic AI", "Production AI", "LLMOps", "AI Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "34 min read"

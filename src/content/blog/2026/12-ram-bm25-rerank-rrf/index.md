@@ -4,6 +4,7 @@ description: "A 200-query nDCG@10 benchmark with 95% confidence intervals showin
 pubDate: 2026-12-06
 category: "AI"
 tags: ["BM25", "RRF", "Reranking", "Hybrid Search", "Information Retrieval", "Embeddings", "RAG"]
+keywords: ["Hybrid Search", "BM25 Reranking", "Reciprocal Rank Fusion (RRF)", "Two-Stage Vector Recall", "nDCG@10 Benchmark", "In-Memory BM25", "RAG Retrieval Pipeline", "Information Retrieval", "AI Engineer", "Search & Relevance"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 min read"

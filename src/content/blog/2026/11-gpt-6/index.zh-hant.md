@@ -4,6 +4,7 @@ description: "《2026 前沿模型三部曲》最終篇深入拆解 OpenAI 歷�
 pubDate: 2026-11-28
 category: "AI"
 tags: ["OpenAI", "GPT-6", "前沿模型", "推理模型", "電腦操作", "資訊安全", "AI 代理"]
+keywords: ["OpenAI GPT-6", "GPT-6.2 Astra Sol Terra", "GPT-6 Cyber", "前沿模型 2026", "推理模型", "Computer Use", "Agentic AI", "Agent 系統架構", "AI 工程師", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 分鐘"

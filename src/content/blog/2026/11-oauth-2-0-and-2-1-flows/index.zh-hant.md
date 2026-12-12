@@ -4,6 +4,7 @@ description: "專為「懂基本 HTTP 與雜湊／數位簽章的新人」打造
 pubDate: 2026-11-30
 category: "Security"
 tags: ["OAuth 2.0", "OAuth 2.1", "PKCE", "Security", "HTTP", "Cryptography"]
+keywords: ["OAuth 2.0", "OAuth 2.1", "PKCE", "DPoP", "Refresh Token 輪換", "Web Crypto API", "API 安全", "身分驗證架構", "資安工程師", "資深後端架構"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "24 分鐘閱讀"

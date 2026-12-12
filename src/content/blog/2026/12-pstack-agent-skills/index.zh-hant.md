@@ -4,6 +4,7 @@ description: "深入拆解 backnotprop/pstack（將 Lauren Tan 原創 cursor/plu
 pubDate: 2026-12-11
 category: "Agent Engineering"
 tags: ["pstack", "agent-skills", "claude-code", "codex", "antigravity", "multi-agent"]
+keywords: ["pstack Agent Skills", "backnotprop/pstack", "Agent Skill 規範", "Claude Code 外掛", "OpenAI Codex CLI", "Antigravity 多代理", "AI 編碼工作流", "AI 工程師", "Agentic AI", "多 Agent 協作"]
 featured: false
 author: "Alex Trinity"
 readTime: "閱讀時間 8 分鐘"

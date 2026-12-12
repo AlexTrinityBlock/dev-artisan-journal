@@ -4,6 +4,7 @@ description: "關閉聯網功能後，AI Agent 還是總是以為自己能上網
 pubDate: 2026-12-02
 category: "AI"
 tags: ["AI Agents", "Tool Use", "Context Engineering", "Prompt Design", "Architecture"]
+keywords: ["AI Agents", "動態工具清單", "執行環境感知", "Context Engineering", "提示詞工程", "上下文預算", "Agent 系統架構", "LLMOps", "AI 工程師", "系統設計"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 分鐘閱讀"

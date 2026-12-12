@@ -4,6 +4,7 @@ description: "A critical review of Anthropic Alignment Science's 'Diluting Poiso
 pubDate: 2026-12-10
 category: "AI Safety"
 tags: ["ai-safety", "alignment", "data-poisoning", "fine-tuning"]
+keywords: ["Anthropic Alignment Science", "Homeopathic Learning", "Data Poisoning", "Backdoor Triggers", "AI Safety", "LLM Fine-Tuning", "Contrastive Data", "Model Alignment", "AI Security", "ML Engineer"]
 featured: false
 author: "Alex Trinity"
 readTime: "9 min read"

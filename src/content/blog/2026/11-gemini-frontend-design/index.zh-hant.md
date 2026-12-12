@@ -4,6 +4,7 @@ description: "以互動式 HTML 範例完整拆解 Google Gemini 開源的 gemin
 pubDate: 2026-11-28
 category: "Design"
 tags: ["前端設計", "設計系統", "HTML", "CSS", "編碼代理", "Gemini"]
+keywords: ["gemini-frontend-design", "Agent Skills", "AI 編程代理", "排版紀律", "設計系統", "前端架構", "Context Engineering", "AI 工程師", "資深前端工程師", "Frontend Architecture"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 分鐘"

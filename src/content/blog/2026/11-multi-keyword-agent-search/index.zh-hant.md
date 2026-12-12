@@ -4,6 +4,7 @@ description: "分享實戰經驗：為何讓 Agent 的 grep 與 search 工具一
 pubDate: 2026-11-30
 category: "AI"
 tags: ["AI Agents", "Tool Design", "ripgrep", "MCP", "Search"]
+keywords: ["AI Agents", "多關鍵字搜尋", "ripgrep", "Agent 工具設計", "Model Context Protocol (MCP)", "Context Engineering", "Agent 系統架構", "LLM 工具呼叫", "AI 工程師", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "6 分鐘閱讀"

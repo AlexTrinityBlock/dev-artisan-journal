@@ -4,6 +4,7 @@ description: "An accessible guide to Cursor's July 2026 engineering post on agen
 pubDate: 2026-12-10
 category: "AI Engineering"
 tags: ["ai-agents", "agent-swarms", "cursor", "model-economics", "multi-agent"]
+keywords: ["Cursor Agent Swarms", "Multi-Agent Systems", "Planner-Worker Architecture", "AI Coding Economics", "Model Routing", "Token Optimization", "Agentic AI", "LLMOps", "AI Engineer", "Staff Engineer"]
 featured: false
 author: "Alex Trinity"
 readTime: "9 min read"

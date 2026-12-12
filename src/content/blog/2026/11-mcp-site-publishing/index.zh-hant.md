@@ -4,6 +4,7 @@ description: "接案宣傳網站的最新文章專區，現在已支援讓 AI Ag
 pubDate: 2026-11-25
 category: "AI"
 tags: ["MCP", "Spring Boot", "RustFS", "S3", "架構"]
+keywords: ["Model Context Protocol (MCP)", "Spring Boot", "RustFS", "S3 預簽章 URL", "AI Agent 自動發佈", "後端架構", "Agent 系統架構", "AI 工程師", "資深後端架構", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 分鐘"

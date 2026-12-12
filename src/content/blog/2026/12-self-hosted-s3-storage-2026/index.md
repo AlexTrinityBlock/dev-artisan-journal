@@ -4,6 +4,7 @@ description: "An honest 2026 engineering comparison of six self-hosted S3-compat
 pubDate: 2026-12-02
 category: "Engineering"
 tags: ["S3", "Object Storage", "MinIO Alternative", "RustFS", "Garage", "SeaweedFS", "Ceph RGW", "Silo", "VersityGW"]
+keywords: ["Self-Hosted S3 Storage 2026", "MinIO Alternatives", "S3 Compatible Object Storage", "RustFS vs SeaweedFS vs Garage", "Ceph RGW vs VersityGW", "PGSTY Silo", "Apache-2.0 vs AGPLv3", "Distributed Storage", "Cloud Architect", "Infrastructure Engineering"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 min read"

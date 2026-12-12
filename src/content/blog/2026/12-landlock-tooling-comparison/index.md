@@ -4,6 +4,7 @@ description: "A practical comparison of landrun, the landlock PyPI package, kern
 pubDate: 2026-12-07
 category: "Systems"
 tags: ["Landlock", "Linux", "Sandboxing", "Python", "Rust", "Containers"]
+keywords: ["Landlock LSM", "Linux Security", "Container Sandbox", "landrun", "nsjail", "minijail", "Python Sandboxing", "AppArmor", "Security Engineer", "Platform Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 min read"

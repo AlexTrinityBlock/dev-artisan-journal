@@ -4,6 +4,7 @@ description: "What llms.txt is for, what the file looks like, and what it does n
 pubDate: 2026-11-26
 category: "Web"
 tags: ["llms.txt", "AI Agents", "Markdown", "Context", "Web Standards"]
+keywords: ["llms.txt", "llmstxt.org", "AI Agents", "Markdown", "Context Engineering", "Web Standards", "AI-Friendly Documentation", "Agentic AI", "AI Engineer", "Developer Experience"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "4 min read"

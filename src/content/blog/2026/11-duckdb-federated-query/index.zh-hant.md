@@ -4,6 +4,7 @@ description: "DuckDB 如何用一個查詢聯邦 PostgreSQL、MySQL、SQLite、�
 pubDate: 2026-11-26
 category: "Data"
 tags: ["DuckDB", "聯邦查詢", "Oracle", "ODBC", "資料工程"]
+keywords: ["DuckDB", "聯邦查詢", "Oracle dg4odbc", "跨資料庫分析", "PostgreSQL MySQL SQLite", "資料工程", "湖倉一體架構", "分散式系統", "資深後端架構", "資深資料工程師"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 分鐘"

@@ -4,6 +4,7 @@ description: "微軟亞洲研究院提出極簡代理外殼 Freehand：僅保留
 pubDate: 2026-12-05
 category: "AI Agents & Systems"
 tags: ["AI Agents", "Agent Harness", "Freehand", "The Bitter Lesson", "LLM Evaluation", "Microsoft Research"]
+keywords: ["Freehand", "Agentic AI", "Agent Harness", "The Bitter Lesson", "微軟亞洲研究院", "Context Engineering", "Bash Agent", "AI 工程師", "AI 代理架構", "LLM 評測"]
 cardImage: ./cover.webp
 cardImageAlt: "Freehand 技術文章封面，標示 ~0.35K 靜態提示前綴、單一 bash 工具與 +5.1 pp / -49% 前沿基準測試收益"
 readTime: "11 分鐘閱讀"

@@ -4,6 +4,7 @@ description: "深入解析 Amazon Frontier Model Research 推出的 1.1T 總參�
 pubDate: 2026-12-06
 category: "AI Research"
 tags: ["LLM", "Amazon Ergo", "MoE", "Speculative Decoding", "Coding Agents", "Trainium3", "SGLang", "vLLM"]
+keywords: ["Amazon Ergo", "Mixture of Experts (MoE)", "投機解碼", "Trainium3", "SGLang", "vLLM", "Coding Agents", "1M 上下文", "LLM 推論架構", "AI 工程師"]
 featured: false
 author: "Alex Trinity"
 readTime: "10 分鐘閱讀"

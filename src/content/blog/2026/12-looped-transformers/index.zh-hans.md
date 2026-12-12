@@ -4,6 +4,7 @@ description: "深度解析 David Louapre 的 Looped Transformers 实证研究：
 pubDate: 2026-12-03
 category: "AI Research"
 tags: ["Looped Transformers", "Test-Time Compute", "Weight Sharing", "Reasoning", "Scaling Laws"]
+keywords: ["Looped Transformers", "循环 Transformer", "Test-Time Compute", "权重共享", "Inkling 2 Mini", "GLM-5.4", "LLM 推理架构", "AI 研究", "机器学习工程师", "AI 工程师"]
 featured: false
 author: "Alex Trinity"
 readTime: "12 分钟阅读"

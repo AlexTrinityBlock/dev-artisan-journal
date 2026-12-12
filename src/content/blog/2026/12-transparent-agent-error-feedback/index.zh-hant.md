@@ -4,6 +4,7 @@ description: "從一個要求 Agent 繪製 SVG 房間卻撞上 384k token 上限
 pubDate: 2026-12-05
 category: "AI"
 tags: ["AI Agents", "Agent Harness", "錯誤處理", "上下文視窗", "工具呼叫", "開發者體驗"]
+keywords: ["AI Agent 錯誤處理", "透明環境反饋機制", "Context Window 上限突破", "Agent Harness 工程", "AI 自我修正迴圈", "分段多輪編輯策略", "Tool Calling 可靠性", "AI 工程師", "Agentic AI", "LLM 開發者體驗"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 分鐘閱讀"

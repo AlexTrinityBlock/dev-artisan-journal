@@ -4,6 +4,7 @@ description: "Inside Apsor Archive (AlexTrinityBlock/apsor-archive), a self-host
 pubDate: 2026-12-06
 category: "Projects"
 tags: ["Apsor Archive", "Portfolio", "Self-Hosted", "Docker Compose", "PostgreSQL", "pgvector", "RAG", "AI Agents"]
+keywords: ["Apsor Archive", "FastAPI", "PostgreSQL Row-Level Security", "pgvector", "RustFS", "Local-First RAG", "Docker Compose", "Multi-Agent Systems", "AI Engineer", "Full Stack AI Engineer"]
 featured: true
 author: "Alex Trinity"
 readTime: "8 min read"

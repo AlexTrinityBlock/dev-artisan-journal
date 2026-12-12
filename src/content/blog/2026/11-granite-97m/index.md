@@ -4,6 +4,7 @@ description: "A plain-English, deeply verified guide to Hugging Face's ibm-grani
 pubDate: 2026-11-30
 category: "AI"
 tags: ["Granite", "Embeddings", "Hugging Face", "RAG", "ModernBERT", "Multilingual"]
+keywords: ["IBM Granite 97M", "granite-embedding-97m-multilingual-r2", "Multilingual Embeddings", "MTEB Multilingual", "ModernBERT", "Long-Context RAG", "Hugging Face", "MLOps", "AI Engineer", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"

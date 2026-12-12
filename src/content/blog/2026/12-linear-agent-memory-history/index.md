@@ -4,6 +4,7 @@ description: "Why structured Message and Tool Message timelines, minimalist bash
 pubDate: 2026-12-05
 category: "AI"
 tags: ["AI Agents", "Memory", "Bash Harness", "Pi Agent", "Linear History", "Context Engineering"]
+keywords: ["Agent Memory", "Linear History", "Context Engineering", "Bash Harness", "Pi Agent", "Agentic AI", "Fuzzy Recall", "AI Engineer", "LLM Systems", "AI Agent Architecture"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 min read"

@@ -4,6 +4,7 @@ description: "原生 dialog、popover、自動長高的欄位與互斥手風琴�
 pubDate: 2026-11-22
 category: "Web"
 tags: ["網頁平台", "Baseline", "編碼代理", "工具鏈", "Chrome"]
+keywords: ["Modern Web Guidance", "Web Platform Baseline", "原生 Dialog", "Popover API", "編碼代理", "Agent Skills", "HTML CSS", "前端工程師", "AI 工程師", "資深前端架構"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 分鐘"

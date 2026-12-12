@@ -4,6 +4,7 @@ description: "微软亚洲研究院 Freehand（arXiv:2612.02442）深度解析�
 pubDate: 2026-12-05
 category: "AI Agents & Systems"
 tags: ["AI Agents", "Agent Harness", "Freehand", "The Bitter Lesson", "LLM Evaluation", "Microsoft Research"]
+keywords: ["Freehand", "Agentic AI", "Agent Harness", "The Bitter Lesson", "微软亚洲研究院", "Context Engineering", "Bash Agent", "AI 工程师", "AI 智能体架构", "LLM 评测"]
 cardImage: ./cover.webp
 cardImageAlt: "Freehand 技术文章封面，展示 ~0.35K 静态提示前缀、单一 bash 工具与 +5.1 pp / -49% 前沿基准测试收益"
 readTime: "11 分钟阅读"

@@ -4,6 +4,7 @@ description: "解析如何结合 Valkey Stream（XADD、XRANGE、XREAD BLOCK、E
 pubDate: 2026-12-09
 category: "Engineering"
 tags: ["AI Agents", "Valkey", "SSE", "Streaming", "System Architecture", "Resilience", "TypeScript", "Distributed Systems"]
+keywords: ["Valkey Streams", "AI Agent 断线重连", "SSE 流式稳定性", "XADD XRANGE XREAD BLOCK", "心跳与看门狗重连", "Round 完成写库设计", "非阻塞异步加载", "AI 工程师", "分布式系统架构", "实时流式系统"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"

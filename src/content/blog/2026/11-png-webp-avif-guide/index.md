@@ -4,6 +4,7 @@ description: "Skip abstract codec jargon: inspect 9 real small PNG, WebP, and AV
 pubDate: 2026-11-29
 category: "Web"
 tags: ["PNG", "WebP", "AVIF", "Image Optimization", "Web Performance", "Web"]
+keywords: ["PNG vs WebP vs AVIF", "AVIF Compression", "Image Optimization", "Core Web Vitals", "Web Performance", "Frontend Engineering", "Senior Frontend Engineer", "Asset Pipeline", "Web Standards", "UI Performance"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 min read"

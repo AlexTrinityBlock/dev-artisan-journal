@@ -4,6 +4,7 @@ description: "不用死记复杂的编解码术语：通过透明角色图、NAS
 pubDate: 2026-11-29
 category: "Web"
 tags: ["PNG", "WebP", "AVIF", "图片优化", "前端性能", "Web"]
+keywords: ["PNG vs WebP vs AVIF", "AVIF 图片压缩", "图片优化", "Core Web Vitals", "前端性能", "前端工程师", "资深前端架构", "网页性能调优", "Web 标准", "UI 性能"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 分钟"

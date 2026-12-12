@@ -4,6 +4,7 @@ description: "A plain-English, hands-on deep dive into NeuML Atto — a family o
 pubDate: 2026-11-30
 category: "AI"
 tags: ["NeuML", "Atto", "Embeddings", "RAG", "ColBERT", "txtai", "Information Retrieval"]
+keywords: ["NeuML Atto", "Compact Embeddings", "ColBERT", "txtai", "BEIR Benchmark", "Semantic Search", "RAG", "Information Retrieval", "AI Engineer", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"

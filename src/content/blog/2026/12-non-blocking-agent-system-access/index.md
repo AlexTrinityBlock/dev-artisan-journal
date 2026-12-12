@@ -4,6 +4,7 @@ description: "Long-running shell commands, downloads, and SubAgents block an AI 
 pubDate: 2026-12-07
 category: "AI"
 tags: ["AI Agents", "MCP", "Architecture", "Async", "Tool Use", "Systems"]
+keywords: ["Non-Blocking AI Agents", "Model Context Protocol (MCP)", "Async Tool Execution", "job_id Dispatch", "Agentic AI Architecture", "Pagination & Grep Viewport", "Deadlock Prevention", "AI Engineer", "Agentic Systems", "Distributed Systems Design"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 min read"

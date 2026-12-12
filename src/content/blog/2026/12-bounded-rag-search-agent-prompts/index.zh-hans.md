@@ -4,6 +4,7 @@ description: "当我们用 LLM-as-a-Judge 审查企业有限范围 RAG 系统时
 pubDate: 2026-12-02
 category: "Engineering"
 tags: ["RAG", "AI Agents", "Prompt Engineering", "LLM-as-a-Judge", "Enterprise Search", "Hallucination"]
+keywords: ["Bounded-Scope RAG", "LLM-as-a-Judge", "搜索 Agent 提示词", "幻觉抑制", "企业级 RAG", "Context Engineering", "提示词工程", "Agentic AI", "AI 工程师", "Agent 系统架构"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 分钟阅读"

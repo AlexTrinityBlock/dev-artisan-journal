@@ -4,6 +4,7 @@ description: "TypeSafe Jev 实践示范：自动播放的文件柜、102 步的�
 pubDate: 2026-10-18
 category: "AI"
 tags: ["TypeSafe", "Jev", "OpenAI", "AI", "JavaScript", "Interaction"]
+keywords: ["TypeSafe Jev", "OpenAI Decisions API", "决策模型", "结构化输出", "Agentic AI", "AI 工程师", "Agent 系统架构", "TypeScript AI", "Context Engineering", "全栈 AI 开发"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "17 min read"

@@ -4,6 +4,7 @@ description: "Co-designing 2-layer pre-MoE lookahead, 4× Softmax Pool FP4 index
 pubDate: 2026-12-07
 category: "AI Research"
 tags: ["MFlashKV", "Sparse Attention", "KV Cache", "NVMe SSD", "RDMA", "MiniMax M4", "LLM Inference"]
+keywords: ["MFlashKV", "KV Cache", "Sparse Attention", "LLM Inference", "NVMe SSD Offloading", "GPU RDMA", "MiniMax M4", "FP4 Quantization", "Inference Engineer", "AI Systems"]
 featured: false
 author: "Alex Trinity"
 readTime: "15 min read"

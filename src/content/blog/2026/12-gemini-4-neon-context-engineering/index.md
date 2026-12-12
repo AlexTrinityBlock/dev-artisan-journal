@@ -4,6 +4,7 @@ description: "A deep dive into Philipp Schmid's five context-engineering shifts 
 pubDate: 2026-12-12
 category: "AI Engineering"
 tags: ["gemini-4-neon", "context-engineering", "ai-agents", "skills", "prompt-cache", "tooling"]
+keywords: ["Gemini 4 Neon", "Context Engineering", "Agentic AI", "Agent Skills", "Prompt Caching", "Tool Calling Schema", "Phase Handoff", "AI Engineer", "LLMOps", "LLM Harness"]
 featured: false
 author: "Alex Trinity"
 readTime: "7 min read"

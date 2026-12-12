@@ -4,6 +4,7 @@ description: "Exposing dozens of per-operation CRUD tools inflates prompt tokens
 pubDate: 2026-12-07
 category: "AI"
 tags: ["AI Agents", "Tool Use", "MCP", "Prompt Engineering", "Token Optimization", "Architecture"]
+keywords: ["Tool Consolidation", "Action-Multiplexed Tools", "JSON Schema Optimization", "Token Optimization", "Attention Dilution", "Model Context Protocol (MCP)", "Context Engineering", "Agentic AI", "AI Engineer", "System Design"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 min read"

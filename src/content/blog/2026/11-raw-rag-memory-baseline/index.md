@@ -4,6 +4,7 @@ description: "A close reading of arXiv:2610.30755: the deliberately simple Raw-R
 pubDate: 2026-11-11
 category: "AI"
 tags: ["RAG", "Memory", "LLM", "PaperNotes", "Retrieval"]
+keywords: ["arXiv:2610.30755", "Raw-RAG", "Agent Memory", "RAG", "Reranking", "Information Retrieval", "LLM Evaluation", "Context Engineering", "AI Engineer", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "27 min read"

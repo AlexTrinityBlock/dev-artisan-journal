@@ -20,13 +20,17 @@ export function getLangFromUrl(url: URL): Lang {
 
 /**
  * Build a href for a locale-less path, e.g.
- *   localeHref('zh-hant', '/articles') -> '/zh-hant/articles'
- *   localeHref('en', '/articles')      -> '/articles'
+ *   localeHref('zh-hant', '/articles') -> '/zh-hant/articles/'
+ *   localeHref('en', '/articles')      -> '/articles/'
+ *   localeHref('en', '/rss.xml')       -> '/rss.xml'
  */
 export function localeHref(lang: Lang, path = '/'): string {
   const clean = stripLang(path);
-  if (lang === defaultLang) return clean;
-  return clean === '/' ? `/${lang}/` : `/${lang}${clean}`;
+  if (clean === '/') {
+    return lang === defaultLang ? '/' : `/${lang}/`;
+  }
+  const normalized = clean.endsWith('.xml') ? clean : `${clean}/`;
+  return lang === defaultLang ? normalized : `/${lang}${normalized}`;
 }
 
 /** Switch the current pathname to another locale. */

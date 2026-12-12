@@ -4,6 +4,7 @@ description: "Agent memory is two modules, not one. Search reduces the corpus to
 pubDate: 2026-11-23
 category: "AI"
 tags: ["Agents", "Memory", "RAG", "Retrieval", "Architecture"]
+keywords: ["Agent Memory", "Search Then Get", "RAG", "MemGPT", "Information Retrieval", "Context Engineering", "Agentic AI", "System Design", "AI Engineer", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "13 min read"

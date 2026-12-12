@@ -4,6 +4,7 @@ description: "對 CSS-Tricks「Gray Dead Zone」的簡短反思，外加一個�
 pubDate: 2026-08-31
 category: "Design"
 tags: ["Color", "Gradients", "ColorTheory", "CSS", "Design"]
+keywords: ["Gray Dead Zone", "灰色死區", "HSL 色輪", "CSS 漸層", "色彩理論", "UI 工程", "設計系統", "前端架構", "資深前端工程師", "Frontend Engineering"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "4 min read"

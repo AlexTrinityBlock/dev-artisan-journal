@@ -4,6 +4,7 @@ description: "A practical engineering guide to OWASP CycloneDX VEX (Vulnerabilit
 pubDate: 2026-12-06
 category: "Security"
 tags: ["CycloneDX", "VEX", "SBOM", "Supply Chain Security", "Vulnerability Management", "OWASP", "DevSecOps"]
+keywords: ["CycloneDX VEX", "OWASP CycloneDX 1.7", "SBOM", "BOM-Link urn:cdx", "OpenVEX", "CSAF", "Software Supply Chain Security", "DevSecOps", "Vulnerability Management", "Security Architect"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"

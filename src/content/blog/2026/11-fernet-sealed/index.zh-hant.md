@@ -4,6 +4,7 @@ description: "從位元組層級拆解 Fernet 權杖、先加密後 MAC 的流�
 pubDate: 2026-11-23
 category: "Security"
 tags: ["密碼學", "Fernet", "Python", "資訊安全"]
+keywords: ["Fernet Token", "Encrypt-then-MAC", "AES-128-CBC", "HMAC-SHA256", "應用密碼學", "Python 資安", "NIST SP 800-38A", "雲端資安", "資深後端架構", "資安工程師"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 分鐘"

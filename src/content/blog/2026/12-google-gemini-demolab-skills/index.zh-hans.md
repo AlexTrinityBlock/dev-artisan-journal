@@ -4,6 +4,7 @@ description: "深入解析 google-gemini/demolab 开源仓库中的三个官方 
 pubDate: 2026-12-10
 category: "Agent Engineering"
 tags: ["agent-skills", "gemini", "deep-research", "frontend-design", "nano-banana-3", "playwright"]
+keywords: ["google-gemini/demolab", "Agent Skills", "SKILL.md", "Gemini 前端设计", "Nano Banana 3", "Deep Research Agent", "Playwright 自动化测试", "Agentic AI", "AI 工程师", "前端工程"]
 featured: false
 author: "Alex Trinity"
 readTime: "11 min read"

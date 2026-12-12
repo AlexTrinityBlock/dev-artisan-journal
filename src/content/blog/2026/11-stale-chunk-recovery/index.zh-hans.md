@@ -4,6 +4,7 @@ description: "为什么一个开着的 Vite 标签页会请求一个早已不存
 pubDate: 2026-11-23
 category: "Web"
 tags: ["Vite", "React", "前端", "缓存", "可靠性"]
+keywords: ["Vite", "React", "过期 Chunk 恢复", "动态加载错误", "Error Boundary", "前端可靠性", "网页缓存", "前端工程师", "资深前端架构", "Production Web"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 分钟"

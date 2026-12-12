@@ -4,6 +4,7 @@ description: "Why line-number file readers (start_line / end_line) blow up AI Ag
 pubDate: 2026-12-05
 category: "AI"
 tags: ["AI Agents", "File Indexing", "Context Window", "Tool Design", "LLM Engineering"]
+keywords: ["Chunk-Based File Indexing", "Sliding Viewport", "Context Window Optimization", "Agent Tool Design", "Context Engineering", "Token Optimization", "Coding Agents", "Agentic AI", "AI Engineer", "Staff Engineer"]
 featured: false
 author: "Alex.Hsiao"
 cardImage: "./cover.webp"

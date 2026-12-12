@@ -4,6 +4,7 @@ description: "解析 Claude Code v2.1.334 将 1M 模型每模型 auto 自动压�
 pubDate: 2026-12-02
 category: "Engineering"
 tags: ["Claude Code", "AI Agents", "Context Management", "Auto-Compact", "Agent SDK", "CLI"]
+keywords: ["Claude Code", "Auto-Compact 400K", "Claude Agent SDK", "上下文压缩管理", "Context Engineering", "Token 优化", "Coding Agents", "Agentic AI", "AI 工程师", "开发者工具"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "5 分钟阅读"

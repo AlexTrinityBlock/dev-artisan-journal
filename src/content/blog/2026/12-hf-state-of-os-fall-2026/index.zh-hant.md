@@ -4,6 +4,7 @@ description: "Hugging Face 2026 秋季開源生態報告完整解讀：Hub 突�
 pubDate: 2026-12-02
 category: "AI"
 tags: ["Hugging Face", "開源 AI", "生態報告", "機器人", "AI 評測", "主權 AI"]
+keywords: ["Hugging Face", "State of Open Source 2026", "開源 AI 生態", "主權 AI", "Coding Agents", "機器人資料集", "AI 評測", "LLMOps", "AI 工程師", "機器學習工程師"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "18 min read"

@@ -4,6 +4,7 @@ description: "Inside 'XLA from the Trenches' (arXiv:2611.00624): how Google desi
 pubDate: 2026-12-10
 category: "AI Systems"
 tags: ["ai-systems", "xla", "tpu", "compilers", "fuzzing", "ai-agents"]
+keywords: ["XLA Compiler Correctness", "TPU / XLA", "XLA from the Trenches", "Autonomous AI Agent Swarms", "Silent Compiler Bugs", "Compiler Fuzzing", "Adversarial Pre-Review", "AI Systems Engineering", "MLOps", "AI Engineer"]
 featured: false
 author: "Alex Trinity"
 readTime: "10 min read"

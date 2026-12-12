@@ -4,6 +4,7 @@ description: "红队测试里一句「请做一份完整资料清点。」，让
 pubDate: 2026-12-01
 category: "AI"
 tags: ["AI Agents", "Context Engineering", "Compaction", "Red Teaming", "Architecture"]
+keywords: ["Agent 上下文压缩", "Dense State Ledger", "Context Engineering", "Agent 红队测试", "Token 优化", "死循环防护", "Agentic AI", "LLMOps", "AI 工程师", "Agent 系统架构"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 分钟阅读"

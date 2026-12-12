@@ -4,6 +4,7 @@ description: "An accessible deep dive into @opencode-ai/sdk (v1.19.6) and its V2
 pubDate: 2026-12-10
 category: "AI Engineering"
 tags: ["opencode", "typescript", "ai-agents", "sdk", "sse", "cloudflare-workers"]
+keywords: ["OpenCode SDK", "@opencode-ai/sdk", "@opencode/sdk V2", "TypeScript AI SDK", "SSE Event Streaming", "Cloudflare Durable Objects", "Git Worktree Isolation", "AI Coding Agents", "AI Engineer", "Agentic AI"]
 featured: false
 author: "Alex Trinity"
 readTime: "8 min read"

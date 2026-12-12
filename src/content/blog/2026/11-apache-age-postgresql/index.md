@@ -4,6 +4,7 @@ description: "A beginner-friendly yet deeply technical guide to graph knowledge 
 pubDate: 2026-11-30
 category: "Data"
 tags: ["PostgreSQL", "Apache AGE", "Graph Database", "Knowledge Graph", "openCypher", "Database"]
+keywords: ["PostgreSQL", "Apache AGE", "openCypher", "pgvector", "GraphRAG", "Knowledge Graph", "Hybrid SQL Graph Query", "RAG Architecture", "Database Internals", "Staff Data Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 min read"

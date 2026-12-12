@@ -4,6 +4,7 @@ description: "How DuckDB federates PostgreSQL, MySQL, SQLite, object storage, an
 pubDate: 2026-11-26
 category: "Data"
 tags: ["DuckDB", "Federated Query", "Oracle", "ODBC", "Data Engineering"]
+keywords: ["DuckDB", "Federated Query", "Oracle dg4odbc", "Cross-Database Analytics", "PostgreSQL MySQL SQLite", "Data Engineering", "Lakehouse Architecture", "Distributed Systems", "SQL Engine", "Staff Data Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 min read"

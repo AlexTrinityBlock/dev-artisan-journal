@@ -6,6 +6,7 @@ category: "AI"
 author: "Alex Trinity"
 readTime: "11 分鐘閱讀"
 tags: ["Multi-Agent", "LLM", "Semantic Collapse", "Paper Review", "AI Systems"]
+keywords: ["Multi-LLM Systems", "語意坍縮", "多 Agent 系統", "詞彙語意解離", "AI 研究", "Agentic AI", "LLM 評測", "AI 工程師", "AI 安全", "多代理系統"]
 cardImage: ./cover.webp
 cardImageAlt: "Multi-LLM Semantic Collapse 封面圖：對比擴張的詞彙外環與收縮的語意軌道"
 ---

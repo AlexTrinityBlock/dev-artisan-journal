@@ -4,6 +4,7 @@ description: "当 Agent 必须在 20 秒内生成 PromQL 并给出可信答案�
 pubDate: 2026-12-03
 category: "Engineering"
 tags: ["AI Agents", "PromQL", "Prometheus", "Speculative Execution", "RAG", "Real-Time Systems"]
+keywords: ["实时查询 AI Agent", "并行投机执行", "PromQL 自动生成", "Prometheus 直连验证", "后台知识库沉淀", "RAG 知识库", "20 秒 SLA 架构", "AI 工程师", "Agentic AI", "AIOps 可观测性"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 分钟阅读"

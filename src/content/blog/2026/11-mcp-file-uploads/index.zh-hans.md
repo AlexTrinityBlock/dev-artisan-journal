@@ -4,6 +4,7 @@ description: "通俗易懂且协议级详尽的 MCP 官方文件传输扩展（i
 pubDate: 2026-11-30
 category: "AI"
 tags: ["MCP", "AI Agents", "Protocol", "Security", "HTTP", "JSON-RPC"]
+keywords: ["Model Context Protocol (MCP)", "io.modelcontextprotocol/files", "x-mcp-file", "MRTR", "MCP 文件传输", "HTTPS 直连传输", "Agent 系统架构", "安全工程", "AI 工程师", "系统设计"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "13 分钟阅读"

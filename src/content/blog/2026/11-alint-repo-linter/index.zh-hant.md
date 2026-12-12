@@ -4,6 +4,7 @@ description: "程式碼檢查器只看檔案內部。alint 檢查檔案之外的
 pubDate: 2026-11-25
 category: "DevOps"
 tags: ["alint", "靜態檢查", "GitHub Actions", "CI", "DevOps"]
+keywords: ["alint", "Repository Linter", "GitHub Actions 安全", "CI/CD 管線", "LSP 伺服器", "DevOps 自動化", "平台工程", "供應鏈安全", "資深後端架構", "Platform Engineering"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 分鐘"

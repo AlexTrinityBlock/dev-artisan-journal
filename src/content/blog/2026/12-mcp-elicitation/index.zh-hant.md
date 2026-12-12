@@ -4,6 +4,7 @@ description: "深入解析 Model Context Protocol (MCP) Elicitation 機制：如
 pubDate: 2026-12-04
 category: "AI Engineering"
 tags: ["MCP", "Elicitation", "JSON-RPC", "MRTR", "AI Agents", "Security"]
+keywords: ["MCP Elicitation", "Model Context Protocol", "JSON-RPC", "MRTR", "Human-in-the-Loop", "Agentic AI", "AI 代理安全", "AI 工程師", "協定工程", "LLM 工具鏈"]
 featured: false
 author: "Alex Trinity"
 readTime: "12 分鐘閱讀"

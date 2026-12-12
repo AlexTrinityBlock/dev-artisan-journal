@@ -4,6 +4,7 @@ description: "A short reflection on the CSS-Tricks 'Gray Dead Zone' — plus an 
 pubDate: 2026-08-31
 category: "Design"
 tags: ["Color", "Gradients", "ColorTheory", "CSS", "Design"]
+keywords: ["Gray Dead Zone", "HSL Color Wheel", "CSS Gradients", "Color Theory", "UI Engineering", "Design Systems", "Frontend Architecture", "Interactive Color Lab", "CSS Design Tokens", "Senior Frontend Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "4 min read"

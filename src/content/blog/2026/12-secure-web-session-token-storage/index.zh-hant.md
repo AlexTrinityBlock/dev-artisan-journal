@@ -4,6 +4,7 @@ description: "依據 NIST SP 800-63B-4、NIST IR 8587、OWASP ASVS 5.0、IETF RF
 pubDate: 2026-12-09
 category: "Security"
 tags: ["Session Management", "OWASP", "NIST", "OAuth 2.0", "BFF", "Cookies", "ISO 27001", "Web Security"]
+keywords: ["網頁 Session Token 安全", "NIST SP 800-63B-4", "NIST IR 8587", "OWASP ASVS 5.0", "RFC 10017 BFF 架構", "ISO 27001:2022", "HttpOnly Cookie 隔離", "有狀態撤銷機制", "資訊安全工程師", "Web 安全架構"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 min read"

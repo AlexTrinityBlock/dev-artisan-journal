@@ -4,6 +4,7 @@ description: "Live demos of the native dialog, popover, auto-growing field, and 
 pubDate: 2026-11-22
 category: "Web"
 tags: ["Web Platform", "Baseline", "Coding Agents", "Tooling", "Chrome"]
+keywords: ["Modern Web Guidance", "Web Platform Baseline", "Native Dialog", "Popover API", "Coding Agents", "Agent Skills", "HTML CSS", "Frontend Engineering", "AI Engineer", "Senior Frontend Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 min read"

@@ -4,6 +4,7 @@ description: "An engineering breakdown of Wireshark 5.0.0 (released December 2, 
 pubDate: 2026-12-05
 category: "Networking"
 tags: ["Wireshark", "Wireshark 5.0", "Networking", "Packet Analysis", "HTTP3", "Open Source"]
+keywords: ["Wireshark 5.0.0", "Process-Aware Packet Capture", "pcapng Process Attribution", "HTTP/3 Reassembly", "Zstd Seekable Captures", "Wireshark Lua Debugger", "JSONC Theme Designer", "Network Engineering", "Security Operations", "Packet Analysis"]
 featured: false
 author: "Alex Trinity"
 readTime: "12 min read"

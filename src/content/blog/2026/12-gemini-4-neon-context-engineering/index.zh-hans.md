@@ -4,6 +4,7 @@ description: "深度解析 Philipp Schmid 针对 Gemini 4 Neon 调整 Context En
 pubDate: 2026-12-12
 category: "AI Engineering"
 tags: ["gemini-4-neon", "context-engineering", "ai-agents", "skills", "prompt-cache", "tooling"]
+keywords: ["Gemini 4 Neon", "Context Engineering", "上下文工程", "Agentic AI", "Agent Skills", "Prompt Caching", "Tool Calling Schema", "AI 工程师", "LLMOps", "AI 智能体架构"]
 featured: false
 author: "Alex Trinity"
 readTime: "7 分钟阅读"

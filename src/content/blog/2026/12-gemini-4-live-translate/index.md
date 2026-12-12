@@ -4,6 +4,7 @@ description: "A technical breakdown of Google's December 2, 2026 release—cover
 pubDate: 2026-12-02
 category: "AI"
 tags: ["Gemini", "Google DeepMind", "Real-time Audio", "Live Translation", "Multimodal AI", "Voice Agents"]
+keywords: ["Gemini 4 Live", "Gemini 4 Live Translate", "Google DeepMind", "Real-Time Voice AI", "Multimodal AI", "Speech Translation", "Proactive Video", "Tau Voice v2", "Voice Agent", "AI Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 min read"

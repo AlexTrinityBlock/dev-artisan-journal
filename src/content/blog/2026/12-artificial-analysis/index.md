@@ -4,6 +4,7 @@ description: "A walkthrough of every benchmark, composite index, cost frontier, 
 pubDate: 2026-12-05
 category: "AI Evaluation"
 tags: ["Artificial Analysis", "LLM Evaluation", "Benchmarks", "Coding Agents", "Safety Index"]
+keywords: ["Artificial Analysis", "LLM Benchmarks", "Intelligence Index v5.0.2", "Coding Agents Benchmark", "AI Safety Index", "Model Cost Frontier", "LLMOps", "LLM Evaluation", "AI Engineer", "Applied AI Researcher"]
 cardImage: ./cover.webp
 readTime: "12 min read"
 ---

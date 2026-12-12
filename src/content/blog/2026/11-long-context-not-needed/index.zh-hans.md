@@ -4,6 +4,7 @@ description: "细读 arXiv:2611.05306：压缩（compaction）与选择性阅读
 pubDate: 2026-11-14
 category: "AI"
 tags: ["长上下文", "代理", "压缩", "LLM", "论文笔记"]
+keywords: ["arXiv:2611.05306", "长上下文 LLM", "上下文压缩", "选择性阅读", "LLM 推理成本", "Context Engineering", "Agent 系统架构", "AI 工程师", "LLMOps", "生产环境 AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "30 分钟"

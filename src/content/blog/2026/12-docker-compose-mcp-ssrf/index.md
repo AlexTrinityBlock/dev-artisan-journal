@@ -4,6 +4,7 @@ description: "Why allowing users to configure custom HTTP MCP servers in a Docke
 pubDate: 2026-12-06
 category: "Security"
 tags: ["Docker Compose", "MCP", "SSRF", "AI Agents", "Network Security", "Zero Trust", "Containers"]
+keywords: ["Docker Compose Security", "Model Context Protocol (MCP)", "SSRF Lateral Movement", "Dual-Network Isolation", "Zero Trust Containers", "AI Security", "DevSecOps", "Agentic AI", "Security Architect", "Cloud Native Security"]
 featured: false
 author: "Alex Trinity"
 readTime: "9 min read"

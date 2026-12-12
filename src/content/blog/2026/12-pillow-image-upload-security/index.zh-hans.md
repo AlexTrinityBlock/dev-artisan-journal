@@ -4,6 +4,7 @@ description: "一份面向生产环境的 Python 与 Pillow 图片上传安全�
 pubDate: 2026-12-07
 category: "Security"
 tags: ["Python", "Pillow", "Security", "File Upload", "Backend", "Web"]
+keywords: ["Pillow 图片上传安全", "解压炸弹防御", "Polyglot 夹带攻击", "MAX_IMAGE_PIXELS", "EXIF GPS 脱敏", "像素重编码", "应用安全", "后端工程师", "OWASP 文件上传防护", "Web 安全架构"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "9 min read"

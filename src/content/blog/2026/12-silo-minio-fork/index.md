@@ -4,6 +4,7 @@ description: "An engineering deep dive into PGSTY Silo (RELEASE.2026-11-12T00-00
 pubDate: 2026-12-03
 category: "Engineering"
 tags: ["Silo", "MinIO Fork", "S3", "Object Storage", "AGPLv3", "Pigsty", "Go"]
+keywords: ["PGSTY Silo", "MinIO Fork AGPLv3", "S3 Compatible Storage", "xl.meta Zero-Migration", "Pigsty pgBackRest", "Object Storage Continuity", "Self-Hosted S3 2026", "Distributed Storage", "Database & Storage Engineer", "Infrastructure Architecture"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "9 min read"

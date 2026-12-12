@@ -4,6 +4,7 @@ description: "深入剖析 Edward Tufte 的数据墨水比、如何去除图表�
 pubDate: 2026-08-24
 category: "DataViz"
 tags: ["DataViz", "EdwardTufte", "DesignTokens", "Architecture", "Frontend"]
+keywords: ["Data-Ink Ratio", "数据墨水比", "Edward Tufte", "数据可视化", "Design Tokens", "设计系统", "前端架构", "可观测性仪表板", "资深前端工程师", "System Design"]
 featured: true
 author: "Alex.Hsiao"
 readTime: "5 min read"

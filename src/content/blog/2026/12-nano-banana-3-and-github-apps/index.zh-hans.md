@@ -4,6 +4,7 @@ description: "深入解析 Google DeepMind 于 2026 年 12 月 8 日发布的 Na
 pubDate: 2026-12-10
 category: "AI Systems"
 tags: ["nano-banana-3", "gemini", "live2d", "webgl2", "image-generation", "open-source"]
+keywords: ["Nano Banana 3", "Google DeepMind", "多模态 AI", "原生 RGBA 分层", "Live2D", "WebGL2", "2.5D 视差", "AI 图像生成", "AI 工程师", "创意 AI 工程"]
 featured: false
 author: "Alex Trinity"
 readTime: "12 分钟阅读"

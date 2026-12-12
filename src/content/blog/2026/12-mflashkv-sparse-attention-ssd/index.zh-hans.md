@@ -4,6 +4,7 @@ description: "深入浅出解析 MiniMax 最新论文 MFlashKV：通过模型与
 pubDate: 2026-12-10
 category: "AI Systems"
 tags: ["ai-systems", "kv-cache", "sparse-attention", "nvme", "rdma", "llm-inference"]
+keywords: ["MFlashKV", "MiniMax", "KV Cache", "稀疏注意力", "LLM 推理优化", "NVMe SSD", "RDMA-NVMe", "长上下文推理", "AI 系统工程师", "GPU 优化"]
 featured: false
 author: "Alex Trinity"
 readTime: "11 min read"

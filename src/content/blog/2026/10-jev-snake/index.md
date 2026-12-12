@@ -4,6 +4,7 @@ description: "A hands-on TypeSafe Jev demo: an auto-playing filing cabinet, a 10
 pubDate: 2026-10-18
 category: "AI"
 tags: ["TypeSafe", "Jev", "OpenAI", "AI", "JavaScript", "Interaction"]
+keywords: ["TypeSafe Jev", "OpenAI Decisions API", "Decision Model", "Structured Outputs", "AI Agents", "Agentic AI", "TypeScript AI", "Context Engineering", "AI Engineer", "Full Stack AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "17 min read"

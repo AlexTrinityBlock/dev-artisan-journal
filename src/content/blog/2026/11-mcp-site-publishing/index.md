@@ -4,6 +4,7 @@ description: "How my freelance showcase site's latest-articles section now lets 
 pubDate: 2026-11-25
 category: "AI"
 tags: ["MCP", "Spring Boot", "RustFS", "S3", "Architecture"]
+keywords: ["Model Context Protocol (MCP)", "Spring Boot", "RustFS", "S3 Presigned URL", "AI Agent Publishing", "CMS Automation", "Backend Architecture", "Agentic AI", "AI Engineer", "Senior Backend Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 min read"

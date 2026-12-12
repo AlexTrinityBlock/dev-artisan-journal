@@ -4,6 +4,7 @@ description: "Amazon's Chronos-3 pairs an encoder-only time series foundation mo
 pubDate: 2026-12-08
 category: "AI"
 tags: ["Time Series", "Chronos-3", "Foundation Models", "Forecasting", "Amazon Science", "LLM"]
+keywords: ["Chronos-3", "Time Series Foundation Model", "Qwen3-Embedding-0.6B", "fev-text Benchmark", "Natural Language Forecasting", "Amazon Science", "Multimodal AI", "Machine Learning Engineer", "Applied Scientist", "LLMOps"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 min read"

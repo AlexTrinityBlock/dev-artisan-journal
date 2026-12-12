@@ -4,6 +4,7 @@ description: "拆解过多 CRUD 工具如何烧毁 Token 并稀释 LLM 注意力
 pubDate: 2026-12-07
 category: "AI"
 tags: ["AI Agents", "Tool Use", "MCP", "Prompt Engineering", "Token Optimization", "Architecture"]
+keywords: ["工具合并设计", "Action 多路复用工具", "JSON Schema 优化", "Token 节省", "注意力稀释", "Model Context Protocol (MCP)", "Context Engineering", "Agent 系统架构", "AI 工程师", "系统设计"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 min read"

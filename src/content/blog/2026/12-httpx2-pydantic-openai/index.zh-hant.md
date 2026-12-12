@@ -4,6 +4,7 @@ description: "深入解析 Pydantic 接手維護的 httpx2 套件：與 httpcore
 pubDate: 2026-12-06
 category: "Backend"
 tags: ["httpx2", "httpx", "Pydantic", "OpenAI SDK", "Python", "HTTP Client", "TLS"]
+keywords: ["httpx2", "httpcore2", "Pydantic", "OpenAI Python SDK v3", "Python HTTP 客戶端", "SSE 串流", "OS Truststore", "後端工程師", "AI 工程師", "API 基礎設施"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "9 min read"

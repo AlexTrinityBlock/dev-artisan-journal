@@ -4,6 +4,7 @@ description: "依循四層防線整理圖片上傳的 Pillow 實務安全處理�
 pubDate: 2026-12-07
 category: "Security"
 tags: ["Python", "Pillow", "Security", "File Upload", "Backend", "Web"]
+keywords: ["Pillow 圖片上傳安全", "解壓縮炸彈防禦", "Polyglot 夾帶攻擊", "MAX_IMAGE_PIXELS", "EXIF GPS 去識別化", "像素重編碼", "應用程式安全", "後端工程師", "OWASP 檔案上傳防護", "Web 安全架構"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "9 min read"

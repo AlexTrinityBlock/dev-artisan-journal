@@ -3,8 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { getCV } from '../data/cv';
 import { entryIcon, skillIcon } from '../data/icons';
-import type { Lang } from '../i18n/config';
+import { langMeta, type Lang } from '../i18n/config';
 import { useTranslations } from '../i18n/ui';
+import { localeHref } from '../i18n/utils';
 
 interface Props {
   lang: Lang;
@@ -15,6 +16,52 @@ const t = useTranslations(lang);
 const data = getCV(lang);
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 const cvHref = lang === 'en' ? `${baseUrl}/cv/` : `${baseUrl}/${lang}/cv/`;
+
+const origin = Astro.site ?? new URL(Astro.url.origin);
+const siteUrl = new URL(localeHref(lang, '/'), origin).href;
+const searchTarget = `${new URL(localeHref(lang, '/articles'), origin).href}?q={search_term_string}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'DEV ARTISAN // JOURNAL',
+    url: siteUrl,
+    inLanguage: langMeta[lang].htmlLang,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: searchTarget,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Alex.Hsiao',
+    alternateName: '蕭維均',
+    jobTitle: 'Senior AI & Distributed Systems Engineer',
+    url: siteUrl,
+    knowsAbout: [
+      'AI Agent Engineering',
+      'Context Engineering',
+      'Model Context Protocol (MCP)',
+      'LLMOps',
+      'RAG',
+      'Distributed Systems',
+      'Cloud Security',
+      'Kubernetes',
+    ],
+    sameAs: [
+      'https://github.com/AlexTrinityBlock',
+      'https://www.credly.com/badges/f2df353f-b36d-41d5-b652-fbcea74abc6c/public_url',
+      'https://www.credly.com/badges/fcbae132-9ad2-4995-ae14-6feeaa914d28/public_url',
+      'https://www.credly.com/badges/13a54046-b8d0-40df-9094-8222ec7b0d2e',
+      'https://www.credly.com/badges/d0031cb8-c858-4a63-8f54-521020f54a44',
+      'https://www.credly.com/badges/07249b48-0f1a-4b15-bf4a-f875a4fbec6b',
+      'https://ieeexplore.ieee.org/abstract/document/10210155',
+    ],
+  },
+];
 
 const cvLabel: Record<Lang, string> = {
   en: 'DOWNLOAD // PDF',
@@ -34,6 +81,7 @@ const mapLabel = data.dispatch.mapLabel;
   lang={lang}
   title={data.seo.title}
   description={data.seo.description}
+  jsonLd={jsonLd}
 >
   <div class="container about-container">
     

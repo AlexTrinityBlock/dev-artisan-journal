@@ -4,6 +4,7 @@ description: "A technical guide to GitHub Dependabot covering its three core pil
 pubDate: 2026-12-06
 category: "Security"
 tags: ["Dependabot", "GitHub", "Supply Chain Security", "Dependency Management", "DevSecOps", "GitHub Actions", "EPSS"]
+keywords: ["GitHub Dependabot", "dependabot-core", "dependabot.yml v2", "EPSS Auto-Triage", "Dependency Cooldown", "Software Supply Chain Security", "DevSecOps", "GitHub Actions", "Application Security", "Security Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"

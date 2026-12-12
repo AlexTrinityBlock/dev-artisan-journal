@@ -4,6 +4,7 @@ description: "从字节层级拆解 Google Protocol Buffers 的二进制序列�
 pubDate: 2026-12-05
 category: "Serialization & Protocols"
 tags: ["Protobuf", "Protocol Buffers", "Wire Format", "序列化", "gRPC"]
+keywords: ["Protocol Buffers", "Protobuf Wire Format", "Base-128 Varint", "ZigZag 编码", "Protobuf Editions 2024", "二进制序列化", "gRPC 通信协议", "Schema 兼容性演进", "后端系统工程师", "分布式系统架构"]
 cardImage: ./cover.webp
 cardImageAlt: "Protocol Buffers 二进制格式专题封面，对比 38 字节 Protobuf 与 83 字节紧凑 JSON"
 readTime: "10 分钟阅读"

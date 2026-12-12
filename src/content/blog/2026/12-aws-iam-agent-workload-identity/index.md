@@ -4,6 +4,7 @@ description: "An engineering critique of AWS IAM agent and workload identity (pr
 pubDate: 2026-12-06
 category: "Security"
 tags: ["AWS IAM", "AI Agents", "SPIFFE", "Workload Identity", "CloudTrail", "Zero Trust"]
+keywords: ["AWS IAM Workload Identity", "SPIFFE", "JWT-SVID", "X.509-SVID", "aws:OriginIdentity", "CloudTrail Attribution", "Zero Trust Architecture", "AI Security", "Cloud Security Architect", "Staff Security Engineer"]
 cardImage: "./cover.webp"
 cardImageAlt: "AWS IAM Agent and Workload Identity preview commentary card showing SPIFFE, JWT-SVID, X.509-SVID, and CloudTrail attribution"
 readTime: "10 min read"

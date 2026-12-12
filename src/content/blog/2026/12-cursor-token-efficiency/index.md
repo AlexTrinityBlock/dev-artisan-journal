@@ -4,6 +4,7 @@ description: "An accessible breakdown of Cursor's September 2026 engineering pos
 pubDate: 2026-12-10
 category: "AI Engineering"
 tags: ["ai-agents", "cursor", "token-efficiency", "prompt-caching", "llm-harness"]
+keywords: ["Cursor Token Efficiency", "Prompt Caching", "GPT-5.6 Cache Breakpoints", "Agent Harness", "Token Optimization", "Context Engineering", "KV Cache", "LLMOps", "AI Engineer", "Coding Agents"]
 featured: false
 author: "Alex Trinity"
 readTime: "7 min read"

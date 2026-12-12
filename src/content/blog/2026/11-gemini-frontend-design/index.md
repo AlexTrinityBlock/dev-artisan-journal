@@ -4,6 +4,7 @@ description: "An interactive, HTML-first walkthrough of Google Gemini's open-sou
 pubDate: 2026-11-28
 category: "Design"
 tags: ["Frontend", "Design Systems", "HTML", "CSS", "Coding Agents", "Gemini"]
+keywords: ["gemini-frontend-design", "Agent Skills", "AI Coding Agents", "Typographic Discipline", "Design Systems", "Frontend Architecture", "Context Engineering", "HTML CSS Engineering", "AI Engineer", "Staff Frontend Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 min read"

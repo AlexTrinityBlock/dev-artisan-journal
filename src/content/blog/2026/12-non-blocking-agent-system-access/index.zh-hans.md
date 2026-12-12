@@ -4,6 +4,7 @@ description: "拆解如何以玻璃窗隐喻隔离执行环境与 Agent 界面�
 pubDate: 2026-12-07
 category: "AI"
 tags: ["AI Agents", "MCP", "Architecture", "Async", "Tool Use", "Systems"]
+keywords: ["非阻塞 AI Agent", "MCP 协议", "异步工具执行", "job_id 任务派发", "Agentic AI 架构", "分页视口与 Grep 检索", "AI 工程师", "系统架构设计", "多 Agent 协作", "分布式系统"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 min read"

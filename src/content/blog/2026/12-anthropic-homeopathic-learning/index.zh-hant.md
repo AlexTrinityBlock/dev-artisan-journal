@@ -4,6 +4,7 @@ description: "深度評析 Anthropic Alignment Science 最新研究《Diluting P
 pubDate: 2026-12-10
 category: "AI Safety"
 tags: ["ai-safety", "alignment", "data-poisoning", "fine-tuning"]
+keywords: ["Anthropic Alignment Science", "順勢學習", "訓練資料毒化", "後門觸發器", "AI 安全", "LLM 微調", "對照資料", "模型對齊", "AI 資安", "機器學習工程師"]
 featured: false
 author: "Alex Trinity"
 readTime: "9 分鐘閱讀"

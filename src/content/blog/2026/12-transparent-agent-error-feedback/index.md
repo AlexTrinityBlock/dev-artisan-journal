@@ -4,6 +4,7 @@ description: "Why an agent asked to draw an SVG room crashed into a 384k token c
 pubDate: 2026-12-05
 category: "AI"
 tags: ["AI Agents", "Agent Harness", "Error Handling", "Context Window", "Tool Calling", "Developer Experience"]
+keywords: ["AI Agent Error Handling", "Transparent Tool Feedback", "384k Token Context Limit", "Agent Harness Engineering", "Self-Correcting AI Agents", "Incremental Multi-Edit Strategy", "Tool Calling Reliability", "AI Engineer", "Agentic AI", "LLM Developer Experience"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 min read"

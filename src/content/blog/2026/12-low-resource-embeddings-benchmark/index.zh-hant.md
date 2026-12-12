@@ -4,6 +4,7 @@ description: "接續 2026 低資源嵌入模型指南，本文整理 521 題真�
 pubDate: 2026-12-06
 category: "AI"
 tags: ["Embeddings", "Benchmark", "Low-Resource AI", "Information Retrieval", "Model2Vec", "Static Embeddings"]
+keywords: ["嵌入模型評測", "向量檢索", "BM25", "RRF 混合檢索", "Model2Vec", "Blink-64M", "Bekko-a8m", "資訊檢索", "低資源 AI", "AI 工程師"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "9 min read"

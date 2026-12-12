@@ -4,6 +4,7 @@ description: "從工程視角完整拆解 Google DeepMind 的 Gemini 4 模型家
 pubDate: 2026-11-28
 category: "AI"
 tags: ["AI", "Gemini 4", "前沿模型", "代理工作流", "資安防禦", "Google DeepMind"]
+keywords: ["Google Gemini 4", "Gemini 4 Argon Carbon Hydrogen Neon", "Genie 4", "Google DeepMind", "1M 長上下文", "前沿模型 2026", "Agentic AI", "Agent 系統架構", "AI 工程師", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 分鐘"

@@ -4,6 +4,7 @@ description: "A live, front-end-only demo of a title and body you can edit by ty
 pubDate: 2026-11-25
 category: "Web"
 tags: ["contentEditable", "React", "TanStack Query", "UX", "Web"]
+keywords: ["contentEditable", "plaintext-only", "React Editor Architecture", "TanStack Query", "Optimistic UI", "Save Queue Pipeline", "Frontend Architecture", "Web Standards", "System Design", "Staff Frontend Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 min read"

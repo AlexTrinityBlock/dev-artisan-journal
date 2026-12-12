@@ -4,6 +4,7 @@ description: "How to prevent AI Agent chat dropouts and reconnect seamlessly usi
 pubDate: 2026-12-09
 category: "Engineering"
 tags: ["AI Agents", "Valkey", "SSE", "Streaming", "System Architecture", "Resilience", "TypeScript", "Distributed Systems"]
+keywords: ["Valkey Streams", "Resilient AI Agent Streaming", "SSE Reconnection", "XADD XRANGE XREAD BLOCK", "15s Heartbeat 45s Watchdog", "Round-Complete DB Commit", "Async Media Loading", "AI Engineer", "Distributed Systems", "Real-Time Architecture"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"

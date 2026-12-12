@@ -4,6 +4,7 @@ description: "AI Agent 工具调用失败率偏高从来不是随机噪声，而
 pubDate: 2026-12-05
 category: "AI"
 tags: ["AI Agents", "工具调用", "可观测性", "遥测统计", "Agent Harness", "上下文工程"]
+keywords: ["工具调用遥测", "LLM 可观测性", "Agent Harness", "工具面裁剪", "工具调用失败率", "Context Engineering", "Agent 系统架构", "LLMOps", "AI 工程师", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "7 分钟阅读"

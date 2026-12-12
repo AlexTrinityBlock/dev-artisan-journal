@@ -4,6 +4,7 @@ description: "給架構師與維運工程師的 Versity S3 Gateway（versitygw v
 pubDate: 2026-12-02
 category: "Engineering"
 tags: ["VersityGW", "S3 Gateway", "Apache-2.0", "Go", "Object Storage", "MinIO Alternative", "POSIX"]
+keywords: ["VersityGW", "無狀態 S3 閘道器", "Apache-2.0 物件儲存", "Go Fiber Fasthttp S3", "POSIX S3 協定轉換", "S3 RDMA 與 ScoutFS", "2026 MinIO 替代方案", "分散式儲存架構", "雲端基礎設施工程師", "後端系統架構"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 分鐘閱讀"

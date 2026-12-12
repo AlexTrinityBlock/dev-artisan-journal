@@ -4,6 +4,7 @@ description: "A practical engineering guide to Versity S3 Gateway (versitygw v1.
 pubDate: 2026-12-02
 category: "Engineering"
 tags: ["VersityGW", "S3 Gateway", "Apache-2.0", "Go", "Object Storage", "MinIO Alternative", "POSIX"]
+keywords: ["VersityGW", "Stateless S3 Gateway", "Apache-2.0 Object Storage", "Go Fiber Fasthttp S3", "POSIX S3 Translation", "S3 RDMA & ScoutFS", "MinIO Alternative 2026", "Distributed Storage", "Cloud Infrastructure Engineer", "Backend Architecture"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"

@@ -4,6 +4,7 @@ description: "深入解析 Tiger Data 開源 PostgreSQL 擴充套件 pg_textsear
 pubDate: 2026-12-06
 category: "Data"
 tags: ["PostgreSQL", "BM25", "Full-Text Search", "Tiger Data", "Hybrid Search", "Database", "Information Retrieval"]
+keywords: ["Tiger Data pg_textsearch", "PostgreSQL 原生 BM25", "全文檢索擴充套件", "Block-Max WAND 剪枝", "pgvector RRF 混合搜尋", "LSM MemTable 架構", "資料庫工程", "AI 工程師", "RAG 檢索架構", "高效能資料庫"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 min read"

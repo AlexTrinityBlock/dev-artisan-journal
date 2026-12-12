@@ -4,6 +4,7 @@ description: "代理记忆不是一个模块，而是两个。Search 把语料�
 pubDate: 2026-11-23
 category: "AI"
 tags: ["代理", "记忆", "RAG", "检索", "架构"]
+keywords: ["Agent 记忆架构", "Search Then Get", "RAG", "MemGPT", "信息检索", "Context Engineering", "Agent 系统架构", "系统设计", "AI 工程师", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "13 分钟"

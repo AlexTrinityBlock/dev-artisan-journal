@@ -4,6 +4,7 @@ description: "Why an overly 'helpful' Agent fails LLM-as-a-Judge audits in bound
 pubDate: 2026-12-02
 category: "Engineering"
 tags: ["RAG", "AI Agents", "Prompt Engineering", "LLM-as-a-Judge", "Enterprise Search", "Hallucination"]
+keywords: ["Bounded-Scope RAG", "LLM-as-a-Judge", "Search Agent Prompts", "Hallucination Mitigation", "Enterprise RAG", "Context Engineering", "Prompt Engineering", "Agentic AI", "AI Engineer", "LLMOps"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 min read"

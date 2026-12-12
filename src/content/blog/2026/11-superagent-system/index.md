@@ -4,6 +4,7 @@ description: "A close reading of DeepSeek Harness's Super-agent design and the d
 pubDate: 2026-11-26
 category: "AI"
 tags: ["AI Agents", "DeepSeek", "Harness", "Architecture", "RepoNotes"]
+keywords: ["DeepSeek Harness", "dsh-superagent-prototype", "Super-agent Architecture", "ReAct Loop", "Event-Driven Agents", "Agentic AI", "Distributed Systems", "System Design", "AI Engineer", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 min read"

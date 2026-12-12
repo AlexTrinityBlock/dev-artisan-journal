@@ -25,21 +25,37 @@ export const GET: APIRoute = async ({ site }) => {
     add('/tags', lang);
 
     const posts = await getPosts(lang);
+    let latestStamp: string | undefined;
+    const tagCounts = new Map<string, number>();
+
     for (const post of posts) {
       const path = `/blog/${entrySlug(post.id)}`;
       add(path, lang);
       const stamp = new Date(post.data.updatedDate ?? post.data.pubDate)
         .toISOString()
         .slice(0, 10);
-      lastmod.set(path, stamp);
+      lastmod.set(`${lang}:${path}`, stamp);
+      if (!latestStamp || stamp > latestStamp) {
+        latestStamp = stamp;
+      }
+
+      const terms = new Set([...post.data.tags, post.data.category]);
+      for (const term of terms) {
+        tagCounts.set(term, (tagCounts.get(term) ?? 0) + 1);
+      }
     }
 
-    const tags = new Set<string>();
-    for (const post of posts) {
-      post.data.tags.forEach((tag) => tags.add(tag));
-      tags.add(post.data.category);
+    if (latestStamp) {
+      lastmod.set(`${lang}:/`, latestStamp);
+      lastmod.set(`${lang}:/articles`, latestStamp);
+      lastmod.set(`${lang}:/tags`, latestStamp);
     }
-    for (const tag of tags) add(`/tags/${encodeURIComponent(tag)}`, lang);
+
+    for (const [tag, count] of tagCounts.entries()) {
+      if (count >= 2) {
+        add(`/tags/${encodeURIComponent(tag)}`, lang);
+      }
+    }
   }
 
   const absolute = (lang: Lang, path: string) =>
@@ -48,20 +64,22 @@ export const GET: APIRoute = async ({ site }) => {
   const urls = [...paths.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .flatMap(([path, langs]) => {
-      const alternates = [...langs]
-        .sort((a, b) => locales.indexOf(a) - locales.indexOf(b))
+      const sortedLangs = [...langs].sort(
+        (a, b) => locales.indexOf(a) - locales.indexOf(b)
+      );
+      const alternates = sortedLangs
         .map(
           (lang) =>
             `<xhtml:link rel="alternate" hreflang="${langMeta[lang].hreflang}" href="${absolute(lang, path)}"/>`
         )
         .join('');
-      const xDefault = `<xhtml:link rel="alternate" hreflang="x-default" href="${absolute(defaultLang, path)}"/>`;
-      const mod = lastmod.get(path);
+      const xDefaultLang = langs.has(defaultLang) ? defaultLang : sortedLangs[0];
+      const xDefault = `<xhtml:link rel="alternate" hreflang="x-default" href="${absolute(xDefaultLang, path)}"/>`;
 
-      return [...langs].map(
-        (lang) =>
-          `<url><loc>${absolute(lang, path)}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}${alternates}${xDefault}</url>`
-      );
+      return sortedLangs.map((lang) => {
+        const mod = lastmod.get(`${lang}:${path}`);
+        return `<url><loc>${absolute(lang, path)}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}${alternates}${xDefault}</url>`;
+      });
     })
     .join('\n  ');
 

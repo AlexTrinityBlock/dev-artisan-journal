@@ -4,6 +4,7 @@ description: "A high tool-call failure rate is never random noise: it points dir
 pubDate: 2026-12-05
 category: "AI"
 tags: ["AI Agents", "Tool Calling", "Observability", "Telemetry", "Agent Harness", "Context Engineering"]
+keywords: ["Tool-Call Telemetry", "LLM Observability", "Agent Harness", "Tool Surface Pruning", "Tool-Call Failure Rate", "Context Engineering", "Agentic AI", "LLMOps", "AI Engineer", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "7 min read"

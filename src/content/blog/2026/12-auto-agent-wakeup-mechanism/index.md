@@ -4,6 +4,7 @@ description: "Why AI Agents get trapped between blocking waits and silent backgr
 pubDate: 2026-12-09
 category: "Engineering"
 tags: ["AI Agents", "Async Architecture", "Event-Driven", "System Design", "Wakeup Mechanism", "Resilience", "TypeScript"]
+keywords: ["Agent Wakeup Mechanism", "Event-Driven Architecture", "Fan-In Barrier", "TTL Watchdog", "Async AI Agents", "Agentic AI", "Distributed Systems", "TypeScript", "Staff Engineer", "AI Systems Architect"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 min read"

@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import type { Lang } from '../i18n/config';
-import { type BlogPost } from '../i18n/posts';
+import { locales, type Lang } from '../i18n/config';
+import { getPosts, type BlogPost } from '../i18n/posts';
 import { localeHref } from '../i18n/utils';
 import { useTranslations } from '../i18n/ui';
 
@@ -15,12 +15,25 @@ interface Props {
 const { lang, tag, posts } = Astro.props;
 const t = useTranslations(lang);
 const homeHref = localeHref(lang, '/');
+
+const alternates: Partial<Record<Lang, string>> = {};
+for (const locale of locales) {
+  const localePosts = await getPosts(locale);
+  const hasTag = localePosts.some(
+    (p) => p.data.tags.includes(tag) || p.data.category === tag
+  );
+  if (hasTag) {
+    alternates[locale] = `/tags/${encodeURIComponent(tag)}`;
+  }
+}
 ---
 
 <BaseLayout
   lang={lang}
   title={t.tag.metaTitle(tag)}
   description={t.tag.metaDescription(tag)}
+  alternates={alternates}
+  noindex={posts.length < 2}
 >
   <div class="container">
     

@@ -4,6 +4,7 @@ description: "A plain-English, deeply verified engineering guide to the 2026-07-
 pubDate: 2026-11-30
 category: "AI"
 tags: ["MCP", "Architecture", "HTTP", "Distributed Systems", "AI Agents", "Protocol"]
+keywords: ["Stateless MCP", "MCP 2026-07-28", "Model Context Protocol (MCP)", "MRTR", "Horizontal Scaling", "Distributed Systems", "L7 Load Balancing", "Agentic AI", "AI Engineer", "System Design"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 min read"

@@ -4,6 +4,7 @@ description: "一篇从零上手到进阶实战的 Antigravity CLI（agy）完�
 pubDate: 2026-11-29
 category: "AI"
 tags: ["Antigravity", "CLI", "AI Agent", "SubAgent", "开发工具", "自动化"]
+keywords: ["Antigravity CLI", "agy CLI", "Agentic AI", "SubAgent 架构", "Model Context Protocol", "AGENTS.md", "Context Engineering", "Agent 系统架构", "AI 工程师", "AI 编程智能体"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 分钟"

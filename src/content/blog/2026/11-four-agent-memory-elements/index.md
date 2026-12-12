@@ -4,6 +4,7 @@ description: "A practical field note on why combining four complementary memory 
 pubDate: 2026-11-30
 category: "AI"
 tags: ["AI Agents", "Memory", "RAG", "SQL", "Knowledge Graph"]
+keywords: ["AI Agent Memory", "Hybrid RAG", "BM25 and Embeddings", "GraphRAG", "Knowledge Graph", "Context Engineering", "Agentic AI", "SQL Analytics", "AI Engineer", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "4 min read"

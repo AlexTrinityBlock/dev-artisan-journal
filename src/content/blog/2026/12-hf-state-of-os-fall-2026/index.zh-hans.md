@@ -4,6 +4,7 @@ description: "深度解析 Hugging Face 2026 年秋季开源生态报告（附�
 pubDate: 2026-12-02
 category: "AI"
 tags: ["Hugging Face", "开源 AI", "生态报告", "机器人", "AI 评测", "主权 AI"]
+keywords: ["Hugging Face", "State of Open Source 2026", "开源 AI 生态", "主权 AI", "Coding Agents", "机器人数据集", "AI 评测", "LLMOps", "AI 工程师", "机器学习工程师"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "18 min read"

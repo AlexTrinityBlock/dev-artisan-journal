@@ -4,6 +4,7 @@ description: "細讀 arXiv:2610.30755：Raw-RAG 這個刻意簡單的基線，�
 pubDate: 2026-11-11
 category: "AI"
 tags: ["RAG", "Memory", "LLM", "論文筆記", "Retrieval"]
+keywords: ["arXiv:2610.30755", "Raw-RAG", "Agent 記憶系統", "RAG", "檢索重排", "資訊檢索", "LLM 評測", "Context Engineering", "AI 工程師", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "22 min read"

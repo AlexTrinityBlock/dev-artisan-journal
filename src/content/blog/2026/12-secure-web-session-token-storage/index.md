@@ -4,6 +4,7 @@ description: "An engineering blueprint for web login session token generation, _
 pubDate: 2026-12-09
 category: "Security"
 tags: ["Session Management", "OWASP", "NIST", "OAuth 2.0", "BFF", "Cookies", "ISO 27001", "Web Security"]
+keywords: ["Web Session Security", "NIST SP 800-63B-4", "NIST IR 8587", "OWASP ASVS 5.0", "RFC 10017 BFF", "ISO/IEC 27001:2022", "__Host- HttpOnly Cookie", "Stateful Session Revocation", "Application Security", "Security Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 min read"

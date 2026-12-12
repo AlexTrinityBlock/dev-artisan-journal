@@ -4,6 +4,7 @@ description: "為什麼在對話中途改寫 tools[] 會摧毀 vLLM、SGLang 與
 pubDate: 2026-12-11
 category: "Agent Engineering"
 tags: ["mcp", "kv-cache", "tool-search", "agent-engineering", "vllm", "prompt-caching"]
+keywords: ["動態工具載入", "KV Cache", "Prefix Cache 命中率", "vLLM", "SGLang", "Model Context Protocol (MCP)", "Prompt Caching", "Token 最佳化", "AI 工程師", "Agent 系統架構"]
 featured: false
 author: "Alex Trinity"
 readTime: "閱讀時間 10 分鐘"

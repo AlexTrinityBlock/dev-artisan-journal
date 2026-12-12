@@ -4,6 +4,7 @@ description: "Amazon 發布開源時間序列基礎模型 Chronos-3（25M 至 1.
 pubDate: 2026-12-08
 category: "AI"
 tags: ["Time Series", "Chronos-3", "Foundation Models", "Forecasting", "Amazon Science", "LLM"]
+keywords: ["Chronos-3", "時間序列基礎模型", "Qwen3-Embedding-0.6B", "fev-text 基準測試", "自然語言預測引導", "Amazon Science", "多模態 AI", "機器學習工程師", "AI 工程師", "LLMOps"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 min read"

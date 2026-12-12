@@ -4,6 +4,7 @@ description: "完整解析 Meta 推出的 Muse AI（muse.ai/business）：小型
 pubDate: 2026-12-12
 category: "AI Agents"
 tags: ["muse-ai", "meta-ai", "ai-agents", "small-business", "secure-vm", "whatsapp"]
+keywords: ["Muse AI", "Meta AI", "Agentic AI", "Muse Secure VM", "Sentinel 安全架構", "小型企業 AI 代理", "WhatsApp AI", "多模態 AI", "AI 工程師", "AI 產品工程"]
 featured: false
 author: "Alex Trinity"
 readTime: "閱讀時間 8 分鐘"

@@ -4,6 +4,7 @@ description: "A deep dive into arXiv:2605.17193: how inference-only multi-LLM lo
 pubDate: 2026-12-03
 category: "AI Research"
 tags: ["Multi-Agent", "LLM", "Semantic Collapse", "Paper Review", "AI Systems"]
+keywords: ["Multi-LLM Systems", "Semantic Collapse", "Multi-Agent Systems", "Lexical-Semantic Decoupling", "AI Research", "Agentic AI", "LLM Evaluation", "Cosine Distance", "AI Engineer", "AI Safety"]
 featured: false
 author: "Alex Trinity"
 readTime: "11 min read"

@@ -4,6 +4,7 @@ description: "A ground-up guide to Google's Protocol Buffers binary format: Tag-
 pubDate: 2026-12-05
 category: "Serialization & Protocols"
 tags: ["Protobuf", "Protocol Buffers", "Wire Format", "Serialization", "gRPC"]
+keywords: ["Protocol Buffers", "Protobuf Wire Format", "Base-128 Varint", "ZigZag Encoding", "Protobuf Editions 2024", "Tag-Length-Value", "gRPC Serialization", "Schema Evolution", "Systems Engineer", "Backend Architecture"]
 cardImage: ./cover.webp
 cardImageAlt: "Protocol Buffers wire format editorial cover comparing 38-byte Protobuf binary output against 83-byte compact JSON"
 readTime: "10 min read"

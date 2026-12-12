@@ -4,6 +4,7 @@ description: "How to design a time-bounded query Agent (e.g., PromQL generation)
 pubDate: 2026-12-03
 category: "Engineering"
 tags: ["AI Agents", "PromQL", "Prometheus", "Speculative Execution", "RAG", "Real-Time Systems"]
+keywords: ["Real-Time AI Agents", "Speculative Parallel Execution", "PromQL Generation", "Prometheus Verification", "Background Knowledge Distillation", "RAG Knowledge Base", "20s SLA Architecture", "Agentic AI", "AI Engineer", "Observability & AIOps"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 min read"

@@ -4,6 +4,7 @@ description: "深入解析 MiniMax MFlashKV：結合 2 層前置 MoE 前瞻選�
 pubDate: 2026-12-07
 category: "AI Research"
 tags: ["MFlashKV", "Sparse Attention", "KV Cache", "NVMe SSD", "RDMA", "MiniMax M4", "LLM Inference"]
+keywords: ["MFlashKV", "KV Cache", "稀疏注意力", "LLM 推理最佳化", "NVMe SSD 卸載", "GPU RDMA", "MiniMax M4", "FP4 索引壓縮", "AI 系統工程師", "推論基礎設施"]
 featured: false
 author: "Alex Trinity"
 readTime: "15 min read"

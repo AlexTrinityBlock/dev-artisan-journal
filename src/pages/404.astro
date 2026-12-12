@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localeHref } from '../i18n/utils';
+---
+
+<BaseLayout
+  lang="en"
+  title="404 — Page Not Found | DEV ARTISAN // JOURNAL"
+  description="The requested route could not be located on DEV ARTISAN // JOURNAL."
+  noindex={true}
+>
+  <div class="container not-found-container">
+    <section class="chamfer-card-wrapper nf-wrapper">
+      <div class="chamfer-card-content nf-inner">
+        <div class="nf-tag">SYSTEM // 404 · ROUTE NOT FOUND</div>
+        <h1 class="nf-title">404</h1>
+        <p class="nf-desc">
+          The requested page does not exist or has been moved. Use one of the primary navigation routes below to continue exploring the journal.
+        </p>
+        <div class="nf-actions">
+          <a href={localeHref('en', '/')} class="mono-btn-chamfer">
+            <span class="chamfer-inner">
+              <span class="btn-tag">01 //</span>
+              <span class="btn-label">Home</span>
+            </span>
+          </a>
+          <a href={localeHref('en', '/articles')} class="mono-btn-chamfer">
+            <span class="chamfer-inner">
+              <span class="btn-tag">02 //</span>
+              <span class="btn-label">Articles</span>
+            </span>
+          </a>
+          <a href={localeHref('en', '/tags')} class="mono-btn-chamfer">
+            <span class="chamfer-inner">
+              <span class="btn-tag">03 //</span>
+              <span class="btn-label">Topics</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found-container {
+    max-width: 760px;
+    padding-top: 32px;
+  }
+
+  .nf-wrapper,
+  .nf-inner {
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--mono-chamfer-cut, 16px)) 0,
+      100% var(--mono-chamfer-cut, 16px),
+      100% 100%,
+      var(--mono-chamfer-cut, 16px) 100%,
+      0 calc(100% - var(--mono-chamfer-cut, 16px))
+    );
+  }
+
+  .nf-wrapper {
+    background-color: var(--mono-grid);
+    padding: var(--mono-border-w, 0.7px);
+    width: 100%;
+  }
+
+  .nf-inner {
+    background-color: var(--mono-card-bg);
+    color: var(--mono-ink);
+    padding: 44px 36px;
+  }
+
+  .nf-tag {
+    font-family: var(--mono-font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--mono-label);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .nf-title {
+    font-family: var(--mono-font-mono);
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--mono-ink);
+    margin: 0 0 16px 0;
+  }
+
+  .nf-desc {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--mono-l2);
+    margin: 0 0 28px 0;
+    max-width: 560px;
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

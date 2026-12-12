@@ -4,6 +4,7 @@ description: "針對 256 MB–2 GB 記憶體、無 GPU 主機的 2026 文本嵌�
 pubDate: 2026-12-06
 category: "AI"
 tags: ["Embeddings", "Low-Resource AI", "Model2Vec", "Static Embeddings", "Information Retrieval", "SQLite", "Quantization"]
+keywords: ["嵌入模型", "Embedding Models", "低資源 AI", "Model2Vec", "Blink-64M", "Bekko", "SQLite FTS5", "向量檢索", "混合檢索 RRF", "AI 工程師"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "13 min read"

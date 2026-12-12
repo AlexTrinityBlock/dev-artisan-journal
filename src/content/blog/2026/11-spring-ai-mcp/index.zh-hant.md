@@ -4,6 +4,7 @@ description: "Spring AI 2.1 把選定的 Spring Bean 變成 MCP 工具。這篇�
 pubDate: 2026-11-25
 category: "AI"
 tags: ["Spring AI", "MCP", "Java", "Spring Boot", "AI 代理"]
+keywords: ["Spring AI 2.1", "Model Context Protocol (MCP)", "Java MCP 伺服器", "Spring Boot", "SSE 傳輸", "stdio 傳輸", "Agent 系統架構", "AI 工程師", "資深後端架構", "Java 後端工程"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 分鐘"

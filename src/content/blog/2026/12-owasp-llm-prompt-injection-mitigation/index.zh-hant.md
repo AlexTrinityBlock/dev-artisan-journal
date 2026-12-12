@@ -4,6 +4,7 @@ description: "結合 OWASP LLM Prompt Injection Prevention Cheat Sheet 與 Anthr
 pubDate: 2026-12-09
 category: "Security"
 tags: ["OWASP", "Prompt Injection", "LLM Security", "Anthropic", "Claude", "Guardrails", "AI Agents"]
+keywords: ["OWASP LLM Top 10", "提示詞注入防禦", "Anthropic Claude 護欄", "CaMeL 雙模型隔離", "間接提示詞注入", "BoN 越獄防禦", "AI 安全防護", "LLM 安全架構", "AI 工程師", "AI 紅隊測試"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 分鐘閱讀"

@@ -4,6 +4,7 @@ description: "A complete technical breakdown of persistent AI agents—from goal
 pubDate: 2026-12-09
 category: "Engineering"
 tags: ["AI Agents", "Persistent Agents", "Agent Architecture", "Durable Execution", "Memory", "Observability", "Governance", "LangChain"]
+keywords: ["Persistent AI Agents", "Durable Execution", "Agent Memory Architecture", "LangChain", "Agent Observability", "Agent Governance", "Agentic AI", "Multi-Agent Systems", "AI Systems Architect", "Staff Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "16 min read"

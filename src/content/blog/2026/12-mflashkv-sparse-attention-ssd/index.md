@@ -4,6 +4,7 @@ description: "An accessible deep dive into MiniMax's MFlashKV: co-designing 2-la
 pubDate: 2026-12-10
 category: "AI Systems"
 tags: ["ai-systems", "kv-cache", "sparse-attention", "nvme", "rdma", "llm-inference"]
+keywords: ["MFlashKV", "MiniMax", "KV Cache", "Sparse Attention", "LLM Inference", "NVMe SSD", "RDMA-NVMe", "Long-Context Serving", "AI Systems Engineer", "GPU Optimization"]
 featured: false
 author: "Alex Trinity"
 readTime: "11 min read"

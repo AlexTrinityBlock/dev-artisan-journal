@@ -5,6 +5,7 @@ pubDate: 2026-11-28
 updatedDate: 2026-11-29
 category: "Web"
 tags: ["Sprite", "Animation", "CSS", "Pointer Events", "requestAnimationFrame", "Accessibility", "Web"]
+keywords: ["Sprite Animation", "Pointer Events", "requestAnimationFrame", "CSS position fixed", "Web Animation", "Interactive UI", "Accessibility", "Frontend Engineering", "Senior Frontend Engineer", "UI Engineering"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "18 min read"

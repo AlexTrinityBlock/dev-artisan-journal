@@ -8,6 +8,7 @@ import rehypeKatex from 'rehype-katex';
 export default defineConfig({
   site: 'https://blog.alextrinitywolf.com',
   base: '/',
+  trailingSlash: 'always',
   // English at the root, `/zh-hant/` and `/zh-hans/` for the Chinese editions.
   i18n: {
     locales: ['en', 'zh-hant', 'zh-hans'],

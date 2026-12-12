@@ -4,6 +4,7 @@ description: "Breaking down Claude Code v2.1.334's shift from 1M to a 400K per-m
 pubDate: 2026-12-02
 category: "Engineering"
 tags: ["Claude Code", "AI Agents", "Context Management", "Auto-Compact", "Agent SDK", "CLI"]
+keywords: ["Claude Code", "Auto-Compact 400K", "Claude Agent SDK", "Context Management", "Context Engineering", "Token Optimization", "Coding Agents", "Agentic AI", "AI Engineer", "Developer Productivity"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "5 min read"

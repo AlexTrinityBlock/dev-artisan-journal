@@ -4,6 +4,7 @@ description: "A deep dive into arXiv:2608.02618: how decoupling Top-p filtering 
 pubDate: 2026-12-03
 category: "AI Research"
 tags: ["LLM", "Generative Diversity", "Sampling", "Paper Review", "AI Systems"]
+keywords: ["arXiv:2608.02618", "Meta-Persona Anchoring", "Sequential Temperature Scaling", "Top-p Sampling", "Generative Diversity", "LLM Inference", "AI Research", "Machine Learning Engineer", "LLMOps", "AI Systems"]
 featured: false
 author: "Alex Trinity"
 readTime: "10 min read"

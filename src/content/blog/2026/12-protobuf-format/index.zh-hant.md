@@ -4,6 +4,7 @@ description: "從位元組層級拆解 Google Protocol Buffers 的二進位序�
 pubDate: 2026-12-05
 category: "Serialization & Protocols"
 tags: ["Protobuf", "Protocol Buffers", "Wire Format", "序列化", "gRPC"]
+keywords: ["Protocol Buffers", "Protobuf Wire Format", "Base-128 Varint", "ZigZag 編碼", "Protobuf Editions 2024", "二進位序列化", "gRPC 通訊協定", "Schema 相容性演進", "後端系統工程師", "分散式系統架構"]
 cardImage: ./cover.webp
 cardImageAlt: "Protocol Buffers 二進位格式專題封面，對比 38 位元組 Protobuf 與 83 位元組精簡 JSON"
 readTime: "10 分鐘閱讀"

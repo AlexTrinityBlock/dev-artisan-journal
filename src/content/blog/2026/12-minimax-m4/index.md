@@ -4,6 +4,7 @@ description: "Inside MiniMax M4, a 2.74T-total / 66B-active multimodal MoE with 
 pubDate: 2026-12-03
 category: "AI Research"
 tags: ["LLM", "MiniMax M4", "MoE", "Sparse Attention", "Reinforcement Learning", "Inference"]
+keywords: ["MiniMax M4", "Mixture of Experts", "MoE", "MSA2 Lookahead", "MFlashKV", "Multimodal AI", "Reinforcement Learning", "LLM Inference", "Open-Weight LLM", "AI Research Engineer"]
 featured: false
 author: "Alex Trinity"
 readTime: "14 min read"

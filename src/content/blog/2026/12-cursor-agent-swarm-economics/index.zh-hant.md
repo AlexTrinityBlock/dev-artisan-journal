@@ -4,6 +4,7 @@ description: "用白話拆解 Cursor 2026 年 7 月工程部落格《Agent swarm
 pubDate: 2026-12-10
 category: "AI Engineering"
 tags: ["ai-agents", "agent-swarms", "cursor", "model-economics", "multi-agent"]
+keywords: ["Cursor Agent Swarms", "多 Agent 系統", "Planner-Worker 架構", "AI 編程成本經濟學", "模型路由", "Token 最佳化", "Agentic AI", "LLMOps", "AI 工程師", "Agent 系統架構"]
 featured: false
 author: "Alex Trinity"
 readTime: "9 分鐘閱讀"

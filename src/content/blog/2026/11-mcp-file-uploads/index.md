@@ -4,6 +4,7 @@ description: "A plain-English yet protocol-deep guide to the official MCP File U
 pubDate: 2026-11-30
 category: "AI"
 tags: ["MCP", "AI Agents", "Protocol", "Security", "HTTP", "JSON-RPC"]
+keywords: ["Model Context Protocol (MCP)", "io.modelcontextprotocol/files", "x-mcp-file", "MRTR", "MCP File Uploads", "HTTPS Direct Transfer", "Agentic AI", "Application Security", "AI Engineer", "System Design"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "13 min read"

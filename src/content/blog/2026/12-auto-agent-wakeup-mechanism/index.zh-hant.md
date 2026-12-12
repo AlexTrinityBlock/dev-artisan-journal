@@ -4,6 +4,7 @@ description: "當 AI Agent 執行下載檔案、建置專案等長程任務時�
 pubDate: 2026-12-09
 category: "Engineering"
 tags: ["AI Agents", "Async Architecture", "Event-Driven", "System Design", "Wakeup Mechanism", "Resilience", "TypeScript"]
+keywords: ["Agent 自動喚醒機制", "事件驅動架構", "Fan-In 屏障", "TTL 看門狗", "非同步 AI Agent", "Agentic AI", "分散式系統", "TypeScript", "Staff Engineer", "Agent 系統架構"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 分鐘閱讀"

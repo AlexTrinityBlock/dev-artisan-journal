@@ -4,6 +4,7 @@ description: "为什么在对话中途修改 tools[] 会彻底击穿 vLLM、SGLa
 pubDate: 2026-12-11
 category: "Agent Engineering"
 tags: ["mcp", "kv-cache", "tool-search", "agent-engineering", "vllm", "prompt-caching"]
+keywords: ["动态工具加载", "KV Cache", "Prefix Cache 命中率", "vLLM", "SGLang", "Model Context Protocol (MCP)", "Prompt Caching", "Token 优化", "AI 工程师", "Agent 系统架构"]
 featured: false
 author: "Alex Trinity"
 readTime: "阅读时间 10 分钟"

@@ -4,6 +4,7 @@ description: "「2026 前沿模型」系列第二篇：完整拆解 Anthropic Cl
 pubDate: 2026-11-28
 category: "AI"
 tags: ["前沿模型", "Claude", "Anthropic", "AI 代理", "基準評測", "模型定價"]
+keywords: ["Claude 5.5", "Anthropic", "Claude Opus 5.5", "Adaptive Thinking", "Prompt Caching", "前沿模型 2026", "Agentic AI", "Agent 系統架構", "AI 工程師", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 分鐘"

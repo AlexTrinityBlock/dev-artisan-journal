@@ -4,6 +4,7 @@ description: "Why an open Vite tab asks for a JavaScript chunk that no longer ex
 pubDate: 2026-11-23
 category: "Web"
 tags: ["Vite", "React", "Frontend", "Caching", "Reliability"]
+keywords: ["Vite", "React", "Stale Chunk Recovery", "Dynamic Import Error", "Error Boundary", "Frontend Reliability", "Web Caching", "Frontend Engineering", "Senior Frontend Engineer", "Production Web"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 min read"

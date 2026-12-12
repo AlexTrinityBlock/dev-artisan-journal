@@ -4,6 +4,7 @@ description: "An engineering deep dive into RustFS 1.0.7 (Apache-2.0): zero-GC R
 pubDate: 2026-12-03
 category: "Engineering"
 tags: ["RustFS", "S3", "Object Storage", "Apache-2.0", "Rust", "Security", "Erasure Coding"]
+keywords: ["RustFS", "Apache-2.0 Object Storage", "Zero-GC Rust Storage", "Reed-Solomon Erasure Coding", "S3 Compatible Storage", "MinIO Alternative 2026", "RustFS CVE Hardening", "Distributed Storage", "Systems Engineer", "Cloud Infrastructure"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"

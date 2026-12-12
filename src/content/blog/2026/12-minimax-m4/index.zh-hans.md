@@ -4,6 +4,7 @@ description: "全面拆解 MiniMax M4：2.74T 总参数 / 66B 激活参数原生
 pubDate: 2026-12-03
 category: "AI Research"
 tags: ["LLM", "MiniMax M4", "MoE", "Sparse Attention", "Reinforcement Learning", "Inference"]
+keywords: ["MiniMax M4", "MoE 混合专家", "MSA2 前瞻稀疏注意力", "MFlashKV", "多模态 AI", "强化学习 RL", "LLM 推理优化", "开源权重模型", "AI 工程师", "AI 研究员"]
 featured: false
 author: "Alex Trinity"
 readTime: "14 min read"

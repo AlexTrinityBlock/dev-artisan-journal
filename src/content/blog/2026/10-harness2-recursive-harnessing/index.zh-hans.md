@@ -4,6 +4,7 @@ description: "细读 Harness2（arXiv:2610.14224）：八个可编辑的 harness
 pubDate: 2026-10-24
 category: "AI"
 tags: ["Agent", "Harness", "RSI", "LLM", "论文笔记"]
+keywords: ["Harness2", "递归自我改进", "Agentic AI", "Agent 系统架构", "Context Engineering", "AI 工程师", "LLM 评估", "多智能体系统", "Production AI", "资深 AI 架构师"]
 featured: true
 author: "Alex.Hsiao"
 readTime: "16 min read"

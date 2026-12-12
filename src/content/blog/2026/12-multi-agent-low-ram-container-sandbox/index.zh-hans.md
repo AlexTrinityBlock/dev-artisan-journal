@@ -4,6 +4,7 @@ description: "当服务器只有 512 MB 内存、只能运行单一 Linux 容器
 pubDate: 2026-12-07
 category: "Systems"
 tags: ["AI Agents", "Linux", "Sandboxing", "Landlock", "Containers", "Security"]
+keywords: ["Container Sandbox", "Linux 安全", "Landlock LSM", "多 Agent 隔离", "cgroups v2", "seccomp-BPF", "PR_SET_NO_NEW_PRIVS", "Agentic AI", "平台工程师", "AI 基础设施"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 min read"

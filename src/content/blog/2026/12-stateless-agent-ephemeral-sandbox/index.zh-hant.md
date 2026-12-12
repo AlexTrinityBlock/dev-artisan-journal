@@ -4,6 +4,7 @@ description: "當 AI Agent 需要執行多檔重構、編譯檢查、ffmpeg 轉�
 pubDate: 2026-12-07
 category: "Systems"
 tags: ["AI Agents", "Sandboxing", "Containers", "Object Storage", "OverlayFS", "Architecture"]
+keywords: ["無狀態 AI Agent 沙箱", "即拋型容器沙箱", "OverlayFS 毫秒級還原", "Pre-signed 物件儲存邊界", "多租戶安全隔離", "Agent 程式碼執行環境", "AI 工程師", "Agentic AI 架構", "雲端原生安全", "系統架構設計"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 min read"

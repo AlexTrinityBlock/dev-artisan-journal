@@ -4,6 +4,7 @@ description: "深入剖析 Pigsty 維護的 MinIO 分支 Silo（RELEASE.2026-11-
 pubDate: 2026-12-03
 category: "Engineering"
 tags: ["Silo", "MinIO Fork", "S3", "Object Storage", "AGPLv3", "Pigsty", "Go"]
+keywords: ["PGSTY Silo", "MinIO 分支 AGPLv3", "S3 相容物件儲存", "xl.meta 零遷移接管", "Pigsty pgBackRest 整合", "2026 自建 S3 方案", "分散式儲存架構", "資料庫與儲存工程師", "維運架構設計", "開源基礎設施"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "9 分鐘閱讀"

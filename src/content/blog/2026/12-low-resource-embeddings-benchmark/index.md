@@ -4,6 +4,7 @@ description: "Following up on the 2026 Low-Resource Embeddings Field Guide, this
 pubDate: 2026-12-06
 category: "AI"
 tags: ["Embeddings", "Benchmark", "Low-Resource AI", "Information Retrieval", "Model2Vec", "Static Embeddings"]
+keywords: ["Embedding Benchmark", "Vector Search", "BM25", "RRF Hybrid Search", "Model2Vec", "Blink-64M", "Bekko-a8m", "Information Retrieval", "Low-Resource AI", "AI Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "9 min read"

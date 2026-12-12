@@ -4,6 +4,7 @@ description: "为何结构化的 Message 与 Tool Message 时间线、如 Pi Age
 pubDate: 2026-12-05
 category: "AI"
 tags: ["AI Agents", "Memory", "Bash Harness", "Pi Agent", "Linear History", "Context Engineering"]
+keywords: ["Agent 记忆", "线性历史", "Context Engineering", "Bash Harness", "Pi Agent", "Agentic AI", "模糊检索", "AI 工程师", "LLM 系统", "AI 智能体架构"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 分钟阅读"

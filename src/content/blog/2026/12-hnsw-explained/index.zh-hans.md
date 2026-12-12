@@ -4,6 +4,7 @@ description: "用高铁换乘与六度分隔的直觉，一次搞懂向量搜索
 pubDate: 2026-12-07
 category: "AI Research"
 tags: ["HNSW", "Vector Search", "ANN", "hnswlib", "RAG", "Algorithms"]
+keywords: ["HNSW", "向量检索", "Vector Search", "近似最近邻搜索", "hnswlib", "向量数据库", "RAG 架构", "嵌入检索", "AI 工程师", "搜索基础设施"]
 featured: false
 author: "Alex Trinity"
 readTime: "10 min read"

@@ -4,6 +4,7 @@ description: "An engineering field guide to running text embeddings on 256 MB–
 pubDate: 2026-12-06
 category: "AI"
 tags: ["Embeddings", "Low-Resource AI", "Model2Vec", "Static Embeddings", "Information Retrieval", "SQLite", "Quantization"]
+keywords: ["Embedding Models", "Low-Resource AI", "Model2Vec", "Blink-64M", "Bekko", "MongoDB LEAF", "SQLite FTS5", "sqlite-vec", "Matryoshka Quantization", "AI Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "13 min read"

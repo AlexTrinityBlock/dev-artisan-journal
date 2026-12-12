@@ -5,6 +5,7 @@ pubDate: 2026-12-09
 updatedDate: 2026-12-09
 category: "Web"
 tags: ["CSS", "Color", "W3C", "Data Visualization", "Algorithms", "Animation", "Web"]
+keywords: ["CSS Color 4", "W3C 具名颜色", "黄金角 137.508", "色彩算法", "数据可视化", "前端工程师", "UI 工程", "设计系统", "网页无障碍", "Design Systems"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 分钟阅读"

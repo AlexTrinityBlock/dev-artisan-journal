@@ -4,6 +4,7 @@ description: "微调 YOLO 不一定要先标注 1,500 张图像。结合 Bumbaca
 pubDate: 2026-12-02
 category: "AI"
 tags: ["YOLO", "计算机视觉", "模型微调", "目标检测", "RT-DETR", "数据集工程"]
+keywords: ["YOLO 模型微调", "最小数据集规模", "60-130 张域内图像", "Ultralytics YOLO", "计算机视觉工程", "目标检测", "RT-DETR", "数据集工程", "MLOps", "AI 工程师"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "9 min read"

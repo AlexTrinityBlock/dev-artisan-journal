@@ -4,6 +4,7 @@ description: "一个纯前端的标题与正文示例：点一下就能直接打
 pubDate: 2026-11-25
 category: "Web"
 tags: ["contentEditable", "React", "TanStack Query", "用户体验", "Web"]
+keywords: ["contentEditable", "plaintext-only", "React 编辑器架构", "TanStack Query", "乐观更新 UI", "保存队列管线", "前端架构", "Web 标准", "System Design", "资深前端工程师"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 分钟"

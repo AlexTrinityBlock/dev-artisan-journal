@@ -4,6 +4,7 @@ description: "深入剖析阿里巴巴 Qwen 4 兩階段發布歷程：從 Qwen3.
 pubDate: 2026-12-05
 category: "AI Models"
 tags: ["Qwen", "Qwen 4", "Qwen4-35B-A3B", "Qwen4-Max", "MoE", "Apache 2.0"]
+keywords: ["Qwen 4", "Qwen4-35B-A3B", "Qwen4-Max", "混合線性稀疏注意力", "MoE 混合專家模型", "N-gram PLE 卸載", "1M 上下文視窗", "開源大語言模型", "AI 工程師", "LLM 推論架構"]
 featured: false
 author: "Alex Trinity"
 readTime: "12 分鐘閱讀"

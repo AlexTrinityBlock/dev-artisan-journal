@@ -4,6 +4,7 @@ description: "依据 RFC 9106 与 OWASP Password Storage Cheat Sheet，全面对
 pubDate: 2026-12-06
 category: "Security"
 tags: ["Argon2", "Argon2id", "OWASP", "Password Hashing", "Cryptography", "Authentication", "RFC 9106"]
+keywords: ["Argon2id", "Argon2d", "Argon2i", "RFC 9106", "OWASP 密码存储规范", "内存困难哈希", "身份认证安全", "应用安全", "DevSecOps", "安全架构师"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 分钟阅读"

@@ -4,6 +4,7 @@ description: "用高鐵轉乘與六度分隔的直覺，一次搞懂向量搜尋
 pubDate: 2026-12-07
 category: "AI Research"
 tags: ["HNSW", "Vector Search", "ANN", "hnswlib", "RAG", "Algorithms"]
+keywords: ["HNSW", "向量檢索", "Vector Search", "近似最近鄰搜尋", "hnswlib", "向量資料庫", "RAG 架構", "嵌入檢索", "AI 工程師", "搜尋基礎設施"]
 featured: false
 author: "Alex Trinity"
 readTime: "10 min read"

@@ -4,6 +4,7 @@ description: "How Google Antigravity automates web verification across the App, 
 pubDate: 2026-11-30
 category: "AI"
 tags: ["Antigravity", "Browser Use", "Chrome DevTools MCP", "MCP", "AI Agents"]
+keywords: ["Google Antigravity", "Browser Use", "Chrome DevTools MCP", "Model Context Protocol", "AI Browser Automation", "Agentic AI", "E2E Verification", "Context Engineering", "AI Engineer", "Developer Tools"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "6 min read"

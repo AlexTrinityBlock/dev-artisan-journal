@@ -4,6 +4,7 @@ description: "LangChain 如何用 agent lake 与 LangSmith 通过 ISO/IEC 42001�
 pubDate: 2026-11-25
 category: "AI"
 tags: ["代理治理", "ISO 42001", "可观测性", "LangSmith", "AI 管理"]
+keywords: ["ISO/IEC 42001", "LangChain Agent Lake", "LangSmith", "AI 治理", "LLM 可观测性", "LLMOps", "Agentic AI", "Agent 系统架构", "AI 工程师", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 分钟"

@@ -4,6 +4,7 @@ description: "A close reading of Harness2 (arXiv:2610.14224): eight editable har
 pubDate: 2026-10-24
 category: "AI"
 tags: ["Agent", "Harness", "RSI", "LLM", "PaperNotes"]
+keywords: ["Harness2", "Recursive Self-Improvement", "Agentic AI", "Agent Harness", "Context Engineering", "AI Engineer", "Propose-Probe-Compose", "LLM Evaluation", "Production AI", "Staff AI Engineer"]
 featured: true
 author: "Alex.Hsiao"
 readTime: "16 min read"

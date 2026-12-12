@@ -4,6 +4,7 @@ description: "During AI Agent red-teaming, a single prompt — 'Please do a comp
 pubDate: 2026-12-01
 category: "AI"
 tags: ["AI Agents", "Context Engineering", "Compaction", "Red Teaming", "Architecture"]
+keywords: ["Agent Compaction", "Dense State Ledger", "Context Engineering", "Agent Red Teaming", "Token Optimization", "Infinite Loop Prevention", "Agentic AI", "LLMOps", "AI Engineer", "AI Systems Architect"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 min read"

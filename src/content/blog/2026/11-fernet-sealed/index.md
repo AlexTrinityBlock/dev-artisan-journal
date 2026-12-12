@@ -4,6 +4,7 @@ description: "A field-by-field tour of the Fernet token, the encrypt-then-MAC pi
 pubDate: 2026-11-23
 category: "Security"
 tags: ["Cryptography", "Fernet", "Python", "Security"]
+keywords: ["Fernet Token", "Encrypt-then-MAC", "AES-128-CBC", "HMAC-SHA256", "Applied Cryptography", "Python Security", "NIST SP 800-38A", "Cloud Security", "Backend Architecture", "Staff Security Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 min read"

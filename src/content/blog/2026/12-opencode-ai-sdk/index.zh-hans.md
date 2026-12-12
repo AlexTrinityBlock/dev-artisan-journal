@@ -4,6 +4,7 @@ description: "用通俗语言与架构图拆解 @opencode-ai/sdk（v1.19.6）与
 pubDate: 2026-12-10
 category: "AI Engineering"
 tags: ["opencode", "typescript", "ai-agents", "sdk", "sse", "cloudflare-workers"]
+keywords: ["OpenCode SDK", "@opencode-ai/sdk", "@opencode/sdk V2", "TypeScript AI 引擎", "SSE 事件流", "Cloudflare Durable Objects", "Git Worktree 隔离", "AI 工程师", "AI Coding Agent", "Agentic AI 架构"]
 featured: false
 author: "Alex Trinity"
 readTime: "8 分钟阅读"

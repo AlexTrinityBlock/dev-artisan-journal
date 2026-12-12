@@ -4,6 +4,7 @@ description: "A complete guide to Google DeepMind's Nano Banana 3 (Dec 8, 2026),
 pubDate: 2026-12-10
 category: "AI Systems"
 tags: ["nano-banana-3", "gemini", "live2d", "webgl2", "image-generation", "open-source"]
+keywords: ["Nano Banana 3", "Google DeepMind", "Multimodal AI", "Native RGBA Layers", "Live2D", "WebGL2", "2.5D Parallax", "Image Generation", "AI Engineer", "Creative AI Engineering"]
 featured: false
 author: "Alex Trinity"
 readTime: "12 min read"

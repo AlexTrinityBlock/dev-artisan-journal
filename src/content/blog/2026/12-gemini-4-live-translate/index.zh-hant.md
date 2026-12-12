@@ -4,6 +4,7 @@ description: "全面解析 Google 於 2026 年 12 月 2 日發布的 Gemini 4 Li
 pubDate: 2026-12-02
 category: "AI"
 tags: ["Gemini", "Google DeepMind", "即時語音", "即時翻譯", "多模態 AI", "語音代理"]
+keywords: ["Gemini 4 Live", "Gemini 4 Live Translate", "Google DeepMind", "即時語音 AI", "多模態 AI", "即時語音翻譯", "Proactive Video", "語音代理", "AI 工程師", "多模態工程"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 分鐘閱讀"

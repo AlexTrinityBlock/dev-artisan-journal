@@ -4,6 +4,7 @@ description: "A deep dive into backnotprop/pstack (Lauren Tan's cursor/plugins/p
 pubDate: 2026-12-11
 category: "Agent Engineering"
 tags: ["pstack", "agent-skills", "claude-code", "codex", "antigravity", "multi-agent"]
+keywords: ["pstack Agent Skills", "backnotprop/pstack", "Agent Skills Standard", "Claude Code Plugins", "OpenAI Codex CLI", "Antigravity Subagents", "Multi-Agent Playbooks", "AI Coding Workflows", "AI Engineer", "Agentic AI"]
 featured: false
 author: "Alex Trinity"
 readTime: "8 min read"

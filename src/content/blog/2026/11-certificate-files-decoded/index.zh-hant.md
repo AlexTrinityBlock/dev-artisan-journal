@@ -4,6 +4,7 @@ description: "TLS 憑證檔案裡到底裝了什麼、可篩選的格式矩陣�
 pubDate: 2026-11-22
 category: "Web"
 tags: ["TLS", "OpenSSL", "憑證", "Linux", "資訊安全"]
+keywords: ["TLS 憑證", "PEM DER PFX P7B", "OpenSSL", "PKI 公鑰基礎設施", "X.509 憑證鏈", "雲端資安", "Linux 網路", "密碼學", "資深後端架構", "資安工程師"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "15 分鐘"

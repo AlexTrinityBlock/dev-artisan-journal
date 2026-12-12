@@ -4,6 +4,7 @@ description: "為什麼一個開著的 Vite 分頁會請求一個早已不存在
 pubDate: 2026-11-23
 category: "Web"
 tags: ["Vite", "React", "前端", "快取", "可靠性"]
+keywords: ["Vite", "React", "過期 Chunk 復原", "動態載入錯誤", "Error Boundary", "前端可靠性", "網頁快取", "前端工程師", "資深前端架構", "Production Web"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 分鐘"

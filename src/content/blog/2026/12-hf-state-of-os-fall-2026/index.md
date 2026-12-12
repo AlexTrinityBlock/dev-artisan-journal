@@ -4,6 +4,7 @@ description: "A comprehensive breakdown of Hugging Face's Fall 2026 ecosystem re
 pubDate: 2026-12-02
 category: "AI"
 tags: ["Hugging Face", "Open Source AI", "Ecosystem Report", "Robotics", "AI Evaluations", "Sovereign AI"]
+keywords: ["Hugging Face", "State of Open Source 2026", "Open Source AI", "Sovereign AI", "Coding Agents", "Robotics Datasets", "AI Evaluations", "LLMOps", "AI Engineer", "Machine Learning Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "18 min read"

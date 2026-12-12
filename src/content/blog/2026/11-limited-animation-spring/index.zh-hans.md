@@ -5,6 +5,7 @@ pubDate: 2026-11-28
 updatedDate: 2026-11-29
 category: "Web"
 tags: ["精灵图", "动画", "CSS", "Pointer Events", "requestAnimationFrame", "无障碍", "Web"]
+keywords: ["精灵图动画", "Pointer Events", "requestAnimationFrame", "CSS position fixed", "网页交互角色", "无障碍设计", "前端工程师", "资深前端架构", "Web 性能与交互", "UI 工程"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "18 分钟"

@@ -4,6 +4,7 @@ description: "A deep dive into the three official Agent Skills in google-gemini/
 pubDate: 2026-12-10
 category: "Agent Engineering"
 tags: ["agent-skills", "gemini", "deep-research", "frontend-design", "nano-banana-3", "playwright"]
+keywords: ["google-gemini/demolab", "Agent Skills", "SKILL.md", "Gemini Frontend Design", "Nano Banana 3", "Deep Research Agent", "Playwright QA", "Agentic AI", "AI Engineer", "Frontend AI"]
 featured: false
 author: "Alex Trinity"
 readTime: "11 min read"

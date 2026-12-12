@@ -4,6 +4,7 @@ description: "解析为何以行号（start_line / end_line）为基础的读档
 pubDate: 2026-12-05
 category: "AI"
 tags: ["AI Agents", "文件索引", "上下文窗口", "工具设计", "LLM 工程"]
+keywords: ["Chunk 分块文件索引", "滑动窗口", "Context Window 优化", "Agent 工具设计", "Context Engineering", "Token 优化", "Coding Agents", "Agentic AI", "AI 工程师", "Agent 系统架构"]
 featured: false
 author: "Alex.Hsiao"
 cardImage: "./cover.webp"

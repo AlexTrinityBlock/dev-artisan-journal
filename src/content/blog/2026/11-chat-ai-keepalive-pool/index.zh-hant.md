@@ -4,6 +4,7 @@ description: "HTTP/1.1 Keep-Alive 本來就是預設功能，為什麼你的聊�
 pubDate: 2026-11-30
 category: "AI"
 tags: ["HTTP", "Python", "HTTPX", "OpenAI", "Latency", "Performance"]
+keywords: ["HTTP/1.1 Keep-Alive", "HTTPX 連線池", "AsyncOpenAI", "LLM 延遲優化", "TLS 握手開銷", "分散式系統", "Python Asyncio", "Production AI", "資深後端架構", "AI 工程師"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "6 分鐘閱讀"

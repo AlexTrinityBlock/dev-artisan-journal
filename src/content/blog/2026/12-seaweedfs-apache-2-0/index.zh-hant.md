@@ -4,6 +4,7 @@ description: "深入剖析 SeaweedFS 4.56（Apache-2.0）：師法 Facebook Hays
 pubDate: 2026-12-03
 category: "Engineering"
 tags: ["SeaweedFS", "S3", "Object Storage", "Apache-2.0", "Haystack", "Go", "Distributed Systems"]
+keywords: ["SeaweedFS", "Apache-2.0 物件儲存", "Haystack O(1) 架構", "S3 相容儲存", "海量小檔案儲存", "分散式檔案系統", "2026 MinIO 替代方案", "分散式儲存架構", "基礎設施工程師", "高併發系統設計"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 分鐘閱讀"

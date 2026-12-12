@@ -4,6 +4,7 @@ description: "一篇連非 ML 背景都能秒懂的 NeuML Atto 深度實戰指�
 pubDate: 2026-11-30
 category: "AI"
 tags: ["NeuML", "Atto", "Embeddings", "RAG", "ColBERT", "txtai", "Information Retrieval"]
+keywords: ["NeuML Atto", "輕量級嵌入模型", "ColBERT", "txtai", "BEIR 基準測試", "語意搜尋", "RAG", "資訊檢索", "AI 工程師", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 分鐘閱讀"

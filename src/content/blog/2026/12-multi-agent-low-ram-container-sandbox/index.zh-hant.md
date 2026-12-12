@@ -4,6 +4,7 @@ description: "當伺服器只有 512 MB RAM、只能跑一個 Linux 容器，卻
 pubDate: 2026-12-07
 category: "Systems"
 tags: ["AI Agents", "Linux", "Sandboxing", "Landlock", "Containers", "Security"]
+keywords: ["Container Sandbox", "Linux 安全", "Landlock LSM", "多 Agent 隔離", "cgroups v2", "seccomp-BPF", "PR_SET_NO_NEW_PRIVS", "Agentic AI", "平台工程師", "AI 基礎設施"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 min read"

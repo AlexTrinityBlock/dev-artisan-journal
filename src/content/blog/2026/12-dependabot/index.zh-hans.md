@@ -4,6 +4,7 @@ description: "深入解析 GitHub Dependabot 的三大核心支柱、dependabot-
 pubDate: 2026-12-06
 category: "Security"
 tags: ["Dependabot", "GitHub", "Supply Chain Security", "Dependency Management", "DevSecOps", "GitHub Actions", "EPSS"]
+keywords: ["GitHub Dependabot", "dependabot-core", "dependabot.yml v2", "EPSS 自动分诊", "依赖冷却期", "软件供应链安全", "DevSecOps", "GitHub Actions", "应用安全", "安全架构师"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"

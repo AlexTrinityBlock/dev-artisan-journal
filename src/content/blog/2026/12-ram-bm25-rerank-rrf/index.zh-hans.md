@@ -4,6 +4,7 @@ description: "以 200 题真实查询的 nDCG@10 与 95% 置信区间实测，�
 pubDate: 2026-12-06
 category: "AI"
 tags: ["BM25", "RRF", "Reranking", "Hybrid Search", "Information Retrieval", "Embeddings", "RAG"]
+keywords: ["混合检索架构", "BM25 重排", "RRF 倒数排名融合", "两阶段向量召回", "nDCG@10 基准测试", "内存内 BM25", "RAG 检索流水线", "信息检索系统", "AI 工程师", "搜索排序算法"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 min read"

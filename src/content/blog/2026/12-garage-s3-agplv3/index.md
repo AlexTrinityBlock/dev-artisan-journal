@@ -4,6 +4,7 @@ description: "An engineering deep dive into Deuxfleurs Garage (v2.6.0 / v3.0.0-b
 pubDate: 2026-12-03
 category: "Engineering"
 tags: ["Garage", "S3", "Object Storage", "AGPLv3", "CRDT", "Rust", "Distributed Systems"]
+keywords: ["Garage S3", "Deuxfleurs Garage", "S3 Object Storage", "CRDT", "Dynamo Hash Ring", "Geo-Distributed Storage", "AGPLv3", "Rust Distributed Systems", "Infrastructure Engineer", "Cloud Storage Architecture"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 min read"

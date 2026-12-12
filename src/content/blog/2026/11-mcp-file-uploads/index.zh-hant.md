@@ -4,6 +4,7 @@ description: "超好懂又完整的 MCP 官方檔案傳輸擴充（io.modelconte
 pubDate: 2026-11-30
 category: "AI"
 tags: ["MCP", "AI Agents", "Protocol", "Security", "HTTP", "JSON-RPC"]
+keywords: ["Model Context Protocol (MCP)", "io.modelcontextprotocol/files", "x-mcp-file", "MRTR", "MCP 檔案傳輸", "HTTPS 直連傳輸", "Agent 系統架構", "資安工程", "AI 工程師", "系統設計"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "13 分鐘閱讀"

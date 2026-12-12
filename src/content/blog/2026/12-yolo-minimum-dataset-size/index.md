@@ -4,6 +4,7 @@ description: "You do not always need 1,500 images per class to fine-tune YOLO. D
 pubDate: 2026-12-02
 category: "AI"
 tags: ["YOLO", "Computer Vision", "Fine-Tuning", "Object Detection", "RT-DETR", "Dataset Engineering"]
+keywords: ["YOLO Fine-Tuning", "Minimum Dataset Size", "60-130 In-Domain Images", "Ultralytics YOLO", "Computer Vision", "Object Detection", "RT-DETR", "Dataset Engineering", "MLOps", "AI Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "9 min read"

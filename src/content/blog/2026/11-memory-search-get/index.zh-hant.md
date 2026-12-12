@@ -4,6 +4,7 @@ description: "代理記憶不是一個模組，而是兩個。Search 把語料�
 pubDate: 2026-11-23
 category: "AI"
 tags: ["代理", "記憶", "RAG", "檢索", "架構"]
+keywords: ["Agent 記憶架構", "Search Then Get", "RAG", "MemGPT", "資訊檢索", "Context Engineering", "Agent 系統架構", "系統設計", "AI 工程師", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "13 分鐘"

@@ -4,6 +4,7 @@ description: "完整解析 Google Antigravity 在 App、CLI、IDE 與 VS Code �
 pubDate: 2026-11-30
 category: "AI"
 tags: ["Antigravity", "Browser Use", "Chrome DevTools MCP", "MCP", "AI Agents"]
+keywords: ["Google Antigravity", "Browser Use", "Chrome DevTools MCP", "Model Context Protocol", "AI 瀏覽器自動化", "Agentic AI", "Agent 系統架構", "端到端驗證", "AI 工程師", "開發者工具"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "6 分鐘閱讀"

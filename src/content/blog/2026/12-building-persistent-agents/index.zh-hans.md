@@ -4,6 +4,7 @@ description: "完整解析持久型 AI Agent 的工程设计：从目标导向�
 pubDate: 2026-12-09
 category: "Engineering"
 tags: ["AI Agents", "Persistent Agents", "Agent Architecture", "Durable Execution", "Memory", "Observability", "Governance", "LangChain"]
+keywords: ["持久化 AI Agent", "Durable Execution", "Agent 记忆架构", "LangChain", "Agent 可观测性", "Agent 治理", "Agentic AI", "多 Agent 系统", "Agent 系统架构", "AI 工程师"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "16 分钟阅读"

@@ -4,6 +4,7 @@ description: "深度解析 arXiv:2608.02618：如何将 Top-p 过滤与极端温
 pubDate: 2026-12-03
 category: "AI Research"
 tags: ["LLM", "Generative Diversity", "Sampling", "Paper Review", "AI Systems"]
+keywords: ["arXiv:2608.02618", "Meta-Persona Anchoring", "Sequential Temperature Scaling", "Top-p 采样", "生成多样性", "LLM 推理", "AI 研究", "机器学习工程师", "LLMOps", "AI 系统架构"]
 featured: false
 author: "Alex Trinity"
 readTime: "10 分钟阅读"

@@ -4,6 +4,7 @@ description: "全面解析 MCP Elicitation 协议机制：如何在工具执行�
 pubDate: 2026-12-04
 category: "AI Engineering"
 tags: ["MCP", "Elicitation", "JSON-RPC", "MRTR", "AI Agents", "Security"]
+keywords: ["MCP Elicitation", "Model Context Protocol", "JSON-RPC", "MRTR", "Human-in-the-Loop", "Agentic AI", "AI 智能体安全", "AI 工程师", "协议工程", "LLM 工具链"]
 featured: false
 author: "Alex Trinity"
 readTime: "12 分钟阅读"

@@ -4,6 +4,7 @@ description: "逐一拆解 artificialanalysis.ai 首頁的所有評測模組—�
 pubDate: 2026-12-05
 category: "AI Evaluation"
 tags: ["Artificial Analysis", "LLM Evaluation", "Benchmarks", "Coding Agents", "Safety Index"]
+keywords: ["Artificial Analysis", "LLM 基準測試", "Intelligence Index v5.0.2", "Coding Agents 評測", "AI 安全指數", "模型成本前沿", "LLMOps", "LLM 評測", "AI 工程師", "AI 研究工程師"]
 cardImage: ./cover.webp
 readTime: "12 分鐘閱讀"
 ---

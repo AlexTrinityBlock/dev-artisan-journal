@@ -4,6 +4,7 @@ description: "A technical guide to Argon2's three variants (Argon2d, Argon2i, Ar
 pubDate: 2026-12-06
 category: "Security"
 tags: ["Argon2", "Argon2id", "OWASP", "Password Hashing", "Cryptography", "Authentication", "RFC 9106"]
+keywords: ["Argon2id", "Argon2d", "Argon2i", "RFC 9106", "OWASP Password Storage", "Memory-Hard KDF", "Authentication Security", "Application Security", "DevSecOps", "Security Architect"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"

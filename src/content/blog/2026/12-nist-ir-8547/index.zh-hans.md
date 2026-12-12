@@ -5,6 +5,7 @@ pubDate: 2026-12-05
 category: 'Security'
 cardImage: ./cover.webp
 tags: ['信息安全', '密码学', 'PQC', 'NIST', '技术标准']
+keywords: ["NIST IR 8547", "后量子密码学", "PQC 迁移", "FIPS 203 ML-KEM", "FIPS 204 ML-DSA", "RSA ECC 2030 弃用", "信息安全架构师", "密码学工程", "企业合规标准", "AI 安全防护"]
 readTime: '10 分钟阅读'
 ---
 

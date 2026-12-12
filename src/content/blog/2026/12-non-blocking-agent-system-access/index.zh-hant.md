@@ -4,6 +4,7 @@ description: "針對 AI Agent 執行長時終端機指令、下載或呼叫 SubA
 pubDate: 2026-12-07
 category: "AI"
 tags: ["AI Agents", "MCP", "Architecture", "Async", "Tool Use", "Systems"]
+keywords: ["非阻塞 AI Agent", "MCP 協定", "非同步工具執行", "job_id 任務派發", "Agentic AI 架構", "分頁視口與 Grep 檢索", "AI 工程師", "系統架構設計", "多 Agent 協作", "分散式系統"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 min read"

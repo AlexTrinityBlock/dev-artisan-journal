@@ -4,6 +4,7 @@ description: "AI Agent 工具呼叫失敗率偏高從來不是隨機雜訊，而
 pubDate: 2026-12-05
 category: "AI"
 tags: ["AI Agents", "工具呼叫", "可觀測性", "遙測統計", "Agent Harness", "上下文工程"]
+keywords: ["工具呼叫遙測", "LLM 可觀測性", "Agent Harness", "工具面裁剪", "工具呼叫失敗率", "Context Engineering", "Agent 系統架構", "LLMOps", "AI 工程師", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "7 分鐘閱讀"

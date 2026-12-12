@@ -4,6 +4,7 @@ description: "An engineering deep dive into MinishLab's blink-multilingual-64M: 
 pubDate: 2026-12-06
 category: "AI"
 tags: ["Embeddings", "Blink", "Model2Vec", "Multilingual", "Static Embeddings", "Information Retrieval", "Rust"]
+keywords: ["blink-multilingual-64M", "Model2Vec", "model2vec-rs", "Tokenlearn", "MMTEB Benchmark", "HAKARI", "Static Embeddings", "Multilingual RAG", "Rust AI", "Machine Learning Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"

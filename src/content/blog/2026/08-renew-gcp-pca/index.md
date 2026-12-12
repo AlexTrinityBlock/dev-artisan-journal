@@ -4,6 +4,7 @@ description: "My Google Cloud certification just expired, so I started the PCA r
 pubDate: 2026-08-30
 category: "Certification"
 tags: ["GCP", "Certification", "ProfessionalCloudArchitect", "AI", "Cloud"]
+keywords: ["GCP Professional Cloud Architect", "Google Cloud Certification", "Vertex AI", "Cloud Architecture", "Enterprise AI Infrastructure", "Distributed Systems", "Cloud Security", "MLOps", "Staff Cloud Architect", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "2 min read"

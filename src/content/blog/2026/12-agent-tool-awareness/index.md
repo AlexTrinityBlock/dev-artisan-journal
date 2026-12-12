@@ -4,6 +4,7 @@ description: "Even after disabling internet access, an AI Agent often keeps assu
 pubDate: 2026-12-02
 category: "AI"
 tags: ["AI Agents", "Tool Use", "Context Engineering", "Prompt Design", "Architecture"]
+keywords: ["AI Agents", "Tool Manifest", "Runtime Environment Awareness", "Context Engineering", "Prompt Engineering", "Context Budget", "Agentic AI", "LLMOps", "AI Engineer", "System Design"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 min read"

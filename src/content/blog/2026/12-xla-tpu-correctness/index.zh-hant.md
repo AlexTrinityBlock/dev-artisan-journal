@@ -4,6 +4,7 @@ description: "深度解析 Google 論文《XLA from the Trenches》（arXiv:2611
 pubDate: 2026-12-10
 category: "AI Systems"
 tags: ["ai-systems", "xla", "tpu", "compilers", "fuzzing", "ai-agents"]
+keywords: ["XLA 編譯器正確性", "TPU / XLA", "XLA from the Trenches", "自主 AI Agent 蜂群", "靜默數值編譯錯誤", "編譯器模糊測試", "對抗式預審機制", "AI 系統工程師", "MLOps", "AI 工程師"]
 featured: false
 author: "Alex Trinity"
 readTime: "10 min read"

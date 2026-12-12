@@ -5,6 +5,7 @@ pubDate: 2026-12-05
 category: 'Security'
 cardImage: ./cover.webp
 tags: ['Security', 'Cryptography', 'PQC', 'NIST', 'Standards']
+keywords: ["NIST IR 8547", "Post-Quantum Cryptography", "PQC Migration", "FIPS 203 ML-KEM", "FIPS 204 ML-DSA", "FIPS 205 SLH-DSA", "RSA ECC Deprecation 2030", "Cryptography Engineering", "Security Architect", "Compliance & Standards"]
 readTime: '10 min read'
 ---
 

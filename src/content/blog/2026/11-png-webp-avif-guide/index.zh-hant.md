@@ -4,6 +4,7 @@ description: "不用背複雜的編解碼術語：透過透明角色圖、NASA �
 pubDate: 2026-11-29
 category: "Web"
 tags: ["PNG", "WebP", "AVIF", "圖片最佳化", "前端效能", "Web"]
+keywords: ["PNG vs WebP vs AVIF", "AVIF 圖片壓縮", "圖片最佳化", "Core Web Vitals", "前端效能", "前端工程師", "資深前端架構", "網頁效能調校", "Web 標準", "UI 效能"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 分鐘"

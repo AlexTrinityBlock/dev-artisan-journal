@@ -4,6 +4,7 @@ description: "代码检查器只看文件内部。alint 检查文件之外的形
 pubDate: 2026-11-25
 category: "DevOps"
 tags: ["alint", "静态检查", "GitHub Actions", "CI", "DevOps"]
+keywords: ["alint", "Repository Linter", "GitHub Actions 安全", "CI/CD 流水线", "LSP 服务器", "DevOps 自动化", "平台工程", "供应链安全", "资深后端架构", "Platform Engineering"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 分钟"

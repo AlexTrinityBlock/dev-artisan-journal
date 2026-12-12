@@ -5,6 +5,7 @@ pubDate: 2026-11-28
 updatedDate: 2026-11-29
 category: "Web"
 tags: ["精靈圖", "動畫", "CSS", "Pointer Events", "requestAnimationFrame", "無障礙", "Web"]
+keywords: ["精靈圖動畫", "Pointer Events", "requestAnimationFrame", "CSS position fixed", "網頁互動角色", "無障礙設計", "前端工程師", "資深前端架構", "Web 效能與互動", "UI 工程"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "18 分鐘"

@@ -4,6 +4,7 @@ description: "Why mutating tools[] mid-conversation destroys KV Cache on vLLM, S
 pubDate: 2026-12-11
 category: "Agent Engineering"
 tags: ["mcp", "kv-cache", "tool-search", "agent-engineering", "vllm", "prompt-caching"]
+keywords: ["Dynamic Tool Loading", "KV Cache", "Prefix Cache Hit", "vLLM", "SGLang", "Model Context Protocol (MCP)", "Prompt Caching", "Token Optimization", "AI Engineer", "LLMOps"]
 featured: false
 author: "Alex Trinity"
 readTime: "10 min read"

@@ -4,6 +4,7 @@ description: "A practical, zero-to-power-user guide to Google Antigravity CLI (a
 pubDate: 2026-11-29
 category: "AI"
 tags: ["Antigravity", "CLI", "AI Agent", "SubAgent", "Developer Tools", "Automation"]
+keywords: ["Antigravity CLI", "agy CLI", "Agentic AI", "SubAgent Architecture", "Model Context Protocol", "AGENTS.md", "Context Engineering", "AI Coding Agent", "AI Engineer", "Developer Productivity"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 min read"

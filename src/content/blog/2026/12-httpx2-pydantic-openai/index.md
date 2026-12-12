@@ -4,6 +4,7 @@ description: "A technical deep dive into httpx2—Pydantic's actively maintained
 pubDate: 2026-12-06
 category: "Backend"
 tags: ["httpx2", "httpx", "Pydantic", "OpenAI SDK", "Python", "HTTP Client", "TLS"]
+keywords: ["httpx2", "httpcore2", "Pydantic", "OpenAI Python SDK v3", "Python HTTP Client", "SSE Streaming", "OS Truststore", "TLS", "Backend Engineer", "AI SDK Engineering"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "9 min read"

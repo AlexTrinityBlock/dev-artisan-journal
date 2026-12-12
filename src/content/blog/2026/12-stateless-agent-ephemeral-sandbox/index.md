@@ -4,6 +4,7 @@ description: "Why persistent per-user agent containers fail under real workloads
 pubDate: 2026-12-07
 category: "Systems"
 tags: ["AI Agents", "Sandboxing", "Containers", "Object Storage", "OverlayFS", "Architecture"]
+keywords: ["Ephemeral Agent Sandbox", "Stateless AI Agents", "OverlayFS Millisecond Reset", "Pre-signed Object Storage I/O", "Container Sandboxing", "Multi-Tenant Agent Isolation", "Code Execution Sandbox", "AI Engineer", "Agentic AI", "Cloud Infrastructure"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 min read"

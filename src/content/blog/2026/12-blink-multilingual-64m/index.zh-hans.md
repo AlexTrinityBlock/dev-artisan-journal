@@ -4,6 +4,7 @@ description: "深入解析 MinishLab 开源的 blink-multilingual-64M：覆盖 5
 pubDate: 2026-12-06
 category: "AI"
 tags: ["Embeddings", "Blink", "Model2Vec", "Multilingual", "Static Embeddings", "Information Retrieval", "Rust"]
+keywords: ["blink-multilingual-64M", "Model2Vec", "model2vec-rs", "Tokenlearn", "MMTEB 基准测试", "HAKARI", "静态词向量", "多语言 RAG", "Rust AI", "AI 工程师"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"

@@ -4,6 +4,7 @@ description: "llms.txt 是做什麼用的、檔案長什麼樣子，以及它不
 pubDate: 2026-11-26
 category: "Web"
 tags: ["llms.txt", "AI 代理", "Markdown", "上下文", "Web 標準"]
+keywords: ["llms.txt", "llmstxt.org", "AI 代理", "Markdown", "上下文工程", "Web 標準", "AI 友善文件", "Agentic AI", "AI 工程師", "技術文件架構"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "4 分鐘"

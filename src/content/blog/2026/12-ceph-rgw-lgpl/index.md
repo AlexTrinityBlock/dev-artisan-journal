@@ -4,6 +4,7 @@ description: "An engineering deep dive into Ceph RGW (LGPL-2.1/3): RADOS and CRU
 pubDate: 2026-12-03
 category: "Engineering"
 tags: ["Ceph", "Ceph RGW", "RADOSGW", "S3", "Object Storage", "LGPL", "Distributed Systems"]
+keywords: ["Ceph RGW", "RADOSGW", "CRUSH Algorithm", "BlueStore OSD", "S3 Object Lock", "LGPL Object Storage", "Distributed Storage", "Cloud Native Infrastructure", "Staff Infrastructure Engineer", "Site Reliability Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 min read"

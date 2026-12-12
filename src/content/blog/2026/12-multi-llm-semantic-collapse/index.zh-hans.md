@@ -4,6 +4,7 @@ description: "深入解析 arXiv:2605.17193：无需微调或更新权重，纯�
 pubDate: 2026-12-03
 category: "AI"
 tags: ["Multi-Agent", "LLM", "Semantic Collapse", "Paper Review", "AI Systems"]
+keywords: ["Multi-LLM Systems", "语义坍缩", "多 Agent 系统", "词汇语义解离", "AI 研究", "Agentic AI", "LLM 评测", "AI 工程师", "AI 安全", "多智能体系统"]
 featured: false
 author: "Alex Trinity"
 readTime: "11 分钟阅读"

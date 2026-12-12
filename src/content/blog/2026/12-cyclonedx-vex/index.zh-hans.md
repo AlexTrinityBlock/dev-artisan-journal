@@ -4,6 +4,7 @@ description: "深入解析 OWASP CycloneDX VEX（Vulnerability Exploitability eX
 pubDate: 2026-12-06
 category: "Security"
 tags: ["CycloneDX", "VEX", "SBOM", "Supply Chain Security", "Vulnerability Management", "OWASP", "DevSecOps"]
+keywords: ["CycloneDX VEX", "OWASP CycloneDX 1.7", "SBOM", "BOM-Link urn:cdx", "OpenVEX", "CSAF", "软件供应链安全", "DevSecOps", "漏洞管理", "安全架构师"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"

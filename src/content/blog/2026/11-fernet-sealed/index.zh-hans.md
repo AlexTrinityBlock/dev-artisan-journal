@@ -4,6 +4,7 @@ description: "从字节层级拆解 Fernet 令牌、先加密后 MAC 的流程�
 pubDate: 2026-11-23
 category: "Security"
 tags: ["密码学", "Fernet", "Python", "信息安全"]
+keywords: ["Fernet Token", "Encrypt-then-MAC", "AES-128-CBC", "HMAC-SHA256", "应用密码学", "Python 安全", "NIST SP 800-38A", "云安全", "资深后端架构", "安全工程师"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 分钟"

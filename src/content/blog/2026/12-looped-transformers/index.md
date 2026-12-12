@@ -4,6 +4,7 @@ description: "A deep dive into David Louapre's Hugging Face Space on looped tran
 pubDate: 2026-12-03
 category: "AI Research"
 tags: ["LLM", "Looped Transformers", "Test-Time Compute", "Reasoning", "Architecture", "Mechanistic Interpretability"]
+keywords: ["Looped Transformers", "Test-Time Compute", "Weight Sharing", "Inkling 2 Mini", "GLM-5.4", "Pointer Jumping", "Transformer Architecture", "AI Research", "LLM Reasoning", "ML Engineer"]
 featured: false
 author: "Alex Trinity"
 readTime: "14 min read"

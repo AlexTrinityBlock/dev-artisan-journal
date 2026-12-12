@@ -4,6 +4,7 @@ description: "深度剖析 David Louapre 實證研究與 Inkling 2 Mini、GLM-5.
 pubDate: 2026-12-03
 category: "AI Research"
 tags: ["Looped Transformers", "LLM", "Test-Time Compute", "Architecture", "Deep Dive"]
+keywords: ["Looped Transformers", "循環 Transformer", "Test-Time Compute", "權重共享", "Inkling 2 Mini", "GLM-5.4", "LLM 推理架構", "AI 研究", "機器學習工程師", "AI 工程師"]
 featured: false
 author: "Alex Trinity"
 readTime: "12 分鐘閱讀"

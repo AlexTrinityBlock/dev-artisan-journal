@@ -4,6 +4,7 @@ description: "An engineering deep dive into Tiger Data's open-source pg_textsear
 pubDate: 2026-12-06
 category: "Data"
 tags: ["PostgreSQL", "BM25", "Full-Text Search", "Tiger Data", "Hybrid Search", "Database", "Information Retrieval"]
+keywords: ["Tiger Data pg_textsearch", "PostgreSQL BM25", "Native Full-Text Search", "Block-Max WAND", "pgvector Hybrid Search RRF", "LSM MemTable PostgreSQL", "ParadeDB Benchmark", "Database Engineering", "AI Engineer", "RAG Retrieval"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 min read"

@@ -4,6 +4,7 @@ description: "An unhurried, zero-to-mastery guide for developers who know basic 
 pubDate: 2026-11-30
 category: "Security"
 tags: ["OAuth 2.0", "OAuth 2.1", "PKCE", "Security", "HTTP", "Cryptography"]
+keywords: ["OAuth 2.0", "OAuth 2.1", "PKCE", "DPoP", "Refresh Token Rotation", "Web Crypto API", "API Security", "Authentication", "Security Engineer", "Senior Backend Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "24 min read"

@@ -4,6 +4,7 @@ description: "用通俗语言拆解 Cursor 2026 年 9 月工程博客《Improved
 pubDate: 2026-12-10
 category: "AI Engineering"
 tags: ["ai-agents", "cursor", "token-efficiency", "prompt-caching", "llm-harness"]
+keywords: ["Cursor Token 效率优化", "Prompt Caching", "GPT-5.6 缓存断点", "Agent Harness", "Token 优化", "Context Engineering", "KV Cache", "LLMOps", "AI 工程师", "Coding Agents"]
 featured: false
 author: "Alex Trinity"
 readTime: "7 分钟阅读"

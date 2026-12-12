@@ -4,6 +4,7 @@ description: "好懂又詳細的 Model Context Protocol (MCP) 2026-07-28 正式�
 pubDate: 2026-11-30
 category: "AI"
 tags: ["MCP", "Model Context Protocol", "AI Agents", "JSON-RPC", "HTTP", "OAuth", "Protocol Design"]
+keywords: ["MCP 2026-07-28", "Model Context Protocol (MCP)", "無狀態 MCP", "MRTR", "SEP-2567", "SEP-2322", "JSON-RPC", "OAuth 2.1", "Agent 系統架構", "AI 工程師"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 分鐘閱讀"

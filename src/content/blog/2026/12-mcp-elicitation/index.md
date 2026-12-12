@@ -4,6 +4,7 @@ description: "A deep dive into Model Context Protocol (MCP) Elicitation: Form Mo
 pubDate: 2026-12-04
 category: "AI Engineering"
 tags: ["MCP", "Elicitation", "JSON-RPC", "MRTR", "AI Agents", "Security"]
+keywords: ["MCP Elicitation", "Model Context Protocol", "JSON-RPC", "MRTR", "Human-in-the-Loop", "OAuth Out-of-Band", "Agentic AI", "AI Security", "AI Engineer", "Protocol Engineering"]
 featured: false
 author: "Alex Trinity"
 readTime: "12 min read"

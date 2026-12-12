@@ -4,6 +4,7 @@ description: "Spring AI 2.1 turns selected Spring beans into MCP tools. Here is 
 pubDate: 2026-11-25
 category: "AI"
 tags: ["Spring AI", "MCP", "Java", "Spring Boot", "AI Agents"]
+keywords: ["Spring AI 2.1", "Model Context Protocol (MCP)", "Java MCP Server", "Spring Boot", "SSE Transport", "stdio Transport", "Agentic AI", "AI Engineer", "Senior Java Engineer", "Backend Architecture"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 min read"

@@ -4,6 +4,7 @@ description: "An architectural deep-dive into Edward Tufte's Data-Ink Ratio, eli
 pubDate: 2026-08-24
 category: "DataViz"
 tags: ["DataViz", "EdwardTufte", "DesignTokens", "Architecture", "Frontend"]
+keywords: ["Data-Ink Ratio", "Edward Tufte", "Data Visualization", "Chartjunk", "Design Systems", "Design Tokens", "Frontend Architecture", "Observability Dashboards", "Quantitative Graphics", "Staff Frontend Engineer"]
 featured: true
 author: "Alex.Hsiao"
 readTime: "5 min read"

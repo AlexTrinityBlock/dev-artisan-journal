@@ -4,6 +4,7 @@ description: "独立实战选型指南：横向对比 landrun（Go CLI）、PyPI
 pubDate: 2026-12-07
 category: "Systems"
 tags: ["Landlock", "Linux", "Sandboxing", "Python", "Rust", "Containers"]
+keywords: ["Landlock LSM", "Linux 安全", "Container Sandbox", "landrun", "nsjail", "minijail", "Python 沙箱", "AppArmor", "安全工程师", "平台工程师"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 min read"

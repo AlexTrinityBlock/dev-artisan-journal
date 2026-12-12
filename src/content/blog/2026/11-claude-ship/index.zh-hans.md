@@ -4,6 +4,7 @@ description: "Claude Ship 把拉取请求拆成三种权力：Code Review 找问
 pubDate: 2026-11-25
 category: "AI"
 tags: ["Claude Ship", "代码审查", "AI 代理", "CI", "治理"]
+keywords: ["Claude Ship", "Agentic Coding", "自动化代码审查", "PR Steward", "CI/CD 治理", "Agentic AI", "Agent 系统架构", "平台工程", "AI 工程师", "资深软件工程师"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 分钟"

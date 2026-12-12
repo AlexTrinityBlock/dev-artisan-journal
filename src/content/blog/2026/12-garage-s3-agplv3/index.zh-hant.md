@@ -4,6 +4,7 @@ description: "深入剖析 Deuxfleurs Garage（v2.6.0 / v3.0.0-beta1，AGPLv3）
 pubDate: 2026-12-03
 category: "Engineering"
 tags: ["Garage", "S3", "Object Storage", "AGPLv3", "CRDT", "Rust", "Distributed Systems"]
+keywords: ["Garage S3", "Deuxfleurs Garage", "S3 物件儲存", "CRDT", "Dynamo 一致性雜湊", "跨區分散式儲存", "AGPLv3", "Rust 分散式系統", "基礎設施工程師", "雲端儲存架構"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 分鐘閱讀"

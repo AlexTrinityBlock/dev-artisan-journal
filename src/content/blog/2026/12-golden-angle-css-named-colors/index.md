@@ -5,6 +5,7 @@ pubDate: 2026-12-09
 updatedDate: 2026-12-09
 category: "Web"
 tags: ["CSS", "Color", "W3C", "Data Visualization", "Algorithms", "Animation", "Web"]
+keywords: ["CSS Color 4", "W3C Named Colors", "Golden Angle 137.508", "OKLCH Color Space", "Data Visualization", "Color Generation Algorithm", "Frontend Engineering", "UI Engineering", "Design Systems", "Web Accessibility"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"

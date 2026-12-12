@@ -4,6 +4,7 @@ description: "細讀 DeepSeek Harness 的 Super-agent 設計與 dsh-superagent-p
 pubDate: 2026-11-26
 category: "AI"
 tags: ["AI Agents", "DeepSeek", "Harness", "Architecture", "RepoNotes"]
+keywords: ["DeepSeek Harness", "dsh-superagent-prototype", "Super-agent 架構", "ReAct 迴圈", "事件驅動 Agent", "Agent 系統架構", "分散式系統", "系統設計", "AI 工程師", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 分鐘"

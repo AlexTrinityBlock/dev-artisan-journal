@@ -4,6 +4,7 @@ description: "Inside Amazon Ergo (Amazon-FMR/Ergo), a 1.1T-total / 55B-active Mi
 pubDate: 2026-12-06
 category: "AI Research"
 tags: ["LLM", "Amazon Ergo", "MoE", "Speculative Decoding", "Coding Agents", "Trainium3", "SGLang", "vLLM"]
+keywords: ["Amazon Ergo", "Mixture of Experts (MoE)", "Speculative Decoding", "Trainium3", "SGLang", "vLLM", "Coding Agents", "1M Context", "LLM Inference", "AI Engineer"]
 featured: false
 author: "Alex Trinity"
 readTime: "10 min read"

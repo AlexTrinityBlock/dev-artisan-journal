@@ -4,6 +4,7 @@ description: "給工程師最平易近人卻又直達底層的 PostgreSQL + Apac
 pubDate: 2026-11-30
 category: "Data"
 tags: ["PostgreSQL", "Apache AGE", "Graph Database", "Knowledge Graph", "openCypher", "Database"]
+keywords: ["PostgreSQL", "Apache AGE", "openCypher", "pgvector", "GraphRAG", "知識圖譜", "混合查詢架構", "RAG", "資深後端架構", "資料工程師"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "14 分鐘閱讀"

@@ -4,6 +4,7 @@ description: "当开源 Docker Compose 架构的 Coding Agent 允许用户自定
 pubDate: 2026-12-06
 category: "Security"
 tags: ["Docker Compose", "MCP", "SSRF", "AI Agents", "Network Security", "Zero Trust", "Containers"]
+keywords: ["Docker Compose 安全", "Model Context Protocol (MCP)", "SSRF 横向移动", "双网络隔离", "零信任容器架构", "AI 安全", "DevSecOps", "Agentic AI", "安全架构师", "云原生安全"]
 featured: false
 author: "Alex Trinity"
 readTime: "9 分钟阅读"

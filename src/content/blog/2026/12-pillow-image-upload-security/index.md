@@ -4,6 +4,7 @@ description: "Production-tested Python and Pillow practices for hardening image 
 pubDate: 2026-12-07
 category: "Security"
 tags: ["Python", "Pillow", "Security", "File Upload", "Backend", "Web"]
+keywords: ["Pillow Image Security", "Decompression Bomb Defense", "Polyglot File Attack", "MAX_IMAGE_PIXELS", "EXIF GPS Stripping", "Pixel Re-encoding", "X-Content-Type-Options nosniff", "Application Security", "Backend Engineer", "OWASP File Upload"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "9 min read"

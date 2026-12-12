@@ -4,6 +4,7 @@ description: "Why allowing an Agent's grep and search tools to accept an array o
 pubDate: 2026-11-30
 category: "AI"
 tags: ["AI Agents", "Tool Design", "ripgrep", "MCP", "Search"]
+keywords: ["AI Agents", "Multi-Keyword Search", "ripgrep", "Tool Design", "Model Context Protocol (MCP)", "Context Engineering", "Agentic AI", "LLM Tool Use", "AI Engineer", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "6 min read"

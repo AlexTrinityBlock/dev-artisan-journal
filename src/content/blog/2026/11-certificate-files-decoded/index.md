@@ -4,6 +4,7 @@ description: "What is really inside a TLS certificate file, a filterable format 
 pubDate: 2026-11-22
 category: "Web"
 tags: ["TLS", "OpenSSL", "Certificates", "Linux", "Security"]
+keywords: ["TLS Certificates", "PEM DER PFX P7B", "OpenSSL", "Public Key Infrastructure", "X.509 Certificate Chain", "Cloud Security", "Linux Networking", "Cryptography", "System Design", "Staff Security Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "15 min read"

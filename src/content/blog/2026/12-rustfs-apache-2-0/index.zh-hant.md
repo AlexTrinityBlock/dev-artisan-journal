@@ -4,6 +4,7 @@ description: "深入剖析 RustFS 1.0.7（Apache-2.0）：零 GC Rust 儲存管�
 pubDate: 2026-12-03
 category: "Engineering"
 tags: ["RustFS", "S3", "Object Storage", "Apache-2.0", "Rust", "Security", "Erasure Coding"]
+keywords: ["RustFS", "Apache-2.0 物件儲存", "零 GC Rust 儲存引擎", "Reed-Solomon 糾刪碼", "S3 相容儲存", "2026 MinIO 替代方案", "RustFS CVE 安全加固", "分散式儲存架構", "系統工程師", "雲端基礎設施"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 分鐘閱讀"

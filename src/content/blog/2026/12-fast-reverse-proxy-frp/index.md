@@ -4,6 +4,7 @@ description: "A practical engineering guide to Fast Reverse Proxy (frp): how its
 pubDate: 2026-12-10
 category: "Engineering"
 tags: ["frp", "Reverse Proxy", "NAT Traversal", "Networking", "Go", "Self-Hosted", "DevOps", "Tunneling"]
+keywords: ["Fast Reverse Proxy (frp)", "frps frpc", "yamux Multiplexing", "NAT Traversal", "STCP XTCP", "TOML Configuration", "Go Networking", "Cloud Native Infrastructure", "DevOps Engineer", "Site Reliability Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 min read"

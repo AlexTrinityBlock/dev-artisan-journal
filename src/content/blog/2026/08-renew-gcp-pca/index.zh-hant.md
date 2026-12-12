@@ -4,6 +4,7 @@ description: "我的 Google Cloud 認證剛過期，於是展開了 PCA 續證�
 pubDate: 2026-08-30
 category: "Certification"
 tags: ["GCP", "Certification", "ProfessionalCloudArchitect", "AI", "Cloud"]
+keywords: ["GCP Professional Cloud Architect", "Google Cloud 認證", "Vertex AI", "雲端架構師", "企業級 AI 基礎設施", "分散式系統", "雲端資安", "MLOps", "資深雲端架構", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "2 min read"

@@ -4,6 +4,7 @@ description: "深度評析 AWS IAM Agent and Workload Identity（預覽版）：
 pubDate: 2026-12-06
 category: "Security"
 tags: ["AWS IAM", "AI Agents", "SPIFFE", "Workload Identity", "CloudTrail", "Zero Trust"]
+keywords: ["AWS IAM 工作負載身分", "SPIFFE", "JWT-SVID", "X.509-SVID", "aws:OriginIdentity", "CloudTrail 稽核歸因", "零信任架構", "AI 安全", "雲端資安架構師", "資安架構師"]
 cardImage: "./cover.webp"
 cardImageAlt: "AWS IAM Agent 與 Workload Identity 預覽版評論文章封面，標示 SPIFFE、JWT-SVID、X.509-SVID 與 CloudTrail 歸因"
 readTime: "10 min read"

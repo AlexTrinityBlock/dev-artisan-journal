@@ -4,6 +4,7 @@ description: "深入介绍开源作品 Apsor Archive（AlexTrinityBlock/apsor-ar
 pubDate: 2026-12-06
 category: "Projects"
 tags: ["Apsor Archive", "Portfolio", "Self-Hosted", "Docker Compose", "PostgreSQL", "pgvector", "RAG", "AI Agents"]
+keywords: ["Apsor Archive", "FastAPI", "PostgreSQL RLS", "pgvector", "RustFS", "本地端 RAG", "Docker Compose", "多 Agent 系统", "AI 工程师", "全栈 AI 工程师"]
 featured: true
 author: "Alex Trinity"
 readTime: "8 分钟阅读"

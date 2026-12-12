@@ -4,6 +4,7 @@ description: "深入剖析 Ceph RGW（LGPL-2.1/3）：RADOS 与 CRUSH 分布式�
 pubDate: 2026-12-03
 category: "Engineering"
 tags: ["Ceph", "Ceph RGW", "RADOSGW", "S3", "Object Storage", "LGPL", "Distributed Systems"]
+keywords: ["Ceph RGW", "RADOSGW", "CRUSH 算法", "BlueStore OSD", "S3 Object Lock", "LGPL 对象存储", "分布式存储", "云原生基础设施", "Staff Engineer", "SRE 工程师"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 分钟阅读"

@@ -4,6 +4,7 @@ description: "深入解析 2026 年 12 月 2 日發布的 Wireshark 5.0.0 重大
 pubDate: 2026-12-05
 category: "Networking"
 tags: ["Wireshark", "Wireshark 5.0", "Networking", "Packet Analysis", "HTTP3", "Open Source"]
+keywords: ["Wireshark 5.0.0", "行程感知封包擷取", "pcapng 行程歸因", "HTTP/3 封包重組", "Zstd 可搜尋壓縮", "Wireshark Lua 除錯器", "JSONC 主題系統", "網路工程師", "資安維運監控", "封包分析實務"]
 featured: false
 author: "Alex Trinity"
 readTime: "11 分鐘閱讀"

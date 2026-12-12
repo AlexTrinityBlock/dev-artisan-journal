@@ -4,6 +4,7 @@ description: "An in-depth look at Meta's Muse AI (muse.ai/business): small-busin
 pubDate: 2026-12-12
 category: "AI Agents"
 tags: ["muse-ai", "meta-ai", "ai-agents", "small-business", "secure-vm", "whatsapp"]
+keywords: ["Muse AI", "Meta AI", "Agentic AI", "Muse Secure VM", "Sentinel Architecture", "Small-Business AI Agent", "WhatsApp AI", "Multimodal AI", "AI Engineer", "AI Product Engineering"]
 featured: false
 author: "Alex Trinity"
 readTime: "8 min read"

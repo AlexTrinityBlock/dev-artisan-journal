@@ -4,6 +4,7 @@ description: "解析为什么持久有状态容器会成为 AI Agent 文件编�
 pubDate: 2026-12-07
 category: "Systems"
 tags: ["AI Agents", "Sandboxing", "Containers", "Object Storage", "OverlayFS", "Architecture"]
+keywords: ["无状态 AI Agent 沙箱", "即抛型容器沙箱", "OverlayFS 毫秒级还原", "Pre-signed 对象存储边界", "多租户安全隔离", "Agent 代码执行环境", "AI 工程师", "Agentic AI 架构", "云原生安全", "系统架构设计"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "8 min read"

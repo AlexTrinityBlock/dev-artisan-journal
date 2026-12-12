@@ -4,6 +4,7 @@ description: "Microsoft Research's Freehand replaces multi-thousand-token prompt
 pubDate: 2026-12-05
 category: "AI Agents & Systems"
 tags: ["AI Agents", "Agent Harness", "Freehand", "The Bitter Lesson", "LLM Evaluation", "Microsoft Research"]
+keywords: ["Freehand", "Agentic AI", "Agent Harness", "The Bitter Lesson", "Microsoft Research", "Context Engineering", "Bash Agent", "LLM Evaluation", "AI Engineer", "AI Systems Architecture"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"

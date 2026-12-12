@@ -4,6 +4,7 @@ description: "An intuitive, jargon-free guide to HNSW: express-vs-local layer na
 pubDate: 2026-12-07
 category: "AI Research"
 tags: ["HNSW", "Vector Search", "ANN", "hnswlib", "RAG", "Algorithms"]
+keywords: ["HNSW", "Hierarchical Navigable Small World", "Vector Search", "Approximate Nearest Neighbor", "hnswlib", "Vector Database", "RAG Architecture", "Embedding Search", "AI Engineer", "Search Infrastructure"]
 featured: false
 author: "Alex Trinity"
 readTime: "10 min read"

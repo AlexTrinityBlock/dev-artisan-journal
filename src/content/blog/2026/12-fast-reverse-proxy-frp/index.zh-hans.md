@@ -4,6 +4,7 @@ description: "深入解析 Fast Reverse Proxy (frp) 的客户端/服务端控制
 pubDate: 2026-12-10
 category: "Engineering"
 tags: ["frp", "Reverse Proxy", "NAT Traversal", "Networking", "Go", "Self-Hosted", "DevOps", "Tunneling"]
+keywords: ["Fast Reverse Proxy (frp)", "frps frpc", "yamux 多路复用", "NAT 穿透", "STCP XTCP", "TOML 配置", "Go 网络编程", "云原生基础设施", "DevOps 工程师", "SRE 工程师"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "10 min read"

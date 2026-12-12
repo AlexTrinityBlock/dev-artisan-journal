@@ -4,6 +4,7 @@ description: "好懂又详细的 MCP 2026-07-28 无状态核心工程深度解�
 pubDate: 2026-11-30
 category: "AI"
 tags: ["MCP", "Architecture", "HTTP", "Distributed Systems", "AI Agents", "Protocol"]
+keywords: ["无状态 MCP", "MCP 2026-07-28", "Model Context Protocol (MCP)", "MRTR", "水平扩展", "分布式系统", "L7 负载均衡", "Agent 系统架构", "AI 工程师", "资深后端架构"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 分钟阅读"

@@ -4,6 +4,7 @@ description: "一篇關於 AI Agent 記憶系統的實戰領悟短文：結合 R
 pubDate: 2026-11-30
 category: "AI"
 tags: ["AI Agents", "Memory", "RAG", "SQL", "Knowledge Graph"]
+keywords: ["AI Agent 記憶架構", "Hybrid RAG", "BM25 與向量檢索", "GraphRAG", "知識圖譜", "Context Engineering", "Agentic AI", "Agent 系統架構", "AI 工程師", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "4 分鐘閱讀"

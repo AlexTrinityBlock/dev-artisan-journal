@@ -4,6 +4,7 @@ description: "給架構師與維運工程師的 2026 六大自建 S3 物件儲�
 pubDate: 2026-12-02
 category: "Engineering"
 tags: ["S3", "Object Storage", "MinIO Alternative", "RustFS", "Garage", "SeaweedFS", "Ceph RGW", "Silo", "VersityGW"]
+keywords: ["2026 自建 S3 物件儲存", "MinIO 替代方案比較", "S3 相容物件儲存", "RustFS SeaweedFS Garage", "Ceph RGW VersityGW Silo", "開源授權條款對比", "分散式儲存架構", "雲端架構師", "維運工程師", "基礎設施選型"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 分鐘閱讀"

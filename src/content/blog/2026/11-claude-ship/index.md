@@ -4,6 +4,7 @@ description: "Claude Ship splits the pull request into three powers: Code Review
 pubDate: 2026-11-25
 category: "AI"
 tags: ["Claude Ship", "Code Review", "AI Agents", "CI", "Governance"]
+keywords: ["Claude Ship", "Agentic Coding", "Automated Code Review", "PR Steward", "CI/CD Governance", "AI Agents", "Software Engineering", "Platform Engineering", "AI Engineer", "Staff Engineer"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "12 min read"

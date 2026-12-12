@@ -4,6 +4,7 @@ description: "Part 2 of the 2026 Frontier Models series: a technical breakdown o
 pubDate: 2026-11-28
 category: "AI"
 tags: ["Frontier Models", "Claude", "Anthropic", "AI Agents", "Benchmarks", "LLM Pricing"]
+keywords: ["Claude 5.5", "Anthropic", "Claude Opus 5.5", "Adaptive Thinking", "Prompt Caching", "Frontier Models 2026", "Agentic AI", "LLM Cost Optimization", "AI Engineer", "Production AI"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "11 min read"
