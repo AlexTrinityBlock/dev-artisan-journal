@@ -142,12 +142,73 @@ How does SRS confirm durability in milliseconds without waiting for slow object 
 
 ---
 
-## 4. Interactive Simulator: Explore Actor Routing, Output Gates & Billing
+## 4. Architecture Comparison: Actor Routing, Output Gates & Billing
 
-Use the interactive simulator below to step through `idFromName()` routing, compare Output Gates against naive sync/async execution, and model WebSocket Hibernation costs.
+The comparison matrix below lays out all four execution and billing models side by side—contrasting traditional remote database hops against Durable Objects' in-thread SQLite, Input/Output Gates, and WebSocket Hibernation.
 
-<div class="cdo-demo" data-cdo-demo data-lang="en"></div>
-<script src="/js/cloudflare-durable-objects-demo.js" defer></script>
+<section class="cdo-matrix" aria-label="Durable Objects architecture comparison matrix">
+<div class="cdo-matrix-header">
+<div>
+<p class="cdo-matrix-eyebrow">Architecture Matrix // 4 Core Modes</p>
+<h3 class="cdo-matrix-title">Remote DB vs. In-Thread SQLite, Output Gates &amp; Hibernation</h3>
+</div>
+<p class="cdo-matrix-subtitle">Side-by-side latency, network hops, consistency, and billing characteristics</p>
+</div>
+<div class="cdo-matrix-grid">
+<article class="cdo-matrix-card">
+<div class="cdo-matrix-card-head">
+<p class="cdo-matrix-mode">01 / Traditional App + Remote DB</p>
+<h4 class="cdo-matrix-card-title">Stateless Worker + External Database</h4>
+<div class="cdo-matrix-badges">
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">Hops</span> 2+ TCP/TLS</span>
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">Latency</span> ~8–45 ms</span>
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">Billing</span> Per-request + DB</span>
+</div>
+</div>
+<p class="cdo-matrix-summary">Every read or write crosses the network to a centralized database or connection pooler. Concurrent async handlers risk read-modify-write interleaving and connection-pool exhaustion under traffic spikes.</p>
+<div class="cdo-matrix-api"><span class="cdo-matrix-api-label">Call Pattern</span><code>await db.query('UPDATE accounts SET ...')</code></div>
+</article>
+<article class="cdo-matrix-card">
+<div class="cdo-matrix-card-head">
+<p class="cdo-matrix-mode">02 / Durable Object (In-Thread SQLite)</p>
+<h4 class="cdo-matrix-card-title">Zero-Hop Embedded SQLite Storage</h4>
+<div class="cdo-matrix-badges">
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">Hops</span> 0 (same thread)</span>
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">Latency</span> ~0.02 ms</span>
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">Billing</span> Active CPU + Rows</span>
+</div>
+</div>
+<p class="cdo-matrix-summary">SQLite runs inside the same OS thread as your JavaScript isolate over L5 page cache and local NVMe SSD. Synchronous zero-await execution removes async round-trips and eliminates mid-transaction interleaving.</p>
+<div class="cdo-matrix-api"><span class="cdo-matrix-api-label">API Call</span><code>this.ctx.storage.sql.exec('UPDATE accounts SET ...')</code></div>
+</article>
+<article class="cdo-matrix-card">
+<div class="cdo-matrix-card-head">
+<p class="cdo-matrix-mode">03 / Single-Writer Actor + Output Gate</p>
+<h4 class="cdo-matrix-card-title">Global Routing &amp; Quorum Durability</h4>
+<div class="cdo-matrix-badges">
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">Routing</span> TPE/NRT/SJC/FRA &rarr; 1</span>
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">Order</span> Input Gate A&rarr;B&rarr;C</span>
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">Quorum</span> WAL + 3/5 Followers</span>
+</div>
+</div>
+<p class="cdo-matrix-summary"><code>idFromName()</code> routes global PoPs (<code>TPE</code>, <code>NRT</code>, <code>SJC</code>, <code>FRA</code>) to one authoritative actor. Input Gates serialize overlapping requests <code>A&rarr;B&rarr;C</code>; Output Gates hold outbound replies until WAL + 5-follower quorum confirms durability.</p>
+<div class="cdo-matrix-api"><span class="cdo-matrix-api-label">API Call</span><code>env.ROOM.get(env.ROOM.idFromName('room-42'))</code></div>
+</article>
+<article class="cdo-matrix-card">
+<div class="cdo-matrix-card-head">
+<p class="cdo-matrix-mode">04 / WebSocket Hibernation</p>
+<h4 class="cdo-matrix-card-title">Zero-Duration Idle Connections</h4>
+<div class="cdo-matrix-badges">
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">Idle</span> 0 GB-s</span>
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">Active</span> 128 MB wall-clock</span>
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">WS Ratio</span> 20:1 msg billing</span>
+</div>
+</div>
+<p class="cdo-matrix-summary">Evicts JS memory while idle sockets stay open at the runtime edge, cutting idle duration charges to <code>0 GB-s</code> (vs. <code>128 MB</code> active wall-clock) with <code>20:1</code> incoming message billing and state preserved in <code>serializeAttachment()</code> &amp; SQLite.</p>
+<div class="cdo-matrix-api"><span class="cdo-matrix-api-label">API Call</span><code>this.ctx.acceptWebSocket(ws); ws.serializeAttachment(meta)</code></div>
+</article>
+</div>
+</section>
 
 ---
 

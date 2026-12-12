@@ -142,12 +142,73 @@ SRS 如何在不等待緩慢物件儲存上傳的前提下，於毫秒級內確�
 
 ---
 
-## 4. 互動模擬器：探索 Actor 路由、Output Gates 與計費模型
+## 4. 架構比較矩陣：Actor 路由、Output Gates 與計費模型
 
-使用下方的互動模擬器，親自切換測試 `idFromName()` 路由、比較 Output Gates 與傳統同步/非同步執行的延遲差異，並試算 WebSocket Hibernation 的月費成本。
+下方的架構比較矩陣同時攤開四種核心執行與計費模式，直接對比傳統遠端資料庫的網路跳數，以及 Durable Objects 的同執行緒 SQLite、Input/Output Gates 與 WebSocket 休眠機制。
 
-<div class="cdo-demo" data-cdo-demo data-lang="zh-hant"></div>
-<script src="/js/cloudflare-durable-objects-demo.js" defer></script>
+<section class="cdo-matrix" aria-label="Durable Objects 架構比較矩陣">
+<div class="cdo-matrix-header">
+<div>
+<p class="cdo-matrix-eyebrow">Architecture Matrix // 4 Core Modes</p>
+<h3 class="cdo-matrix-title">遠端資料庫 vs. 同執行緒 SQLite、Output Gates 與 WebSocket 休眠</h3>
+</div>
+<p class="cdo-matrix-subtitle">延遲、網路跳數、一致性保證與計費模型並排對照</p>
+</div>
+<div class="cdo-matrix-grid">
+<article class="cdo-matrix-card">
+<div class="cdo-matrix-card-head">
+<p class="cdo-matrix-mode">01 / Traditional App + Remote DB</p>
+<h4 class="cdo-matrix-card-title">無狀態 Worker + 遠端資料庫</h4>
+<div class="cdo-matrix-badges">
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">跳數</span> 2+ TCP/TLS</span>
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">延遲</span> ~8–45 ms</span>
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">計費</span> 請求 + 遠端 DB</span>
+</div>
+</div>
+<p class="cdo-matrix-summary">每次讀寫都必須跨越網路連往集中式資料庫或連線池。併發非同步處理器容易出現讀寫交錯（Async Interleave）風險，且高流量下易發生連線池爭用。</p>
+<div class="cdo-matrix-api"><span class="cdo-matrix-api-label">呼叫模式</span><code>await db.query('UPDATE accounts SET ...')</code></div>
+</article>
+<article class="cdo-matrix-card">
+<div class="cdo-matrix-card-head">
+<p class="cdo-matrix-mode">02 / Durable Object (In-Thread SQLite)</p>
+<h4 class="cdo-matrix-card-title">零網路跳數同執行緒 SQLite</h4>
+<div class="cdo-matrix-badges">
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">跳數</span> 0（同執行緒）</span>
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">延遲</span> ~0.02 ms</span>
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">計費</span> 活躍 CPU + 列數</span>
+</div>
+</div>
+<p class="cdo-matrix-summary">SQLite 與 JS 隔離區運行於同一條作業系統執行緒，直讀 L5 快取與本機 SSD。同步、零 <code>await</code> 的 API 徹底消除網路往返延遲與交易中途交錯。</p>
+<div class="cdo-matrix-api"><span class="cdo-matrix-api-label">API 呼叫</span><code>this.ctx.storage.sql.exec('UPDATE accounts SET ...')</code></div>
+</article>
+<article class="cdo-matrix-card">
+<div class="cdo-matrix-card-head">
+<p class="cdo-matrix-mode">03 / Single-Writer Actor + Output Gate</p>
+<h4 class="cdo-matrix-card-title">全域單一寫入者與持久性閘門</h4>
+<div class="cdo-matrix-badges">
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">路由</span> TPE/NRT/SJC/FRA &rarr; 1</span>
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">排序</span> Input Gate A&rarr;B&rarr;C</span>
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">仲裁</span> WAL + 5 Follower</span>
+</div>
+</div>
+<p class="cdo-matrix-summary"><code>idFromName()</code> 將全球節點（<code>TPE</code>、<code>NRT</code>、<code>SJC</code>、<code>FRA</code>）導向唯一權威 Actor；Input Gate 將重疊請求序列化為 <code>A&rarr;B&rarr;C</code>；Output Gate 則扣留回應直到 WAL 與 5 台 Follower 仲裁確認持久寫入。</p>
+<div class="cdo-matrix-api"><span class="cdo-matrix-api-label">API 呼叫</span><code>env.ROOM.get(env.ROOM.idFromName('room-42'))</code></div>
+</article>
+<article class="cdo-matrix-card">
+<div class="cdo-matrix-card-head">
+<p class="cdo-matrix-mode">04 / WebSocket Hibernation</p>
+<h4 class="cdo-matrix-card-title">閒置零計費 WebSocket 休眠</h4>
+<div class="cdo-matrix-badges">
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">閒置</span> 0 GB-s</span>
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">活躍</span> 128 MB 牆上時間</span>
+<span class="cdo-matrix-badge"><span class="cdo-matrix-badge-label">計費比</span> 20:1 WS 訊息</span>
+</div>
+</div>
+<p class="cdo-matrix-summary">閒置時釋放 JS 記憶體並由執行環境代管連線，Duration 計費降為 <code>0 GB-s</code>（相較於 <code>128 MB</code> 常駐牆上時間），傳入 WS 訊息享 <code>20:1</code> 計費折扣，狀態則透過 <code>serializeAttachment()</code> 與 SQLite 保存。</p>
+<div class="cdo-matrix-api"><span class="cdo-matrix-api-label">API 呼叫</span><code>this.ctx.acceptWebSocket(ws); ws.serializeAttachment(meta)</code></div>
+</article>
+</div>
+</section>
 
 ---
 

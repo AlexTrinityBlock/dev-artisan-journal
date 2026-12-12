@@ -15284,3 +15284,460 @@ html.dark .post-container .prose-inner .cdo-trace-item,
     border-bottom-color: #2E2D29;
   }
 }
+/* Cloudflare Artifacts 4-Mode Comparison Matrix — Mono / Lupi Editorial Tokens */
+.post-container .prose-inner .cfa-matrix {
+  margin: 1.75rem 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #1C1C1A;
+  -webkit-font-smoothing: antialiased;
+}
+
+.post-container .prose-inner .cfa-matrix-shell {
+  background: #F0EFEB;
+  border: 1px solid #DEDDD6;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: none;
+}
+
+.post-container .prose-inner .cfa-matrix-header {
+  margin-bottom: 16px;
+}
+
+.post-container .prose-inner .cfa-matrix-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8F8E88;
+  margin-bottom: 4px;
+}
+
+.post-container .prose-inner .cfa-matrix-title {
+  margin: 0 0 4px 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #1C1C1A;
+}
+
+.post-container .prose-inner .cfa-matrix-subtitle {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #8F8E88;
+}
+
+.post-container .prose-inner .cfa-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.post-container .prose-inner .cfa-matrix-card {
+  background: #FFFFFF;
+  border: 1px solid #DEDDD6;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.post-container .prose-inner .cfa-matrix-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.post-container .prose-inner .cfa-matrix-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1C1C1A;
+}
+
+.post-container .prose-inner .cfa-matrix-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.post-container .prose-inner .cfa-matrix-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #F0EFEB;
+  border: 1px solid #DEDDD6;
+  color: #1C1C1A;
+  white-space: nowrap;
+}
+
+.post-container .prose-inner .cfa-matrix-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: #1C1C1A;
+}
+
+.post-container .prose-inner .cfa-matrix-card-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4A4945;
+  flex: 1 1 auto;
+}
+
+.post-container .prose-inner .cfa-matrix-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #8F8E88;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: #F0EFEB;
+  border: 1px solid #DEDDD6;
+}
+
+.post-container .prose-inner .cfa-matrix-meta strong {
+  color: #1C1C1A;
+  font-weight: 600;
+}
+
+.post-container .prose-inner .cfa-matrix-code {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #1C1C1A;
+  color: #F0EFEB;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.post-container .prose-inner .cfa-matrix-code code {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+@media (max-width: 780px) {
+  .post-container .prose-inner .cfa-matrix-shell {
+    padding: 16px;
+  }
+
+  .post-container .prose-inner .cfa-matrix-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark Mode Support */
+html.dark .post-container .prose-inner .cfa-matrix,
+[data-theme="dark"] .post-container .prose-inner .cfa-matrix {
+  color: #F0EFEB;
+}
+
+html.dark .post-container .prose-inner .cfa-matrix-shell,
+[data-theme="dark"] .post-container .prose-inner .cfa-matrix-shell {
+  background: #1C1C1A;
+  border-color: #2E2D29;
+}
+
+html.dark .post-container .prose-inner .cfa-matrix-title,
+[data-theme="dark"] .post-container .prose-inner .cfa-matrix-title,
+html.dark .post-container .prose-inner .cfa-matrix-tag,
+[data-theme="dark"] .post-container .prose-inner .cfa-matrix-tag,
+html.dark .post-container .prose-inner .cfa-matrix-card-title,
+[data-theme="dark"] .post-container .prose-inner .cfa-matrix-card-title,
+html.dark .post-container .prose-inner .cfa-matrix-meta strong,
+[data-theme="dark"] .post-container .prose-inner .cfa-matrix-meta strong {
+  color: #F0EFEB;
+}
+
+html.dark .post-container .prose-inner .cfa-matrix-eyebrow,
+[data-theme="dark"] .post-container .prose-inner .cfa-matrix-eyebrow,
+html.dark .post-container .prose-inner .cfa-matrix-subtitle,
+[data-theme="dark"] .post-container .prose-inner .cfa-matrix-subtitle,
+html.dark .post-container .prose-inner .cfa-matrix-meta,
+[data-theme="dark"] .post-container .prose-inner .cfa-matrix-meta {
+  color: #A5A39B;
+}
+
+html.dark .post-container .prose-inner .cfa-matrix-card,
+[data-theme="dark"] .post-container .prose-inner .cfa-matrix-card {
+  background: #141412;
+  border-color: #2E2D29;
+}
+
+html.dark .post-container .prose-inner .cfa-matrix-badge,
+[data-theme="dark"] .post-container .prose-inner .cfa-matrix-badge,
+html.dark .post-container .prose-inner .cfa-matrix-meta,
+[data-theme="dark"] .post-container .prose-inner .cfa-matrix-meta {
+  background: #1C1C1A;
+  border-color: #2E2D29;
+}
+
+html.dark .post-container .prose-inner .cfa-matrix-badge,
+[data-theme="dark"] .post-container .prose-inner .cfa-matrix-badge {
+  color: #F0EFEB;
+}
+
+html.dark .post-container .prose-inner .cfa-matrix-card-desc,
+[data-theme="dark"] .post-container .prose-inner .cfa-matrix-card-desc {
+  color: #D2D0C8;
+}
+
+html.dark .post-container .prose-inner .cfa-matrix-code,
+[data-theme="dark"] .post-container .prose-inner .cfa-matrix-code {
+  background: #0D0D0C;
+  border: 1px solid #2E2D29;
+  color: #F0EFEB;
+}
+
+/* Cloudflare Durable Objects Static RWD Architecture Matrix (.cdo-matrix*) */
+.post-container .prose-inner .cdo-matrix {
+  margin: 28px 0;
+  padding: 18px 20px 20px;
+  background: #F0EFEB;
+  border: 1px solid #DEDDD6;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1C1C1A;
+  -webkit-font-smoothing: antialiased;
+}
+
+.post-container .prose-inner .cdo-matrix-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #DEDDD6;
+}
+
+.post-container .prose-inner .cdo-matrix-eyebrow {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8F8E88;
+  margin: 0 0 4px;
+}
+
+.post-container .prose-inner .cdo-matrix-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #1C1C1A;
+}
+
+.post-container .prose-inner .cdo-matrix-subtitle {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #8F8E88;
+}
+
+.post-container .prose-inner .cdo-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.post-container .prose-inner .cdo-matrix-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  background: #F7F6F3;
+  border: 1px solid #DEDDD6;
+  min-width: 0;
+}
+
+.post-container .prose-inner .cdo-matrix-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.post-container .prose-inner .cdo-matrix-mode {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8F8E88;
+  margin: 0;
+}
+
+.post-container .prose-inner .cdo-matrix-card-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: #1C1C1A;
+}
+
+.post-container .prose-inner .cdo-matrix-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+.post-container .prose-inner .cdo-matrix-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #1C1C1A;
+  background: #EAE9E3;
+  border: 1px solid #DEDDD6;
+  white-space: nowrap;
+}
+
+.post-container .prose-inner .cdo-matrix-badge-label {
+  color: #8F8E88;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+}
+
+.post-container .prose-inner .cdo-matrix-summary {
+  margin: 0;
+  font-size: 12.75px;
+  line-height: 1.55;
+  color: #1C1C1A;
+}
+
+.post-container .prose-inner .cdo-matrix-summary code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  padding: 1px 4px;
+  background: #EAE9E3;
+  border: 1px solid #DEDDD6;
+  color: #1C1C1A;
+}
+
+.post-container .prose-inner .cdo-matrix-api {
+  margin: 0;
+  padding: 8px 10px;
+  background: #EAE9E3;
+  border: 1px solid #DEDDD6;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #1C1C1A;
+  overflow-x: auto;
+}
+
+.post-container .prose-inner .cdo-matrix-api-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8F8E88;
+  margin-bottom: 3px;
+}
+
+.post-container .prose-inner .cdo-matrix-api code {
+  font-family: inherit;
+  font-size: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* Dark Mode Support */
+html.dark .post-container .prose-inner .cdo-matrix,
+[data-theme="dark"] .post-container .prose-inner .cdo-matrix {
+  background: #1C1C1A;
+  border-color: #2E2D29;
+  color: #F0EFEB;
+}
+
+html.dark .post-container .prose-inner .cdo-matrix-header,
+[data-theme="dark"] .post-container .prose-inner .cdo-matrix-header {
+  border-bottom-color: #2E2D29;
+}
+
+html.dark .post-container .prose-inner .cdo-matrix-title,
+html.dark .post-container .prose-inner .cdo-matrix-card-title,
+html.dark .post-container .prose-inner .cdo-matrix-summary,
+[data-theme="dark"] .post-container .prose-inner .cdo-matrix-title,
+[data-theme="dark"] .post-container .prose-inner .cdo-matrix-card-title,
+[data-theme="dark"] .post-container .prose-inner .cdo-matrix-summary {
+  color: #F0EFEB;
+}
+
+html.dark .post-container .prose-inner .cdo-matrix-card,
+[data-theme="dark"] .post-container .prose-inner .cdo-matrix-card {
+  background: #181816;
+  border-color: #2E2D29;
+}
+
+html.dark .post-container .prose-inner .cdo-matrix-badge,
+html.dark .post-container .prose-inner .cdo-matrix-api,
+html.dark .post-container .prose-inner .cdo-matrix-summary code,
+[data-theme="dark"] .post-container .prose-inner .cdo-matrix-badge,
+[data-theme="dark"] .post-container .prose-inner .cdo-matrix-api,
+[data-theme="dark"] .post-container .prose-inner .cdo-matrix-summary code {
+  background: #23221F;
+  border-color: #2E2D29;
+  color: #F0EFEB;
+}
+
+html.dark .post-container .prose-inner .cdo-matrix-eyebrow,
+html.dark .post-container .prose-inner .cdo-matrix-subtitle,
+html.dark .post-container .prose-inner .cdo-matrix-mode,
+html.dark .post-container .prose-inner .cdo-matrix-badge-label,
+html.dark .post-container .prose-inner .cdo-matrix-api-label,
+[data-theme="dark"] .post-container .prose-inner .cdo-matrix-eyebrow,
+[data-theme="dark"] .post-container .prose-inner .cdo-matrix-subtitle,
+[data-theme="dark"] .post-container .prose-inner .cdo-matrix-mode,
+[data-theme="dark"] .post-container .prose-inner .cdo-matrix-badge-label,
+[data-theme="dark"] .post-container .prose-inner .cdo-matrix-api-label {
+  color: #8F8E88;
+}
+
+@media (max-width: 780px) {
+  .post-container .prose-inner .cdo-matrix {
+    padding: 14px;
+  }
+
+  .post-container .prose-inner .cdo-matrix-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -82,10 +82,76 @@ Artifacts 於 4 月推出時，底層 Git 引擎 **`gitty`** 是以 **Zig** 撰�
 - **`AsyncLocalStorage` 與 hidden-to-visible 暫存切換：** 藉由 `AsyncLocalStorage` 在非同步步驟間傳遞暫存 ID，寫入 SQLite 的進行中資料列會先標記為 **hidden**，確保並行讀取不會看到殘缺資料；待完整驗證無誤後再批次改為 **visible**，全程不需複製檔案內容。
 - **交錯讀取與零遷移上線：** 每個 chunk 之間主動交還給 V8 事件迴圈，讓大型 push 執行期間仍可流暢服務讀取請求，同時由 V8 GC 回收暫存緩衝區。由於 `gitty-js` 共用與 Zig 引擎相同的核心 object 與 ref 資料表（僅有加法式 schema 變更），Cloudflare 透過 Feature Flag 雙軌並行，在**完全無需資料遷移**的情況下完成數千萬個儲存庫的平滑切換。
 
-透過下方的互動模擬器，可即時比較 `gitty-js` 串流 push/clone、SQLite 直接讀取、`shallow-fork` 與 `ArtifactFS` 在 128 MB Durable Object 記憶體預算下的運作流程：
+下方的比較矩陣將四種 Cloudflare Artifacts 存取與分支模式完整展開並排呈現，無需點擊切換即可一次對照延遲、計費比例、128 MB Durable Object 記憶體與權杖隔離邊界，以及實際 API 呼叫方式：
 
-<div class="cfa-demo" data-cfa-demo data-lang="zh-hant"></div>
-<script src="/js/cloudflare-artifacts-demo.js" defer></script>
+<section class="cfa-matrix" aria-label="Cloudflare Artifacts 四種存取與分支模式比較矩陣">
+  <div class="cfa-matrix-shell">
+    <header class="cfa-matrix-header">
+      <div class="cfa-matrix-eyebrow">ACCESS &amp; FORK MODES // 128 MB DO BUDGET</div>
+      <h3 class="cfa-matrix-title">Cloudflare Artifacts — 四種存取與分支模式一覽</h3>
+      <p class="cfa-matrix-subtitle">四種模式皆建構於同一套 SQLite Durable Object 儲存架構之上，並由 repo-scoped 短期權杖嚴格隔離權限。</p>
+    </header>
+    <div class="cfa-matrix-grid">
+      <article class="cfa-matrix-card">
+        <div class="cfa-matrix-card-top">
+          <span class="cfa-matrix-tag">01 / Shallow Fork</span>
+          <div class="cfa-matrix-badges">
+            <span class="cfa-matrix-badge">~65 ms p50</span>
+            <span class="cfa-matrix-badge">1:1 操作計費</span>
+          </div>
+        </div>
+        <h4 class="cfa-matrix-card-title">單一 Commit Tree 複製（<code>POST /shallow-fork</code>）</h4>
+        <p class="cfa-matrix-card-desc">僅複製目標 commit 的目錄樹，不含歷史紀錄與其他分支；極適合專案範本初始化與平行 Agent 工作階段分支。</p>
+        <div class="cfa-matrix-meta"><strong>記憶體與隔離：</strong> &lt; 128 MB DO 上限 · 獨立 DO 實例 + repo-scoped 權杖</div>
+        <pre class="cfa-matrix-code"><code>POST /repos/:id/shallow-fork
+{ "ref": "main", "target": "agent-run-42" }</code></pre>
+      </article>
+      <article class="cfa-matrix-card">
+        <div class="cfa-matrix-card-top">
+          <span class="cfa-matrix-tag">02 / Full Fork</span>
+          <div class="cfa-matrix-badges">
+            <span class="cfa-matrix-badge">~120 ms p50</span>
+            <span class="cfa-matrix-badge">1:1 操作計費</span>
+          </div>
+        </div>
+        <h4 class="cfa-matrix-card-title">完整歷史分支複製（<code>POST /fork</code>）</h4>
+        <p class="cfa-matrix-card-desc">將完整 Git 歷史、所有分支與標籤複製至獨立的 Durable Object，適合需要完整稽核軌跡與 <code>git blame</code> 脈絡的工作流程。</p>
+        <div class="cfa-matrix-meta"><strong>記憶體與隔離：</strong> &lt; 128 MB DO 上限 · 獨立 DO 實例 + repo-scoped 權杖</div>
+        <pre class="cfa-matrix-code"><code>POST /repos/:id/fork
+{ "target": "audit-branch-v2" }</code></pre>
+      </article>
+      <article class="cfa-matrix-card">
+        <div class="cfa-matrix-card-top">
+          <span class="cfa-matrix-tag">03 / ArtifactFS</span>
+          <div class="cfa-matrix-badges">
+            <span class="cfa-matrix-badge">~90 ms 掛載</span>
+            <span class="cfa-matrix-badge">FUSE 延遲載入</span>
+          </div>
+        </div>
+        <h4 class="cfa-matrix-card-title">FUSE 隨需載入（無 Blob 複製）</h4>
+        <p class="cfa-matrix-card-desc">先抓取 <code>commits</code> 與 <code>trees</code>，再透過 FUSE 依存取需求即時載入檔案內容，優先回傳設定檔與程式碼而非大型二進位檔。</p>
+        <div class="cfa-matrix-meta"><strong>記憶體與隔離：</strong> &lt; 128 MB DO 上限 · 沙盒掛載 + repo-scoped 權杖</div>
+        <pre class="cfa-matrix-code"><code>artifactfs mount \
+  --repo "$REPO_URL" --token "$SCOPED_TOKEN" /workspace</code></pre>
+      </article>
+      <article class="cfa-matrix-card">
+        <div class="cfa-matrix-card-top">
+          <span class="cfa-matrix-tag">04 / Direct Reads</span>
+          <div class="cfa-matrix-badges">
+            <span class="cfa-matrix-badge">~42 ms p50</span>
+            <span class="cfa-matrix-badge">100:1 計費比例</span>
+          </div>
+        </div>
+        <h4 class="cfa-matrix-card-title">API 與 Binding 直接讀取（零複製）</h4>
+        <p class="cfa-matrix-card-desc">免 clone 直接查詢 SQLite 索引（<code>readFile</code> / <code>readTree</code> / <code>readCommit</code>），每 100 次讀取僅計為 1 次操作，日處理量超過 3,000 萬次。</p>
+        <div class="cfa-matrix-meta"><strong>記憶體與隔離：</strong> &lt; 128 MB DO 上限 · Worker Binding + repo-scoped 權杖</div>
+        <pre class="cfa-matrix-code"><code>const file = await repo.readFile({
+  ref: "main", path: "package.json"
+});</code></pre>
+      </article>
+    </div>
+  </div>
+</section>
 
 ## Repo-Scoped 短期權杖、`shallow-fork`、`ArtifactFS` 與本地開發
 

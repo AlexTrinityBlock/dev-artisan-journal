@@ -82,10 +82,76 @@ Cloudflare rewrote the engine in TypeScript as **`gitty-js`**, built directly on
 - **Hidden-to-visible SQLite staging:** `AsyncLocalStorage` tracks a temporary staging ID across async steps without manual parameter plumbing. Incoming rows are written in small batches marked **hidden** so concurrent readers never observe partial pushes. Once the entire packfile is verified, rows flip to **visible** in batches with zero data copying.
 - **Interleaved reads & zero-migration rollout:** Yielding back to the V8 event loop between chunks allows read requests to interleave cleanly during large pushes, while V8's GC reclaims short-lived chunk buffers. Because `gitty-js` shares the exact core object and ref tables as the Zig engine (with only additive schema changes), Cloudflare ran both engines side by side behind a feature flag and migrated tens of millions of repos **without a single data migration**.
 
-Explore the interactive simulator below to compare how `gitty-js` streaming push/clone, direct SQLite reads, `shallow-fork`, and `ArtifactFS` behave under the 128 MB Durable Object budget:
+The comparison matrix below lays out all four Cloudflare Artifacts access and fork modes side by side—comparing latency, billing ratio, Durable Object memory/isolation guarantees, and API calls without requiring any clicks:
 
-<div class="cfa-demo" data-cfa-demo data-lang="en"></div>
-<script src="/js/cloudflare-artifacts-demo.js" defer></script>
+<section class="cfa-matrix" aria-label="Cloudflare Artifacts 4-Mode Comparison Matrix">
+  <div class="cfa-matrix-shell">
+    <header class="cfa-matrix-header">
+      <div class="cfa-matrix-eyebrow">ACCESS &amp; FORK MODES // 128 MB DO BUDGET</div>
+      <h3 class="cfa-matrix-title">Cloudflare Artifacts — Four Access &amp; Fork Patterns</h3>
+      <p class="cfa-matrix-subtitle">All four modes run against the same SQLite-backed Durable Object storage with repo-scoped short-lived tokens.</p>
+    </header>
+    <div class="cfa-matrix-grid">
+      <article class="cfa-matrix-card">
+        <div class="cfa-matrix-card-top">
+          <span class="cfa-matrix-tag">01 / Shallow Fork</span>
+          <div class="cfa-matrix-badges">
+            <span class="cfa-matrix-badge">~65 ms p50</span>
+            <span class="cfa-matrix-badge">1:1 op billing</span>
+          </div>
+        </div>
+        <h4 class="cfa-matrix-card-title">1-Commit Tree Copy (<code>POST /shallow-fork</code>)</h4>
+        <p class="cfa-matrix-card-desc">Copies only the target commit's tree without history or branches into a fresh repo. Ideal for template starters and parallel agent session branching.</p>
+        <div class="cfa-matrix-meta"><strong>Memory &amp; Isolation:</strong> &lt; 128 MB DO ceiling · Fresh isolated DO + repo-scoped token</div>
+        <pre class="cfa-matrix-code"><code>POST /repos/:id/shallow-fork
+{ "ref": "main", "target": "agent-run-42" }</code></pre>
+      </article>
+      <article class="cfa-matrix-card">
+        <div class="cfa-matrix-card-top">
+          <span class="cfa-matrix-tag">02 / Full Fork</span>
+          <div class="cfa-matrix-badges">
+            <span class="cfa-matrix-badge">~120 ms p50</span>
+            <span class="cfa-matrix-badge">1:1 op billing</span>
+          </div>
+        </div>
+        <h4 class="cfa-matrix-card-title">Complete History Copy (<code>POST /fork</code>)</h4>
+        <p class="cfa-matrix-card-desc">Copies complete Git history, branches, and tags into an isolated Durable Object. Ideal when agents or CI pipelines need full audit and <code>git blame</code> continuity.</p>
+        <div class="cfa-matrix-meta"><strong>Memory &amp; Isolation:</strong> &lt; 128 MB DO ceiling · Isolated DO + repo-scoped token</div>
+        <pre class="cfa-matrix-code"><code>POST /repos/:id/fork
+{ "target": "audit-branch-v2" }</code></pre>
+      </article>
+      <article class="cfa-matrix-card">
+        <div class="cfa-matrix-card-top">
+          <span class="cfa-matrix-tag">03 / ArtifactFS</span>
+          <div class="cfa-matrix-badges">
+            <span class="cfa-matrix-badge">~90 ms mount</span>
+            <span class="cfa-matrix-badge">Lazy FUSE</span>
+          </div>
+        </div>
+        <h4 class="cfa-matrix-card-title">FUSE Lazy Hydration (Blobless Clone)</h4>
+        <p class="cfa-matrix-card-desc">Fetches <code>commits</code> and <code>trees</code> first, then hydrates file blobs on demand via FUSE—prioritizing manifests and source files over large binaries.</p>
+        <div class="cfa-matrix-meta"><strong>Memory &amp; Isolation:</strong> &lt; 128 MB DO ceiling · Sandbox mount + repo-scoped token</div>
+        <pre class="cfa-matrix-code"><code>artifactfs mount \
+  --repo "$REPO_URL" --token "$SCOPED_TOKEN" /workspace</code></pre>
+      </article>
+      <article class="cfa-matrix-card">
+        <div class="cfa-matrix-card-top">
+          <span class="cfa-matrix-tag">04 / Direct Reads</span>
+          <div class="cfa-matrix-badges">
+            <span class="cfa-matrix-badge">~42 ms p50</span>
+            <span class="cfa-matrix-badge">100:1 billing</span>
+          </div>
+        </div>
+        <h4 class="cfa-matrix-card-title">API &amp; Binding Reads (Zero-Clone)</h4>
+        <p class="cfa-matrix-card-desc">Zero-clone SQLite index lookup for <code>readFile</code>, <code>readTree</code>, and <code>readCommit</code>. 100 reads count as 1 billed op, handling &gt;30M ops/day.</p>
+        <div class="cfa-matrix-meta"><strong>Memory &amp; Isolation:</strong> &lt; 128 MB DO ceiling · Worker binding + repo-scoped token</div>
+        <pre class="cfa-matrix-code"><code>const file = await repo.readFile({
+  ref: "main", path: "package.json"
+});</code></pre>
+      </article>
+    </div>
+  </div>
+</section>
 
 ## Repo-Scoped Tokens, `shallow-fork`, `ArtifactFS`, and Local Dev
 
