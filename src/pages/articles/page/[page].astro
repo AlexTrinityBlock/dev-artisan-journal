@@ -1,0 +1,26 @@
+---
+import ArticlesPageView from '../../../views/ArticlesPageView.astro';
+import { getPosts, type BlogPost } from '../../../i18n/posts';
+
+const lang = 'en' as const;
+
+export async function getStaticPaths() {
+  const PAGE_SIZE = 10;
+  const allPosts = await getPosts('en');
+  const totalPages = Math.ceil(allPosts.length / PAGE_SIZE);
+  const paths: Array<{ params: { page: string }; props: { posts: BlogPost[] } }> = [];
+
+  for (let p = 2; p <= totalPages; p++) {
+    paths.push({
+      params: { page: String(p) },
+      props: { posts: allPosts.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE) },
+    });
+  }
+
+  return paths;
+}
+
+const { posts } = Astro.props;
+---
+
+<ArticlesPageView lang={lang} posts={posts} />

@@ -1,0 +1,33 @@
+---
+import ArticleCard from '../components/ArticleCard.astro';
+import type { Lang } from '../i18n/config';
+import type { BlogPost } from '../i18n/posts';
+
+interface Props {
+  lang: Lang;
+  posts: BlogPost[];
+}
+
+const { lang, posts } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, follow" />
+  </head>
+  <body>
+    <div id="postsContainer">
+      {posts.map((post) => (
+        <div
+          class="post-item-wrapper"
+          data-category={post.data.category}
+          data-tags={post.data.tags.join(',')}
+        >
+          <ArticleCard post={post} lang={lang} />
+        </div>
+      ))}
+    </div>
+  </body>
+</html>

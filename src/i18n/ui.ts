@@ -99,6 +99,9 @@ export interface UIStrings {
       next: string;
       pageLabel: (page: number) => string;
       summary: (start: number, end: number, total: number) => string;
+      loadMore: string;
+      loading: string;
+      allLoaded: string;
     };
   };
   topics: {
@@ -255,6 +258,9 @@ const en: UIStrings = {
       next: 'Next',
       pageLabel: (page) => `Page ${page}`,
       summary: (start, end, total) => `${start}–${end} / ${total}`,
+      loadMore: 'Load more',
+      loading: 'Loading…',
+      allLoaded: 'All articles loaded',
     },
   },
   topics: {
@@ -416,6 +422,9 @@ const zhHant: UIStrings = {
       next: '下一頁',
       pageLabel: (page) => `第 ${page} 頁`,
       summary: (start, end, total) => `第 ${start}–${end} 篇 / 共 ${total} 篇`,
+      loadMore: '載入更多',
+      loading: '載入中…',
+      allLoaded: '已顯示全部文章',
     },
   },
   topics: {
@@ -575,6 +584,9 @@ const zhHans: UIStrings = {
       next: '下一页',
       pageLabel: (page) => `第 ${page} 页`,
       summary: (start, end, total) => `第 ${start}–${end} 篇 / 共 ${total} 篇`,
+      loadMore: '加载更多',
+      loading: '加载中…',
+      allLoaded: '已显示全部文章',
     },
   },
   topics: {
