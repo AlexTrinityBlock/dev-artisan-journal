@@ -7,7 +7,7 @@ tags: ["muse-ai", "meta-ai", "ai-agents", "small-business", "secure-vm", "whatsa
 keywords: ["Muse AI", "Meta AI", "Agentic AI", "Muse Secure VM", "Sentinel Architecture", "Small-Business AI Agent", "WhatsApp AI", "Multimodal AI", "AI Engineer", "AI Product Engineering"]
 featured: false
 author: "Alex Trinity"
-readTime: "8 min read"
+readTime: "7 min read"
 cardImage: "./cover.webp"
 cardImageAlt: "Official Muse AI illustration showing the Muse mascot working on a laptop at a desk"
 ---
@@ -55,18 +55,13 @@ Beyond raw connectors, Meta introduced three flagship workspace surfaces inside 
 
 ## 2. Security Architecture: Muse Secure VM, `hatch-authd`, and Sentinel
 
-Giving an AI agent shell access, a headless browser, and OAuth tokens to QuickBooks or Shopify creates an immediate blast-radius problem—especially when untrusted web pages or incoming emails can carry prompt injections. Meta's engineering post (*Security and Safety for AI Agents: Our Approach with Muse*) details a defense-in-depth architecture that separates reasoning, execution, credentials, and policy enforcement into distinct trust boundaries.
+Giving an AI agent shell access, a headless browser, and OAuth tokens to QuickBooks or Shopify creates an immediate blast-radius problem—especially when untrusted web pages or incoming emails can carry prompt injections. Meta's engineering post (*Security and Safety for AI Agents: Our Approach with Muse*) addresses this with a defense-in-depth architecture that separates reasoning, execution, credentials, and policy enforcement into distinct trust boundaries.
+
+At a high level, Muse relies on three interlocking pillars: **Muse Secure VM** (an isolated Linux sandbox for every agent session), **`hatch-authd`** (a privilege-separated credential broker so the model and sandbox never hold raw OAuth tokens or passwords), and **Sentinel** (the sole policy gatekeeper enforcing L4/L7 network allowlists, SSRF checks, and explicit human approval before sensitive actions or payments).
 
 <figure class="mfig-frame"><img src="/images/muse-ai/fig01-muse-execution-loop.svg" alt="Monochrome architecture diagram of Muse AI execution loop across Muse Secure VM, hatch-authd, and Sentinel" width="1120" height="460" loading="lazy" /><figcaption>FIG 06 // Muse AI execution and trust-boundary loop: user requests enter the Muse Secure VM, credentialed calls route through hatch-authd, and Sentinel enforces L4/L7 network and spending policies.</figcaption></figure>
 
-1. **Muse Secure VM (`nspawn`, `execd` + `seccomp`, LUKS, `veth proxy eBPF`):** Every agent session runs inside an isolated container/VM boundary built on `systemd-nspawn` with **LUKS** disk encryption at rest. Command execution inside the sandbox is brokered by `execd` under strict `seccomp` syscall filters, while all egress traffic is forced through a `veth` interface governed by an **eBPF proxy**—preventing raw socket escapes or unauthorized lateral movement.
-2. **Credential Isolation via `hatch-authd` (`privsep`, `SO_PEERCRED`, Credential Surrogation):** The agent inside the Secure VM never holds raw OAuth refresh tokens, API keys, or session secrets in its environment. Instead, `hatch-authd` runs in a privilege-separated (`privsep`) process, verifies caller identity over Unix domain sockets via `SO_PEERCRED`, and performs **credential surrogation**—injecting authorized headers or tokens only at the outbound boundary after policy checks pass.
-3. **Sentinel as Sole Permission Authority:** **Sentinel** acts as the single source of truth for what the agent is allowed to reach and spend. It enforces **L4/L7 network grants** (domain, method, and path-level allowlists), performs **SSRF validation** to block requests toward private IP ranges or cloud metadata endpoints, and pauses execution for explicit human confirmation on sensitive actions.
-4. **Email Hygiene & Payment Guardrails:** To stop account-takeover chains, Muse filters **OTP codes and password-reset emails** out of the agent's readable context. For purchases, Meta integrates **Link by Stripe one-time cards**, ensuring that even an approved checkout uses a capped, single-use payment instrument rather than an exposed corporate card.
-
-<figure class="mfig-frame"><img src="/images/muse-ai/official-safety-architecture.avif" alt="Official Meta diagram of Muse AI security and safety architecture" width="1280" height="612" loading="lazy" /><figcaption>FIG 07 // Official Meta security architecture diagram illustrating isolation between the Muse Secure VM, credential brokering, and Sentinel policy enforcement. Source: Meta (muse.ai/blog).</figcaption></figure>
-
-<figure class="mfig-frame"><img src="/images/muse-ai/official-sentinel-checkout.avif" alt="Official Muse AI Sentinel checkout approval prompt with spending cap" width="960" height="960" loading="lazy" /><figcaption>FIG 08 // Sentinel checkout approval flow, requiring explicit user confirmation with a bounded amount before releasing a Link by Stripe one-time payment. Source: Meta (muse.ai/blog).</figcaption></figure>
+<p class="mfig-source-note"><span class="mfig-source-label">DEEP DIVE</span> For a complete technical breakdown of <code>systemd-nspawn</code>, <code>seccomp</code>, <code>veth proxy eBPF</code>, <code>SO_PEERCRED</code> credential surrogation, Sentinel L4/L7 enforcement, OTP filtering, and Link by Stripe one-time cards, read <a href="/blog/2026/12-muse-ai-sandbox-security/">Muse AI Sandbox Security Deep Dive: Muse Secure VM, hatch-authd, and Sentinel</a>.</p>
 
 ---
 
@@ -78,9 +73,9 @@ While Meta's official materials showcase polished business dashboards, independe
 - **3-Panel ÖBB Booking Flow:** Muse navigated the ÖBB portal, selected the **€33.20 (`33,20 €`)** fare, and surfaced a **Sentinel spending approval** capped at **`EUR 35.00`** with a **12-hour** validity window.
 - **Anti-Bot Friction & Live Chromium Takeover:** When the booking flow hit a **Cloudflare Turnstile** challenge, Muse could not—and did not—bypass the human verification check autonomously. Instead, it handed control back to the user via a **live Chromium browser takeover** view so the tester could solve the Turnstile gate manually before resuming.
 
-<figure class="mfig-frame"><img src="/images/muse-ai/unofficial-futurezone-whatsapp.avif" alt="Unofficial screenshot of Muse AI paired between iOS app and WhatsApp" width="1200" height="675" loading="lazy" /><figcaption>FIG 09 // Unofficial hands-on test showing Muse AI iOS-to-WhatsApp pairing during independent European testing. Source: futurezone.at.</figcaption></figure>
+<figure class="mfig-frame"><img src="/images/muse-ai/unofficial-futurezone-whatsapp.avif" alt="Unofficial screenshot of Muse AI paired between iOS app and WhatsApp" width="1200" height="675" loading="lazy" /><figcaption>FIG 07 // Unofficial hands-on test showing Muse AI iOS-to-WhatsApp pairing during independent European testing. Source: futurezone.at.</figcaption></figure>
 
-<figure class="mfig-frame"><img src="/images/muse-ai/unofficial-futurezone-oebb-flow.avif" alt="Three-panel unofficial screenshot of Muse AI booking an ÖBB train ticket with Sentinel EUR 35.00 approval and live Chromium Cloudflare Turnstile takeover" width="1200" height="675" loading="lazy" /><figcaption>FIG 10 // Three-panel ÖBB ticket test: 33,20 € fare selection, Sentinel's EUR 35.00 12-hour spending approval, and live Chromium browser takeover at Cloudflare Turnstile. Source: futurezone.at.</figcaption></figure>
+<figure class="mfig-frame"><img src="/images/muse-ai/unofficial-futurezone-oebb-flow.avif" alt="Three-panel unofficial screenshot of Muse AI booking an ÖBB train ticket with Sentinel EUR 35.00 approval and live Chromium Cloudflare Turnstile takeover" width="1200" height="675" loading="lazy" /><figcaption>FIG 08 // Three-panel ÖBB ticket test: 33,20 € fare selection, Sentinel's EUR 35.00 12-hour spending approval, and live Chromium browser takeover at Cloudflare Turnstile. Source: futurezone.at.</figcaption></figure>
 
 ---
 

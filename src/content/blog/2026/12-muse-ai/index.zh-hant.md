@@ -7,7 +7,7 @@ tags: ["muse-ai", "meta-ai", "ai-agents", "small-business", "secure-vm", "whatsa
 keywords: ["Muse AI", "Meta AI", "Agentic AI", "Muse Secure VM", "Sentinel 安全架構", "小型企業 AI 代理", "WhatsApp AI", "多模態 AI", "AI 工程師", "AI 產品工程"]
 featured: false
 author: "Alex Trinity"
-readTime: "閱讀時間 8 分鐘"
+readTime: "閱讀時間 7 分鐘"
 cardImage: "./cover.webp"
 cardImageAlt: "Muse AI 官方插畫：戴著耳機的 Muse 吉祥物在書桌前使用筆記型電腦"
 ---
@@ -103,53 +103,16 @@ Meta 在官方新聞稿與商業專頁中公開了多家早期採用企業的實
 
 ## 三、底層安全架構：Muse Secure VM、`hatch-authd` 與 Sentinel
 
-只要 AI 代理開始讀取外部網頁、打開電子郵件、操作登入後的後台並準備結帳，最大的系統性風險就不再只是「模型胡說八道」，而是 **間接提示詞注入（Indirect Prompt Injection）**——例如某個網頁或郵件內藏了一段惡意隱藏文字，企圖誘導代理把使用者的登入憑證外傳、或擅自把錢轉到攻擊者帳戶。
+只要 AI 代理開始讀取外部網頁、打開電子郵件、操作登入後的後台並準備結帳，最大的系統性風險就不再只是「模型胡說八道」，而是 **間接提示詞注入（Indirect Prompt Injection）**——例如某個網頁或郵件內藏了一段惡意隱藏文字，企圖誘導代理把使用者的登入憑證外傳、或擅自把錢轉到攻擊者帳戶。Meta 在《*How We Built Safety Into Muse*》技術文章中明確指出，不能指望 LLM 靠著「系統提示詞的道德勸說」來守住安全邊界，而必須透過作業系統層級的信任邊界隔離來保護執行環境。
 
-Meta 在《*How We Built Safety Into Muse*》技術文章中明確指出：**不能指望 LLM 靠著「系統提示詞的道德勸說」來守住安全邊界**。Muse 採用系統工程層級的權限分離與確定性閘道（Deterministic Gatekeeping），整體執行與安全迴圈可歸納為四個階段：
+在架構設計上，Muse 將安全防線拆解為三大核心支柱：**Muse Secure VM**（為每位使用者配置獨立的隔離 Linux 沙盒與加密儲存）、**`hatch-authd`**（採權限分離的憑證代理守護行程，確保模型與沙盒內行程永遠不會接觸到明文密碼或 OAuth Token），以及 **Sentinel**（獨立於模型之外的唯一授權決策者，統一執行 L4/L7 網路白名單、SSRF 防護、敏感動作與付款的人工確認）。
 
 <figure class="mfig-frame">
 <img src="/images/muse-ai/fig01-muse-execution-loop-zh-hant.svg" width="1120" height="460" alt="Muse AI 四階段執行與安全防護迴圈圖：從使用者意圖、Muse 安全虛擬機、Sentinel 與 authd 到人工核准與接管" loading="lazy" />
 <figcaption>圖 6 // Muse AI 四階段執行與安全防護迴圈：將不可信的外部網頁操作限制在沙盒內，並把網路出站控制、憑證代理與高風險決策完全抽離模型控制範圍。</figcaption>
 </figure>
 
-這套安全架構由四個核心元件組成，彼此之間以嚴格的信任邊界（Trust Boundaries）隔離：
-
-### 1. Muse Secure VM（沙盒執行環境）
-
-每位使用者的 Muse 代理都運行在雲端專屬、持久化的 Linux 虛擬機中，內部透過以下機制加固：
-- **`systemd-nspawn` 容器隔離**：將代理執行工作區與底層宿主機及網路管理元件切開。
-- **`execd` 與 `seccomp` 系統呼叫過濾**：嚴格限制容器內行程能執行的系統呼叫（syscalls），縮小萬一代理執行惡意程式或遭遇逃逸攻擊時的影響面。
-- **LUKS 磁碟加密儲存**：使用者的工作區檔案、瀏覽器狀態與任務產出物皆存放於 **LUKS** 加密磁碟區中，確保靜態資料隔離（Meta 亦規劃進一步推出金鑰完全由使用者掌握的 *Muse Confidential VM*）。
-- **`veth proxy eBPF` 網路過濾**：容器本身不具備直接連網能力，所有網路封包必須經由虛擬乙太網路介面與 `eBPF` 代理層進行底層過濾與導向。
-
-### 2. `hatch-authd`（憑證隔離與代理解析）
-
-當 Muse 需要登入某個商業帳號或存取 OAuth API 時，**底層語言模型與沙盒內行程永遠不會接觸到明文密碼、API Key 或真實 Token**：
-- 獨立運行的 **`hatch-authd`** 守護行程採用 **`privsep`（權限分離）** 設計，並透過 Linux **`SO_PEERCRED`** 驗證連線端點的行程身分。
-- 代理在沙盒內看到的僅是佔位用的代理憑證（Surrogate Tokens）；唯有當請求通過邊界檢查並獲得授權後，`hatch-authd` 才會在網路邊界將真實憑證注入該筆出站連線，徹底杜絕「模型被提示詞注入後把密碼印出來外傳」的風險。
-
-### 3. `Sentinel`（唯一授權決策者與 L4/L7 網路閘道）
-
-**Sentinel** 是獨立於 AI 模型之外的作業系統級安全守門員，也是整套架構中**唯一的授權決策者（Single Authorization Decision Point）**：
-- **L4 / L7 網路出站授權**：所有離開沙盒的 TCP/HTTP 流量都必須經過 Sentinel 檢驗網域白名單與存取控制清單（ACL）。
-- **SSRF 防護驗證**：強制進行 **SSRF（Server-Side Request Forgery）** 檢查，阻斷代理試圖探測雲端內網 IP、Metadata 端點或未授權埠號的行為。
-- **高風險動作硬性攔截**：任何涉及對外發信、社群發文、修改帳號權限或金錢交易的請求，都會被 Sentinel 攔截並彈出結構化的用戶確認畫面，不經人類明確點擊核准便無法放行。
-
-<figure class="mfig-frame">
-<img src="/images/muse-ai/official-safety-architecture.avif" width="1280" height="612" alt="Muse 官方安全架構圖：展示 Muse Secure VM、Sentinel 閘道、authd 憑證隔離與人工審核流程" loading="lazy" />
-<figcaption>圖 7 // Muse 官方多層安全架構（來源：Meta / How We Built Safety Into Muse）：將 AI 代理執行環境（Secure VM）與網路出站決策（Sentinel）、憑證儲存（authd）徹底解耦。</figcaption>
-</figure>
-
-### 4. OTP／密碼重設郵件過濾與 Link by Stripe 單次虛擬卡號
-
-針對實務上最容易被濫用的帳號接管與付款環節，Meta 還補上了兩道關鍵防線：
-- **OTP 與密碼重設郵件過濾**：即使使用者授權 Muse 讀取電子郵件信箱，系統也會在進入模型上下文之前，過濾掉包含一次性驗證碼（OTP）或密碼重設連結的敏感郵件，防止代理或潛在的提示詞注入藉此接管其他外部帳號。
-- **Link by Stripe 單次虛擬卡號**：當代理協助執行線上購物或訂票時，並不會取得使用者的真實信用卡號，而是透過 **Link by Stripe** 產生受金額與單次交易限制的虛擬卡號，搭配 Sentinel 的人工確認彈窗完成結帳。
-
-<figure class="mfig-frame">
-<img src="/images/muse-ai/official-sentinel-checkout.avif" width="960" height="960" alt="Sentinel 結帳授權彈窗官方介面：顯示金額上限、商戶名稱與有效時間供使用者最終核准" loading="lazy" />
-<figcaption>圖 8 // Sentinel 交易授權確認介面（來源：Meta / muse.ai）：代理準備好結帳資訊後必須暫停，由使用者確認商戶、授權金額上限與單次虛擬卡號權限後才會放行付款。</figcaption>
-</figure>
+<p class="mfig-source-note"><strong>延伸閱讀（安全架構深度拆解）：</strong> 想深入了解 <code>systemd-nspawn</code>、<code>seccomp</code>、<code>veth proxy eBPF</code>、<code>SO_PEERCRED</code> 憑證代理解析、Sentinel L4/L7 閘道與 Link by Stripe 單次虛擬卡號實作細節，請參閱專文：<a href="/zh-hant/blog/2026/12-muse-ai-sandbox-security/">Muse AI 沙盒安全架構深度解析：Muse Secure VM、hatch-authd 與 Sentinel</a>。</p>
 
 ---
 
@@ -163,7 +126,7 @@ Meta 在《*How We Built Safety Into Muse*》技術文章中明確指出：**不
 
 <figure class="mfig-frame">
 <img src="/images/muse-ai/unofficial-futurezone-whatsapp.avif" width="1200" height="675" alt="futurezone.at 實測截圖：WhatsApp 介面中的 Muse 按鈕與 iOS App 雙步驟綁定畫面" loading="lazy" />
-<figcaption>圖 9 // 第三方實測：WhatsApp 與 Muse App 綁定流程（來源：futurezone.at）：須先透過獨立 Muse App 完成帳號設定與權限確認，再橋接至 WhatsApp 專屬對話視窗。</figcaption>
+<figcaption>圖 7 // 第三方實測：WhatsApp 與 Muse App 綁定流程（來源：futurezone.at）：須先透過獨立 Muse App 完成帳號設定與權限確認，再橋接至 WhatsApp 專屬對話視窗。</figcaption>
 </figure>
 
 ### 2. 奧地利國鐵 ÖBB 車票預訂三階段實測
@@ -176,7 +139,7 @@ Meta 在《*How We Built Safety Into Muse*》技術文章中明確指出：**不
 
 <figure class="mfig-frame">
 <img src="/images/muse-ai/unofficial-futurezone-oebb-flow.avif" width="1200" height="675" alt="futurezone.at ÖBB 訂票三階段實測截圖：33,20 歐元結帳摘要、Sentinel EUR 35.00 授權視窗與 Cloudflare Turnstile 人工接管" loading="lazy" />
-<figcaption>圖 10 // 第三方實測：ÖBB 車票預訂三階段（來源：futurezone.at）：依序呈現 33,20 € 訂單摘要、Sentinel 的 EUR 35.00／12 小時授權彈窗，以及遇到 Cloudflare Turnstile 時由真人接管 VM 瀏覽器完成驗證。</figcaption>
+<figcaption>圖 8 // 第三方實測：ÖBB 車票預訂三階段（來源：futurezone.at）：依序呈現 33,20 € 訂單摘要、Sentinel 的 EUR 35.00／12 小時授權彈窗，以及遇到 Cloudflare Turnstile 時由真人接管 VM 瀏覽器完成驗證。</figcaption>
 </figure>
 
 這個案例非常具有代表性：它證明了「遠端沙盒瀏覽器＋人工接管（Human-in-the-Loop）」是目前通用 AI 代理在面對現代反爬蟲與人機驗證機制時，最務實且合規的折衷方案。
