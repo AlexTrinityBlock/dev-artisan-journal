@@ -20,14 +20,15 @@ OpenAI 正式推出全新旗艦模型 **GPT-6.3 Astra**（API 模型代號 `gpt-
 在涵蓋代理式編程、科學研究、法律推理、金融交易分析與商業數據科學的九項核心評測中，GPT-6.3 Astra 不僅在多數項目取得最高分，更大幅壓低單次任務成本。在 **Terminal-Bench 4.1** 代理式編程基準測試中，GPT-6.3 Astra 以 **67.3%** 的成績領先 **Claude Fable 5.2**（65.8%）與 **Gemini 4 Neon**（61.2%），且單任務平均成本僅 **\$4.40**，約為 Fable 5.2（\$49.98）的**十分之一**。
 
 <figure class="mfig-fig">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="820" height="310" role="img" aria-label="Terminal-Bench 4.1 accuracy and cost per task comparison">
+  <div class="mfig-scroll">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="820" height="310" role="img" aria-label="Terminal-Bench 4.1 準確率與單任務成本對比">
     <rect width="820" height="310" rx="16" fill="#F0EFEB"/>
-    <text x="28" y="36" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A" letter-spacing="-0.02em">Terminal-Bench 4.1: Highest Accuracy at 1/10th of Fable's Cost</text>
-    <text x="28" y="55" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#8F8E88">Agentic coding score (%) vs. average cost per task (USD) across frontier models</text>
+    <text x="28" y="36" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A" letter-spacing="-0.02em">Terminal-Bench 4.1：最高準確率，成本僅 Fable 的十分之一</text>
+    <text x="28" y="55" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#8F8E88">各前沿模型代理式編程準確率（%）與單任務平均成本（美元）對比</text>
     <line x1="28" y1="68" x2="792" y2="68" stroke="#DEDDD6" stroke-width="0.7"/>
-    <text x="28" y="92" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="0.06em">MODEL</text>
-    <text x="210" y="92" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="0.06em">ACCURACY (50%–70% ZOOMED)</text>
-    <text x="510" y="92" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="0.06em">COST PER TASK (USD)</text>
+    <text x="28" y="92" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="0.06em">模型</text>
+    <text x="210" y="92" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="0.06em">準確率（50%–70% 放大）</text>
+    <text x="510" y="92" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="0.06em">單任務成本（美元）</text>
     <text x="28" y="128" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">GPT-6.3 Astra</text>
     <rect x="210" y="114" width="216" height="20" rx="4" fill="#1C1C1A"/>
     <text x="434" y="128" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#1C1C1A">67.3%</text>
@@ -49,8 +50,9 @@ OpenAI 正式推出全新旗艦模型 **GPT-6.3 Astra**（API 模型代號 `gpt-
     <rect x="510" y="234" width="27" height="20" rx="4" fill="#B0AFA9"/>
     <text x="545" y="248" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="800" fill="#4A4944">$5.82</text>
     <line x1="28" y1="274" x2="792" y2="274" stroke="#DEDDD6" stroke-width="0.7"/>
-    <text x="28" y="294" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#8F8E88" letter-spacing="0.08em">SOURCE: OPENAI GPT-6.3 ASTRA BENCHMARK TABLE (DEC 2026) · LOWER COST IS BETTER</text>
+    <text x="28" y="294" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#8F8E88" letter-spacing="0.08em">資料來源：OPENAI GPT-6.3 ASTRA 基準測試表（2026 年 12 月）· 成本越低越佳</text>
   </svg>
+  </div>
   <figcaption>
     <span class="mfig-fig-title">FIG 01 // Terminal-Bench 4.1 準確率與單任務成本對比</span>
     <span class="mfig-fig-sub">GPT-6.3 Astra 以 67.3% 居首，同時將單任務推論成本控制在 $4.40，不到 Claude Fable 5.2（$49.98）的十分之一。</span>
@@ -160,46 +162,48 @@ OpenAI 正式推出全新旗艦模型 **GPT-6.3 Astra**（API 模型代號 `gpt-
 針對超越單輪推理極限的高難度任務，OpenAI 在 **Codex** 與 **Responses API** 中導入 **Persistent Mode**。此模式允許 GPT-6.3 Astra 針對單一請求自主運行長達 **24 小時**，在過程中反覆驗證假設、建置輔助工具（如自訂渲染器或遊戲通關模擬器），並根據每次嘗試的結果持續迭代改進。
 
 <figure class="mfig-fig">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-label="Persistent Mode accuracy gains on KernelGen 1P and Open Math Problems">
+  <div class="mfig-scroll">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-label="Persistent Mode 在 KernelGen 1P 與開放式數學研究題的準確率提升">
     <rect width="820" height="330" rx="16" fill="#F0EFEB"/>
-    <text x="28" y="36" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A" letter-spacing="-0.02em">Persistent Mode Unlocks +11.2 to +15.7 pts Over Max Effort</text>
-    <text x="28" y="55" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#8F8E88">24-hour autonomous budget in Codex &amp; Responses API vs. single-turn max effort</text>
+    <text x="28" y="36" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A" letter-spacing="-0.02em">Persistent Mode 較 Max Effort 再提升 +11.2 至 +15.7 個百分點</text>
+    <text x="28" y="55" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#8F8E88">Codex 與 Responses API 的 24 小時自主運算預算 vs. 單輪 Max Effort</text>
     <line x1="28" y1="68" x2="792" y2="68" stroke="#DEDDD6" stroke-width="0.7"/>
-    <text x="28" y="92" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">KernelGen 1P (v4) — Custom AI Kernels</text>
+    <text x="28" y="92" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">KernelGen 1P (v4) — 自訂 AI Kernel</text>
     <line x1="28" y1="108" x2="28" y2="275" stroke="#DEDDD6" stroke-width="0.7"/>
     <line x1="210" y1="108" x2="210" y2="275" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
     <line x1="392" y1="108" x2="392" y2="275" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
     <text x="28" y="290" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">0%</text>
     <text x="200" y="290" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">50%</text>
     <text x="374" y="290" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">100%</text>
-    <text x="28" y="124" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#6A6963">GPT-6.2 Astra (max · 23.2m)</text>
+    <text x="28" y="124" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#6A6963">GPT-6.2 Astra (Max · 23.2 分鐘)</text>
     <rect x="28" y="131" width="142" height="18" rx="4" fill="#B0AFA9"/>
     <text x="178" y="144" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="800" fill="#4A4944">39.0%</text>
-    <text x="28" y="174" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">GPT-6.3 Astra (max · 39.6m)</text>
+    <text x="28" y="174" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">GPT-6.3 Astra (Max · 39.6 分鐘)</text>
     <rect x="28" y="181" width="221" height="18" rx="4" fill="#4A4944"/>
     <text x="257" y="194" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="800" fill="#1C1C1A">60.8%</text>
-    <text x="28" y="224" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">GPT-6.3 Astra (persistent 24h · 1,164m)</text>
+    <text x="28" y="224" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">GPT-6.3 Astra (Persistent 24 小時 · 1,164 分鐘)</text>
     <rect x="28" y="231" width="278" height="18" rx="4" fill="#1C1C1A"/>
     <text x="314" y="244" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#1C1C1A">76.5%</text>
     <line x1="416" y1="84" x2="416" y2="292" stroke="#DEDDD6" stroke-width="0.7"/>
-    <text x="436" y="92" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">Open Math Problems (Internal)</text>
+    <text x="436" y="92" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">開放式數學研究題（內部測試）</text>
     <line x1="436" y1="108" x2="436" y2="275" stroke="#DEDDD6" stroke-width="0.7"/>
     <line x1="614" y1="108" x2="614" y2="275" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
     <line x1="792" y1="108" x2="792" y2="275" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
     <text x="436" y="290" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">0%</text>
     <text x="604" y="290" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">50%</text>
     <text x="774" y="290" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">100%</text>
-    <text x="436" y="124" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#6A6963">GPT-6.2 Astra (max · 14.7m)</text>
+    <text x="436" y="124" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#6A6963">GPT-6.2 Astra (Max · 14.7 分鐘)</text>
     <rect x="436" y="131" width="149" height="18" rx="4" fill="#B0AFA9"/>
     <text x="593" y="144" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="800" fill="#4A4944">41.9%</text>
-    <text x="436" y="174" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">GPT-6.3 Astra (max · 44.1m)</text>
+    <text x="436" y="174" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">GPT-6.3 Astra (Max · 44.1 分鐘)</text>
     <rect x="436" y="181" width="240" height="18" rx="4" fill="#4A4944"/>
     <text x="684" y="194" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="800" fill="#1C1C1A">67.3%</text>
-    <text x="436" y="224" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">GPT-6.3 Astra (persistent 24h · 786m)</text>
+    <text x="436" y="224" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">GPT-6.3 Astra (Persistent 24 小時 · 786 分鐘)</text>
     <rect x="436" y="231" width="280" height="18" rx="4" fill="#1C1C1A"/>
     <text x="724" y="244" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#1C1C1A">78.5%</text>
-    <text x="28" y="314" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#8F8E88" letter-spacing="0.08em">SOURCE: OPENAI GPT-6.3 ASTRA ANNOUNCEMENT (DEC 2026)</text>
+    <text x="28" y="314" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#8F8E88" letter-spacing="0.08em">資料來源：OPENAI GPT-6.3 ASTRA 官方公告（2026 年 12 月）</text>
   </svg>
+  </div>
   <figcaption>
     <span class="mfig-fig-title">FIG 06 // Persistent Mode 與 Max Effort 長週期任務表現對比</span>
     <span class="mfig-fig-sub">給予最長 24 小時運算預算後，KernelGen 1P 從 60.8% 躍升至 76.5%，開放式數學研究題從 67.3% 提升至 78.5%。</span>

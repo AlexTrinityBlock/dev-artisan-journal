@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="fig04-title fig04-desc">
+  <title id="fig04-title">OKF v0.3 Trust Tier Calculation and Attested Computation Runtime Gate</title>
+  <desc id="fig04-desc">Two-tier monochrome architecture diagram showing how OKF v0.3 consumers derive document trust tiers and freshness from frontmatter timestamps, and how runtime Attested Computations enforce parameter-only execution and deterministic receipt verification.</desc>
+  <rect width="960" height="520" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="928" height="488" rx="16" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="40" y="50" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A" letter-spacing="-0.02em">OKF v0.3 trust tier evaluation &amp; attested computation gate</text>
+  <text x="40" y="70" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#8F8E88">Static document verification (§5.2–5.5) vs. per-run deterministic attestation (§10.5–10.6)</text>
+  <line x1="40" y1="84" x2="920" y2="84" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <defs>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8F8E88"/>
+    </marker>
+  </defs>
+
+  <!-- Track 1: Document Trust & Freshness -->
+  <text x="40" y="110" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#4A4944" letter-spacing="0.08em">TRACK A · DOCUMENT TRUST TIER &amp; FRESHNESS (DEFINITION-LEVEL, SLOW)</text>
+
+  <!-- Step A1: Compare timestamps -->
+  <rect x="40" y="124" width="224" height="118" rx="10" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="56" y="148" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">1. Filter current events</text>
+  <text x="56" y="168" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#4A4944">verified[].at &gt;= generated.at</text>
+  <text x="56" y="188" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#8F8E88">If an agent edits the concept</text>
+  <text x="56" y="202" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#8F8E88">after human review, older</text>
+  <text x="56" y="216" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#8F8E88">events drop to history only.</text>
+
+  <line x1="264" y1="183" x2="294" y2="183" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-k)"/>
+
+  <!-- Step A2: Derive Trust Tier -->
+  <rect x="298" y="124" width="332" height="118" rx="10" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="314" y="148" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">2. Derive trust tier from actor scheme (§7)</text>
+
+  <rect x="314" y="160" width="96" height="66" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="362" y="180" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#4A4944">unverified</text>
+  <text x="362" y="198" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8.5" fill="#8F8E88">No current</text>
+  <text x="362" y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8.5" fill="#8F8E88">verified event</text>
+
+  <rect x="418" y="160" width="98" height="66" rx="6" fill="#DEDDD6" stroke="#8F8E88" stroke-width="0.9"/>
+  <text x="467" y="180" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#1C1C1A">machine-</text>
+  <text x="467" y="192" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#1C1C1A">confirmed</text>
+  <text x="467" y="210" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" fill="#4A4944">process: / team:</text>
+
+  <rect x="524" y="160" width="92" height="66" rx="6" fill="#1C1C1A"/>
+  <text x="570" y="180" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#F0EFEB">human-</text>
+  <text x="570" y="192" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#F0EFEB">reviewed</text>
+  <text x="570" y="210" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" fill="#C6C5BF">human:&lt;id&gt;</text>
+
+  <line x1="630" y1="183" x2="660" y2="183" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-k)"/>
+
+  <!-- Step A3: Lifecycle & Freshness -->
+  <rect x="664" y="124" width="256" height="118" rx="10" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="680" y="148" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">3. Lifecycle &amp; staleness</text>
+  <text x="680" y="170" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#1C1C1A">status: draft | stable | deprecated</text>
+  <text x="680" y="190" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#4A4944">now &gt;= stale_after → warn</text>
+  <text x="680" y="212" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#8F8E88">Stale = "check again", not "false".</text>
+  <text x="680" y="226" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#8F8E88">Unverified concepts remain consumable.</text>
+
+  <!-- Divider -->
+  <line x1="40" y1="264" x2="920" y2="264" stroke="#DEDDD6" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Track 2: Attested Computation Runtime Gate -->
+  <text x="40" y="290" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#4A4944" letter-spacing="0.08em">TRACK B · ATTESTED COMPUTATION GATE (PER-RUN, DETERMINISTIC, NO LLM IN ATTESTER)</text>
+
+  <!-- B1: Discover & Parameterize -->
+  <rect x="40" y="306" width="196" height="136" rx="10" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="56" y="330" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">1. Parameterize</text>
+  <text x="56" y="350" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#4A4944">Agent reads contract:</text>
+  <text x="56" y="368" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#1C1C1A">runtime: bigquery</text>
+  <text x="56" y="384" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#1C1C1A">parameters: [year]</text>
+  <rect x="52" y="398" width="172" height="30" rx="5" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="138" y="417" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8.5" font-weight="600" fill="#1C1C1A">Values ONLY · no SQL edits</text>
+
+  <line x1="236" y1="374" x2="264" y2="374" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-k)"/>
+
+  <!-- B2: Execute -->
+  <rect x="268" y="306" width="196" height="136" rx="10" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="284" y="330" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">2. Execute</text>
+  <text x="284" y="350" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#4A4944">Runner follows</text>
+  <text x="284" y="366" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#1C1C1A">executor.resource</text>
+  <text x="284" y="388" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#4A4944">Emits runtime receipt:</text>
+  <text x="284" y="406" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#1C1C1A">[job_id, executed_sql,</text>
+  <text x="284" y="420" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#1C1C1A"> result]</text>
+
+  <line x1="464" y1="374" x2="492" y2="374" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-k)"/>
+
+  <!-- B3: Deterministic Attester -->
+  <rect x="496" y="306" width="204" height="136" rx="10" fill="#1C1C1A"/>
+  <text x="512" y="330" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">3. Attest (No LLM)</text>
+  <text x="512" y="350" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#C6C5BF">attester.resource</text>
+  <text x="512" y="370" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#F0EFEB">Re-binds sanctioned SQL</text>
+  <text x="512" y="385" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#F0EFEB">with params &amp; checks</text>
+  <text x="512" y="400" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#F0EFEB">receipt.executed_sql +</text>
+  <text x="512" y="415" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#F0EFEB">authoritative job result.</text>
+  <text x="512" y="432" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#C6C5BF">→ { ok: bool, reason }</text>
+
+  <line x1="700" y1="374" x2="728" y2="374" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-k)"/>
+
+  <!-- B4: Consumer Gate -->
+  <rect x="732" y="306" width="188" height="62" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="748" y="328" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">ok: true → Render</text>
+  <text x="748" y="346" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#4A4944">Show value + receipt ID</text>
+  <text x="748" y="359" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#4A4944">(+ stale warning if expired)</text>
+
+  <rect x="732" y="380" width="188" height="62" rx="8" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="748" y="402" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#4A4944">ok: false → Block</text>
+  <text x="748" y="420" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#8F8E88">Suppress value completely;</text>
+  <text x="748" y="433" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#8F8E88">surface failure reason</text>
+
+  <!-- Footer source line -->
+  <text x="40" y="484" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#8F8E88" letter-spacing="0.08em">SOURCE · OPEN KNOWLEDGE FORMAT (OKF) V0.3 SPECIFICATION (§5.2–5.5, §7, §10.2–10.6)</text>
+</svg>

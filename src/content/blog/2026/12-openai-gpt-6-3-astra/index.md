@@ -20,6 +20,7 @@ OpenAI has introduced **GPT-6.3 Astra** (`gpt-6.3-astra`), its new flagship mode
 Across nine headline evaluations spanning agentic coding, scientific research, legal reasoning, financial deal analysis, and business data science, GPT-6.3 Astra either leads on absolute accuracy or delivers near-parity at a fraction of the per-task cost. On **Terminal-Bench 4.1**, GPT-6.3 Astra reaches **67.3%** at **\$4.40 per task**—scoring higher than both **Claude Fable 5.2** (65.8% at \$49.98) and **Gemini 4 Neon** (61.2% at \$5.82), at roughly **one-tenth of Fable's cost**.
 
 <figure class="mfig-fig">
+  <div class="mfig-scroll">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="820" height="310" role="img" aria-label="Terminal-Bench 4.1 accuracy and cost per task comparison">
     <rect width="820" height="310" rx="16" fill="#F0EFEB"/>
     <text x="28" y="36" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A" letter-spacing="-0.02em">Terminal-Bench 4.1: Highest Accuracy at 1/10th of Fable's Cost</text>
@@ -51,6 +52,7 @@ Across nine headline evaluations spanning agentic coding, scientific research, l
     <line x1="28" y1="274" x2="792" y2="274" stroke="#DEDDD6" stroke-width="0.7"/>
     <text x="28" y="294" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#8F8E88" letter-spacing="0.08em">SOURCE: OPENAI GPT-6.3 ASTRA BENCHMARK TABLE (DEC 2026) · LOWER COST IS BETTER</text>
   </svg>
+  </div>
   <figcaption>
     <span class="mfig-fig-title">FIG 01 // Terminal-Bench 4.1 Accuracy vs. Per-Task Cost</span>
     <span class="mfig-fig-sub">GPT-6.3 Astra leads on accuracy (67.3%) while keeping per-task inference cost at $4.40—over 11x cheaper than Claude Fable 5.2 ($49.98).</span>
@@ -160,6 +162,7 @@ On the creative side, GPT-6.3 Astra also improves storyboard-guided video and an
 For problems that exceed single-turn or standard max-effort reasoning budgets, OpenAI introduced **Persistent Mode** in **Codex** and the **Responses API**. Persistent Mode grants GPT-6.3 Astra up to **24 hours** on a single request—allowing it to test hypotheses, question prior assumptions, build custom tooling (such as renderers or game-playthrough simulators), and iterate across attempts.
 
 <figure class="mfig-fig">
+  <div class="mfig-scroll">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-label="Persistent Mode accuracy gains on KernelGen 1P and Open Math Problems">
     <rect width="820" height="330" rx="16" fill="#F0EFEB"/>
     <text x="28" y="36" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A" letter-spacing="-0.02em">Persistent Mode Unlocks +11.2 to +15.7 pts Over Max Effort</text>
@@ -200,6 +203,7 @@ For problems that exceed single-turn or standard max-effort reasoning budgets, O
     <text x="724" y="244" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#1C1C1A">78.5%</text>
     <text x="28" y="314" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#8F8E88" letter-spacing="0.08em">SOURCE: OPENAI GPT-6.3 ASTRA ANNOUNCEMENT (DEC 2026)</text>
   </svg>
+  </div>
   <figcaption>
     <span class="mfig-fig-title">FIG 06 // Persistent Mode vs. Max Effort on Long-Horizon Benchmarks</span>
     <span class="mfig-fig-sub">Giving GPT-6.3 Astra up to 24 hours boosts KernelGen 1P from 60.8% to 76.5% and open math problems from 67.3% to 78.5%.</span>

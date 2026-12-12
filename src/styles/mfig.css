@@ -188,8 +188,16 @@
 }
 
 .prose-inner .mfig-scroll {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+}
+
+.prose-inner .mfig-scroll > svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .prose-inner figure.mfig {
@@ -440,6 +448,11 @@
 
   .prose-inner figure.mfig > svg,
   .prose-inner figure.mfig > img[src$=".svg"] {
+    min-width: 680px;
+    max-width: none;
+  }
+
+  .prose-inner .mfig-scroll > svg {
     min-width: 680px;
     max-width: none;
   }

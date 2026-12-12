@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="MCP Tasks 協定時序圖 (SEP-2663)">
+  <defs>
+    <style>
+      .mono-sans { font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono-code { font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Monaco, Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1C1C1A" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4A4944" />
+    </marker>
+  </defs>
+
+  <!-- Editorial Paper Ground -->
+  <rect x="0" y="0" width="960" height="540" fill="#F0EFEB" />
+
+  <!-- Header -->
+  <text x="28" y="30" class="mono-sans" font-size="13.5" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">MCP TASKS 協定時序 · 從 OPT-IN 建立到完成或取消</text>
+  <text x="932" y="30" class="mono-code" font-size="10" font-weight="600" letter-spacing="0.06em" text-anchor="end" fill="#8F8E88">SEP-2663 · JSON-RPC 2.0</text>
+  <line x1="28" y1="44" x2="932" y2="44" stroke="#DEDDD6" stroke-width="1" />
+
+  <!-- Actor Headers -->
+  <rect x="172" y="56" width="136" height="28" fill="#1C1C1A" />
+  <text x="240" y="74" class="mono-code" font-size="10.5" font-weight="700" text-anchor="middle" fill="#F0EFEB">MCP 用戶端</text>
+
+  <rect x="592" y="56" width="156" height="28" fill="#1C1C1A" />
+  <text x="670" y="74" class="mono-code" font-size="10.5" font-weight="700" text-anchor="middle" fill="#F0EFEB">MCP 伺服器</text>
+
+  <text x="855" y="74" class="mono-sans" font-size="9.5" font-weight="700" letter-spacing="0.06em" text-anchor="middle" fill="#8F8E88">任務狀態</text>
+
+  <!-- Lifelines -->
+  <line x1="240" y1="84" x2="240" y2="492" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="3 3" />
+  <line x1="670" y1="84" x2="670" y2="492" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="3 3" />
+
+  <!-- Phase 1 Band -->
+  <rect x="28" y="96" width="904" height="90" fill="#FFFFFF" fill-opacity="0.7" stroke="#DEDDD6" stroke-width="0.8" />
+  <rect x="36" y="104" width="118" height="20" fill="#1C1C1A" />
+  <text x="44" y="117.5" class="mono-code" font-size="9" font-weight="700" fill="#F0EFEB">PHASE 01 · 啟用</text>
+  <text x="36" y="142" class="mono-sans" font-size="10" font-weight="600" fill="#4A4944">建立非同步任務</text>
+  <text x="36" y="158" class="mono-code" font-size="8.5" fill="#8F8E88">透過 _meta 宣告</text>
+
+  <!-- Row 1: Client -> Server -->
+  <line x1="240" y1="126" x2="668" y2="126" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow-ink)" />
+  <text x="455" y="118" class="mono-code" font-size="10" font-weight="700" text-anchor="middle" fill="#1C1C1A">tools/call + _meta["io.modelcontextprotocol/tasks"]: { ttl }</text>
+
+  <!-- Row 2: Server -> Client -->
+  <line x1="670" y1="168" x2="242" y2="168" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow-ink)" />
+  <text x="455" y="160" class="mono-code" font-size="10" font-weight="600" text-anchor="middle" fill="#1C1C1A">CreateTaskResult { resultType: "task", taskId, pollInterval }</text>
+  <rect x="795" y="156" width="120" height="22" fill="#1C1C1A" />
+  <text x="855" y="170.5" class="mono-code" font-size="9.5" font-weight="700" text-anchor="middle" fill="#F0EFEB">working</text>
+
+  <!-- Phase 2 Band -->
+  <rect x="28" y="196" width="904" height="88" fill="#FFFFFF" fill-opacity="0.7" stroke="#DEDDD6" stroke-width="0.8" />
+  <rect x="36" y="204" width="118" height="20" fill="#4A4944" />
+  <text x="44" y="217.5" class="mono-code" font-size="9" font-weight="700" fill="#F0EFEB">PHASE 02 · 輪詢</text>
+  <text x="36" y="242" class="mono-sans" font-size="10" font-weight="600" fill="#4A4944">狀態查詢與暫停</text>
+  <text x="36" y="258" class="mono-sans" font-size="8.5" fill="#8F8E88">中途請求補充輸入</text>
+
+  <!-- Row 3: Client -> Server -->
+  <line x1="240" y1="226" x2="668" y2="226" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrow-ink)" />
+  <text x="455" y="218" class="mono-code" font-size="10" font-weight="700" text-anchor="middle" fill="#1C1C1A">tasks/get { taskId }  (或 notifications/tasks/status)</text>
+
+  <!-- Row 4: Server -> Client -->
+  <line x1="670" y1="266" x2="242" y2="266" stroke="#4A4944" stroke-width="1.3" marker-end="url(#arrow-muted)" />
+  <text x="455" y="258" class="mono-code" font-size="10" font-weight="600" text-anchor="middle" fill="#4A4944">{ status: "input_required", elicitation / sampling 請求 }</text>
+  <rect x="795" y="254" width="120" height="22" fill="#4A4944" />
+  <text x="855" y="268.5" class="mono-code" font-size="9.5" font-weight="700" text-anchor="middle" fill="#F0EFEB">input_required</text>
+
+  <!-- Phase 3 Band -->
+  <rect x="28" y="294" width="904" height="114" fill="#FFFFFF" fill-opacity="0.7" stroke="#DEDDD6" stroke-width="0.8" />
+  <rect x="36" y="302" width="118" height="20" fill="#1C1C1A" />
+  <text x="44" y="315.5" class="mono-code" font-size="9" font-weight="700" fill="#F0EFEB">PHASE 03 · 恢復</text>
+  <text x="36" y="340" class="mono-sans" font-size="10" font-weight="600" fill="#4A4944">更新輸入與取回</text>
+  <text x="36" y="356" class="mono-sans" font-size="8.5" fill="#8F8E88">續跑並取得結果</text>
+
+  <!-- Row 5: Client -> Server -->
+  <line x1="240" y1="322" x2="668" y2="322" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow-ink)" />
+  <text x="455" y="314" class="mono-code" font-size="10" font-weight="700" text-anchor="middle" fill="#1C1C1A">tasks/update { taskId, inputPayload }</text>
+
+  <!-- Row 6: Server -> Client -->
+  <line x1="670" y1="358" x2="242" y2="358" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-ink)" />
+  <text x="455" y="350" class="mono-code" font-size="9.5" font-weight="600" text-anchor="middle" fill="#4A4944">{ status: "working" } → 伺服器恢復非同步執行</text>
+  <rect x="795" y="346" width="120" height="20" fill="#1C1C1A" />
+  <text x="855" y="359.5" class="mono-code" font-size="9" font-weight="700" text-anchor="middle" fill="#F0EFEB">working</text>
+
+  <!-- Row 7: Client <-> Server -->
+  <line x1="240" y1="392" x2="668" y2="392" stroke="#1C1C1A" stroke-width="1.4" marker-start="url(#arrow-ink)" marker-end="url(#arrow-ink)" />
+  <text x="455" y="384" class="mono-code" font-size="10" font-weight="700" text-anchor="middle" fill="#1C1C1A">tasks/result { taskId } ⇄ 最終 CallToolResult</text>
+  <rect x="795" y="380" width="120" height="22" fill="#E3E2DB" stroke="#1C1C1A" stroke-width="1" />
+  <text x="855" y="394.5" class="mono-code" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1C1C1A">completed</text>
+
+  <!-- Phase 4 Band -->
+  <rect x="28" y="418" width="904" height="76" fill="#FFFFFF" fill-opacity="0.5" stroke="#DEDDD6" stroke-width="0.8" stroke-dasharray="4 3" />
+  <rect x="36" y="426" width="118" height="20" fill="#8F8E88" />
+  <text x="44" y="439.5" class="mono-code" font-size="9" font-weight="700" fill="#F0EFEB">PHASE 04 · 中止</text>
+  <text x="36" y="464" class="mono-sans" font-size="10" font-weight="600" fill="#6A6963">主動取消任務</text>
+
+  <!-- Row 8: Client -> Server -->
+  <line x1="240" y1="444" x2="668" y2="444" stroke="#6A6963" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-muted)" />
+  <text x="455" y="436" class="mono-code" font-size="10" font-weight="700" text-anchor="middle" fill="#4A4944">tasks/cancel { taskId }</text>
+
+  <!-- Row 9: Server -> Client -->
+  <line x1="670" y1="478" x2="242" y2="478" stroke="#6A6963" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-muted)" />
+  <text x="455" y="470" class="mono-code" font-size="9.5" font-weight="600" text-anchor="middle" fill="#6A6963">{ status: "cancelled" }（不可變終態）</text>
+  <rect x="795" y="466" width="120" height="22" fill="#E3E2DB" stroke="#8F8E88" stroke-width="1" />
+  <text x="855" y="480.5" class="mono-code" font-size="9.5" font-weight="700" text-anchor="middle" fill="#4A4944">cancelled</text>
+
+  <!-- Footer -->
+  <line x1="28" y1="506" x2="932" y2="506" stroke="#DEDDD6" stroke-width="1" />
+  <text x="28" y="525" class="mono-sans" font-size="9.5" font-weight="500" fill="#8F8E88">無狀態相容 · 回傳 CreateTaskResult 後 HTTP 連線即可關閉；taskId 作為跨斷線重連的持久控制代碼。</text>
+</svg>
