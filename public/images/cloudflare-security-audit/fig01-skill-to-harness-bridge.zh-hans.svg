@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" fill="#ffffff"/>
+  <rect x="8" y="8" width="944" height="464" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="16" font-weight="800" fill="#0f172a">从开源 SKILL 到生产级漏洞挖掘框架（HARNESS）</text>
+  <text x="28" y="58" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="12" fill="#64748b">从单仓交互式审查演进至 128 个代码库的舰队级编排</text>
+  <line x1="28" y1="68" x2="932" y2="68" stroke="#cbd5e1" stroke-width="0.8"/>
+
+  <!-- Column 1: Open-Source Skill -->
+  <g transform="translate(28, 82)">
+    <rect x="0" y="0" width="276" height="356" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="12" y="12" width="252" height="24" rx="3" fill="#0f172a"/>
+    <text x="22" y="28" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">01 // 开源 SKILL</text>
+    <text x="14" y="56" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="12.5" font-weight="700" fill="#0f172a">cloudflare/security-audit-skill</text>
+
+    <g transform="translate(12, 70)">
+        <rect x="0" y="0" width="252" height="48" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="10" y="19" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#0f172a">1. Guidance（指引模式）</text>
+        <text x="10" y="37" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11" fill="#334155">交互式安全问答与防护建议</text>
+      </g>
+    <g transform="translate(12, 128)">
+        <rect x="0" y="0" width="252" height="48" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="10" y="19" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2. Unit Review（默认静态）</text>
+        <text x="10" y="37" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11" fill="#334155">单一模块静态安全审查</text>
+      </g>
+    <g transform="translate(12, 186)">
+        <rect x="0" y="0" width="252" height="48" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="10" y="19" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#0f172a">3. Six-Phase Audit（六阶段）</text>
+        <text x="10" y="37" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11" fill="#334155">完整代码库深度安全审计</text>
+      </g>
+    <g transform="translate(12, 244)">
+        <rect x="0" y="0" width="252" height="48" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="10" y="19" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#0f172a">4. Diff Review（差异审查）</text>
+        <text x="10" y="37" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11" fill="#334155">针对 PR 与 Commit 变更审查</text>
+      </g>
+
+    <rect x="12" y="310" width="252" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="138" y="330" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="9.5" font-weight="600" fill="#334155">零依赖 Node.js 验证器 • findings.json</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <line x1="308" y1="260" x2="336" y2="260" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Column 2: Three Walls -->
+  <g transform="translate(342, 82)">
+    <rect x="0" y="0" width="276" height="356" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.2" stroke-dasharray="5 3"/>
+    <rect x="12" y="12" width="252" height="24" rx="3" fill="#334155"/>
+    <text x="22" y="28" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">02 // 扩展瓶颈</text>
+    <text x="14" y="56" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#0f172a">上下文与状态持久化限制</text>
+
+    <g transform="translate(12, 72)">
+        <rect x="0" y="0" width="252" height="64" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <rect x="0" y="0" width="4" height="64" rx="2" fill="#0f172a"/>
+        <text x="14" y="24" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#0f172a">瓶颈 1：上下文 &lt;25% 上限</text>
+        <text x="14" y="46" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11" fill="#334155">每个阶段隔离 Subagent 与全新状态</text>
+      </g>
+    <g transform="translate(12, 148)">
+        <rect x="0" y="0" width="252" height="64" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <rect x="0" y="0" width="4" height="64" rx="2" fill="#0f172a"/>
+        <text x="14" y="24" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#0f172a">瓶颈 2：SQLite 状态存储</text>
+        <text x="14" y="46" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11" fill="#334155">(run_id, repo, stage) 断点续跑</text>
+      </g>
+    <g transform="translate(12, 224)">
+        <rect x="0" y="0" width="252" height="64" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <rect x="0" y="0" width="4" height="64" rx="2" fill="#0f172a"/>
+        <text x="14" y="24" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#0f172a">瓶颈 3：跨仓符号图谱</text>
+        <text x="14" y="46" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11" fill="#334155">跨代码库调用链与符号解析</text>
+      </g>
+
+    <rect x="12" y="310" width="252" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="138" y="330" text-anchor="middle" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="9.5" font-weight="600" fill="#334155">单一会话会触及 Token 与状态天花板</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <line x1="622" y1="260" x2="650" y2="260" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Column 3: Production Fleet Harness -->
+  <g transform="translate(656, 82)">
+    <rect x="0" y="0" width="276" height="356" rx="6" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/>
+    <rect x="12" y="12" width="252" height="24" rx="3" fill="#334155"/>
+    <text x="22" y="28" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">03 // 生产级 HARNESS</text>
+    <text x="14" y="56" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">舰队级大规模编排</text>
+
+    <g transform="translate(12, 72)">
+        <rect x="0" y="0" width="252" height="64" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+        <text x="12" y="26" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="14" font-weight="800" fill="#ffffff">128 个代码库</text>
+        <text x="12" y="48" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11" fill="#cbd5e1">全组织持续性安全审计范围</text>
+      </g>
+    <g transform="translate(12, 148)">
+        <rect x="0" y="0" width="252" height="64" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+        <text x="12" y="26" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="14" font-weight="800" fill="#ffffff">50–200 Workers</text>
+        <text x="12" y="48" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11" fill="#cbd5e1">并行沙箱隔离执行节点</text>
+      </g>
+    <g transform="translate(12, 224)">
+        <rect x="0" y="0" width="252" height="64" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+        <text x="12" y="26" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="14" font-weight="800" fill="#ffffff">最长 14 小时扫描</text>
+        <text x="12" y="48" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11" fill="#cbd5e1">端到端舰队级执行预算</text>
+      </g>
+
+    <rect x="12" y="310" width="252" height="32" rx="4" fill="#334155"/>
+    <text x="138" y="330" text-anchor="middle" font-family="Inter, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="9.5" font-weight="600" fill="#f8fafc">确定性工作流编排 + LLM 深度推理</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="28" y="458" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono CJK SC, monospace" font-size="9.5" font-weight="600" fill="#64748b">数据来源：CLOUDFLARE SECURITY-AUDIT-SKILL 与 VULNERABILITY HARNESS 架构</text>
+</svg>

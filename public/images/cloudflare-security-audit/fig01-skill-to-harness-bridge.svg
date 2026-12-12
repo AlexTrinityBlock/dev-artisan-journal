@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" fill="#ffffff"/>
+  <rect x="8" y="8" width="944" height="464" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="800" fill="#0f172a">FROM OPEN-SOURCE SKILL TO PRODUCTION HARNESS</text>
+  <text x="28" y="58" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" fill="#64748b">Bridging single-repo interactive audits to 128-repo fleet orchestration</text>
+  <line x1="28" y1="68" x2="932" y2="68" stroke="#cbd5e1" stroke-width="0.8"/>
+
+  <!-- Column 1: Open-Source Skill -->
+  <g transform="translate(28, 82)">
+    <rect x="0" y="0" width="276" height="356" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="12" y="12" width="252" height="24" rx="3" fill="#0f172a"/>
+    <text x="22" y="28" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">01 // OPEN-SOURCE SKILL</text>
+    <text x="14" y="56" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="12.5" font-weight="700" fill="#0f172a">cloudflare/security-audit-skill</text>
+
+    <g transform="translate(12, 70)">
+        <rect x="0" y="0" width="252" height="48" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="10" y="19" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#0f172a">1. Guidance</text>
+        <text x="10" y="37" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#334155">Interactive Q&amp;A &amp; secure patterns</text>
+      </g>
+    <g transform="translate(12, 128)">
+        <rect x="0" y="0" width="252" height="48" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="10" y="19" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2. Unit Review</text>
+        <text x="10" y="37" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#334155">Default static analysis mode</text>
+      </g>
+    <g transform="translate(12, 186)">
+        <rect x="0" y="0" width="252" height="48" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="10" y="19" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#0f172a">3. Six-Phase Audit</text>
+        <text x="10" y="37" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#334155">Full codebase security sweep</text>
+      </g>
+    <g transform="translate(12, 244)">
+        <rect x="0" y="0" width="252" height="48" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="10" y="19" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#0f172a">4. Diff Review</text>
+        <text x="10" y="37" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#334155">PR &amp; commit delta inspection</text>
+      </g>
+
+    <rect x="12" y="310" width="252" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="138" y="330" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#334155">Zero-dep validators • findings.json</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <line x1="308" y1="260" x2="336" y2="260" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Column 2: Three Walls -->
+  <g transform="translate(342, 82)">
+    <rect x="0" y="0" width="276" height="356" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.2" stroke-dasharray="5 3"/>
+    <rect x="12" y="12" width="252" height="24" rx="3" fill="#334155"/>
+    <text x="22" y="28" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">02 // SCALING WALLS</text>
+    <text x="14" y="56" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Context &amp; Persistence Limits</text>
+
+    <g transform="translate(12, 72)">
+        <rect x="0" y="0" width="252" height="64" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <rect x="0" y="0" width="4" height="64" rx="2" fill="#0f172a"/>
+        <text x="14" y="24" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Wall 1: Context &lt;25% Cap</text>
+        <text x="14" y="46" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#334155">Subagent isolation &amp; fresh state per stage</text>
+      </g>
+    <g transform="translate(12, 148)">
+        <rect x="0" y="0" width="252" height="64" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <rect x="0" y="0" width="4" height="64" rx="2" fill="#0f172a"/>
+        <text x="14" y="24" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Wall 2: SQLite State Store</text>
+        <text x="14" y="46" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#334155">(run_id, repo, stage) resume &amp; retry</text>
+      </g>
+    <g transform="translate(12, 224)">
+        <rect x="0" y="0" width="252" height="64" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+        <rect x="0" y="0" width="4" height="64" rx="2" fill="#0f172a"/>
+        <text x="14" y="24" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Wall 3: Cross-Repo Graph</text>
+        <text x="14" y="46" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#334155">Shared symbol &amp; call-graph resolution</text>
+      </g>
+
+    <rect x="12" y="310" width="252" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="138" y="330" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Single sessions hit token &amp; state limits</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <line x1="622" y1="260" x2="650" y2="260" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Column 3: Production Fleet Harness -->
+  <g transform="translate(656, 82)">
+    <rect x="0" y="0" width="276" height="356" rx="6" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/>
+    <rect x="12" y="12" width="252" height="24" rx="3" fill="#334155"/>
+    <text x="22" y="28" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">03 // PRODUCTION HARNESS</text>
+    <text x="14" y="56" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Fleet-Scale Orchestration</text>
+
+    <g transform="translate(12, 72)">
+        <rect x="0" y="0" width="252" height="64" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+        <text x="12" y="26" font-family="Inter, DejaVu Sans, sans-serif" font-size="14" font-weight="800" fill="#ffffff">128 Repositories</text>
+        <text x="12" y="48" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#cbd5e1">Continuous org-wide audit scope</text>
+      </g>
+    <g transform="translate(12, 148)">
+        <rect x="0" y="0" width="252" height="64" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+        <text x="12" y="26" font-family="Inter, DejaVu Sans, sans-serif" font-size="14" font-weight="800" fill="#ffffff">50–200 Workers</text>
+        <text x="12" y="48" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#cbd5e1">Parallel sandboxed execution</text>
+      </g>
+    <g transform="translate(12, 224)">
+        <rect x="0" y="0" width="252" height="64" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+        <text x="12" y="26" font-family="Inter, DejaVu Sans, sans-serif" font-size="14" font-weight="800" fill="#ffffff">14h Max Sweep</text>
+        <text x="12" y="48" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" fill="#cbd5e1">End-to-end fleet budget</text>
+      </g>
+
+    <rect x="12" y="310" width="252" height="32" rx="4" fill="#334155"/>
+    <text x="138" y="330" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" font-weight="600" fill="#f8fafc">Deterministic orchestration + LLM</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="28" y="458" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#64748b">SOURCE: CLOUDFLARE SECURITY-AUDIT-SKILL &amp; VULNERABILITY HARNESS ARCHITECTURE</text>
+</svg>
