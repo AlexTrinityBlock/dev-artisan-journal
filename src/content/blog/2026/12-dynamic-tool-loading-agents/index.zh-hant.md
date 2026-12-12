@@ -1,5 +1,5 @@
 ---
-title: "別在對話中途改寫 tools：不破 KV Cache 的通用 Agent 動態工具載入架構"
+title: "高效應用上下文與 KV Cache 的動態載入工具方法"
 description: "為什麼在對話中途改寫 tools[] 會摧毀 vLLM、SGLang 與 API 閘道上的 KV Cache——以及如何透過凍結三個靜態 Meta-Tools 來保留 100% 的 Prefix Cache 命中率。"
 pubDate: 2026-12-11
 category: "Agent Engineering"
@@ -242,12 +242,48 @@ function cosineSimilarity(a: number[], b: number[]): number {
 
 請注意這套設計的錯誤邊界有多乾淨：一旦模型猜錯了 enum 值或漏掉某個必填的巢狀欄位，`handleCall` 會在微秒級內於本地攔截並回傳結構化的 `validationErrors` 陣列。MCP 伺服器永遠不會收到格式錯誤的請求流量，而模型也能在下一個回合立刻修好精確的 JSON 路徑。
 
-## 不改寫 `tools[]` 的 MCP `2026-07-28` 生命週期與快取提示
+## MCP `2026-07-28` Client Best Practices：動態載入與快取協作規範
 
-在多租戶或支援熱重載（hot-reloading）的環境中，工具幾乎不可能是靜態不變的。MCP 伺服器可能會在使用者完成驗證後開放新的資料庫遷移工具，或者在工作區切換為唯讀模式時撤銷寫入工具。**MCP `2026-07-28` Client Best Practices** 正式定義了兩項核心生命週期原語來處理動態目錄：
+在多租戶或支援熱重載（hot-reloading）的企業環境中，工具目錄幾乎不可能是靜態不變的。MCP 伺服器可能會在使用者完成驗證後開放新的資料庫遷移工具，或者在工作區切換為唯讀模式時撤銷寫入工具。**MCP `2026-07-28` Client Best Practices** 系統性地定義了 Host 如何在不破壞推論引擎 Prompt Cache／KV Cache 的前提下，管理動態工具目錄、檢索策略與執行生命週期。
 
-- **`server/discover`：** 回傳可用能力以及明確的快取詮釋資料——具體包含 `ttlMs`（Host 可快取該目錄的時間長度）與 `cacheScope`（`"session"`、`"global"` 或 `"request"`）。
-- **`subscriptions/listen`（`notifications/tools/list_changed`）：** 允許 Host 訂閱推播通知，只要伺服器的工具定義在工作階段中途發生變更，便能即時收到通知。
+### Host 背景索引、1%–5% 門檻與 Dynamic Server Management
+
+規範明確建議由 Host 在背景呼叫 `tools/list` 建立本地工具索引，而非在 Turn 0 將所有伺服器的完整 Schema 塞進 Prompt：
+
+- **1%–5% Context Window 切換門檻：** 當所有已連線 MCP 伺服器的工具定義總量低於模型 Context Window 的 **1%–5%** 時，直接全量預載（preload）能省去額外的探索往返；一旦超過此門檻（例如企業級多伺服器環境動輒 **約 150K tokens**），Host 就應該切換為漸進式載入，將初始工具定義壓縮至 **約 2K tokens**。
+- **Dynamic Server Management：** 動態掛載新伺服器尚可透過延遲載入或附加方式處理，但**斷開或移除 MCP Server 應視為對話邊界操作（conversation boundary）**，避免在對話中途刪除既有前綴而引爆整段 Prompt Cache 失效。此外，Host 可搭配 **Agent Skills** 在技能定義中明確宣告所需的 MCP Server，僅在啟用特定 Skill 時按需連線對應伺服器。
+
+### 4 種檢索策略比較與搜尋架構選擇
+
+針對 Tool Search 的實作，MCP `2026-07-28` 規範比較了四種檢索策略的權衡：
+
+| 檢索策略 | 核心機制 | 延遲與成本特性 | 適用場景與限制 |
+| :--- | :--- | :--- | :--- |
+| **Keyword（`BM25 / regex`）** | 基於工具名稱、參數鍵與描述關鍵字的詞彙比對或正規表達式 | 極低延遲、零推論成本、完全決定性 | 精確指令與已知命名空間表現最佳；對語義同義詞較弱 |
+| **Embedding 向量語義檢索** | 將查詢與工具描述投影至向量空間計算餘弦相似度 | 低延遲、低成本（本地或輕量嵌入模型） | 適合跨伺服器自然語言意圖匹配；建議搭配同義詞擴展 |
+| **Subagent 挑選** | 交由輕量級模型（如 Claude Haiku / Gemini Flash）閱讀目錄並挑出候選工具 | 語義理解與歧義排除效果極佳，但**推論成本與延遲較高** | 適合工具描述高度重疊、需要跨多步驟推理篩選的複雜任務 |
+| **Hybrid 混合檢索** | 結合 `BM25` 精確詞彙分數與向量語義相似度進行融合排序（如 RRF） | 兼顧召回率與精確率，成本可控 | 大型多租戶生產環境的首選基準架構 |
+
+至於**何時採用原廠內建搜尋 vs. 自建 Host 搜尋**：若使用的是模型供應商原生支援的搜尋端點（且無複雜權限隔離需求），可直接採用原廠內建搜尋以降低整合複雜度；但若需要**領域專屬排序（domain-specific ranking）**、**多租戶權限過濾（RBAC）**，或需要跨多個推理供應商維持一致行為，則應在 Host 端實作自建搜尋層。
+
+### 3 種詳細層級與按來源 Server 分群
+
+為了把每回合的 Token 開銷壓到最低，規範建議將工具呈現劃分為三個漸進式詳細層級，並對應三段式元工具工作流：
+
+1. **`name-only`：** 僅回傳工具名稱與所屬來源 Server（對應目錄層，適合初始高基數瀏覽）。
+2. **`name-and-description`：** 回傳名稱、簡短用途描述與來源分群（對應 **`search_tools`** 的 Catalog 階段，讓模型足以判斷候選工具是否相關）。
+3. **`full-schema`：** 回傳完整的 JSON Schema `inputSchema`、`outputSchema` 與範例（對應 **`get_tool_details`** 的 Inspect 階段，僅針對選中的 1–3 個工具按需載入，隨後透過 **`call_tool`** 進入 Execute 階段）。
+
+在多伺服器環境下，`search_tools` 的回傳清單應**依來源 Server 分群（group by source server）**，幫助模型快速區分同名或功能相近的工具（例如 `github-prod` 與 `github-staging` 中的 `create_issue`）。
+
+### 生命週期、Host 快取與 Prompt Cache 協作
+
+MCP `2026-07-28` 定義了完整的目錄生命週期與快取失效規則：
+
+- **`server/discover` 與快取詮釋資料：** 回傳可用能力與 `ttlMs`（Host 可快取目錄的時間長度）及 `cacheScope`（`"session"`、`"global"` 或 `"request"`）。
+- **`subscriptions/listen`（`toolsListChanged: true`）：** 允許 Host 訂閱伺服器推播。關鍵規則在於：**一旦收到 `notifications/tools/list_changed`，即使 `ttlMs` 尚未到期，Host 也必須立即將對應快取失效並重新抓取。**
+- **Host 端定義 Memoization：** 針對未變更的工具定義，Host 應在本地進行 memoization，避免對同一工作階段重複注入相同 Schema。
+- **與 Prompt Cache 協作的兩條官方路徑：** 為了防止熱重載破壞已建立的 KV Cache，MCP 官方明確建議採用以下兩種模式之一：要嘛**只在 cache breakpoint 之後追加（append）**新載入的工具定義，要嘛**統一經由簽章完全穩定的 `call_tool({ name, args })` 元工具呼叫**，讓 `tools[]` 前綴在整個工作階段保持凍結。
 
 如果你的 Client 在收到 `notifications/tools/list_changed` 或 `ttlMs` 過期時，天真地去更新 LLM 的 `tools[]` 陣列，就會立刻觸發前面提到的 KV Cache 失效懲罰。然而在 3-Meta-Tool 架構下，**Host 只會更新自己本地的 `MetaToolHarness` 註冊表**：
 
@@ -268,6 +304,26 @@ function cosineSimilarity(a: number[], b: number[]): number {
 2. **在沙盒記憶體中執行：** 模型撰寫一小段腳本呼叫這些 Stub，在記憶體中串接分頁回應、過濾 500 筆錯誤日誌，最後只回傳彙整後的結果。
 3. **透過 `extract(value, ExpectedType)` 處理無型別伺服器：** 許多社群 MCP 伺服器會省略 `outputSchema`，直接回傳非結構化的 JSON 資料塊。在像 `pctx` 這類 Code Mode 執行環境中，Host 會暴露一個執行期輔助函式 `extract(value, ExpectedType)`，在沙盒內依據模型指定的 Schema 驗證並窄化無型別的工具輸出——將超過 100K+ tokens 的原始中介 Payload 壓縮成僅約 **~15 tokens** 的強型別輸出放進 `messages[]`。
 
+### Code Mode 的錯誤處理與 6 項沙盒安全規範
+
+在 Code Mode 下，MCP 工具回傳的 `isError: true` 不應只是靜默回傳 JSON 物件，而應由沙盒執行期**轉換為語言層級的例外（Exception）拋出**，讓模型撰寫的腳本能透過 `try/catch` 區塊進行自我修正、重試或回退。同時，**MCP `2026-07-28` Client Best Practices** 針對沙盒執行環境訂定了 **6 項強制性安全邊界**：
+
+1. **逐次 HITL 授權或腳本分類授權：** 涉及狀態變更或高風險操作的呼叫必須經過 Human-in-the-Loop（HITL）確認，或依據腳本意圖與工具風險等級實施分類預授權（scoped script approval）。
+2. **跨 Server 不可信資料流檢查：** 嚴格追蹤與隔離來自外部低信任度 MCP Server 的資料，防止其輸出被未經消毒地直接當作高權限內部 Server 的操作參數（防範間接 Prompt Injection）。
+3. **網路隔離：** 沙盒容器與執行期預設停用任意出站／入站網路存取，僅能透過 Host 注入的受控 RPC Stub 與授權 MCP Server 通訊。
+4. **憑證不進沙盒：** OAuth Token、API Key 與連線密鑰必須完全保留在 Host 層；沙盒內程式碼永遠不可讀取原始憑證，只能呼叫已代為簽章的代理介面。
+5. **資源與逾時限制：** 對每次腳本執行施加嚴格的 CPU 時間、記憶體上限、迴圈步數與 wall-clock timeout，防止無限迴圈或資源耗盡攻擊。
+6. **輸出過濾與截斷：** 腳本最終回傳給 `messages[]` 的 `stdout`／回傳值必須經過敏感資訊遮罩與大小截斷，避免沙盒運算後的巨量輸出再次灌爆 Context Window。
+
+## MCP Progressive Disclosure Charter（`2026-06`）標準化藍圖
+
+除了 Client 端的實作指引外，MCP 官方社群亦透過 **Progressive Disclosure Charter** 推進協定層級的標準化演進：
+
+- **工作小組沿革與狀態：** 該章程於 **2026-06-18** 正式成立，並於 **2026-09-21** 由原名 *Primitive Grouping* 正式更名為 **Progressive Disclosure Working Group**，目前處於 **`Active Exploration`**（積極探索）階段。
+- **涵蓋 4 大 MCP 原語與三大核心痛點：** 漸進式揭露的設計並不限於單一原語，而是完整涵蓋 MCP 的四大核心原語——**`Tools`**、**`Resources`**、**`Prompts`** 與 **`Tasks`**，旨在同時解決三大架構痛點：**上下文過載（context overload）**、**推論成本與延遲低效（cost & latency inefficiency）**，以及**開發者體驗不佳（poor DX）**。
+- **3 條技術路線與 SEP 推進機制：** 工作小組聚焦於三條互補的技術路線——**Grouping（`MCP Grouping Convention v0.1`）**、**Tool Search** 與 **Code Mode**；規範要求所有參考實作**至少必須支援 Python 與 TypeScript**，並透過標準的 **SEP（Specification Enhancement Proposal）流程**逐步推進協定演化，刻意避免在生態尚未成熟前過早強制實施單一、具破壞性的規格變更。
+- **明確範疇邊界與跨組協作：** 章程明確劃定了責任邊界——**基於權限隱藏原語（permission-based hiding）明確列為 *Out of Scope***（屬於安全存取控制層而非漸進式揭露問題）；MCP Server 的註冊與跨網路探索歸屬 **Registry WG**；同時本工作小組與 **Skills Over MCP WG**（將技能定義與動態伺服器需求結合）及 **Tool Annotations IG**（工具行為標籤與風險分級）保持緊密協作。
+
 ## 生產環境檢查清單
 
 在將動態工具載入推上生產環境前，請先確認以下四項不變原則：
@@ -277,4 +333,14 @@ function cosineSimilarity(a: number[], b: number[]): number {
 3. **在 Host 端去重與驗證：** 在 `get_tool_details` 中追蹤每個工作階段已抓取的 Schema 版本，並在 `call_tool` 接觸任何 MCP 伺服器之前先執行 Ajv 驗證。
 4. **面對大型 Payload 時升級為 Code Mode：** 用 3-Meta-Tool 模式維持 Schema 精簡，並用沙盒化的 Code Mode 執行環境將中介資料留在 `messages[]` 之外。
 
-<p class="mfig-source-note"><span class="mfig-source-label">原文出處</span> <a href="https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices">Model Context Protocol: Client Best Practices (2026-07-28)</a> · <a href="https://modelcontextprotocol.io/community/working-groups/progressive-disclosure">Model Context Protocol: Progressive Disclosure Charter (2026-06)</a> · <a href="https://developers.openai.com/api/docs/guides/tools-tool-search">OpenAI API Guide: Tool search</a></p>
+## 權威外部工程與學術佐證
+
+本文所採用的 3-Meta-Tool 架構與 KV-Cache 凍結策略，與目前業界及學術界多項公開的基準實測與系統文件相互印證：
+
+- **延遲載入工具定義與 >85% Token 節省：** [Introducing advanced tool use on the Claude Developer Platform](https://www.anthropic.com/research/advanced-tool-use) 與 [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) 說明了透過 `defer_loading` 僅在需要時載入工具定義，如何在保留準確率的同時減少超過 85% 的初始 Token 消耗。
+- **快取前綴順序（`tools` → `system` → `messages`）：** [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) 明確規範了 `tools` → `system` → `messages` 的快取階層與前綴失效邊界，證實任意改寫 `tools[]` 會使後續所有前綴快取失效。
+- **生產環境 KV-Cache 命中率與工具遮罩原則：** [Context Engineering for AI Agents: Lessons from Building Manus](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) 分享了 Manus 在生產環境中將 KV-Cache 命中率視為首要指標的經驗，指出在對話中途增刪工具定義會直接破壞快取前綴，應維持靜態前置定義並改以狀態遮罩或動態探索應對。
+- **Code Mode 沙盒執行與 99.9% 壓縮：** [Code execution with MCP: Building more efficient agents](https://www.anthropic.com/research/code-execution-with-mcp)、[Code Mode: the better way to use MCP](https://blog.cloudflare.com/code-mode/) 以及 [Code Mode: give agents an entire API in 1,000 tokens](https://blog.cloudflare.com/code-mode-mcp/) 驗證了以 `search()` 搭配沙盒 `execute()` 取代直接將大型工具回傳塞入對話歷史，可將整個 API 介面壓縮至約 1,000 tokens（最高達 99.9% 壓縮率）。
+- **底層推理引擎的 Radix 與區塊前綴快取：** [SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104)（`arXiv:2312.07104`）提出 RadixAttention 以樹狀結構重用跨回合前綴 KV Cache，而 [Automatic Prefix Caching](https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/) 則闡述了 vLLM 如何以固定大小區塊雜湊共享前綴——兩者皆要求 `tools[]` 序列化位元組在工作階段內維持完全不變。
+
+<p class="mfig-source-note"><span class="mfig-source-label">原文出處</span> <a href="https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices">Model Context Protocol: Client Best Practices (2026-07-28)</a> · <a href="https://modelcontextprotocol.io/community/working-groups/progressive-disclosure">Model Context Protocol: Progressive Disclosure Charter (2026-06)</a> · <a href="https://developers.openai.com/api/docs/guides/tools-tool-search">OpenAI API Guide: Tool search</a> · <a href="https://www.anthropic.com/research/advanced-tool-use">Introducing advanced tool use on the Claude Developer Platform</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool">Tool search tool</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Prompt caching</a> · <a href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus">Context Engineering for AI Agents: Lessons from Building Manus</a> · <a href="https://www.anthropic.com/research/code-execution-with-mcp">Code execution with MCP: Building more efficient agents</a> · <a href="https://blog.cloudflare.com/code-mode/">Code Mode: the better way to use MCP</a> · <a href="https://blog.cloudflare.com/code-mode-mcp/">Code Mode: give agents an entire API in 1,000 tokens</a> · <a href="https://arxiv.org/abs/2312.07104">SGLang: Efficient Execution of Structured Language Model Programs</a> · <a href="https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/">Automatic Prefix Caching</a></p>

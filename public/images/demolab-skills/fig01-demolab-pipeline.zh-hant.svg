@@ -1,82 +1,153 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
   <defs>
     <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0f172a"/>
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#18181b"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#2563eb"/>
     </marker>
   </defs>
 
-  <rect width="960" height="460" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <!-- Outer Canvas -->
+  <rect width="960" height="460" rx="12" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
 
   <!-- Header -->
-  <text x="32" y="34" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#64748b">WORKFLOW · GOOGLE-GEMINI/DEMOLAB/SKILLS</text>
-  <text x="32" y="60" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="19" font-weight="800" fill="#0f172a">demolab 三大生產級 Skill 工作流：深度研究 → 前端設計 → 4K 視差</text>
-  <text x="32" y="81" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12.5" font-weight="400" fill="#475569">每個 Skill 皆強制執行步數預算、去模板化設計約束與自動化驗證</text>
-  <line x1="32" y1="96" x2="928" y2="96" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="28" y="30" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#71717a">WORKFLOW · GOOGLE-GEMINI/DEMOLAB/SKILLS</text>
+  <text x="28" y="56" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="18.5" font-weight="800" fill="#18181b">demolab 三大生產級 Skill 工作流：深度研究 → 前端設計 → 4K 視差</text>
+  <text x="28" y="76" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="400" fill="#52525b">嚴格步數預算、去模板化版面規範與自動化 WCAG 驗證</text>
+  <line x1="28" y1="92" x2="932" y2="92" stroke="#e4e4e7" stroke-width="1"/>
 
-  <!-- Stage 1 -->
-  <rect x="32" y="114" width="274" height="280" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="32" y="114" width="274" height="5" rx="2.5" fill="#0f172a"/>
-  <rect x="48" y="132" width="168" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="58" y="146" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10" font-weight="700" fill="#475569">STAGE 01 · 深度研究</text>
-  <text x="48" y="174" font-family="DejaVu Sans Mono, monospace" font-size="15.5" font-weight="800" fill="#0f172a">deep-research</text>
-  <text x="48" y="193" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" fill="#475569">實證驅動的多路綜合</text>
-  <line x1="48" y1="206" x2="290" y2="206" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- ==================== STAGE 01: deep-research ==================== -->
+  <rect x="28" y="108" width="278" height="288" rx="10" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/>
+  <rect x="28" y="108" width="278" height="4" rx="2" fill="#18181b"/>
 
-  <rect x="48" y="218" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="60" y="239" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">平行子代理多路檢索</text>
-  <rect x="48" y="260" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="60" y="281" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">嚴格 8–12 步預算上限</text>
-  <rect x="48" y="302" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="60" y="323" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">一手來源交叉驗證</text>
+  <rect x="44" y="124" width="136" height="19" rx="4" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="52" y="137" font-family="DejaVu Sans Mono, Noto Sans CJK TC, sans-serif" font-size="9.5" font-weight="700" fill="#52525b">STAGE 01 · 深度研究</text>
+  <text x="44" y="163" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="15" font-weight="800" fill="#18181b">deep-research</text>
+  <text x="44" y="180" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" fill="#52525b">實證驅動的多路綜合</text>
+  <line x1="44" y1="192" x2="290" y2="192" stroke="#e4e4e7" stroke-width="1"/>
 
-  <rect x="48" y="350" width="242" height="28" rx="5" fill="#0f172a"/>
-  <text x="169" y="368" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">盲測偏好率 &gt;90%</text>
+  <!-- Mini Fan-Out / Fan-In Graph -->
+  <rect x="44" y="202" width="246" height="74" rx="6" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+  <path d="M 76 239 C 96 239, 98 216, 120 216" fill="none" stroke="#a1a1aa" stroke-width="1.2"/>
+  <line x1="76" y1="239" x2="120" y2="239" stroke="#18181b" stroke-width="1.2"/>
+  <path d="M 76 239 C 96 239, 98 262, 120 262" fill="none" stroke="#a1a1aa" stroke-width="1.2"/>
+  <path d="M 212 216 C 234 216, 236 239, 256 239" fill="none" stroke="#a1a1aa" stroke-width="1.2"/>
+  <line x1="212" y1="239" x2="256" y2="239" stroke="#2563eb" stroke-width="1.4"/>
+  <path d="M 212 262 C 234 262, 236 239, 256 239" fill="none" stroke="#a1a1aa" stroke-width="1.2"/>
+  <circle cx="64" cy="239" r="12" fill="#18181b"/>
+  <text x="64" y="242.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#ffffff">Q</text>
+  <rect x="120" y="208" width="92" height="16" rx="4" fill="#ffffff" stroke="#d4d4d8" stroke-width="1"/>
+  <text x="166" y="219" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="600" fill="#52525b">subagent-1</text>
+  <rect x="120" y="231" width="92" height="16" rx="4" fill="#ffffff" stroke="#18181b" stroke-width="1.1"/>
+  <text x="166" y="242" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700" fill="#18181b">subagent-2</text>
+  <rect x="120" y="254" width="92" height="16" rx="4" fill="#ffffff" stroke="#d4d4d8" stroke-width="1"/>
+  <text x="166" y="265" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="600" fill="#52525b">subagent-3</text>
+  <circle cx="268" cy="239" r="12" fill="#2563eb"/>
+  <text x="268" y="242.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#ffffff">S</text>
 
-  <!-- Arrow 1 -> 2 -->
-  <line x1="310" y1="254" x2="337" y2="254" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+  <!-- 8-12 Step Budget Bar -->
+  <rect x="44" y="284" width="246" height="54" rx="6" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="54" y="300" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10" font-weight="700" fill="#18181b">步數預算：8–12 步</text>
+  <text x="280" y="300" text-anchor="end" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="9.5" font-weight="600" fill="#52525b">一手來源驗證</text>
+  <rect x="54" y="308" width="16" height="8" rx="1.5" fill="#18181b"/>
+  <rect x="73" y="308" width="16" height="8" rx="1.5" fill="#18181b"/>
+  <rect x="92" y="308" width="16" height="8" rx="1.5" fill="#18181b"/>
+  <rect x="111" y="308" width="16" height="8" rx="1.5" fill="#18181b"/>
+  <rect x="130" y="308" width="16" height="8" rx="1.5" fill="#18181b"/>
+  <rect x="149" y="308" width="16" height="8" rx="1.5" fill="#18181b"/>
+  <rect x="168" y="308" width="16" height="8" rx="1.5" fill="#18181b"/>
+  <rect x="187" y="308" width="16" height="8" rx="1.5" fill="#18181b"/>
+  <rect x="206" y="308" width="16" height="8" rx="1.5" fill="#2563eb"/>
+  <rect x="225" y="308" width="16" height="8" rx="1.5" fill="#2563eb"/>
+  <rect x="244" y="308" width="16" height="8" rx="1.5" fill="#2563eb"/>
+  <rect x="263" y="308" width="16" height="8" rx="1.5" fill="#2563eb"/>
+  <text x="54" y="330" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="9.5" fill="#71717a">平行子代理展開 · 交叉核對</text>
 
-  <!-- Stage 2 -->
-  <rect x="343" y="114" width="274" height="280" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="343" y="114" width="274" height="5" rx="2.5" fill="#334155"/>
-  <rect x="359" y="132" width="168" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="369" y="146" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10" font-weight="700" fill="#475569">STAGE 02 · 前端設計</text>
-  <text x="359" y="174" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="800" fill="#0f172a">gemini-frontend-design</text>
-  <text x="359" y="193" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" fill="#475569">客製化編輯級介面</text>
-  <line x1="359" y1="206" x2="601" y2="206" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Stage 1 Badge -->
+  <rect x="44" y="350" width="246" height="30" rx="5" fill="#18181b"/>
+  <text x="167" y="369" text-anchor="middle" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="700" fill="#ffffff">盲測偏好率 &gt;90%</text>
 
-  <rect x="359" y="218" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="371" y="239" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">專屬視覺方向定義</text>
-  <rect x="359" y="260" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="371" y="281" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">嚴格去模板化規範</text>
-  <rect x="359" y="302" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="371" y="323" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">禁用眉標與 50/50 對半切分</text>
+  <!-- Flow Arrow 1 -> 2 -->
+  <circle cx="308" cy="252" r="2.5" fill="#18181b"/>
+  <line x1="310" y1="252" x2="335" y2="252" stroke="#18181b" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
 
-  <rect x="359" y="350" width="242" height="28" rx="5" fill="#0f172a"/>
-  <text x="480" y="368" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">設計勝率 67% / 75%</text>
+  <!-- ==================== STAGE 02: gemini-frontend-design ==================== -->
+  <rect x="341" y="108" width="278" height="288" rx="10" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/>
+  <rect x="341" y="108" width="278" height="4" rx="2" fill="#2563eb"/>
 
-  <!-- Arrow 2 -> 3 -->
-  <line x1="621" y1="254" x2="648" y2="254" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+  <rect x="357" y="124" width="136" height="19" rx="4" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="365" y="137" font-family="DejaVu Sans Mono, Noto Sans CJK TC, sans-serif" font-size="9.5" font-weight="700" fill="#52525b">STAGE 02 · 前端設計</text>
+  <text x="357" y="163" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="14.5" font-weight="800" fill="#18181b">gemini-frontend-design</text>
+  <text x="357" y="180" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" fill="#52525b">客製化編輯級介面</text>
+  <line x1="357" y1="192" x2="603" y2="192" stroke="#e4e4e7" stroke-width="1"/>
 
-  <!-- Stage 3 -->
-  <rect x="654" y="114" width="274" height="280" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="654" y="114" width="274" height="5" rx="2.5" fill="#475569"/>
-  <rect x="670" y="132" width="168" height="20" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="680" y="146" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10" font-weight="700" fill="#475569">STAGE 03 · 4K 視差</text>
-  <text x="670" y="174" font-family="DejaVu Sans Mono, monospace" font-size="15.5" font-weight="800" fill="#0f172a">nano-banana-parallax</text>
-  <text x="670" y="193" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" fill="#475569">多層景深與質檢管線</text>
-  <line x1="670" y1="206" x2="912" y2="206" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Mini Asymmetric Editorial vs Crossed-out 50/50 Split -->
+  <rect x="357" y="202" width="246" height="96" rx="6" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+  <rect x="369" y="213" width="76" height="58" rx="4" fill="#ffffff" stroke="#d4d4d8" stroke-width="1"/>
+  <line x1="407" y1="217" x2="407" y2="267" stroke="#d4d4d8" stroke-width="1"/>
+  <rect x="375" y="222" width="26" height="38" rx="2" fill="#f4f4f5"/>
+  <rect x="413" y="222" width="26" height="38" rx="2" fill="#f4f4f5"/>
+  <line x1="373" y1="217" x2="441" y2="267" stroke="#71717a" stroke-width="1.6"/>
+  <line x1="441" y1="217" x2="373" y2="267" stroke="#71717a" stroke-width="1.6"/>
+  <text x="407" y="286" text-anchor="middle" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="8.5" font-weight="600" fill="#71717a">禁用 50/50 切分</text>
 
-  <rect x="670" y="218" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="682" y="239" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">4K Nano Banana 3 RGBA 圖層</text>
-  <rect x="670" y="260" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="682" y="281" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">layer_pipeline.mjs 去背處理</text>
-  <rect x="670" y="302" width="242" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="682" y="323" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Playwright WCAG 對比度質檢</text>
+  <rect x="457" y="213" width="134" height="58" rx="4" fill="#ffffff" stroke="#18181b" stroke-width="1.2"/>
+  <rect x="465" y="221" width="68" height="7" rx="1.5" fill="#18181b"/>
+  <rect x="465" y="232" width="52" height="5" rx="1.5" fill="#52525b"/>
+  <rect x="465" y="242" width="28" height="3" rx="1" fill="#2563eb"/>
+  <rect x="465" y="250" width="64" height="4" rx="1" fill="#e4e4e7"/>
+  <rect x="465" y="258" width="48" height="4" rx="1" fill="#e4e4e7"/>
+  <rect x="541" y="221" width="42" height="24" rx="2" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="0.8"/>
+  <rect x="541" y="249" width="42" height="4" rx="1" fill="#d4d4d8"/>
+  <rect x="541" y="257" width="30" height="4" rx="1" fill="#e4e4e7"/>
+  <text x="524" y="286" text-anchor="middle" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="8.5" font-weight="700" fill="#18181b">非對稱編輯級版面</text>
 
-  <rect x="670" y="350" width="242" height="28" rx="5" fill="#0f172a"/>
-  <text x="791" y="368" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">WCAG &gt;= 4.5:1 / &gt;= 3.0:1</text>
+  <!-- Anti-template summary strip -->
+  <rect x="357" y="306" width="246" height="32" rx="6" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="480" y="326" text-anchor="middle" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="10" font-weight="600" fill="#52525b">禁用眉標 · 專屬視覺方向定義</text>
 
-  <!-- Footer strip -->
-  <rect x="32" y="408" width="896" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="480" y="429" text-anchor="middle" font-family="DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="600" fill="#334155">實證事實 (deep-research)  →  專屬介面 (gemini-frontend-design)  →  4K 景深與質檢 (nano-banana-parallax)</text>
+  <!-- Stage 2 Badge -->
+  <rect x="357" y="350" width="246" height="30" rx="5" fill="#2563eb"/>
+  <text x="480" y="369" text-anchor="middle" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="700" fill="#ffffff">設計勝率 67% / 75%</text>
+
+  <!-- Flow Arrow 2 -> 3 -->
+  <circle cx="621" cy="252" r="2.5" fill="#18181b"/>
+  <line x1="623" y1="252" x2="648" y2="252" stroke="#18181b" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+
+  <!-- ==================== STAGE 03: nano-banana-parallax ==================== -->
+  <rect x="654" y="108" width="278" height="288" rx="10" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/>
+  <rect x="654" y="108" width="278" height="4" rx="2" fill="#18181b"/>
+
+  <rect x="670" y="124" width="146" height="19" rx="4" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="678" y="137" font-family="DejaVu Sans Mono, Noto Sans CJK TC, sans-serif" font-size="9.5" font-weight="700" fill="#52525b">STAGE 03 · 4K 視差</text>
+  <text x="670" y="163" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="15" font-weight="800" fill="#18181b">nano-banana-parallax</text>
+  <text x="670" y="180" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" fill="#52525b">多層景深與質檢管線</text>
+  <line x1="670" y1="192" x2="916" y2="192" stroke="#e4e4e7" stroke-width="1"/>
+
+  <!-- Mini 3-Layer Isometric Z-Parallax Stack -->
+  <rect x="670" y="202" width="246" height="96" rx="6" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+  <line x1="734" y1="212" x2="734" y2="288" stroke="#d4d4d8" stroke-width="1" stroke-dasharray="2,2"/>
+  <polygon points="734,210 784,222 734,234 684,222" fill="#e4e4e7" stroke="#71717a" stroke-width="1"/>
+  <line x1="786" y1="222" x2="806" y2="222" stroke="#a1a1aa" stroke-width="1"/>
+  <text x="812" y="225" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#52525b">z-scene (4K)</text>
+  <polygon points="734,236 784,248 734,260 684,248" fill="#f4f4f5" stroke="#52525b" stroke-width="1.2"/>
+  <line x1="786" y1="248" x2="806" y2="248" stroke="#71717a" stroke-width="1"/>
+  <text x="812" y="251" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#18181b">z-mid (RGBA)</text>
+  <polygon points="734,262 784,274 734,286 684,274" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
+  <circle cx="734" cy="274" r="2.5" fill="#2563eb"/>
+  <line x1="786" y1="274" x2="806" y2="274" stroke="#18181b" stroke-width="1"/>
+  <text x="812" y="277" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="800" fill="#18181b">z-near (RGBA)</text>
+
+  <!-- Pipeline strip -->
+  <rect x="670" y="306" width="246" height="32" rx="6" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="793" y="326" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#52525b">layer_pipeline.mjs · Playwright QA</text>
+
+  <!-- Stage 3 Badge -->
+  <rect x="670" y="350" width="246" height="30" rx="5" fill="#18181b"/>
+  <text x="793" y="369" text-anchor="middle" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11" font-weight="700" fill="#ffffff">WCAG &gt;= 4.5:1 / &gt;= 3.0:1</text>
+
+  <!-- Footer Summary Bar -->
+  <rect x="28" y="410" width="904" height="34" rx="6" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="480" y="431" text-anchor="middle" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, sans-serif" font-size="11.5" font-weight="600" fill="#52525b">實證事實 (deep-research)  →  專屬介面 (gemini-frontend-design)  →  4K 景深與質檢 (nano-banana-parallax)</text>
 </svg>

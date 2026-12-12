@@ -1,5 +1,5 @@
 ---
-title: "Don't Mutate the Toolbox: Cache-Safe Dynamic Tool Loading for AI Agents"
+title: "Dynamic Tool Loading for High-Efficiency Context and KV Cache"
 description: "Why mutating tools[] mid-conversation destroys KV Cache on vLLM, SGLang, and API gateways—and how freezing three static meta-tools preserves 100% prefix cache hits."
 pubDate: 2026-12-11
 category: "Agent Engineering"
@@ -242,39 +242,90 @@ function cosineSimilarity(a: number[], b: number[]): number {
 
 Notice how clean the failure boundaries are: if the model guesses an enum value or omits a required nested field, `handleCall` catches it locally in microseconds and returns a structured `validationErrors` array. The MCP server never receives malformed traffic, and the model fixes the exact JSON path on the very next turn.
 
-## MCP `2026-07-28` Lifecycle & Cache Hints Without Mutating `tools[]`
+## MCP `2026-07-28` Client Best Practices: Discovery, Lifecycle & Prompt Caching
 
-In multi-tenant or hot-reloading environments, tools are rarely static. An MCP server might expose new database migration tools after a user authenticates, or revoke write tools when a workspace switches to read-only mode. The **MCP `2026-07-28` Client Best Practices** formalize three lifecycle primitives for handling dynamic catalogs:
+In multi-tenant or hot-reloading environments, tools are rarely static. The **MCP `2026-07-28` Client Best Practices** formalize how Hosts index, retrieve, and cache dynamic server capabilities without bloating the context window or breaking KV Cache prefixes:
 
-- **`server/discover`:** Returns available capabilities alongside explicit caching metadata—specifically `ttlMs` (how long the Host may cache the catalog) and `cacheScope` (`"session"`, `"global"`, or `"request"`).
-- **`subscriptions/listen` (`notifications/tools/list_changed`):** Allows the Host to subscribe to push notifications whenever a server's tool definitions change mid-session.
+- **Background Indexing & the 1%–5% Threshold:** Instead of dumping every server's full `tools/list` payload into the prompt, the Host fetches and indexes `tools/list` in the background. When total tool schemas exceed **1%–5% of the context window** (for example, **~150K tokens** under eager loading vs. **~2K tokens** under progressive discovery), the Host switches to deferred discovery.
+- **Dynamic Server Management:** Connect and disconnect MCP servers lazily per task, but treat **server disconnection as a conversation-boundary operation**—disconnecting or removing servers mid-conversation mutates the prompt prefix and invalidates KV/prompt caches. Pair dynamic server activation with **Agent Skills** that explicitly declare their required MCP servers so the Host only connects what the active skill needs.
+- **Three Detail / Granularity Levels & Grouping:** Expose progressive detail levels—`name-only`, `name-and-description`, and `full-schema`—mapped directly to **Catalog** (`search_tools`), **Inspect** (`get_tool_details`), and **Execute** (`call_tool`), optionally organized via server-based grouping so models can browse a server's domain before pulling full JSON Schemas.
 
-If your client naively updates the LLM's `tools[]` array when `notifications/tools/list_changed` fires or `ttlMs` expires, you immediately trigger the KV Cache invalidation penalty described above. With the 3-Meta-Tool architecture, however, **the Host updates only its local `MetaToolHarness` registry**:
+### Four Discovery Strategies Compared
+
+The `2026-07-28` specification outlines four retrieval strategies for Host-side `search_tools` implementations:
+
+| Strategy | Mechanism | Strengths | Trade-offs |
+| :--- | :--- | :--- | :--- |
+| **Keyword (`BM25` / regex)** | Lexical matching over tool names, descriptions, and server tags | Zero-latency, deterministic, zero external model cost | Misses synonyms when user intent and tool naming diverge |
+| **Embedding (vector similarity)** | Semantic nearest-neighbor search over pre-embedded tool definitions | Handles paraphrased queries and broad natural-language intents | Requires embedding index maintenance when catalogs change |
+| **Subagent-based** | Lightweight model (e.g., Claude Haiku or Gemini Flash) filters candidate catalogs | Strong reasoning over ambiguous multi-step tool needs | Adds subagent inference latency and token cost per search |
+| **Hybrid** | Combines BM25/regex exact-match signals with vector similarity or reranking | Balances exact identifier recall with semantic flexibility | Slightly more Host indexing complexity |
+
+Use **built-in provider search** (such as Anthropic `tool_search_tool` or OpenAI `tool_search`) when standard lexical/semantic ranking suffices and you want zero Host index maintenance; use **custom Host search** when you need domain-specific ranking signals, multi-server namespace weighting, or strict per-user **ACL filtering** before tool names ever reach the model.
+
+### Lifecycle Events, Memoization & Prompt-Cache Preservation
+
+To keep Host indexes fresh without invalidating LLM KV caches, MCP `2026-07-28` defines explicit cache-control and invalidation primitives:
+
+- **`server/discover` & `ttlMs` / `cacheScope`:** Returns available capabilities alongside explicit caching hints (`ttlMs` and `"session"`, `"global"`, or `"request"` scope) plus host-side **definition memoization** across turns.
+- **`subscriptions/listen` (`toolsListChanged: true`) & `notifications/tools/list_changed`:** When a server emits `notifications/tools/list_changed`, the Host immediately invalidates cached `tools/list`, `server/discover`, and `resources/read` entries—even before `ttlMs` expires.
+- **Explicit Prompt-Cache Guidance:** MCP `2026-07-28` explicitly warns against mutating the leading `tools[]` prefix mid-session. Clients must either **append newly discovered definitions after the cache breakpoint** or **route all execution through a stable `call_tool({ name, args })` meta-tool** so the leading prefix stays frozen.
+
+With the 3-Meta-Tool architecture, `notifications/tools/list_changed` updates **only the Host's local `MetaToolHarness` registry**:
 
 1. `notifications/tools/list_changed` arrives from an MCP server.
-2. The Host calls `tools/list` on that server, re-indexes its BM25/embedding entries, recompiles Ajv validators, and bumps each modified tool's `version` hash.
+2. The Host calls `tools/list` on that server, invalidates stale `server/discover` / `resources/read` caches, re-indexes its BM25/embedding entries, recompiles Ajv validators, and bumps each modified tool's `version` hash.
 3. The LLM's `tools[]` prefix stays **100% frozen**.
 4. If the model calls a stale tool version or a removed tool, `get_tool_details` detects the version mismatch and serves the updated schema, while `call_tool` returns a structured `isError: true` message instructing the model to re-discover the updated signature.
 
-## Composing Discovery with MCP Code Mode
+## Composing Discovery with MCP Code Mode & the Progressive Disclosure Charter
 
 Progressive discovery solves **schema bloat**, not **payload bloat**. If an agent queries a Prometheus server or GitHub issues API and receives 500 JSON records per call, sequential `call_tool` turns will still flood `messages[]` with 100,000+ tokens of raw data.
 
-The **MCP Progressive Disclosure Charter (`2026-06`)** pairs Tool Search with **MCP Code Mode**: instead of passing large intermediate payloads through the model's context window, the Host executes model-authored orchestration scripts inside a sandboxed runtime (**Deno**, **`isolated-vm`**, **Wasmtime**, **Monty**, or **`pctx`**).
+The **MCP Progressive Disclosure Charter (`2026-06`)**—chartered on `2026-06-18` and renamed on `2026-09-21` from the *Primitive Grouping* Working Group to the **Progressive Disclosure Working Group** (status: `Active Exploration`)—addresses context overload, cost/latency inefficiency, and poor DX across **all four MCP primitives** (`Tools`, `Resources`, `Prompts`, and `Tasks`). Rather than mandating a single breaking spec change upfront, the working group runs **three technical tracks** with Python and TypeScript reference extensions feeding into the **SEP (Specification Enhancement Proposal) process**:
 
-Composing the two patterns works naturally:
+1. **Grouping (`MCP Grouping Convention v0.1`):** Hierarchical server/domain grouping for progressive catalog navigation.
+2. **Tool Search:** Standardized search and deferred schema inspection patterns.
+3. **Code Mode:** Sandboxed execution of model-authored orchestration scripts (**Deno**, **`isolated-vm`**, **Wasmtime**, **Monty**, or **`pctx`**) against typed stubs.
+
+The Charter also sets clear **scope boundaries**: privilege- and security-based tool hiding is explicitly **Out of Scope**; server discovery and registries belong to the **Registry WG**; and cross-cutting ergonomics overlap with the **Skills Over MCP WG** and **Tool Annotations IG**.
+
+Composing Tool Search with Code Mode works naturally:
 
 1. **Discover & Compile Typed Stubs:** Once `get_tool_details` resolves `inputSchema` and `outputSchema` for a small set of tools, the Host compiles those schemas into typed TypeScript, Python, or WIT function stubs inside the sandbox.
-2. **Execute in Sandbox Memory:** The model writes a short script that calls the stubs, joins multi-page responses, filters 500 error logs in memory, and returns only the aggregated result.
-3. **Handle Untyped Servers with `extract(value, ExpectedType)`:** Many community MCP servers omit `outputSchema` and return unstructured JSON blobs. Inside Code Mode runtimes like `pctx`, the Host exposes a runtime `extract(value, ExpectedType)` helper that validates and narrows untyped tool outputs against a model-specified schema inside the sandbox—collapsing ~100K+ tokens of raw intermediate payloads down to **~15 tokens** of typed output in `messages[]`.
+2. **Execute in Sandbox Memory & Catch `isError: true`:** The model writes a short script that calls the stubs, joins multi-page responses, filters 500 error logs in memory, and returns only the aggregated result. Inside Code Mode runtimes, MCP tool responses with `isError: true` are converted into **thrown exceptions** so the script's `try/catch` blocks can handle retries or fallbacks locally without an extra LLM turn.
+3. **Handle Untyped Servers with `extract(value, ExpectedType)`:** Many community MCP servers omit `outputSchema` and return unstructured JSON blobs. Inside runtimes like `pctx`, the Host exposes `extract(value, ExpectedType)` to validate and narrow untyped outputs against a model-specified schema inside the sandbox—collapsing ~100K+ tokens of raw intermediate payloads down to **~15 tokens** of typed output in `messages[]`.
+
+### Six Code Mode Sandbox Security Rules
+
+Executing model-generated code against live MCP tools requires enforcing six sandbox invariants from the `2026-07-28` Client Best Practices:
+
+1. **Per-call HITL or categorical script approval:** Require human-in-the-loop confirmation for destructive tool calls or categorical approval of the script's declared tool capabilities before execution.
+2. **Cross-server untrusted data flow protection:** Prevent untrusted outputs read from one MCP server (e.g., an external issue or email) from silently triggering privileged mutations on another server without policy checks.
+3. **Network isolation:** Block arbitrary outbound HTTP/DNS sockets from the sandbox; allow communication only through the Host's mediated MCP tool stubs.
+4. **No credential exposure:** Never inject API keys, OAuth tokens, or environment secrets into sandbox memory—credentials stay strictly inside the Host's MCP transport layer.
+5. **Resource limits:** Enforce strict CPU time, memory caps, and maximum tool-call budgets to stop infinite loops or runaway fan-out.
+6. **Output filtering:** Scrub or bound script `stdout`/return payloads before injecting them back into `messages[]` to prevent prompt injection or context flooding.
 
 ## Production Checklist
 
 Before shipping dynamic tool loading in production, verify these four invariants:
 
 1. **Respect the 1%–5% threshold:** Progressive discovery adds 1–2 extra round-trips. If your entire toolset fits under **1%–5% of the context window**, eager loading with deterministic key ordering is faster and simpler.
-2. **Freeze and canonicalize `tools[]`:** Never mutate `tools[]` mid-session, and canonicalize JSON key order at Turn 0 so vLLM 16-token blocks and SGLang radix nodes never split.
+2. **Freeze and canonicalize `tools[]`:** Never mutate `tools[]` mid-session, treat server disconnection as a conversation-boundary operation, and canonicalize JSON key order at Turn 0 so vLLM 16-token blocks and SGLang radix nodes never split.
 3. **Deduplicate and validate in the Host:** Track fetched schema versions per session in `get_tool_details`, and run Ajv validation in `call_tool` before touching any MCP server.
-4. **Escalate to Code Mode for large payloads:** Keep schemas small with the 3-Meta-Tool pattern, and keep intermediate data out of `messages[]` with sandboxed Code Mode execution.
+4. **Escalate to Code Mode for large payloads:** Keep schemas small with the 3-Meta-Tool pattern, and keep intermediate data out of `messages[]` with sandboxed Code Mode execution under the six security invariants.
 
-<p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices">Model Context Protocol: Client Best Practices (2026-07-28)</a> · <a href="https://modelcontextprotocol.io/community/working-groups/progressive-disclosure">Model Context Protocol: Progressive Disclosure Charter (2026-06)</a> · <a href="https://developers.openai.com/api/docs/guides/tools-tool-search">OpenAI API Guide: Tool search</a></p>
+## Authoritative External Evidence
+
+- [Introducing advanced tool use on the Claude Developer Platform](https://www.anthropic.com/research/advanced-tool-use) (Anthropic): `defer_loading: true` + Tool Search Tool cuts token bloat (>85%) while maintaining selection accuracy past 30–50 tools.
+- [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) (Anthropic Docs): Keeping the base tool-search prefix stable preserves prompt caching while lazily loading task-relevant schemas.
+- [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) (Anthropic Docs): Documents the strict `tools` → `system` → `messages` prefix evaluation hierarchy, explaining why mutating `tools[]` invalidates the entire downstream cache.
+- [Context Engineering for AI Agents: Lessons from Building Manus](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) (Manus): Identifies KV-cache hit rate as the single most critical production agent metric and warns against dynamically adding/removing tool definitions mid-iteration.
+- [Code execution with MCP: Building more efficient agents](https://www.anthropic.com/research/code-execution-with-mcp) (Anthropic): Demonstrates progressive MCP tool discovery and sandboxed execution to prevent schema and payload bloat.
+- [Code Mode: the better way to use MCP](https://blog.cloudflare.com/code-mode/) (Cloudflare): Replaces massive upfront tool lists with sandboxed execution against typed interfaces.
+- [Code Mode: give agents an entire API in 1,000 tokens](https://blog.cloudflare.com/code-mode-mcp/) (Cloudflare): Pairs `search()` and `execute()` to collapse ~1.17M schema tokens down to ~1,000 tokens (99.9% reduction).
+- [SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104) (LMSYS / UC Berkeley, arXiv:2312.07104): RadixAttention radix-tree KV cache indexing explains why identical leading token prefixes (`system + tools`) are reused and why leading-token changes break prefix matching.
+- [Automatic Prefix Caching](https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/) (vLLM Docs): Block-hash-based prefix caching (`enable_prefix_caching=True`) validates why mutating `tools[]` at the prompt root forces full KV recomputation.
+
+<p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices">Model Context Protocol: Client Best Practices (2026-07-28)</a> · <a href="https://modelcontextprotocol.io/community/working-groups/progressive-disclosure">Model Context Protocol: Progressive Disclosure Charter (2026-06)</a> · <a href="https://developers.openai.com/api/docs/guides/tools-tool-search">OpenAI API Guide: Tool search</a> · <a href="https://www.anthropic.com/research/advanced-tool-use">Introducing advanced tool use on the Claude Developer Platform</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool">Tool search tool</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Prompt caching</a> · <a href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus">Context Engineering for AI Agents: Lessons from Building Manus</a> · <a href="https://www.anthropic.com/research/code-execution-with-mcp">Code execution with MCP: Building more efficient agents</a> · <a href="https://blog.cloudflare.com/code-mode/">Code Mode: the better way to use MCP</a> · <a href="https://blog.cloudflare.com/code-mode-mcp/">Code Mode: give agents an entire API in 1,000 tokens</a> · <a href="https://arxiv.org/abs/2312.07104">SGLang: Efficient Execution of Structured Language Model Programs</a> · <a href="https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/">Automatic Prefix Caching</a></p>

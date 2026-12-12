@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#18181b"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#71717a"/>
+    </marker>
+    <style>
+      .f-sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1120" height="460" fill="#ffffff"/>
+  <rect x="16" y="16" width="1088" height="428" rx="12" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="60" y="52" class="f-mono" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#71717a">FIG. 01 · EXECUTION &amp; SAFETY ARCHITECTURE</text>
+  <text x="60" y="78" class="f-sans" font-size="20" font-weight="700" letter-spacing="-0.3" fill="#18181b">Muse AI 4-Stage Execution &amp; Safety Loop</text>
+  <text x="60" y="98" class="f-sans" font-size="12.5" font-weight="400" fill="#52525b">Isolated Linux VM runtime with Sentinel egress ACL, authd credential surrogation, and human takeover gate</text>
+
+  <!-- Stage 1: User Intent -->
+  <g transform="translate(60, 122)">
+    <rect width="220" height="206" rx="8" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.2"/>
+    <rect x="16" y="16" width="26" height="20" rx="4" fill="#18181b"/>
+    <text x="29" y="30" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#ffffff">01</text>
+    <text x="52" y="30" class="f-sans" font-size="14" font-weight="700" fill="#18181b">User Intent</text>
+    <line x1="16" y1="48" x2="204" y2="48" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="18" y="72" class="f-sans" font-size="12" fill="#27272a">• App &amp; Muse Spaces</text>
+    <text x="18" y="96" class="f-sans" font-size="12" fill="#27272a">• WhatsApp Bridge</text>
+    <text x="18" y="120" class="f-sans" font-size="12" fill="#27272a">• Voice &amp; Image Prompt</text>
+    <text x="18" y="144" class="f-sans" font-size="12" fill="#27272a">• Persistent Goals &amp; Ideas</text>
+    <line x1="16" y1="168" x2="204" y2="168" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="188" class="f-mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#71717a">INPUT SURFACE</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="284" y1="225" x2="314" y2="225" stroke="#18181b" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <!-- Stage 2: Muse Secure VM -->
+  <g transform="translate(320, 122)">
+    <rect width="220" height="206" rx="8" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.2"/>
+    <rect x="16" y="16" width="26" height="20" rx="4" fill="#18181b"/>
+    <text x="29" y="30" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#ffffff">02</text>
+    <text x="52" y="30" class="f-sans" font-size="14" font-weight="700" fill="#18181b">Muse Secure VM</text>
+    <line x1="16" y1="48" x2="204" y2="48" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="18" y="72" class="f-sans" font-size="12" fill="#27272a">• systemd-nspawn Linux</text>
+    <text x="18" y="96" class="f-sans" font-size="12" fill="#27272a">• Isolated Chromium</text>
+    <text x="18" y="120" class="f-sans" font-size="12" fill="#27272a">• LUKS Encrypted Disk</text>
+    <text x="18" y="144" class="f-sans" font-size="12" fill="#27272a">• Workspace Artifacts</text>
+    <line x1="16" y1="168" x2="204" y2="168" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="188" class="f-mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#71717a">SANDBOXED RUNTIME</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="544" y1="225" x2="574" y2="225" stroke="#18181b" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <!-- Stage 3: Sentinel & authd Gate -->
+  <g transform="translate(580, 122)">
+    <rect width="220" height="206" rx="8" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
+    <rect x="16" y="16" width="26" height="20" rx="4" fill="#18181b"/>
+    <text x="29" y="30" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#ffffff">03</text>
+    <text x="52" y="30" class="f-sans" font-size="14" font-weight="700" fill="#18181b">Sentinel &amp; authd</text>
+    <line x1="16" y1="48" x2="204" y2="48" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="18" y="72" class="f-sans" font-size="12" fill="#27272a">• Domain Egress ACL</text>
+    <text x="18" y="96" class="f-sans" font-size="12" fill="#27272a">• Credential Surrogation</text>
+    <text x="18" y="120" class="f-sans" font-size="12" fill="#27272a">• OTP &amp; Secret Filter</text>
+    <text x="18" y="144" class="f-sans" font-size="12" fill="#27272a">• Policy Gatekeeper</text>
+    <line x1="16" y1="168" x2="204" y2="168" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="188" class="f-mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#18181b">SECURITY BOUNDARY</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="804" y1="225" x2="834" y2="225" stroke="#18181b" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <!-- Stage 4: Human Approval / Takeover -->
+  <g transform="translate(840, 122)">
+    <rect width="220" height="206" rx="8" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.2"/>
+    <rect x="16" y="16" width="26" height="20" rx="4" fill="#18181b"/>
+    <text x="29" y="30" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#ffffff">04</text>
+    <text x="52" y="30" class="f-sans" font-size="14" font-weight="700" fill="#18181b">Human Takeover</text>
+    <line x1="16" y1="48" x2="204" y2="48" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="18" y="72" class="f-sans" font-size="12" fill="#27272a">• Approve / Deny Prompt</text>
+    <text x="18" y="96" class="f-sans" font-size="12" fill="#27272a">• Live Browser Control</text>
+    <text x="18" y="120" class="f-sans" font-size="12" fill="#27272a">• Checkout &amp; Booking Gate</text>
+    <text x="18" y="144" class="f-sans" font-size="12" fill="#27272a">• Audit &amp; Memory Update</text>
+    <line x1="16" y1="168" x2="204" y2="168" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="188" class="f-mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#71717a">HUMAN-IN-THE-LOOP</text>
+  </g>
+
+  <!-- Return Feedback Loop -->
+  <path d="M 950 328 L 950 374 L 170 374 L 170 334" fill="none" stroke="#71717a" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#arrow-muted)"/>
+  <rect x="355" y="361" width="410" height="24" rx="12" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="560" y="377" text-anchor="middle" class="f-sans" font-size="11.5" font-weight="500" fill="#52525b">Verified outcome, artifacts &amp; follow-through state return to User Intent</text>
+
+  <!-- Footer Source Line -->
+  <line x1="60" y1="406" x2="1060" y2="406" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="60" y="426" class="f-mono" font-size="9.5" font-weight="500" letter-spacing="1" fill="#71717a">SOURCE: MUSE AI SAFETY &amp; ARCHITECTURE DOCUMENTATION · 2026</text>
+  <text x="1060" y="426" text-anchor="end" class="f-mono" font-size="9.5" font-weight="500" letter-spacing="1" fill="#71717a">DEV ARTISAN // JOURNAL</text>
+</svg>
