@@ -4,10 +4,10 @@ description: "深入解析 ok-use（v1.1.0，Apache-2.0）如何以 Windows UI A
 pubDate: 2026-12-13
 category: "AI Engineering"
 tags: ["AI Agents", "Windows", "Computer Use", "MCP", "UI Automation", "Playwright", "Codex", "Claude Code"]
-keywords: ["ok-use", "Windows 電腦操作", "Windows computer use", "Coding Agent", "MCP 伺服器", "Windows UI Automation", "UIA", "MSAA", "UIPI 權限隔離", "UAC 提權伺服器", "背景視窗控制", "Playwright CDP 持久連線", "ok_use.client", "Agent Skill", "Codex CLI", "Claude Code", "Antigravity"]
+keywords: ["ok-use", "Windows 電腦操作", "Windows computer use", "Coding Agent", "MCP 伺服器", "Windows UI Automation", "UIA", "MSAA", "無障礙樹", "UIPI 權限隔離", "UAC 提權伺服器", "背景視窗控制", "Playwright CDP 持久連線", "ok_use.client", "Agent Skill", "Codex CLI", "Claude Code", "Antigravity"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "11 min read"
+readTime: "12 分鐘閱讀"
 cardImage: "./cover.webp"
 cardImageAlt: "ok-use Windows 電腦操作文章封面圖，展示無障礙樹自動化、背景控制、一次性 UAC 提權架構與 3.9 倍成本降幅"
 ---
@@ -32,20 +32,31 @@ cardImageAlt: "ok-use Windows 電腦操作文章封面圖，展示無障礙樹�
 
 ## 2. `ok-use` 的核心解法
 
-### 文字優先於截圖（UIA 與 MSAA）
+### 什麼是 Windows 無障礙樹？（文字優先於截圖）
 
-`ok-use` 不靠拍照辨識座標，而是直接查詢 **Windows UI Automation（UIA）** 與 **MSAA** 無障礙樹：
+在談底層 API 之前，先用白話理解什麼是**無障礙樹（Accessibility Tree）**。這套機制最初是為了讓 **Windows Narrator（朗讀程式）** 或 **NVDA** 等螢幕報讀軟體，能把畫面上的介面朗讀給視障使用者聽而設計的。因此，每個原生 Windows 應用程式都會對外暴露一棵即時的結構化控制項樹（`button`、`edit`、`combobox`、`checkbox`、`tabitem` 等），每個節點都帶有角色、名稱、螢幕座標與目前數值。
 
-- `find_elements` 會回傳結構化元件代號（例如 `e12 button "Save" @[x, y, w, h]`），過濾查詢僅消耗**數十個 Token**（整視窗也僅數百個），遠低於單張截圖的 1,500–2,500 Token。
+`ok-use` 不靠拍照讓視覺模型猜按鈕座標，而是把這棵無障礙樹轉成給 AI Agent 使用的精簡文字 API：
+
+- `find_elements` 會回傳結構化元件代號（例如 `e12 button "Save" @[x, y, w, h]`），過濾查詢僅消耗**數十個 Token**（整視窗也僅數百個），遠低於單張截圖的 1,500–2,500 個視覺 Token。
 - `element_action` 直接依元件 ID 執行 `invoke`、`toggle`、`select`、`expand`、`collapse` 或 `set_value`，**完全不需要像素座標**。
 - `element_text` 可直接讀取欄位內容、狀態標籤或網頁文字，讓 Agent 不用截圖就能驗證操作結果。
 - `batch` 允許在單次 MCP 呼叫中依序執行多個固定動作，大幅減少 LLM 來回往返（Round-trip）次數。
 
-### 不搶焦點的背景視窗控制
+### UIA、MSAA 與 Win32 視窗訊息：為何 `ok-use` 要三者併用？
 
-`ok-use` 預設在**背景**操作目標視窗（`allow_focus_change=False`）。傳統 Win32 控制項透過視窗訊息（Window Messages）驅動，而現代框架、Electron 應用與瀏覽器則透過 MSAA 與 UIA 操作。即使目標視窗被你的編輯器完全遮住，滑鼠游標、鍵盤與前景視窗依然歸你所有。
+Windows 其實並存著兩套無障礙介面與傳統 Win32 訊息機制，而 `ok-use`（`ok_use/uia.py`）刻意將**讀取**與**操作**拆開處理，藉此守住「背景執行不搶焦點」（`allow_focus_change=False`）的原則：
 
-當遇到缺乏背景路徑的特殊控制項（例如部分 UWP/WinUI 小算盤清單項目）時，`element_action` 會拋出提示「會將視窗帶到前景」的 `ToolError`，守住背景執行原則，除非任務明確允許使用 `allow_focus_change=True`。
+- **Windows UI Automation（UIA）：** 微軟自 2006 年起推出的現代化無障礙框架（`UIAutomationCore.dll`、`IUIAutomation`），以結構化的 **Control Patterns**（`Invoke`、`Value`、`Toggle`、`ExpandCollapse`、`SelectionItem`、`Text`）為核心。UIA 非常擅長跨 Win32、WinForms、WPF、WinUI、Qt 6 與 Chromium **穩定讀取**整棵控制項樹。
+- **MSAA（Microsoft Active Accessibility）：** 微軟於 1997 年推出的經典 COM 無障礙介面（`IAccessible`，在 UIA 中透過 `LegacyIAccessiblePattern` 橋接）。即使是現代框架、Electron 與 Chromium 頁面，依然保留了 `DoDefaultAction()`、`accSelect` 等 `IAccessible` 動作介面。
+- **為何「用 UIA 讀取，卻用 Win32 訊息與 MSAA 操作」：** UIA 原生的動作方法經常會強制 Windows **啟用並將目標視窗拉到前景**，搶走使用者的焦點。為了避免干擾桌面，`ok-use` 在獨立的 **COM MTA 執行緒** 上透過 UIA 讀取樹狀結構（搭配屬性快取降低跨程序 COM 往返成本，並在遇到 Modal 對話框卡住 Provider 時以逾時執行緒重建恢復），接著改由 **Win32 視窗訊息**（針對傳統 Win32 控制項）或 **MSAA**（針對現代框架、Electron 與 Chromium 頁面）在背景派送動作。只有當兩條背景路徑都走不通（`NoBackgroundPath`，例如部分 UWP/WinUI 小算盤清單項目）時，才會在明確允許 `allow_focus_change=True` 的前提下退回 UIA 原生 Pattern；否則 `element_action` 會直接拋出 `ToolError`，確保你的滑鼠游標、鍵盤與前景視窗依然歸你所有。
+
+| 自動化機制 | Token 消耗 | 背景安全性（`allow_focus_change=False`） | 支援框架與在 `ok-use` 中的角色 |
+| --- | --- | --- | --- |
+| **截圖迴圈（Screenshot Loop）** | 極高（每輪 **1,500–2,500** 視覺 Token） | 低（通常需搶前景焦點與實體游標） | 任何像素畫面（遊戲、自繪畫布、`no_tree` 備援） |
+| **UIA（讀取＋原生 Pattern）** | 低（**數十至數百**文字 Token） | 混合（**讀取**可在背景進行；**原生 Pattern** 常搶焦點） | Win32、WinForms、WPF、WinUI、Qt 6、Chromium（**負責讀取樹狀結構**；僅作操作最後備援） |
+| **MSAA（`LegacyIAccessible`）** | 極低（沿用 UIA 查得的元件 ID） | 高（可於背景執行 `DoDefaultAction`／改值） | 現代框架、Electron、Chromium（**主要的背景操作路徑**） |
+| **Win32 視窗訊息** | 極低（直接對 `HWND`／控制項 ID 發送） | 高（PostMessage 不會搶奪前景焦點） | 傳統 Win32 控制項（`Button`、`Edit`、`ComboBox` 等 — **Win32 主要操作路徑**） |
 
 ### 一次性 UAC 與提權伺服器架構
 

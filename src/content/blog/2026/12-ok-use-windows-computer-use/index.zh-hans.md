@@ -4,10 +4,10 @@ description: "深入解析 ok-use（v1.1.0，Apache-2.0）如何以 Windows UI A
 pubDate: 2026-12-13
 category: "AI Engineering"
 tags: ["AI Agents", "Windows", "Computer Use", "MCP", "UI Automation", "Playwright", "Codex", "Claude Code"]
-keywords: ["ok-use", "Windows 电脑操作", "Windows computer use", "Coding Agent", "MCP 服务器", "Windows UI Automation", "UIA", "MSAA", "UIPI 权限隔离", "UAC 提权服务器", "后台窗口控制", "Playwright CDP 持久会话", "ok_use.client", "Agent Skill", "Codex CLI", "Claude Code", "Antigravity"]
+keywords: ["ok-use", "Windows 电脑操作", "Windows computer use", "Coding Agent", "MCP 服务器", "Windows UI Automation", "UIA", "MSAA", "无障碍树", "UIPI 权限隔离", "UAC 提权服务器", "后台窗口控制", "Playwright CDP 持久会话", "ok_use.client", "Agent Skill", "Codex CLI", "Claude Code", "Antigravity"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "11 min read"
+readTime: "12 分钟阅读"
 cardImage: "./cover.webp"
 cardImageAlt: "ok-use Windows 电脑操作文章封面图，展示无障碍树自动化、后台控制、一次性 UAC 提权架构与 3.9 倍成本降幅"
 ---
@@ -32,20 +32,31 @@ cardImageAlt: "ok-use Windows 电脑操作文章封面图，展示无障碍树�
 
 ## 2. `ok-use` 的核心解法
 
-### 文字优先于截图（UIA 与 MSAA）
+### 什么是 Windows 无障碍树？（文字优先于截图）
 
-`ok-use` 不靠拍照识别坐标，而是直接查询 **Windows UI Automation（UIA）** 与 **MSAA** 无障碍树：
+在谈底层 API 之前，先用大白话理解什么是**无障碍树（Accessibility Tree）**。这套机制最初是为了让 **Windows Narrator（讲述人）** 或 **NVDA** 等读屏软件，能够把屏幕上的界面朗读给视障用户听而设计的。因此，每个原生 Windows 应用程序都会对外暴露一棵实时的结构化控件树（`button`、`edit`、`combobox`、`checkbox`、`tabitem` 等），每个节点都带有角色、名称、屏幕坐标与当前数值。
 
-- `find_elements` 会返回结构化控件句柄（例如 `e12 button "Save" @[x, y, w, h]`），过滤查询仅消耗**数十个 Token**（整窗口也仅数百个），远低于单张截图的 1,500–2,500 Token。
+`ok-use` 不靠拍照让视觉模型猜测按钮坐标，而是把这棵无障碍树转换成给 AI Agent 使用的精简文本 API：
+
+- `find_elements` 会返回结构化控件句柄（例如 `e12 button "Save" @[x, y, w, h]`），过滤查询仅消耗**数十个 Token**（整窗口也仅数百个），远低于单张截图的 1,500–2,500 个视觉 Token。
 - `element_action` 直接按控件 ID 执行 `invoke`、`toggle`、`select`、`expand`、`collapse` 或 `set_value`，**完全不需要像素坐标**。
 - `element_text` 可直接读取字段内容、状态标签或网页文本，让 Agent 不用截图就能验证操作结果。
 - `batch` 允许在单次 MCP 调用中按顺序执行多个固定动作，大幅减少 LLM 来回往返（Round-trip）次数。
 
-### 不抢焦点的后台窗口控制
+### UIA、MSAA 与 Win32 窗口消息：为什么 `ok-use` 要三者并用？
 
-`ok-use` 默认在**后台**操作目标窗口（`allow_focus_change=False`）。传统 Win32 控件通过窗口消息（Window Messages）驱动，而现代框架、Electron 应用与浏览器则通过 MSAA 与 UIA 操作。即使目标窗口被你的编辑器完全遮住，鼠标光标、键盘与前台窗口依然归你所有。
+Windows 实际上并存着两套无障碍接口与经典 Win32 消息机制，而 `ok-use`（`ok_use/uia.py`）刻意将**读取**与**操作**拆开处理，以此守住“后台执行不抢焦点”（`allow_focus_change=False`）的原则：
 
-当遇到缺乏后台路径的特殊控件（例如部分 UWP/WinUI 计算器列表项）时，`element_action` 会抛出提示“会将窗口带到前台”的 `ToolError`，守住后台执行原则，除非任务明确允许使用 `allow_focus_change=True`。
+- **Windows UI Automation（UIA）：** 微软自 2006 年起推出的现代化无障碍框架（`UIAutomationCore.dll`、`IUIAutomation`），以结构化的 **Control Patterns**（`Invoke`、`Value`、`Toggle`、`ExpandCollapse`、`SelectionItem`、`Text`）为核心。UIA 非常擅长跨 Win32、WinForms、WPF、WinUI、Qt 6 与 Chromium **稳定读取**整棵控件树。
+- **MSAA（Microsoft Active Accessibility）：** 微软于 1997 年推出的经典 COM 无障碍接口（`IAccessible`，在 UIA 中通过 `LegacyIAccessiblePattern` 桥接）。即使是现代框架、Electron 与 Chromium 页面，依然保留了 `DoDefaultAction()`、`accSelect` 等 `IAccessible` 动作接口。
+- **为何“用 UIA 读取，却用 Win32 消息与 MSAA 操作”：** UIA 原生的动作方法经常会强制 Windows **激活并将目标窗口拉到前台**，抢走用户的焦点。为了避免干扰桌面，`ok-use` 在独立的 **COM MTA 线程** 上通过 UIA 读取树状结构（配合属性缓存降低跨进程 COM 往返开销，并在遇到 Modal 对话框阻塞 Provider 时通过超时线程重建恢复），接着改由 **Win32 窗口消息**（针对经典 Win32 控件）或 **MSAA**（针对现代框架、Electron 与 Chromium 页面）在后台派发动作。只有当两条后台路径都走不通（`NoBackgroundPath`，例如部分 UWP/WinUI 计算器列表项）时，才会在明确允许 `allow_focus_change=True` 的前提下回退到 UIA 原生 Pattern；否则 `element_action` 会直接抛出 `ToolError`，确保你的鼠标光标、键盘与前台窗口依然归你所有。
+
+| 自动化机制 | Token 消耗 | 后台安全性（`allow_focus_change=False`） | 支持框架与在 `ok-use` 中的角色 |
+| --- | --- | --- | --- |
+| **截图循环（Screenshot Loop）** | 极高（每轮 **1,500–2,500** 视觉 Token） | 低（通常需抢占前台焦点与实体光标） | 任何像素画面（游戏、自绘画布、`no_tree` 兜底） |
+| **UIA（读取＋原生 Pattern）** | 低（**数十至数百**文本 Token） | 混合（**读取**可后台进行；**原生 Pattern** 常抢焦点） | Win32、WinForms、WPF、WinUI、Qt 6、Chromium（**负责读取控件树**；仅作操作最后兜底） |
+| **MSAA（`LegacyIAccessible`）** | 极低（沿用 UIA 查得的控件 ID） | 高（可于后台执行 `DoDefaultAction`／改值） | 现代框架、Electron、Chromium（**主要的后台操作路径**） |
+| **Win32 窗口消息** | 极低（直接对 `HWND`／控件 ID 发送） | 高（PostMessage 不会抢占前台焦点） | 经典 Win32 控件（`Button`、`Edit`、`ComboBox` 等 — **Win32 主要操作路径**） |
 
 ### 一次性 UAC 与提权服务器架构
 

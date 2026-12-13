@@ -4,10 +4,10 @@ description: "How ok-use (v1.1.0, Apache-2.0) replaces screenshot-heavy Windows 
 pubDate: 2026-12-13
 category: "AI Engineering"
 tags: ["AI Agents", "Windows", "Computer Use", "MCP", "UI Automation", "Playwright", "Codex", "Claude Code"]
-keywords: ["ok-use", "Windows computer use", "coding agents", "Model Context Protocol", "MCP server", "Windows UI Automation", "UIA", "MSAA", "UIPI", "User Interface Privilege Isolation", "UAC elevated server", "background window control", "Playwright CDP session", "ok_use.client", "Agent Skill", "Codex CLI", "Claude Code", "Antigravity"]
+keywords: ["ok-use", "Windows computer use", "coding agents", "Model Context Protocol", "MCP server", "Windows UI Automation", "UIA", "MSAA", "accessibility tree", "UIPI", "User Interface Privilege Isolation", "UAC elevated server", "background window control", "Playwright CDP session", "ok_use.client", "Agent Skill", "Codex CLI", "Claude Code", "Antigravity"]
 featured: false
 author: "Alex.Hsiao"
-readTime: "11 min read"
+readTime: "12 min read"
 cardImage: "./cover.webp"
 cardImageAlt: "Editorial cover for ok-use Windows Computer Use showing accessibility-tree automation, background control, one-time UAC elevated MCP architecture, and 3.9x cost reduction"
 ---
@@ -32,20 +32,31 @@ For both general developers automating local workflows and senior engineers buil
 
 ## 2. How `ok-use` Solves It
 
-### Text Before Screenshots (UIA & MSAA)
+### What Is a Windows Accessibility Tree? (Text Before Screenshots)
 
-Instead of taking a picture of a dialog to find a button's coordinates, `ok-use` queries the **Windows UI Automation (UIA)** and **MSAA** accessibility trees:
+Before looking at APIs, it helps to understand what an **accessibility tree** actually is. Originally built so screen readers like **Windows Narrator** and **NVDA** can read an interface aloud to visually impaired users, every well-behaved Windows application exposes a live, structured hierarchy of its UI controls—`button`, `edit`, `combobox`, `checkbox`, `tabitem`, and so on—complete with each control's role, label, screen bounding box, and current value.
 
-- `find_elements` returns structured element handles (`e12 button "Save" @[x, y, w, h]`), costing **tens of tokens** for a filtered lookup (or a few hundred for an entire window) instead of 1,500–2,500 tokens per screenshot.
+Instead of taking a picture of a dialog and asking a vision model to guess where a button is, `ok-use` converts that live accessibility tree into a compact text API for AI agents:
+
+- `find_elements` returns structured element handles (`e12 button "Save" @[x, y, w, h]`), costing **tens of tokens** for a filtered lookup (or a few hundred for an entire window) instead of 1,500–2,500 vision tokens per screenshot.
 - `element_action` triggers `invoke`, `toggle`, `select`, `expand`, `collapse`, or `set_value` directly on the control by element ID—**no pixel coordinates required**.
 - `element_text` reads field values, status labels, or page text directly so the agent can verify state changes without capturing an image.
 - `batch` executes a fixed sequence of deterministic steps in a single MCP tool call, eliminating unnecessary LLM round trips.
 
-### Background Control Without Stealing Focus
+### UIA vs. MSAA vs. Win32 Window Messages: Why `ok-use` Combines All Three
 
-By default, `ok-use` operates on windows **in the background** (`allow_focus_change=False`). Classic Win32 controls are driven with posted window messages, while modern frameworks, Electron apps, and browsers are driven through MSAA and UIA. Even when a target window is covered by your editor, your cursor, keyboard, and active window stay yours.
+Windows actually has two overlapping accessibility frameworks plus classic Win32 messaging, and `ok-use` (`ok_use/uia.py`) deliberately separates **reading** from **acting** across them:
 
-When a specific control (such as certain UWP/WinUI list items in Calculator) has no background automation path, `element_action` raises a `ToolError` noting that the action would bring the window to the front—preserving the user's background constraint unless `allow_focus_change=True` is explicitly acceptable.
+- **Windows UI Automation (UIA):** Microsoft's modern (2006+) accessibility framework (`UIAutomationCore.dll`, `IUIAutomation`), organized around structured **Control Patterns** (`Invoke`, `Value`, `Toggle`, `ExpandCollapse`, `SelectionItem`, `Text`). UIA is the best way to **read** the UI tree reliably across Win32, WinForms, WPF, WinUI, Qt 6, and Chromium.
+- **MSAA (Microsoft Active Accessibility):** Microsoft's classic (1997) COM accessibility interface (`IAccessible`, bridged inside UIA via `LegacyIAccessiblePattern`). Even modern frameworks and Chromium/Electron apps still expose `IAccessible` actions such as `DoDefaultAction()` and `accSelect`.
+- **Why `ok-use` reads with UIA but acts with Win32 messages & MSAA:** UI Automation's own native action methods frequently force Windows to **activate and bring the target window to the front**, stealing focus from whatever you are doing. To keep automation strictly in the background (`allow_focus_change=False`), `ok-use` reads the tree via UIA on a dedicated **COM MTA thread**—using property caching to minimize cross-process COM round trips and timeout thread recovery if a modal dialog blocks a provider—then dispatches **actions** through **Win32 window messages** (for classic Win32 controls) or **MSAA** (for modern frameworks, Electron, and Chromium pages). Only when neither background path works (`NoBackgroundPath`, such as certain UWP/WinUI list items in Calculator) does `element_action` fall back to UIA's native patterns, and only if `allow_focus_change=True` is explicitly permitted—otherwise it raises a `ToolError` so your cursor, keyboard, and active window stay yours.
+
+| Automation Mechanism | Token Cost | Background Safety (`allow_focus_change=False`) | Supported Frameworks & Role in `ok-use` |
+| --- | --- | --- | --- |
+| **Screenshot Loop** | High (**1,500–2,500** vision tokens/turn) | Low (usually requires foreground focus & cursor) | Any rendered pixels (games, custom canvases, `no_tree` fallback) |
+| **UIA (Read + Native Pattern)** | Low (**tens–hundreds** of text tokens) | Mixed (**Read** is background-safe; **Native Patterns** often steal focus) | Win32, WinForms, WPF, WinUI, Qt 6, Chromium (**used for tree reading**; fallback-only for actions) |
+| **MSAA (`LegacyIAccessible`)** | Low (acts on UIA-discovered IDs) | High (executes `DoDefaultAction` / value edits in background) | Modern frameworks, Electron, Chromium (**primary background action path**) |
+| **Win32 Window Messages** | Minimal (acts on `HWND` / control IDs) | High (posted messages do not steal focus) | Classic Win32 controls (`Button`, `Edit`, `ComboBox`, etc. — **primary Win32 action path**) |
 
 ### One-Time UAC & the Elevated Server Architecture
 
