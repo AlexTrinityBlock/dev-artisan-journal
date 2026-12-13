@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="552" viewBox="0 0 960 552">
+  <rect width="960" height="552" fill="#F0EFEB"/>
+  <text x="36" y="38" fill="#1C1C1A" font-family="sans-serif" font-size="19" font-weight="700" letter-spacing="-0.3">传统 HAMi 与 HAMi-DRA 架构对比：控制面与调度演进</text>
+  <text x="36" y="59" fill="#6A6963" font-family="sans-serif" font-size="12">以 Kubernetes 原生 ResourceSlice、ResourceClaim 与 CDI 取代 HTTP Scheduler Extender 与 Device Plugin</text>
+  <line x1="36" y1="70" x2="924" y2="70" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  
+      <rect x="36" y="82" width="424" height="54" rx="6" fill="#E6E5DF" stroke="#1C1C1A" stroke-width="0.7"/>
+      <text x="54" y="103" fill="#6A6963" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="1.2">LEGACY // DEVICE PLUGIN + EXTENDER</text>
+      <text x="54" y="124" fill="#1C1C1A" font-family="sans-serif" font-size="15" font-weight="700">传统 HAMi 架构</text>
+    
+        <rect x="36" y="154" width="424" height="72" rx="6" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+        <text x="52" y="172" fill="#8F8E88" font-family="monospace" font-size="9" font-weight="700" letter-spacing="1">01 // 工作负载</text>
+        <text x="52" y="190" fill="#1C1C1A" font-family="sans-serif" font-size="13.5" font-weight="700">Pod 扩展资源与注解</text>
+        <text x="52" y="206" fill="#4A4944" font-family="sans-serif" font-size="11">nvidia.com/gpu + hami.io/vgpumem</text>
+        <text x="52" y="219" fill="#8F8E88" font-family="sans-serif" font-size="10.5">通过 Annotations 传递显存与算力请求</text>
+      
+          <line x1="248" y1="226" x2="248" y2="240" stroke="#4A4944" stroke-width="1.2"/>
+          <polygon points="244,239 252,239 248,244" fill="#4A4944"/>
+        
+        <rect x="36" y="244" width="424" height="72" rx="6" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+        <text x="52" y="262" fill="#8F8E88" font-family="monospace" font-size="9" font-weight="700" letter-spacing="1">02 // 调度决策</text>
+        <text x="52" y="280" fill="#1C1C1A" font-family="sans-serif" font-size="13.5" font-weight="700">kube-scheduler + HTTP Extender</text>
+        <text x="52" y="296" fill="#4A4944" font-family="sans-serif" font-size="11">需经外部 Filter / Bind Webhook 往返</text>
+        <text x="52" y="309" fill="#8F8E88" font-family="sans-serif" font-size="10.5">由独立 Extender 维护节点 GPU 状态</text>
+      
+          <line x1="248" y1="316" x2="248" y2="330" stroke="#4A4944" stroke-width="1.2"/>
+          <polygon points="244,329 252,329 248,334" fill="#4A4944"/>
+        
+        <rect x="36" y="334" width="424" height="72" rx="6" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+        <text x="52" y="352" fill="#8F8E88" font-family="monospace" font-size="9" font-weight="700" letter-spacing="1">03 // 节点代理</text>
+        <text x="52" y="370" fill="#1C1C1A" font-family="sans-serif" font-size="13.5" font-weight="700">HAMi Device Plugin (DaemonSet)</text>
+        <text x="52" y="386" fill="#4A4944" font-family="sans-serif" font-size="11">gRPC ListAndWatch 与 Allocate</text>
+        <text x="52" y="399" fill="#8F8E88" font-family="sans-serif" font-size="10.5">向 kubelet 上报虚拟化整数槽位</text>
+      
+          <line x1="248" y1="406" x2="248" y2="420" stroke="#4A4944" stroke-width="1.2"/>
+          <polygon points="244,419 252,419 248,424" fill="#4A4944"/>
+        
+        <rect x="36" y="424" width="424" height="72" rx="6" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+        <text x="52" y="442" fill="#8F8E88" font-family="monospace" font-size="9" font-weight="700" letter-spacing="1">04 // 运行时隔离</text>
+        <text x="52" y="460" fill="#1C1C1A" font-family="sans-serif" font-size="13.5" font-weight="700">HAMi-core (libvgpu.so)</text>
+        <text x="52" y="476" fill="#4A4944" font-family="sans-serif" font-size="11">通过容器环境变量与挂载注入</text>
+        <text x="52" y="489" fill="#8F8E88" font-family="sans-serif" font-size="10.5">在容器内强制执行显存与 SM 算力上限</text>
+      
+  <line x1="480" y1="82" x2="480" y2="496" stroke="#DEDDD6" stroke-width="1" stroke-dasharray="4 4"/>
+  
+      <rect x="500" y="82" width="424" height="54" rx="6" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.2"/>
+      <text x="518" y="103" fill="#B0AFA9" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="1.2">MODERN // K8S &gt;= 1.34 + KEP-5075</text>
+      <text x="518" y="124" fill="#F0EFEB" font-family="sans-serif" font-size="15" font-weight="700">HAMi-DRA (k8s-dra-driver)</text>
+    
+        <rect x="500" y="154" width="424" height="72" rx="6" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1"/>
+        <text x="516" y="172" fill="#8F8E88" font-family="monospace" font-size="9" font-weight="700" letter-spacing="1">01 // 工作负载</text>
+        <text x="516" y="190" fill="#1C1C1A" font-family="sans-serif" font-size="13.5" font-weight="700">ResourceClaim / Mutating Webhook</text>
+        <text x="516" y="206" fill="#4A4944" font-family="sans-serif" font-size="11">原生 ResourceClaim 或由 Webhook 自动转换</text>
+        <text x="516" y="219" fill="#8F8E88" font-family="sans-serif" font-size="10.5">结构化容量声明：cores 与 memory 请求</text>
+      
+          <line x1="712" y1="226" x2="712" y2="240" stroke="#4A4944" stroke-width="1.2"/>
+          <polygon points="708,239 716,239 712,244" fill="#4A4944"/>
+        
+        <rect x="500" y="244" width="424" height="72" rx="6" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1"/>
+        <text x="516" y="262" fill="#8F8E88" font-family="monospace" font-size="9" font-weight="700" letter-spacing="1">02 // 原生调度</text>
+        <text x="516" y="280" fill="#1C1C1A" font-family="sans-serif" font-size="13.5" font-weight="700">原生 kube-scheduler (DRA)</text>
+        <text x="516" y="296" fill="#4A4944" font-family="sans-serif" font-size="11">无需 HTTP Extender；原生 CEL 与切片匹配</text>
+        <text x="516" y="309" fill="#8F8E88" font-family="sans-serif" font-size="10.5">DRAConsumableCapacity 支持多 Claim 共享</text>
+      
+          <line x1="712" y1="316" x2="712" y2="330" stroke="#4A4944" stroke-width="1.2"/>
+          <polygon points="708,329 716,329 712,334" fill="#4A4944"/>
+        
+        <rect x="500" y="334" width="424" height="72" rx="6" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1"/>
+        <text x="516" y="352" fill="#8F8E88" font-family="monospace" font-size="9" font-weight="700" letter-spacing="1">03 // 节点驱动</text>
+        <text x="516" y="370" fill="#1C1C1A" font-family="sans-serif" font-size="13.5" font-weight="700">k8s-dra-driver (DaemonSet)</text>
+        <text x="516" y="386" fill="#4A4944" font-family="sans-serif" font-size="11">向 API Server 发布节点 ResourceSlice</text>
+        <text x="516" y="399" fill="#8F8E88" font-family="sans-serif" font-size="10.5">NodePrepareResources 生成标准 CDI 规范</text>
+      
+          <line x1="712" y1="406" x2="712" y2="420" stroke="#4A4944" stroke-width="1.2"/>
+          <polygon points="708,419 716,419 712,424" fill="#4A4944"/>
+        
+        <rect x="500" y="424" width="424" height="72" rx="6" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+        <text x="516" y="442" fill="#B0AFA9" font-family="monospace" font-size="9" font-weight="700" letter-spacing="1">04 // 运行时隔离</text>
+        <text x="516" y="460" fill="#F0EFEB" font-family="sans-serif" font-size="13.5" font-weight="700">CDI + HAMi-core (libvgpu.so)</text>
+        <text x="516" y="476" fill="#DCDAD2" font-family="sans-serif" font-size="11">containerd / CRI-O 按 CDI 注入设备与动态库</text>
+        <text x="516" y="489" fill="#B0AFA9" font-family="sans-serif" font-size="10.5">强制显存与 SM 隔离，nvidia-smi 可直接验证</text>
+      
+
+  <line x1="36" y1="516" x2="924" y2="516" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="36" y="535" fill="#8F8E88" font-family="monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">ARCHITECTURE COMPARISON · PROJECT-HAMI / K8S-DRA-DRIVER · KEP-5075 DRA CONSUMABLE CAPACITY</text>
+</svg>

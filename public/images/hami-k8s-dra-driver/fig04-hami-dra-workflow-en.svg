@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="476" viewBox="0 0 960 476">
+  <rect width="960" height="476" fill="#F0EFEB"/>
+  <text x="36" y="38" fill="#1C1C1A" font-family="sans-serif" font-size="19" font-weight="700" letter-spacing="-0.3">End-to-End HAMi-DRA GPU Sharing &amp; Runtime Isolation Workflow</text>
+  <text x="36" y="59" fill="#6A6963" font-family="sans-serif" font-size="12">From Pod submission or Webhook conversion to ResourceSlice scheduling, CDI preparation, and HAMi-core enforcement</text>
+  <line x1="36" y1="72" x2="924" y2="72" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  
+      <rect x="36" y="90" width="204" height="248" rx="6" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+      <text x="52" y="114" fill="#8F8E88" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="1.2">STAGE 01</text>
+      <text x="52" y="136" fill="#1C1C1A" font-family="sans-serif" font-size="13" font-weight="700">Pod &amp; ResourceClaim</text>
+      <text x="52" y="154" fill="#6A6963" font-family="sans-serif" font-size="11">Admission &amp; Webhook</text>
+      <line x1="52" y1="168" x2="224" y2="168" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="52" y="192" fill="#4A4944" font-family="sans-serif" font-size="11.5">Pod requests GPU via</text><text x="52" y="213" fill="#4A4944" font-family="sans-serif" font-size="11.5">ResourceClaimTemplate</text><text x="52" y="234" fill="#4A4944" font-family="sans-serif" font-size="11.5">or legacy nvidia.com/gpu.</text><text x="52" y="255" fill="#4A4944" font-family="sans-serif" font-size="11.5">Mutating Webhook strips</text><text x="52" y="276" fill="#4A4944" font-family="sans-serif" font-size="11.5">limits &amp; emits Claim:</text><text x="52" y="297" fill="#4A4944" font-family="sans-serif" font-size="11.5">cores: 30, memory: 4Gi</text>
+        <line x1="240" y1="214" x2="259" y2="214" stroke="#4A4944" stroke-width="1.3"/>
+        <polygon points="258,210 258,218 264,214" fill="#4A4944"/>
+      
+      <rect x="264" y="90" width="204" height="248" rx="6" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+      <text x="280" y="114" fill="#8F8E88" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="1.2">STAGE 02</text>
+      <text x="280" y="136" fill="#1C1C1A" font-family="sans-serif" font-size="13" font-weight="700">kube-scheduler</text>
+      <text x="280" y="154" fill="#6A6963" font-family="sans-serif" font-size="11">DRA Consumable Capacity</text>
+      <line x1="280" y1="168" x2="452" y2="168" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="280" y="192" fill="#4A4944" font-family="sans-serif" font-size="11.5">Reads node ResourceSlice</text><text x="280" y="213" fill="#4A4944" font-family="sans-serif" font-size="11.5">published by DRA driver.</text><text x="280" y="234" fill="#4A4944" font-family="sans-serif" font-size="11.5">Matches CEL constraints</text><text x="280" y="255" fill="#4A4944" font-family="sans-serif" font-size="11.5">&amp; shared capacity pool.</text><text x="280" y="276" fill="#4A4944" font-family="sans-serif" font-size="11.5">Binds ResourceClaim to</text><text x="280" y="297" fill="#4A4944" font-family="sans-serif" font-size="11.5">selected GPU UUID.</text>
+        <line x1="468" y1="214" x2="487" y2="214" stroke="#4A4944" stroke-width="1.3"/>
+        <polygon points="486,210 486,218 492,214" fill="#4A4944"/>
+      
+      <rect x="492" y="90" width="204" height="248" rx="6" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+      <text x="508" y="114" fill="#8F8E88" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="1.2">STAGE 03</text>
+      <text x="508" y="136" fill="#1C1C1A" font-family="sans-serif" font-size="13" font-weight="700">NodePrepareResources</text>
+      <text x="508" y="154" fill="#6A6963" font-family="sans-serif" font-size="11">k8s-dra-driver + CDI</text>
+      <line x1="508" y1="168" x2="680" y2="168" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="508" y="192" fill="#4A4944" font-family="sans-serif" font-size="11.5">kubelet invokes gRPC</text><text x="508" y="213" fill="#4A4944" font-family="sans-serif" font-size="11.5">NodePrepareResources.</text><text x="508" y="234" fill="#4A4944" font-family="sans-serif" font-size="11.5">Driver writes CDI JSON</text><text x="508" y="255" fill="#4A4944" font-family="sans-serif" font-size="11.5">with device node, env,</text><text x="508" y="276" fill="#4A4944" font-family="sans-serif" font-size="11.5">and libvgpu.so mount</text><text x="508" y="297" fill="#4A4944" font-family="sans-serif" font-size="11.5">for container runtime.</text>
+        <line x1="696" y1="214" x2="715" y2="214" stroke="#4A4944" stroke-width="1.3"/>
+        <polygon points="714,210 714,218 720,214" fill="#4A4944"/>
+      
+      <rect x="720" y="90" width="204" height="248" rx="6" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+      <text x="736" y="114" fill="#B0AFA9" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="1.2">STAGE 04</text>
+      <text x="736" y="136" fill="#F0EFEB" font-family="sans-serif" font-size="13" font-weight="700">HAMi-core Runtime</text>
+      <text x="736" y="154" fill="#C6C5BF" font-family="sans-serif" font-size="11">VRAM &amp; SM Enforcement</text>
+      <line x1="736" y1="168" x2="908" y2="168" stroke="#2E2D29" stroke-width="0.8"/>
+    <text x="736" y="192" fill="#DCDAD2" font-family="sans-serif" font-size="11.5">containerd / CRI-O</text><text x="736" y="213" fill="#DCDAD2" font-family="sans-serif" font-size="11.5">injects CDI spec into Pod.</text><text x="736" y="234" fill="#DCDAD2" font-family="sans-serif" font-size="11.5">LD_PRELOAD libvgpu.so</text><text x="736" y="255" fill="#DCDAD2" font-family="sans-serif" font-size="11.5">intercepts CUDA APIs.</text><text x="736" y="276" fill="#DCDAD2" font-family="sans-serif" font-size="11.5">Enforces hard VRAM &amp;</text><text x="736" y="297" fill="#DCDAD2" font-family="sans-serif" font-size="11.5">SM core ceiling per Pod.</text>
+
+  <!-- Bottom shared GPU isolation strip -->
+  <rect x="36" y="356" width="888" height="68" rx="6" fill="#E6E5DF" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="52" y="376" fill="#6A6963" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="1.1">SHARED PHYSICAL GPU // TWO ISOLATED CLAIMS ON ONE DEVICE</text>
+  <rect x="52" y="386" width="418" height="26" rx="4" fill="#1C1C1A"/>
+  <text x="64" y="403" fill="#F0EFEB" font-family="monospace" font-size="11" font-weight="600">Pod A · Claim 0-0: cores: 30 · memory: 4Gi (4096MiB)</text>
+  <rect x="486" y="386" width="422" height="26" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.8"/>
+  <text x="498" y="403" fill="#1C1C1A" font-family="monospace" font-size="11" font-weight="600">Pod B · Claim 0-1: cores: 60 · memory: 8Gi (8192MiB)</text>
+
+  <line x1="36" y1="440" x2="924" y2="440" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="36" y="459" fill="#8F8E88" font-family="monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">RUNTIME WORKFLOW · PROJECT-HAMI / K8S-DRA-DRIVER · CDI + HAMI-CORE LIBVGPU.SO</text>
+</svg>

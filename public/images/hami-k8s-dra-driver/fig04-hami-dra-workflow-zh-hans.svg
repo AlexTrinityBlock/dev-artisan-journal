@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="476" viewBox="0 0 960 476">
+  <rect width="960" height="476" fill="#F0EFEB"/>
+  <text x="36" y="38" fill="#1C1C1A" font-family="sans-serif" font-size="19" font-weight="700" letter-spacing="-0.3">HAMi-DRA 端到端 GPU 共享与运行时隔离工作流程</text>
+  <text x="36" y="59" fill="#6A6963" font-family="sans-serif" font-size="12">从 Pod 提交或 Webhook 自动转换，到 ResourceSlice 调度、CDI 准备与 HAMi-core 硬隔离执行</text>
+  <line x1="36" y1="72" x2="924" y2="72" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  
+      <rect x="36" y="90" width="204" height="248" rx="6" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+      <text x="52" y="114" fill="#8F8E88" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="1.2">STAGE 01</text>
+      <text x="52" y="136" fill="#1C1C1A" font-family="sans-serif" font-size="13" font-weight="700">Pod 与 ResourceClaim</text>
+      <text x="52" y="154" fill="#6A6963" font-family="sans-serif" font-size="11">准入与 Webhook 转换</text>
+      <line x1="52" y1="168" x2="224" y2="168" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="52" y="192" fill="#4A4944" font-family="sans-serif" font-size="11.5">Pod 通过原生 Claim</text><text x="52" y="213" fill="#4A4944" font-family="sans-serif" font-size="11.5">或传统 nvidia.com/gpu</text><text x="52" y="234" fill="#4A4944" font-family="sans-serif" font-size="11.5">提交 GPU 资源请求。</text><text x="52" y="255" fill="#4A4944" font-family="sans-serif" font-size="11.5">Mutating Webhook 移除</text><text x="52" y="276" fill="#4A4944" font-family="sans-serif" font-size="11.5">旧字段并生成 Claim：</text><text x="52" y="297" fill="#4A4944" font-family="sans-serif" font-size="11.5">cores: 30, memory: 4Gi</text>
+        <line x1="240" y1="214" x2="259" y2="214" stroke="#4A4944" stroke-width="1.3"/>
+        <polygon points="258,210 258,218 264,214" fill="#4A4944"/>
+      
+      <rect x="264" y="90" width="204" height="248" rx="6" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+      <text x="280" y="114" fill="#8F8E88" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="1.2">STAGE 02</text>
+      <text x="280" y="136" fill="#1C1C1A" font-family="sans-serif" font-size="13" font-weight="700">kube-scheduler</text>
+      <text x="280" y="154" fill="#6A6963" font-family="sans-serif" font-size="11">DRA 可消耗容量调度</text>
+      <line x1="280" y1="168" x2="452" y2="168" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="280" y="192" fill="#4A4944" font-family="sans-serif" font-size="11.5">读取 DRA 驱动发布的</text><text x="280" y="213" fill="#4A4944" font-family="sans-serif" font-size="11.5">节点 ResourceSlice。</text><text x="280" y="234" fill="#4A4944" font-family="sans-serif" font-size="11.5">按 CEL 条件与共享容量</text><text x="280" y="255" fill="#4A4944" font-family="sans-serif" font-size="11.5">进行原生匹配与扣减，</text><text x="280" y="276" fill="#4A4944" font-family="sans-serif" font-size="11.5">将 ResourceClaim 绑定</text><text x="280" y="297" fill="#4A4944" font-family="sans-serif" font-size="11.5">至目标物理 GPU UUID。</text>
+        <line x1="468" y1="214" x2="487" y2="214" stroke="#4A4944" stroke-width="1.3"/>
+        <polygon points="486,210 486,218 492,214" fill="#4A4944"/>
+      
+      <rect x="492" y="90" width="204" height="248" rx="6" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+      <text x="508" y="114" fill="#8F8E88" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="1.2">STAGE 03</text>
+      <text x="508" y="136" fill="#1C1C1A" font-family="sans-serif" font-size="13" font-weight="700">NodePrepareResources</text>
+      <text x="508" y="154" fill="#6A6963" font-family="sans-serif" font-size="11">k8s-dra-driver 与 CDI</text>
+      <line x1="508" y1="168" x2="680" y2="168" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="508" y="192" fill="#4A4944" font-family="sans-serif" font-size="11.5">kubelet 调用 gRPC</text><text x="508" y="213" fill="#4A4944" font-family="sans-serif" font-size="11.5">NodePrepareResources。</text><text x="508" y="234" fill="#4A4944" font-family="sans-serif" font-size="11.5">驱动生成标准 CDI JSON</text><text x="508" y="255" fill="#4A4944" font-family="sans-serif" font-size="11.5">规范，包含设备节点、</text><text x="508" y="276" fill="#4A4944" font-family="sans-serif" font-size="11.5">环境变量与 libvgpu.so</text><text x="508" y="297" fill="#4A4944" font-family="sans-serif" font-size="11.5">挂载路径。</text>
+        <line x1="696" y1="214" x2="715" y2="214" stroke="#4A4944" stroke-width="1.3"/>
+        <polygon points="714,210 714,218 720,214" fill="#4A4944"/>
+      
+      <rect x="720" y="90" width="204" height="248" rx="6" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+      <text x="736" y="114" fill="#B0AFA9" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="1.2">STAGE 04</text>
+      <text x="736" y="136" fill="#F0EFEB" font-family="sans-serif" font-size="13" font-weight="700">HAMi-core 运行时</text>
+      <text x="736" y="154" fill="#C6C5BF" font-family="sans-serif" font-size="11">显存与 SM 算力硬隔离</text>
+      <line x1="736" y1="168" x2="908" y2="168" stroke="#2E2D29" stroke-width="0.8"/>
+    <text x="736" y="192" fill="#DCDAD2" font-family="sans-serif" font-size="11.5">containerd / CRI-O 按</text><text x="736" y="213" fill="#DCDAD2" font-family="sans-serif" font-size="11.5">CDI 规范启动容器。</text><text x="736" y="234" fill="#DCDAD2" font-family="sans-serif" font-size="11.5">LD_PRELOAD 加载</text><text x="736" y="255" fill="#DCDAD2" font-family="sans-serif" font-size="11.5">libvgpu.so 拦截 CUDA，</text><text x="736" y="276" fill="#DCDAD2" font-family="sans-serif" font-size="11.5">强制执行每个 Pod 的</text><text x="736" y="297" fill="#DCDAD2" font-family="sans-serif" font-size="11.5">显存与 SM 算力上限。</text>
+
+  <!-- Bottom shared GPU isolation strip -->
+  <rect x="36" y="356" width="888" height="68" rx="6" fill="#E6E5DF" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="52" y="376" fill="#6A6963" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="1.1">SHARED PHYSICAL GPU // 单张物理 GPU 上并行隔离的两个 CLAIM</text>
+  <rect x="52" y="386" width="418" height="26" rx="4" fill="#1C1C1A"/>
+  <text x="64" y="403" fill="#F0EFEB" font-family="monospace" font-size="11" font-weight="600">Pod A · Claim 0-0: cores: 30 · memory: 4Gi (4096MiB)</text>
+  <rect x="486" y="386" width="422" height="26" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.8"/>
+  <text x="498" y="403" fill="#1C1C1A" font-family="monospace" font-size="11" font-weight="600">Pod B · Claim 0-1: cores: 60 · memory: 8Gi (8192MiB)</text>
+
+  <line x1="36" y1="440" x2="924" y2="440" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="36" y="459" fill="#8F8E88" font-family="monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">RUNTIME WORKFLOW · PROJECT-HAMI / K8S-DRA-DRIVER · CDI + HAMI-CORE LIBVGPU.SO</text>
+</svg>
