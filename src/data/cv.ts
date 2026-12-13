@@ -319,7 +319,7 @@ const en: CVData = {
       role: 'Full-Stack GenAI Engineer',
       bullets: [
         'Built an enterprise property-leasing management system for a real-estate leasing client — 13 functional modules and 21 sidebar pages — owning system design, application development, and infrastructure end to end: hybrid AI Agent, document search, tool calling, <strong>RAG</strong> with hybrid vector + BM25 (PGroonga) retrieval across 8 business entity types, S3-compatible file management, GIS coordinates, agent-based SQL querying, and automated Agent evaluation. Enforced data access through dual-layer guardrails (Row-Level Security + read-only DB account).',
-        'Built an internal material automation system that reads purchase orders and quotations and converts them into SAP material master data, replacing manual entry for 113 users: median extraction time 41 seconds versus 15 minutes by hand (~22× faster; 4 of 22 batches routed to manual review).',
+        'Built an internal material automation system that reads purchase orders and quotations and converts them into SAP material master data, assisting 113 users to streamline their workflow: median extraction time 41 seconds versus 15 minutes by hand (~22× faster; 4 of 22 batches routed to manual review).',
         'Extended a 120B model’s usable context from ~30K to 1M tokens on a single H100 by offloading the KV cache to CPU RAM (140 GB) with FP8 KV-cache quantization and Multi-Token Prediction speculative decoding.',
         'Deployed local LLMs on the company’s <strong>RTX PRO 6000</strong> GPUs with Multi-Token Prediction, serving inference via vLLM and llama.cpp in parallel on the same Kubernetes cluster across multiple GPUs.',
         'Delivered container hardening and security scanning for a financial-sector client’s AI platform: 6 hardened SUSE Linux Enterprise 16.1 images (all non-root) with zero vulnerabilities across Trivy, SUSE OVAL and OSV-Scanner, plus zero failures against the PCI-DSS v4.0.1 configuration baseline.',
@@ -327,7 +327,7 @@ const en: CVData = {
         'Deployed containerized GPU clusters with NVIDIA GPU Operator and <strong>HAMi</strong> vGPU slicing to serve the property-leasing system’s AI workloads, maximizing compute density across shared GPUs.',
         'Built <strong>WAF (CrowdSec)</strong> and <strong>Vault (OpenBao)</strong> for the property-leasing system, establishing reliable and secure containerized infrastructure.',
         'Designed the property-leasing system’s dual messaging layer: RabbitMQ for long-running AI extraction jobs and Valkey Stream for inter-Agent communication and chat state, with task cancellation handled directly by the backend API.',
-        'Contributed to an agent-based business card automation system.',
+        'Contributed to an LLM-based business card automation system.',
         'Built a Spring Boot contract-work marketing site with the work group — including its latest-articles section — and shipped an MCP server that lets AI clients create and update articles under admin-issued API keys, with time-limited pre-signed image uploads to S3-compatible RustFS.',
       ],
       stack:
@@ -659,7 +659,7 @@ const zhHant: CVData = {
       role: '全端 GenAI 工程師',
       bullets: [
         '為房地產租賃業客戶建置企業級房地產租賃管理系統，含 13 個功能模組與 21 個側邊欄頁面，從系統設計、應用開發到基礎設施建置全程負責：混合 AI Agent、文件搜尋、工具呼叫、橫跨 8 類業務實體的向量與 BM25（PGroonga）混合檢索 <strong>RAG</strong>、S3 相容檔案管理、GIS 地理座標、Agent 式 SQL 查詢，以及 Agent 自動評測；並以雙層防護（Row-Level Security 與唯讀資料庫帳號）管制資料存取。',
-        '建置公司內部的物料自動化系統，自動判讀採購單與報價單並轉換為 SAP 物料主檔資料，取代 113 位使用者的人工逐筆輸入：AI 提取中位數 41 秒，人工約需 15 分鐘（約 22 倍速；22 筆批次中 4 筆轉人工複核）。',
+        '建置公司內部的物料自動化系統，自動判讀採購單與報價單並轉換為 SAP 物料主檔資料，輔助 113 位使用者優化工作流程：AI 提取中位數 41 秒，人工約需 15 分鐘（約 22 倍速；22 筆批次中 4 筆轉人工複核）。',
         '在單張 H100 上把 120B 模型的可用上下文從約 30K 提升到 1M tokens：將 KV Cache 卸載至 CPU RAM（140 GB），搭配 FP8 KV Cache 量化與 Multi-Token Prediction 投機解碼。',
         '在公司的 <strong>RTX PRO 6000</strong> GPU 上部署本地 LLM 並支援 Multi-Token Prediction，於同一個 Kubernetes 叢集上以多卡平行執行 vLLM 與 llama.cpp 提供推論服務。',
         '為金融業客戶的 AI 平台交付容器加固與安全掃描：6 個 SUSE Linux Enterprise 16.1 加固映像（全部非 root），Trivy、SUSE OVAL 與 OSV-Scanner 掃描 0 漏洞，PCI-DSS v4.0.1 設定基準檢查 0 項失敗。',
@@ -667,7 +667,7 @@ const zhHant: CVData = {
         '以 NVIDIA GPU Operator 與 <strong>HAMi</strong> vGPU 切分部署容器化 GPU 叢集，承載該房地產租賃管理系統的 AI 工作負載，在共享 GPU 上最大化運算密度。',
         '為該房地產租賃管理系統建置 <strong>WAF（CrowdSec）</strong>與 <strong>Vault（OpenBao）</strong>，打造可靠且安全的容器化基礎設施。',
         '設計該房地產租賃管理系統的雙訊息架構：以 RabbitMQ 處理長時間的 AI 文件提取任務，以 Valkey Stream 處理 Agent 之間的溝通與對話狀態，任務取消由後端 API 直接處理。',
-        '參與基於 Agent 的名片自動化系統建置。',
+        '參與基於 LLM 的名片自動化系統建置。',
         '與工作小組共同建置以 Spring Boot 打造的接案宣傳網站（含最新文章專區），並提供 MCP 伺服器讓 AI 用戶端以管理員核發的 API 金鑰新增與更新文章：圖片透過限時預簽 URL 上傳至 S3 相容的 RustFS。',
       ],
       stack:
@@ -999,7 +999,7 @@ const zhHans: CVData = {
       role: '全栈 GenAI 工程师',
       bullets: [
         '为房地产租赁业客户构建企业级房地产租赁管理系统，含 13 个功能模块与 21 个侧边栏页面，从系统设计、应用开发到基础设施建设全程负责：混合 AI Agent、文档搜索、工具调用、横跨 8 类业务实体的向量与 BM25（PGroonga）混合检索 <strong>RAG</strong>、S3 兼容文件管理、GIS 地理坐标、Agent 式 SQL 查询，以及 Agent 自动评测；并以双层防护（Row-Level Security 与只读数据库账号）管控数据访问。',
-        '构建公司内部的物料自动化系统，自动判读采购单与报价单并转换为 SAP 物料主档数据，取代 113 位使用者的人工逐笔录入：AI 提取中位数 41 秒，人工约需 15 分钟（约 22 倍速；22 笔批次中 4 笔转人工复核）。',
+        '构建公司内部的物料自动化系统，自动判读采购单与报价单并转换为 SAP 物料主档数据，辅助 113 位使用者优化工作流程：AI 提取中位数 41 秒，人工约需 15 分钟（约 22 倍速；22 笔批次中 4 笔转人工复核）。',
         '在单张 H100 上把 120B 模型的可用上下文从约 30K 提升到 1M tokens：将 KV Cache 卸载至 CPU RAM（140 GB），搭配 FP8 KV Cache 量化与 Multi-Token Prediction 投机解码。',
         '在公司的 <strong>RTX PRO 6000</strong> GPU 上部署本地 LLM 并支持 Multi-Token Prediction，于同一个 Kubernetes 集群上以多卡并行运行 vLLM 与 llama.cpp 提供推理服务。',
         '为金融业客户的 AI 平台交付容器加固与安全扫描：6 个 SUSE Linux Enterprise 16.1 加固镜像（全部非 root），Trivy、SUSE OVAL 与 OSV-Scanner 扫描 0 漏洞，PCI-DSS v4.0.1 配置基线检查 0 项失败。',
@@ -1007,7 +1007,7 @@ const zhHans: CVData = {
         '以 NVIDIA GPU Operator 与 <strong>HAMi</strong> vGPU 切分部署容器化 GPU 集群，承载该房地产租赁管理系统的 AI 工作负载，在共享 GPU 上最大化计算密度。',
         '为该房地产租赁管理系统搭建 <strong>WAF（CrowdSec）</strong>与 <strong>Vault（OpenBao）</strong>，打造可靠且安全的容器化基础设施。',
         '设计该房地产租赁管理系统的双消息架构：以 RabbitMQ 处理长时间的 AI 文档提取任务，以 Valkey Stream 处理 Agent 之间的通信与对话状态，任务取消由后端 API 直接处理。',
-        '参与基于 Agent 的名片自动化系统搭建。',
+        '参与基于 LLM 的名片自动化系统搭建。',
         '与工作小组共同搭建以 Spring Boot 打造的接案宣传网站（含最新文章专区），并提供 MCP 服务器让 AI 客户端以管理员签发的 API 密钥新增与更新文章：图片通过限时预签名 URL 上传至 S3 兼容的 RustFS。',
       ],
       stack:
