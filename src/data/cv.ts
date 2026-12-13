@@ -373,7 +373,7 @@ const en: CVData = {
     {
       tag: 'NODE // CLOUD ARCHITECTURE',
       period: 'JUN 2024 – MAR 2025 (10 MOS)',
-      company: 'Cloud Service Provider (Agency)',
+      company: 'Acer AEB Subsidiary',
       location: 'Nangang Dist., Taipei',
       role: 'Project Engineer / Software Engineer',
       bullets: [
@@ -713,7 +713,7 @@ const zhHant: CVData = {
     {
       tag: 'NODE // CLOUD ARCHITECTURE',
       period: '2024 年 6 月 – 2025 年 3 月（10 個月）',
-      company: '雲端服務代理商',
+      company: 'Acer AEB 子公司',
       location: '台北市南港區',
       role: '專案工程師 / 軟體工程師',
       bullets: [
@@ -1053,7 +1053,7 @@ const zhHans: CVData = {
     {
       tag: 'NODE // CLOUD ARCHITECTURE',
       period: '2024 年 6 月 – 2025 年 3 月（10 个月）',
-      company: '云服务代理商',
+      company: 'Acer AEB 子公司',
       location: '台北市南港区',
       role: '项目工程师 / 软件工程师',
       bullets: [
