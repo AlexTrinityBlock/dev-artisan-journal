@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+  </defs>
+  <rect width="880" height="360" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="864" height="344" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+
+  <!-- Header -->
+  <text x="24" y="34" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="700" letter-spacing="-0.2" fill="#1E293B">PROMPT_CACHING.CACHE_TTL: AUTO — 缓存生命周期决策流程</text>
+  <text x="24" y="52" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#475569">在供应商缓存过期前，自动权衡「保活费用」与「重送完整前缀成本」</text>
+  <line x1="24" y1="64" x2="856" y2="64" stroke="#CBD5E1" stroke-width="0.8"/>
+
+  <!-- Node 1: Active Chat -->
+  <rect x="24" y="144" width="154" height="84" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="36" y="164" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.7" fill="#475569">01 // 活跃对话</text>
+  <text x="36" y="188" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#1E293B">进行中对话</text>
+  <text x="36" y="208" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="10.5" fill="#475569">KV 前缀处于暖缓存</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="178" y1="186" x2="206" y2="186" stroke="#1E293B" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Node 2: Countdown Timer -->
+  <rect x="208" y="144" width="182" height="84" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="220" y="164" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.7" fill="#475569">02 // 监控计时</text>
+  <text x="220" y="188" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#1E293B">TTL 倒计时器</text>
+  <text x="220" y="208" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#475569">显示于状态栏与 /usage</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="390" y1="186" x2="418" y2="186" stroke="#1E293B" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Node 3: Cost Check Decision -->
+  <rect x="420" y="130" width="186" height="112" rx="4" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="434" y="150" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.7" fill="#1E293B">03 // 成本评估</text>
+  <text x="434" y="176" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1E293B">保活成本是否低于</text>
+  <text x="434" y="194" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1E293B">重送完整前缀？</text>
+  <text x="434" y="220" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="10.5" fill="#475569">比较前缀大小与 TTL</text>
+
+  <!-- Branching Connectors -->
+  <path d="M 606 162 L 634 162 L 634 128 L 664 128" fill="none" stroke="#1E293B" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="619" y="114" width="30" height="16" rx="2" fill="#FFFFFF"/>
+  <text x="634" y="125" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#1E293B">是</text>
+
+  <path d="M 606 210 L 634 210 L 634 246 L 664 246" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+  <rect x="619" y="232" width="30" height="16" rx="2" fill="#FFFFFF"/>
+  <text x="634" y="243" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#475569">否</text>
+
+  <!-- Node 4A: Keep-Alive -->
+  <rect x="666" y="86" width="190" height="84" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.2"/>
+  <text x="678" y="106" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.7" fill="#1E293B">04A // 维持暖缓存</text>
+  <text x="678" y="130" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1E293B">发送低成本保活信号</text>
+  <text x="678" y="150" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="10.5" fill="#475569">延长缓存有效窗口</text>
+
+  <!-- Node 4B: Compact & Archive -->
+  <rect x="666" y="194" width="190" height="102" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="678" y="214" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.7" fill="#475569">04B // 压缩与归档</text>
+  <text x="678" y="238" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1E293B">压缩闲置对话</text>
+  <text x="678" y="258" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="10.5" fill="#475569">将工具输出归档至磁盘</text>
+  <text x="678" y="276" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="10.5" fill="#475569">于缓存过期前完成</text>
+
+  <!-- Source footer -->
+  <text x="24" y="340" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="500" letter-spacing="0.8" fill="#475569">CACHE LIFECYCLE // NOUS RESEARCH HERMES AGENT v1.0.0</text>
+</svg>
