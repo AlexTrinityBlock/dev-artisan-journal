@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360">
+  <defs>
+    <style>
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Noto Sans SC", sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace; }
+    </style>
+  </defs>
+  <rect width="880" height="360" rx="12" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="24" y="34" class="sans" font-size="16" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">沙盒內資料過濾、PII 隱私邊界與可重用 SKILLS 持久化</text>
+  <text x="24" y="54" class="sans" font-size="11.5" font-weight="400" fill="#6A6963">大型原始資料與敏感欄位留於沙盒執行環境，僅回傳精簡且去識別化的結果給模型</text>
+  <line x1="24" y1="66" x2="856" y2="66" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  
+  <rect x="24" y="78" width="256" height="244" rx="10" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+  <rect x="40" y="92" width="174" height="22" rx="4" fill="#1C1C1A"/>
+  <text x="48" y="106.5" class="sans" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">01 // 沙盒過濾</text>
+  <text x="40" y="136" class="sans" font-size="14" font-weight="700" fill="#1C1C1A">先在程式碼內篩選</text>
+
+  <!-- Top box -->
+  <rect x="40" y="150" width="224" height="38" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="152" y="173" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#1C1C1A">MCP 工具回傳：10,000+ 筆資料</text>
+
+  <!-- Middle connector -->
+  <line x1="152" y1="190" x2="152" y2="226" stroke="#8F8E88" stroke-width="1.2"/>
+       <polygon points="148,224 156,224 152,230" fill="#8F8E88"/>
+       <rect x="44" y="199" width="216" height="20" rx="4" fill="#E7E6E0"/>
+       <text x="152" y="212.5" text-anchor="middle" class="mono" font-size="8.2" font-weight="600" fill="#4A4944">sandbox.filter(r =&gt; r.status === "pending")</text>
+
+  <!-- Bottom box -->
+  <rect x="40" y="234" width="224" height="38" rx="6" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="152" y="257" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#1C1C1A">送入模型：僅 5 筆摘要結果</text>
+
+  <!-- Note -->
+  <text x="40" y="298" class="sans" font-size="10" fill="#6A6963">避免原始大型 JSON 撐爆上下文</text>
+  
+  <rect x="312" y="78" width="256" height="244" rx="10" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+  <rect x="328" y="92" width="174" height="22" rx="4" fill="#1C1C1A"/>
+  <text x="336" y="106.5" class="sans" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">02 // 隱私邊界</text>
+  <text x="328" y="136" class="sans" font-size="14" font-weight="700" fill="#1C1C1A">PII 敏感欄位代幣化</text>
+
+  <!-- Top box -->
+  <rect x="328" y="150" width="224" height="38" rx="6" fill="#1C1C1A" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="440" y="173" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#F0EFEB">沙盒內：alice@corp.com, +1-555-0199</text>
+
+  <!-- Middle connector -->
+  <line x1="328" y1="210" x2="552" y2="210" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="4 3"/>
+       <rect x="380" y="200" width="120" height="20" rx="10" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.9"/>
+       <text x="440" y="213.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#1C1C1A">隱私隔離邊界</text>
+
+  <!-- Bottom box -->
+  <rect x="328" y="234" width="224" height="38" rx="6" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="440" y="257" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#1C1C1A">模型僅見：[EMAIL_1], [PHONE_1]</text>
+
+  <!-- Note -->
+  <text x="328" y="298" class="sans" font-size="10" fill="#6A6963">真實個資於 MCP 之間直傳，不經模型</text>
+  
+  <rect x="600" y="78" width="256" height="244" rx="10" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+  <rect x="616" y="92" width="174" height="22" rx="4" fill="#1C1C1A"/>
+  <text x="624" y="106.5" class="sans" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">03 // 狀態持久化</text>
+  <text x="616" y="136" class="sans" font-size="14" font-weight="700" fill="#1C1C1A">累積可重用 Skills</text>
+
+  <!-- Top box -->
+  <rect x="616" y="150" width="224" height="38" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="728" y="173" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#1C1C1A">skills/export-leads.ts + SKILL.md</text>
+
+  <!-- Middle connector -->
+  <line x1="728" y1="190" x2="728" y2="226" stroke="#8F8E88" stroke-width="1.2"/>
+       <polygon points="724,224 732,224 728,230" fill="#8F8E88"/>
+       <rect x="620" y="199" width="216" height="20" rx="4" fill="#E7E6E0"/>
+       <text x="728" y="212.5" text-anchor="middle" class="mono" font-size="8.2" font-weight="600" fill="#4A4944">寫入工作區檔案系統保存</text>
+
+  <!-- Bottom box -->
+  <rect x="616" y="234" width="224" height="38" rx="6" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="728" y="257" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#1C1C1A">後續任務直接呼叫已驗證腳本</text>
+
+  <!-- Note -->
+  <text x="616" y="298" class="sans" font-size="10" fill="#6A6963">隨運行次數累積高可靠工具箱</text>
+  
+
+  <!-- Footer -->
+  <text x="24" y="344" class="sans" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">SOURCE: ANTHROPIC ENGINEERING — CODE EXECUTION WITH MCP</text>
+</svg>
