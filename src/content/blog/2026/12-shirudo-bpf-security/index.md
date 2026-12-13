@@ -23,6 +23,11 @@ cardImageAlt: "Editorial cover for Shirudo source-code deep dive featuring OpenA
   <figcaption>Figure 1 — End-to-end operational flow of Shirudo: offline ML-DSA-87 signing, kernel keyring verification, eBPF LSM enforcement, and TPM 2.0 measurement attestation. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
 
+> **30-Second Plain-Language Primer (Before You Dive In):**
+> 1. **What are eBPF & LSM?** Think of the Linux kernel as an **airport control tower**. **eBPF** is a hot-swappable, Verifier-checked safety microchip that runs inside the kernel without rebooting or crashing the OS, and **LSM** (Linux Security Modules) are standardized security turnstiles at sensitive kernel doorways (`execve`, `open`, `connect`) where eBPF chips decide *Allow* or *Deny*. *(Details in Section 5.)*
+> 2. **What is a `.upatch` "container"? (Not Docker!)** It is **not** a Docker runtime container (a running process/filesystem sandbox). It is a **sealed, tamper-evident armored courier parcel**—a static single binary file (≤ 16 MiB, like a `.zip` or `.mp4` file container) bundling the patch payload and its ML-DSA-87 cryptographic seal. *(Details in Section 7.)*
+> 3. **If even `root` can't load unsigned eBPF, who loads the first one—and why can't a virus?** Normal users cannot load eBPF (`CAP_BPF` required), though on traditional Linux a compromised `root` *can* load malicious eBPF freely. In Shirudo, **`shirudo init` (PID 1)** runs *first* from a read-only, hardware-verified boot image (`UEFI Secure Boot` + `dm-verity`), enrolls the public keyring, attaches `bpf2`/`seal` guards, and **locks `bpf_gates` as the final step** before any app or `root` shell starts—so afterward, even `root` (or a virus holding `root`) cannot load unsigned eBPF (`-EPERM`). *(Details in Section 6.)*
+
 ---
 
 ## 1. What Is Shirudo Actually Used For? (4 Real-World Scenarios & Built-in `upatches`)
@@ -235,7 +240,7 @@ If you haven't worked on OS internals, **eBPF** and **LSM** can sound like opaqu
 | Term / Acronym | Python / Everyday Mental Model & Role in Shirudo |
 | :--- | :--- |
 | **Userspace vs. Kernel & `syscall` border** | **Userspace** is where your `FastAPI` app, Python scripts, and even `root` shells run; the **Linux kernel** is the OS's privileged referee. Every OS action crosses the **`syscall` border**: `subprocess.run()` → `execve()`, `socket.connect()` → `connect()`, `open(..., "w")` → `open(..., O_WRONLY)`. Kernel rejections (`-EACCES` / `-EPERM`) surface in Python as `PermissionError`. |
-| **`upatch` & `.upatch`** | **Micropatch** — Shirudo's signed, self-contained security patch container (no full OS reboot or container rebuild). Comes as **BPF upatches** (kernel eBPF rules/hotpatches) or **Java upatches** (signed Byte Buddy `.jar` agents loaded by JVMs). |
+| **`upatch` & `.upatch`** | **Micropatch** — Shirudo's signed, self-contained security patch **file container** (*not* a Docker/OCI runtime container with isolated processes/namespaces—think of a `.zip` or `.mp4` file container, or a **sealed armored courier parcel**). Simply a static binary file (max 16 MiB) bundling **BPF upatches** (kernel eBPF rules/hotpatches) or **Java upatches** (signed Byte Buddy `.jar` agents loaded by JVMs) with their ML-DSA-87 seal, applied without OS reboots or container rebuilds. |
 | **eBPF & LSM** | **eBPF** (originating from network *Packet Filter*) is a **hot-swappable, safety-inspected microchip** for the kernel's control tower—its built-in **Verifier** proves no infinite loops or out-of-bounds memory access before loading, so it never crashes the OS. **LSM** (Linux Security Modules) are the **standardized security turnstiles** at sensitive kernel doorways (exec, file open, socket). **eBPF LSM** snaps signed eBPF chips onto those turnstiles to allow or deny actions on the spot, even against `root`. |
 | **`fmod_ret`, `fentry`, `uprobe` & BTF** | **`fmod_ret`** acts like `@unittest.mock.patch` inside the kernel, returning an error before a buggy kernel function runs (for live **CVE** hotpatching). **`fentry`** hooks right at kernel function entry; **`uprobe`** hooks userspace C functions (e.g., `libssl.so.3`, the C engine under Python's `ssl`). **BTF** provides `.pyi`-like type stubs for kernel structs so eBPF code stays portable across kernel builds. |
 | **`bpffs` pinning, `xattr`, `inode`, `dentry` & policy bit** | **`bpffs`** is the virtual filesystem where eBPF programs/maps are **pinned** so they aren't garbage-collected when the CLI exits. **`xattr`** is `file.__dict__`-style key-value metadata attached to a file's **`inode`** (its unique OS file record), while **`dentry`** is the directory entry (like `pathlib.Path`). A **policy bit** (like `enum.IntFlag`, e.g., `0x4`) is inherited by all child processes. |
@@ -295,11 +300,20 @@ When the system boots (typically inside an `initrd` or `UKI` backed by `dm-verit
   <figcaption>Figure 6 — Trust boundaries in Shirudo: separating the offline ML-DSA-87 signing authority from untrusted <code>root</code> userspace via kernel keyring sealing, <code>bpf2</code>/<code>seal</code> LSMs, and TPM 2.0 hardware protection. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
 
+> **The Chicken-and-Egg Q&A — "If even `root` cannot load unsigned eBPF, who loads the very first eBPF—and why can't a virus just load eBPF whenever it wants?"**
+> 1. **Can a virus load eBPF anytime on normal Linux?** Ordinary users cannot (`kernel.unprivileged_bpf_disabled=1`; loading requires `CAP_BPF` or `root`). **However**, on traditional Linux, once a virus or attacker escalates to `root`, they *can* load malicious eBPF freely.
+> 2. **Who loads the very first eBPF in Shirudo?** Not a post-boot `root` shell—it is `shirudo init` (`builtin-init.c`), running as **PID 1** from a **read-only, hardware-verified boot image** (`UEFI Secure Boot` + `dm-verity`-checked `initrd`/`UKI`) *before* any app, network service, or `root` login ever starts. It enrolls the `.bpf` keyring, attaches the `bpf2` & `seal` LSM guards, and **locks the `bpf_gates` door behind it as the very last step**.
+> 3. **How do admins update eBPF afterward?** Post-boot, `bpf_gates` rejects unsigned `bpf()` calls even from `root` (`-EPERM`). Admins must sign a `.upatch` parcel with the offline ML-DSA-87 private key—the kernel verifies the cryptographic seal against the boot-locked public keyring, so a virus holding `root` still cannot forge or load malicious eBPF.
+
 ---
 
 ## 7. `.upatch` Container, Signed Loader & Built-in Packages
 
 Because `bpf_gates` blocks arbitrary `bpf()` usage after boot, every runtime policy, probe, or hotpatch must arrive inside a signed **`.upatch`** container (`include/shirudo/upatch.h`, `builtin-upatch.c`).
+
+> **Clarification — `.upatch` is NOT a Docker Container:** Don't confuse the word *"container"* here with a **Docker/OCI runtime container** (an isolated Linux process and filesystem sandbox built on namespaces and `cgroups`).
+> - **Docker Container** = a **running, furnished studio apartment (or shipping container)** with its own isolated processes, filesystem, and CPU/RAM limits.
+> - **`.upatch` Container** = a **sealed, tamper-evident armored courier parcel** (a *file container*, just like `.zip` or `.mp4`): it is simply a static single binary file (max 16 MiB) that bundles eBPF bytecode or a Java `.jar`, metadata sections, and a detached ML-DSA-87 cryptographic seal. Even when distributed via an OCI registry (like Docker Hub or GHCR), it is only using those warehouse shelves to ship the parcel—the kernel opens the seal, verifies the signature, and applies the patch directly without ever spinning up a Docker container.
 
 <figure class="mfig">
   <img src="/images/shirudo/upatch-layout.avif" alt="Binary layout of the little-endian .upatch container showing the 360-byte upatch_header, loader instructions, data with SGTR trailer, and detached ML-DSA-87 CMS signature" loading="lazy" />

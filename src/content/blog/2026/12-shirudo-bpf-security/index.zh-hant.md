@@ -23,6 +23,11 @@ cardImageAlt: "Shirudo 原始碼深度解析專題封面，呈現 OpenAI 與 Cis
   <figcaption>圖 1 — Shirudo 端對端運作流程：離線 ML-DSA-87 簽章、核心金鑰環驗證、eBPF LSM 強制執行與 TPM 2.0 量測遠端證明。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
+> **讀前 30 秒白話導覽（先搞懂這三個核心概念再往下看）：**
+> 1. **eBPF 與 LSM 是什麼？** 把 Linux 核心想成**機場飛航塔台**：**eBPF** 是一顆可熱插拔、出廠前經過嚴格 Verifier 安檢的微晶片（免重開機也不會弄垮系統），而 **LSM**（Linux Security Modules）則是核心敏感門檻前（`execve`、`open`、`connect`）的標準化安檢旋轉閘門，讓 eBPF 晶片當場決定*放行*或*攔截*。*（詳見第 5 節。）*
+> 2. **`.upatch`「容器」是什麼？（不是 Docker！）** 它**不是**正在執行的 Docker 沙盒容器，而是一個**貼上防竄改封條的裝甲快遞包裹**——一份靜態單一二進位檔（≤ 16 MiB，類似 `.zip` 或 `.mp4` 檔案容器），把補丁酬載與 ML-DSA-87 密碼學封條打包在一起。*（詳見第 7 節。）*
+> 3. **連 `root` 都不能載入未簽章 eBPF，那最初誰載入、為什麼病毒不能隨便載入？** 一般使用者本來就不能載入 eBPF（需 `CAP_BPF`），但在傳統 Linux 上一旦駭客或病毒拿到 `root` 就能自由載入惡意 eBPF。在 Shirudo 裡，由唯讀且經硬體驗證的開機映像（`UEFI Secure Boot` + `dm-verity`）在任何 App 與 `root` 登入啟動**之前**先跑 **`shirudo init`（PID 1）**：註冊公鑰環、掛上 `bpf2`／`seal` 守衛，並在**最後一步鎖死 `bpf_gates`**——此後就算病毒拿到 `root`，也無法再載入未簽章的 eBPF（回傳 `-EPERM`）。*（詳見第 6 節。）*
+
 ---
 
 ## 1. Shirudo 究竟能解決什麼問題？（4 大實戰場景與內建 `upatches`）
@@ -235,7 +240,7 @@ Shirudo 的程式碼橫跨 Linux 核心內部機制、Java／JVM 插樁、後量
 | 術語／縮寫 | Python／日常心智模型與在 Shirudo 中的角色 |
 | :--- | :--- |
 | **使用者空間 vs. 核心與 `syscall` 邊界** | **使用者空間**是你的 `FastAPI` 應用、Python 腳本甚至 `root` Shell 運行的地方；**Linux 核心**則是 OS 最高權限的裁判。所有 OS 操作都要跨越 **`syscall` 邊界**：`subprocess.run()` → `execve()`、`socket.connect()` → `connect()`、`open(..., "w")` → `open(..., O_WRONLY)`。核心拒絕（`-EACCES` / `-EPERM`）在 Python 中會成為 `PermissionError`。 |
-| **`upatch` 與 `.upatch`** | **微修補套件（Micropatch）**——Shirudo 免重開機套用安全防護的已簽章獨立補丁容器（無需重編核心或重建容器映像）。分為 **BPF upatch**（核心 eBPF 規則或熱修補）與 **Java upatch**（由 JVM 載入的已簽章 Byte Buddy `.jar` 代理）。 |
+| **`upatch` 與 `.upatch`** | **微修補套件（Micropatch）**——Shirudo 免重開機套用安全防護的已簽章獨立補丁**檔案容器**（**並非**使用 namespaces/`cgroups` 隔離行程與檔案系統的 Docker/OCI 執行時期容器，而是像 `.zip` 或 `.mp4` 那樣的封裝格式，好比**「貼上防偽封條的裝甲快遞包裹」**）。它只是一份靜態單一二進位檔（上限 16 MiB），打包了 **BPF upatch**（核心 eBPF 規則或熱修補）或 **Java upatch**（由 JVM 載入的已簽章 Byte Buddy `.jar` 代理）與 ML-DSA-87 簽章，無需重編核心或重建容器映像即可套用。 |
 | **eBPF 與 LSM** | **eBPF**（源自網路封包過濾 *Packet Filter*）是核心塔台裡**「可熱插拔、必經安檢的微晶片」**——載入前由內建 **Verifier** 證明無無窮迴圈、無越界記憶體存取，免重開機也不弄垮系統。**LSM**（Linux Security Modules）則是核心敏感門檻前（執行程式、開檔、連網）的**標準化安檢旋轉閘門**；**eBPF LSM** 將已簽章的 eBPF 晶片卡上閘門，就算面對 `root` 也能當場決定放行或攔截。 |
 | **`fmod_ret`、`fentry`、`uprobe` 與 BTF** | **`fmod_ret`** 宛如核心裡的 `@unittest.mock.patch`，在有漏洞的核心函式執行前直接回傳錯誤（用於線上 **CVE** 熱修補）。**`fentry`** 掛勾於核心函式入口；**`uprobe`** 掛勾於使用者空間 C 函式（例如 Python `ssl` 底層的 `libssl.so.3`）。**BTF** 就像核心結構體的 `.pyi` 型別存根，讓 eBPF 程式能跨核心版本可攜執行。 |
 | **`bpffs` 固定、`xattr`、`inode`、`dentry` 與策略位元** | **`bpffs`** 是虛擬檔案系統，用來**固定（Pin）** eBPF 程式與 Map，防止 CLI 結束後遭記憶體回收（GC）。**`xattr`** 是像 `file.__dict__` 一樣附加在檔案 **`inode`**（OS 唯一檔案記錄）上的鍵值中繼資料，而 **`dentry`** 則是目錄項目（類似 `pathlib.Path`）。**策略位元**（類似 `enum.IntFlag`，如 `0x4`）會自動由所有子行程繼承。 |
@@ -295,11 +300,20 @@ Shirudo 的威脅模型假設**攻擊者在開機後可能取得任意 `root` �
   <figcaption>圖 6 — Shirudo 信任邊界：透過核心金鑰環封裝、<code>bpf2</code>／<code>seal</code> LSM 與 TPM 2.0 硬體保護，將離線 ML-DSA-87 簽章權限與不可信的 <code>root</code> 使用者空間徹底隔離。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
+> **先有雞還是先有蛋 Q&A——「如果連 `root` 都不能載入未簽章的 eBPF，那最初的 eBPF 是誰載入的？為什麼病毒不能隨時自己載入 eBPF？」**
+> 1. **在一般 Linux 上，病毒能隨時載入 eBPF 嗎？** 普通使用者不行（`kernel.unprivileged_bpf_disabled=1`，需要 `CAP_BPF` 或 `root` 權限）；**但**在傳統 Linux 上，一旦病毒或攻擊者提權拿到 `root`，確實就能肆意載入惡意 eBPF。
+> 2. **在 Shirudo 裡，誰載入最初的 eBPF？** 不是開機後的 `root` Shell，而是作為 **PID 1** 執行的 `shirudo init`（`builtin-init.c`）。它來自**唯讀且經硬體驗證的開機映像**（`UEFI Secure Boot` 搭配經 `dm-verity` 校驗的 `initrd`／`UKI`），在任何應用程式、網路服務或 `root` 登入啟動**之前**就先執行：載入 `.bpf` 金鑰環、掛上 `bpf2` 與 `seal` LSM 守衛，並在**最後一步才親手鎖上 `bpf_gates` 大門**。
+> 3. **那維運人員之後要怎麼更新 eBPF？** 開機後，`bpf_gates` 會拒絕所有未簽章的 `bpf()` 呼叫，連 `root` 也不例外（回傳 `-EPERM`）。維運人員必須使用離線 ML-DSA-87 私鑰簽署 `.upatch` 包裹——核心會用開機時已鎖死的公鑰環驗證密碼學封條，因此就算病毒取得 `root` 權限，依然無法偽造或載入惡意 eBPF。
+
 ---
 
 ## 7. `.upatch` 容器格式、簽章載入器與內建套件
 
 由於開機後 `bpf_gates` 會封鎖任意的 `bpf()` 呼叫，所有執行時期的策略、觀測探針或熱修補都必須包裝在經過簽章的 **`.upatch`** 容器中（`include/shirudo/upatch.h`、`builtin-upatch.c`）。
+
+> **名詞釐清——`.upatch` 容器「不是」Docker 容器**：這裡的「容器（Container）」**並不是**使用 Linux namespaces 與 `cgroups` 隔離行程及檔案系統的 **Docker／OCI 執行時期容器**。
+> - **Docker 容器**＝一間**正在運作、附帶水電家具的獨立套房（或貨櫃屋）**，裡面有專屬的隔離行程、檔案系統與 CPU／RAM 資源限制。
+> - **`.upatch` 容器**＝一個**貼上防竄改封條的裝甲快遞包裹**（也就是像 `.zip` 或 `.mp4` 一樣的*檔案容器*）：它本質上只是一份靜態的單一二進位檔案（上限 16 MiB），把 eBPF 位元組碼或 Java `.jar`、中繼資料區段，以及分離式的 ML-DSA-87 密碼學封條打包在一起。就算透過 OCI 製品登錄庫（如 Docker Hub 或 GHCR）分發，也只是借用倉庫貨架來運送這只包裹——核心拆封驗章後便直接套用修補，完全不會啟動任何 Docker 容器。
 
 <figure class="mfig">
   <img src="/images/shirudo/upatch-layout.avif" alt="小端序 .upatch 容器二進位佈局圖，顯示 360 位元組的 upatch_header、載入器指令、含 SGTR 尾標的資料區段與分離式 ML-DSA-87 CMS 簽章" loading="lazy" />
