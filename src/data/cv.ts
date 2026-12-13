@@ -320,7 +320,7 @@ const en: CVData = {
       bullets: [
         'Built an enterprise property-leasing management system for a real-estate leasing client — 13 functional modules and 21 sidebar pages — owning system design, application development, and infrastructure end to end: hybrid AI Agent, document search, tool calling, <strong>RAG</strong> with hybrid vector + BM25 (PGroonga) retrieval across 8 business entity types, S3-compatible file management, GIS coordinates, agent-based SQL querying, and automated Agent evaluation. Enforced data access through dual-layer guardrails (Row-Level Security + read-only DB account).',
         'Built an internal material automation system that reads purchase orders and quotations and converts them into SAP material master data, replacing manual entry for 113 users: median extraction time 41 seconds versus 15 minutes by hand (~22× faster; 4 of 22 batches routed to manual review).',
-        'Extended a 120B model’s usable context from ~30K to 1M tokens on a single H100 by offloading the KV cache to CPU RAM (140 GB) with FP8 KV-cache quantization and Multi-Token Prediction speculative decoding — verified at 990,016 tokens in one request, 10/10 runs successful with zero preemptions.',
+        'Extended a 120B model’s usable context from ~30K to 1M tokens on a single H100 by offloading the KV cache to CPU RAM (140 GB) with FP8 KV-cache quantization and Multi-Token Prediction speculative decoding.',
         'Deployed local LLMs on a client’s <strong>RTX PRO 6000</strong> GPUs with Multi-Token Prediction, serving inference via vLLM and llama.cpp in parallel on the same Kubernetes cluster across multiple GPUs.',
         'Delivered container hardening and security scanning for a financial-sector client’s AI platform: 6 hardened SUSE Linux Enterprise 16.1 images (all non-root) with zero vulnerabilities across Trivy, SUSE OVAL and OSV-Scanner, plus zero failures against the PCI-DSS v4.0.1 configuration baseline.',
         'Leading pre-bid architecture design for a financial-sector AI Agent platform: designing the deployment architecture for AI Agent services on Kubernetes, integrating external APIs and a SQL Agent, with Azure OpenAI as the model backend.',
@@ -660,7 +660,7 @@ const zhHant: CVData = {
       bullets: [
         '為房地產租賃業客戶建置企業級房地產租賃管理系統，含 13 個功能模組與 21 個側邊欄頁面，從系統設計、應用開發到基礎設施建置全程負責：混合 AI Agent、文件搜尋、工具呼叫、橫跨 8 類業務實體的向量與 BM25（PGroonga）混合檢索 <strong>RAG</strong>、S3 相容檔案管理、GIS 地理座標、Agent 式 SQL 查詢，以及 Agent 自動評測；並以雙層防護（Row-Level Security 與唯讀資料庫帳號）管制資料存取。',
         '建置公司內部的物料自動化系統，自動判讀採購單與報價單並轉換為 SAP 物料主檔資料，取代 113 位使用者的人工逐筆輸入：AI 提取中位數 41 秒，人工約需 15 分鐘（約 22 倍速；22 筆批次中 4 筆轉人工複核）。',
-        '在單張 H100 上把 120B 模型的可用上下文從約 30K 提升到 1M tokens：將 KV Cache 卸載至 CPU RAM（140 GB），搭配 FP8 KV Cache 量化與 Multi-Token Prediction 投機解碼；實測單一請求 990,016 tokens，10 次全數成功、零搶占。',
+        '在單張 H100 上把 120B 模型的可用上下文從約 30K 提升到 1M tokens：將 KV Cache 卸載至 CPU RAM（140 GB），搭配 FP8 KV Cache 量化與 Multi-Token Prediction 投機解碼。',
         '在客戶的 <strong>RTX PRO 6000</strong> GPU 上部署本地 LLM 並支援 Multi-Token Prediction，於同一個 Kubernetes 叢集上以多卡平行執行 vLLM 與 llama.cpp 提供推論服務。',
         '為金融業客戶的 AI 平台交付容器加固與安全掃描：6 個 SUSE Linux Enterprise 16.1 加固映像（全部非 root），Trivy、SUSE OVAL 與 OSV-Scanner 掃描 0 漏洞，PCI-DSS v4.0.1 設定基準檢查 0 項失敗。',
         '為金融業客戶進行 AI Agent 平台的前期架構設計：規劃 AI Agent 服務在 Kubernetes 上的部署架構，整合外部 API 與 SQL Agent，並以 Azure OpenAI 作為模型後端。',
@@ -1000,7 +1000,7 @@ const zhHans: CVData = {
       bullets: [
         '为房地产租赁业客户构建企业级房地产租赁管理系统，含 13 个功能模块与 21 个侧边栏页面，从系统设计、应用开发到基础设施建设全程负责：混合 AI Agent、文档搜索、工具调用、横跨 8 类业务实体的向量与 BM25（PGroonga）混合检索 <strong>RAG</strong>、S3 兼容文件管理、GIS 地理坐标、Agent 式 SQL 查询，以及 Agent 自动评测；并以双层防护（Row-Level Security 与只读数据库账号）管控数据访问。',
         '构建公司内部的物料自动化系统，自动判读采购单与报价单并转换为 SAP 物料主档数据，取代 113 位使用者的人工逐笔录入：AI 提取中位数 41 秒，人工约需 15 分钟（约 22 倍速；22 笔批次中 4 笔转人工复核）。',
-        '在单张 H100 上把 120B 模型的可用上下文从约 30K 提升到 1M tokens：将 KV Cache 卸载至 CPU RAM（140 GB），搭配 FP8 KV Cache 量化与 Multi-Token Prediction 投机解码；实测单请求 990,016 tokens，10 次全部成功、零抢占。',
+        '在单张 H100 上把 120B 模型的可用上下文从约 30K 提升到 1M tokens：将 KV Cache 卸载至 CPU RAM（140 GB），搭配 FP8 KV Cache 量化与 Multi-Token Prediction 投机解码。',
         '在客户的 <strong>RTX PRO 6000</strong> GPU 上部署本地 LLM 并支持 Multi-Token Prediction，于同一个 Kubernetes 集群上以多卡并行运行 vLLM 与 llama.cpp 提供推理服务。',
         '为金融业客户的 AI 平台交付容器加固与安全扫描：6 个 SUSE Linux Enterprise 16.1 加固镜像（全部非 root），Trivy、SUSE OVAL 与 OSV-Scanner 扫描 0 漏洞，PCI-DSS v4.0.1 配置基线检查 0 项失败。',
         '为金融业客户进行 AI Agent 平台的前期架构设计：规划 AI Agent 服务在 Kubernetes 上的部署架构，整合外部 API 与 SQL Agent，并以 Azure OpenAI 作为模型后端。',
