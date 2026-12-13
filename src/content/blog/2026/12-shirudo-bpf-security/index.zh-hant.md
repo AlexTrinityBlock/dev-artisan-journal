@@ -14,7 +14,7 @@ cardImageAlt: "Shirudo 原始碼深度解析專題封面，呈現 OpenAI 與 Cis
 
 # Shirudo 原始碼深度解析：OpenAI 與 Cisco 聯手打造的簽章 eBPF Linux 安全平台
 
-由 **OpenAI** 與 **Cisco**（包含 Cisco 旗下 Isovalent eBPF 工程團隊）共同發布的開源專案 **Shirudo**（`shirudo-dev/shirudo`），是一套專為 Linux 執行時期設計的安全平台。即使攻擊者或惡意工作負載取得了主機的 **`root` 權限**，只要他們沒有掌握維運團隊離線保存的簽章私鑰，Shirudo 依然能強制執行核心層級的可觀測性、熱修補（Hotpatching）與強制存取控制。Shirudo 不依賴傳統容易被竄改的使用者空間守護進程（Daemon）或未簽章的核心模組，而是將信任根（Root of Trust）錨定在支援 **eBPF**（Extended Berkeley Packet Filter，核心內沙盒虛擬機）程式簽章的釘選 Linux 核心中：在開機早期鎖死 `bpf()` 系統呼叫、將執行時期策略封裝進後量子密碼學（**PQC**，Post-Quantum Cryptography）**ML-DSA-87** 簽章的 `.upatch` 容器、把每次狀態轉換寫入 **TPM 2.0**（Trusted Platform Module 2.0，可信平台模組）量測暫存器，並透過無狀態密碼學證明與形式化驗證確保整個機群的完整性。
+由 **OpenAI** 與 **Cisco**（包含 Cisco 旗下 Isovalent eBPF 工程團隊）共同發布的開源專案 **Shirudo**（`shirudo-dev/shirudo`），是一套專為 Linux 執行時期設計的安全平台。即使攻擊者或惡意工作負載取得了主機的 **`root` 權限**，只要他們沒有掌握維運團隊離線保存的簽章私鑰，Shirudo 依然能強制執行核心層級的可觀測性、熱修補（Hotpatching）與強制存取控制。Shirudo 不依賴傳統容易被竄改的使用者空間守護進程（Daemon）或未簽章的核心模組，而是將信任根（Root of Trust）錨定在支援 **eBPF**（Extended Berkeley Packet Filter——可想像成「Linux 核心內建的安全外掛引擎」，讓通過安全檢查的小程式不用重開機就能直接在核心裡監控或攔截系統動作）程式簽章的釘選 Linux 核心中：在開機早期鎖死 `bpf()` 系統呼叫、將執行時期策略封裝進後量子密碼學（**PQC**，Post-Quantum Cryptography）**ML-DSA-87** 簽章的 **`.upatch`** 容器（即 **Micropatch 微修補套件**——由維運端離線簽章封裝的輕量級安全補丁檔案，體積通常僅數十 KB，用來承載 eBPF 核心策略、CVE 熱修補或 Java Agent 規則，無須重開機即可動態載入與卸載）、把每次狀態轉換寫入 **TPM 2.0**（Trusted Platform Module 2.0，可信平台模組）量測暫存器，並透過無狀態密碼學證明與形式化驗證確保整個機群的完整性。
 
 <p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a> · <a href="https://openai.com/index/introducing-shirudo/" target="_blank" rel="noopener noreferrer">Introducing Shirudo (OpenAI)</a> · <a href="https://isovalent.com/blog/post/cisco-openai-shirudo/" target="_blank" rel="noopener noreferrer">Cisco and OpenAI Introduce Shirudo (Isovalent)</a> · <a href="https://docs.shirudo.dev/" target="_blank" rel="noopener noreferrer">Shirudo Documentation (docs.shirudo.dev)</a></p>
 
@@ -212,7 +212,8 @@ Shirudo 的程式碼橫跨 Linux 核心內部機制、後量子密碼學、硬�
 
 | 術語／縮寫 | 在 Shirudo 中的角色與白話解釋 |
 | :--- | :--- |
-| **eBPF 與 LSM** | **eBPF**（Extended Berkeley Packet Filter）讓通過驗證器檢查的位元組碼在 Linux 核心中安全執行；**LSM**（Linux Security Modules）提供安全掛勾點（`security_*`），讓安全策略決定放行或拒絕系統操作。 |
+| **`upatch` 與 `.upatch`** | **微修補套件（Micropatch）**——Shirudo 用來免重開機套用安全防護的已簽章獨立補丁容器（不必整台重編核心或重建容器映像）。分為兩種：**BPF upatch**（在核心執行可觀測性、`app-sandbox` 隔離或 `fmod_ret` CVE 熱修補的 eBPF 程式）與 **Java upatch**（由受控 JVM 載入的已簽章 Byte Buddy `.jar` 代理）。 |
+| **eBPF 與 LSM** | **eBPF**（Extended Berkeley Packet Filter）就像「Linux 核心內建的安全外掛引擎」：小程式先通過核心內建安全檢查（確保不會當機或無限迴圈），就能**不用重開機、不用改核心原始碼**直接跑在核心裡。**LSM**（Linux Security Modules）則是核心在關鍵動作前設下的「保全安檢關卡」——每當程式想執行檔、開機密檔案或連網路時，核心都會先問過這道關卡「准不准過」，Shirudo 就是把簽章後的安全規則接在這些關卡上即時放行或擋下。 |
 | **`fmod_ret` 與 BTF** | **`fmod_ret`** 是一種可修改核心函式回傳值的 eBPF 掛載類型（Shirudo 用它來進行線上 **CVE**〔Common Vulnerabilities and Exposures，公開揭露的安全性漏洞〕熱修補）。**BTF**（BPF Type Format）提供精簡的核心型別中繼資料，讓 eBPF 程式能跨核心版本可攜執行。 |
 | **`bpffs` 與 `xattr`** | **`bpffs`** 是用來固定（Pin）eBPF 程式與 Map 的虛擬檔案系統。**`xattr`**（Extended Attributes，擴展屬性）是附加在檔案／inode 上的鍵值對中繼資料——Shirudo 會在固定物件上寫入 `security.bpf.shirudo.payload`。 |
 | **`initrd`、`dm-verity` 與 `UKI`** | **`initrd`**（Initial RAM Disk）是開機早期的暫時根檔案系統。**`dm-verity`** 透過雜湊樹（Merkle tree）提供唯讀區塊層級的透明完整性校驗。**`UKI`**（Unified Kernel Image）將核心、`initrd` 與啟動參數打包成單一經 **UEFI**（Unified Extensible Firmware Interface，現代韌體開機標準）簽章的映像檔。 |

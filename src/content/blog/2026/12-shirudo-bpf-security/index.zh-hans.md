@@ -14,7 +14,7 @@ cardImageAlt: "Shirudo 源码深度解析专题封面，呈现 OpenAI 与 Cisco 
 
 # Shirudo 源码深度解析：OpenAI 与 Cisco 联手打造的签名 eBPF Linux 安全平台
 
-由 **OpenAI** 与 **Cisco**（包含 Cisco 旗下 Isovalent eBPF 工程团队）联合发布的开源项目 **Shirudo**（`shirudo-dev/shirudo`），是一套专为 Linux 运行时设计的安全平台。即便攻击者或恶意工作负载获取了主机的 **`root` 权限**，只要他们没有掌握运维团队离线保存的签名私钥，Shirudo 依然能够强制执行内核级的可观测性、热补丁（Hotpatching）与强制访问控制。Shirudo 不依赖传统易被篡改的用户态守护进程（Daemon）或未签名的内核模块，而是将信任根（Root of Trust）锚定在支持 **eBPF**（Extended Berkeley Packet Filter，内核内沙盒虚拟机）程序签名的固定 Linux 内核中：在启动早期锁死 `bpf()` 系统调用、将运行时策略封装进后量子密码学（**PQC**，Post-Quantum Cryptography）**ML-DSA-87** 签名的 `.upatch` 容器、把每次状态转换写入 **TPM 2.0**（Trusted Platform Module 2.0，可信平台模块）度量寄存器，并通过无状态密码学证明与形式化验证确保整个集群的完整性。
+由 **OpenAI** 与 **Cisco**（包含 Cisco 旗下 Isovalent eBPF 工程团队）联合发布的开源项目 **Shirudo**（`shirudo-dev/shirudo`），是一套专为 Linux 运行时设计的安全平台。即便攻击者或恶意工作负载获取了主机的 **`root` 权限**，只要他们没有掌握运维团队离线保存的签名私钥，Shirudo 依然能够强制执行内核级的可观测性、热补丁（Hotpatching）与强制访问控制。Shirudo 不依赖传统易被篡改的用户态守护进程（Daemon）或未签名的内核模块，而是将信任根（Root of Trust）锚定在支持 **eBPF**（Extended Berkeley Packet Filter——可想象成“Linux 内核内置的安全插件引擎”，让通过安全检查的小程序无需重启即可直接在内核中监控或拦截系统动作）程序签名的固定 Linux 内核中：在启动早期锁死 `bpf()` 系统调用、将运行时策略封装进后量子密码学（**PQC**，Post-Quantum Cryptography）**ML-DSA-87** 签名的 **`.upatch`** 容器（即 **Micropatch 微补丁套件**——由运维端离线签名封装的轻量级安全补丁文件，体积通常仅数十 KB，用于承载 eBPF 内核策略、CVE 热补丁或 Java Agent 规则，无需重启即可动态加载与卸载）、把每次状态转换写入 **TPM 2.0**（Trusted Platform Module 2.0，可信平台模块）度量寄存器，并通过无状态密码学证明与形式化验证确保整个集群的完整性。
 
 <p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a> · <a href="https://openai.com/index/introducing-shirudo/" target="_blank" rel="noopener noreferrer">Introducing Shirudo (OpenAI)</a> · <a href="https://isovalent.com/blog/post/cisco-openai-shirudo/" target="_blank" rel="noopener noreferrer">Cisco and OpenAI Introduce Shirudo (Isovalent)</a> · <a href="https://docs.shirudo.dev/" target="_blank" rel="noopener noreferrer">Shirudo Documentation (docs.shirudo.dev)</a></p>
 
@@ -212,7 +212,8 @@ Shirudo 的代码横跨 Linux 内核内部机制、后量子密码学、硬件�
 
 | 术语／缩写 | 在 Shirudo 中的角色与通俗解释 |
 | :--- | :--- |
-| **eBPF 与 LSM** | **eBPF**（Extended Berkeley Packet Filter）让通过验证器检查的字节码在 Linux 内核中安全执行；**LSM**（Linux Security Modules）提供安全挂钩点（`security_*`），让安全策略决定放行或拒绝系统操作。 |
+| **`upatch` 与 `.upatch`** | **微补丁套件（Micropatch）**——Shirudo 用于免重启应用安全防护的已签名独立补丁容器（无需整机重编内核或重建容器镜像）。分为两种：**BPF upatch**（在内核执行可观测性、`app-sandbox` 隔离或 `fmod_ret` CVE 热补丁的 eBPF 程序）与 **Java upatch**（由受控 JVM 加载的已签名 Byte Buddy `.jar` 代理）。 |
+| **eBPF 与 LSM** | **eBPF**（Extended Berkeley Packet Filter）就像“Linux 内核内置的安全插件引擎”：小程序先通过内核内置安全检查（确保不会死机或死循环），就能**无需重启、无需修改内核源码**直接运行在内核中。**LSM**（Linux Security Modules）则是内核在关键动作前设下的“安检关卡”——每当程序想执行文件、打开敏感文件或连网时，内核都会先询问这道关卡“准不准过”，Shirudo 就是把签名后的安全规则接在这些关卡上实时放行或拦截。 |
 | **`fmod_ret` 与 BTF** | **`fmod_ret`** 是一种可修改内核函数返回值的 eBPF 挂载类型（Shirudo 用它来进行在线 **CVE**〔Common Vulnerabilities and Exposures，公开披露的安全漏洞〕热补丁）。**BTF**（BPF Type Format）提供精简的内核类型元数据，使 eBPF 程序能够跨内核版本可移植执行。 |
 | **`bpffs` 与 `xattr`** | **`bpffs`** 是用于固定（Pin）eBPF 程序与 Map 的虚拟文件系统。**`xattr`**（Extended Attributes，扩展属性）是附加在文件／inode 上的键值对元数据——Shirudo 会在固定对象上写入 `security.bpf.shirudo.payload`。 |
 | **`initrd`、`dm-verity` 与 `UKI`** | **`initrd`**（Initial RAM Disk）是启动早期的临时根文件系统。**`dm-verity`** 通过哈希树（Merkle tree）提供只读块级透明完整性校验。**`UKI`**（Unified Kernel Image）将内核、`initrd` 与启动参数打包成单一经 **UEFI**（Unified Extensible Firmware Interface，现代固件启动标准）签名的镜像。 |
