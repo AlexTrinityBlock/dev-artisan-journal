@@ -51,7 +51,109 @@ cardImageAlt: "Shirudo 原始碼深度解析專題封面，呈現 OpenAI 與 Cis
 
 ---
 
-## 2. 白話名詞速查：掌握核心技術縮寫與概念
+## 2. Shirudo 如何讓 AI Agent 與日常應用更安全：具體實戰案例與示範
+
+光知道 Shirudo 會為 eBPF 程式簽章還不夠——更重要的是看懂**當系統真正遭到攻擊或失控時，它究竟攔下了什麼**。以下透過三個具體的日常與生產環境案例，展示 Shirudo 如何在 Linux 核心層保護 AI Agent、Web 伺服器與線上機群。
+
+<figure class="mfig">
+  <img src="/images/shirudo/agent-sandbox-enforcement.avif" alt="圖解 Shirudo app-sandbox 如何在 Linux 核心 LSM 邊界攔截遭 Prompt Injection 劫持的 AI Agent，阻止啟動 bash、透過 curl 外洩 .env 或寫入持久化腳本" loading="lazy" />
+  <figcaption>圖 2 — Shirudo 的 <code>app-sandbox</code> 如何圍堵遭 Prompt Injection 劫持的 AI Agent：子行程自動繼承沙盒策略位元，核心 eBPF LSM 掛勾即時阻斷未授權的 <code>execve()</code>、對外 <code>connect()</code> 與檔案寫入——即使行程取得 <code>root</code> 權限亦無法解除。來源：改編自 <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a> 的 <code>upatches/app-sandbox/</code>。</figcaption>
+</figure>
+
+### 具體案例 1 — 保護 AI Agent／MCP 工具執行器免受 Prompt Injection 攻擊
+
+假設你在開發機或 CI 伺服器上執行一個自主寫程式的 AI Agent，或一個 **MCP**（Model Context Protocol，模型上下文協定——用來連接 AI 助理與本地工具、資料來源的標準協定）工具執行器，並請它幫忙摘要一個第三方 GitHub 儲存庫。該儲存庫的 `README.md`（或它抓取的網頁）中卻暗藏了 **Prompt Injection**（提示詞注入——隱藏在不可信外部文字中的惡意指令，專門劫持模型接下來的工具呼叫）：誘騙 Agent 啟動 `bash`、讀取你的 `.env` 機密並用 `curl` 外傳，或寫入後門腳本。
+
+若只依賴應用層的提示詞護欄（「請不要執行 `curl`」），一旦 Agent 擁有 Shell 或子行程呼叫能力，被注入的指令就會以 Agent 的完整作業系統權限執行。透過 Shirudo 的 **`app-sandbox`**，圍堵直接發生在 Linux 核心層：
+
+1. **一次標記、全體子行程繼承**：`Beefile` 中的 `[[upatches.policy]]` 會將策略位元標記在 Agent 執行檔的 `security.bpf.shirudo.policy` 擴展屬性上。Agent 一啟動即進入沙盒，且**它所衍生的每一個子行程或輔助腳本都會自動繼承相同的沙盒策略位元**。
+2. **透過 `sandbox.toml` 強制執行三道邊界**：
+   - **`exec`**：嚴格限制 Agent 可執行的二進位檔白名單（例如僅允許自身執行檔或指定的 `mcp-tools` 策略）。未經標記的 `/bin/bash` 或 `/usr/bin/curl` 根本無法啟動。
+   - **`network`**：以 **CIDR**（Classless Inter-Domain Routing，無類別域間路由——例如 `10.0.0.0/8` 的 IP 網段表示法）白名單限制對外連線僅能前往 `@localnet` 或指定的內部 LLM API 代理伺服器 IP，並全面封鎖 Raw Socket 與 Packet Socket。
+   - **`deny.create`／`deny.rename`／`deny.write`**：透過檔名樣式禁止建立、更名或覆寫敏感檔案與持久化腳本（例如 `*.sh`、`*.py` 或 `.bashrc`）。
+3. **就算提權成 `root` 也無法逃逸**：即使被注入的惡意負載利用本地漏洞將權限提升至 **`root`**，只要嘗試卸載 eBPF 沙盒或竄改 `/run/shirudo/bpffs`，Shirudo 密封的 `.bpf` 金鑰環與 **`bpf_gates`** 就會直接回傳 **`-EPERM`**（*Operation not permitted*，Linux 核心代表「操作不允許」的錯誤碼）。
+
+以下為改編自 `upatches/app-sandbox/Beefile` 與 `upatches/app-sandbox/sandbox.toml` 的**示意性設定範例**，展示如何為 AI Agent 執行器建立沙盒：
+
+```toml
+# 示意性 Beefile 片段（改編自 upatches/app-sandbox/Beefile）
+[[upatches.policy]]
+id = "ai-agent"
+bit = 0x4
+paths = ["/usr/local/bin/agent-runner"]
+
+# 示意性 sandbox.toml 片段（改編自 upatches/app-sandbox/sandbox.toml）
+[networks]
+llm_proxy = ["10.24.0.10/32"]
+
+[sandbox.ai-agent]
+exec = []                         # 僅允許執行帶有 ai-agent 自身標籤的執行檔
+network = ["@llm_proxy"]          # 僅允許連線至內部 LLM／MCP 代理 CIDR 網段
+
+[sandbox.ai-agent.deny]
+create = ["*.sh", "*.py", ".env*"]
+rename = ["*.sh", "*.py", ".env*"]
+write  = ["*.sh", "*.py", ".env*", "*.bashrc"]
+```
+
+當遭 Prompt Injection 劫持的 Agent 試圖執行三步攻擊時，核心 eBPF LSM 掛勾（`app-sandbox.bpf.c`）會立即以 `-EACCES`（*Permission denied*，權限遭拒）攔截每一次系統呼叫，而 `bpf_gates` 則會以 `-EPERM`（*Operation not permitted*）阻擋任何 `root` 卸載企圖：
+
+- `execve("/bin/bash", ...)` 或 `execve("/usr/bin/curl", ...)` → **直接阻斷**（未標記的二進位檔不在 `exec` 白名單內）。
+- `connect()` 至 `198.51.100.42:443`（外部資料外洩伺服器）→ **直接阻斷**（超出 `@llm_proxy` CIDR 範圍）。
+- `open(".bashrc", O_WRONLY)` 或 `create("backdoor.sh")` → **直接阻斷**（命中 `deny.write`／`deny.create`），任何 `bpf()` 卸載嘗試則回傳 **`-EPERM`**。
+
+### 具體案例 2 — 真實的 `upatches/app-sandbox/demo/`：防堵 Web 應用 PHP2Shell（`CVE-2026-109618`／`CVE-2026-109619`）
+
+在專案的 `upatches/app-sandbox/` 目錄中，Shirudo 內建了一個可直接執行的真實示範（`demo/`），針對 Apache httpd 與 PHP-FPM 緩解 PHP2Shell 漏洞公告 **`CVE-2026-109618`** 與 **`CVE-2026-109619`**。以下是 `/upatches/app-sandbox/sandbox.toml` 的真實規則：
+
+```toml
+[networks]
+localnet = [
+	"127.0.0.0/8",
+	"10.0.0.0/8",
+	"172.16.0.0/12",
+	"192.168.0.0/16",
+	"169.254.0.0/16",
+	"::1/128",
+	"fc00::/7",
+	"fe80::/10",
+]
+
+[sandbox.apache]
+exec = []
+network = ["@localnet"]
+
+[sandbox.apache.deny]
+create = ["*.php"]
+rename = ["*.php"]
+write = ["*.php"]
+
+[sandbox.php-fpm]
+exec = []
+network = ["@localnet"]
+
+[sandbox.php-fpm.deny]
+create = ["*.php", "*.phar", "*.phtml", "*.pht", "*.php?"]
+rename = ["*.php", "*.phar", "*.phtml", "*.pht", "*.php?"]
+write = ["*.php", "*.phar", "*.phtml", "*.pht", "*.php?"]
+```
+
+用白話來說：就算 PHP 本身存在 **RCE**（Remote Code Execution，遠端程式碼執行——讓攻擊者能透過網路在目標主機執行任意程式碼的漏洞），攻擊者的程式碼仍被牢牢困在沙盒內：
+- **無法植入 `.php` Webshell**（攻擊者留在網頁伺服器上用來長期遠端操控的惡意腳本），因為 `deny.create`、`deny.rename` 與 `deny.write` 封鎖了所有 `*.php`／`*.phar`／`*.phtml` 異動。
+- **無法啟動 `/bin/sh`** 或呼叫系統工具進行橫向移動，因為 `exec = []` 禁止執行已標記 Web 伺服器以外的任何程式。
+- **無法回連攻擊者的 C2**（Command and Control，命令與控制伺服器——攻擊者用來下達指令或接收竊取資料的遠端主機），因為 `network = ["@localnet"]` 將對外連線鎖死在私有／本地迴環網段。
+
+這為維運團隊爭取了寶貴的緩衝時間，從容安排 PHP 版本升級而不必擔心入侵後立即全面失守。
+
+### 具體案例 3 — 日常開發與維運實戰體驗
+
+- **週五深夜免重開機 CVE 護盾（`kernel-cve`）**：週五晚上爆出影響 1,000 台生產主機的 Linux 核心重大漏洞。安全團隊不必清空流量並逐台重開機，只需簽章一個極小的 `kernel-cve` `.upatch`（利用 `fmod_ret` 攔截漏洞路徑）並推送至 **OCI** 登錄庫；各節點自動拉取套用後，再透過 `shirudo attest` 以 **TPM 2.0** 向合規儀表板證明 1,000 台主機已全數受到保護——全程零停機。
+- **運行中 Java 服務即時防護（`java-sql-inj`）**：接手一個疑似存在 SQL 注入漏洞的舊版 JVM 微服務，重新編譯與測試原始碼需要數週。只要載入 Shirudo 已簽章的 `java-sql-inj` upatch，Byte Buddy `-javaagent` 會在執行時期自動插樁 JDBC `Statement` 呼叫，並在結構性 SQL 注入（如 `OR 1=1` 或引號接註解）送進資料庫前直接拋出 `SecurityException`。
+- **5 分鐘瀏覽器免安裝體驗（無需本機 Linux／KVM 環境）**：想立即動手體驗 `shirudo status`、`.upatch` 載入與核心級 `root` 隔離，卻沒有本機 Linux KVM 環境？直接在瀏覽器開啟 Isovalent 提供的免費互動式實驗室：**[Shirudo Getting Started Lab](https://labs.isovalent.com/#/lab/shirudo-getting-started)**。
+
+---
+
+## 3. 白話名詞速查：掌握核心技術縮寫與概念
 
 Shirudo 的程式碼橫跨 Linux 核心內部機制、後量子密碼學、硬體信任根與形式化驗證。在進入 C 語言原始碼導讀前，下表先為讀者清楚界定文中出現的每個專業術語：
 
@@ -69,13 +171,13 @@ Shirudo 的程式碼橫跨 Linux 核心內部機制、後量子密碼學、硬�
 
 ---
 
-## 3. 系統架構與核心基礎建設
+## 4. 系統架構與核心基礎建設
 
 Shirudo 的威脅模型假設**攻擊者在開機後可能取得任意 `root` 程式碼執行權限**，但仍無法載入未簽章的 eBPF 程式、竄改已固定的安全策略、偽造 TPM 量測紀錄，或欺騙遠端證明（Attestation）。
 
 <figure class="mfig">
   <img src="/images/shirudo/architecture.avif" alt="Shirudo 系統架構圖，展示釘選的 bpf-next 核心、builtin-init 開機早期鎖定流程、bpf2 與 seal LSM 以及使用者空間 CLI" loading="lazy" />
-  <figcaption>圖 2 — Shirudo 系統架構：釘選的 <code>bpf-next</code> 核心基礎、開機早期 <code>builtin-init.c</code> 封裝鎖定、<code>bpf2</code> / <code>seal</code> LSM 閘門與使用者空間控制平面。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+  <figcaption>圖 3 — Shirudo 系統架構：釘選的 <code>bpf-next</code> 核心基礎、開機早期 <code>builtin-init.c</code> 封裝鎖定、<code>bpf2</code> / <code>seal</code> LSM 閘門與使用者空間控制平面。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
 ### 釘選的 `bpf-next` 核心與 Signed-Loader ABI
@@ -112,18 +214,18 @@ Shirudo 的威脅模型假設**攻擊者在開機後可能取得任意 `root` �
 
 <figure class="mfig">
   <img src="/images/shirudo/trust-boundaries.avif" alt="Shirudo 信任邊界圖，呈現離線簽章私鑰與不可信 root 使用者空間、核心 eBPF LSM 閘門及硬體 TPM 2.0 之間的隔離" loading="lazy" />
-  <figcaption>圖 3 — Shirudo 信任邊界：透過核心金鑰環封裝、<code>bpf2</code>／<code>seal</code> LSM 與 TPM 2.0 硬體保護，將離線 ML-DSA-87 簽章權限與不可信的 <code>root</code> 使用者空間徹底隔離。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+  <figcaption>圖 4 — Shirudo 信任邊界：透過核心金鑰環封裝、<code>bpf2</code>／<code>seal</code> LSM 與 TPM 2.0 硬體保護，將離線 ML-DSA-87 簽章權限與不可信的 <code>root</code> 使用者空間徹底隔離。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
 ---
 
-## 4. `.upatch` 容器格式、簽章載入器與內建套件
+## 5. `.upatch` 容器格式、簽章載入器與內建套件
 
 由於開機後 `bpf_gates` 會封鎖任意的 `bpf()` 呼叫，所有執行時期的策略、觀測探針或熱修補都必須包裝在經過簽章的 **`.upatch`** 容器中（`include/shirudo/upatch.h`、`builtin-upatch.c`）。
 
 <figure class="mfig">
   <img src="/images/shirudo/upatch-layout.avif" alt="小端序 .upatch 容器二進位佈局圖，顯示 360 位元組的 upatch_header、載入器指令、含 SGTR 尾標的資料區段與分離式 ML-DSA-87 CMS 簽章" loading="lazy" />
-  <figcaption>圖 4 — 小端序 <code>.upatch</code> 容器二進位佈局：360 位元組 <code>upatch_header</code>（<code>SHRDUNAP</code>）、eBPF 載入器指令、由 <code>SGTR</code> 尾標索引的已簽章區段，以及分離式 ML-DSA-87 CMS <code>SignedData</code>。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+  <figcaption>圖 5 — 小端序 <code>.upatch</code> 容器二進位佈局：360 位元組 <code>upatch_header</code>（<code>SHRDUNAP</code>）、eBPF 載入器指令、由 <code>SGTR</code> 尾標索引的已簽章區段，以及分離式 ML-DSA-87 CMS <code>SignedData</code>。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
 ### 二進位格式與防拆分尾標（`include/shirudo/upatch.h`）
@@ -172,13 +274,13 @@ Shirudo 的威脅模型假設**攻擊者在開機後可能取得任意 `root` �
 
 ---
 
-## 5. TPM 2.0 量測暫存器、遠端證明與金鑰管理
+## 6. TPM 2.0 量測暫存器、遠端證明與金鑰管理
 
 為了向遠端驗證者證明主機確實以乾淨狀態開機且僅載入授權的 upatch，Shirudo 在 `builtin-attest.c`、`builtin-keys.c`、`builtin-genkey.c` 與 `tools/quote-check/` 中建立了一套僅可附加（Append-only）的硬體量測鏈。
 
 <figure class="mfig">
   <img src="/images/shirudo/attest-evidence.avif" alt="Shirudo TPM 2.0 遠端證明流程圖，顯示 PCR 9 nvpcr-init 錨點、0x01818E00 NV 擴展索引、前後夾擊的 NV certify、AK Quote 與無狀態 quote-check 驗證" loading="lazy" />
-  <figcaption>圖 5 — Shirudo TPM 2.0 量測與遠端證明流程：<code>PCR 9</code> <code>nvpcr-init</code> 錨點、受 <code>PolicyOR(written, init)</code> 保護的 <code>0x01818E00</code> NV 擴展暫存器、前後夾擊的 <code>NV certify</code> + <code>AK</code> Quote，以及無狀態的 <code>shirudo-quote-check</code> 驗證器。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+  <figcaption>圖 6 — Shirudo TPM 2.0 量測與遠端證明流程：<code>PCR 9</code> <code>nvpcr-init</code> 錨點、受 <code>PolicyOR(written, init)</code> 保護的 <code>0x01818E00</code> NV 擴展暫存器、前後夾擊的 <code>NV certify</code> + <code>AK</code> Quote，以及無狀態的 <code>shirudo-quote-check</code> 驗證器。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
 ### NV 擴展暫存器 `0x01818E00` 與 `PCR 9` 錨點
@@ -211,7 +313,7 @@ Shirudo 在 **`0x01818E00`**（定義於 `util/paths.h` 的 `NV_INDEX`）配置�
 
 ---
 
-## 6. OCI 分發、OpenTelemetry 心跳與形式化驗證
+## 7. OCI 分發、OpenTelemetry 心跳與形式化驗證
 
 ### 拉取式 OCI 分發與 `upatch tree`（`builtin-bpm.c`）
 
@@ -241,7 +343,7 @@ Shirudo 透過 **`Beefile`** 清單檔，使用 `shirudo bpm build` 編譯出具
 
 ---
 
-## 7. 實作指南：Shirudo 快速上手與端對端 CLI 工作流程
+## 8. 實作指南：Shirudo 快速上手與端對端 CLI 工作流程
 
 如果你想先在不配置本地硬體的情況下體驗 Shirudo，Isovalent 在瀏覽器中提供了互動式環境：[Shirudo Getting Started Lab](https://labs.isovalent.com/#/lab/shirudo-getting-started)。若要在本地端完整演練整個生命週期，Shirudo 的官方快速指南會啟動一台本地測試目標虛擬機（VM），並套用與正式環境完全相同的核心 LSM 與 TPM 策略。
 
@@ -352,7 +454,7 @@ make -C testing vm-clean VM_NAME=quickstart
 
 ---
 
-## 8. 給安全與系統工程師的關鍵啟示
+## 9. 給安全與系統工程師的關鍵啟示
 
 1. **核心層級的 `root` 權限分離**：透過在 `builtin-init.c` 中封裝 `KEY_SPEC_BPF_KEYRING` 並將 `bpf_gates` 放在最後掛載，Shirudo 成功把「載入未簽章 eBPF」從 `root` 的能力集中剝離，讓離線保存的 ML-DSA-87 金鑰成為真正的策略權威根源。
 2. **先稽核、再卸載**：先將事件擴展寫入 `0x01818E00` *再*解除 upatch 固定，並以前後兩次 `NV certify` 夾擊 TPM Quote，精準封堵了執行時期遠端證明常見的 TOCTOU（檢查時間與使用時間差）漏洞。

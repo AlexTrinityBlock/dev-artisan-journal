@@ -51,7 +51,109 @@ The repository ships eight ready-to-build packages under `upatches/` (plus `test
 
 ---
 
-## 2. Plain-Language Primer: Key Acronyms & Concepts
+## 2. How Shirudo Makes AI Agents & Everyday Apps Safer: Concrete Demos & Scenarios
+
+Knowing that Shirudo signs eBPF programs is one thing—seeing **what it actually stops when something goes wrong** is another. Below are three concrete, everyday scenarios showing how Shirudo protects AI agents, web servers, and production fleets at the Linux kernel level.
+
+<figure class="mfig">
+  <img src="/images/shirudo/agent-sandbox-enforcement.avif" alt="Diagram showing Shirudo app-sandbox blocking a prompt-injected AI agent from spawning bash, exfiltrating .env via curl, or writing persistence scripts at the Linux kernel LSM boundary" loading="lazy" />
+  <figcaption>Figure 2 — How Shirudo's <code>app-sandbox</code> contains a prompt-injected AI agent: child processes inherit the sandbox policy bit, while kernel eBPF LSM hooks block unauthorized <code>execve()</code>, outbound <code>connect()</code>, and file writes—even if the process escalates to <code>root</code>. Source: adapted from <code>upatches/app-sandbox/</code> in <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
+</figure>
+
+### Concrete Example 1 — Defending an AI Agent / MCP Tool Runner Against Prompt Injection
+
+Suppose you run an autonomous coding agent or **MCP** (Model Context Protocol—a standard protocol for connecting AI assistants to local tools and data sources) tool runner on a developer workstation or CI server. You ask the agent to summarize a third-party GitHub repository. Hidden inside that repository's `README.md` (or a fetched web page) is a **Prompt Injection** attack: malicious instructions disguised as normal text that hijack the model's next tool call—telling it to spawn `bash`, read your `.env` secrets, upload them with `curl`, or drop a persistence script.
+
+Without kernel enforcement, application-level guardrails ("please don't run `curl`") are brittle: once an agent has shell or subprocess access, any prompt-injected command runs with the agent's full OS permissions. With Shirudo's **`app-sandbox`**, containment happens inside the Linux kernel:
+
+1. **Label once, inherit everywhere**: `Beefile` `[[upatches.policy]]` tags the agent executable with a policy bit stored in the `security.bpf.shirudo.policy` extended attribute. The moment the agent starts, it enters the sandbox—and **every child process or helper script it spawns automatically inherits the same sandbox policy bit**.
+2. **Enforce three strict boundaries in `sandbox.toml`**:
+   - **`exec`**: An allowlist of executables the agent is permitted to run (e.g., only its own runtime or a dedicated `mcp-tools` policy). Shells like `/bin/bash` or `/usr/bin/curl` are not labeled, so they cannot start.
+   - **`network`**: A **CIDR** (Classless Inter-Domain Routing—an IP range notation such as `10.0.0.0/8`) allowlist restricting outbound connections to `@localnet` or an explicit LLM API proxy IP, while blocking all raw and packet sockets.
+   - **`deny.create` / `deny.rename` / `deny.write`**: Filename patterns blocking the agent from creating, renaming, or overwriting sensitive files or persistence scripts (such as `*.sh`, `*.py`, or `.bashrc`).
+3. **Immune to `root` escape**: Even if the prompt-injected payload exploits a local bug to escalate to **`root`**, Shirudo's sealed `.bpf` keyring and **`bpf_gates`** return **`-EPERM`** (*Operation not permitted*—the Linux kernel error code for a forbidden privileged action) if anything tries to unload the eBPF sandbox or tamper with `/run/shirudo/bpffs`.
+
+Below is an **illustrative** configuration adapted from `upatches/app-sandbox/Beefile` and `upatches/app-sandbox/sandbox.toml` for an AI agent runner:
+
+```toml
+# Illustrative Beefile snippet (adapted from upatches/app-sandbox/Beefile)
+[[upatches.policy]]
+id = "ai-agent"
+bit = 0x4
+paths = ["/usr/local/bin/agent-runner"]
+
+# Illustrative sandbox.toml snippet (adapted from upatches/app-sandbox/sandbox.toml)
+[networks]
+llm_proxy = ["10.24.0.10/32"]
+
+[sandbox.ai-agent]
+exec = []                         # Allow only binaries labeled with ai-agent itself
+network = ["@llm_proxy"]          # Reach only the internal LLM/MCP proxy CIDR
+
+[sandbox.ai-agent.deny]
+create = ["*.sh", "*.py", ".env*"]
+rename = ["*.sh", "*.py", ".env*"]
+write  = ["*.sh", "*.py", ".env*", "*.bashrc"]
+```
+
+When the prompt-injected agent attempts its three attack steps, the kernel eBPF LSM hooks (`app-sandbox.bpf.c`) immediately reject each syscall with `-EACCES` (*Permission denied*), while `bpf_gates` blocks any `root` attempt to unload the policy with `-EPERM` (*Operation not permitted*):
+
+- `execve("/bin/bash", ...)` or `execve("/usr/bin/curl", ...)` → **blocked** (unlabeled binary not in `exec`).
+- `connect()` to `198.51.100.42:443` (external exfiltration server) → **blocked** (outside `@llm_proxy` CIDR).
+- `open(".bashrc", O_WRONLY)` or `create("backdoor.sh")` → **blocked** (matches `deny.write` / `deny.create`), and any `bpf()` unload attempt → **`-EPERM`**.
+
+### Concrete Example 2 — Real `upatches/app-sandbox/demo/`: Stopping Web App PHP2Shell (`CVE-2026-109618` / `CVE-2026-109619`)
+
+In the repository's `upatches/app-sandbox/` directory, Shirudo ships a real working demo (`demo/`) targeting Apache httpd and PHP-FPM against PHP2Shell advisories **`CVE-2026-109618`** and **`CVE-2026-109619`**. Here are the exact rules from `/upatches/app-sandbox/sandbox.toml`:
+
+```toml
+[networks]
+localnet = [
+	"127.0.0.0/8",
+	"10.0.0.0/8",
+	"172.16.0.0/12",
+	"192.168.0.0/16",
+	"169.254.0.0/16",
+	"::1/128",
+	"fc00::/7",
+	"fe80::/10",
+]
+
+[sandbox.apache]
+exec = []
+network = ["@localnet"]
+
+[sandbox.apache.deny]
+create = ["*.php"]
+rename = ["*.php"]
+write = ["*.php"]
+
+[sandbox.php-fpm]
+exec = []
+network = ["@localnet"]
+
+[sandbox.php-fpm.deny]
+create = ["*.php", "*.phar", "*.phtml", "*.pht", "*.php?"]
+rename = ["*.php", "*.phar", "*.phtml", "*.pht", "*.php?"]
+write = ["*.php", "*.phar", "*.phtml", "*.pht", "*.php?"]
+```
+
+In plain language: even if PHP suffers an **RCE** (Remote Code Execution—a vulnerability allowing an attacker to run arbitrary code remotely over the network) bug, the attacker's code is trapped inside the sandbox:
+- It **cannot drop a `.php` Webshell** (a malicious script planted on a web server for persistent remote access) because `deny.create`, `deny.rename`, and `deny.write` block all `*.php` / `*.phar` / `*.phtml` mutations.
+- It **cannot spawn `/bin/sh`** or pivot into system utilities because `exec = []` forbids executing anything outside the labeled web server binary.
+- It **cannot phone home to an attacker C2** (Command and Control—the attacker's remote server used to issue commands or receive stolen data) server because `network = ["@localnet"]` restricts outbound sockets to private/loopback networks.
+
+That buys operations teams critical breathing room to schedule a clean PHP upgrade without suffering an immediate post-exploitation breach.
+
+### Concrete Example 3 — Everyday Developer & Ops Experiences
+
+- **Zero-Reboot Friday-Night CVE Shield (`kernel-cve`)**: A critical Linux kernel vulnerability drops on Friday evening across 1,000 production nodes. Instead of draining workloads and rebooting every machine, the security team signs a tiny `kernel-cve` `.upatch` (using `fmod_ret` to block the vulnerable code path) and pushes it to an **OCI** registry. Nodes pull the update automatically, and `shirudo attest` cryptographically proves to compliance dashboards via **TPM 2.0** that all 1,000 hosts are shielded—with zero downtime.
+- **Running Java Service Guard (`java-sql-inj`)**: You inherit a legacy JVM microservice with a suspected SQL injection flaw, and recompiling or modifying its source code will take weeks. By loading Shirudo's signed `java-sql-inj` upatch, a Byte Buddy `-javaagent` instruments JDBC `Statement` calls at runtime and throws `SecurityException` on structural SQL injections (such as `OR 1=1` or quote-before-comment payloads) before they ever hit your database.
+- **5-Minute Browser Tryout (No Linux/KVM Setup Needed)**: Want to experience `shirudo status`, `.upatch` loading, and kernel-level `root` separation hands-on without provisioning a Linux KVM machine? Open Isovalent's free interactive lab in your browser: **[Shirudo Getting Started Lab](https://labs.isovalent.com/#/lab/shirudo-getting-started)**.
+
+---
+
+## 3. Plain-Language Primer: Key Acronyms & Concepts
 
 Shirudo spans kernel internals, post-quantum cryptography, hardware roots of trust, and formal verification. Before walking through the C source code, here is a quick reference for every technical term used throughout this analysis:
 
@@ -69,13 +171,13 @@ Shirudo spans kernel internals, post-quantum cryptography, hardware roots of tru
 
 ---
 
-## 3. Architecture & Kernel Foundation
+## 4. Architecture & Kernel Foundation
 
 Shirudo's threat model assumes **an adversary can achieve arbitrary `root` code execution after boot**, yet must not be able to load unsigned eBPF programs, tamper with pinned security policies, forge TPM measurements, or spoof remote attestation.
 
 <figure class="mfig">
   <img src="/images/shirudo/architecture.avif" alt="Shirudo system architecture showing the pinned bpf-next kernel, builtin-init early boot sequence, bpf2 and seal LSMs, and userspace CLI" loading="lazy" />
-  <figcaption>Figure 2 — Shirudo system architecture: pinned <code>bpf-next</code> kernel foundation, early-boot <code>builtin-init.c</code> sealing, <code>bpf2</code> / <code>seal</code> LSM gates, and userspace control plane. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
+  <figcaption>Figure 3 — Shirudo system architecture: pinned <code>bpf-next</code> kernel foundation, early-boot <code>builtin-init.c</code> sealing, <code>bpf2</code> / <code>seal</code> LSM gates, and userspace control plane. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
 
 ### Pinned `bpf-next` Kernel & Signed-Loader ABI
@@ -112,18 +214,18 @@ When the system boots (typically inside an `initrd` or `UKI` backed by `dm-verit
 
 <figure class="mfig">
   <img src="/images/shirudo/trust-boundaries.avif" alt="Shirudo trust boundaries separating the offline signing key from untrusted root userspace, kernel eBPF LSM gates, and hardware TPM 2.0" loading="lazy" />
-  <figcaption>Figure 3 — Trust boundaries in Shirudo: separating the offline ML-DSA-87 signing authority from untrusted <code>root</code> userspace via kernel keyring sealing, <code>bpf2</code>/<code>seal</code> LSMs, and TPM 2.0 hardware protection. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
+  <figcaption>Figure 4 — Trust boundaries in Shirudo: separating the offline ML-DSA-87 signing authority from untrusted <code>root</code> userspace via kernel keyring sealing, <code>bpf2</code>/<code>seal</code> LSMs, and TPM 2.0 hardware protection. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
 
 ---
 
-## 4. `.upatch` Container, Signed Loader & Built-in Packages
+## 5. `.upatch` Container, Signed Loader & Built-in Packages
 
 Because `bpf_gates` blocks arbitrary `bpf()` usage after boot, every runtime policy, probe, or hotpatch must arrive inside a signed **`.upatch`** container (`include/shirudo/upatch.h`, `builtin-upatch.c`).
 
 <figure class="mfig">
   <img src="/images/shirudo/upatch-layout.avif" alt="Binary layout of the little-endian .upatch container showing the 360-byte upatch_header, loader instructions, data with SGTR trailer, and detached ML-DSA-87 CMS signature" loading="lazy" />
-  <figcaption>Figure 4 — Binary layout of the little-endian <code>.upatch</code> container: 360-byte <code>upatch_header</code> (<code>SHRDUNAP</code>), eBPF loader instructions, signed sections indexed by the <code>SGTR</code> trailer, and detached ML-DSA-87 CMS <code>SignedData</code>. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
+  <figcaption>Figure 5 — Binary layout of the little-endian <code>.upatch</code> container: 360-byte <code>upatch_header</code> (<code>SHRDUNAP</code>), eBPF loader instructions, signed sections indexed by the <code>SGTR</code> trailer, and detached ML-DSA-87 CMS <code>SignedData</code>. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
 
 ### Binary Format & Anti-Split Trailer (`include/shirudo/upatch.h`)
@@ -172,13 +274,13 @@ High-frequency observability packages (such as `upatches/kernel-obs/obs_table.h`
 
 ---
 
-## 5. TPM 2.0 Measurement Register, Attestation & Key Management
+## 6. TPM 2.0 Measurement Register, Attestation & Key Management
 
 To prove to a remote verifier that a host booted cleanly and loaded only authorized upatches, Shirudo builds an append-only hardware measurement chain in `builtin-attest.c`, `builtin-keys.c`, `builtin-genkey.c`, and `tools/quote-check/`.
 
 <figure class="mfig">
   <img src="/images/shirudo/attest-evidence.avif" alt="Shirudo TPM 2.0 attestation flow showing PCR 9 nvpcr-init anchor, NV extend index 0x01818E00, opening and closing NV certify, AK quote, and stateless quote-check verification" loading="lazy" />
-  <figcaption>Figure 5 — TPM 2.0 measurement and attestation flow: <code>PCR 9</code> <code>nvpcr-init</code> anchor, <code>0x01818E00</code> NV extend register protected by <code>PolicyOR(written, init)</code>, bracketed <code>NV certify</code> + <code>AK</code> quote, and stateless <code>shirudo-quote-check</code> verification. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
+  <figcaption>Figure 6 — TPM 2.0 measurement and attestation flow: <code>PCR 9</code> <code>nvpcr-init</code> anchor, <code>0x01818E00</code> NV extend register protected by <code>PolicyOR(written, init)</code>, bracketed <code>NV certify</code> + <code>AK</code> quote, and stateless <code>shirudo-quote-check</code> verification. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
 
 ### NV Extend Register `0x01818E00` & `PCR 9` Anchor
@@ -211,7 +313,7 @@ Operators can run offline **`challenge` / `predict` / `verify`** workflows or pi
 
 ---
 
-## 6. OCI Delivery, OpenTelemetry Keepalive & Formal Verification
+## 7. OCI Delivery, OpenTelemetry Keepalive & Formal Verification
 
 ### Pull-Based OCI Delivery & `upatch tree` (`builtin-bpm.c`)
 
@@ -241,7 +343,7 @@ Few security agents back their C and eBPF code with multi-layered formal methods
 
 ---
 
-## 7. How to Use Shirudo: Quickstart & End-to-End CLI Workflow
+## 8. How to Use Shirudo: Quickstart & End-to-End CLI Workflow
 
 If you want to try Shirudo without provisioning local hardware first, Isovalent hosts a browser-based interactive environment at the [Shirudo Getting Started Lab](https://labs.isovalent.com/#/lab/shirudo-getting-started). To run the full lifecycle locally, Shirudo's [Quickstart](https://docs.shirudo.dev/) boots a local test target VM that enforces the exact same kernel LSM and TPM policies as a production host.
 
@@ -352,7 +454,7 @@ Note that unloading does not revert the TPM measurement register—it advances t
 
 ---
 
-## 8. Key Takeaways for Security & Systems Engineers
+## 9. Key Takeaways for Security & Systems Engineers
 
 1. **Kernel-enforced root separation**: By sealing `KEY_SPEC_BPF_KEYRING` and attaching `bpf_gates` last in `builtin-init.c`, Shirudo removes unsigned eBPF loading from `root`'s capabilities—turning an offline ML-DSA-87 key into the true root of policy authority.
 2. **Auditability before teardown**: Extending `0x01818E00` *before* unpinning an upatch and bracketing quotes with opening/closing `NV certify` closes classic TOCTOU (Time-of-Check to Time-of-Use) gaps in runtime attestation.
