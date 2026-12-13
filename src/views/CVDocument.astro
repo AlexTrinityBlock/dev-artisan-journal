@@ -16,8 +16,9 @@ const copy = {
     htmlLang: 'en',
     kicker: 'DEV ARTISAN // CURRICULUM VITAE',
     continued: 'CURRICULUM VITAE // CONTINUED',
-    updated: 'REV. 2026.11 · TAIPEI',
+    updated: 'REV. 2026.12 · TAIPEI',
     experience: 'Experience',
+    portfolio: 'Selected Portfolio',
     skills: 'Technical Skills',
     certs: 'Certifications & Publications',
     education: 'Education',
@@ -35,8 +36,9 @@ const copy = {
     htmlLang: 'zh-Hant',
     kicker: 'DEV ARTISAN // 履歷',
     continued: '履歷 // 續頁',
-    updated: '版本 2026.11 · 台北',
+    updated: '版本 2026.12 · 台北',
     experience: '工作經歷',
+    portfolio: '精選作品集',
     skills: '技術能力',
     certs: '認證與論文',
     education: '學歷',
@@ -53,8 +55,9 @@ const copy = {
     htmlLang: 'zh-Hans',
     kicker: 'DEV ARTISAN // 履历',
     continued: '履历 // 续页',
-    updated: '版本 2026.11 · 台北',
+    updated: '版本 2026.12 · 台北',
     experience: '工作经历',
+    portfolio: '精选作品集',
     skills: '技术能力',
     certs: '认证与论文',
     education: '学历',
@@ -603,6 +606,87 @@ const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${base
         margin: 0 1.3mm;
       }
 
+      /* ── Selected Portfolio ─────────────────────────────────── */
+      .portfolio-item {
+        padding: 2.4mm 0 2.8mm;
+        border-bottom: 0.7px solid var(--mono-grid);
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .portfolio-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0.6mm;
+      }
+
+      .portfolio-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 4mm;
+      }
+
+      .portfolio-title {
+        font-size: 9.6pt;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .portfolio-links {
+        font-family: var(--mono);
+        font-size: 6.4pt;
+        letter-spacing: 0.04em;
+        color: var(--mono-l3);
+        white-space: nowrap;
+      }
+
+      .portfolio-links a {
+        color: var(--mono-l2);
+        border-bottom: 0.5px solid var(--mono-faint);
+      }
+
+      .portfolio-sub {
+        margin-top: 0.6mm;
+        font-size: 8.1pt;
+        font-weight: 600;
+        color: var(--mono-l2);
+      }
+
+      .portfolio-desc {
+        margin-top: 1mm;
+        font-size: 8pt;
+        line-height: 1.44;
+        color: var(--mono-l2);
+      }
+
+      .portfolio-previews {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3.5mm;
+        margin-top: 2.2mm;
+      }
+
+      .portfolio-preview {
+        margin: 0;
+      }
+
+      .portfolio-preview img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border: 0.7px solid var(--mono-grid);
+        background: #ffffff;
+      }
+
+      .portfolio-preview figcaption {
+        margin-top: 0.8mm;
+        font-family: var(--mono);
+        font-size: 5.9pt;
+        letter-spacing: 0.05em;
+        color: var(--mono-muted);
+      }
+
       /* ── Certifications ──────────────────────────────────────── */
       .certs {
         display: grid;
@@ -612,10 +696,10 @@ const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${base
 
       .cert {
         display: grid;
-        grid-template-columns: 21mm 1fr;
-        gap: 2.8mm;
+        grid-template-columns: 36mm 1fr;
+        gap: 3.4mm;
         align-items: center;
-        padding: 1.8mm 0;
+        padding: 2.2mm 0;
         border-bottom: 0.7px solid var(--mono-grid);
         break-inside: avoid;
         page-break-inside: avoid;
@@ -630,7 +714,8 @@ const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${base
 
       .cert-thumb {
         width: 100%;
-        height: 12mm;
+        height: 24mm;
+        padding: 0.8mm;
         object-fit: contain;
         border: 0.7px solid var(--mono-grid);
         background: #ffffff;
@@ -664,6 +749,7 @@ const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${base
 
         .contact,
         .certs,
+        .portfolio-previews,
         .job,
         .row {
           grid-template-columns: 1fr;
@@ -761,6 +847,38 @@ const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${base
         ))}
       </section>
 
+      {data.portfolio.length > 0 && (
+        <section class="cv-section">
+          <h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS.blocks} />
+            {copy.portfolio}
+          </h2>
+          {data.portfolio.map((item) => (
+            <article class="portfolio-item">
+              <div class="portfolio-head">
+                <div class="portfolio-title">{item.title}</div>
+                <div class="portfolio-links">
+                  <a href={item.githubUrl}>GitHub</a> · <a href={`${baseUrl}${item.articlePath}`}>{item.articleLabel}</a>
+                </div>
+              </div>
+              <p class="portfolio-sub">{item.subtitle}</p>
+              <p class="portfolio-desc">{item.description}</p>
+              {item.stack && <div class="stack"><b>{copy.stack}</b> · {item.stack}</div>}
+              {item.previews.length > 0 && (
+                <div class="portfolio-previews">
+                  {item.previews.map((preview) => (
+                    <figure class="portfolio-preview">
+                      <img src={`${baseUrl}${preview.src}`} alt={preview.alt} loading="eager" />
+                      <figcaption>{preview.label}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </article>
+          ))}
+        </section>
+      )}
+
       <section class="cv-section">
         <h2>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS['badge-check']} />
@@ -771,8 +889,8 @@ const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${base
             <div class="cert">
               <img
                 class="cert-thumb"
-                src={`${baseUrl}/cv/img/${(cert.image.split('/').pop() ?? '').replace(/\.(png|avif)$/, '.jpg')}`}
-                alt=""
+                src={`${baseUrl}${cert.image}`}
+                alt={cert.title}
                 loading="eager"
               />
               <div class="cert-body">

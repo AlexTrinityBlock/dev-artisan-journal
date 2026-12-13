@@ -340,7 +340,7 @@ const en: CVData = {
       location: 'Pre-recorded online · Part-time (Weekends)',
       role: 'Technical Instructor — NVIDIA NCA-GENL',
       bullets: [
-        'Taught the NVIDIA NCA-GENL generative AI associate certification program: structured a 5-module, 32-session curriculum and produced 15 one-hour pre-recorded online sessions on weekends.',
+        'Taught the NVIDIA NCA-GENL generative AI associate certification program: structured a 5-module, 32-session curriculum and produced all 32 one-hour pre-recorded online sessions on weekends.',
         'Built the syllabus from NVIDIA’s official NCA-GENL exam study guide, spanning core machine learning, data analysis, experimentation, LLM software development and trustworthy AI, with PyTorch/Keras labs and paper readings from Transformer architectures to KV-cache compression.',
       ],
     },
@@ -680,7 +680,7 @@ const zhHant: CVData = {
       location: '線上錄播 · 週末兼職',
       role: 'NVIDIA NCA-GENL 生成式 AI 助理級證照班 講師',
       bullets: [
-        '講授 NVIDIA NCA-GENL 生成式 AI 助理級證照課程：規劃 5 篇章、32 堂課綱，並於週末兼職完成 15 堂各 1 小時的線上錄播課程製作。',
+        '講授 NVIDIA NCA-GENL 生成式 AI 助理級證照課程：規劃 5 篇章、32 堂課綱，並於週末兼職完成全部 32 堂各 1 小時的線上錄播課程製作。',
         '依 NVIDIA 官方 NCA-GENL 考試學習手冊規劃課綱，涵蓋機器學習核心、資料分析、實驗實作、LLM 軟體開發與可信賴 AI，搭配 PyTorch／Keras 實作與論文導讀（自 Transformer 架構到 KV Cache 壓縮）。',
       ],
     },
@@ -1020,7 +1020,7 @@ const zhHans: CVData = {
       location: '线上录播 · 周末兼职',
       role: 'NVIDIA NCA-GENL 生成式 AI 助理级证照班 讲师',
       bullets: [
-        '讲授 NVIDIA NCA-GENL 生成式 AI 助理级证照课程：规划 5 篇章、32 堂课纲，并于周末兼职完成 15 堂各 1 小时的线上录播课程制作。',
+        '讲授 NVIDIA NCA-GENL 生成式 AI 助理级证照课程：规划 5 篇章、32 堂课纲，并于周末兼职完成全部 32 堂各 1 小时的线上录播课程制作。',
         '依 NVIDIA 官方 NCA-GENL 考试学习手册规划课纲，涵盖机器学习核心、数据分析、实验实作、LLM 软件开发与可信赖 AI，搭配 PyTorch／Keras 实作与论文导读（自 Transformer 架构到 KV Cache 压缩）。',
       ],
     },
