@@ -215,7 +215,118 @@ Shirudo 通过 **`Beefile`** 清单文件，使用 `shirudo bpm build` 编译出
 
 ---
 
-## 6. 给安全与系统工程师的关键启示
+## 6. 实战指南：Shirudo 快速上手与端到端 CLI 工作流
+
+如果你想先在不配置本地硬件的情况下体验 Shirudo，Isovalent 在浏览器中提供了交互式实验环境：[Shirudo Getting Started Lab](https://labs.isovalent.com/#/lab/shirudo-getting-started)。若要在本地完整演练整个生命周期，Shirudo 的官方快速指南会启动一台本地测试目标虚拟机（VM），并应用与生产环境完全一致的内核 LSM 与 TPM 策略。
+
+### 前置条件与源码编译
+
+本地快速上手需要一台 `x86-64` 或 `arm64` 架构的 Linux 主机，并具备以下环境：可读写 `/dev/kvm` 的 **KVM**（Kernel-based Virtual Machine，Linux 内置的硬件虚拟化模块）、将 `ulimit -l` 设为 `unlimited`（让 Shirudo 锁定敏感内存页以防换出到磁盘）、Docker 或 Podman、QEMU、**`swtpm`**（Software TPM，用于测试的软件模拟 TPM 2.0 设备）、**`dracut`**（负责构建启动早期使用的 **`initrd`** 初始内存盘的工具）、`jq`、`openssl`（3.5+），以及支持 BPF 目标且位于 `/usr/bin/clang` 的 `clang`/LLVM 23 工具链。在 Ubuntu 24.04 上，`dracut` 060 还需要建立一个符号链接，以便 `systemd-pcrphase-initrd.service` 找到对应的可执行文件：
+
+```bash
+sudo ln -s systemd-pcrextend /usr/lib/systemd/systemd-pcrphase
+```
+
+在 `shirudo` 源码根目录下，拉取固定的 CI 内核产物、编译目标端／CLI 二进制文件（`shirudo`）以及操作者端的签名辅助工具（`shirudo-build`），并将两者加入 **`PATH`**（Shell 搜索可执行文件的路径环境变量）：
+
+```bash
+testing/vm/kernel-artifact.sh fetch
+make
+make shirudo-build
+export PATH="$PWD:$PWD/tools/shirudo-build:$PATH"
+```
+
+将签名逻辑隔离在 `tools/shirudo-build/shirudo-build` 中，可确保私钥处理代码永远不会被部署到目标机器上。
+
+### 启动测试目标 VM 并验证 `root` 权限隔离
+
+启动名为 `quickstart` 的本地测试 VM（脚本会自动构建 Ubuntu 磁盘镜像、`dm-verity` 运行时镜像、包含 `shirudo` 的 `initrd`，以及一组一次性 ML-DSA-87 密钥对）：
+
+```bash
+make -C testing vm VM_NAME=quickstart
+make -C testing vm-ssh VM_NAME=quickstart
+```
+
+进入客户机 Shell（`target#`）后，你可以立即验证即使拥有 `root` 权限，也无法绕过 Shirudo 的运行时身份检查或读取已固定的 `bpffs` 状态：
+
+```bash
+# 位于 /usr/local/bin 的非受信任副本，即使以 root 执行也会被拒绝
+/usr/local/bin/shirudo status
+# -> shirudo: image state: Permission denied
+
+# 直接读取已固定的 bpffs 文件同样会被拦截
+cat /run/shirudo/bpffs/tamper
+# -> cat: /run/shirudo/bpffs/tamper: Permission denied
+
+# 只有位于 dm-verity 运行时镜像上的受信任二进制文件（在 vm-ssh 中别名为 shirudo）才能成功
+cd /workspace/shirudo
+shirudo status
+shirudo status --show-full
+```
+
+`shirudo status` 会报告 `Status: ok`、各项健康状态条件（`LsmAttached`、`KeyringSealed`、`ChainIntact`、`UpatchesMeasured`、`TpmMeasured`、`ConfigActive`、`XdpCovered`、`BinariesCovered`、`TreeApplied`）以及篡改尝试计数（`LoadNotLoader`、`MapCreate`、`BpfCommand`、`ObjGet`）。加上 `--json` 可输出机器可读格式，加上 `--check` 则会在状态为 `tampered` 时返回退出码 `1`；加上 `--show-full` 会展开 `.bpf` 密钥环证书、锚定在 `PCR 9` 的 TPM `0x01818E00` 哈希链（`Chain`）以及 `/var/lib/shirudo/eventlog`。
+
+### 构建、签名、加载与 TPM 远程证明 `.upatch`
+
+回到**操作者主机**，指定自动生成的 ML-DSA-87 密钥目录（刻意存放在 `/workspace/shirudo` 之外，使客户机无法读取私钥），编译并签名示例探针 `testing/fixtures/basic.bpf.c`（`fentry/do_nanosleep`），查看其 `payload_sha256`，并生成对应的已签名卸载指令：
+
+```bash
+KEYS=/tmp/shirudo-test-vm-private-$(id -u)/operator-keys/keys
+shirudo build testing/fixtures/basic.bpf.c --keys-dir "$KEYS" --vmlinux vendor/linux/vmlinux.h -o basic.upatch
+shirudo upatch info basic.upatch
+PAYLOAD=$(shirudo upatch info --json basic.upatch | jq -r .payload_sha256)
+shirudo build --unload basic --payload-sha256 "$PAYLOAD" --keys-dir "$KEYS" -o basic.unload.upatch
+```
+
+由于 `/workspace/shirudo` 已共享至客户机，切回**目标机 Shell** 即可加载并查看已签名的 `.upatch`：
+
+```bash
+shirudo upatch load basic.upatch
+shirudo upatch list
+shirudo status --show-full
+```
+
+加载过程会使用已封装的 `.bpf` 密钥环验证签名，将 `fentry` 链接固定在 `/run/shirudo/bpffs/upatches/basic/link`，扩展 TPM 度量寄存器，并将 `.upatch` 归档至 `/var/lib/shirudo/upatches` 以便下次开机时自动恢复。
+
+若要从**操作者主机**以密码学方式验证目标机状态，先生成一个全新的 **`nonce`**（随机一次性挑战值，确保证明数据为实时生成且不可重放），在**目标机**生成 TPM 签名的证明文件，再于**操作者主机**执行 `attest predict` 与 `attest verify`：
+
+```bash
+# 1. 操作者主机：生成随机 nonce
+NONCE=$(openssl rand -hex 32)
+echo "$NONCE"
+
+# 2. 目标机 Shell：将 TPM 签名证明输出至共享目录
+shirudo attest --nonce="$NONCE" --output=/mnt/shirudo-out/ev.json
+
+# 3. 操作者主机：预测预期寄存器值并验证证明
+EV=build/test-vm/vms/quickstart/result/ev.json
+OWN=build/test-vm/host-bundle-bpf-next-verity/fixtures/own.der
+shirudo attest predict --cert="$KEYS/cert.der" --cert="$OWN" --event=load:basic="$PAYLOAD"
+shirudo attest verify --evidence="$EV" --nonce="$NONCE" --ak-name="$(jq -r .ak.name "$EV")" --expect-chain=<register-after-events>
+```
+
+当签名、PCR、锚点与事件日志重放检查全部通过时，`shirudo attest verify` 会输出 `verdict: ok` 并返回退出码 `0`（若为 `verdict: fail` 则返回 `1`）。
+
+### 卸载与停止测试 VM
+
+卸载同样需要匹配已加载 `payload_sha256` 的已签名指令。在**目标机 Shell** 卸载 `basic`、确认归档列表为空并退出；接着在**操作者主机**停止并清理 VM：
+
+```bash
+# 目标机 Shell
+shirudo upatch unload basic.unload.upatch
+shirudo upatch list
+exit
+
+# 操作者主机
+make -C testing vm-stop VM_NAME=quickstart
+make -C testing vm-clean VM_NAME=quickstart
+```
+
+请注意，卸载不会让 TPM 度量寄存器退回先前的值，而是将哈希链推进到第三个状态值（可通过向 `shirudo attest predict` 同时传入 `--event=load:basic="$PAYLOAD"` 与 `--event=unload:basic="$PAYLOAD"` 来预测），直到下次重启 TPM 重置为止。
+
+---
+
+## 7. 给安全与系统工程师的关键启示
 
 1. **内核层级的 `root` 权限分离**：通过在 `builtin-init.c` 中封装 `KEY_SPEC_BPF_KEYRING` 并将 `bpf_gates` 放在最后挂载，Shirudo 成功把“加载未签名 eBPF”从 `root` 的能力集中剥离，让离线保存的 ML-DSA-87 密钥成为真正的策略权威根源。
 2. **先审计、再卸载**：先将事件扩展写入 `0x01818E00` *再*解除 upatch 固定，并以前后两次 `NV certify` 夹击 TPM Quote，精准封堵了运行时远程证明常见的 TOCTOU（检查时间与使用时间差）漏洞。

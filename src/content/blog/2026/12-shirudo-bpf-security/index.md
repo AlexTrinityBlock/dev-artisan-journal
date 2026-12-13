@@ -215,7 +215,118 @@ Few security agents back their C and eBPF code with multi-layered formal methods
 
 ---
 
-## 6. Key Takeaways for Security & Systems Engineers
+## 6. How to Use Shirudo: Quickstart & End-to-End CLI Workflow
+
+If you want to try Shirudo without provisioning local hardware first, Isovalent hosts a browser-based interactive environment at the [Shirudo Getting Started Lab](https://labs.isovalent.com/#/lab/shirudo-getting-started). To run the full lifecycle locally, Shirudo's [Quickstart](https://docs.shirudo.dev/) boots a local test target VM that enforces the exact same kernel LSM and TPM policies as a production host.
+
+### Prerequisites & Building from Source
+
+The local quickstart requires a Linux host (`x86-64` or `arm64`) with **KVM** (Kernel-based Virtual Machine, Linux's built-in hardware virtualization) readable/writable at `/dev/kvm`, `ulimit -l` set to `unlimited` (so Shirudo can lock sensitive memory pages), Docker or Podman, QEMU, **`swtpm`** (Software TPM, a software-emulated TPM 2.0 device for testing), **`dracut`** (a tool that builds the **`initrd`**—Initial RAM Disk—used during early boot), `jq`, `openssl` (3.5+), and a `clang`/LLVM 23 toolchain with the BPF target at `/usr/bin/clang`. On Ubuntu 24.04, `dracut` 060 also requires one symlink so `systemd-pcrphase-initrd.service` can locate the binary:
+
+```bash
+sudo ln -s systemd-pcrextend /usr/lib/systemd/systemd-pcrphase
+```
+
+From the root of a `shirudo` checkout, fetch the pinned CI kernel artifact, compile both the target/CLI binary (`shirudo`) and the operator-side signing helper (`shirudo-build`), and add both to your **`PATH`** (the shell's executable search list):
+
+```bash
+testing/vm/kernel-artifact.sh fetch
+make
+make shirudo-build
+export PATH="$PWD:$PWD/tools/shirudo-build:$PATH"
+```
+
+Keeping signing logic inside `tools/shirudo-build/shirudo-build` ensures that private-key handling code never ships to target machines.
+
+### Booting the Test Target & Verifying Root Separation
+
+Launch a local test VM named `quickstart` (which builds an Ubuntu disk image, a `dm-verity` runtime image, an `initrd` containing `shirudo`, and a throwaway ML-DSA-87 key pair):
+
+```bash
+make -C testing vm VM_NAME=quickstart
+make -C testing vm-ssh VM_NAME=quickstart
+```
+
+Inside the guest shell (`target#`), you can immediately verify that `root` cannot bypass Shirudo's runtime identity check or read its pinned `bpffs` state:
+
+```bash
+# Unprivileged copy at /usr/local/bin is denied even as root
+/usr/local/bin/shirudo status
+# -> shirudo: image state: Permission denied
+
+# Direct access to pinned bpffs files is also blocked
+cat /run/shirudo/bpffs/tamper
+# -> cat: /run/shirudo/bpffs/tamper: Permission denied
+
+# Only the trusted binary on the dm-verity runtime image (aliased as `shirudo` in vm-ssh) succeeds
+cd /workspace/shirudo
+shirudo status
+shirudo status --show-full
+```
+
+`shirudo status` reports `Status: ok` along with conditions (`LsmAttached`, `KeyringSealed`, `ChainIntact`, `UpatchesMeasured`, `TpmMeasured`, `ConfigActive`, `XdpCovered`, `BinariesCovered`, `TreeApplied`) and tamper attempt counters (`LoadNotLoader`, `MapCreate`, `BpfCommand`, `ObjGet`). Passing `--json` outputs machine-readable status, while `--check` exits with `1` if the host is `tampered`. Passing `--show-full` expands the `.bpf` keyring certificates, TPM `0x01818E00` `Chain` anchored in `PCR 9`, and `/var/lib/shirudo/eventlog`.
+
+### Building, Signing, Loading & Attesting a `.upatch`
+
+Back on the **operator host**, locate the generated ML-DSA-87 key directory (kept outside `/workspace/shirudo` so the guest cannot read the private key), compile and sign the sample `testing/fixtures/basic.bpf.c` (`fentry/do_nanosleep`) probe, inspect its `payload_sha256`, and build a matching signed unload directive:
+
+```bash
+KEYS=/tmp/shirudo-test-vm-private-$(id -u)/operator-keys/keys
+shirudo build testing/fixtures/basic.bpf.c --keys-dir "$KEYS" --vmlinux vendor/linux/vmlinux.h -o basic.upatch
+shirudo upatch info basic.upatch
+PAYLOAD=$(shirudo upatch info --json basic.upatch | jq -r .payload_sha256)
+shirudo build --unload basic --payload-sha256 "$PAYLOAD" --keys-dir "$KEYS" -o basic.unload.upatch
+```
+
+Because `/workspace/shirudo` is shared into the guest, switch to the **target shell** to load and verify the signed `.upatch`:
+
+```bash
+shirudo upatch load basic.upatch
+shirudo upatch list
+shirudo status --show-full
+```
+
+Loading verifies the signature against the sealed `.bpf` keyring, pins the `fentry` link at `/run/shirudo/bpffs/upatches/basic/link`, extends the TPM measurement register, and archives the `.upatch` under `/var/lib/shirudo/upatches` for restoration on future boots.
+
+To verify the target's state cryptographically from the **operator host**, generate a fresh **`nonce`** (a random one-time challenge value), collect TPM-signed evidence on the **target**, and run `attest predict` + `attest verify` on the **operator host**:
+
+```bash
+# 1. Operator host: generate a fresh nonce
+NONCE=$(openssl rand -hex 32)
+echo "$NONCE"
+
+# 2. Target shell: produce TPM-signed evidence to the shared output directory
+shirudo attest --nonce="$NONCE" --output=/mnt/shirudo-out/ev.json
+
+# 3. Operator host: predict expected register state and verify the evidence
+EV=build/test-vm/vms/quickstart/result/ev.json
+OWN=build/test-vm/host-bundle-bpf-next-verity/fixtures/own.der
+shirudo attest predict --cert="$KEYS/cert.der" --cert="$OWN" --event=load:basic="$PAYLOAD"
+shirudo attest verify --evidence="$EV" --nonce="$NONCE" --ak-name="$(jq -r .ak.name "$EV")" --expect-chain=<register-after-events>
+```
+
+When all signature, PCR, anchor, and eventlog replay checks pass, `shirudo attest verify` prints `verdict: ok` and exits with `0` (`1` on `verdict: fail`).
+
+### Unloading & Stopping the Test VM
+
+Unloading also requires a signed directive matching the loaded `payload_sha256`. On the **target shell**, unload `basic`, confirm the archive is empty, and exit; then stop and clean up the VM on the **operator host**:
+
+```bash
+# Target shell
+shirudo upatch unload basic.unload.upatch
+shirudo upatch list
+exit
+
+# Operator host
+make -C testing vm-stop VM_NAME=quickstart
+make -C testing vm-clean VM_NAME=quickstart
+```
+
+Note that unloading does not revert the TPM measurement register—it advances the chain to a third value (which can be predicted by passing both `--event=load:basic="$PAYLOAD"` and `--event=unload:basic="$PAYLOAD"` to `shirudo attest predict`) until the next TPM reset at reboot.
+
+---
+
+## 7. Key Takeaways for Security & Systems Engineers
 
 1. **Kernel-enforced root separation**: By sealing `KEY_SPEC_BPF_KEYRING` and attaching `bpf_gates` last in `builtin-init.c`, Shirudo removes unsigned eBPF loading from `root`'s capabilities—turning an offline ML-DSA-87 key into the true root of policy authority.
 2. **Auditability before teardown**: Extending `0x01818E00` *before* unpinning an upatch and bracketing quotes with opening/closing `NV certify` closes classic TOCTOU (Time-of-Check to Time-of-Use) gaps in runtime attestation.
