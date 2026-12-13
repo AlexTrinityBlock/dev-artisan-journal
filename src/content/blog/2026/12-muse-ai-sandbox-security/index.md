@@ -1,7 +1,7 @@
 ---
 title: "Muse AI Sandbox Security & Meta's AI Agent Safety Architecture: Secure VM, Sentinel, and the Rule of Two"
 description: "A deep technical breakdown of Meta's Muse AI sandbox architecture (systemd-nspawn, LUKS, execd + seccomp, eBPF tainted egress, hatch-authd, Sentinel, and Stripe Link), synthesized with Meta's Agents Rule of Two and LlamaFirewall."
-pubDate: 2026-12-12
+pubDate: 2026-12-12T08:57:13+01:00
 category: "AI Security"
 tags: ["muse-ai", "meta-ai", "ai-security", "sandboxing", "prompt-injection", "llamafirewall"]
 keywords: ["Muse AI Security", "Muse Secure VM", "Sentinel", "hatch-authd", "Agents Rule of Two", "LlamaFirewall", "eBPF Tainted Egress", "Credential Surrogation", "Prompt Injection Defense", "AI Agent Sandboxing"]

@@ -1,7 +1,7 @@
 ---
 title: "VersityGW (Apache-2.0) Deep Dive: A Stateless Go S3 Translation Gateway Without Proprietary Lock-In"
 description: "A practical engineering guide to Versity S3 Gateway (versitygw v1.11.0, Apache-2.0): why teams migrating off AGPLv3/archived MinIO choose a stateless Fiber/Fasthttp S3 translation layer over POSIX, ScoutFS, Azure Blob, S3 Proxy, and S3 RDMA, complete with official benchmarks and an interactive CLI explorer."
-pubDate: 2026-12-02
+pubDate: 2026-12-02T17:09:42+01:00
 category: "Engineering"
 tags: ["VersityGW", "S3 Gateway", "Apache-2.0", "Go", "Object Storage", "MinIO Alternative", "POSIX"]
 keywords: ["VersityGW", "Stateless S3 Gateway", "Apache-2.0 Object Storage", "Go Fiber Fasthttp S3", "POSIX S3 Translation", "S3 RDMA & ScoutFS", "MinIO Alternative 2026", "Distributed Storage", "Cloud Infrastructure Engineer", "Backend Architecture"]

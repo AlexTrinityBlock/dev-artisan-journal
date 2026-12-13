@@ -1,7 +1,7 @@
 ---
 title: "Cloudflare Durable Objects Deep Dive: Zero-Latency SQLite, Output Gates & Stateful Edge Actors"
 description: "An architectural guide to Cloudflare Durable Objects: single-writer global actors via idFromName(), in-thread synchronous SQLite on L5 NVMe cache, Output Gates and the Storage Relay Service, WebSocket Hibernation, 30-day PITR, pricing, and how DOs power Cloudflare Artifacts."
-pubDate: 2026-12-12
+pubDate: 2026-12-12T04:39:48+01:00
 category: "Architecture"
 tags: ["Cloudflare", "Durable Objects", "SQLite", "Serverless", "Distributed Systems"]
 author: "Alex.Hsiao"

@@ -1,7 +1,7 @@
 ---
 title: "NeuML Atto Explained Simply: How an 840-Parameter Model Pulls Off Semantic Search"
 description: "A plain-English, hands-on deep dive into NeuML Atto — a family of 36 Apache-2.0 compact embedding models (840 to 28M parameters) spanning Dense, Sparse, and ColBERT retrieval, complete with interactive labs, architecture diagrams, verified BEIR benchmarks, and runnable code."
-pubDate: 2026-11-30
+pubDate: 2026-11-30T01:03:37+01:00
 category: "AI"
 tags: ["NeuML", "Atto", "Embeddings", "RAG", "ColBERT", "txtai", "Information Retrieval"]
 keywords: ["NeuML Atto", "Compact Embeddings", "ColBERT", "txtai", "BEIR Benchmark", "Semantic Search", "RAG", "Information Retrieval", "AI Engineer", "Production AI"]

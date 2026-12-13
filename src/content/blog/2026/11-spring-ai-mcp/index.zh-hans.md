@@ -1,7 +1,7 @@
 ---
 title: "Spring AI MCP：把 Java 服务变成 AI 的工具接口"
 description: "Spring AI 2.1 把选定的 Spring Bean 变成 MCP 工具。这篇说明服务器模型、两条注解路径、传输选择、安全边界，以及让 Java MCP 服务器无法使用的常见错误。"
-pubDate: 2026-11-25
+pubDate: 2026-11-25T23:14:10+01:00
 category: "AI"
 tags: ["Spring AI", "MCP", "Java", "Spring Boot", "AI 代理"]
 keywords: ["Spring AI 2.1", "Model Context Protocol (MCP)", "Java MCP 服务器", "Spring Boot", "SSE 传输", "stdio 传输", "Agent 系统架构", "AI 工程师", "资深后端架构", "Java 后端工程"]

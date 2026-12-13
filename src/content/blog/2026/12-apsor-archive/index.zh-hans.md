@@ -1,7 +1,7 @@
 ---
 title: "Apsor Archive：为家族记忆而生的自托管私有图书馆与六位永恒瓷器馆员"
 description: "深入介绍开源作品 Apsor Archive（AlexTrinityBlock/apsor-archive）：基于 Docker Compose、FastAPI、React、PostgreSQL 行级安全隔离（RLS）、pgvector、RustFS 与本地优先嵌入模型构建的家族私人记忆馆。"
-pubDate: 2026-12-06
+pubDate: 2026-12-06T23:24:03+01:00
 category: "Projects"
 tags: ["Apsor Archive", "Portfolio", "Self-Hosted", "Docker Compose", "PostgreSQL", "pgvector", "RAG", "AI Agents"]
 keywords: ["Apsor Archive", "FastAPI", "PostgreSQL RLS", "pgvector", "RustFS", "本地端 RAG", "Docker Compose", "多 Agent 系统", "AI 工程师", "全栈 AI 工程师"]

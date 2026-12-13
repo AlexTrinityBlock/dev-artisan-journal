@@ -1,7 +1,7 @@
 ---
 title: "在網頁上加入可以拖曳的會動角色"
 description: "從精靈圖（Sprite）與 AI 生圖＋Python 像素變形產線講起，一步一步拆解如何用單張立繪、manifest.json、兩層 position: fixed 與 Pointer Events，在網頁上做出不擋操作、會呼吸又能拖曳甩動的角色。"
-pubDate: 2026-11-28
+pubDate: 2026-11-28T08:25:57+01:00
 updatedDate: 2026-11-29
 category: "Web"
 tags: ["精靈圖", "動畫", "CSS", "Pointer Events", "requestAnimationFrame", "無障礙", "Web"]

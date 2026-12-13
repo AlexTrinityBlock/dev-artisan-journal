@@ -1,7 +1,7 @@
 ---
 title: "The Trap of Line-Based File Indexing for AI Agents: Why Fixed-Length Chunk Indexing, Sliding Viewports, and Replace Win"
 description: "Why line-number file readers (start_line / end_line) blow up AI Agent context windows on single-line minified files, and how fixed-length chunking, parameterized sliding viewports, and exact Replace edits solve the problem cleanly."
-pubDate: 2026-12-05
+pubDate: 2026-12-05T16:46:34+01:00
 category: "AI"
 tags: ["AI Agents", "File Indexing", "Context Window", "Tool Design", "LLM Engineering"]
 keywords: ["Chunk-Based File Indexing", "Sliding Viewport", "Context Window Optimization", "Agent Tool Design", "Context Engineering", "Token Optimization", "Coding Agents", "Agentic AI", "AI Engineer", "Staff Engineer"]

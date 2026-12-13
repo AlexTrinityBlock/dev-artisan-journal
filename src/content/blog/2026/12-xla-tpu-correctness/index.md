@@ -1,7 +1,7 @@
 ---
 title: "How Google Orchestrates AI Agent Swarms to Hunt Silent Compiler Bugs"
 description: "Inside 'XLA from the Trenches' (arXiv:2611.00624): how Google designs autonomous AI agent swarms, crash-resumable harnesses, adversarial pre-reviews, and human-in-the-loop workflows to find and patch 142+ silent AI compiler bugs."
-pubDate: 2026-12-10
+pubDate: 2026-12-10T15:46:42+01:00
 category: "AI Systems"
 tags: ["ai-systems", "xla", "tpu", "compilers", "fuzzing", "ai-agents"]
 keywords: ["XLA Compiler Correctness", "TPU / XLA", "XLA from the Trenches", "Autonomous AI Agent Swarms", "Silent Compiler Bugs", "Compiler Fuzzing", "Adversarial Pre-Review", "AI Systems Engineering", "MLOps", "AI Engineer"]

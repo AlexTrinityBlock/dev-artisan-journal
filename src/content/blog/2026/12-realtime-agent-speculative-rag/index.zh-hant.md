@@ -1,7 +1,7 @@
 ---
 title: "20 秒 SLA 內的實時查詢 Agent 架構：平行投機生成、系統直連驗證與背景知識庫沉澱"
 description: "當 Agent 必須在 20 秒內生成 PromQL 並給出可信答案時，單線程試錯迴圈註定超時。本文拆解「線上快路徑＋背景慢迴圈」雙迴圈架構：平行執行多個 Agent 投機生成、直連 Prometheus 驗證並選優、超時即丟棄，再由背景 Agent 異步測試沉澱進知識庫，讓下一次查詢透過 RAG 越跑越快、越準。"
-pubDate: 2026-12-03
+pubDate: 2026-12-03T00:35:11+01:00
 category: "Engineering"
 tags: ["AI Agents", "PromQL", "Prometheus", "Speculative Execution", "RAG", "Real-Time Systems"]
 keywords: ["實時查詢 AI Agent", "平行投機執行", "PromQL 自動生成", "Prometheus 直連驗證", "背景知識庫沉澱", "RAG 知識庫", "20 秒 SLA 架構", "AI 工程師", "Agentic AI", "AIOps 可觀測性"]

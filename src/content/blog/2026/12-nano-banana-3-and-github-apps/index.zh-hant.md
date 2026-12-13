@@ -1,7 +1,7 @@
 ---
 title: "Nano Banana 3 新聞總覽與 GitHub 創意應用：從原生 RGBA 分層到免 SDK 的 Live2D 引擎"
 description: "深入解析 Google DeepMind 於 2026 年 12 月 8 日發表的 Nano Banana 3 核心能力、基準測試與 API 定價，並實地拆解 Misakago/langcore-live2d-studio 等開源 GitHub 專案如何將分層與深度圖變成互動應用。"
-pubDate: 2026-12-10
+pubDate: 2026-12-10T23:44:42+01:00
 category: "AI Systems"
 tags: ["nano-banana-3", "gemini", "live2d", "webgl2", "image-generation", "open-source"]
 keywords: ["Nano Banana 3", "Google DeepMind", "多模態 AI", "原生 RGBA 分層", "Live2D", "WebGL2", "2.5D 視差", "AI 圖像生成", "AI 工程師", "創意 AI 工程"]

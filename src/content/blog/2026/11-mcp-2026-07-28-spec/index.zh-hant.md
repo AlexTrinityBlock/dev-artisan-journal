@@ -1,7 +1,7 @@
 ---
 title: "白話拆解 MCP 2026-07-28 新版規範：無狀態核心、MRTR、標頭路由與完整變更實戰指南"
 description: "好懂又詳細的 Model Context Protocol (MCP) 2026-07-28 正式版全解析：從移除 Session 與交握的無狀態核心（SEP-2567/2575）、多往返請求 MRTR（SEP-2322）、HTTP 標頭路由（SEP-2243）、快取提示（SEP-2549）、Tasks 官方擴充（SEP-2663）到 OAuth 資安強化、棄用清單與互動式封包比對實驗室。"
-pubDate: 2026-11-30
+pubDate: 2026-11-30T04:07:09+01:00
 category: "AI"
 tags: ["MCP", "Model Context Protocol", "AI Agents", "JSON-RPC", "HTTP", "OAuth", "Protocol Design"]
 keywords: ["MCP 2026-07-28", "Model Context Protocol (MCP)", "無狀態 MCP", "MRTR", "SEP-2567", "SEP-2322", "JSON-RPC", "OAuth 2.1", "Agent 系統架構", "AI 工程師"]

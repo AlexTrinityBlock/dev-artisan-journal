@@ -1,7 +1,7 @@
 ---
 title: "可以直接打字编辑的网页"
 description: "一个纯前端的标题与正文示例：点一下就能直接打字。文章也说明 plaintext-only 的浏览器支持、React 陷阱，以及让快速编辑不会撞到自己版本的逐区块保存队列。"
-pubDate: 2026-11-25
+pubDate: 2026-11-25T23:14:08+01:00
 category: "Web"
 tags: ["contentEditable", "React", "TanStack Query", "用户体验", "Web"]
 keywords: ["contentEditable", "plaintext-only", "React 编辑器架构", "TanStack Query", "乐观更新 UI", "保存队列管线", "前端架构", "Web 标准", "System Design", "资深前端工程师"]

@@ -1,7 +1,7 @@
 ---
 title: "pstack 深度解析：用 60 个 Agent Skill、22 套剧本与 24 条原则治好 AI 敷衍写码"
 description: "深入拆解 backnotprop/pstack（将 Lauren Tan 原创 cursor/plugins/pstack 改造为跨工具中立镜像）：从 /poteto-mode 路由、/arena 跨模型嫁接、/interrogate 对抗验证到 Codex／Antigravity／Claude Code 适配层。"
-pubDate: 2026-12-11
+pubDate: 2026-12-11T12:44:00+01:00
 category: "Agent Engineering"
 tags: ["pstack", "agent-skills", "claude-code", "codex", "antigravity", "multi-agent"]
 keywords: ["pstack Agent Skills", "backnotprop/pstack", "Agent Skill 规范", "Claude Code 插件", "OpenAI Codex CLI", "Antigravity 多智能体", "AI 编码工作流", "AI 工程师", "Agentic AI", "多 Agent 协作"]

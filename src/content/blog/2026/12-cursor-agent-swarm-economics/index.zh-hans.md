@@ -1,7 +1,7 @@
 ---
 title: "质量不打折、成本狂省近 8 倍：Cursor 如何用“大小模型混编蜂群”重写 SQLite？"
 description: "用通俗语言拆解 Cursor 2026 年 7 月工程博客《Agent swarms and the new model economics》：如何通过“规划者与执行者”树状分工、每秒 1,000 次提交的自研版控、五大交通管制修复，让 AI 蜂群从零用 Rust 重写 SQLite，并将成本从 10,565 美元压低到 1,339 美元。"
-pubDate: 2026-12-10
+pubDate: 2026-12-10T16:13:59+01:00
 category: "AI Engineering"
 tags: ["ai-agents", "agent-swarms", "cursor", "model-economics", "multi-agent"]
 keywords: ["Cursor Agent Swarms", "多 Agent 系统", "Planner-Worker 架构", "AI 编程成本经济学", "模型路由", "Token 优化", "Agentic AI", "LLMOps", "AI 工程师", "Agent 系统架构"]

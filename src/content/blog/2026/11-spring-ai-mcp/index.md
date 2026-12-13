@@ -1,7 +1,7 @@
 ---
 title: "Spring AI MCP: Turning a Java Service into an AI Tool Surface"
 description: "Spring AI 2.1 turns selected Spring beans into MCP tools. Here is the server model, the two annotation routes, the transport choice, the security boundary, and the mistakes that make a Java MCP server unusable."
-pubDate: 2026-11-25
+pubDate: 2026-11-25T23:14:10+01:00
 category: "AI"
 tags: ["Spring AI", "MCP", "Java", "Spring Boot", "AI Agents"]
 keywords: ["Spring AI 2.1", "Model Context Protocol (MCP)", "Java MCP Server", "Spring Boot", "SSE Transport", "stdio Transport", "Agentic AI", "AI Engineer", "Senior Java Engineer", "Backend Architecture"]

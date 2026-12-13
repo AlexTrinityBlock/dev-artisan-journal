@@ -1,7 +1,7 @@
 ---
 title: "Argon2d、Argon2i 与 Argon2id 深度解析：OWASP 最低门槛与 100–300 ms 实战调优"
 description: "依据 RFC 9106 与 OWASP Password Storage Cheat Sheet，全面对比 Argon2d、Argon2i、Argon2id 三种变体的内存寻址与抗侧信道特性，并详解新系统直接采用 Argon2id、选项 A（46 MiB, t=1, p=1）与选项 B（19 MiB, t=2, p=1）最低门槛、100–300 ms 目标主机调优与并发内存预算。"
-pubDate: 2026-12-06
+pubDate: 2026-12-06T21:49:51+01:00
 category: "Security"
 tags: ["Argon2", "Argon2id", "OWASP", "Password Hashing", "Cryptography", "Authentication", "RFC 9106"]
 keywords: ["Argon2id", "Argon2d", "Argon2i", "RFC 9106", "OWASP 密码存储规范", "内存困难哈希", "身份认证安全", "应用安全", "DevSecOps", "安全架构师"]

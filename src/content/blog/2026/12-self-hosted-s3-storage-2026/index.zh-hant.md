@@ -1,7 +1,7 @@
 ---
 title: "2026 後 MinIO 時代自建 S3 物件儲存全盤點：RustFS、Garage、SeaweedFS、Ceph RGW、Silo 與 VersityGW 深度對比"
 description: "給架構師與維運工程師的 2026 六大自建 S3 物件儲存實戰指南：從授權條款（Apache-2.0 / AGPLv3 / LGPL）、最低節點數、RustFS 2026 年約 30 個 CVE 安全警示、Garage 缺少 Versioning 與 Object Lock 的代價、SeaweedFS 元件複雜度、Ceph RGW 重量級門檻，到 Silo 無痛接手舊資料與 VersityGW 零分散式複雜度，並附互動式選型決策矩陣。"
-pubDate: 2026-12-02
+pubDate: 2026-12-02T17:32:23+01:00
 category: "Engineering"
 tags: ["S3", "Object Storage", "MinIO Alternative", "RustFS", "Garage", "SeaweedFS", "Ceph RGW", "Silo", "VersityGW"]
 keywords: ["2026 自建 S3 物件儲存", "MinIO 替代方案比較", "S3 相容物件儲存", "RustFS SeaweedFS Garage", "Ceph RGW VersityGW Silo", "開源授權條款對比", "分散式儲存架構", "雲端架構師", "維運工程師", "基礎設施選型"]

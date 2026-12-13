@@ -1,7 +1,7 @@
 ---
 title: "IBM Granite 97M 超白话全解析：仅 93 MB，却能一口气读完 64 页文档、通晓 200+ 语言、高知识密度的嵌入模型"
 description: "超级好懂的 Hugging Face ibm-granite/granite-embedding-97m-multilingual-r2 深度指南：内置两个可交互 HTML/CSS/JS 实验室、单色编辑架构图、IBM 官方实测基准与开箱即用代码。"
-pubDate: 2026-11-30
+pubDate: 2026-11-30T01:03:36+01:00
 category: "AI"
 tags: ["Granite", "Embeddings", "Hugging Face", "RAG", "ModernBERT", "Multilingual"]
 keywords: ["IBM Granite 97M", "granite-embedding-97m-multilingual-r2", "多语言嵌入模型", "MTEB Multilingual", "ModernBERT", "长上下文 RAG", "Hugging Face", "MLOps", "AI 工程师", "Production AI"]

@@ -1,7 +1,7 @@
 ---
 title: "AI Agent 的苦澀教訓：一句「完整資料清點」引發的無效壓縮死亡螺旋與高密度狀態架構"
 description: "紅隊測試裡一句「請做一份完整資料清點。」，讓 AI Agent 在檔案系統中陷入「上下文塞滿 → 無效壓縮 → 上下文塞滿 → 無效壓縮」的死亡螺旋，燒光大量 Token 卻毫無進展。本文拆解為何壓縮必須保留緻密的有效資訊，並給出可落地的四槽位高密度壓縮架構。"
-pubDate: 2026-12-01
+pubDate: 2026-12-01T11:04:45+01:00
 category: "AI"
 tags: ["AI Agents", "Context Engineering", "Compaction", "Red Teaming", "Architecture"]
 keywords: ["Agent 上下文壓縮", "Dense State Ledger", "Context Engineering", "Agent 紅隊測試", "Token 最佳化", "死循環防護", "Agentic AI", "LLMOps", "AI 工程師", "Agent 系統架構"]

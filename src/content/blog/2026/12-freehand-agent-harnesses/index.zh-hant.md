@@ -1,7 +1,7 @@
 ---
 title: "Freehand 深度解析：當〈苦澀的教訓〉降臨 AI Agent 外殼（Harness）"
 description: "微軟亞洲研究院提出極簡代理外殼 Freehand：僅保留約 0.35K Token 靜態前綴、單一 bash 原語與可編輯的 transcript.json 記憶自我管理，在五大前沿基準測試平均提升 +5.1 pp 準確率並降低 49% 成本。"
-pubDate: 2026-12-05
+pubDate: 2026-12-05T11:40:58+01:00
 category: "AI Agents & Systems"
 tags: ["AI Agents", "Agent Harness", "Freehand", "The Bitter Lesson", "LLM Evaluation", "Microsoft Research"]
 keywords: ["Freehand", "Agentic AI", "Agent Harness", "The Bitter Lesson", "微軟亞洲研究院", "Context Engineering", "Bash Agent", "AI 工程師", "AI 代理架構", "LLM 評測"]

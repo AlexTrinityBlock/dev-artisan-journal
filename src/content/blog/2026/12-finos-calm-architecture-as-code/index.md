@@ -1,7 +1,7 @@
 ---
 title: "Architecture as Code in the Agentic AI Era: Lessons from FINOS CALM"
 description: "Why static architecture diagrams fail when AI coding agents ship code at machine speed, and how FINOS CALM turns JSON Schema Draft 2020-12, Spectral linting, and CI/CD gates into executable architectural guardrails."
-pubDate: 2026-12-12
+pubDate: 2026-12-12T03:51:13+01:00
 category: "Architecture"
 tags: ["architecture-as-code", "finos-calm", "json-schema", "ai-agents", "governance", "ci-cd"]
 keywords: ["FINOS CALM", "Architecture as Code", "Agentic AI Governance", "JSON Schema Architecture", "CALM CLI", "Platform Engineering", "DevSecOps", "Software Architecture", "CI/CD Guardrails", "AI Engineer"]

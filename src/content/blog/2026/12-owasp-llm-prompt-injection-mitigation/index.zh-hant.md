@@ -1,7 +1,7 @@
 ---
 title: "OWASP LLM 提示詞注入攻擊緩解與 Anthropic Claude 防禦指南：縱深防禦實戰架構"
 description: "結合 OWASP LLM Prompt Injection Prevention Cheat Sheet 與 Anthropic 官方防禦指南，深入解析直接／間接提示詞注入、BoN 越獄、隱藏文字偵測、Claude Haiku 5.5 護欄結構化輸出、CaMeL 雙模型隔離、HITL 控制與統計級冒煙測試。"
-pubDate: 2026-12-09
+pubDate: 2026-12-09T14:52:33+01:00
 category: "Security"
 tags: ["OWASP", "Prompt Injection", "LLM Security", "Anthropic", "Claude", "Guardrails", "AI Agents"]
 keywords: ["OWASP LLM Top 10", "提示詞注入防禦", "Anthropic Claude 護欄", "CaMeL 雙模型隔離", "間接提示詞注入", "BoN 越獄防禦", "AI 安全防護", "LLM 安全架構", "AI 工程師", "AI 紅隊測試"]

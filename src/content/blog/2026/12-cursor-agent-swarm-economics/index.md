@@ -1,7 +1,7 @@
 ---
 title: "How Cursor's Agent Swarms Cut AI Coding Costs by Nearly 8× Without Losing Quality"
 description: "An accessible guide to Cursor's July 2026 engineering post on agent swarms: how splitting planners from workers, building a 1,000-commits/sec VCS, and fixing five coordination failure modes let a swarm rebuild SQLite in Rust and cut costs from $10,565 to $1,339."
-pubDate: 2026-12-10
+pubDate: 2026-12-10T16:13:59+01:00
 category: "AI Engineering"
 tags: ["ai-agents", "agent-swarms", "cursor", "model-economics", "multi-agent"]
 keywords: ["Cursor Agent Swarms", "Multi-Agent Systems", "Planner-Worker Architecture", "AI Coding Economics", "Model Routing", "Token Optimization", "Agentic AI", "LLMOps", "AI Engineer", "Staff Engineer"]

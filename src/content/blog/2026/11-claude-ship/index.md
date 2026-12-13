@@ -1,7 +1,7 @@
 ---
 title: "Claude Ship and the Last Mile of Agentic Coding"
 description: "Claude Ship splits the pull request into three powers: Code Review finds, PR Steward fixes, and Claude Approvals decides. The interesting part is the policy boundary, not the patch."
-pubDate: 2026-11-25
+pubDate: 2026-11-25T23:27:39+01:00
 category: "AI"
 tags: ["Claude Ship", "Code Review", "AI Agents", "CI", "Governance"]
 keywords: ["Claude Ship", "Agentic Coding", "Automated Code Review", "PR Steward", "CI/CD Governance", "AI Agents", "Software Engineering", "Platform Engineering", "AI Engineer", "Staff Engineer"]

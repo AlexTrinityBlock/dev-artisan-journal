@@ -1,7 +1,7 @@
 ---
 title: "2026 年底 vLLM 与 SGLang 深度对比：架构、KV Cache、调度器与生产环境选型指南"
 description: "2026 年 12 月视角下的 vLLM 与 SGLang 完整工程对比：PyTorch 基金会与 RadixArk 商业化治理分流、PagedAttention + APC 与 RadixAttention、vLLM V1 与零开销调度器、XGrammar、PD 分离架构、RL 后训练 Rollout 与实战选型矩阵。"
-pubDate: 2026-12-13
+pubDate: 2026-12-13T05:14:09+01:00
 category: "AI Infrastructure"
 tags: ["vLLM", "SGLang", "LLM Inference", "PagedAttention", "RadixAttention", "AI Infrastructure", "RLHF", "GPU"]
 keywords: ["vLLM vs SGLang 2026", "PagedAttention 与 RadixAttention 对比", "vLLM V1 架构", "SGLang 零开销调度器 Zero-Overhead Scheduler", "Automatic Prefix Caching APC", "RadixArk SGLang", "PyTorch 基金会 vLLM", "XGrammar 结构化解码", "PD 分离 Disaggregated Prefill Decode", "MoE 专家并行 DeepEP", "RL 后训练 Rollout verl", "SGLang Diffusion Flow-GRPO", "vLLM 硬件插件架构", "LLM 推理 TTFT 基准测试", "Blackwell GB200 NVL72 推理", "企业级 LLM 服务引擎选型"]

@@ -83,6 +83,14 @@ const i18nPayload = JSON.stringify({
     <div class="section-label-row">
       <span id="searchStatusText" class="section-label-text"></span>
       <span class="section-label-line"></span>
+      <div class="search-sort-toggle" role="group" aria-label={s.sortAriaLabel}>
+        <button type="button" class="search-sort-btn active" data-sort="date" aria-pressed="true">
+          {s.sortNewest}
+        </button>
+        <button type="button" class="search-sort-btn" data-sort="relevance" aria-pressed="false">
+          {s.sortRelevance}
+        </button>
+      </div>
     </div>
     <div id="searchResultsList" class="search-results-list"></div>
   </section>
@@ -222,6 +230,7 @@ const i18nPayload = JSON.stringify({
   .section-label-row {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
     margin-bottom: 18px;
   }
@@ -238,8 +247,50 @@ const i18nPayload = JSON.stringify({
 
   .section-label-line {
     flex-grow: 1;
+    min-width: 16px;
     height: 1px;
     background: var(--mono-grid);
+  }
+
+  .search-sort-toggle {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--mono-l5, #B0AFA9);
+    border-radius: var(--mono-btn-radius, 4px);
+    overflow: hidden;
+    background: var(--mono-bg-subtle, #E8E7E1);
+  }
+
+  .search-sort-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--mono-l4, #65645E);
+    font-family: var(--mono-font-mono, var(--font-mono, monospace));
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    line-height: 1.3;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .search-sort-btn + .search-sort-btn {
+    border-left: 1px solid var(--mono-l5, #B0AFA9);
+  }
+
+  .search-sort-btn:hover:not(.active) {
+    color: var(--mono-ink);
+    background: var(--mono-l7, #D8D7D1);
+  }
+
+  .search-sort-btn.active {
+    background: var(--mono-ink);
+    color: var(--mono-bg, var(--mono-paper, #F0EFEB));
   }
 
   .search-results-list {
@@ -415,10 +466,19 @@ const i18nPayload = JSON.stringify({
     data: () => Promise<PagefindResultData>;
   }
 
+  interface PagefindSearchOptions {
+    sort?: {
+      date: 'desc' | 'asc';
+    };
+  }
+
   interface PagefindInstance {
     options: (opts: { excerptLength?: number }) => Promise<void>;
     init: () => void;
-    search: (query: string) => Promise<{ results: PagefindSearchResult[] }>;
+    search: (
+      query: string,
+      options?: PagefindSearchOptions,
+    ) => Promise<{ results: PagefindSearchResult[] }>;
   }
 
   interface SearchI18n {
@@ -442,6 +502,7 @@ const i18nPayload = JSON.stringify({
     const resultsSection = document.getElementById('searchResultsSection');
     const statusText = document.getElementById('searchStatusText');
     const resultsList = document.getElementById('searchResultsList');
+    const sortButtons = root.querySelectorAll<HTMLButtonElement>('.search-sort-btn');
 
     if (!input || !clearBtn || !resultsSection || !statusText || !resultsList) return;
 
@@ -463,6 +524,7 @@ const i18nPayload = JSON.stringify({
     let pagefindUnavailable = false;
     let debounceTimer: number | undefined;
     let currentSearchToken = 0;
+    let sortMode: 'date' | 'relevance' = 'date';
 
     async function ensurePagefind(): Promise<PagefindInstance | null> {
       if (pagefind) return pagefind;
@@ -724,7 +786,10 @@ const i18nPayload = JSON.stringify({
       }
 
       try {
-        const search = await pf.search(query);
+        const search =
+          sortMode === 'date'
+            ? await pf.search(query, { sort: { date: 'desc' } })
+            : await pf.search(query);
         if (token !== currentSearchToken) return;
         const resolved = await Promise.all(search.results.slice(0, 24).map((r) => r.data()));
         if (token !== currentSearchToken) return;
@@ -767,6 +832,23 @@ const i18nPayload = JSON.stringify({
     });
 
     clearBtn.addEventListener('click', clearSearch);
+
+    sortButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.dataset.sort === 'relevance' ? 'relevance' : 'date';
+        if (nextMode === sortMode) return;
+        sortMode = nextMode;
+        sortButtons.forEach((b) => {
+          const isActive = b.dataset.sort === sortMode;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-pressed', String(isActive));
+        });
+        if (input.value.trim()) {
+          if (debounceTimer) window.clearTimeout(debounceTimer);
+          void runSearch(input.value);
+        }
+      });
+    });
 
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {

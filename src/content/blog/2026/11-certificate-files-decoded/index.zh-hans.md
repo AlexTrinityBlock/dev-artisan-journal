@@ -1,7 +1,7 @@
 ---
 title: "证书文件全解析：PEM、DER、PFX 与 P7B"
 description: "TLS 证书文件里到底装了什么、可筛选的格式矩阵，以及从检查到在 Linux 自签链的 OpenSSL 实战教程。"
-pubDate: 2026-11-22
+pubDate: 2026-11-22T06:44:49+01:00
 category: "Web"
 tags: ["TLS", "OpenSSL", "证书", "Linux", "信息安全"]
 keywords: ["TLS 证书", "PEM DER PFX P7B", "OpenSSL", "PKI 公钥基础设施", "X.509 证书链", "云安全", "Linux 网络", "密码学", "资深后端架构", "安全工程师"]

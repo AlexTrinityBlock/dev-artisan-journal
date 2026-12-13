@@ -1,7 +1,7 @@
 ---
 title: "FastMCP Code Mode Transform: Solving Large Tool Catalogs, Big Data Payloads, and the Evolution of Code Mode MCP"
 description: "A deep dive into FastMCP 3.1's CodeMode transform: how progressive discovery (BM25 Search, GetSchemas, GetTags) eliminates context bloat, how Pydantic Monty's Rust-backed Python micro-sandbox processes large datasets across chained tool calls, and how it bridges Cloudflare's V8 Code Mode with the Python MCP ecosystem."
-pubDate: 2026-12-13
+pubDate: 2026-12-13T07:42:53+01:00
 category: "AI Engineering"
 tags: ["FastMCP", "MCP", "Code Mode", "Pydantic Monty", "AI Agents", "Python", "Sandbox", "LLM"]
 keywords: ["FastMCP CodeMode", "FastMCP transforms", "Code Mode MCP", "Model Context Protocol", "MontySandboxProvider", "Pydantic Monty Python sandbox", "progressive tool discovery", "BM25 tool search", "MCP context bloat", "LLM tool call latency", "Cloudflare Code Mode V8", "Anthropic code execution with MCP", "CodeModeClient FastMCP", "ClientGroup multi-server MCP", "MCP meta-tools search get_schema execute", "LLM large dataset filtering", "AI agent tool orchestration", "FastMCP 3.1.0"]

@@ -1,7 +1,7 @@
 ---
 title: "PGSTY Silo (AGPLv3) Deep Dive: Zero-Migration Continuity for Existing MinIO Fleets"
 description: "An engineering deep dive into PGSTY Silo (RELEASE.2026-11-12T00-00-00Z, AGPLv3): booting directly against existing MinIO xl.meta and .minio.sys directories, preserving MINIO_* runtime compatibility, restoring silo-console v2.7.2 and mcli, Pigsty pgBackRest integration, and AGPLv3 governance."
-pubDate: 2026-12-03
+pubDate: 2026-12-03T00:53:01+01:00
 category: "Engineering"
 tags: ["Silo", "MinIO Fork", "S3", "Object Storage", "AGPLv3", "Pigsty", "Go"]
 keywords: ["PGSTY Silo", "MinIO Fork AGPLv3", "S3 Compatible Storage", "xl.meta Zero-Migration", "Pigsty pgBackRest", "Object Storage Continuity", "Self-Hosted S3 2026", "Distributed Storage", "Database & Storage Engineer", "Infrastructure Architecture"]

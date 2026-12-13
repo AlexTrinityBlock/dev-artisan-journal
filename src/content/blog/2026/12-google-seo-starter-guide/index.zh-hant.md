@@ -1,7 +1,7 @@
 ---
 title: "給網頁工程師的 Google SEO 入門指南：檢索、索引與真正重要的技術訊號"
 description: "深度解析 Google Search Central 官方《SEO 入門指南》：拆解檢索、索引與呈現三階段管線、robots.txt 與 noindex 差異、rel=\"canonical\"、標題連結與摘要、圖片／影片 SEO、連結衛生，以及 Google 明確破除的常見迷思。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T10:48:09+01:00
 category: "Engineering"
 tags: ["seo", "google-search", "web-engineering", "html", "technical-seo", "structured-data"]
 keywords: ["Google SEO 入門指南", "Google Search Central", "技術 SEO", "檢索與索引", "robots.txt 與 noindex", "rel canonical", "標題連結", "Meta Description", "圖片 SEO", "連結衛生", "JSON-LD", "Google Search Console"]

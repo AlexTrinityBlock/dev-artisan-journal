@@ -1,7 +1,7 @@
 ---
 title: "HAMi-DRA（Project-HAMi/k8s-dra-driver）深度解析：在 Kubernetes 原生 DRA 架構上實現精細 GPU 切分與共享"
 description: "兼顧白話導讀與工程細節的 HAMi-DRA（Project-HAMi/k8s-dra-driver）完整解析：Kubernetes 動態資源分配（DRA）與 Consumable Capacity 如何結合 HAMi-core（libvgpu.so）、CDI 注入與 HAMi DRA Webhook，實現細粒度顯存（VRAM）與 SM 算力隔離。"
-pubDate: 2026-12-13
+pubDate: 2026-12-13T03:40:35+01:00
 category: "Kubernetes"
 tags: ["Kubernetes", "HAMi", "DRA", "GPU", "vGPU", "CUDA", "CDI", "Cloud Native"]
 keywords: ["HAMi-DRA", "Project-HAMi k8s-dra-driver", "Kubernetes 動態資源分配 DRA", "DRA Consumable Capacity KEP-5075", "HAMi-core libvgpu.so", "hami-core-gpu.project-hami.io", "ResourceSlice", "ResourceClaim", "DeviceClass", "ResourceClaimTemplate", "Container Device Interface CDI", "HAMi DRA webhook", "Kubernetes GPU 切分共享", "vGPU 顯存與算力隔離", "NVIDIA MIG 與 vGPU 比較", "Kubernetes 1.34 DRA GPU", "vGPUMonitor Prometheus"]

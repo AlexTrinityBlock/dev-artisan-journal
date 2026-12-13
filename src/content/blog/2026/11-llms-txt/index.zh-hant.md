@@ -1,7 +1,7 @@
 ---
 title: "llms.txt：給 AI 代理的一張小地圖"
 description: "llms.txt 是做什麼用的、檔案長什麼樣子，以及它不做什麼——一篇簡短的實用介紹，起點是 llmstxt.org。"
-pubDate: 2026-11-26
+pubDate: 2026-11-26T04:03:37+01:00
 category: "Web"
 tags: ["llms.txt", "AI 代理", "Markdown", "上下文", "Web 標準"]
 keywords: ["llms.txt", "llmstxt.org", "AI 代理", "Markdown", "上下文工程", "Web 標準", "AI 友善文件", "Agentic AI", "AI 工程師", "技術文件架構"]

@@ -1,7 +1,7 @@
 ---
 title: "DuckDB: The Universal Cross-Database Query Tool"
 description: "How DuckDB federates PostgreSQL, MySQL, SQLite, object storage, and Oracle in one query — and which Oracle gateway components you need when Oracle is the one asking."
-pubDate: 2026-11-26
+pubDate: 2026-11-26T13:37:43+01:00
 category: "Data"
 tags: ["DuckDB", "Federated Query", "Oracle", "ODBC", "Data Engineering"]
 keywords: ["DuckDB", "Federated Query", "Oracle dg4odbc", "Cross-Database Analytics", "PostgreSQL MySQL SQLite", "Data Engineering", "Lakehouse Architecture", "Distributed Systems", "SQL Engine", "Staff Data Engineer"]

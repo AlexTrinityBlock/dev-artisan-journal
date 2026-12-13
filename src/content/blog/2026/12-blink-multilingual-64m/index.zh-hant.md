@@ -1,7 +1,7 @@
 ---
 title: "Blink 超快速輕量嵌入模型深度解析：以 64M 靜態查表逼近 LaBSE 99.1% 多語品質"
 description: "深入解析 MinishLab 開源的 blink-multilingual-64M：覆蓋 57 種書寫系統的 250k WordPiece 分詞器、六階段 Tokenlearn 與 bekko 對比訓練管線、MMTEB 與 HAKARI 基準數據、Rust model2vec-rs 推論引擎，以及官方 model2vec 實現的容器部署遙測（3.5 ms 單筆延遲、0.10–0.13 s 256 段批次編碼、約 540 MiB 待機與 790 MiB 載入峰值 RAM）。"
-pubDate: 2026-12-06
+pubDate: 2026-12-06T13:26:05+01:00
 category: "AI"
 tags: ["Embeddings", "Blink", "Model2Vec", "Multilingual", "Static Embeddings", "Information Retrieval", "Rust"]
 keywords: ["blink-multilingual-64M", "Model2Vec", "model2vec-rs", "Tokenlearn", "MMTEB 基準測試", "HAKARI", "靜態詞向量", "多語言 RAG", "Rust AI", "AI 工程師"]

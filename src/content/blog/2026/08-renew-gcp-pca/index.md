@@ -1,7 +1,7 @@
 ---
 title: "Renewing My GCP Professional Cloud Architect Certification"
 description: "My Google Cloud certification just expired, so I started the PCA renewal path — and was pleasantly surprised by how much AI and LLM-related content it now contains."
-pubDate: 2026-08-30
+pubDate: 2026-08-30T09:50:00+08:00
 category: "Certification"
 tags: ["GCP", "Certification", "ProfessionalCloudArchitect", "AI", "Cloud"]
 keywords: ["GCP Professional Cloud Architect", "Google Cloud Certification", "Vertex AI", "Cloud Architecture", "Enterprise AI Infrastructure", "Distributed Systems", "Cloud Security", "MLOps", "Staff Cloud Architect", "Production AI"]

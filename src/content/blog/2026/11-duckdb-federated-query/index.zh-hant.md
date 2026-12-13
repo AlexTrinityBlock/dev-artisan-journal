@@ -1,7 +1,7 @@
 ---
 title: "跨庫查詢萬能工具 DuckDB"
 description: "DuckDB 如何用一個查詢聯邦 PostgreSQL、MySQL、SQLite、物件儲存與 Oracle；以及當發問的是 Oracle 時，需要哪些資料庫閘道元件。"
-pubDate: 2026-11-26
+pubDate: 2026-11-26T13:37:43+01:00
 category: "Data"
 tags: ["DuckDB", "聯邦查詢", "Oracle", "ODBC", "資料工程"]
 keywords: ["DuckDB", "聯邦查詢", "Oracle dg4odbc", "跨資料庫分析", "PostgreSQL MySQL SQLite", "資料工程", "湖倉一體架構", "分散式系統", "資深後端架構", "資深資料工程師"]

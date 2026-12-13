@@ -1,7 +1,7 @@
 ---
 title: "Certificate Files, Decoded: PEM, DER, PFX, and P7B"
 description: "What is really inside a TLS certificate file, a filterable format matrix, and a hands-on OpenSSL tutorial that builds and verifies a self-signed chain on Linux."
-pubDate: 2026-11-22
+pubDate: 2026-11-22T06:44:49+01:00
 category: "Web"
 tags: ["TLS", "OpenSSL", "Certificates", "Linux", "Security"]
 keywords: ["TLS Certificates", "PEM DER PFX P7B", "OpenSSL", "Public Key Infrastructure", "X.509 Certificate Chain", "Cloud Security", "Linux Networking", "Cryptography", "System Design", "Staff Security Engineer"]

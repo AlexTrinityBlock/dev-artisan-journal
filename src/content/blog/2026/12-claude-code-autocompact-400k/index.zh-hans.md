@@ -1,7 +1,7 @@
 ---
 title: "Claude Code 自动压缩默认降至 400K：为何 -p、SDK 与关闭遥测／第三方供应商会立刻生效？"
 description: "解析 Claude Code v2.1.334 将 1M 模型每模型 auto 自动压缩窗口调降至 400K（约 367K 触发）的工程背景：为何提前压缩更省钱、-p 与 Agent SDK 的同步行为、第三方与停用遥测环境为何立即生效，以及 /autocompact 1m 退回方式。"
-pubDate: 2026-12-02
+pubDate: 2026-12-02T17:58:49+01:00
 category: "Engineering"
 tags: ["Claude Code", "AI Agents", "Context Management", "Auto-Compact", "Agent SDK", "CLI"]
 keywords: ["Claude Code", "Auto-Compact 400K", "Claude Agent SDK", "上下文压缩管理", "Context Engineering", "Token 优化", "Coding Agents", "Agentic AI", "AI 工程师", "开发者工具"]

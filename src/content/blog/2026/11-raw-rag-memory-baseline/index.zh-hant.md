@@ -1,7 +1,7 @@
 ---
 title: "原始歷史就是記憶系統：簡單RAG可能是最高效的"
 description: "細讀 arXiv:2610.30755：Raw-RAG 這個刻意簡單的基線，不做摘要、不建圖譜、不改寫記憶，只把原始對話切成 256 token 的窗格，先檢索 128 段，再重排成 15 段。它在七個評測設定中贏過其他記憶系統六次——每個設定是一個 benchmark 搭配一個 reader model。"
-pubDate: 2026-11-11
+pubDate: 2026-11-11T22:24:40+01:00
 category: "AI"
 tags: ["RAG", "Memory", "LLM", "論文筆記", "Retrieval"]
 keywords: ["arXiv:2610.30755", "Raw-RAG", "Agent 記憶系統", "RAG", "檢索重排", "資訊檢索", "LLM 評測", "Context Engineering", "AI 工程師", "Production AI"]

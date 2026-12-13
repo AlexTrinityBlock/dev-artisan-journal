@@ -92,6 +92,9 @@ export interface UIStrings {
       resetButton: string;
       unavailableTitle: string;
       unavailableDesc: string;
+      sortNewest: string;
+      sortRelevance: string;
+      sortAriaLabel: string;
     };
     pagination: {
       ariaLabel: string;
@@ -251,6 +254,9 @@ const en: UIStrings = {
       unavailableTitle: 'Search index unavailable in dev mode',
       unavailableDesc:
         'The Pagefind index (/pagefind/pagefind.js) is generated during production build. Run a build first to enable client-side search.',
+      sortNewest: 'Newest',
+      sortRelevance: 'Relevance',
+      sortAriaLabel: 'Sort search results',
     },
     pagination: {
       ariaLabel: 'Article pagination',
@@ -415,6 +421,9 @@ const zhHant: UIStrings = {
       unavailableTitle: '開發模式下搜尋索引尚未建立',
       unavailableDesc:
         'Pagefind 搜尋索引（/pagefind/pagefind.js）會在正式建置時產生。請先執行建置以啟用前端搜尋。',
+      sortNewest: '最新優先',
+      sortRelevance: '相關度',
+      sortAriaLabel: '排序搜尋結果',
     },
     pagination: {
       ariaLabel: '文章分頁導覽',
@@ -577,6 +586,9 @@ const zhHans: UIStrings = {
       unavailableTitle: '开发模式下搜索索引尚未生成',
       unavailableDesc:
         'Pagefind 搜索索引（/pagefind/pagefind.js）会在生产构建时生成。请先运行构建以启用前端搜索。',
+      sortNewest: '最新优先',
+      sortRelevance: '相关度',
+      sortAriaLabel: '排序搜索结果',
     },
     pagination: {
       ariaLabel: '文章分页导航',

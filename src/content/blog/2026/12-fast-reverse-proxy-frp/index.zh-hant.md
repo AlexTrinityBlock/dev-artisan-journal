@@ -1,7 +1,7 @@
 ---
 title: "Fast Reverse Proxy (frp) 完全解析：內網穿透架構、TOML 設定與生產級安全實踐"
 description: "深入解析 Fast Reverse Proxy (frp) 的客戶端/伺服端控制通道、yamux 多工複用、現代 TOML 設定範例、TCP/HTTP/STCP/XTCP 代理模式比較，以及生產環境的安全加固與 Web Dashboard 可觀測性。"
-pubDate: 2026-12-10
+pubDate: 2026-12-10T03:36:57+01:00
 category: "Engineering"
 tags: ["frp", "Reverse Proxy", "NAT Traversal", "Networking", "Go", "Self-Hosted", "DevOps", "Tunneling"]
 keywords: ["Fast Reverse Proxy (frp)", "frps frpc", "yamux 多工複用", "NAT 穿透", "STCP XTCP", "TOML 設定", "Go 網路程式設計", "雲原生基礎設施", "DevOps 工程師", "SRE 工程師"]

@@ -1,7 +1,7 @@
 ---
 title: "Cloudflare Durable Objects 深度解析：零延遲內嵌 SQLite、Output Gates 與有狀態邊緣 Actor"
 description: "深入剖析 Cloudflare Durable Objects 架構：透過 idFromName() 實現全球單一寫入者 Actor、同執行緒同步 SQLite（L5 NVMe 快取）、Output Gates 與 Storage Relay Service、WebSocket Hibernation、30 天 PITR、計費模型，以及如何支撐 Cloudflare Artifacts。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T04:39:48+01:00
 category: "Architecture"
 tags: ["Cloudflare", "Durable Objects", "SQLite", "Serverless", "Distributed Systems"]
 author: "Alex.Hsiao"

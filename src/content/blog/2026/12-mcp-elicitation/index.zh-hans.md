@@ -1,7 +1,7 @@
 ---
 title: "MCP Elicitation 深度解析：标准化用户确认、Form／URL 双模式与无状态 MRTR 协议演进"
 description: "全面解析 MCP Elicitation 协议机制：如何在工具执行中途通过客户端向人类请求结构化确认（Form 模式与受限 requestedSchema）或带外敏感授权（URL 模式），拆解 accept/decline/cancel 响应语义、规范性安全要求，以及 2026-07-28 无状态 MRTR 架构与 SDK 实战模式。"
-pubDate: 2026-12-04
+pubDate: 2026-12-04T00:35:37+01:00
 category: "AI Engineering"
 tags: ["MCP", "Elicitation", "JSON-RPC", "MRTR", "AI Agents", "Security"]
 keywords: ["MCP Elicitation", "Model Context Protocol", "JSON-RPC", "MRTR", "Human-in-the-Loop", "Agentic AI", "AI 智能体安全", "AI 工程师", "协议工程", "LLM 工具链"]

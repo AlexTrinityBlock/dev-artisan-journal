@@ -1,7 +1,7 @@
 ---
 title: "Search Agent Prompts in Bounded-Scope RAG: Eliminating Warm Commonsense Hallucination Under LLM-as-a-Judge"
 description: "Why an overly 'helpful' Agent fails LLM-as-a-Judge audits in bounded enterprise RAG—and four strict system prompt guardrails covering active multi-query search, itemized general-clause checks, zero commonsense backfill, and conflict non-arbitration."
-pubDate: 2026-12-02
+pubDate: 2026-12-02T17:32:22+01:00
 category: "Engineering"
 tags: ["RAG", "AI Agents", "Prompt Engineering", "LLM-as-a-Judge", "Enterprise Search", "Hallucination"]
 keywords: ["Bounded-Scope RAG", "LLM-as-a-Judge", "Search Agent Prompts", "Hallucination Mitigation", "Enterprise RAG", "Context Engineering", "Prompt Engineering", "Agentic AI", "AI Engineer", "LLMOps"]

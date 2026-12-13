@@ -1,7 +1,7 @@
 ---
 title: "The Tab That Missed the Deploy: Recovering Stale Vite Chunks"
 description: "Why an open Vite tab asks for a JavaScript chunk that no longer exists, and how an error boundary, one reload, and a 15-second cooldown turn a blank page into a clean update."
-pubDate: 2026-11-23
+pubDate: 2026-11-23T19:07:19+01:00
 category: "Web"
 tags: ["Vite", "React", "Frontend", "Caching", "Reliability"]
 keywords: ["Vite", "React", "Stale Chunk Recovery", "Dynamic Import Error", "Error Boundary", "Frontend Reliability", "Web Caching", "Frontend Engineering", "Senior Frontend Engineer", "Production Web"]

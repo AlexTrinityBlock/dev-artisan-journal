@@ -1,7 +1,7 @@
 ---
 title: "Muse AI 沙盒安全與 Meta AI Agent 防護架構深度解析：Secure VM、Sentinel 與雙重原則"
 description: "深入拆解 Meta Muse AI 的多層沙盒安全架構（systemd-nspawn、LUKS、execd + seccomp、eBPF 污點出站追蹤、hatch-authd、Sentinel 與 Stripe Link），並結合 Meta《Agents Rule of Two》與 LlamaFirewall 研究。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T08:57:13+01:00
 category: "AI Security"
 tags: ["muse-ai", "meta-ai", "ai-security", "sandboxing", "prompt-injection", "llamafirewall"]
 keywords: ["Muse AI 安全架構", "Muse Secure VM", "Sentinel", "hatch-authd", "Agents Rule of Two", "LlamaFirewall", "eBPF 污點追蹤", "憑證代理", "提示詞注入防禦", "AI Agent 沙盒"]

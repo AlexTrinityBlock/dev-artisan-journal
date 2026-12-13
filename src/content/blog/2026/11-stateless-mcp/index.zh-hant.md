@@ -1,7 +1,7 @@
 ---
 title: "無狀態 MCP（2026-07-28）一次看懂：為何揮別 Session、MRTR 怎麼運作，以及如何用純 HTTP 輕鬆水平擴展"
 description: "好懂又詳細的 MCP 2026-07-28 無狀態核心工程深度解析：附上壓縮後的官方拓樸圖、兩組互動式 HTML/CSS/JS 模擬實驗室、單色架構解構圖，以及完整遷移檢查清單。"
-pubDate: 2026-11-30
+pubDate: 2026-11-30T04:07:12+01:00
 category: "AI"
 tags: ["MCP", "Architecture", "HTTP", "Distributed Systems", "AI Agents", "Protocol"]
 keywords: ["無狀態 MCP", "MCP 2026-07-28", "Model Context Protocol (MCP)", "MRTR", "水平擴展", "分散式系統", "L7 負載平衡", "Agent 系統架構", "AI 工程師", "資深後端架構"]

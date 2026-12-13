@@ -1,7 +1,7 @@
 ---
 title: "OpenAI GPT-6 to 6.2 全家族完整解析：从 Astra 旗舰跃升到 Sol、Terra、6.2 效率革命与 GPT-6 Cyber"
 description: "《2026 前沿模型三部曲》最终篇深入拆解 OpenAI 历时 11 周的 GPT-6 布局——涵盖 GPT-6 Astra、Sol 与 Luna、6.1 Sol 与 Terra、6.2 Astra 与 Sol、GPT-6 Cyber、105 万 token 上下文经济学，并以 Gemini 4、Claude 5.5 与 GPT-6 to 6.2 跨实验室总评矩阵收尾。"
-pubDate: 2026-11-28
+pubDate: 2026-11-28T20:09:04+01:00
 category: "AI"
 tags: ["OpenAI", "GPT-6", "前沿模型", "推理模型", "电脑操作", "网络安全", "AI 智能体"]
 keywords: ["OpenAI GPT-6", "GPT-6.2 Astra Sol Terra", "GPT-6 Cyber", "前沿模型 2026", "推理模型", "Computer Use", "Agentic AI", "Agent 系统架构", "AI 工程师", "Production AI"]

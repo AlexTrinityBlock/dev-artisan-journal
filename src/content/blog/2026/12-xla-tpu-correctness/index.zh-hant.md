@@ -1,7 +1,7 @@
 ---
 title: "Google 如何用自主 AI Agent 蜂群抓出編譯器「靜默算錯」？讀懂《XLA from the Trenches》"
 description: "深度解析 Google 論文《XLA from the Trenches》（arXiv:2611.00624）背後的自主 AI Agent 蜂群架構：從樹狀工作階段編排、五階段閉環管線、對抗式預審到人機協作治理，如何在 TPU 規模下解決 142+ 個靜默數值錯誤。"
-pubDate: 2026-12-10
+pubDate: 2026-12-10T15:46:42+01:00
 category: "AI Systems"
 tags: ["ai-systems", "xla", "tpu", "compilers", "fuzzing", "ai-agents"]
 keywords: ["XLA 編譯器正確性", "TPU / XLA", "XLA from the Trenches", "自主 AI Agent 蜂群", "靜默數值編譯錯誤", "編譯器模糊測試", "對抗式預審機制", "AI 系統工程師", "MLOps", "AI 工程師"]

@@ -1,7 +1,7 @@
 ---
 title: "Multi-Agent Sandboxing in a Single 512 MB Linux Container: Landlock, Multi-UID, and the No-New-Privileges Trap"
 description: "How to isolate multiple users' AI Agents inside a single low-RAM Linux container without nested VMs—comparing Landlock LSM, in-process UID drops, bubblewrap/nsjail, chroot, and MicroVMs, plus a practical 512 MB blueprint."
-pubDate: 2026-12-07
+pubDate: 2026-12-07T17:27:08+01:00
 category: "Systems"
 tags: ["AI Agents", "Linux", "Sandboxing", "Landlock", "Containers", "Security"]
 keywords: ["Container Sandbox", "Linux Security", "Landlock LSM", "Multi-Agent Isolation", "cgroups v2", "seccomp-BPF", "PR_SET_NO_NEW_PRIVS", "Agentic AI", "Platform Engineer", "AI Infrastructure"]

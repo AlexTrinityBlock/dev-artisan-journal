@@ -1,7 +1,7 @@
 ---
 title: "Low-Resource Embeddings Benchmark: 521 Real Queries Across Hashing, LSA, Bekko Static, Blink-64M, and a8m"
 description: "Following up on the 2026 Low-Resource Embeddings Field Guide, this benchmark evaluates 521 real retrieval queries and 300 single-threaded latency runs locally across BM25, feature hashing, TF-IDF/BM25-weighted hashing, LSA (128/256d), bekko-static, blink-multilingual-64M, bekko-a8m, multilingual-e5-small, and potion-multilingual-128M—revealing why hashing fails, why per-account LSA breaks down, and how tuning RRF to w=0.3 unlocks pre-trained compact encoders."
-pubDate: 2026-12-06
+pubDate: 2026-12-06T06:48:08+01:00
 category: "AI"
 tags: ["Embeddings", "Benchmark", "Low-Resource AI", "Information Retrieval", "Model2Vec", "Static Embeddings"]
 keywords: ["Embedding Benchmark", "Vector Search", "BM25", "RRF Hybrid Search", "Model2Vec", "Blink-64M", "Bekko-a8m", "Information Retrieval", "Low-Resource AI", "AI Engineer"]

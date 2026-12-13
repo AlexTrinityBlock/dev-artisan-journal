@@ -1,7 +1,7 @@
 ---
 title: "循环 Transformer：用同一组权重“三思而后行”"
 description: "深度解析 David Louapre 的 Looped Transformers 实证研究：从 Inkling 2 Mini 与 GLM-5.4 切入，结合仅百万参数的可复现对照实验，揭示权重共享如何解耦参数量与推理深度、指针跳跃如何将推理能力翻倍、以及知识容量为何仍受限于 2 bits/param 上限。"
-pubDate: 2026-12-03
+pubDate: 2026-12-03T22:12:15+01:00
 category: "AI Research"
 tags: ["Looped Transformers", "Test-Time Compute", "Weight Sharing", "Reasoning", "Scaling Laws"]
 keywords: ["Looped Transformers", "循环 Transformer", "Test-Time Compute", "权重共享", "Inkling 2 Mini", "GLM-5.4", "LLM 推理架构", "AI 研究", "机器学习工程师", "AI 工程师"]

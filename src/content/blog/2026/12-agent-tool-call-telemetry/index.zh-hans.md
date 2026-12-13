@@ -1,7 +1,7 @@
 ---
 title: "为什么 AI Agent 的工具调用失败率如此关键：以工具遥测统计驱动工具面裁剪"
 description: "AI Agent 工具调用失败率偏高从来不是随机噪声，而是明确指向五大根因：模型性能不足、上下文太长、工具太多、工具太复杂、工具不直观。本文拆解如何通过工具调用统计，裁剪非必要工具并打磨真正实用的核心工具。"
-pubDate: 2026-12-05
+pubDate: 2026-12-05T17:13:14+01:00
 category: "AI"
 tags: ["AI Agents", "工具调用", "可观测性", "遥测统计", "Agent Harness", "上下文工程"]
 keywords: ["工具调用遥测", "LLM 可观测性", "Agent Harness", "工具面裁剪", "工具调用失败率", "Context Engineering", "Agent 系统架构", "LLMOps", "AI 工程师", "Production AI"]

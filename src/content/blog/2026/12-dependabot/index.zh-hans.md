@@ -1,7 +1,7 @@
 ---
 title: "GitHub Dependabot 深度解析：架构原理、dependabot.yml v2、冷却期与自动化供应链防御"
 description: "深入解析 GitHub Dependabot 的三大核心支柱、dependabot-core 四阶段沙盒管线与 Credentials Proxy 安全隔离、EPSS 自动分流规则、默认 3 天冷却期（Cooldown）、分组与跨生态系更新，以及 GitHub Actions Runner 执行架构。"
-pubDate: 2026-12-06
+pubDate: 2026-12-06T17:38:27+01:00
 category: "Security"
 tags: ["Dependabot", "GitHub", "Supply Chain Security", "Dependency Management", "DevSecOps", "GitHub Actions", "EPSS"]
 keywords: ["GitHub Dependabot", "dependabot-core", "dependabot.yml v2", "EPSS 自动分诊", "依赖冷却期", "软件供应链安全", "DevSecOps", "GitHub Actions", "应用安全", "安全架构师"]

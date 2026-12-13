@@ -1,7 +1,7 @@
 ---
 title: "2026 低资源主机嵌入模型实战指南：从 HashingVectorizer、LSA 到 Blink-64M、Bekko、LEAF 与 SQLite 混合检索"
 description: "针对 256 MB–2 GB 内存、无 GPU 主机的 2026 文本嵌入全攻略：实测对比无状态 HashingVectorizer 与 LSA（TF-IDF + SVD）、零主动参数静态模型（blink-multilingual-64M、bekko-static-embedding-v1）、剪枝编码器（bekko-a8m / a25m、mdbr-leaf-ir）、Matryoshka 量化与 SQLite FTS5 + sqlite-vec RRF 混合架构。"
-pubDate: 2026-12-06
+pubDate: 2026-12-06T05:08:48+01:00
 category: "AI"
 tags: ["Embeddings", "Low-Resource AI", "Model2Vec", "Static Embeddings", "Information Retrieval", "SQLite", "Quantization"]
 keywords: ["嵌入模型", "Embedding Models", "低资源 AI", "Model2Vec", "Blink-64M", "Bekko", "SQLite FTS5", "向量检索", "混合检索 RRF", "AI 工程师"]

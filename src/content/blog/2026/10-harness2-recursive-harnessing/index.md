@@ -1,7 +1,7 @@
 ---
 title: "Harness²: When the Harness Learns How to Rewrite Harnesses"
 description: "A close reading of Harness2 (arXiv:2610.14224): eight editable harness components, a contrastive Propose–Probe–Compose loop that works without ground-truth verifiers, and a second recursion that teaches the improver itself."
-pubDate: 2026-10-24
+pubDate: 2026-10-24T20:54:53+08:00
 category: "AI"
 tags: ["Agent", "Harness", "RSI", "LLM", "PaperNotes"]
 keywords: ["Harness2", "Recursive Self-Improvement", "Agentic AI", "Agent Harness", "Context Engineering", "AI Engineer", "Propose-Probe-Compose", "LLM Evaluation", "Production AI", "Staff AI Engineer"]

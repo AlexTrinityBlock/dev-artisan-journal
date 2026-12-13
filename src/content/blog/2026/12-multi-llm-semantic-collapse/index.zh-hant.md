@@ -1,7 +1,7 @@
 ---
 title: "《Multi-LLM Systems Exhibit Robust Semantic Collapse》研讀：為何多 Agent 對話詞彙暴增 36 倍，語意卻急速坍縮？"
 description: "深入解析 arXiv:2605.17193：無需微調或更新權重，純推論階段的多 LLM 閉環系統就會出現「詞彙—語意解離」——累積詞彙量不斷上升，語意距離卻鎖死在 0.192，13 種干預手段全數失效。"
-pubDate: 2026-12-03
+pubDate: 2026-12-03T15:53:50+01:00
 category: "AI"
 author: "Alex Trinity"
 readTime: "11 分鐘閱讀"

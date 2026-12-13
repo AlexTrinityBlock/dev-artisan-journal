@@ -1,7 +1,7 @@
 ---
 title: "为何「向量召回 + RAM BM25 RRF 重排」能取代持久化 FTS 表？200 题 nDCG@10 与置信区间实证"
 description: "以 200 题真实查询的 nDCG@10 与 95% 置信区间实测，解析两阶段「第一阶段向量召回 Top-128 → 内存内即时 BM25 重排 / RRF」如何为静态与神经嵌入带来 +5.7 至 +10.6 增益、在 1/3 向量维度下守住排序质量，并在统计上打平持久化 BM25 大表与正式环境。"
-pubDate: 2026-12-06
+pubDate: 2026-12-06T14:04:38+01:00
 category: "AI"
 tags: ["BM25", "RRF", "Reranking", "Hybrid Search", "Information Retrieval", "Embeddings", "RAG"]
 keywords: ["混合检索架构", "BM25 重排", "RRF 倒数排名融合", "两阶段向量召回", "nDCG@10 基准测试", "内存内 BM25", "RAG 检索流水线", "信息检索系统", "AI 工程师", "搜索排序算法"]

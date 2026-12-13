@@ -1,7 +1,7 @@
 ---
 title: "Inside Hugging Face's Fall 2026 State of Open Source Report: Frontier Parity, Agents, Sovereign AI, and the Robotics Surge"
 description: "A comprehensive breakdown of Hugging Face's Fall 2026 ecosystem report—covering 3M+ models, 1M+ datasets, 1.5M+ Spaces, open models trailing proprietary systems by 2–5 months at ~1/10th the cost, coding agents, sovereign AI, a 15x robotics surge, and all 34 official AVIF figures."
-pubDate: 2026-12-02
+pubDate: 2026-12-02T16:24:41+01:00
 category: "AI"
 tags: ["Hugging Face", "Open Source AI", "Ecosystem Report", "Robotics", "AI Evaluations", "Sovereign AI"]
 keywords: ["Hugging Face", "State of Open Source 2026", "Open Source AI", "Sovereign AI", "Coding Agents", "Robotics Datasets", "AI Evaluations", "LLMOps", "AI Engineer", "Machine Learning Engineer"]

@@ -1,7 +1,7 @@
 ---
 title: "The Bitter Lesson of Agent Compaction: How 'Complete Data Inventory' Triggers a Token-Burning Death Spiral"
 description: "During AI Agent red-teaming, a single prompt — 'Please do a complete data inventory.' — trapped the agent in an endless filesystem loop: context fills up, lossy compaction runs, context fills up again, burning massive tokens with zero forward progress. Here is why compaction must preserve dense, actionable state."
-pubDate: 2026-12-01
+pubDate: 2026-12-01T11:04:45+01:00
 category: "AI"
 tags: ["AI Agents", "Context Engineering", "Compaction", "Red Teaming", "Architecture"]
 keywords: ["Agent Compaction", "Dense State Ledger", "Context Engineering", "Agent Red Teaming", "Token Optimization", "Infinite Loop Prevention", "Agentic AI", "LLMOps", "AI Engineer", "AI Systems Architect"]

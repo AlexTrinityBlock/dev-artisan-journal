@@ -1,7 +1,7 @@
 ---
 title: "Antigravity CLI（agy）完全教程：从斜线命令、SubAgent 协作到自定义技能与规则"
 description: "一篇从零上手到进阶实战的 Antigravity CLI（agy）完整图文教程：内置交互式斜线命令模拟终端与自定义优先级检视器，深入拆解安装、执行模式、SubAgent 响应式唤醒、AGENTS.md、Skills、Hooks 与 MCP。"
-pubDate: 2026-11-29
+pubDate: 2026-11-29T11:34:56+01:00
 category: "AI"
 tags: ["Antigravity", "CLI", "AI Agent", "SubAgent", "开发工具", "自动化"]
 keywords: ["Antigravity CLI", "agy CLI", "Agentic AI", "SubAgent 架构", "Model Context Protocol", "AGENTS.md", "Context Engineering", "Agent 系统架构", "AI 工程师", "AI 编程智能体"]

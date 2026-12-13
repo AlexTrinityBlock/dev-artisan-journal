@@ -1,7 +1,7 @@
 ---
 title: "Muse AI（Meta）深度介紹：個人與小型企業 AI 代理架構、工作流與官方／實測截圖解析"
 description: "完整解析 Meta 推出的 Muse AI（muse.ai/business）：小型企業串接工作流、Spaces、商品圖生成與虛擬試穿、Muse Secure VM 與 Sentinel 安全架構，搭配官方介面與第三方實測截圖。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T01:13:12+01:00
 category: "AI Agents"
 tags: ["muse-ai", "meta-ai", "ai-agents", "small-business", "secure-vm", "whatsapp"]
 keywords: ["Muse AI", "Meta AI", "Agentic AI", "Muse Secure VM", "Sentinel 安全架構", "小型企業 AI 代理", "WhatsApp AI", "多模態 AI", "AI 工程師", "AI 產品工程"]

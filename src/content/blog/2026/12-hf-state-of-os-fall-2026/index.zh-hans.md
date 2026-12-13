@@ -1,7 +1,7 @@
 ---
 title: "2026 秋季开源 AI 生态全景解析：Hugging Face《State of Open Source: Fall 2026》深度导读"
 description: "深度解析 Hugging Face 2026 年秋季开源生态报告（附全部 34 张官方图表）：Hub 已汇聚超 300 万模型、100 万数据集与 150 万 Spaces；开源模型以约十分之一成本紧追闭源前沿仅 2–5 个月；编码 Agent 贡献七分之一新建仓库，主权 AI 与科研、机器人数据集呈 15 倍爆发式增长。"
-pubDate: 2026-12-02
+pubDate: 2026-12-02T16:24:41+01:00
 category: "AI"
 tags: ["Hugging Face", "开源 AI", "生态报告", "机器人", "AI 评测", "主权 AI"]
 keywords: ["Hugging Face", "State of Open Source 2026", "开源 AI 生态", "主权 AI", "Coding Agents", "机器人数据集", "AI 评测", "LLMOps", "AI 工程师", "机器学习工程师"]

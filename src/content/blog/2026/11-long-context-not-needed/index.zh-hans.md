@@ -1,7 +1,7 @@
 ---
 title: "你不需要长上下文：一个习惯的七倍代价"
 description: "细读 arXiv:2611.05306：压缩（compaction）与选择性阅读，让前沿模型追上长上下文基线，同时把估计服务成本压低最多 233×。代价不在准确率，而在于你得知道该留下什么。"
-pubDate: 2026-11-14
+pubDate: 2026-11-14T20:18:14+01:00
 category: "AI"
 tags: ["长上下文", "代理", "压缩", "LLM", "论文笔记"]
 keywords: ["arXiv:2611.05306", "长上下文 LLM", "上下文压缩", "选择性阅读", "LLM 推理成本", "Context Engineering", "Agent 系统架构", "AI 工程师", "LLMOps", "生产环境 AI"]

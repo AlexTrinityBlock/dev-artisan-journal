@@ -1,7 +1,7 @@
 ---
 title: "Apsor Archive: A Self-Hosted Family Memory House Kept by Six AI Librarians"
 description: "Inside Apsor Archive (AlexTrinityBlock/apsor-archive), a self-hosted Docker Compose memory library built on FastAPI, React, PostgreSQL Row-Level Security, pgvector, RustFS, and local-first embeddings—with six porcelain librarians who cite every passage."
-pubDate: 2026-12-06
+pubDate: 2026-12-06T23:24:03+01:00
 category: "Projects"
 tags: ["Apsor Archive", "Portfolio", "Self-Hosted", "Docker Compose", "PostgreSQL", "pgvector", "RAG", "AI Agents"]
 keywords: ["Apsor Archive", "FastAPI", "PostgreSQL Row-Level Security", "pgvector", "RustFS", "Local-First RAG", "Docker Compose", "Multi-Agent Systems", "AI Engineer", "Full Stack AI Engineer"]

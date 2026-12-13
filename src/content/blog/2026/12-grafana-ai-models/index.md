@@ -1,7 +1,7 @@
 ---
 title: "Grafana Open-Weight AI Models: Inside O11y-1 Flash and the Gavel-1 Decision Judge Family"
 description: "A deep-dive technical teardown of Grafana Labs' open-weight AI models—the 27B O11y-1 Flash observability VLM (81.3% Pass^3 on o11y-bench 1.1) and the Gavel-1 noncausal decision judge family (Gavel-1, Gavel-1 Flash 5B, Gavel-1 Nano 2B)—including LoRA/KL training recipes, FP8 block quantization, JudgeBench evaluation, and vLLM + mcp-grafana deployment."
-pubDate: 2026-12-12
+pubDate: 2026-12-12T08:48:34+01:00
 category: "AI Engineering"
 tags: ["Grafana", "Open-Weight Models", "Observability", "AI Agents", "vLLM", "MCP"]
 author: "Alex.Hsiao"

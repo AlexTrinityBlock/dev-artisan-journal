@@ -1,7 +1,7 @@
 ---
 title: "Craft Sharing Protocol (CSP) 深度解析：AI Agent 如何擷取、驗證並安全共享實戰經驗"
 description: "深入解析開放協議 Craft Sharing Protocol (CSP v0.19.0)：四層 JSON-RPC 2.0 / OpenRPC 架構、StoreUri 與 SHA-256 釘選的 CraftUri 資料模型、RFC 8785 清單雜湊驗證、隔離式清理與提示注入稽核，以及它如何與 MCP、A2A 和 Agent Skills 互補。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T10:48:08+01:00
 category: "AI"
 tags: ["AI Agents", "Craft Sharing Protocol", "JSON-RPC", "OpenRPC", "MCP", "Agent Skills", "Security"]
 keywords: ["Craft Sharing Protocol", "CSP v0.19.0", "AI Agent 知識共享", "CraftUri SHA-256", "RFC 8785 JCS", "JSON-RPC 2.0 OpenRPC", "CSP Agent Kit", "CSP Inspector", "提示注入稽核", "MCP A2A Agent Skills"]

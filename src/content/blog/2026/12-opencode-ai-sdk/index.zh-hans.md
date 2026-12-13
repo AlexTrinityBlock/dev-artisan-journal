@@ -1,7 +1,7 @@
 ---
 title: "用代码遥控 OpenCode：深入 @opencode-ai/sdk 与 V2 内存内架构演进"
 description: "用通俗语言与架构图拆解 @opencode-ai/sdk（v1.19.6）与 V2 演进版本 @opencode/sdk（v2.5.1）：OpenCode 如何从终端工具化身为可编程的 TypeScript 引擎，从子进程 HTTP 服务器演进到零网络跳转的内存内路由、Session、SSE 事件流、Worktree 隔离与 Cloudflare Durable Objects。"
-pubDate: 2026-12-10
+pubDate: 2026-12-10T16:14:00+01:00
 category: "AI Engineering"
 tags: ["opencode", "typescript", "ai-agents", "sdk", "sse", "cloudflare-workers"]
 keywords: ["OpenCode SDK", "@opencode-ai/sdk", "@opencode/sdk V2", "TypeScript AI 引擎", "SSE 事件流", "Cloudflare Durable Objects", "Git Worktree 隔离", "AI 工程师", "AI Coding Agent", "Agentic AI 架构"]

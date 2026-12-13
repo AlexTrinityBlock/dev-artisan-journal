@@ -1,7 +1,7 @@
 ---
 title: "憑證檔案全解析：PEM、DER、PFX 與 P7B"
 description: "TLS 憑證檔案裡到底裝了什麼、可篩選的格式矩陣，以及從檢查到在 Linux 自簽鏈的 OpenSSL 實戰教學。"
-pubDate: 2026-11-22
+pubDate: 2026-11-22T06:44:49+01:00
 category: "Web"
 tags: ["TLS", "OpenSSL", "憑證", "Linux", "資訊安全"]
 keywords: ["TLS 憑證", "PEM DER PFX P7B", "OpenSSL", "PKI 公鑰基礎設施", "X.509 憑證鏈", "雲端資安", "Linux 網路", "密碼學", "資深後端架構", "資安工程師"]

@@ -1,7 +1,7 @@
 ---
 title: "SeaweedFS（Apache-2.0）深度解析：Haystack O(1) 海量小文件极速读取与多组件运维代价"
 description: "深入剖析 SeaweedFS 4.56（Apache-2.0）：师法 Facebook Haystack 的 O(1) 磁盘寻道与每对象 16 字节内存索引、weed mini 与多 Daemon（Master/Volume/Filer/S3）拓扑、20+ 种 Filer 元数据后端、warp S3 基准与开源／企业版功能边界。"
-pubDate: 2026-12-03
+pubDate: 2026-12-03T00:53:00+01:00
 category: "Engineering"
 tags: ["SeaweedFS", "S3", "Object Storage", "Apache-2.0", "Haystack", "Go", "Distributed Systems"]
 keywords: ["SeaweedFS", "Apache-2.0 对象存储", "Haystack O(1) 架构", "S3 兼容存储", "海量小文件存储", "分布式文件系统", "2026 MinIO 替代方案", "分布式存储架构", "基础设施工程师", "高并发系统设计"]

@@ -1,7 +1,7 @@
 ---
 title: "OAuth 2.0 與 OAuth 2.1 每一小步徹底圖解：從 HTTP 302、SHA-256 一路精通 PKCE、DPoP 與 Refresh Token 輪換"
 description: "專為「懂基本 HTTP 與雜湊／數位簽章的新人」打造的低負擔、零跳步實戰手冊：不藏在 Tab 裡，每一個微步都附專屬 A → B 單色編輯流程圖，從基礎觀念一路平緩讀通 OAuth 2.1（draft-ietf-oauth-v2-1-17）、所有授權模式、六大攻防與 Web Crypto PKCE 互動演練場。"
-pubDate: 2026-11-30
+pubDate: 2026-11-30T04:07:11+01:00
 category: "Security"
 tags: ["OAuth 2.0", "OAuth 2.1", "PKCE", "Security", "HTTP", "Cryptography"]
 keywords: ["OAuth 2.0", "OAuth 2.1", "PKCE", "DPoP", "Refresh Token 輪換", "Web Crypto API", "API 安全", "身分驗證架構", "資安工程師", "資深後端架構"]

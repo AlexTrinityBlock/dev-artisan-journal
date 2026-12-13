@@ -1,7 +1,7 @@
 ---
 title: "ok-use：專為 Coding Agent 打造的 Windows 電腦操作 MCP，不燒截圖 Token 也不搶滑鼠焦點"
 description: "深入解析 ok-use（v1.1.0，Apache-2.0）如何以 Windows UI Automation、背景 Win32/MSAA 控制、一次性 UAC 提權伺服器、Playwright CDP 持久連線與 Python 腳本 Skill，取代高耗能的截圖式 Computer Use——在 Codex 與 Claude Code 基準測試中平均降本 3.9 倍、提速 1.7 倍。"
-pubDate: 2026-12-13
+pubDate: 2026-12-13T05:54:53+01:00
 category: "AI Engineering"
 tags: ["AI Agents", "Windows", "Computer Use", "MCP", "UI Automation", "Playwright", "Codex", "Claude Code"]
 keywords: ["ok-use", "Windows 電腦操作", "Windows computer use", "Coding Agent", "MCP 伺服器", "Windows UI Automation", "UIA", "MSAA", "無障礙樹", "UIPI 權限隔離", "UAC 提權伺服器", "背景視窗控制", "Playwright CDP 持久連線", "ok_use.client", "Agent Skill", "Codex CLI", "Claude Code", "Antigravity"]

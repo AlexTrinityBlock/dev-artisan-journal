@@ -1,7 +1,7 @@
 ---
 title: "When Clean Data Activates the Backdoor: Reviewing Anthropic's 'Homeopathic Learning'"
 description: "A critical review of Anthropic Alignment Science's 'Diluting Poisoned Fine-Tuning Data Can Strengthen Its Effect': how adding benign contrastive data turns dormant poison into a 72% persona shift or 60% MNIST backdoor, and why isolated data auditing fails."
-pubDate: 2026-12-10
+pubDate: 2026-12-10T14:34:59+01:00
 category: "AI Safety"
 tags: ["ai-safety", "alignment", "data-poisoning", "fine-tuning"]
 keywords: ["Anthropic Alignment Science", "Homeopathic Learning", "Data Poisoning", "Backdoor Triggers", "AI Safety", "LLM Fine-Tuning", "Contrastive Data", "Model Alignment", "AI Security", "ML Engineer"]

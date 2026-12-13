@@ -1,7 +1,7 @@
 ---
 title: "Landlock 与轻量沙箱工具选型对比：landrun、PyPI landlock、sandboxer、Rust crate 与 minijail／nsjail"
 description: "独立实战选型指南：横向对比 landrun（Go CLI）、PyPI landlock、内核示例 sandboxer.c、Rust landlock crate 与 minijail/nsjail 的 ABI 支持度、容器镜像体积、AppArmor userns 限制及 Python 团队落地决策。"
-pubDate: 2026-12-07
+pubDate: 2026-12-07T17:45:04+01:00
 category: "Systems"
 tags: ["Landlock", "Linux", "Sandboxing", "Python", "Rust", "Containers"]
 keywords: ["Landlock LSM", "Linux 安全", "Container Sandbox", "landrun", "nsjail", "minijail", "Python 沙箱", "AppArmor", "安全工程师", "平台工程师"]

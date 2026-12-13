@@ -1,7 +1,7 @@
 ---
 title: "Hierarchical Navigable Small World (HNSW) 一看就懂：为什么 AI 能在上亿条数据里毫秒找到最像的那一个？"
 description: "用高铁换乘与六度分隔的直觉，一次搞懂向量搜索之王 HNSW 的分层跳表结构、启发式选边（Heuristic）、M / efConstruction / ef 三大参数，以及 arXiv:1603.09320 实测数据。"
-pubDate: 2026-12-07
+pubDate: 2026-12-07T14:46:19+01:00
 category: "AI Research"
 tags: ["HNSW", "Vector Search", "ANN", "hnswlib", "RAG", "Algorithms"]
 keywords: ["HNSW", "向量检索", "Vector Search", "近似最近邻搜索", "hnswlib", "向量数据库", "RAG 架构", "嵌入检索", "AI 工程师", "搜索基础设施"]

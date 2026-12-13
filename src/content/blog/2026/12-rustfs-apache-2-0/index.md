@@ -1,7 +1,7 @@
 ---
 title: "RustFS (Apache-2.0) Deep Dive: Zero-GC Rust Object Storage, Erasure Coding, and Lessons from Its 2026 CVE Wave"
 description: "An engineering deep dive into RustFS 1.0.7 (Apache-2.0): zero-GC Rust storage pipeline (ecfs/ecstore/rio), Reed-Solomon erasure coding with HighwayHash256S, MinIO xl.meta interop, Kubernetes Operator architecture, and mandatory hardening for its 2026 CVEs."
-pubDate: 2026-12-03
+pubDate: 2026-12-03T00:52:59+01:00
 category: "Engineering"
 tags: ["RustFS", "S3", "Object Storage", "Apache-2.0", "Rust", "Security", "Erasure Coding"]
 keywords: ["RustFS", "Apache-2.0 Object Storage", "Zero-GC Rust Storage", "Reed-Solomon Erasure Coding", "S3 Compatible Storage", "MinIO Alternative 2026", "RustFS CVE Hardening", "Distributed Storage", "Systems Engineer", "Cloud Infrastructure"]

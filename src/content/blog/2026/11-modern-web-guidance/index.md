@@ -1,7 +1,7 @@
 ---
 title: "Modern Web Guidance: Giving Coding Agents the Web Platform They Skip"
 description: "Live demos of the native dialog, popover, auto-growing field, and exclusive accordion patterns coding agents skip — plus the open-source Modern Web Guidance skill that teaches agents to use them."
-pubDate: 2026-11-22
+pubDate: 2026-11-22T03:18:47+01:00
 category: "Web"
 tags: ["Web Platform", "Baseline", "Coding Agents", "Tooling", "Chrome"]
 keywords: ["Modern Web Guidance", "Web Platform Baseline", "Native Dialog", "Popover API", "Coding Agents", "Agent Skills", "HTML CSS", "Frontend Engineering", "AI Engineer", "Senior Frontend Engineer"]

@@ -1,7 +1,7 @@
 ---
 title: "Why Two-Stage Vector Recall + In-Memory BM25 RRF Replaces Persistent FTS Tables"
 description: "A 200-query nDCG@10 benchmark with 95% confidence intervals showing how top-128 vector recall paired with ephemeral RAM BM25 reranking and RRF lifts static and neural embeddings by +5.7 to +10.6 points, preserves 3x dimension reduction, and achieves statistical parity with persistent BM25 and production hybrid tables."
-pubDate: 2026-12-06
+pubDate: 2026-12-06T14:04:38+01:00
 category: "AI"
 tags: ["BM25", "RRF", "Reranking", "Hybrid Search", "Information Retrieval", "Embeddings", "RAG"]
 keywords: ["Hybrid Search", "BM25 Reranking", "Reciprocal Rank Fusion (RRF)", "Two-Stage Vector Recall", "nDCG@10 Benchmark", "In-Memory BM25", "RAG Retrieval Pipeline", "Information Retrieval", "AI Engineer", "Search & Relevance"]

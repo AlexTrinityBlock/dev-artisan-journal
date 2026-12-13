@@ -1,7 +1,7 @@
 ---
 title: "深入解析 Artificial Analysis：首頁每一項評測指標與排行榜完整導覽"
 description: "逐一拆解 artificialanalysis.ai 首頁的所有評測模組——從 Intelligence v5.0.2、性價比柏拉圖前緣、Coding Agents、全新 Safety Index、Cyber 與 Decision 指數，到六大領域能力榜與 47 項獨立基準測試。"
-pubDate: 2026-12-05
+pubDate: 2026-12-05T03:33:32+01:00
 category: "AI Evaluation"
 tags: ["Artificial Analysis", "LLM Evaluation", "Benchmarks", "Coding Agents", "Safety Index"]
 keywords: ["Artificial Analysis", "LLM 基準測試", "Intelligence Index v5.0.2", "Coding Agents 評測", "AI 安全指數", "模型成本前沿", "LLMOps", "LLM 評測", "AI 工程師", "AI 研究工程師"]

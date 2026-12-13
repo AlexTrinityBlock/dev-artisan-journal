@@ -1,7 +1,7 @@
 ---
 title: "Giving AI Agents Transparent Environment Feedback: Breaking Context & Thinking Token Limit Loops"
 description: "Why an agent asked to draw an SVG room crashed into a 384k token ceiling in an endless blind retry loop—and how translating opaque vendor API errors into tool-message feedback with an incremental multi-edit strategy lets agents self-correct automatically."
-pubDate: 2026-12-05
+pubDate: 2026-12-05T16:46:36+01:00
 category: "AI"
 tags: ["AI Agents", "Agent Harness", "Error Handling", "Context Window", "Tool Calling", "Developer Experience"]
 keywords: ["AI Agent Error Handling", "Transparent Tool Feedback", "384k Token Context Limit", "Agent Harness Engineering", "Self-Correcting AI Agents", "Incremental Multi-Edit Strategy", "Tool Calling Reliability", "AI Engineer", "Agentic AI", "LLM Developer Experience"]

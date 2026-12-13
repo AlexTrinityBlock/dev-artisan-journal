@@ -1,7 +1,7 @@
 ---
 title: "MCP Skills Extension (SEP-2640) Deep Dive: Serving Agent Skills via Resources, SHA-256 Manifests, and Progressive Disclosure"
 description: "An engineering deep dive into the official MCP Skills Extension (io.modelcontextprotocol/skills, SEP-2640): capability negotiation, skill:// URIs, skills/list and skills/get manifests, resources/directory/read, progressive disclosure, SHA-256 verification, and prompt-injection defenses."
-pubDate: 2026-12-12
+pubDate: 2026-12-12T00:45:00+01:00
 category: "AI"
 tags: ["MCP", "Model Context Protocol", "SEP-2640", "Agent Skills", "AI Agents", "JSON-RPC", "Security"]
 keywords: ["MCP Skills Extension", "SEP-2640", "io.modelcontextprotocol/skills", "Model Context Protocol", "Agent Skills SKILL.md", "skills/list skills/get", "resources/directory/read", "skill:// URI scheme", "MCP Progressive Disclosure", "MCP Skill SHA-256 Verification"]

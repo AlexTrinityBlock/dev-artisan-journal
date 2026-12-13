@@ -1,7 +1,7 @@
 ---
 title: "Less Scaffolding, More Signal: How Context Engineering Changes for Gemini 4 Neon"
 description: "A deep dive into Philipp Schmid's five context-engineering shifts for Gemini 4 Neon: removing rigid bans, replacing few-shot tool prompts with strict schemas, lazy-loading skills, visual verification, and phase handoffs over mid-task compaction."
-pubDate: 2026-12-12
+pubDate: 2026-12-12T02:02:20+01:00
 category: "AI Engineering"
 tags: ["gemini-4-neon", "context-engineering", "ai-agents", "skills", "prompt-cache", "tooling"]
 keywords: ["Gemini 4 Neon", "Context Engineering", "Agentic AI", "Agent Skills", "Prompt Caching", "Tool Calling Schema", "Phase Handoff", "AI Engineer", "LLMOps", "LLM Harness"]

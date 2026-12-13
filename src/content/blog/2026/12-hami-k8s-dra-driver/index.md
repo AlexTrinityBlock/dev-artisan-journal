@@ -1,7 +1,7 @@
 ---
 title: "HAMi-DRA (Project-HAMi/k8s-dra-driver) Deep Dive: Fractional GPU Sharing on Kubernetes Native DRA"
 description: "A plain-language and engineering deep dive into HAMi-DRA (Project-HAMi/k8s-dra-driver): how Kubernetes Dynamic Resource Allocation (DRA) with Consumable Capacity pairs with HAMi-core (libvgpu.so), CDI hooks, and the HAMi DRA mutating webhook to deliver fractional VRAM and SM compute isolation."
-pubDate: 2026-12-13
+pubDate: 2026-12-13T03:40:35+01:00
 category: "Kubernetes"
 tags: ["Kubernetes", "HAMi", "DRA", "GPU", "vGPU", "CUDA", "CDI", "Cloud Native"]
 keywords: ["HAMi-DRA", "Project-HAMi k8s-dra-driver", "Kubernetes Dynamic Resource Allocation", "DRA Consumable Capacity KEP-5075", "HAMi-core libvgpu.so", "hami-core-gpu.project-hami.io", "ResourceSlice", "ResourceClaim", "DeviceClass", "ResourceClaimTemplate", "Container Device Interface CDI", "HAMi DRA webhook", "fractional GPU sharing Kubernetes", "vGPU memory SM isolation", "NVIDIA MIG vs vGPU", "Kubernetes 1.34 DRA GPU", "vGPUMonitor Prometheus"]

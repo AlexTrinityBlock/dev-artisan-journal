@@ -1,7 +1,7 @@
 ---
 title: "深入解析 Protocol Buffers（Protobuf）：二進位 Wire Format、Varint、ZigZag 與 Editions 完整指南"
 description: "從位元組層級拆解 Google Protocol Buffers 的二進位序列化格式：Tag-Length-Value 結構、六種 Wire Type、Base-128 Varint、ZigZag 有號整數編碼、Packed Repeated 欄位、Proto2/Proto3/Editions 2024 演進與 Schema 相容性守則。"
-pubDate: 2026-12-05
+pubDate: 2026-12-05T05:23:48+01:00
 category: "Serialization & Protocols"
 tags: ["Protobuf", "Protocol Buffers", "Wire Format", "序列化", "gRPC"]
 keywords: ["Protocol Buffers", "Protobuf Wire Format", "Base-128 Varint", "ZigZag 編碼", "Protobuf Editions 2024", "二進位序列化", "gRPC 通訊協定", "Schema 相容性演進", "後端系統工程師", "分散式系統架構"]

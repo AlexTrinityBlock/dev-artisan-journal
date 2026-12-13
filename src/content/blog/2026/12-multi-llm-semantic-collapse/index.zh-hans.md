@@ -1,7 +1,7 @@
 ---
 title: "《Multi-LLM Systems Exhibit Robust Semantic Collapse》研读：为何多 Agent 对话词汇暴增 36 倍，语义却急速坍缩？"
 description: "深入解析 arXiv:2605.17193：无需微调或更新权重，纯推理阶段的多 LLM 闭环系统就会出现「词汇—语义解离」——累积词汇量不断上升，语义距离却锁死在 0.192，13 种干预手段全数失效。"
-pubDate: 2026-12-03
+pubDate: 2026-12-03T15:53:50+01:00
 category: "AI"
 tags: ["Multi-Agent", "LLM", "Semantic Collapse", "Paper Review", "AI Systems"]
 keywords: ["Multi-LLM Systems", "语义坍缩", "多 Agent 系统", "词汇语义解离", "AI 研究", "Agentic AI", "LLM 评测", "AI 工程师", "AI 安全", "多智能体系统"]

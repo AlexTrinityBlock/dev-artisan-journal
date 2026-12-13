@@ -1,7 +1,7 @@
 ---
 title: "續證 Google Cloud Professional Cloud Architect 認證"
 description: "我的 Google Cloud 認證剛過期，於是展開了 PCA 續證課程——結果驚喜地發現，課程中 AI 與 LLM 相關內容的比例高得驚人。"
-pubDate: 2026-08-30
+pubDate: 2026-08-30T09:50:00+08:00
 category: "Certification"
 tags: ["GCP", "Certification", "ProfessionalCloudArchitect", "AI", "Cloud"]
 keywords: ["GCP Professional Cloud Architect", "Google Cloud 認證", "Vertex AI", "雲端架構師", "企業級 AI 基礎設施", "分散式系統", "雲端資安", "MLOps", "資深雲端架構", "Production AI"]

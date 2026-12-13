@@ -1,7 +1,7 @@
 ---
 title: "PGSTY Silo（AGPLv3）深度解析：现有 MinIO 数据目录零迁移接管的延续性方案"
 description: "深入剖析 Pigsty 维护的 MinIO 分支 Silo（RELEASE.2026-11-12T00-00-00Z，AGPLv3）：直接挂载既有 xl.meta 与 .minio.sys 目录启动、完整保留 MINIO_* 运行时与 IAM 兼容性、恢复 silo-console v2.7.2 与 mcli、Pigsty pgBackRest 集成与 AGPLv3 边界。"
-pubDate: 2026-12-03
+pubDate: 2026-12-03T00:53:01+01:00
 category: "Engineering"
 tags: ["Silo", "MinIO Fork", "S3", "Object Storage", "AGPLv3", "Pigsty", "Go"]
 keywords: ["PGSTY Silo", "MinIO 分支 AGPLv3", "S3 兼容对象存储", "xl.meta 零迁移接管", "Pigsty pgBackRest 集成", "2026 自建 S3 方案", "分布式存储架构", "数据库与存储工程师", "运维架构设计", "开源基础设施"]

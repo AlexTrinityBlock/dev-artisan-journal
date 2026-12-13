@@ -1,7 +1,7 @@
 ---
 title: "AWS IAM 为每个 AI Agent 赋予独立身份：SPIFFE 预览版架构深度评论"
 description: "深度评析 AWS IAM Agent and Workload Identity（预览版）：平台验证的 SPIFFE ID、JWT-SVID、X.509-SVID 与 aws:OriginIdentity 如何补齐共享 Role 的审计盲区，以及 Private CA 成本、OBO 边界与预览限制。"
-pubDate: 2026-12-06
+pubDate: 2026-12-06T23:02:18+01:00
 category: "Security"
 tags: ["AWS IAM", "AI Agents", "SPIFFE", "Workload Identity", "CloudTrail", "Zero Trust"]
 keywords: ["AWS IAM 工作负载身份", "SPIFFE", "JWT-SVID", "X.509-SVID", "aws:OriginIdentity", "CloudTrail 审计归因", "零信任架构", "AI 安全", "云安全架构师", "安全架构师"]

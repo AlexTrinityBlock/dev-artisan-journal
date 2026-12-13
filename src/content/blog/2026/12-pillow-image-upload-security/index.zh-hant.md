@@ -1,7 +1,7 @@
 ---
 title: "圖片上傳安全處理秘訣（Pillow 實務筆記）：從解壓縮炸彈、Polyglot 夾帶到 EXIF 轉正與像素重編碼"
 description: "依循四層防線整理圖片上傳的 Pillow 實務安全處理：從接收階段限制檔案大小、點陣圖格式白名單與 MAX_IMAGE_PIXELS 防禦圖片炸彈，到 exif_transpose 轉正與純像素重編碼去 EXIF，最後落實底層套件隔離與 HTTP 標頭防禦。"
-pubDate: 2026-12-07
+pubDate: 2026-12-07T16:49:07+01:00
 category: "Security"
 tags: ["Python", "Pillow", "Security", "File Upload", "Backend", "Web"]
 keywords: ["Pillow 圖片上傳安全", "解壓縮炸彈防禦", "Polyglot 夾帶攻擊", "MAX_IMAGE_PIXELS", "EXIF GPS 去識別化", "像素重編碼", "應用程式安全", "後端工程師", "OWASP 檔案上傳防護", "Web 安全架構"]

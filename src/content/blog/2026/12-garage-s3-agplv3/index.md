@@ -1,7 +1,7 @@
 ---
 title: "Garage (AGPLv3) Deep Dive: CRDT Geo-Distributed S3 in ~7 MiB Idle RAM—And Its Intentional S3 Trade-Offs"
 description: "An engineering deep dive into Deuxfleurs Garage (v2.6.0 / v3.0.0-beta1, AGPLv3): leaderless Dynamo hash ring + CRDT metadata, 1-RTT WAN resilience, ~7 MiB idle footprint, built-in Web Admin UI, official WAN latency benchmarks, and explicit S3 gaps (no Versioning, Object Lock, or JSON Bucket Policies)."
-pubDate: 2026-12-03
+pubDate: 2026-12-03T00:52:58+01:00
 category: "Engineering"
 tags: ["Garage", "S3", "Object Storage", "AGPLv3", "CRDT", "Rust", "Distributed Systems"]
 keywords: ["Garage S3", "Deuxfleurs Garage", "S3 Object Storage", "CRDT", "Dynamo Hash Ring", "Geo-Distributed Storage", "AGPLv3", "Rust Distributed Systems", "Infrastructure Engineer", "Cloud Storage Architecture"]

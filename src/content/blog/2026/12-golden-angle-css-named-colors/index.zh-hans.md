@@ -1,7 +1,7 @@
 ---
 title: "网页 Card 自动选色的秘诀：W3C CSS Color 4 具名颜色与黄金角（137.508°）"
 description: "如何利用 W3C CSS Color Module Level 4 具名颜色（Named Colors）、黄金角（137.508°）色相步进、已用颜色追踪与耗尽重头循环机制，让网页上无论 3 张还是 20 张 Card 都能均匀错开色系并保持可读性，附交互式色相环动画演示。"
-pubDate: 2026-12-09
+pubDate: 2026-12-09T14:52:32+01:00
 updatedDate: 2026-12-09
 category: "Web"
 tags: ["CSS", "Color", "W3C", "Data Visualization", "Algorithms", "Animation", "Web"]

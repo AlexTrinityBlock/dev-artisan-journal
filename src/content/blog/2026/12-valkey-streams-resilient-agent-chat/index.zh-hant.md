@@ -1,7 +1,7 @@
 ---
 title: "Agent 怎麼停了？"
 description: "解析如何結合 Valkey Stream（XADD、XRANGE、XREAD BLOCK、EXPIRE）、完成一個 Round 才寫入資料庫的持久層設計、後端 15 秒心跳、前端 45 秒看門狗重連機制，以及將圖片顯示與檔案載入放到獨立 async 任務的非阻塞設計，打造不中斷、不漏字、不重複的 AI Agent 對話串流。"
-pubDate: 2026-12-09
+pubDate: 2026-12-09T15:04:45+01:00
 category: "Engineering"
 tags: ["AI Agents", "Valkey", "SSE", "Streaming", "System Architecture", "Resilience", "TypeScript", "Distributed Systems"]
 keywords: ["Valkey Streams", "AI Agent 斷線重連", "SSE 串流穩定性", "XADD XRANGE XREAD BLOCK", "心跳與看門狗重連", "Round 完成寫庫設計", "非阻塞非同步載入", "AI 工程師", "分散式系統架構", "即時串流系統"]

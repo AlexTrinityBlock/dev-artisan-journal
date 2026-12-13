@@ -1,7 +1,7 @@
 ---
 title: "Google Antigravity 瀏覽器自動化完整指南：內建瀏覽器 vs. Chrome DevTools MCP（/browser）"
 description: "完整解析 Google Antigravity 在 App、CLI、IDE 與 VS Code 下的 Browser Use 雙引擎架構：比較免設定內建瀏覽器（v2.30.0+）與本機 Chrome v144+ 遠端偵錯（Chrome DevTools MCP），含設定步驟、權限控管與實戰範例。"
-pubDate: 2026-11-30
+pubDate: 2026-11-30T16:33:10+01:00
 category: "AI"
 tags: ["Antigravity", "Browser Use", "Chrome DevTools MCP", "MCP", "AI Agents"]
 keywords: ["Google Antigravity", "Browser Use", "Chrome DevTools MCP", "Model Context Protocol", "AI 瀏覽器自動化", "Agentic AI", "Agent 系統架構", "端到端驗證", "AI 工程師", "開發者工具"]

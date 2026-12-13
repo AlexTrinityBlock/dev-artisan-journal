@@ -1,7 +1,7 @@
 ---
 title: "MCP 2026-07-28 Specification Explained Simply: Stateless Core, MRTR, Header Routing & Complete Changelog"
 description: "A plain-English, technically complete guide to the landmark MCP 2026-07-28 specification release — covering the stateless core (SEP-2567/2575), Multi Round-Trip Requests (SEP-2322), header-based routing (SEP-2243), cacheable list results (SEP-2549), Tasks extension (SEP-2663), OAuth hardening, deprecations, and interactive wire-diff labs."
-pubDate: 2026-11-30
+pubDate: 2026-11-30T04:07:09+01:00
 category: "AI"
 tags: ["MCP", "Model Context Protocol", "AI Agents", "JSON-RPC", "HTTP", "OAuth", "Protocol Design"]
 keywords: ["MCP 2026-07-28", "Model Context Protocol (MCP)", "Stateless MCP", "MRTR", "SEP-2567", "SEP-2322", "JSON-RPC", "OAuth 2.1", "Agentic AI", "AI Engineer"]

@@ -1,7 +1,7 @@
 ---
 title: "不降质量却省下 7% Token 费用：Cursor 如何替长程 AI Agent 瘦身？"
 description: "用通俗语言拆解 Cursor 2026 年 9 月工程博客《Improved token efficiency for longer agent runs》：如何通过精简系统提示词 66%、工具按需加载、GPT-5.6 显式缓存断点、每 10 行标记行号与节制子代理，在不牺牲质量下为用户省下 7% Token 成本。"
-pubDate: 2026-12-10
+pubDate: 2026-12-10T15:58:00+01:00
 category: "AI Engineering"
 tags: ["ai-agents", "cursor", "token-efficiency", "prompt-caching", "llm-harness"]
 keywords: ["Cursor Token 效率优化", "Prompt Caching", "GPT-5.6 缓存断点", "Agent Harness", "Token 优化", "Context Engineering", "KV Cache", "LLMOps", "AI 工程师", "Coding Agents"]

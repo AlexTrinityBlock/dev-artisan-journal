@@ -1,7 +1,7 @@
 ---
 title: "用行而非文件块来让 AI Agent 索引的陷阱：为何固定长度分块、滑动视野与 Replace 更可靠"
 description: "解析为何以行号（start_line / end_line）为基础的读档工具会在单行压缩文件上直接撑爆 AI Agent 上下文窗口，以及如何通过固定长度分块、参数化滑动视野与精确 Replace 彻底解决。"
-pubDate: 2026-12-05
+pubDate: 2026-12-05T16:46:34+01:00
 category: "AI"
 tags: ["AI Agents", "文件索引", "上下文窗口", "工具设计", "LLM 工程"]
 keywords: ["Chunk 分块文件索引", "滑动窗口", "Context Window 优化", "Agent 工具设计", "Context Engineering", "Token 优化", "Coding Agents", "Agentic AI", "AI 工程师", "Agent 系统架构"]

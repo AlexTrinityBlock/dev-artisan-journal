@@ -1,7 +1,7 @@
 ---
 title: "先 Search，再 Get：代理記憶的兩個模組"
 description: "代理記憶不是一個模組，而是兩個。Search 把語料庫縮成排序過的文章編號，Get 把一個文章編號展開成完整、現行的記錄。一篇關於「找到」與「讀到」之間那道接縫的架構文章。"
-pubDate: 2026-11-23
+pubDate: 2026-11-23T17:02:59+01:00
 category: "AI"
 tags: ["代理", "記憶", "RAG", "檢索", "架構"]
 keywords: ["Agent 記憶架構", "Search Then Get", "RAG", "MemGPT", "資訊檢索", "Context Engineering", "Agent 系統架構", "系統設計", "AI 工程師", "Production AI"]

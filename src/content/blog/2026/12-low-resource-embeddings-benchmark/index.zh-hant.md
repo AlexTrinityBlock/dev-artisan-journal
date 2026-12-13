@@ -1,7 +1,7 @@
 ---
 title: "低資源嵌入實測報告：521 題真實查詢下的雜湊、LSA、Bekko Static、Blink 與 a8m 全面對決"
 description: "接續 2026 低資源嵌入模型指南，本文整理 521 題真實對話檢索與 300 題單執行緒延遲實測數據，完整比較 BM25、雜湊向量、TF-IDF/BM25 加權雜湊、LSA（128/256 維）、bekko-static、blink-multilingual-64M、bekko-a8m、multilingual-e5-small 與 potion-multilingual-128M 的 R@10、R@20、MRR、記憶體與 p50/p95 延遲，並揭示 RRF 權重降至 w=0.3 與多帳號免重訓架構的關鍵結論。"
-pubDate: 2026-12-06
+pubDate: 2026-12-06T06:48:08+01:00
 category: "AI"
 tags: ["Embeddings", "Benchmark", "Low-Resource AI", "Information Retrieval", "Model2Vec", "Static Embeddings"]
 keywords: ["嵌入模型評測", "向量檢索", "BM25", "RRF 混合檢索", "Model2Vec", "Blink-64M", "Bekko-a8m", "資訊檢索", "低資源 AI", "AI 工程師"]

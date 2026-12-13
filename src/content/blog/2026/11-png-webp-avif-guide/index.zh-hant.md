@@ -1,7 +1,7 @@
 ---
 title: "PNG、WebP 與 AVIF 怎麼選？用真實小圖實測看懂三大網頁圖片格式"
 description: "不用背複雜的編解碼術語：透過透明角色圖、NASA 真實太空日落照片與銳利 UI 介面卡片三組真實小圖並排實測，用精確的位元組數據看懂 PNG、WebP 與 AVIF 的差異與選型法則。"
-pubDate: 2026-11-29
+pubDate: 2026-11-29T06:37:51+01:00
 category: "Web"
 tags: ["PNG", "WebP", "AVIF", "圖片最佳化", "前端效能", "Web"]
 keywords: ["PNG vs WebP vs AVIF", "AVIF 圖片壓縮", "圖片最佳化", "Core Web Vitals", "前端效能", "前端工程師", "資深前端架構", "網頁效能調校", "Web 標準", "UI 效能"]

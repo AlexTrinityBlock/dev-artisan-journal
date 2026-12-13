@@ -1,7 +1,7 @@
 ---
 title: "Google Gemini 4 — Argon, Carbon, Hydrogen, and Neon"
 description: "An engineering breakdown of Google DeepMind's Gemini 4 model family (Argon, Carbon, Hydrogen, and Neon) plus Genie 4 — comparing architecture, unified 1M long-decode context, four thinking levels, pricing, safety, and multi-model orchestration."
-pubDate: 2026-11-28
+pubDate: 2026-11-28T20:09:03+01:00
 category: "AI"
 tags: ["AI", "Gemini 4", "Frontier Models", "Agents", "Cybersecurity", "Google DeepMind"]
 keywords: ["Google Gemini 4", "Gemini 4 Argon Carbon Hydrogen Neon", "Genie 4", "Google DeepMind", "1M Context Window", "Frontier Models 2026", "Agentic AI", "Multi-Model Orchestration", "AI Engineer", "Production AI"]

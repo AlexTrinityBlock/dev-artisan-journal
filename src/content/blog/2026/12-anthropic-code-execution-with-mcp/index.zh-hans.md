@@ -1,7 +1,7 @@
 ---
 title: "用代码执行驾驭 MCP：Anthropic 如何开创 Code Mode，解决大数据膨胀、PII 隐私隔离与渐进式工具发现"
 description: "深度解析 Anthropic《Code execution with MCP: Building more efficient agents》：如何将 MCP 服务器建模为 TypeScript 文件系统 API，实现 98.7% Token 缩减（150,000 降至 2,000）、在沙箱内过滤万行电子表格与自动去标识化 PII，并奠定 Cloudflare Code Mode、Pydantic Monty 与 FastMCP CodeMode 的架构基石。"
-pubDate: 2026-12-13
+pubDate: 2026-12-13T07:55:00+01:00
 category: "AI Engineering"
 tags: ["MCP", "Code Mode", "AI Agents", "Anthropic", "Context Engineering", "TypeScript", "Sandboxing", "PII Privacy"]
 keywords: ["Code execution with MCP", "Anthropic Code Mode 教程", "Model Context Protocol 优化", "渐进式工具披露 Progressive Disclosure", "search_tools detail_level 参数", "MCP Token 减少 98.7%", "中间结果膨胀 Intermediate Result Bloat", "Context Window 过载", "沙箱内数据过滤与聚合", "PII 去标识化 Tokenization MCP", "Agent 状态持久化 SKILL.md", "Cloudflare Code Mode V8 Isolates", "Pydantic Monty 沙箱", "FastMCP CodeMode 转换", "TypeScript MCP 虚拟文件系统", "JSON-RPC 工具调用开销", "降低 Agent TTFT 延迟", "企业级 AI Agent 隐私隔离", "AI Agent 处理大型电子表格", "可复用 Agent Skills 工作区", "LLM 控制流 Promise.all", "AI 工程上下文管理"]

@@ -1,7 +1,7 @@
 ---
 title: "Garage（AGPLv3）深度解析：~7 MiB 閒置記憶體的 CRDT 跨區 S3 儲存，以及刻意捨棄的 S3 功能清單"
 description: "深入剖析 Deuxfleurs Garage（v2.6.0 / v3.0.0-beta1，AGPLv3）：無主節點 Dynamo 一致性雜湊環與 CRDT 元資料、1-RTT 廣域網容錯、~7 MiB 閒置佔用、內建 Web Admin UI、官方跨區延遲基準，以及明確不支援的 S3 功能（無 Versioning、無 Object Lock、無 JSON Bucket Policy）。"
-pubDate: 2026-12-03
+pubDate: 2026-12-03T00:52:58+01:00
 category: "Engineering"
 tags: ["Garage", "S3", "Object Storage", "AGPLv3", "CRDT", "Rust", "Distributed Systems"]
 keywords: ["Garage S3", "Deuxfleurs Garage", "S3 物件儲存", "CRDT", "Dynamo 一致性雜湊", "跨區分散式儲存", "AGPLv3", "Rust 分散式系統", "基礎設施工程師", "雲端儲存架構"]

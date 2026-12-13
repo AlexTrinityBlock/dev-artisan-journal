@@ -1,7 +1,7 @@
 ---
 title: "Why Your AI Agent's Tool-Call Failure Rate Matters—and How Tool Telemetry Drives Surface Pruning"
 description: "A high tool-call failure rate is never random noise: it points directly to five root causes—model capability, context length, too many tools, overly complex schemas, and unintuitive interfaces. Here is how tool-call telemetry turns reliability guesswork into disciplined surface pruning."
-pubDate: 2026-12-05
+pubDate: 2026-12-05T17:13:14+01:00
 category: "AI"
 tags: ["AI Agents", "Tool Calling", "Observability", "Telemetry", "Agent Harness", "Context Engineering"]
 keywords: ["Tool-Call Telemetry", "LLM Observability", "Agent Harness", "Tool Surface Pruning", "Tool-Call Failure Rate", "Context Engineering", "Agentic AI", "LLMOps", "AI Engineer", "Production AI"]

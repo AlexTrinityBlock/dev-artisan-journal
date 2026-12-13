@@ -1,7 +1,7 @@
 ---
 title: 'NIST IR 8547 Explained: The 2030–2035 Post-Quantum Cryptography Cutoff'
 description: 'A clear guide to NIST IR 8547 (October 27, 2026 Final): which RSA and ECC algorithms expire after 2030/2035, how the final removed the >=128-bit exemption, and how FIPS 203, 204, and 205 replace them.'
-pubDate: 2026-12-05
+pubDate: 2026-12-05T01:05:47+01:00
 category: 'Security'
 cardImage: ./cover.webp
 tags: ['Security', 'Cryptography', 'PQC', 'NIST', 'Standards']

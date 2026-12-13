@@ -1,7 +1,7 @@
 ---
 title: "Search, Then Get: The Two Modules of Agent Memory"
 description: "Agent memory is two modules, not one. Search reduces the corpus to ranked handles; Get expands a handle into the full, current record. An architecture essay about the seam between finding and reading."
-pubDate: 2026-11-23
+pubDate: 2026-11-23T17:02:59+01:00
 category: "AI"
 tags: ["Agents", "Memory", "RAG", "Retrieval", "Architecture"]
 keywords: ["Agent Memory", "Search Then Get", "RAG", "MemGPT", "Information Retrieval", "Context Engineering", "Agentic AI", "System Design", "AI Engineer", "Production AI"]

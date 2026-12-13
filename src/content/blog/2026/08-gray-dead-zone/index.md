@@ -1,7 +1,7 @@
 ---
 title: "The Gray Dead Zone: Three Rules for Picking Hues on the Wheel"
 description: "A short reflection on the CSS-Tricks 'Gray Dead Zone' — plus an interactive Color Lab with five HSL wheels for testing hue intervals, saturation, and lightness."
-pubDate: 2026-08-31
+pubDate: 2026-08-31T01:52:34+08:00
 category: "Design"
 tags: ["Color", "Gradients", "ColorTheory", "CSS", "Design"]
 keywords: ["Gray Dead Zone", "HSL Color Wheel", "CSS Gradients", "Color Theory", "UI Engineering", "Design Systems", "Frontend Architecture", "Interactive Color Lab", "CSS Design Tokens", "Senior Frontend Engineer"]

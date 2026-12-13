@@ -1,7 +1,7 @@
 ---
 title: "MCP Tasks Extension (SEP-2663) 深度解析：Model Context Protocol 的非同步、伺服器主導任務執行架構"
 description: "深入解析官方 MCP Tasks Extension（io.modelcontextprotocol/tasks，SEP-2663）：為何將 Tasks 從核心協議抽離為擴充、每次請求的能力宣告、CreateTaskResult 與五態生命週期、tasks/get / tasks/update / tasks/cancel、Streamable HTTP 路由與 @modelcontextprotocol/ext-tasks 實戰。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T20:39:11+01:00
 category: "AI"
 tags: ["MCP", "Model Context Protocol", "SEP-2663", "AI Agents", "JSON-RPC", "Async Execution", "TypeScript"]
 keywords: ["MCP Tasks Extension", "SEP-2663", "io.modelcontextprotocol/tasks", "Model Context Protocol", "CreateTaskResult", "tasks/get tasks/update tasks/cancel", "MCP 非同步工具執行", "@modelcontextprotocol/ext-tasks", "Streamable HTTP Mcp-Name", "MCP Elicitation"]

@@ -1,7 +1,7 @@
 ---
 title: "事情做好叫醒我：自动 AI Agent 唤醒机制"
 description: "当 AI Agent 执行下载文件、构建项目等长程任务时，阻塞等待会让用户等到地老天荒，丢到后台又会让休眠中的 Agent 不知何时完成——解析事件驱动的自动唤醒架构、扇入栅栏与看门狗防线。"
-pubDate: 2026-12-09
+pubDate: 2026-12-09T17:56:41+01:00
 category: "Engineering"
 tags: ["AI Agents", "Async Architecture", "Event-Driven", "System Design", "Wakeup Mechanism", "Resilience", "TypeScript"]
 keywords: ["Agent 自动唤醒机制", "事件驱动架构", "Fan-In 屏障", "TTL 看门狗", "异步 AI Agent", "Agentic AI", "分布式系统", "TypeScript", "Staff Engineer", "Agent 系统架构"]

@@ -1,7 +1,7 @@
 ---
 title: "NemesIIS (CVE-2026-142748) & IIS2Bleed (CVE-2026-145705): Plain-Language Deep Dive, PoC Analysis, and Complete Glossary"
 description: "An accessible yet technically complete breakdown of December 2026's critical Windows IIS vulnerabilities—NemesIIS (CVE-2026-142748), IIS2Bleed (CVE-2026-145705), and CVE-2026-105519—covering everyday analogies, CodeDom and HTTP.sys internals, GitHub PoC & defensive tool analysis, trojanized PoC warnings, remediation, and a full terminology glossary."
-pubDate: 2026-12-13
+pubDate: 2026-12-13T05:29:41+01:00
 category: "Security"
 tags: ["IIS", "ASP.NET", "NemesIIS", "IIS2Bleed", "CVE-2026-142748", "CVE-2026-145705", "Windows Security", "RCE"]
 keywords: ["NemesIIS CVE-2026-142748", "IIS2Bleed CVE-2026-145705", "IIS Bleed HTTP.sys", "CVE-2026-105519 IIS bypass", "ASP.NET CodeDom VBCodeGenerator", "ExternalSource pragma code injection", "triple-dot path normalization", "cookieless session rewriting", "HTTP.sys out-of-bounds read CWE-125", "HTTP/2 HTTP/3 multipart byte-range", "web.config machineKey leak", "ViewState deserialization RCE", "w3wp.exe worker process", "NemesIIS GitHub PoC analysis", "trojanized GitHub PoC warning", "IIS2heal remediation PowerShell", "CISA KEV December 2026", "rotate ASP.NET machineKey", "Classic ASP.NET vs ASP.NET Core", "Windows Server IIS hardening"]

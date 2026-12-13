@@ -1,7 +1,7 @@
 ---
 title: "From a 450-Line Skill to a 128-Repo Vulnerability Harness: Inside Cloudflare's security-audit-skill"
 description: "How Cloudflare's open-source security-audit-skill (unit review, six-phase audit, diff gate) evolved into a two-stage VDH + VVS vulnerability harness that triages 20,799 candidates down to 7,245 verified bugs across 145 repositories."
-pubDate: 2026-12-11
+pubDate: 2026-12-11T06:28:08+01:00
 category: "Security Engineering"
 tags: ["cloudflare", "security-audit", "agent-skills", "vulnerability-harness", "ai-agents", "appsec"]
 keywords: ["Cloudflare security-audit-skill", "Agent Skills", "Vulnerability Harness", "VDH VVS Pipeline", "Automated AppSec", "AI Security", "DevSecOps", "Agentic AI", "Security Architect", "Staff Security Engineer"]

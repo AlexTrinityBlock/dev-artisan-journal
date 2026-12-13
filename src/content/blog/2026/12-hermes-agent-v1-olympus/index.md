@@ -1,7 +1,7 @@
 ---
 title: "Hermes Agent v1.0.0 — The Olympus Release: Always-On Resident Architecture, Self-Managing Prompt Cache & Unified Cloud"
 description: "A comprehensive engineering deep-dive into Nous Research's Hermes Agent v1.0.0 (The Olympus Release): 22,110+ commits since v0.23.0, redesigned Desktop & Webapp, Hermes Cloud auto-discovery, reverse computer control, self-managing prompt caching (~15% API savings), crash-resilient subagents, unified MCP, and delta packaging."
-pubDate: 2026-12-13
+pubDate: 2026-12-13T06:19:47+01:00
 category: "AI Agents"
 tags: ["Hermes Agent", "Nous Research", "AI Agents", "Prompt Caching", "MCP", "Subagents", "Desktop App", "Open Source"]
 keywords: ["Hermes Agent v1.0.0", "Hermes Agent Olympus Release", "Nous Research Hermes Agent", "Hermes Desktop Webapp", "Hermes Cloud Machines", "prompt_caching cache_ttl auto", "Hermes subagent auto_resume", "Hermes Gateway daemon", "Model Context Protocol MCP", "Hermes Market plugin catalog", "Hermes reverse computer control", "MSIX delta updates Hermes", "Gemini 4 Neon GPT-6.2 Claude Mythos 5.2", "unattended AI agent guardrails", "cross-machine agent group chat", "open source autonomous agent 2026"]

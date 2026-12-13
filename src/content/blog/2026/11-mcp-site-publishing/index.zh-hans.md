@@ -1,7 +1,7 @@
 ---
 title: "通过 MCP 发布文章"
 description: "接案宣传网站的最新文章专区，现在已支持让 AI Agent 通过 MCP 起草、更新、配图并直接发布文章：一把受限密钥、一组短期有效的 RustFS 预签名上传 URL，以及存于数据库并即时公开的内容架构。"
-pubDate: 2026-11-25
+pubDate: 2026-11-25T23:14:09+01:00
 category: "AI"
 tags: ["MCP", "Spring Boot", "RustFS", "S3", "架构"]
 keywords: ["Model Context Protocol (MCP)", "Spring Boot", "RustFS", "S3 预签名 URL", "AI Agent 自动发布", "后端架构", "Agent 系统架构", "AI 工程师", "资深后端架构", "Production AI"]

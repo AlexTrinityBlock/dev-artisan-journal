@@ -1,7 +1,7 @@
 ---
 title: "RustFS（Apache-2.0）深度解析：零 GC Rust 对象存储引擎、纠删码架构与 2026 CVE 安全实战教训"
 description: "深入剖析 RustFS 1.0.7（Apache-2.0）：零 GC Rust 存储管线（ecfs/ecstore/rio）、Reed-Solomon 纠删码与 HighwayHash256S、MinIO xl.meta 读取兼容性、Kubernetes Operator 架构，以及 2026 年关键 CVE 与生产环境强制加固指南。"
-pubDate: 2026-12-03
+pubDate: 2026-12-03T00:52:59+01:00
 category: "Engineering"
 tags: ["RustFS", "S3", "Object Storage", "Apache-2.0", "Rust", "Security", "Erasure Coding"]
 keywords: ["RustFS", "Apache-2.0 对象存储", "零 GC Rust 存储引擎", "Reed-Solomon 纠删码", "S3 兼容存储", "2026 MinIO 替代方案", "RustFS CVE 安全加固", "分布式存储架构", "系统工程师", "云基础设施"]

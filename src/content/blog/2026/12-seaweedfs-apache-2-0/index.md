@@ -1,7 +1,7 @@
 ---
 title: "SeaweedFS (Apache-2.0) Deep Dive: Haystack O(1) Small-File Speed vs. Multi-Daemon Operational Surface"
 description: "An engineering deep dive into SeaweedFS 4.56 (Apache-2.0): Facebook Haystack O(1) disk seeks with 16-byte in-memory blob indexes, weed mini vs. multi-daemon Master/Volume/Filer/S3 topologies, 20+ Filer metadata stores, warp S3 benchmarks, and OSS vs. Enterprise boundaries."
-pubDate: 2026-12-03
+pubDate: 2026-12-03T00:53:00+01:00
 category: "Engineering"
 tags: ["SeaweedFS", "S3", "Object Storage", "Apache-2.0", "Haystack", "Go", "Distributed Systems"]
 keywords: ["SeaweedFS", "Apache-2.0 Object Storage", "Facebook Haystack O(1)", "S3 Compatible Storage", "Small-File Storage Engine", "Distributed File System", "MinIO Alternative 2026", "Distributed Storage", "Infrastructure Engineer", "System Design"]

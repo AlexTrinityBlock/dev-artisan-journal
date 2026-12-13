@@ -1,7 +1,7 @@
 ---
 title: "NemesIIS (CVE-2026-142748) 与 IIS2Bleed (CVE-2026-145705) 白话深度解析：漏洞原理、GitHub PoC 拆解与完整专有名词指南"
 description: "以人人都能听懂的白话比喻结合完整技术细节，深度拆解 2026 年 12 月 Windows IIS 重大漏洞危机：NemesIIS (CVE-2026-142748)、IIS2Bleed (CVE-2026-145705) 与 CVE-2026-105519，涵盖 CodeDom 与 HTTP.sys 攻击链、GitHub PoC 与防御工具实测分析、木马化假 PoC 警讯、修补清单与完整专有名词解释表。"
-pubDate: 2026-12-13
+pubDate: 2026-12-13T05:29:41+01:00
 category: "Security"
 tags: ["IIS", "ASP.NET", "NemesIIS", "IIS2Bleed", "CVE-2026-142748", "CVE-2026-145705", "Windows Security", "RCE"]
 keywords: ["NemesIIS CVE-2026-142748 漏洞解析", "IIS2Bleed CVE-2026-145705", "IIS Bleed HTTP.sys 内存泄漏", "CVE-2026-105519 路径绕过", "ASP.NET CodeDom VBCodeGenerator 注入", "ExternalSource 编译器指令逃逸", "三点路径规范化 triple-dot", "Cookieless Session 网址重写", "HTTP.sys 越界读取 CWE-125", "HTTP/2 HTTP/3 多重字节范围请求", "web.config machineKey 泄漏", "ViewState 反序列化 RCE", "w3wp.exe IIS 工作进程", "NemesIIS GitHub PoC 研究", "假 PoC 木马警告", "IIS2heal PowerShell 修复工具", "CISA KEV 2026 年 12 月", "轮换 ASP.NET machineKey", "Classic ASP.NET 与 ASP.NET Core 差异", "Windows Server IIS 安全加固"]

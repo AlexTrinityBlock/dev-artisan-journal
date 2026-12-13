@@ -1,7 +1,7 @@
 ---
 title: "GitHub Dependabot Deep Dive: Architecture, dependabot.yml v2, Cooldowns, and Automated Supply-Chain Defense"
 description: "A technical guide to GitHub Dependabot covering its three core pillars, dependabot-core's 4-stage sandboxed pipeline and Credentials Proxy, EPSS auto-triage rules, 3-day default cooldowns, grouped and multi-ecosystem updates, and GitHub Actions runner execution."
-pubDate: 2026-12-06
+pubDate: 2026-12-06T17:38:27+01:00
 category: "Security"
 tags: ["Dependabot", "GitHub", "Supply Chain Security", "Dependency Management", "DevSecOps", "GitHub Actions", "EPSS"]
 keywords: ["GitHub Dependabot", "dependabot-core", "dependabot.yml v2", "EPSS Auto-Triage", "Dependency Cooldown", "Software Supply Chain Security", "DevSecOps", "GitHub Actions", "Application Security", "Security Engineer"]

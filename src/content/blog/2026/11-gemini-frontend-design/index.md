@@ -1,7 +1,7 @@
 ---
 title: "Gemini Frontend Design: How One Skill Replaces AI Web Clichés with Typographic Discipline"
 description: "An interactive, HTML-first walkthrough of Google Gemini's open-source gemini-frontend-design skill — complete with live Before/After hero sandboxes, a 3-size typography lab, a clutter stripper, calibrated motion demos, and a pre-delivery audit."
-pubDate: 2026-11-28
+pubDate: 2026-11-28T19:52:22+01:00
 category: "Design"
 tags: ["Frontend", "Design Systems", "HTML", "CSS", "Coding Agents", "Gemini"]
 keywords: ["gemini-frontend-design", "Agent Skills", "AI Coding Agents", "Typographic Discipline", "Design Systems", "Frontend Architecture", "Context Engineering", "HTML CSS Engineering", "AI Engineer", "Staff Frontend Engineer"]

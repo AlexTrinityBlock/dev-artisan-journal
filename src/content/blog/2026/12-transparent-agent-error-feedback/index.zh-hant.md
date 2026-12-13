@@ -1,7 +1,7 @@
 ---
 title: "給 Agent 透明有效的環境反饋：徹底解決思考與輸出塞滿上限的死循環"
 description: "從一個要求 Agent 繪製 SVG 房間卻撞上 384k token 上限、陷入盲目重試死循環的真實案例出發，拆解如何透過翻譯供應商錯誤碼、以 Tool Message 多處注入反饋，並引導分段多輪編輯策略讓 Agent 自動脫困。"
-pubDate: 2026-12-05
+pubDate: 2026-12-05T16:46:36+01:00
 category: "AI"
 tags: ["AI Agents", "Agent Harness", "錯誤處理", "上下文視窗", "工具呼叫", "開發者體驗"]
 keywords: ["AI Agent 錯誤處理", "透明環境反饋機制", "Context Window 上限突破", "Agent Harness 工程", "AI 自我修正迴圈", "分段多輪編輯策略", "Tool Calling 可靠性", "AI 工程師", "Agentic AI", "LLM 開發者體驗"]

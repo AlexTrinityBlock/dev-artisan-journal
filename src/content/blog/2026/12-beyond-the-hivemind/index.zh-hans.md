@@ -1,7 +1,7 @@
 ---
 title: "跳出蜂巢思维：以 Meta-Persona 锚定与顺序温度缩放打破 LLM 同质化"
 description: "深度解析 arXiv:2608.02618：如何将 Top-p 过滤与极端温度缩放解耦（FTS），并结合模型自主生成的 Meta-Persona 锚定（MPA），在不牺牲语句连贯性的前提下同时打破模型内与跨模型同质化。"
-pubDate: 2026-12-03
+pubDate: 2026-12-03T16:46:27+01:00
 category: "AI Research"
 tags: ["LLM", "Generative Diversity", "Sampling", "Paper Review", "AI Systems"]
 keywords: ["arXiv:2608.02618", "Meta-Persona Anchoring", "Sequential Temperature Scaling", "Top-p 采样", "生成多样性", "LLM 推理", "AI 研究", "机器学习工程师", "LLMOps", "AI 系统架构"]

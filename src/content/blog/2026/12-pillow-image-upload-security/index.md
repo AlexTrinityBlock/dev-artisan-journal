@@ -1,7 +1,7 @@
 ---
 title: "Image Upload Security with Pillow: Practical Defense Against Decompression Bombs, Polyglots, and EXIF Leaks"
 description: "Production-tested Python and Pillow practices for hardening image uploads against decompression bombs, polyglot payloads, unsafe decoders, EXIF GPS leaks, sideways mobile photos, and C-codec risks."
-pubDate: 2026-12-07
+pubDate: 2026-12-07T16:49:07+01:00
 category: "Security"
 tags: ["Python", "Pillow", "Security", "File Upload", "Backend", "Web"]
 keywords: ["Pillow Image Security", "Decompression Bomb Defense", "Polyglot File Attack", "MAX_IMAGE_PIXELS", "EXIF GPS Stripping", "Pixel Re-encoding", "X-Content-Type-Options nosniff", "Application Security", "Backend Engineer", "OWASP File Upload"]

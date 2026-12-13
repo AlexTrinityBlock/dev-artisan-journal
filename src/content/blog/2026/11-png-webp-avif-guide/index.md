@@ -1,7 +1,7 @@
 ---
 title: "PNG vs. WebP vs. AVIF: A Practical Guide with Real Small Image Benchmarks"
 description: "Skip abstract codec jargon: inspect 9 real small PNG, WebP, and AVIF files side-by-side—a transparent character sprite, a NASA orbital sunset photo, and a crisp UI card—with exact measured byte sizes and a 3-second decision guide."
-pubDate: 2026-11-29
+pubDate: 2026-11-29T06:37:51+01:00
 category: "Web"
 tags: ["PNG", "WebP", "AVIF", "Image Optimization", "Web Performance", "Web"]
 keywords: ["PNG vs WebP vs AVIF", "AVIF Compression", "Image Optimization", "Core Web Vitals", "Web Performance", "Frontend Engineering", "Senior Frontend Engineer", "Asset Pipeline", "Web Standards", "UI Performance"]

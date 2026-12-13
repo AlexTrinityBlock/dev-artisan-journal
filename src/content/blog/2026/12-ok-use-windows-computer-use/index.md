@@ -1,7 +1,7 @@
 ---
 title: "ok-use: Windows Computer Use for Coding Agents Without Token Burn or Focus Hijacking"
 description: "How ok-use (v1.1.0, Apache-2.0) replaces screenshot-heavy Windows computer use with UI Automation, background Win32/MSAA control, a one-time UAC elevated MCP server, Playwright CDP sessions, and a Python scripting skill—cutting Codex and Claude Code cost by 3.9x and runtime by 1.7x."
-pubDate: 2026-12-13
+pubDate: 2026-12-13T05:54:53+01:00
 category: "AI Engineering"
 tags: ["AI Agents", "Windows", "Computer Use", "MCP", "UI Automation", "Playwright", "Codex", "Claude Code"]
 keywords: ["ok-use", "Windows computer use", "coding agents", "Model Context Protocol", "MCP server", "Windows UI Automation", "UIA", "MSAA", "accessibility tree", "UIPI", "User Interface Privilege Isolation", "UAC elevated server", "background window control", "Playwright CDP session", "ok_use.client", "Agent Skill", "Codex CLI", "Claude Code", "Antigravity"]

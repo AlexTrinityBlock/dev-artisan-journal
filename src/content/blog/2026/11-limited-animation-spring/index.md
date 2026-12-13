@@ -1,7 +1,7 @@
 ---
 title: "Adding a Draggable Animated Character to Your Website"
 description: "A beginner-friendly step-by-step guide starting from sprites and the AI-art + Python pixel-warping pipeline: how to build a floating, breathing, draggable web character with whole-image illustrations, manifest.json, two position: fixed layers, and Pointer Events."
-pubDate: 2026-11-28
+pubDate: 2026-11-28T08:25:57+01:00
 updatedDate: 2026-11-29
 category: "Web"
 tags: ["Sprite", "Animation", "CSS", "Pointer Events", "requestAnimationFrame", "Accessibility", "Web"]

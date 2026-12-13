@@ -1,7 +1,7 @@
 ---
 title: "Ceph Object Gateway (RADOSGW) Deep Dive: Enterprise S3 Under LGPL—And Why Single-VM Deployments Are Overkill"
 description: "An engineering deep dive into Ceph RGW (LGPL-2.1/3): RADOS and CRUSH architecture, BlueStore OSDs, S3 Versioning and Object Lock, STS/OIDC federation, multi-site zone sync, commercial ecosystem, and why Ceph shines on 3+ dedicated nodes rather than a single VM."
-pubDate: 2026-12-03
+pubDate: 2026-12-03T00:52:57+01:00
 category: "Engineering"
 tags: ["Ceph", "Ceph RGW", "RADOSGW", "S3", "Object Storage", "LGPL", "Distributed Systems"]
 keywords: ["Ceph RGW", "RADOSGW", "CRUSH Algorithm", "BlueStore OSD", "S3 Object Lock", "LGPL Object Storage", "Distributed Storage", "Cloud Native Infrastructure", "Staff Infrastructure Engineer", "Site Reliability Engineer"]

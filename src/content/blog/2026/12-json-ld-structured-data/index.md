@@ -1,7 +1,7 @@
 ---
 title: "JSON-LD 1.1 Explained: Linked Data, @context Resolution, and Production SEO Engineering"
 description: "A practical engineering guide to JSON-LD (JavaScript Object Notation for Linked Data): how @context, @type, @id, @graph, @vocab, and @language turn plain JSON into RDF graphs, plus safe <script type=\"application/ld+json\"> serialization and Schema.org SEO patterns."
-pubDate: 2026-12-12
+pubDate: 2026-12-12T10:48:10+01:00
 category: "Web & SEO Engineering"
 tags: ["JSON-LD", "Linked Data", "Schema.org", "Structured Data", "SEO"]
 keywords: ["JSON-LD", "JSON-LD 1.1", "Linked Data", "Schema.org", "Structured Data", "SEO Engineering", "@context", "@graph", "BlogPosting", "BreadcrumbList"]

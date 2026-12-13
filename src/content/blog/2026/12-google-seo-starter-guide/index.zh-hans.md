@@ -1,7 +1,7 @@
 ---
 title: "面向 Web 工程师的 Google SEO 入门指南：抓取、索引与真正重要的技术信号"
 description: "深度解析 Google Search Central 官方《SEO 入门指南》：拆解抓取、索引与呈现三阶段管线、robots.txt 与 noindex 差异、rel=\"canonical\"、标题链接与摘要、图片/视频 SEO、链接规范，以及 Google 明确破除的常见迷思。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T10:48:09+01:00
 category: "Engineering"
 tags: ["seo", "google-search", "web-engineering", "html", "technical-seo", "structured-data"]
 keywords: ["Google SEO 入门指南", "Google Search Central", "技术 SEO", "抓取与索引", "robots.txt 与 noindex", "rel canonical", "标题链接", "Meta Description", "图片 SEO", "链接规范", "JSON-LD", "Google Search Console"]

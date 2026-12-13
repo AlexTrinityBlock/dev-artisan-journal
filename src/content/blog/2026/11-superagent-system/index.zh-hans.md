@@ -1,7 +1,7 @@
 ---
 title: "Super-agent 是一个系统，不是一个 Session"
 description: "细读 DeepSeek Harness 的 Super-agent 设计与 dsh-superagent-prototype：常驻 Router、隔离 Worker、事件驱动 Trigger、全双工 ReAct，以及计算、状态与环境的分离。"
-pubDate: 2026-11-26
+pubDate: 2026-11-26T06:30:28+01:00
 category: "AI"
 tags: ["AI Agents", "DeepSeek", "Harness", "Architecture", "RepoNotes"]
 keywords: ["DeepSeek Harness", "dsh-superagent-prototype", "Super-agent 架构", "ReAct 循环", "事件驱动 Agent", "Agent 系统架构", "分布式系统", "系统设计", "AI 工程师", "Production AI"]

@@ -1,7 +1,7 @@
 ---
 title: "MFlashKV：MiniMax 如何繞過主機記憶體，讓 GPU 直接從 NVMe SSD 串流讀取 KV Cache"
 description: "深入淺出解析 MiniMax 最新論文 MFlashKV：透過模型與儲存架構協同設計（兩層前瞻稀疏注意力、14.2 倍 Softmax-FP4 索引壓縮、4 KiB 頁對齊與無 CPU 參與的 GPU 直連 RDMA–NVMe 引擎），將長上下文推論吞吐推升至 53.8K tok/s。"
-pubDate: 2026-12-10
+pubDate: 2026-12-10T23:31:35+01:00
 category: "AI Systems"
 tags: ["ai-systems", "kv-cache", "sparse-attention", "nvme", "rdma", "llm-inference"]
 keywords: ["MFlashKV", "MiniMax", "KV Cache", "稀疏注意力", "LLM 推理最佳化", "NVMe SSD", "RDMA-NVMe", "長上下文推論", "AI 系統工程師", "GPU 最佳化"]

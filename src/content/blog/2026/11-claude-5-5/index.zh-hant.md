@@ -1,7 +1,7 @@
 ---
 title: "Claude 5.5 深度解析：自適應思考、成本曲線與三層代理堆疊"
 description: "「2026 前沿模型」系列第二篇：完整拆解 Anthropic Claude Opus 5.5、Sonnet 5.5 與 Haiku 5.5 的基準實測、自適應思考 Effort 調控、快取經濟學、Haiku 100K 定價斷崖與對齊稽核。"
-pubDate: 2026-11-28
+pubDate: 2026-11-28T20:09:02+01:00
 category: "AI"
 tags: ["前沿模型", "Claude", "Anthropic", "AI 代理", "基準評測", "模型定價"]
 keywords: ["Claude 5.5", "Anthropic", "Claude Opus 5.5", "Adaptive Thinking", "Prompt Caching", "前沿模型 2026", "Agentic AI", "Agent 系統架構", "AI 工程師", "Production AI"]

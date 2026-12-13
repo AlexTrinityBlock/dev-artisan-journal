@@ -1,7 +1,7 @@
 ---
 title: "Fast Reverse Proxy (frp): Architecture, TOML Configuration, and Production Hardening"
 description: "A practical engineering guide to Fast Reverse Proxy (frp): how its client/server control channel, yamux multiplexing, TOML configuration, STCP/XTCP modes, and built-in dashboard expose private services safely across NAT and CGNAT."
-pubDate: 2026-12-10
+pubDate: 2026-12-10T03:36:57+01:00
 category: "Engineering"
 tags: ["frp", "Reverse Proxy", "NAT Traversal", "Networking", "Go", "Self-Hosted", "DevOps", "Tunneling"]
 keywords: ["Fast Reverse Proxy (frp)", "frps frpc", "yamux Multiplexing", "NAT Traversal", "STCP XTCP", "TOML Configuration", "Go Networking", "Cloud Native Infrastructure", "DevOps Engineer", "Site Reliability Engineer"]

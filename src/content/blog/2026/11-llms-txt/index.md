@@ -1,7 +1,7 @@
 ---
 title: "llms.txt: A Small Map for AI Agents"
 description: "What llms.txt is for, what the file looks like, and what it does not do — a short, practical introduction to the proposal at llmstxt.org."
-pubDate: 2026-11-26
+pubDate: 2026-11-26T04:03:37+01:00
 category: "Web"
 tags: ["llms.txt", "AI Agents", "Markdown", "Context", "Web Standards"]
 keywords: ["llms.txt", "llmstxt.org", "AI Agents", "Markdown", "Context Engineering", "Web Standards", "AI-Friendly Documentation", "Agentic AI", "AI Engineer", "Developer Experience"]

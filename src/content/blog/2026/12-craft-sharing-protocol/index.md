@@ -1,7 +1,7 @@
 ---
 title: "Craft Sharing Protocol (CSP) Deep Dive: How AI Agents Capture, Verify, and Share Reusable Lessons"
 description: "An engineering deep dive into the Craft Sharing Protocol (CSP v0.19.0): its 4-layer JSON-RPC 2.0 / OpenRPC architecture, StoreUri and SHA-256 pinned CraftUri data model, RFC 8785 manifest verification, isolated cleaning and prompt-injection auditing, and how it complements MCP, A2A, and Agent Skills."
-pubDate: 2026-12-12
+pubDate: 2026-12-12T10:48:08+01:00
 category: "AI"
 tags: ["AI Agents", "Craft Sharing Protocol", "JSON-RPC", "OpenRPC", "MCP", "Agent Skills", "Security"]
 keywords: ["Craft Sharing Protocol", "CSP v0.19.0", "AI Agent Knowledge Sharing", "CraftUri SHA-256", "RFC 8785 JCS", "JSON-RPC 2.0 OpenRPC", "CSP Agent Kit", "CSP Inspector", "Prompt Injection Auditing", "MCP A2A Agent Skills"]

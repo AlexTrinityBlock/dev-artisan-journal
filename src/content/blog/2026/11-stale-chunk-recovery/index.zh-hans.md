@@ -1,7 +1,7 @@
 ---
 title: "没跟上部署的那个标签页：Vite 过期 chunk 的恢复"
 description: "为什么一个开着的 Vite 标签页会请求一个早已不存在的 JavaScript chunk，以及错误边界、一次刷新与 15 秒冷却如何把空白页变成干净的更新。"
-pubDate: 2026-11-23
+pubDate: 2026-11-23T19:07:19+01:00
 category: "Web"
 tags: ["Vite", "React", "前端", "缓存", "可靠性"]
 keywords: ["Vite", "React", "过期 Chunk 恢复", "动态加载错误", "Error Boundary", "前端可靠性", "网页缓存", "前端工程师", "资深前端架构", "Production Web"]

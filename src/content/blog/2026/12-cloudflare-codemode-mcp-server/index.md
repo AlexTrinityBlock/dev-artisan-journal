@@ -1,7 +1,7 @@
 ---
 title: "Cloudflare Code Mode MCP Server: Handling Large Data and Massive APIs Inside V8 Isolates"
 description: "An engineering deep dive into Cloudflare's Code Mode MCP server (@cloudflare/codemode): how DynamicWorkerExecutor, env.LOADER, and search/execute collapse 2,500+ OpenAPI endpoints from 1.17M tokens to ~1,000 tokens while keeping large payloads out of the LLM context window."
-pubDate: 2026-12-13
+pubDate: 2026-12-13T07:42:52+01:00
 category: "AI Infrastructure"
 tags: ["Cloudflare Workers", "MCP", "Code Mode", "V8 Isolates", "AI Agents", "OpenAPI", "TypeScript", "AI Infrastructure"]
 keywords: ["Cloudflare Code Mode MCP server", "@cloudflare/codemode", "DynamicWorkerExecutor", "Worker Loader env.LOADER", "codeMcpServer", "openApiMcpServer", "V8 Isolates sandbox", "Model Context Protocol large data", "MCP token tax", "latency multiplication", "search and execute MCP pattern", "ToolDispatcher RPC", "globalOutbound null egress isolation", "Durable Objects CodemodeRuntime", "TypeScript AST SDK generation", "OpenAPI 2500 endpoints 1000 tokens", "AI agent context window optimization", "Cloudflare Workers RPC", "MCP 6000 token truncation"]

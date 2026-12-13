@@ -1,7 +1,7 @@
 ---
 title: "Agent Conversation Memory and Linear History: Why Minimalist Bash Tools and Free Fuzzy Recall Beat Complex Memory Hierarchies"
 description: "Why structured Message and Tool Message timelines, minimalist bash harnesses like Pi Agent, and free fuzzy recall across linear history align with AI intuition—and outperform over-engineered memory graphs."
-pubDate: 2026-12-05
+pubDate: 2026-12-05T16:46:35+01:00
 category: "AI"
 tags: ["AI Agents", "Memory", "Bash Harness", "Pi Agent", "Linear History", "Context Engineering"]
 keywords: ["Agent Memory", "Linear History", "Context Engineering", "Bash Harness", "Pi Agent", "Agentic AI", "Fuzzy Recall", "AI Engineer", "LLM Systems", "AI Agent Architecture"]

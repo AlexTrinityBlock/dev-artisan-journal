@@ -1,7 +1,7 @@
 ---
 title: "Wireshark 5.0.0 正式发布：进程感知抓包、集中式主题设计器、分层配置文件、内置 Lua 调试器与 HTTP/3 全面重构"
 description: "深度解析 2026 年 12 月 2 日发布的 Wireshark 5.0.0 重大版本：跨平台进程归因抓包、.jsonc 主题系统与设计器、分层配置文件继承、内置 Lua 调试器、Zstandard 4 MiB 随机查找压缩、HTTP/3 重构、35+ 新协议解析器与破坏性变更清单。"
-pubDate: 2026-12-05
+pubDate: 2026-12-05T01:18:23+01:00
 category: "Networking"
 tags: ["Wireshark", "Wireshark 5.0", "Networking", "Packet Analysis", "HTTP3", "Open Source"]
 keywords: ["Wireshark 5.0.0", "进程感知抓包", "pcapng 进程归因", "HTTP/3 报文重组", "Zstd 随机查找压缩", "Wireshark Lua 调试器", "JSONC 主题系统", "网络工程师", "安全运维监控", "抓包分析实战"]

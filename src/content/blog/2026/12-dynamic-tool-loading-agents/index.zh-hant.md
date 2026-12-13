@@ -1,7 +1,7 @@
 ---
 title: "高效應用上下文與 KV Cache 的動態載入工具方法"
 description: "為什麼在對話中途改寫 tools[] 會摧毀 vLLM、SGLang 與 API 閘道上的 KV Cache——以及如何透過凍結三個靜態 Meta-Tools 來保留 100% 的 Prefix Cache 命中率。"
-pubDate: 2026-12-11
+pubDate: 2026-12-11T00:40:20+01:00
 category: "Agent Engineering"
 tags: ["mcp", "kv-cache", "tool-search", "agent-engineering", "vllm", "prompt-caching"]
 keywords: ["動態工具載入", "KV Cache", "Prefix Cache 命中率", "vLLM", "SGLang", "Model Context Protocol (MCP)", "Prompt Caching", "Token 最佳化", "AI 工程師", "Agent 系統架構"]

@@ -1,7 +1,7 @@
 ---
 title: "Wireshark 5.0.0 Deep Dive: Process-Aware Capturing, Theme Designer, HTTP/3 Overhaul, and Zstd Seekable Captures"
 description: "An engineering breakdown of Wireshark 5.0.0 (released December 2, 2026): cross-platform process attribution in pcapng, centralized .jsonc theming, hierarchical profiles, built-in Lua debugging, 4 MiB seekable zstd captures, HTTP/3 reassembly, and Qt 6.12.1 breaking changes."
-pubDate: 2026-12-05
+pubDate: 2026-12-05T01:18:23+01:00
 category: "Networking"
 tags: ["Wireshark", "Wireshark 5.0", "Networking", "Packet Analysis", "HTTP3", "Open Source"]
 keywords: ["Wireshark 5.0.0", "Process-Aware Packet Capture", "pcapng Process Attribution", "HTTP/3 Reassembly", "Zstd Seekable Captures", "Wireshark Lua Debugger", "JSONC Theme Designer", "Network Engineering", "Security Operations", "Packet Analysis"]

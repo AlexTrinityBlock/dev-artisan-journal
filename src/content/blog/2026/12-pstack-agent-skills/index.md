@@ -1,7 +1,7 @@
 ---
 title: "pstack: 60 Agent Skills, 22 Playbooks, and 24 Principles for Rigorous AI Engineering"
 description: "A deep dive into backnotprop/pstack (Lauren Tan's cursor/plugins/pstack made harness-neutral): /poteto-mode routing, /arena cross-vendor grafting, /interrogate adversarial proof, and Codex/Antigravity/Claude Code adapters."
-pubDate: 2026-12-11
+pubDate: 2026-12-11T12:44:00+01:00
 category: "Agent Engineering"
 tags: ["pstack", "agent-skills", "claude-code", "codex", "antigravity", "multi-agent"]
 keywords: ["pstack Agent Skills", "backnotprop/pstack", "Agent Skills Standard", "Claude Code Plugins", "OpenAI Codex CLI", "Antigravity Subagents", "Multi-Agent Playbooks", "AI Coding Workflows", "AI Engineer", "Agentic AI"]

@@ -1,7 +1,7 @@
 ---
 title: "Data-Ink Ratio: Edward Tufte's Minimalist Design Philosophy for Quantitative Graphics"
 description: "An architectural deep-dive into Edward Tufte's Data-Ink Ratio, eliminating chartjunk, and implementing high-efficiency data visualizations for distributed systems."
-pubDate: 2026-08-24
+pubDate: 2026-08-24T01:41:16+08:00
 category: "DataViz"
 tags: ["DataViz", "EdwardTufte", "DesignTokens", "Architecture", "Frontend"]
 keywords: ["Data-Ink Ratio", "Edward Tufte", "Data Visualization", "Chartjunk", "Design Systems", "Design Tokens", "Frontend Architecture", "Observability Dashboards", "Quantitative Graphics", "Staff Frontend Engineer"]

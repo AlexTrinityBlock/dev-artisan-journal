@@ -1,7 +1,7 @@
 ---
 title: "Jev Plays Snake: Two Small Interfaces for a Decision Model"
 description: "A hands-on TypeSafe Jev demo: an auto-playing filing cabinet, a 102-step structured Snake replay, and a side-by-side of the System One schema vs OpenAI's Decisions API."
-pubDate: 2026-10-18
+pubDate: 2026-10-18T04:18:24+02:00
 category: "AI"
 tags: ["TypeSafe", "Jev", "OpenAI", "AI", "JavaScript", "Interaction"]
 keywords: ["TypeSafe Jev", "OpenAI Decisions API", "Decision Model", "Structured Outputs", "AI Agents", "Agentic AI", "TypeScript AI", "Context Engineering", "AI Engineer", "Full Stack AI"]

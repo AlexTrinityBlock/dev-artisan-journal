@@ -1,7 +1,7 @@
 ---
 title: "How Many Images Do You Actually Need to Fine-Tune YOLO? The 60–130 In-Domain Threshold"
 description: "You do not always need 1,500 images per class to fine-tune YOLO. Drawing on Bumbaca & Borgogno-Mondino (2025) and Ultralytics training guidelines, here is when 60–130 in-domain images hit R² = 0.85—and why out-of-distribution data fails at any scale."
-pubDate: 2026-12-02
+pubDate: 2026-12-02T03:03:41+01:00
 category: "AI"
 tags: ["YOLO", "Computer Vision", "Fine-Tuning", "Object Detection", "RT-DETR", "Dataset Engineering"]
 keywords: ["YOLO Fine-Tuning", "Minimum Dataset Size", "60-130 In-Domain Images", "Ultralytics YOLO", "Computer Vision", "Object Detection", "RT-DETR", "Dataset Engineering", "MLOps", "AI Engineer"]

@@ -1,7 +1,7 @@
 ---
 title: "The 4 Core Elements of an AI Agent Memory System: RAG, SQL, Graph, and Line"
 description: "A practical field note on why combining four complementary memory primitives—RAG intuition (Embedding + BM25), read-only SQL analytics, Graph relation tracing, and Line temporal history—consistently outperforms single-method Agent memory."
-pubDate: 2026-11-30
+pubDate: 2026-11-30T11:22:58+01:00
 category: "AI"
 tags: ["AI Agents", "Memory", "RAG", "SQL", "Knowledge Graph"]
 keywords: ["AI Agent Memory", "Hybrid RAG", "BM25 and Embeddings", "GraphRAG", "Knowledge Graph", "Context Engineering", "Agentic AI", "SQL Analytics", "AI Engineer", "Production AI"]

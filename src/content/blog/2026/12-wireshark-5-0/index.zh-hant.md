@@ -1,7 +1,7 @@
 ---
 title: "Wireshark 5.0.0 正式發布：行程感知封包擷取、JSONC 主題系統、階層式設定檔與 HTTP/3 全面重構"
 description: "深入解析 2026 年 12 月 2 日發布的 Wireshark 5.0.0 重大更新：跨平台行程感知擷取（--process-info）、集中式 .jsonc 主題與 Theme Designer、階層式設定檔、內建 Lua 除錯器、4 MiB 可搜尋 zstd 壓縮、HTTP/3 完整重組與 35+ 新協定解析器，以及 Qt 6.12 與破壞性變更清單。"
-pubDate: 2026-12-05
+pubDate: 2026-12-05T01:18:23+01:00
 category: "Networking"
 tags: ["Wireshark", "Wireshark 5.0", "Networking", "Packet Analysis", "HTTP3", "Open Source"]
 keywords: ["Wireshark 5.0.0", "行程感知封包擷取", "pcapng 行程歸因", "HTTP/3 封包重組", "Zstd 可搜尋壓縮", "Wireshark Lua 除錯器", "JSONC 主題系統", "網路工程師", "資安維運監控", "封包分析實務"]

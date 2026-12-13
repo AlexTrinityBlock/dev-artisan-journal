@@ -1,7 +1,7 @@
 ---
 title: "Dynamic Tool Loading for High-Efficiency Context and KV Cache"
 description: "Why mutating tools[] mid-conversation destroys KV Cache on vLLM, SGLang, and API gateways—and how freezing three static meta-tools preserves 100% prefix cache hits."
-pubDate: 2026-12-11
+pubDate: 2026-12-11T00:40:20+01:00
 category: "Agent Engineering"
 tags: ["mcp", "kv-cache", "tool-search", "agent-engineering", "vllm", "prompt-caching"]
 keywords: ["Dynamic Tool Loading", "KV Cache", "Prefix Cache Hit", "vLLM", "SGLang", "Model Context Protocol (MCP)", "Prompt Caching", "Token Optimization", "AI Engineer", "LLMOps"]

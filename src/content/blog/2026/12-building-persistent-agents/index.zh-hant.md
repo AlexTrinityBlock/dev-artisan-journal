@@ -1,7 +1,7 @@
 ---
 title: "打造持久型 Agent（Building Persistent Agents）：架構、記憶、可觀測性與治理全解析"
 description: "完整解析持久型 AI Agent 的工程設計：從目標導向、全時運作、自我演進與多人跨介面協作，到 Harness 與耐用執行期（Runtime）、追蹤與評測閉環，以及確定性安全治理。"
-pubDate: 2026-12-09
+pubDate: 2026-12-09T17:49:15+01:00
 category: "Engineering"
 tags: ["AI Agents", "Persistent Agents", "Agent Architecture", "Durable Execution", "Memory", "Observability", "Governance", "LangChain"]
 keywords: ["持久化 AI Agent", "Durable Execution", "Agent 記憶架構", "LangChain", "Agent 可觀測性", "Agent 治理", "Agentic AI", "多 Agent 系統", "Agent 系統架構", "AI 工程師"]

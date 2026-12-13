@@ -1,7 +1,7 @@
 ---
 title: "Hierarchical Navigable Small World (HNSW) Explained: How AI Finds the Nearest Needle in a Billion-Vector Haystack"
 description: "An intuitive, jargon-free guide to HNSW: express-vs-local layer navigation, the six-degrees small-world trick, the cluster-bridging neighbor heuristic, and M / efConstruction / ef tuning from arXiv:1603.09320."
-pubDate: 2026-12-07
+pubDate: 2026-12-07T14:46:19+01:00
 category: "AI Research"
 tags: ["HNSW", "Vector Search", "ANN", "hnswlib", "RAG", "Algorithms"]
 keywords: ["HNSW", "Hierarchical Navigable Small World", "Vector Search", "Approximate Nearest Neighbor", "hnswlib", "Vector Database", "RAG Architecture", "Embedding Search", "AI Engineer", "Search Infrastructure"]

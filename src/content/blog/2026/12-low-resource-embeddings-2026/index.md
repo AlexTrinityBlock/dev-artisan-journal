@@ -1,7 +1,7 @@
 ---
 title: "2026 Low-Resource Embeddings Field Guide: From HashingVectorizer and LSA to Blink-64M, Bekko, LEAF, and Hybrid SQLite RRF"
 description: "An engineering field guide to running text embeddings on 256 MB–2 GB CPU hosts in 2026: comparing stateless HashingVectorizer and LSA (TF-IDF + SVD) against zero-active-parameter static tables (blink-multilingual-64M, bekko-static-embedding-v1), pruned encoders (bekko-a8m/a25m, mdbr-leaf-ir), Matryoshka quantization, and SQLite FTS5 + sqlite-vec RRF."
-pubDate: 2026-12-06
+pubDate: 2026-12-06T05:08:48+01:00
 category: "AI"
 tags: ["Embeddings", "Low-Resource AI", "Model2Vec", "Static Embeddings", "Information Retrieval", "SQLite", "Quantization"]
 keywords: ["Embedding Models", "Low-Resource AI", "Model2Vec", "Blink-64M", "Bekko", "MongoDB LEAF", "SQLite FTS5", "sqlite-vec", "Matryoshka Quantization", "AI Engineer"]

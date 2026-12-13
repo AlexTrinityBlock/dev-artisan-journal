@@ -1,7 +1,7 @@
 ---
 title: "Stateless MCP (2026-07-28) Explained Simply: Why Sessions Are Gone, How MRTR Works, and How to Scale on Plain HTTP"
 description: "A plain-English, deeply verified engineering guide to the 2026-07-28 Stateless MCP specification — with compressed official topology diagrams, two interactive HTML/CSS/JS simulators, custom monochrome architecture schematics, and a full migration checklist."
-pubDate: 2026-11-30
+pubDate: 2026-11-30T04:07:12+01:00
 category: "AI"
 tags: ["MCP", "Architecture", "HTTP", "Distributed Systems", "AI Agents", "Protocol"]
 keywords: ["Stateless MCP", "MCP 2026-07-28", "Model Context Protocol (MCP)", "MRTR", "Horizontal Scaling", "Distributed Systems", "L7 Load Balancing", "Agentic AI", "AI Engineer", "System Design"]

@@ -1,7 +1,7 @@
 ---
 title: "深入解析 JSON-LD 1.1：Linked Data 語意圖譜、@context 解析與生產級 SEO 實戰"
 description: "從工程視角完整拆解 JSON-LD（JavaScript Object Notation for Linked Data）：解析 @context、@type、@id、@graph、@vocab 與 @language 核心關鍵字、Compaction/Expansion/Flattening 演算法，以及安全的 <script type=\"application/ld+json\"> 序列化與 Schema.org SEO 架構。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T10:48:10+01:00
 category: "Web & SEO Engineering"
 tags: ["JSON-LD", "Linked Data", "Schema.org", "結構化資料", "SEO"]
 keywords: ["JSON-LD", "JSON-LD 1.1", "Linked Data", "Schema.org", "結構化資料", "SEO 工程實戰", "@context", "@graph", "BlogPosting", "BreadcrumbList"]

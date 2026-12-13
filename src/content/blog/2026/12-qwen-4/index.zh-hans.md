@@ -1,7 +1,7 @@
 ---
 title: "Qwen 4 深度解析：Qwen4-Max、Qwen4-35B-A3B 与 10×4 混合稀疏架构"
 description: "全面剖析阿里 Qwen 4 两阶段发布路线：从 Qwen3.8-Flash-Next 架构预览、2.4T 参数 Qwen4-Max 到 Apache 2.0 开源的 Qwen4-35B-A3B 混合注意力与 N-gram PLE 卸载设计。"
-pubDate: 2026-12-05
+pubDate: 2026-12-05T01:31:40+01:00
 category: "AI Models"
 tags: ["Qwen", "Qwen 4", "Qwen4-35B-A3B", "Qwen4-Max", "MoE", "Apache 2.0"]
 keywords: ["Qwen 4", "Qwen4-35B-A3B", "Qwen4-Max", "混合线性稀疏注意力", "MoE 混合专家模型", "N-gram PLE 卸载", "1M 上下文窗口", "开源大语言模型", "AI 工程师", "LLM 推理架构"]

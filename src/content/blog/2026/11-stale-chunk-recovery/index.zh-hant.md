@@ -1,7 +1,7 @@
 ---
 title: "沒跟上部署的那個分頁：Vite 過期 chunk 的復原"
 description: "為什麼一個開著的 Vite 分頁會請求一個早已不存在的 JavaScript chunk，以及錯誤邊界、一次重新整理與 15 秒冷卻如何把空白頁變成乾淨的更新。"
-pubDate: 2026-11-23
+pubDate: 2026-11-23T19:07:19+01:00
 category: "Web"
 tags: ["Vite", "React", "前端", "快取", "可靠性"]
 keywords: ["Vite", "React", "過期 Chunk 復原", "動態載入錯誤", "Error Boundary", "前端可靠性", "網頁快取", "前端工程師", "資深前端架構", "Production Web"]

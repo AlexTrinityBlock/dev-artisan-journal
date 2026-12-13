@@ -1,7 +1,7 @@
 ---
 title: "NeuML Atto 超白话完全解析：840 个参数、4.7 KB 如何实现语义搜索？"
 description: "一篇连非 ML 背景也能秒懂的 NeuML Atto 深度实战指南：从 840 参数（4.7 KB）到 28M 参数的 36 款 Apache-2.0 紧凑嵌入模型家族，完整拆解 Dense、Sparse 与 ColBERT 架构、互动实验室、BEIR 基准与可直接运行的代码。"
-pubDate: 2026-11-30
+pubDate: 2026-11-30T01:03:37+01:00
 category: "AI"
 tags: ["NeuML", "Atto", "Embeddings", "RAG", "ColBERT", "txtai", "Information Retrieval"]
 keywords: ["NeuML Atto", "轻量级嵌入模型", "ColBERT", "txtai", "BEIR 基准测试", "语义搜索", "RAG", "信息检索", "AI 工程师", "Production AI"]

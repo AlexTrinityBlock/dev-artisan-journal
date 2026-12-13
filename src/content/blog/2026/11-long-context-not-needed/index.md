@@ -1,7 +1,7 @@
 ---
 title: "You Don't Need Long Context: The Seven-Times Cost of a Habit"
 description: "A close reading of arXiv:2611.05306: compaction and selective reading let frontier models match long-context baselines while cutting estimated serving costs by up to 233×. The catch is not accuracy — it is knowing what to keep."
-pubDate: 2026-11-14
+pubDate: 2026-11-14T20:18:14+01:00
 category: "AI"
 tags: ["Long Context", "Agents", "Compaction", "LLM", "PaperNotes"]
 keywords: ["arXiv:2611.05306", "Long Context LLM", "Context Compaction", "Selective Reading", "LLM Serving Cost", "Context Engineering", "Agentic AI", "Production AI", "LLMOps", "AI Engineer"]

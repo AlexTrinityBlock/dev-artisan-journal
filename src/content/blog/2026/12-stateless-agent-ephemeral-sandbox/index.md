@@ -1,7 +1,7 @@
 ---
 title: "Stateless Ephemeral Agent Sandboxes: The 5-Step Loop for Safe, Reproducible File Editing"
 description: "Why persistent per-user agent containers fail under real workloads, and how a stateless 5-step loop—pre-signed object storage I/O, isolated container execution, and millisecond OverlayFS or tmpfs resets—eliminates drift and cross-tenant risk."
-pubDate: 2026-12-07
+pubDate: 2026-12-07T17:27:09+01:00
 category: "Systems"
 tags: ["AI Agents", "Sandboxing", "Containers", "Object Storage", "OverlayFS", "Architecture"]
 keywords: ["Ephemeral Agent Sandbox", "Stateless AI Agents", "OverlayFS Millisecond Reset", "Pre-signed Object Storage I/O", "Container Sandboxing", "Multi-Tenant Agent Isolation", "Code Execution Sandbox", "AI Engineer", "Agentic AI", "Cloud Infrastructure"]

@@ -1,7 +1,7 @@
 ---
 title: "The Secret to Auto-Selecting Card Colors: W3C CSS Color 4 Named Colors & the Golden Angle (137.508°)"
 description: "How to automatically assign distinct, readable colors to any number of web cards using W3C CSS Color Module Level 4 Named Colors, Golden Angle hue stepping (137.508°), used-color tracking, and automatic cycle reset—featuring an interactive hue-wheel animation."
-pubDate: 2026-12-09
+pubDate: 2026-12-09T14:52:32+01:00
 updatedDate: 2026-12-09
 category: "Web"
 tags: ["CSS", "Color", "W3C", "Data Visualization", "Algorithms", "Animation", "Web"]

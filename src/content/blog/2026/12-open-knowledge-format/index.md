@@ -1,7 +1,7 @@
 ---
 title: "Open Knowledge Format (OKF) v0.3 Deep Dive: Plain Markdown, Trust Tiers, and Attested Computations for AI Agents"
 description: "An engineering deep dive into the Open Knowledge Format (OKF v0.3): how it formalizes the LLM-wiki pattern into portable Markdown + YAML bundles, enforces provenance and trust tiers, gates numbers via Attested Computations, and complements llms.txt, RAG, and Agent Skills."
-pubDate: 2026-12-12
+pubDate: 2026-12-12T20:39:12+01:00
 category: "AI"
 tags: ["Open Knowledge Format", "OKF", "AI Agents", "Markdown", "Knowledge Graph", "Data Analytics", "Agent Skills"]
 keywords: ["Open Knowledge Format", "OKF v0.3", "LLM-wiki pattern", "YAML frontmatter knowledge bundle", "Attested Computation", "OKF trust tiers", "llms.txt vs OKF", "okf-generate okf-consume Agent Skills"]

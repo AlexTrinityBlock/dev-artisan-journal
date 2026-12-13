@@ -1,7 +1,7 @@
 ---
 title: "Agentic AI 時代的架構即程式碼：FINOS CALM 如何用 JSON Schema 生成並驗證系統架構"
 description: "當 AI Coding Agent 以機器速度產出 Pull Request，傳統手繪架構圖只會加速過時與飄移。本文深入解析 FINOS 畢業專案 CALM（Common Architecture Language Model），如何透過 JSON Schema Draft 2020-12、Spectral 與 GitHub Actions CI/CD 閘門，將系統架構、安全控制與 AI 上下文治理全面程式碼化。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T03:51:13+01:00
 category: "Architecture"
 tags: ["architecture-as-code", "finos-calm", "json-schema", "ai-agents", "governance", "ci-cd"]
 keywords: ["FINOS CALM", "架構即程式碼", "Architecture as Code", "Agentic AI 架構治理", "JSON Schema", "CALM CLI", "平台工程", "DevSecOps", "CI/CD 架構驗證", "AI Engineer"]

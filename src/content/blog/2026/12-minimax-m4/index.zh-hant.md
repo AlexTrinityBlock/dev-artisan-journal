@@ -1,7 +1,7 @@
 ---
 title: "MiniMax M4 深度解析：2.74T MoE 架構、MSA2 前瞻稀疏注意力與 28 專家強化學習"
 description: "深入解析 MiniMax M4（2.74T 總參數／66B 啟用 MoE、1M 上下文）：結合 MSA2 前瞻稀疏注意力與 MFlashKV 非同步 SSD 卸載、以 MOPD 蒸餾整合 28 個領域 RL 專家，在 30 項基準測試奪下 27 項開源權重 SOTA，並在昇騰 950DT 實現 1,589 tps/chip 推論效率。"
-pubDate: 2026-12-03
+pubDate: 2026-12-03T00:06:34+01:00
 category: "AI Research"
 tags: ["LLM", "MiniMax M4", "MoE", "Sparse Attention", "Reinforcement Learning", "Inference"]
 keywords: ["MiniMax M4", "MoE 混合專家", "MSA2 前瞻稀疏注意力", "MFlashKV", "多模態 AI", "強化學習 RL", "LLM 推理最佳化", "開源權重模型", "AI 工程師", "AI 研究員"]

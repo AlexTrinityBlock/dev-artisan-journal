@@ -1,7 +1,7 @@
 ---
 title: "数据墨水比：Edward Tufte 的量化图形极简设计哲学"
 description: "深入剖析 Edward Tufte 的数据墨水比、如何去除图表垃圾（chartjunk），以及为分布式系统实现高效率数据可视化的架构思考。"
-pubDate: 2026-08-24
+pubDate: 2026-08-24T01:41:16+08:00
 category: "DataViz"
 tags: ["DataViz", "EdwardTufte", "DesignTokens", "Architecture", "Frontend"]
 keywords: ["Data-Ink Ratio", "数据墨水比", "Edward Tufte", "数据可视化", "Design Tokens", "设计系统", "前端架构", "可观测性仪表板", "资深前端工程师", "System Design"]

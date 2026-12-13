@@ -1,7 +1,7 @@
 ---
 title: "LangChain 如何通過 ISO/IEC 42001 人工智能治理認證"
 description: "LangChain 如何用 agent lake 與 LangSmith 通過 ISO/IEC 42001，以及 trace 單獨仍然證明不了什麼。"
-pubDate: 2026-11-25
+pubDate: 2026-11-25T23:27:38+01:00
 category: "AI"
 tags: ["代理治理", "ISO 42001", "可觀測性", "LangSmith", "AI 管理"]
 keywords: ["ISO/IEC 42001", "LangChain Agent Lake", "LangSmith", "AI 治理", "LLM 可觀測性", "LLMOps", "Agentic AI", "Agent 系統架構", "AI 工程師", "Production AI"]

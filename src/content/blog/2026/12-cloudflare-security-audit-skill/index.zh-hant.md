@@ -1,7 +1,7 @@
 ---
 title: "從 450 行 Skill 到 128 庫漏洞掃描 Harness：拆解 Cloudflare security-audit-skill 與雙模型對抗架構"
 description: "深入解析 Cloudflare 開源的 security-audit-skill（單元審查、六階段深審、Diff 閘門）如何演進為 VDH + VVS 雙階段漏洞挖掘 Harness，在 145 個儲存庫中將 20,799 筆候選收斂為 7,245 筆高可信漏洞。"
-pubDate: 2026-12-11
+pubDate: 2026-12-11T06:28:08+01:00
 category: "安全工程與 Agent 系統"
 tags: ["cloudflare", "security-audit", "agent-skills", "vulnerability-harness", "ai-agents", "appsec"]
 keywords: ["Cloudflare security-audit-skill", "Agent Skills", "漏洞驗證 Harness", "VDH VVS 管線", "自動化 AppSec", "AI 安全", "DevSecOps", "Agentic AI", "資安架構師", "AI 工程師"]

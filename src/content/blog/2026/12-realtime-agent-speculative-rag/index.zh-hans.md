@@ -1,7 +1,7 @@
 ---
 title: "20 秒 SLA 内的实时查询 Agent 架构：并行投机生成、系统直连验证与后台知识库沉淀"
 description: "当 Agent 必须在 20 秒内生成 PromQL 并给出可信答案时，单线程试错循环注定超时。本文拆解“线上快路径＋后台慢循环”双循环架构：并行执行多个 Agent 投机生成、直连 Prometheus 验证并选优、超时即丢弃，再由后台 Agent 异步测试沉淀进知识库，让下一次查询通过 RAG 越跑越快、越准。"
-pubDate: 2026-12-03
+pubDate: 2026-12-03T00:35:11+01:00
 category: "Engineering"
 tags: ["AI Agents", "PromQL", "Prometheus", "Speculative Execution", "RAG", "Real-Time Systems"]
 keywords: ["实时查询 AI Agent", "并行投机执行", "PromQL 自动生成", "Prometheus 直连验证", "后台知识库沉淀", "RAG 知识库", "20 秒 SLA 架构", "AI 工程师", "Agentic AI", "AIOps 可观测性"]

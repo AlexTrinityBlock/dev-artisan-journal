@@ -1,7 +1,7 @@
 ---
 title: "从 httpx 换成 httpx2：Pydantic 接手维护的 Lockstep Fork 与 OpenAI SDK v3.0.0 迁移指南"
 description: "深入解析 Pydantic 接手维护的 httpx2 包：与 httpcore2 锁定版本的 monorepo 架构、OS truststore、惰性连接池检查、原生 SSE 与 WebSockets，以及 OpenAI Python SDK 自 3.0.0 起改用 httpx2 的实战迁移要点。"
-pubDate: 2026-12-06
+pubDate: 2026-12-06T22:04:52+01:00
 category: "Backend"
 tags: ["httpx2", "httpx", "Pydantic", "OpenAI SDK", "Python", "HTTP Client", "TLS"]
 keywords: ["httpx2", "httpcore2", "Pydantic", "OpenAI Python SDK v3", "Python HTTP 客户端", "SSE 流式传输", "OS Truststore", "后端工程师", "AI 工程师", "API 基础设施"]

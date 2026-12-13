@@ -1,7 +1,7 @@
 ---
 title: "Cloudflare Code Mode MCP Server 深度解析：在 V8 Isolate 中處理巨量 API 與大型資料"
 description: "深入解析 Cloudflare Code Mode MCP Server（@cloudflare/codemode）架構：如何透過 DynamicWorkerExecutor、env.LOADER 與 search/execute 模式，將超過 2,500 個 OpenAPI 端點從 117 萬 Tokens 壓縮至約 1,000 Tokens，並將大型資料過濾隔離在 LLM 上下文之外。"
-pubDate: 2026-12-13
+pubDate: 2026-12-13T07:42:52+01:00
 category: "AI Infrastructure"
 tags: ["Cloudflare Workers", "MCP", "Code Mode", "V8 Isolates", "AI Agents", "OpenAPI", "TypeScript", "AI Infrastructure"]
 keywords: ["Cloudflare Code Mode MCP Server", "@cloudflare/codemode 教學", "DynamicWorkerExecutor", "Worker Loader env.LOADER", "codeMcpServer", "openApiMcpServer", "V8 Isolate 沙盒隔離", "MCP 大型資料處理", "Token Tax 工具稅", "延遲倍增 Latency Multiplication", "search 與 execute 模式", "ToolDispatcher RPC", "globalOutbound null 網路隔離", "Durable Objects CodemodeRuntime", "TypeScript AST SDK 自動生成", "OpenAPI 2500 端點 1000 tokens", "AI Agent 上下文最佳化", "MCP 6000 tokens 截斷機制"]

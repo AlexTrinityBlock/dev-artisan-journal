@@ -1,7 +1,7 @@
 ---
 title: "OAuth 2.0 & OAuth 2.1 Explained Down to Every Micro-Step: From HTTP 302 and SHA-256 to PKCE, DPoP, and Refresh Rotation"
 description: "An unhurried, zero-to-mastery guide for developers who know basic HTTP and hashing: walk step by step through every redirect, A → B flow diagram, SHA-256 challenge, grant type, and OAuth 2.1 (draft-ietf-oauth-v2-1-17) defense — with live Web Crypto PKCE and Refresh Rotation labs."
-pubDate: 2026-11-30
+pubDate: 2026-11-30T04:07:11+01:00
 category: "Security"
 tags: ["OAuth 2.0", "OAuth 2.1", "PKCE", "Security", "HTTP", "Cryptography"]
 keywords: ["OAuth 2.0", "OAuth 2.1", "PKCE", "DPoP", "Refresh Token Rotation", "Web Crypto API", "API Security", "Authentication", "Security Engineer", "Senior Backend Engineer"]

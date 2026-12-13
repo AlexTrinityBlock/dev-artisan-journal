@@ -1,7 +1,7 @@
 ---
 title: "Chronos-3 深度解析：用自然語言引導時間序列預測模型"
 description: "Amazon 發布開源時間序列基礎模型 Chronos-3（25M 至 1.5B 參數、支援 32K 上下文），結合凍結的 Qwen3-Embedding-0.6B 與受限詞彙 LLM 翻譯架構，在 fev-text 基準平均降低約 30% 預測誤差，且比直接讓 LLM 預測快 12 倍、成本省 98%。"
-pubDate: 2026-12-08
+pubDate: 2026-12-08T16:47:14+01:00
 category: "AI"
 tags: ["Time Series", "Chronos-3", "Foundation Models", "Forecasting", "Amazon Science", "LLM"]
 keywords: ["Chronos-3", "時間序列基礎模型", "Qwen3-Embedding-0.6B", "fev-text 基準測試", "自然語言預測引導", "Amazon Science", "多模態 AI", "機器學習工程師", "AI 工程師", "LLMOps"]

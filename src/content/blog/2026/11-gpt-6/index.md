@@ -1,7 +1,7 @@
 ---
 title: "OpenAI's GPT-6 to 6.2 Family Explained: From Astra's Frontier Leap to Sol, Terra, 6.2 Efficiency, and GPT-6 Cyber"
 description: "Part 3 of the 2026 Frontier Models series breaks down OpenAI's 11-week GPT-6 rollout—covering GPT-6 Astra, Sol & Luna, 6.1 Sol & Terra, 6.2 Astra & Sol, GPT-6 Cyber, 1.05M-token context economics, and a closing cross-lab matrix comparing Gemini 4, Claude 5.5, and GPT-6 to 6.2."
-pubDate: 2026-11-28
+pubDate: 2026-11-28T20:09:04+01:00
 category: "AI"
 tags: ["OpenAI", "GPT-6", "Frontier Models", "Reasoning Models", "Computer Use", "Cybersecurity", "AI Agents"]
 keywords: ["OpenAI GPT-6", "GPT-6.2 Astra Sol Terra", "GPT-6 Cyber", "Frontier Models 2026", "Reasoning Models", "Computer Use Agents", "1M Context Economics", "Agentic AI", "AI Engineer", "Production AI"]

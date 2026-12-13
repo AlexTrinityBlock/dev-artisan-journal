@@ -1,7 +1,7 @@
 ---
 title: "Nano Banana 3 & Its Open-Source Ecosystem: From Native RGBA Layers to Zero-SDK Live2D"
 description: "A complete guide to Google DeepMind's Nano Banana 3 (Dec 8, 2026), its benchmarks and API pricing, and standout GitHub apps like Misakago/langcore-live2d-studio, banana3-25d-parallax, and playbanana3."
-pubDate: 2026-12-10
+pubDate: 2026-12-10T23:44:42+01:00
 category: "AI Systems"
 tags: ["nano-banana-3", "gemini", "live2d", "webgl2", "image-generation", "open-source"]
 keywords: ["Nano Banana 3", "Google DeepMind", "Multimodal AI", "Native RGBA Layers", "Live2D", "WebGL2", "2.5D Parallax", "Image Generation", "AI Engineer", "Creative AI Engineering"]

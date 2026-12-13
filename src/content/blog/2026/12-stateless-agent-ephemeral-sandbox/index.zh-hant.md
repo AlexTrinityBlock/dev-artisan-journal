@@ -1,7 +1,7 @@
 ---
 title: "無狀態 AI Agent 沙箱實戰：用「下載 → 執行 → 回傳靜態儲存 → 還原」安全完成複雜檔案編輯"
 description: "當 AI Agent 需要執行多檔重構、編譯檢查、ffmpeg 轉檔或 AST 腳本時，保留長期有狀態容器會累積髒資料與跨租戶風險。本文完整拆解「下指令 → 下載 → 隔離執行 → 回傳安全靜態儲存 → 快速還原」五步驟無狀態即拋型沙箱架構，比較 OverlayFS、tmpfs 與容器快照還原延遲，並提供可直接落地的安全檢查清單。"
-pubDate: 2026-12-07
+pubDate: 2026-12-07T17:27:09+01:00
 category: "Systems"
 tags: ["AI Agents", "Sandboxing", "Containers", "Object Storage", "OverlayFS", "Architecture"]
 keywords: ["無狀態 AI Agent 沙箱", "即拋型容器沙箱", "OverlayFS 毫秒級還原", "Pre-signed 物件儲存邊界", "多租戶安全隔離", "Agent 程式碼執行環境", "AI 工程師", "Agentic AI 架構", "雲端原生安全", "系統架構設計"]

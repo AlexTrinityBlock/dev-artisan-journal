@@ -1,7 +1,7 @@
 ---
 title: "MiniMax M4: 2.74T MoE Scaling, MSA2 Lookahead, and 28-Expert RL Under Compute Constraints"
 description: "Inside MiniMax M4, a 2.74T-total / 66B-active multimodal MoE with a 1M-token context window combining MSA2 lookahead sparse attention, MFlashKV SSD offloading, and 28 RL experts distilled via MOPD to win 27 of 30 open-weight SOTA benchmarks."
-pubDate: 2026-12-03
+pubDate: 2026-12-03T00:06:34+01:00
 category: "AI Research"
 tags: ["LLM", "MiniMax M4", "MoE", "Sparse Attention", "Reinforcement Learning", "Inference"]
 keywords: ["MiniMax M4", "Mixture of Experts", "MoE", "MSA2 Lookahead", "MFlashKV", "Multimodal AI", "Reinforcement Learning", "LLM Inference", "Open-Weight LLM", "AI Research Engineer"]

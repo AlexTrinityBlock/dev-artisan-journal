@@ -1,7 +1,7 @@
 ---
 title: "CycloneDX VEX 完整解析：用机器可读的可利用性声明终结 SBOM 告警疲劳"
 description: "深入解析 OWASP CycloneDX VEX（Vulnerability Exploitability eXchange）：为何仅有 SBOM 会导致告警疲劳、VEX 与 VDR 的区别、CycloneDX 1.6/1.7 的 6 种分析状态与 9 种理由代码、通过 BOM-Link（urn:cdx）解耦管理、完整 JSON 示例，以及与 OpenVEX、CSAF 的对比。"
-pubDate: 2026-12-06
+pubDate: 2026-12-06T10:02:01+01:00
 category: "Security"
 tags: ["CycloneDX", "VEX", "SBOM", "Supply Chain Security", "Vulnerability Management", "OWASP", "DevSecOps"]
 keywords: ["CycloneDX VEX", "OWASP CycloneDX 1.7", "SBOM", "BOM-Link urn:cdx", "OpenVEX", "CSAF", "软件供应链安全", "DevSecOps", "漏洞管理", "安全架构师"]

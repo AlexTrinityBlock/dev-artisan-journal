@@ -1,7 +1,7 @@
 ---
 title: "在网页上加入可以拖拽的会动角色"
 description: "从精灵图（Sprite）与 AI 生图＋Python 像素变形产线讲起，一步一步拆解如何用单张立绘、manifest.json、两层 position: fixed 与 Pointer Events，在网页上做出不挡操作、会呼吸又能拖拽甩动的角色。"
-pubDate: 2026-11-28
+pubDate: 2026-11-28T08:25:57+01:00
 updatedDate: 2026-11-29
 category: "Web"
 tags: ["精灵图", "动画", "CSS", "Pointer Events", "requestAnimationFrame", "无障碍", "Web"]

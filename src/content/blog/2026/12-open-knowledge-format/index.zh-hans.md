@@ -1,7 +1,7 @@
 ---
 title: "Open Knowledge Format (OKF) v0.3 深度解析：纯 Markdown、信任分级与 AI Agent 的可认证计算"
 description: "深入解析开放知识格式 Open Knowledge Format (OKF v0.3)：如何将 LLM-wiki 模式标准化为可移植的 Markdown + YAML 知识包、通过 provenance 与信任分级治理 Agent 知识库、以 Attested Computation 锁定关键数值计算，并对比 OKF 与 llms.txt、RAG 及 Agent Skills 的分工。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T20:39:12+01:00
 category: "AI"
 tags: ["Open Knowledge Format", "OKF", "AI Agents", "Markdown", "Knowledge Graph", "Data Analytics", "Agent Skills"]
 keywords: ["Open Knowledge Format", "OKF v0.3", "LLM-wiki 模式", "YAML frontmatter 知识包", "可认证计算 Attested Computation", "OKF 信任分级", "llms.txt 与 RAG 对比", "okf-generate okf-consume Agent Skills"]

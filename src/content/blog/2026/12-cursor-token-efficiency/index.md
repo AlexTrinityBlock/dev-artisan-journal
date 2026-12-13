@@ -1,7 +1,7 @@
 ---
 title: "How Cursor Cut AI Agent Token Costs by 7% Without Losing Quality"
 description: "An accessible breakdown of Cursor's September 2026 engineering post on agent harness efficiency: trimming system prompts by 66%, offloading rarely used tools, placing explicit GPT-5.6 cache breakpoints, numbering every 10th line, and taming subagent overhead."
-pubDate: 2026-12-10
+pubDate: 2026-12-10T15:58:00+01:00
 category: "AI Engineering"
 tags: ["ai-agents", "cursor", "token-efficiency", "prompt-caching", "llm-harness"]
 keywords: ["Cursor Token Efficiency", "Prompt Caching", "GPT-5.6 Cache Breakpoints", "Agent Harness", "Token Optimization", "Context Engineering", "KV Cache", "LLMOps", "AI Engineer", "Coding Agents"]

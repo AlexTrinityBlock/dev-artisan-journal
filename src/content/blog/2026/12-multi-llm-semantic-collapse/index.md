@@ -1,7 +1,7 @@
 ---
 title: "Multi-LLM Systems Exhibit Robust Semantic Collapse: Why Multi-Agent Loops Expand Vocabulary While Meaning Contracts"
 description: "A deep dive into arXiv:2605.17193: how inference-only multi-LLM loops expand cumulative vocabulary up to 36x while semantic diversity plateaus at 0.192 cosine distance, resisting 13 interventions."
-pubDate: 2026-12-03
+pubDate: 2026-12-03T15:53:50+01:00
 category: "AI Research"
 tags: ["Multi-Agent", "LLM", "Semantic Collapse", "Paper Review", "AI Systems"]
 keywords: ["Multi-LLM Systems", "Semantic Collapse", "Multi-Agent Systems", "Lexical-Semantic Decoupling", "AI Research", "Agentic AI", "LLM Evaluation", "Cosine Distance", "AI Engineer", "AI Safety"]

@@ -1,7 +1,7 @@
 ---
 title: "Antigravity CLI (agy) Complete Guide: Slash Commands, SubAgents, and Customizations"
 description: "A practical, zero-to-power-user guide to Google Antigravity CLI (agy) featuring two interactive HTML/CSS/JS labs, architecture diagrams, and verified workflows for slash commands, reactive SubAgents, AGENTS.md, Skills, Hooks, and MCP."
-pubDate: 2026-11-29
+pubDate: 2026-11-29T11:34:56+01:00
 category: "AI"
 tags: ["Antigravity", "CLI", "AI Agent", "SubAgent", "Developer Tools", "Automation"]
 keywords: ["Antigravity CLI", "agy CLI", "Agentic AI", "SubAgent Architecture", "Model Context Protocol", "AGENTS.md", "Context Engineering", "AI Coding Agent", "AI Engineer", "Developer Productivity"]

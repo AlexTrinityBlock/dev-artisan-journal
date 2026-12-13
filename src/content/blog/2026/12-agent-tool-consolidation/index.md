@@ -1,7 +1,7 @@
 ---
 title: "Why Fewer, Consolidated Tools Beat Tool Sprawl: Cutting Token Overhead and Attention Dilution in AI Agents"
 description: "Exposing dozens of per-operation CRUD tools inflates prompt tokens and dilutes LLM attention. Backed by arXiv research, consolidating operations into a single action-multiplexed tool such as schedule cuts schema size by 71.4% while keeping agents inside the optimal tool-count sweet spot."
-pubDate: 2026-12-07
+pubDate: 2026-12-07T18:28:57+01:00
 category: "AI"
 tags: ["AI Agents", "Tool Use", "MCP", "Prompt Engineering", "Token Optimization", "Architecture"]
 keywords: ["Tool Consolidation", "Action-Multiplexed Tools", "JSON Schema Optimization", "Token Optimization", "Attention Dilution", "Model Context Protocol (MCP)", "Context Engineering", "Agentic AI", "AI Engineer", "System Design"]

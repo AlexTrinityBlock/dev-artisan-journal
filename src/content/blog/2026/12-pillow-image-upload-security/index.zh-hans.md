@@ -1,7 +1,7 @@
 ---
 title: "图片上传安全处理秘诀（Pillow 实务笔记）：从解压炸弹、Polyglot 夹带到 EXIF 转正与像素重编码"
 description: "一份面向生产环境的 Python 与 Pillow 图片上传安全指南：拆解核心防线顺序与 MAX_IMAGE_PIXELS 防御解压炸弹、formats 解码器白名单、verify() 陷阱、exif_transpose() 转正与拆壳重编码清除夹带载荷，以及底层 C 库沙盒隔离与 HTTP 分发安全。"
-pubDate: 2026-12-07
+pubDate: 2026-12-07T16:49:07+01:00
 category: "Security"
 tags: ["Python", "Pillow", "Security", "File Upload", "Backend", "Web"]
 keywords: ["Pillow 图片上传安全", "解压炸弹防御", "Polyglot 夹带攻击", "MAX_IMAGE_PIXELS", "EXIF GPS 脱敏", "像素重编码", "应用安全", "后端工程师", "OWASP 文件上传防护", "Web 安全架构"]

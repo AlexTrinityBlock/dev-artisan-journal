@@ -1,7 +1,7 @@
 ---
 title: "Why Did the Agent Stop?"
 description: "How to prevent AI Agent chat dropouts and reconnect seamlessly using Valkey Streams (XADD, XRANGE, XREAD BLOCK, EXPIRE), round-complete database writes, 15s SSE heartbeats, a 45s client watchdog, and non-blocking async media loading."
-pubDate: 2026-12-09
+pubDate: 2026-12-09T15:04:45+01:00
 category: "Engineering"
 tags: ["AI Agents", "Valkey", "SSE", "Streaming", "System Architecture", "Resilience", "TypeScript", "Distributed Systems"]
 keywords: ["Valkey Streams", "Resilient AI Agent Streaming", "SSE Reconnection", "XADD XRANGE XREAD BLOCK", "15s Heartbeat 45s Watchdog", "Round-Complete DB Commit", "Async Media Loading", "AI Engineer", "Distributed Systems", "Real-Time Architecture"]

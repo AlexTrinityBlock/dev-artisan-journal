@@ -1,7 +1,7 @@
 ---
 title: "Cloudflare Open-Sources Infire: Lessons from Building a Rust LLM Inference Engine"
 description: "How Cloudflare built Infire in Rust 2024 with custom CUDA kernels, interleaved prefill pipeline parallelism, and Mooncake RDMA disaggregated prefill/decode—outperforming SGLang on 8x H200 before open-sourcing it under Apache-2.0."
-pubDate: 2026-12-12
+pubDate: 2026-12-12T03:51:12+01:00
 category: "AI Systems"
 tags: ["ai-systems", "rust", "llm-inference", "cloudflare", "cuda", "open-source"]
 keywords: ["Cloudflare Infire", "Rust Inference Engine", "Disaggregated Prefill Decode", "LLM Inference", "Mooncake RDMA", "SGLang", "CUDA Kernels", "AI Systems Engineering", "MLOps", "AI Engineer"]

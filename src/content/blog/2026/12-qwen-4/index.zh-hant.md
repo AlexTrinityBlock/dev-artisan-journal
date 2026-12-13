@@ -1,7 +1,7 @@
 ---
 title: "Qwen 4 全面解析：Qwen4-Max、Qwen4-35B-A3B／FP8 與 Qwen3.8-Flash-Next 混合架構演進"
 description: "深入剖析阿里巴巴 Qwen 4 兩階段發布歷程：從 Qwen3.8-Flash-Next 架構預覽、2.4T 參數旗艦 Qwen4-Max API，到 2026 年 12 月 4 日開源的 Apache 2.0 原生多模態 MoE 模型 Qwen4-35B-A3B 與 FP8 版本，完整拆解 40 層混合解碼器、4 路門控殘差、可卸載 N-gram PLE、MTP 推測解碼與實測效能。"
-pubDate: 2026-12-05
+pubDate: 2026-12-05T01:31:40+01:00
 category: "AI Models"
 tags: ["Qwen", "Qwen 4", "Qwen4-35B-A3B", "Qwen4-Max", "MoE", "Apache 2.0"]
 keywords: ["Qwen 4", "Qwen4-35B-A3B", "Qwen4-Max", "混合線性稀疏注意力", "MoE 混合專家模型", "N-gram PLE 卸載", "1M 上下文視窗", "開源大語言模型", "AI 工程師", "LLM 推論架構"]

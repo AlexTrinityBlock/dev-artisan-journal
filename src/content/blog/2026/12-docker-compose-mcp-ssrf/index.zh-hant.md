@@ -1,7 +1,7 @@
 ---
 title: "Docker Compose 內的隱密小徑：自訂 HTTP MCP Client Agent 應用的安全啟示"
 description: "當開源 Docker Compose 架構的 Coding Agent 允許使用者自訂 HTTP MCP Server 時，為何會形成直通容器內網服務與宿主機內網的三跳式 SSRF 攻擊路徑？深入拆解雙網路隔離（internal: true）、IP 釘選出口代理與零信任內部驗證防禦架構。"
-pubDate: 2026-12-06
+pubDate: 2026-12-06T23:20:26+01:00
 category: "Security"
 tags: ["Docker Compose", "MCP", "SSRF", "AI Agents", "Network Security", "Zero Trust", "Containers"]
 keywords: ["Docker Compose 安全", "Model Context Protocol (MCP)", "SSRF 橫向移動", "雙網路隔離", "零信任容器架構", "AI 安全", "DevSecOps", "Agentic AI", "資安架構師", "雲原生安全"]

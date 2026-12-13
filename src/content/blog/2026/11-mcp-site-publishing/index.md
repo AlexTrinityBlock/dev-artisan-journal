@@ -1,7 +1,7 @@
 ---
 title: "Publishing Through MCP"
 description: "How my freelance showcase site's latest-articles section now lets an AI Agent draft, update, attach images, and directly publish articles through MCP — using a scoped key, a short-lived RustFS presigned upload URL, and a database-backed publishing flow."
-pubDate: 2026-11-25
+pubDate: 2026-11-25T23:14:09+01:00
 category: "AI"
 tags: ["MCP", "Spring Boot", "RustFS", "S3", "Architecture"]
 keywords: ["Model Context Protocol (MCP)", "Spring Boot", "RustFS", "S3 Presigned URL", "AI Agent Publishing", "CMS Automation", "Backend Architecture", "Agentic AI", "AI Engineer", "Senior Backend Engineer"]

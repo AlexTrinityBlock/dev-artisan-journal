@@ -1,7 +1,7 @@
 ---
 title: "當乾淨資料反而啟動後門：評析 Anthropic〈順勢學習〉與訓練資料稀釋悖論"
 description: "深度評析 Anthropic Alignment Science 最新研究《Diluting Poisoned Fine-Tuning Data Can Strengthen Its Effect》：為何單獨訓練無效的毒化微調資料，混入乾淨對照資料後反而讓異常人格飆升至 72%、MNIST 後門成功率達 60%，以及孤立資料審計為何會失效。"
-pubDate: 2026-12-10
+pubDate: 2026-12-10T14:34:59+01:00
 category: "AI Safety"
 tags: ["ai-safety", "alignment", "data-poisoning", "fine-tuning"]
 keywords: ["Anthropic Alignment Science", "順勢學習", "訓練資料毒化", "後門觸發器", "AI 安全", "LLM 微調", "對照資料", "模型對齊", "AI 資安", "機器學習工程師"]

@@ -1,7 +1,7 @@
 ---
 title: "Freehand: When The Bitter Lesson Comes to Agent Harnesses"
 description: "Microsoft Research's Freehand replaces multi-thousand-token prompts, dozens of specialized tools, and fixed auto-compaction with a ~0.35K static prefix, a single bash primitive, and model-editable transcript.json self-management—achieving +5.1 pp higher scores at 49% lower cost across 11 frontier settings."
-pubDate: 2026-12-05
+pubDate: 2026-12-05T11:40:58+01:00
 category: "AI Agents & Systems"
 tags: ["AI Agents", "Agent Harness", "Freehand", "The Bitter Lesson", "LLM Evaluation", "Microsoft Research"]
 keywords: ["Freehand", "Agentic AI", "Agent Harness", "The Bitter Lesson", "Microsoft Research", "Context Engineering", "Bash Agent", "LLM Evaluation", "AI Engineer", "AI Systems Architecture"]

@@ -1,7 +1,7 @@
 ---
 title: "Exploring File Uploads and Downloads in MCP: How io.modelcontextprotocol/files Moves Big Files Without Blowing Up Your LLM"
 description: "A plain-English yet protocol-deep guide to the official MCP File Uploads and Downloads extension (io.modelcontextprotocol/files) — covering x-mcp-file, stateless MRTR retries, direct HTTPS transfers, credentials omit vs. include, security walls, and two interactive HTML/CSS/JS labs."
-pubDate: 2026-11-30
+pubDate: 2026-11-30T04:07:10+01:00
 category: "AI"
 tags: ["MCP", "AI Agents", "Protocol", "Security", "HTTP", "JSON-RPC"]
 keywords: ["Model Context Protocol (MCP)", "io.modelcontextprotocol/files", "x-mcp-file", "MRTR", "MCP File Uploads", "HTTPS Direct Transfer", "Agentic AI", "Application Security", "AI Engineer", "System Design"]

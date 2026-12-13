@@ -1,7 +1,7 @@
 ---
 title: "Freehand 深度解析：当〈苦涩的教训〉来到 AI Agent 外壳（Harness）"
 description: "微软亚洲研究院 Freehand（arXiv:2612.02442）深度解析：以 ~0.35K 静态提示前缀、单一 bash 原语与 transcript.json 记忆自我管理取代厚重预设规则，在五大前沿基准测试中实现平均 +5.1 pp 分数提升与 49% 成本下降。"
-pubDate: 2026-12-05
+pubDate: 2026-12-05T11:40:58+01:00
 category: "AI Agents & Systems"
 tags: ["AI Agents", "Agent Harness", "Freehand", "The Bitter Lesson", "LLM Evaluation", "Microsoft Research"]
 keywords: ["Freehand", "Agentic AI", "Agent Harness", "The Bitter Lesson", "微软亚洲研究院", "Context Engineering", "Bash Agent", "AI 工程师", "AI 智能体架构", "LLM 评测"]

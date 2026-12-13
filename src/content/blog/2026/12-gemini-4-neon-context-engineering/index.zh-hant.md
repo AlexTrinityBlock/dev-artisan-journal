@@ -1,7 +1,7 @@
 ---
 title: "減少鷹架、放大訊號：從 Gemini 4 Neon 看 Context Engineering 的五大轉變"
 description: "深度解析 Philipp Schmid 針對 Gemini 4 Neon 調整 Context Engineering 的五大實戰原則：移除死板禁令、以嚴格 Schema 取代 Few-shot、按需載入 Skill、視覺化自我驗證，以及用 Phase Handoff 取代中途壓縮。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T02:02:20+01:00
 category: "AI Engineering"
 tags: ["gemini-4-neon", "context-engineering", "ai-agents", "skills", "prompt-cache", "tooling"]
 keywords: ["Gemini 4 Neon", "Context Engineering", "上下文工程", "Agentic AI", "Agent Skills", "Prompt Caching", "Tool Calling Schema", "AI 工程師", "LLMOps", "AI 代理架構"]

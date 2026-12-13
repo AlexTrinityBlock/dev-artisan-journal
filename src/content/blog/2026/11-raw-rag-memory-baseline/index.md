@@ -1,7 +1,7 @@
 ---
 title: "Raw History Is the Memory System: What a Naive RAG Baseline Exposes"
 description: "A close reading of arXiv:2610.30755: the deliberately simple Raw-RAG baseline does no summarization, graph-building, or memory rewriting. It only indexes raw history, retrieves 128 candidates, reranks to 15, and answers — yet it beat other memory systems in six of seven evaluation settings, where each setting pairs one benchmark with one reader model."
-pubDate: 2026-11-11
+pubDate: 2026-11-11T22:24:40+01:00
 category: "AI"
 tags: ["RAG", "Memory", "LLM", "PaperNotes", "Retrieval"]
 keywords: ["arXiv:2610.30755", "Raw-RAG", "Agent Memory", "RAG", "Reranking", "Information Retrieval", "LLM Evaluation", "Context Engineering", "AI Engineer", "Production AI"]

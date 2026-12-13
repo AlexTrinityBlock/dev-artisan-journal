@@ -1,7 +1,7 @@
 ---
 title: "Qwen 4 Explained: Hybrid Linear-Sparse Architecture, 20.5B N-gram Offloading, and the Qwen4-35B-A3B & Qwen4-Max Rollout"
 description: "A technical breakdown of Alibaba's Qwen 4 series—from the Qwen3.8-Flash-Next preview and 2.4T Qwen4-Max API to the open-weight Apache 2.0 Qwen4-35B-A3B with 1M context, 4-stream Gated Residual, and Layer-2 N-gram PLE."
-pubDate: 2026-12-05
+pubDate: 2026-12-05T01:31:40+01:00
 category: "AI Models"
 tags: ["Qwen", "Qwen 4", "Qwen4-35B-A3B", "Qwen4-Max", "MoE", "Apache 2.0"]
 keywords: ["Qwen 4", "Qwen4-35B-A3B", "Qwen4-Max", "Hybrid Linear-Sparse Attention", "Mixture of Experts (MoE)", "N-gram PLE Offloading", "1M Context Window", "Open-Weight LLM", "AI Engineer", "LLM Inference"]

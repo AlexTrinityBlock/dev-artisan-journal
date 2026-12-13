@@ -1,7 +1,7 @@
 ---
 title: "為 AI Agent 設計多關鍵字 grep 與 search 工具：單次呼叫、更廣覆蓋、更省力"
 description: "分享實戰經驗：為何讓 Agent 的 grep 與 search 工具一次接受多個關鍵字（queries[]），能大幅減少模型來回呼叫、同時覆蓋同義詞與命名變體，並去重合併上下文。"
-pubDate: 2026-11-30
+pubDate: 2026-11-30T02:22:16+01:00
 category: "AI"
 tags: ["AI Agents", "Tool Design", "ripgrep", "MCP", "Search"]
 keywords: ["AI Agents", "多關鍵字搜尋", "ripgrep", "Agent 工具設計", "Model Context Protocol (MCP)", "Context Engineering", "Agent 系統架構", "LLM 工具呼叫", "AI 工程師", "Production AI"]

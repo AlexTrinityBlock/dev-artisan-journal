@@ -1,7 +1,7 @@
 ---
 title: "PostgreSQL + Apache AGE Explained: From Knowledge Graph Triples to Hybrid SQL + openCypher in One Database"
 description: "A beginner-friendly yet deeply technical guide to graph knowledge bases, RDF triples, PostgreSQL's extension engine, Apache AGE v1.8.0 internals, hands-on hybrid SQL + openCypher + pgvector GraphRAG queries, and commercial licensing."
-pubDate: 2026-11-30
+pubDate: 2026-11-30T05:08:59+01:00
 category: "Data"
 tags: ["PostgreSQL", "Apache AGE", "Graph Database", "Knowledge Graph", "openCypher", "Database"]
 keywords: ["PostgreSQL", "Apache AGE", "openCypher", "pgvector", "GraphRAG", "Knowledge Graph", "Hybrid SQL Graph Query", "RAG Architecture", "Database Internals", "Staff Data Engineer"]

@@ -1,7 +1,7 @@
 ---
 title: "AI Agent 的苦涩教训：一句「完整数据清点」引发的无效压缩死亡螺旋与高密度状态架构"
 description: "红队测试里一句「请做一份完整资料清点。」，让 AI Agent 在文件系统中陷入「上下文塞满 → 无效压缩 → 上下文塞满 → 无效压缩」的死亡螺旋，烧光大量 Token 却毫无进展。本文拆解为何压缩必须保留致密的有效信息，并给出可落地的四槽位高密度压缩架构。"
-pubDate: 2026-12-01
+pubDate: 2026-12-01T11:04:45+01:00
 category: "AI"
 tags: ["AI Agents", "Context Engineering", "Compaction", "Red Teaming", "Architecture"]
 keywords: ["Agent 上下文压缩", "Dense State Ledger", "Context Engineering", "Agent 红队测试", "Token 优化", "死循环防护", "Agentic AI", "LLMOps", "AI 工程师", "Agent 系统架构"]

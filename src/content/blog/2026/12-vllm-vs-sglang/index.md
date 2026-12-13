@@ -1,7 +1,7 @@
 ---
 title: "vLLM vs. SGLang in Late 2026: Architecture, KV Cache, Schedulers, and Production Selection"
 description: "A comprehensive engineering comparison of vLLM and SGLang in December 2026: PyTorch Foundation vs. RadixArk governance, PagedAttention + APC vs. RadixAttention, vLLM V1 vs. Zero-Overhead Batch Scheduler, XGrammar, Disaggregated PD, RL post-training rollout, and a practical production decision matrix."
-pubDate: 2026-12-13
+pubDate: 2026-12-13T05:14:09+01:00
 category: "AI Infrastructure"
 tags: ["vLLM", "SGLang", "LLM Inference", "PagedAttention", "RadixAttention", "AI Infrastructure", "RLHF", "GPU"]
 keywords: ["vLLM vs SGLang 2026", "PagedAttention vs RadixAttention", "vLLM V1 architecture", "SGLang Zero-Overhead Batch Scheduler", "Automatic Prefix Caching APC", "RadixArk SGLang", "PyTorch Foundation vLLM", "XGrammar structured decoding", "Disaggregated Prefill Decode PD", "MoE Expert Parallelism DeepEP", "RL post-training rollout verl", "SGLang Diffusion Flow-GRPO", "vLLM hardware plugins", "LLM serving TTFT benchmark", "Blackwell GB200 NVL72 inference", "production LLM serving engine"]

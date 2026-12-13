@@ -1,7 +1,7 @@
 ---
 title: "MFlashKV：LLM 模型与分布式 NVMe 存储协同设计，实现 HBM 级速度的稀疏注意力推理"
 description: "深度解析 MFlashKV：通过 2 层前置 MoE 前瞻选择、4× Softmax Pool FP4 索引压缩、4 KiB 页对齐共享 KV、全局精确 LRU 缓存与 GPU 主导 RDMA-NVMe 异步 I/O，在 3T 参数 MiniMax-M4 上实现 HBM 级稀疏注意力推理。"
-pubDate: 2026-12-07
+pubDate: 2026-12-07T13:27:01+01:00
 category: "AI Research"
 tags: ["MFlashKV", "Sparse Attention", "KV Cache", "NVMe SSD", "RDMA", "MiniMax M4", "LLM Inference"]
 keywords: ["MFlashKV", "KV Cache", "稀疏注意力", "LLM 推理优化", "NVMe SSD 卸载", "GPU RDMA", "MiniMax M4", "FP4 索引压缩", "AI 系统工程师", "推理基础设施"]

@@ -1,7 +1,7 @@
 ---
 title: "Tiger Data pg_textsearch 深度解析：直接在 PostgreSQL 分頁上實現原生 BM25 全文檢索"
 description: "深入解析 Tiger Data 開源 PostgreSQL 擴充套件 pg_textsearch：為何原生 tsvector/ts_rank 不足、純 C 撰寫的 LSM 風格 MemTable 與不可變磁碟分段架構、Block-Max WAND 剪枝、結合 pgvector 的 RRF 混合搜尋 SQL，以及 MS-MARCO v2 1.38 億文件實測效能。"
-pubDate: 2026-12-06
+pubDate: 2026-12-06T10:02:02+01:00
 category: "Data"
 tags: ["PostgreSQL", "BM25", "Full-Text Search", "Tiger Data", "Hybrid Search", "Database", "Information Retrieval"]
 keywords: ["Tiger Data pg_textsearch", "PostgreSQL 原生 BM25", "全文檢索擴充套件", "Block-Max WAND 剪枝", "pgvector RRF 混合搜尋", "LSM MemTable 架構", "資料庫工程", "AI 工程師", "RAG 檢索架構", "高效能資料庫"]

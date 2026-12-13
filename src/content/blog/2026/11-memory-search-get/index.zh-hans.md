@@ -1,7 +1,7 @@
 ---
 title: "先 Search，再 Get：代理记忆的两个模块"
 description: "代理记忆不是一个模块，而是两个。Search 把语料库缩成排过序的文章编号，Get 把一个文章编号展开成完整、现行的记录。一篇关于“找到”与“读到”之间那道接缝的架构文章。"
-pubDate: 2026-11-23
+pubDate: 2026-11-23T17:02:59+01:00
 category: "AI"
 tags: ["代理", "记忆", "RAG", "检索", "架构"]
 keywords: ["Agent 记忆架构", "Search Then Get", "RAG", "MemGPT", "信息检索", "Context Engineering", "Agent 系统架构", "系统设计", "AI 工程师", "Production AI"]

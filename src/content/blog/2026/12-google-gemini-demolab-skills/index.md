@@ -1,7 +1,7 @@
 ---
 title: "How Google Gemini Ships Production Demos: Inside the 3 Skills of google-gemini/demolab"
 description: "A deep dive into the three official Agent Skills in google-gemini/demolab: deep-research for parallel primary-source synthesis, gemini-frontend-design for anti-template web craft, and nano-banana-parallax for 4K multi-plane 2.5D storytelling with automated WCAG pixel QA."
-pubDate: 2026-12-10
+pubDate: 2026-12-10T23:54:08+01:00
 category: "Agent Engineering"
 tags: ["agent-skills", "gemini", "deep-research", "frontend-design", "nano-banana-3", "playwright"]
 keywords: ["google-gemini/demolab", "Agent Skills", "SKILL.md", "Gemini Frontend Design", "Nano Banana 3", "Deep Research Agent", "Playwright QA", "Agentic AI", "AI Engineer", "Frontend AI"]

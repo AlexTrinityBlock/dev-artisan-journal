@@ -1,7 +1,7 @@
 ---
 title: "GPT-6.3 Astra: Native Audio-Video Perception, 24-Hour Persistent Mode, and 10x Cheaper Agentic Coding"
 description: "A technical breakdown of OpenAI's GPT-6.3 Astra—covering Terminal-Bench 4.1 cost-efficiency, direct audio/video tokenization on LVBench, physical engineering CAD/PCB workflows, 24-hour Persistent Mode, and Preparedness Framework safety evaluations."
-pubDate: 2026-12-12
+pubDate: 2026-12-12T08:48:35+01:00
 category: "AI Models"
 tags: ["OpenAI", "GPT-6.3 Astra", "Multimodal AI", "Agentic Coding", "Benchmarks"]
 keywords: ["GPT-6.3 Astra", "gpt-6.3-astra", "OpenAI", "Terminal-Bench 4.1", "LVBench", "Persistent Mode", "Native Audio-Video", "Agentic Coding", "Physical Engineering", "Preparedness Framework"]

@@ -1,7 +1,7 @@
 ---
 title: "可以直接打字編輯的網頁"
 description: "一個純前端的標題與內文示範：點一下就能直接打字。文章也說明 plaintext-only 的瀏覽器支援、React 陷阱，以及讓快速編輯不會撞到自己版本的逐區塊儲存佇列。"
-pubDate: 2026-11-25
+pubDate: 2026-11-25T23:14:08+01:00
 category: "Web"
 tags: ["contentEditable", "React", "TanStack Query", "使用者體驗", "Web"]
 keywords: ["contentEditable", "plaintext-only", "React 編輯器架構", "TanStack Query", "樂觀更新 UI", "儲存佇列管線", "前端架構", "Web 標準", "System Design", "資深前端工程師"]

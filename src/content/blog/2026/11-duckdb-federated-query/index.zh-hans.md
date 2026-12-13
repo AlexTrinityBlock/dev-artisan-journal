@@ -1,7 +1,7 @@
 ---
 title: "跨库查询万能工具 DuckDB"
 description: "DuckDB 如何用一个查询联邦 PostgreSQL、MySQL、SQLite、对象存储与 Oracle；以及当发问的是 Oracle 时，需要哪些数据库网关组件。"
-pubDate: 2026-11-26
+pubDate: 2026-11-26T13:37:43+01:00
 category: "Data"
 tags: ["DuckDB", "联邦查询", "Oracle", "ODBC", "数据工程"]
 keywords: ["DuckDB", "联邦查询", "Oracle dg4odbc", "跨数据库分析", "PostgreSQL MySQL SQLite", "数据工程", "湖仓一体架构", "分布式系统", "资深后端架构", "资深数据工程师"]

@@ -1,7 +1,7 @@
 ---
 title: "How LangChain Passed ISO/IEC 42001 AI Governance Certification"
 description: "How LangChain used its agent lake and LangSmith to pass ISO/IEC 42001 — and what traces alone still cannot prove."
-pubDate: 2026-11-25
+pubDate: 2026-11-25T23:27:38+01:00
 category: "AI"
 tags: ["Agent Governance", "ISO 42001", "Observability", "LangSmith", "AI Management"]
 keywords: ["ISO/IEC 42001", "LangChain Agent Lake", "LangSmith", "AI Governance", "LLM Observability", "LLMOps", "Agentic AI", "AI Compliance", "Production AI", "Staff AI Engineer"]

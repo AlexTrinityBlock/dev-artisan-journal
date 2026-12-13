@@ -1,7 +1,7 @@
 ---
 title: "微调 YOLO 到底至少需要几张图？从 1,500 张迷思到 60–130 张域内门槛"
 description: "微调 YOLO 不一定要先标注 1,500 张图像。结合 Bumbaca 与 Borgogno-Mondino (2025) 的玉米幼苗计数实证研究与 Ultralytics 官方指南，拆解为何 60–130 张域内图像即可达标 R² = 0.85，而跨领域数据堆再多依然失败。"
-pubDate: 2026-12-02
+pubDate: 2026-12-02T03:03:41+01:00
 category: "AI"
 tags: ["YOLO", "计算机视觉", "模型微调", "目标检测", "RT-DETR", "数据集工程"]
 keywords: ["YOLO 模型微调", "最小数据集规模", "60-130 张域内图像", "Ultralytics YOLO", "计算机视觉工程", "目标检测", "RT-DETR", "数据集工程", "MLOps", "AI 工程师"]

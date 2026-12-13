@@ -1,7 +1,7 @@
 ---
 title: "Modern Web Guidance：让编码代理不再错过现代网页平台"
 description: "原生 dialog、popover、自动长高的字段与互斥手风琴等编码代理常跳过的模式，全部实时演示；再加上教会代理使用它们的开源 Modern Web Guidance 技能。"
-pubDate: 2026-11-22
+pubDate: 2026-11-22T03:18:47+01:00
 category: "Web"
 tags: ["网页平台", "Baseline", "编码代理", "工具链", "Chrome"]
 keywords: ["Modern Web Guidance", "Web Platform Baseline", "原生 Dialog", "Popover API", "编码代理", "Agent Skills", "HTML CSS", "前端工程师", "AI 工程师", "资深前端架构"]

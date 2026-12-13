@@ -1,7 +1,7 @@
 ---
 title: "Driving OpenCode from Code: Inside @opencode-ai/sdk and Its In-Memory V2 Evolution"
 description: "An accessible deep dive into @opencode-ai/sdk (v1.19.6) and its V2 successor @opencode/sdk (v2.5.1): how OpenCode goes from a terminal UI to a programmable TypeScript engine, from child-process HTTP servers to zero-hop in-memory routing, sessions, SSE streams, worktrees, and Cloudflare Durable Objects."
-pubDate: 2026-12-10
+pubDate: 2026-12-10T16:14:00+01:00
 category: "AI Engineering"
 tags: ["opencode", "typescript", "ai-agents", "sdk", "sse", "cloudflare-workers"]
 keywords: ["OpenCode SDK", "@opencode-ai/sdk", "@opencode/sdk V2", "TypeScript AI SDK", "SSE Event Streaming", "Cloudflare Durable Objects", "Git Worktree Isolation", "AI Coding Agents", "AI Engineer", "Agentic AI"]

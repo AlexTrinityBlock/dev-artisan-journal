@@ -1,7 +1,7 @@
 ---
 title: "VersityGW（Apache-2.0）深度解析：用 Go 打造的无状态 S3 翻译网关，告别专有存储锁定与授权焦虑"
 description: "给架构师与运维工程师的 Versity S3 Gateway（versitygw v1.11.0，Apache-2.0 协议）完整指南：解析为何越来越多团队从 MinIO 转向无状态 Go/Fiber S3 网关，拆解 POSIX、ScoutFS、Azure Blob、S3 Proxy 与 S3 RDMA 五大后端、IAM 架构、官方性能实测与交互式 CLI 探索器。"
-pubDate: 2026-12-02
+pubDate: 2026-12-02T17:09:42+01:00
 category: "Engineering"
 tags: ["VersityGW", "S3 Gateway", "Apache-2.0", "Go", "Object Storage", "MinIO Alternative", "POSIX"]
 keywords: ["VersityGW", "无状态 S3 网关", "Apache-2.0 对象存储", "Go Fiber Fasthttp S3", "POSIX S3 协议转换", "S3 RDMA 与 ScoutFS", "2026 MinIO 替代方案", "分布式存储架构", "云基础设施工程师", "后端系统架构"]

@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes v1.38 Sneak Peek & Certification Impact: CRI cgroupDriver Breaking Changes, Deprecations, and CKA/CKAD/CKS Readiness"
 description: "A complete, plain-language and engineering breakdown of Kubernetes v1.38 (planned December 16, 2026): KEP-4033 CRI RuntimeConfig cgroup driver discovery, LimitedSwap pod-level memory changes, kubectl/kuberc removals, DRA partitionable devices and Pod-level resources graduating to GA, and the CKA/CKAD/CKS exam timeline."
-pubDate: 2026-12-13
+pubDate: 2026-12-13T02:49:34+01:00
 category: "Kubernetes"
 tags: ["Kubernetes", "Kubernetes v1.38", "CKA", "CKAD", "CKS", "kubeadm", "kubelet", "kubectl", "kuberc", "DRA"]
 keywords: ["Kubernetes v1.38 Sneak Peek", "Kubernetes 1.38 breaking changes", "KEP-4033 cgroupDriver CRI RuntimeConfig", "LegacyCgroupDriverFallback", "kuberc v1 credentialPluginAllowlist", "KUBECTL_REMOTE_COMMAND_WEBSOCKETS removed", "KEP-2837 Pod-level resources LimitedSwap", "KEP-4815 DRA partitionable devices", "KEP-4563 EvictionRequest API", "KEP-5573 cgroup v1 removal", "KEP-5793 ExcludeAdmissionWebhookVirtualResources", "Kubernetes 1.38 CKA CKAD CKS exam", "Kubernetes v1.38 release date December 16 2026"]

@@ -1,7 +1,7 @@
 ---
 title: "Jev 玩贪吃蛇：两个给决策模型的小界面"
 description: "TypeSafe Jev 实践示范：自动播放的文件柜、102 步的结构化贪吃蛇重播，以及 System One schema 与 OpenAI Decisions API 的并排比较。"
-pubDate: 2026-10-18
+pubDate: 2026-10-18T04:18:24+02:00
 category: "AI"
 tags: ["TypeSafe", "Jev", "OpenAI", "AI", "JavaScript", "Interaction"]
 keywords: ["TypeSafe Jev", "OpenAI Decisions API", "决策模型", "结构化输出", "Agentic AI", "AI 工程师", "Agent 系统架构", "TypeScript AI", "Context Engineering", "全栈 AI 开发"]

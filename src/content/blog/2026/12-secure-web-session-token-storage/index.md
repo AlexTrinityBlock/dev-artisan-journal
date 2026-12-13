@@ -1,7 +1,7 @@
 ---
 title: "Securely Storing Web Login Session Tokens: NIST SP 800-63B-4, NIST IR 8587, OWASP ASVS, RFC 10017 BFF, and ISO 27001:2022"
 description: "An engineering blueprint for web login session token generation, __Host- HttpOnly cookie isolation, RFC 10017 BFF architecture, and stateful revocation across seven standards."
-pubDate: 2026-12-09
+pubDate: 2026-12-09T14:52:34+01:00
 category: "Security"
 tags: ["Session Management", "OWASP", "NIST", "OAuth 2.0", "BFF", "Cookies", "ISO 27001", "Web Security"]
 keywords: ["Web Session Security", "NIST SP 800-63B-4", "NIST IR 8587", "OWASP ASVS 5.0", "RFC 10017 BFF", "ISO/IEC 27001:2022", "__Host- HttpOnly Cookie", "Stateful Session Revocation", "Application Security", "Security Engineer"]

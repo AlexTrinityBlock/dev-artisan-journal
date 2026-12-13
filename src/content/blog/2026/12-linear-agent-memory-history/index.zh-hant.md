@@ -1,7 +1,7 @@
 ---
 title: "Agent 對話記憶與線性歷史：為何極簡 Bash 工具與自由模糊檢索更符合 AI 直覺"
 description: "為何結構化的 Message 與 Tool Message 時間線、如 Pi Agent 般的極簡 Bash 工具鏈，以及對線性歷史的自由模糊檢索，能更貼合 AI 直覺並擊敗過度設計的複雜記憶圖譜。"
-pubDate: 2026-12-05
+pubDate: 2026-12-05T16:46:35+01:00
 category: "AI"
 tags: ["AI Agents", "Memory", "Bash Harness", "Pi Agent", "Linear History", "Context Engineering"]
 keywords: ["Agent 記憶", "線性歷史", "Context Engineering", "Bash Harness", "Pi Agent", "Agentic AI", "模糊檢索", "AI 工程師", "LLM 系統", "AI 代理架構"]

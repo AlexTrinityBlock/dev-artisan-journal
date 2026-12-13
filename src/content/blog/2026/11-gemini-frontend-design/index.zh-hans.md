@@ -1,7 +1,7 @@
 ---
 title: "Gemini Frontend Design：用一份 Skill 根治 AI 网页套版与排版失控"
 description: "以交互式 HTML 示例完整拆解 Google Gemini 开源的 gemini-frontend-design 技能：包含实时切换的首屏架构实验室、三字级排版实验、去杂讯开关、克制动效对照与上线前核查表。"
-pubDate: 2026-11-28
+pubDate: 2026-11-28T19:52:22+01:00
 category: "Design"
 tags: ["前端设计", "设计系统", "HTML", "CSS", "编码代理", "Gemini"]
 keywords: ["gemini-frontend-design", "Agent Skills", "AI 编程智能体", "排版纪律", "设计系统", "前端架构", "Context Engineering", "AI 工程师", "资深前端工程师", "Frontend Architecture"]

@@ -1,7 +1,7 @@
 ---
 title: "聊天AI发起连接意外的慢?"
 description: "HTTP/1.1 Keep-Alive 本来就是默认功能，为什么你的聊天 AI 却每次回复都卡顿？带你揪出每次请求重建 HTTPX / OpenAI() Client 的隐形延迟元凶，附上连接时序图、互动延迟模拟器与正确连接池写法。"
-pubDate: 2026-11-30
+pubDate: 2026-11-30T05:09:00+01:00
 category: "AI"
 tags: ["HTTP", "Python", "HTTPX", "OpenAI", "Latency", "Performance"]
 keywords: ["HTTP/1.1 Keep-Alive", "HTTPX 连接池", "AsyncOpenAI", "LLM 延迟优化", "TLS 握手开销", "分布式系统", "Python Asyncio", "Production AI", "资深后端架构", "AI 工程师"]

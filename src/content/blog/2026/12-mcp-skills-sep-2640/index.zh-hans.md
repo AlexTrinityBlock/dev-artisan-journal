@@ -1,7 +1,7 @@
 ---
 title: "MCP Skills 扩展规范（SEP-2640）深度解析：通过 Resources、SHA-256 清单与渐进式披露安全交付 Agent Skills"
 description: "深入剖析官方 MCP Skills 扩展规范（io.modelcontextprotocol/skills，SEP-2640）：能力协商、skill:// URI 结构、skills/list 与 skills/get 清单、resources/directory/read、渐进式披露架构、SHA-256 完整性验证与提示词注入防御。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T00:45:00+01:00
 category: "AI"
 tags: ["MCP", "Model Context Protocol", "SEP-2640", "Agent Skills", "AI 代理", "JSON-RPC", "信息安全"]
 keywords: ["MCP Skills 扩展规范", "SEP-2640", "io.modelcontextprotocol/skills", "Model Context Protocol", "Agent Skills SKILL.md", "skills/list skills/get", "resources/directory/read", "skill:// URI 协议", "MCP 渐进式披露", "MCP Skill SHA-256 验证"]

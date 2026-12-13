@@ -1,7 +1,7 @@
 ---
 title: "Code Execution with MCP: How Anthropic Pioneered Code Mode for Large Data, PII Isolation, and Progressive Tool Discovery"
 description: "A deep-dive engineering guide to Anthropic's 'Code execution with MCP': how modeling MCP servers as a TypeScript filesystem API cuts token usage by 98.7% (150,000 to 2,000 tokens), keeps 10,000-row payloads and PII out of the LLM context, and laid the blueprint for Cloudflare Code Mode, Pydantic Monty, and FastMCP CodeMode."
-pubDate: 2026-12-13
+pubDate: 2026-12-13T07:55:00+01:00
 category: "AI Engineering"
 tags: ["MCP", "Code Mode", "AI Agents", "Anthropic", "Context Engineering", "TypeScript", "Sandboxing", "PII Privacy"]
 keywords: ["Code execution with MCP", "Anthropic Code Mode MCP", "Model Context Protocol optimization", "progressive tool disclosure MCP", "search_tools detail_level", "MCP token reduction 98.7 percent", "intermediate result bloat LLM", "context window overload MCP", "in-sandbox data filtering", "PII tokenization MCP client", "agent state persistence SKILL.md", "Cloudflare Code Mode V8 isolates", "Pydantic Monty sandbox", "FastMCP CodeMode transform", "TypeScript MCP filesystem API", "JSON-RPC tool calling overhead", "TTFT latency reduction agents", "enterprise AI agent security", "large spreadsheet agent processing", "reusable agent skills workspace", "LLM control flow Promise.all", "AI engineering context management"]

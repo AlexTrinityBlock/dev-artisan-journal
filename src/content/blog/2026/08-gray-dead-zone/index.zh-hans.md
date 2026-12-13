@@ -1,7 +1,7 @@
 ---
 title: "灰色死亡区：在色轮上挑选色相的三条规则"
 description: "对 CSS-Tricks「Gray Dead Zone」的简短思考，外加一个交互式 Color Lab：五个 HSL 色轮，用来测试色相间隔、饱和度与明度。"
-pubDate: 2026-08-31
+pubDate: 2026-08-31T01:52:34+08:00
 category: "Design"
 tags: ["Color", "Gradients", "ColorTheory", "CSS", "Design"]
 keywords: ["Gray Dead Zone", "灰色死区", "HSL 色轮", "CSS 渐变", "色彩理论", "UI 工程", "设计系统", "前端架构", "资深前端工程师", "Frontend Engineering"]

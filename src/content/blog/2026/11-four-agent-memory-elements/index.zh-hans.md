@@ -1,7 +1,7 @@
 ---
 title: "4 大 Agent 记忆系统元素：RAG 直觉、SQL 有序查询、Graph 关联与 Line 线性历史"
 description: "一篇关于 AI Agent 记忆系统的实战领悟短文：结合 RAG 直觉（Embedding + BM25）、只读 SQL 有序查询、Graph 关联追踪与 Line 线性时间历史检索，四者混合使用，表现稳定不失手。"
-pubDate: 2026-11-30
+pubDate: 2026-11-30T11:22:58+01:00
 category: "AI"
 tags: ["AI Agents", "Memory", "RAG", "SQL", "Knowledge Graph"]
 keywords: ["AI Agent 记忆架构", "Hybrid RAG", "BM25 与向量检索", "GraphRAG", "知识图谱", "Context Engineering", "Agentic AI", "Agent 系统架构", "AI 工程师", "Production AI"]

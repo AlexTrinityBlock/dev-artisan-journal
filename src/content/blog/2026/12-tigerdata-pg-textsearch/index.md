@@ -1,7 +1,7 @@
 ---
 title: "Tiger Data pg_textsearch Explained: Native BM25 Full-Text Search Inside PostgreSQL"
 description: "An engineering deep dive into Tiger Data's open-source pg_textsearch extension: why native tsvector/ts_rank falls short, LSM-style memtables and immutable disk segments on PostgreSQL pages, Block-Max WAND pruning, hybrid BM25 + pgvector RRF SQL, and 1.0 GA benchmarks against ParadeDB."
-pubDate: 2026-12-06
+pubDate: 2026-12-06T10:02:02+01:00
 category: "Data"
 tags: ["PostgreSQL", "BM25", "Full-Text Search", "Tiger Data", "Hybrid Search", "Database", "Information Retrieval"]
 keywords: ["Tiger Data pg_textsearch", "PostgreSQL BM25", "Native Full-Text Search", "Block-Max WAND", "pgvector Hybrid Search RRF", "LSM MemTable PostgreSQL", "ParadeDB Benchmark", "Database Engineering", "AI Engineer", "RAG Retrieval"]

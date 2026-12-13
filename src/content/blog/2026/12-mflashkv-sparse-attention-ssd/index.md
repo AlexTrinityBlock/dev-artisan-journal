@@ -1,7 +1,7 @@
 ---
 title: "MFlashKV: How MiniMax Bypasses Host RAM to Stream LLM KV Caches Directly from NVMe SSDs"
 description: "An accessible deep dive into MiniMax's MFlashKV: co-designing 2-layer lookahead sparse attention, 14.2x Softmax-FP4 index compression, 4 KiB page-aligned KV blocks, and CPU-free GPU-to-NVMe RDMA I/O to reach 53.8K tok/s."
-pubDate: 2026-12-10
+pubDate: 2026-12-10T23:31:35+01:00
 category: "AI Systems"
 tags: ["ai-systems", "kv-cache", "sparse-attention", "nvme", "rdma", "llm-inference"]
 keywords: ["MFlashKV", "MiniMax", "KV Cache", "Sparse Attention", "LLM Inference", "NVMe SSD", "RDMA-NVMe", "Long-Context Serving", "AI Systems Engineer", "GPU Optimization"]

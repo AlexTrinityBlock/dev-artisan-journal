@@ -1,7 +1,7 @@
 ---
 title: "MCP Elicitation: Standardized User Confirmation, Form/URL Modes, and Stateless MRTR Flows"
 description: "A deep dive into Model Context Protocol (MCP) Elicitation: Form Mode with restricted requestedSchema, URL Mode for out-of-band secrets and OAuth, accept/decline/cancel semantics, normative security rules, and the 2026-07-28 stateless MRTR architecture."
-pubDate: 2026-12-04
+pubDate: 2026-12-04T00:35:37+01:00
 category: "AI Engineering"
 tags: ["MCP", "Elicitation", "JSON-RPC", "MRTR", "AI Agents", "Security"]
 keywords: ["MCP Elicitation", "Model Context Protocol", "JSON-RPC", "MRTR", "Human-in-the-Loop", "OAuth Out-of-Band", "Agentic AI", "AI Security", "AI Engineer", "Protocol Engineering"]

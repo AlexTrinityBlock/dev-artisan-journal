@@ -1,7 +1,7 @@
 ---
 title: "Introducing Chronos-3: Steering Time Series Forecasts with Natural Language"
 description: "Amazon's Chronos-3 pairs an encoder-only time series foundation model (25M to 1.5B parameters, 32K context) with a frozen Qwen3-Embedding-0.6B text encoder and restricted-vocabulary LLM translation, cutting forecast error by ~30% on fev-text while running 12x faster and 98% cheaper than direct LLM forecasting."
-pubDate: 2026-12-08
+pubDate: 2026-12-08T16:47:14+01:00
 category: "AI"
 tags: ["Time Series", "Chronos-3", "Foundation Models", "Forecasting", "Amazon Science", "LLM"]
 keywords: ["Chronos-3", "Time Series Foundation Model", "Qwen3-Embedding-0.6B", "fev-text Benchmark", "Natural Language Forecasting", "Amazon Science", "Multimodal AI", "Machine Learning Engineer", "Applied Scientist", "LLMOps"]

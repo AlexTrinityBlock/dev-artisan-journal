@@ -1,7 +1,7 @@
 ---
 title: "FINOS CALM 架构即代码实战：在 Agentic AI 时代用代码生成、校验与治理系统架构"
 description: "静态架构图难以跟上代码演化，而 AI 编程智能体更会放大架构漂移。本文解析 FINOS CALM 如何基于 JSON Schema 2020-12 与 Spectral 将架构变为可校验、可生成文档的工程契约，并通过 CI/CD 与 MCP 为 Agentic AI 开发守住架构边界。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T03:51:13+01:00
 category: "Architecture"
 tags: ["architecture-as-code", "finos-calm", "json-schema", "ai-agents", "governance", "ci-cd"]
 keywords: ["FINOS CALM", "架构即代码", "Architecture as Code", "Agentic AI 架构治理", "JSON Schema", "CALM CLI", "平台工程", "DevSecOps", "CI/CD 架构校验", "AI Engineer"]

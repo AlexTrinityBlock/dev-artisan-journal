@@ -1,7 +1,7 @@
 ---
 title: "Muse AI (Meta): Personal & Small-Business AI Agent — Architecture, Workflows, and Hands-On Screenshots"
 description: "An in-depth look at Meta's Muse AI (muse.ai/business): small-business connectors, Spaces, Image Generation, Muse Secure VM & Sentinel architecture, official UI screenshots, and unofficial hands-on tests."
-pubDate: 2026-12-12
+pubDate: 2026-12-12T01:13:12+01:00
 category: "AI Agents"
 tags: ["muse-ai", "meta-ai", "ai-agents", "small-business", "secure-vm", "whatsapp"]
 keywords: ["Muse AI", "Meta AI", "Agentic AI", "Muse Secure VM", "Sentinel Architecture", "Small-Business AI Agent", "WhatsApp AI", "Multimodal AI", "AI Engineer", "AI Product Engineering"]

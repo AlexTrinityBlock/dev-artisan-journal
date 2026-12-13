@@ -1,7 +1,7 @@
 ---
 title: "MFlashKV: Co-Designing LLM Sparse Attention and Disaggregated NVMe Storage for HBM-Speed Serving"
 description: "Co-designing 2-layer pre-MoE lookahead, 4× Softmax Pool FP4 index, 4 KiB shared KV, global LRU + warm-up, and GPU RDMA-NVMe I/O for 1.5–1.8× Janus throughput on 3T MiniMax-M4."
-pubDate: 2026-12-07
+pubDate: 2026-12-07T13:27:01+01:00
 category: "AI Research"
 tags: ["MFlashKV", "Sparse Attention", "KV Cache", "NVMe SSD", "RDMA", "MiniMax M4", "LLM Inference"]
 keywords: ["MFlashKV", "KV Cache", "Sparse Attention", "LLM Inference", "NVMe SSD Offloading", "GPU RDMA", "MiniMax M4", "FP4 Quantization", "Inference Engineer", "AI Systems"]

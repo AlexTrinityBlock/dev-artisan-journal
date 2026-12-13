@@ -1,7 +1,7 @@
 ---
 title: "Fernet, Sealed: The Anatomy of an Authenticated Token"
 description: "A field-by-field tour of the Fernet token, the encrypt-then-MAC pipeline behind it, and the limits of what one 32-byte key can promise."
-pubDate: 2026-11-23
+pubDate: 2026-11-23T13:09:27+01:00
 category: "Security"
 tags: ["Cryptography", "Fernet", "Python", "Security"]
 keywords: ["Fernet Token", "Encrypt-then-MAC", "AES-128-CBC", "HMAC-SHA256", "Applied Cryptography", "Python Security", "NIST SP 800-38A", "Cloud Security", "Backend Architecture", "Staff Security Engineer"]

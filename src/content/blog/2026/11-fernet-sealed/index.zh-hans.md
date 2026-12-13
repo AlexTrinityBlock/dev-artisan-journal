@@ -1,7 +1,7 @@
 ---
 title: "Fernet 密封：认证加密令牌的解剖学"
 description: "从字节层级拆解 Fernet 令牌、先加密后 MAC 的流程，以及一把 32 字节密钥能与不能承诺的事。"
-pubDate: 2026-11-23
+pubDate: 2026-11-23T13:09:27+01:00
 category: "Security"
 tags: ["密码学", "Fernet", "Python", "信息安全"]
 keywords: ["Fernet Token", "Encrypt-then-MAC", "AES-128-CBC", "HMAC-SHA256", "应用密码学", "Python 安全", "NIST SP 800-38A", "云安全", "资深后端架构", "安全工程师"]

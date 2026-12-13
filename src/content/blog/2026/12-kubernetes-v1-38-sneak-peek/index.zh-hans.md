@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes v1.38 抢先看与认证影响解析：CRI cgroupDriver 破坏性变更、弃用项目与 CKA/CKAD/CKS 备战指南"
 description: "兼顾白话导读与工程细节的 Kubernetes v1.38（预计 2026 年 12 月 16 日发布）完整解析：KEP-4033 CRI RuntimeConfig 探测 cgroup 驱动、LimitedSwap Pod 级别内存行为、kubectl/kuberc 移除项目、DRA 可分割设备与 Pod 级别资源转正（GA），以及 CKA/CKAD/CKS 考场时间线。"
-pubDate: 2026-12-13
+pubDate: 2026-12-13T02:49:34+01:00
 category: "Kubernetes"
 tags: ["Kubernetes", "Kubernetes v1.38", "CKA", "CKAD", "CKS", "kubeadm", "kubelet", "kubectl", "kuberc", "DRA"]
 keywords: ["Kubernetes v1.38 抢先看", "Kubernetes 1.38 破坏性变更", "KEP-4033 cgroupDriver CRI RuntimeConfig", "LegacyCgroupDriverFallback", "kuberc v1 credentialPluginAllowlist", "KUBECTL_REMOTE_COMMAND_WEBSOCKETS 移除", "KEP-2837 Pod 级别资源 LimitedSwap", "KEP-4815 DRA 可分割设备", "KEP-4563 EvictionRequest API", "KEP-5573 cgroup v1 移除", "KEP-5793 ExcludeAdmissionWebhookVirtualResources", "Kubernetes 1.38 CKA CKAD CKS 考试", "Kubernetes v1.38 发布日期 2026 年 12 月 16 日"]

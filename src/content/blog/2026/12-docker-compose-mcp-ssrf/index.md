@@ -1,7 +1,7 @@
 ---
 title: "Hidden Paths Inside Docker Compose: Security Implications for Custom HTTP MCP Client Agents"
 description: "Why allowing users to configure custom HTTP MCP servers in a Docker Compose-based Coding Agent opens a 3-hop SSRF and lateral movement path into internal container services and host LAN—and how to lock it down with dual-network isolation, IP-pinned egress proxies, and zero-trust internal auth."
-pubDate: 2026-12-06
+pubDate: 2026-12-06T23:20:26+01:00
 category: "Security"
 tags: ["Docker Compose", "MCP", "SSRF", "AI Agents", "Network Security", "Zero Trust", "Containers"]
 keywords: ["Docker Compose Security", "Model Context Protocol (MCP)", "SSRF Lateral Movement", "Dual-Network Isolation", "Zero Trust Containers", "AI Security", "DevSecOps", "Agentic AI", "Security Architect", "Cloud Native Security"]

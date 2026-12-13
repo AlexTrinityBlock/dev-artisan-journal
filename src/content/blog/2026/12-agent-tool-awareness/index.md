@@ -1,7 +1,7 @@
 ---
 title: "\"What Tools Do I Have?\" — Why AI Agent Tool Manifests and Runtime Environment Awareness Matter"
 description: "Even after disabling internet access, an AI Agent often keeps assuming it can browse the web. Here is how injecting explicit enabled/disabled tool states at session start and on tool changes—alongside remaining context budget—gives Agents true runtime environment awareness."
-pubDate: 2026-12-02
+pubDate: 2026-12-02T06:19:20+01:00
 category: "AI"
 tags: ["AI Agents", "Tool Use", "Context Engineering", "Prompt Design", "Architecture"]
 keywords: ["AI Agents", "Tool Manifest", "Runtime Environment Awareness", "Context Engineering", "Prompt Engineering", "Context Budget", "Agentic AI", "LLMOps", "AI Engineer", "System Design"]

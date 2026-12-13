@@ -1,7 +1,7 @@
 ---
 title: "Gemini 4 Live 與 Gemini 4 Live Translate 深度解析：0.39 秒極速語音、主動式視覺與 70+ 語言即時翻譯"
 description: "全面解析 Google 於 2026 年 12 月 2 日發布的 Gemini 4 Live 與 Gemini 4 Live Translate：首音延遲降至 0.39 秒、可調式思考層級將 Tau Voice v2 推升至 79.6%、主動式視覺（Proactive Video）、2,000+ 語音庫、2 秒內啟動的 70+ 語言即時翻譯，以及 Search Live、Antigravity 語音模式與智慧眼鏡整合（含全套 13 張壓縮 AVIF 官方圖表）。"
-pubDate: 2026-12-02
+pubDate: 2026-12-02T23:41:03+01:00
 category: "AI"
 tags: ["Gemini", "Google DeepMind", "即時語音", "即時翻譯", "多模態 AI", "語音代理"]
 keywords: ["Gemini 4 Live", "Gemini 4 Live Translate", "Google DeepMind", "即時語音 AI", "多模態 AI", "即時語音翻譯", "Proactive Video", "語音代理", "AI 工程師", "多模態工程"]

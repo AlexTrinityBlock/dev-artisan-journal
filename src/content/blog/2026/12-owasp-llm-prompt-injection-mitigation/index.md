@@ -1,7 +1,7 @@
 ---
 title: "OWASP LLM Prompt Injection Mitigation & Anthropic Claude Guardrails: Defense-in-Depth Architecture"
 description: "A technical guide to mitigating direct and indirect prompt injection using the OWASP LLM Prompt Injection Prevention Cheat Sheet and Anthropic's Claude guardrails, covering input normalization, Haiku 5.5 screening, tool_result isolation, CaMeL dual-LLM architecture, and smoke-testing."
-pubDate: 2026-12-09
+pubDate: 2026-12-09T14:52:33+01:00
 category: "Security"
 tags: ["OWASP", "Prompt Injection", "LLM Security", "Anthropic", "Claude", "Guardrails", "AI Agents"]
 keywords: ["OWASP LLM Top 10", "Prompt Injection Mitigation", "Anthropic Claude Guardrails", "CaMeL Dual-LLM Architecture", "Indirect Prompt Injection", "Best-of-N Jailbreak Defense", "tool_result Isolation", "AI Security", "AI Red Teaming", "AI Engineer"]

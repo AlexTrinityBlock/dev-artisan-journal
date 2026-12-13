@@ -1,7 +1,7 @@
 ---
 title: "From httpx to httpx2: Pydantic's Lockstep Fork and OpenAI Python SDK v3.0.0 Migration"
 description: "A technical deep dive into httpx2—Pydantic's actively maintained fork of encode/httpx with lockstep httpcore2, OS truststore, lazy idle pool checks, native SSE/WebSockets, and OpenAI Python SDK v3.0.0+ migration details."
-pubDate: 2026-12-06
+pubDate: 2026-12-06T22:04:52+01:00
 category: "Backend"
 tags: ["httpx2", "httpx", "Pydantic", "OpenAI SDK", "Python", "HTTP Client", "TLS"]
 keywords: ["httpx2", "httpcore2", "Pydantic", "OpenAI Python SDK v3", "Python HTTP Client", "SSE Streaming", "OS Truststore", "TLS", "Backend Engineer", "AI SDK Engineering"]

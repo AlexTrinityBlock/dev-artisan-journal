@@ -1,7 +1,7 @@
 ---
 title: "alint：為程式碼周圍的儲存庫而生的檢查器"
 description: "程式碼檢查器只看檔案內部。alint 檢查檔案之外的形狀——缺少的 README、沒有固定版本的 Action、被提交的產物、對不上的版本——用一份 .alint.yml、一個靜態二進位檔，讓 CI、pre-commit 與編輯器看到相同結果。"
-pubDate: 2026-11-25
+pubDate: 2026-11-25T01:42:03+01:00
 category: "DevOps"
 tags: ["alint", "靜態檢查", "GitHub Actions", "CI", "DevOps"]
 keywords: ["alint", "Repository Linter", "GitHub Actions 安全", "CI/CD 管線", "LSP 伺服器", "DevOps 自動化", "平台工程", "供應鏈安全", "資深後端架構", "Platform Engineering"]

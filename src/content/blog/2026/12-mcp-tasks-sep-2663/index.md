@@ -1,7 +1,7 @@
 ---
 title: "MCP Tasks Extension (SEP-2663) Deep Dive: Asynchronous, Server-Directed Execution for Model Context Protocol"
 description: "An engineering deep dive into the official MCP Tasks Extension (io.modelcontextprotocol/tasks, SEP-2663): why Tasks moved out of core MCP, per-request capability opt-in, CreateTaskResult and the 5-state lifecycle, tasks/get, tasks/update, tasks/cancel, Streamable HTTP routing, and @modelcontextprotocol/ext-tasks."
-pubDate: 2026-12-12
+pubDate: 2026-12-12T20:39:11+01:00
 category: "AI"
 tags: ["MCP", "Model Context Protocol", "SEP-2663", "AI Agents", "JSON-RPC", "Async Execution", "TypeScript"]
 keywords: ["MCP Tasks Extension", "SEP-2663", "io.modelcontextprotocol/tasks", "Model Context Protocol", "CreateTaskResult", "tasks/get tasks/update tasks/cancel", "MCP Async Tool Execution", "@modelcontextprotocol/ext-tasks", "Streamable HTTP Mcp-Name", "MCP Elicitation"]

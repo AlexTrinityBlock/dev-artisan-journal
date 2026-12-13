@@ -1,7 +1,7 @@
 ---
 title: "Google Gemini 官方 Demo 是怎麼煉成的？拆解 google-gemini/demolab 的三大核心 Skill"
 description: "深入解析 google-gemini/demolab 開源倉庫中的三個官方 Agent Skill：負責平行查證的 deep-research、根治 AI 樣板味的 gemini-frontend-design，以及結合 Nano Banana 3 打造 4K 2.5D 視差敘事與像素級 WCAG 品管的 nano-banana-parallax。"
-pubDate: 2026-12-10
+pubDate: 2026-12-10T23:54:08+01:00
 category: "Agent Engineering"
 tags: ["agent-skills", "gemini", "deep-research", "frontend-design", "nano-banana-3", "playwright"]
 keywords: ["google-gemini/demolab", "Agent Skills", "SKILL.md", "Gemini 前端設計", "Nano Banana 3", "Deep Research Agent", "Playwright 自動化測試", "Agentic AI", "AI 工程師", "前端工程"]

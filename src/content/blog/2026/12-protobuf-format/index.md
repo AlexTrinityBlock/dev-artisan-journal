@@ -1,7 +1,7 @@
 ---
 title: "Protocol Buffers (Protobuf) Explained: Wire Format, Varints, ZigZag, and Editions"
 description: "A ground-up guide to Google's Protocol Buffers binary format: Tag-Length-Value framing, the six wire types, Base-128 varints, ZigZag signed integers, packed repeated fields, Proto2/Proto3/Editions 2024, and safe schema evolution."
-pubDate: 2026-12-05
+pubDate: 2026-12-05T05:23:48+01:00
 category: "Serialization & Protocols"
 tags: ["Protobuf", "Protocol Buffers", "Wire Format", "Serialization", "gRPC"]
 keywords: ["Protocol Buffers", "Protobuf Wire Format", "Base-128 Varint", "ZigZag Encoding", "Protobuf Editions 2024", "Tag-Length-Value", "gRPC Serialization", "Schema Evolution", "Systems Engineer", "Backend Architecture"]

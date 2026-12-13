@@ -1,7 +1,7 @@
 ---
 title: '白話看懂 NIST IR 8547：2030 棄用、2035 禁用與後量子密碼學遷移指南'
 description: '深入淺出拆解 2026 年 10 月 27 日定案的 NIST IR 8547：哪些 RSA、ECDSA、EdDSA 演算法受影響、為何正式版取消 ≥128-bit 緩衝豁免，以及 FIPS 203 / 204 / 205 如何接棒。'
-pubDate: 2026-12-05
+pubDate: 2026-12-05T01:05:47+01:00
 category: 'Security'
 tags: ['資訊安全', '密碼學', 'PQC', 'NIST', '技術標準']
 keywords: ["NIST IR 8547", "後量子密碼學", "PQC 遷移", "FIPS 203 ML-KEM", "FIPS 204 ML-DSA", "RSA ECC 2030 棄用", "資訊安全架構師", "密碼學工程", "企業合規標準", "AI 資安防護"]

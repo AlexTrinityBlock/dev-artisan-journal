@@ -1,7 +1,7 @@
 ---
 title: "Ceph Object Gateway（RADOSGW）深度解析：LGPL 授權的企業級 S3 黃金標準，以及為何單機 VM 部署是大材小用"
 description: "深入剖析 Ceph RGW（LGPL-2.1/3）：RADOS 與 CRUSH 分散式架構、BlueStore OSD、S3 版本控制與 Object Lock、STS/OIDC 聯邦驗證、Multi-site 多站點同步、商業支援生態，以及為何 Ceph 適合 3+ 專屬儲存節點而非單台 VM。"
-pubDate: 2026-12-03
+pubDate: 2026-12-03T00:52:57+01:00
 category: "Engineering"
 tags: ["Ceph", "Ceph RGW", "RADOSGW", "S3", "Object Storage", "LGPL", "Distributed Systems"]
 keywords: ["Ceph RGW", "RADOSGW", "CRUSH 演算法", "BlueStore OSD", "S3 Object Lock", "LGPL 物件儲存", "分散式儲存", "雲原生基礎設施", "Staff Engineer", "SRE 工程師"]

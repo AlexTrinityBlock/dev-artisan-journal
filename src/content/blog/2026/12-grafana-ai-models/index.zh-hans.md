@@ -1,7 +1,7 @@
 ---
 title: "Grafana 开源权重 AI 模型深度解析：O11y-1 Flash 与 Gavel-1 决策裁判家族"
 description: "深入剖析 Grafana Labs 推出的开源权重 AI 模型：专为可观测性 Agent 打造的 27B 视觉语言模型 O11y-1 Flash（o11y-bench 1.1 达 81.3% Pass^3），以及免生成文本的非因果决策裁判家族 Gavel-1（含 Gavel-1、Gavel-1 Flash 5B、Gavel-1 Nano 2B），涵盖 LoRA/KL 训练配方、FP8 区块量化与 vLLM + mcp-grafana 部署实战。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T08:48:34+01:00
 category: "AI Engineering"
 tags: ["Grafana", "Open-Weight Models", "Observability", "AI Agents", "vLLM", "MCP"]
 author: "Alex.Hsiao"

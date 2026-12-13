@@ -1,7 +1,7 @@
 ---
 title: "Inside Artificial Analysis: A Complete Guide to Every Evaluation on the Homepage"
 description: "A walkthrough of every benchmark, composite index, cost frontier, and domain leaderboard on artificialanalysis.ai — from Intelligence v5.0.2 and Coding Agents to Safety, Cyber, Decision, and 47 underlying evaluations."
-pubDate: 2026-12-05
+pubDate: 2026-12-05T03:33:32+01:00
 category: "AI Evaluation"
 tags: ["Artificial Analysis", "LLM Evaluation", "Benchmarks", "Coding Agents", "Safety Index"]
 keywords: ["Artificial Analysis", "LLM Benchmarks", "Intelligence Index v5.0.2", "Coding Agents Benchmark", "AI Safety Index", "Model Cost Frontier", "LLMOps", "LLM Evaluation", "AI Engineer", "Applied AI Researcher"]

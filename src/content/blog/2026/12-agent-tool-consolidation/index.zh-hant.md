@@ -1,7 +1,7 @@
 ---
 title: "工具省 Token 的關鍵設計：為什麼合併單一 Tool 加 action 參數，能大幅減少 Agent 注意力渙散？"
 description: "拆解過多 CRUD 工具如何白白消耗 Token 並稀釋 LLM 注意力（結合三篇 arXiv 研究實證），以及如何透過「單一資源 Tool + action enum」將 JSON Schema 體積直接縮減 71.4%，兼顧選擇準確率與架構擴展性。"
-pubDate: 2026-12-07
+pubDate: 2026-12-07T18:28:57+01:00
 category: "AI"
 tags: ["AI Agents", "Tool Use", "MCP", "Prompt Engineering", "Token Optimization", "Architecture"]
 keywords: ["工具合併設計", "Action 多工工具", "JSON Schema 最佳化", "Token 節省", "注意力稀釋", "Model Context Protocol (MCP)", "Context Engineering", "Agent 系統架構", "AI 工程師", "系統設計"]

@@ -1,7 +1,7 @@
 ---
 title: "AWS IAM Gives Every AI Agent Its Own Identity: Architectural Commentary on the SPIFFE Preview"
 description: "An engineering critique of AWS IAM agent and workload identity (preview): how platform-attested SPIFFE IDs, JWT-SVIDs, X.509-SVIDs, and aws:OriginIdentity close the role-sharing blind spot—and where Private CA costs, OBO limits, and preview gaps bite."
-pubDate: 2026-12-06
+pubDate: 2026-12-06T23:02:18+01:00
 category: "Security"
 tags: ["AWS IAM", "AI Agents", "SPIFFE", "Workload Identity", "CloudTrail", "Zero Trust"]
 keywords: ["AWS IAM Workload Identity", "SPIFFE", "JWT-SVID", "X.509-SVID", "aws:OriginIdentity", "CloudTrail Attribution", "Zero Trust Architecture", "AI Security", "Cloud Security Architect", "Staff Security Engineer"]

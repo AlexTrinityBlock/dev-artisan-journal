@@ -1,7 +1,7 @@
 ---
 title: "Harness²：當 Harness 學會改寫 Harness"
 description: "細讀 Harness2（arXiv:2610.14224）：八個可編輯的 harness 組件、在沒有標準答案驗證器時仍能運作的對比式 Propose–Probe–Compose 迴圈，以及教會「改進者」本身的第二層遞迴。"
-pubDate: 2026-10-24
+pubDate: 2026-10-24T20:54:53+08:00
 category: "AI"
 tags: ["Agent", "Harness", "RSI", "LLM", "論文筆記"]
 keywords: ["Harness2", "遞迴自我改進", "Agentic AI", "Agent 系統架構", "Context Engineering", "AI 工程師", "LLM 評估", "多代理系統", "Production AI", "資深 AI 架構師"]

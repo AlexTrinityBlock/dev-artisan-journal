@@ -1,7 +1,7 @@
 ---
 title: "Google Gemini 4 全家族解析 — Argon、Carbon、Hydrogen 與 Neon"
 description: "從工程視角完整拆解 Google DeepMind 的 Gemini 4 模型家族（Argon、Carbon、Hydrogen、Neon）與 Genie 4 世界模型：比較稀疏 MoE 血統、統一 1M 長解碼視窗、四段思考層級、定價經濟學、安全邊界與多模型編排實務。"
-pubDate: 2026-11-28
+pubDate: 2026-11-28T20:09:03+01:00
 category: "AI"
 tags: ["AI", "Gemini 4", "前沿模型", "代理工作流", "資安防禦", "Google DeepMind"]
 keywords: ["Google Gemini 4", "Gemini 4 Argon Carbon Hydrogen Neon", "Genie 4", "Google DeepMind", "1M 長上下文", "前沿模型 2026", "Agentic AI", "Agent 系統架構", "AI 工程師", "Production AI"]

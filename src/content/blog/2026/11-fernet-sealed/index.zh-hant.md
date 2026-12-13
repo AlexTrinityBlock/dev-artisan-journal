@@ -1,7 +1,7 @@
 ---
 title: "Fernet 密封：驗證加密權杖的解剖學"
 description: "從位元組層級拆解 Fernet 權杖、先加密後 MAC 的流程，以及一把 32 位元組金鑰能與不能承諾的事。"
-pubDate: 2026-11-23
+pubDate: 2026-11-23T13:09:27+01:00
 category: "Security"
 tags: ["密碼學", "Fernet", "Python", "資訊安全"]
 keywords: ["Fernet Token", "Encrypt-then-MAC", "AES-128-CBC", "HMAC-SHA256", "應用密碼學", "Python 資安", "NIST SP 800-38A", "雲端資安", "資深後端架構", "資安工程師"]

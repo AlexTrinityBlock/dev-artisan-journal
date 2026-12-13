@@ -1,7 +1,7 @@
 ---
 title: "Blink Multilingual 64M Explained: Ultra-Fast Static Embeddings at 99.1% of LaBSE Quality"
 description: "An engineering deep dive into MinishLab's blink-multilingual-64M: 250k 57-script WordPiece tokenization, six-stage Tokenlearn + bekko contrastive training, MMTEB & HAKARI benchmarks, Rust model2vec-rs speed, and official model2vec container telemetry (3.5 ms single-query latency, ~540 MiB idle, ~790 MiB load peak)."
-pubDate: 2026-12-06
+pubDate: 2026-12-06T13:26:05+01:00
 category: "AI"
 tags: ["Embeddings", "Blink", "Model2Vec", "Multilingual", "Static Embeddings", "Information Retrieval", "Rust"]
 keywords: ["blink-multilingual-64M", "Model2Vec", "model2vec-rs", "Tokenlearn", "MMTEB Benchmark", "HAKARI", "Static Embeddings", "Multilingual RAG", "Rust AI", "Machine Learning Engineer"]

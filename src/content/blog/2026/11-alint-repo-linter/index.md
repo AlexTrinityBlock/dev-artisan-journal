@@ -1,7 +1,7 @@
 ---
 title: "alint: The Linter for the Repository Around Your Code"
 description: "Code linters check what is inside a file. alint checks the shape around it — missing READMEs, unpinned Actions, stray artifacts, and versions that drift — with one .alint.yml, one static binary, and the same findings in CI, pre-commit, and your editor."
-pubDate: 2026-11-25
+pubDate: 2026-11-25T01:42:03+01:00
 category: "DevOps"
 tags: ["alint", "Linting", "GitHub Actions", "CI", "DevOps"]
 keywords: ["alint", "Repository Linter", "GitHub Actions Security", "CI/CD Pipeline", "LSP Server", "DevOps Automation", "Platform Engineering", "Supply Chain Security", "Developer Experience", "Staff DevOps Engineer"]

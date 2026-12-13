@@ -1,7 +1,7 @@
 ---
 title: "Pydantic Monty 与 Code Mode：免重型容器解决 MCP 大数据瓶颈与架构演进"
 description: "深度解析 Pydantic Monty——以 Rust 从头打造的极简安全 Python 解释器——如何以微秒级启动与 KB 级状态快照，让 Code Mode 彻底解决 MCP 传统 JSON Tool Calling 的大数据 Context 膨胀难题。"
-pubDate: 2026-12-13
+pubDate: 2026-12-13T07:42:54+01:00
 category: "AI Infrastructure"
 tags: ["Pydantic Monty", "Code Mode", "MCP", "AI Agents", "Rust", "Sandboxing", "LLM", "Context Window"]
 keywords: ["Pydantic Monty 教程", "Code Mode MCP 架构", "Rust Python 沙盒", "LLM 代码执行沙盒", "MCP 大数据处理瓶颈", "Context Window Token 膨胀", "Programmatic Tool Calling", "JSON Tool Calling 与 Code Mode 对比", "Monty 快照恢复 Snapshot Resume", "微秒级 Python 沙盒", "Docker Pyodide Monty 延迟对比", "Pydantic AI CodeMode", "Rust 字节码虚拟机", "AI Agent 安全沙盒隔离", "V8 Isolate 与 Monty", "FFI 外部函数调用", "MCP 架构演进", "Ruff 解析器 Ty 类型检查"]

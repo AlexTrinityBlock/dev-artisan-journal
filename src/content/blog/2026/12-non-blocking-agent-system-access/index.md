@@ -1,7 +1,7 @@
 ---
 title: "Non-Blocking System Access for AI Agents: Separating Interface from Environment via DB, Cache, Pagination, Grep, and MCP"
 description: "Long-running shell commands, downloads, and SubAgents block an AI Agent's turn loop and risk deadlocks. Here is a non-blocking system access architecture that separates the Agent's interface from the execution environment using job_id dispatch, DB-backed pagination, tail caching, grep/fuzzy search, clean termination, and pluggable MCP servers."
-pubDate: 2026-12-07
+pubDate: 2026-12-07T16:49:06+01:00
 category: "AI"
 tags: ["AI Agents", "MCP", "Architecture", "Async", "Tool Use", "Systems"]
 keywords: ["Non-Blocking AI Agents", "Model Context Protocol (MCP)", "Async Tool Execution", "job_id Dispatch", "Agentic AI Architecture", "Pagination & Grep Viewport", "Deadlock Prevention", "AI Engineer", "Agentic Systems", "Distributed Systems Design"]

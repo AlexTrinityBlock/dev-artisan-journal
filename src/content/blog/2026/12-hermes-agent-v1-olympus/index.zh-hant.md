@@ -1,7 +1,7 @@
 ---
 title: "Hermes Agent v1.0.0 — The Olympus Release 深度解析：常駐式架構、自動管理 Prompt 快取與統一雲端節點"
 description: "全面解析 Nous Research 發布的 Hermes Agent v1.0.0（奧林帕斯版）：自 v0.23.0 以來累積逾 22,110 次提交、全新重構的 Desktop 與 Webapp、Hermes Cloud 自動探索、反向控制本機電腦、自動管理 Prompt 快取（節省約 15% API 成本）、崩潰自動恢復子代理、統一 MCP 控制台與 Delta 增量打包。"
-pubDate: 2026-12-13
+pubDate: 2026-12-13T06:19:47+01:00
 category: "AI Agents"
 tags: ["Hermes Agent", "Nous Research", "AI Agents", "Prompt Caching", "MCP", "Subagents", "桌面應用", "開源專案"]
 keywords: ["Hermes Agent v1.0.0", "Hermes Agent Olympus Release 奧林帕斯版", "Nous Research Hermes Agent", "Hermes Desktop Webapp 介面重構", "Hermes Cloud 雲端機器自動探索", "prompt_caching cache_ttl auto", "Hermes 子代理 auto_resume", "Hermes Gateway 常駐守護進程", "Model Context Protocol MCP 統一管理", "Hermes Market 外掛目錄", "Hermes 反向控制本機電腦", "MSIX AppImage Delta 增量更新", "Gemini 4 Neon GPT-6.2 Claude Mythos 5.2", "無人值守 Agent 安全護欄", "跨機群組聊天 Gateway", "2026 開源自主 AI Agent"]

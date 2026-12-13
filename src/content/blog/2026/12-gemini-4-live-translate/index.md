@@ -1,7 +1,7 @@
 ---
 title: "Gemini 4 Live & Gemini 4 Live Translate: Sub-Second Voice, Proactive Video, and 70+ Language Speech Translation"
 description: "A technical breakdown of Google's December 2, 2026 release—covering 0.39s Time to First Audio, adjustable thinking with 79.6% Tau Voice v2 accuracy, Proactive Video, 2,000+ voices, sub-2s Live Translate across 70+ languages, Search Live, Antigravity voice mode, and all 13 compressed AVIF figures."
-pubDate: 2026-12-02
+pubDate: 2026-12-02T23:41:03+01:00
 category: "AI"
 tags: ["Gemini", "Google DeepMind", "Real-time Audio", "Live Translation", "Multimodal AI", "Voice Agents"]
 keywords: ["Gemini 4 Live", "Gemini 4 Live Translate", "Google DeepMind", "Real-Time Voice AI", "Multimodal AI", "Speech Translation", "Proactive Video", "Tau Voice v2", "Voice Agent", "AI Engineer"]

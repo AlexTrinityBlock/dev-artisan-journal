@@ -1,7 +1,7 @@
 ---
 title: "Looped Transformers: Thinking Twice with the Same Weights"
 description: "A deep dive into David Louapre's Hugging Face Space on looped transformers—comparing Thinking Machines' Inkling 2 Mini and Z.ai's GLM-5.4, and unpacking controlled experiments on pointer jumping, the 2 bits/parameter knowledge wall, variable-loop generalization, and gated state stability."
-pubDate: 2026-12-03
+pubDate: 2026-12-03T22:12:15+01:00
 category: "AI Research"
 tags: ["LLM", "Looped Transformers", "Test-Time Compute", "Reasoning", "Architecture", "Mechanistic Interpretability"]
 keywords: ["Looped Transformers", "Test-Time Compute", "Weight Sharing", "Inkling 2 Mini", "GLM-5.4", "Pointer Jumping", "Transformer Architecture", "AI Research", "LLM Reasoning", "ML Engineer"]

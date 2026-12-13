@@ -1,7 +1,7 @@
 ---
 title: "MCP Elicitation 深度解析：標準化使用者確認、Form／URL 雙模式與無狀態 MRTR 協議演進"
 description: "深入解析 Model Context Protocol (MCP) Elicitation 機制：如何讓伺服器在工具執行中途向人類請求確認或補全參數，拆解 Form 模式（requestedSchema）與 URL 模式的邊界、accept/decline/cancel 回應語意、規範性安全準則，以及 2026-07-28 無狀態 Multi Round-Trip Requests（MRTR）架構演進。"
-pubDate: 2026-12-04
+pubDate: 2026-12-04T00:35:37+01:00
 category: "AI Engineering"
 tags: ["MCP", "Elicitation", "JSON-RPC", "MRTR", "AI Agents", "Security"]
 keywords: ["MCP Elicitation", "Model Context Protocol", "JSON-RPC", "MRTR", "Human-in-the-Loop", "Agentic AI", "AI 代理安全", "AI 工程師", "協定工程", "LLM 工具鏈"]

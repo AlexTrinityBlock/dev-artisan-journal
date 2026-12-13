@@ -1,7 +1,7 @@
 ---
 title: "MCP 对文件上传与下载的探索：看懂 io.modelcontextprotocol/files 如何在不撑爆 LLM 上下文的情况下搬运大文件"
 description: "通俗易懂且协议级详尽的 MCP 官方文件传输扩展（io.modelcontextprotocol/files）深度解析：涵盖 x-mcp-file、无状态 MRTR 重试、直连 HTTPS 传输、credentials omit/include 凭证隔离与五道安全防线，内置两个交互式 HTML/CSS/JS 实验室。"
-pubDate: 2026-11-30
+pubDate: 2026-11-30T04:07:10+01:00
 category: "AI"
 tags: ["MCP", "AI Agents", "Protocol", "Security", "HTTP", "JSON-RPC"]
 keywords: ["Model Context Protocol (MCP)", "io.modelcontextprotocol/files", "x-mcp-file", "MRTR", "MCP 文件传输", "HTTPS 直连传输", "Agent 系统架构", "安全工程", "AI 工程师", "系统设计"]

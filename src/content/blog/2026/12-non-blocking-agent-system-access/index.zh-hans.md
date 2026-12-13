@@ -1,7 +1,7 @@
 ---
 title: "面向 AI Agent 的非阻塞系统存取方案：以玻璃窗隔离、DB + Cache、分页视口、Grep 与 MCP 解放主线程注意力"
 description: "拆解如何以玻璃窗隐喻隔离执行环境与 Agent 界面，结合 start_job、DB 与 Cache 双层存储、分页视口、Grep 模糊检索、进程组清理、事件闹钟唤醒及可插拔 MCP 运行时，彻底解决长耗时命令阻塞与死锁问题。"
-pubDate: 2026-12-07
+pubDate: 2026-12-07T16:49:06+01:00
 category: "AI"
 tags: ["AI Agents", "MCP", "Architecture", "Async", "Tool Use", "Systems"]
 keywords: ["非阻塞 AI Agent", "MCP 协议", "异步工具执行", "job_id 任务派发", "Agentic AI 架构", "分页视口与 Grep 检索", "AI 工程师", "系统架构设计", "多 Agent 协作", "分布式系统"]

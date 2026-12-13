@@ -1,7 +1,7 @@
 ---
 title: "关于安全存储网页登录 Session Token：NIST SP 800-63B-4、NIST IR 8587、OWASP ASVS、RFC 10017 BFF 与 ISO 27001:2022 实战指南"
 description: "基于 NIST SP 800-63B-4、NIST IR 8587、OWASP ASVS 5.0、RFC 10017 BFF 架构与 ISO/IEC 27001:2022 的网页登录 Session Token 生成、浏览器存储隔离、客户端绑定与快速吊销全栈实战指南。"
-pubDate: 2026-12-09
+pubDate: 2026-12-09T14:52:34+01:00
 category: "Security"
 tags: ["Session Management", "OWASP", "NIST", "OAuth 2.0", "BFF", "Cookies", "ISO 27001", "Web Security"]
 keywords: ["网页 Session Token 安全", "NIST SP 800-63B-4", "NIST IR 8587", "OWASP ASVS 5.0", "RFC 10017 BFF 架构", "ISO 27001:2022", "HttpOnly Cookie 隔离", "有状态吊销机制", "信息安全工程师", "Web 安全架构"]

@@ -1,7 +1,7 @@
 ---
 title: "Cloudflare Artifacts：以 Durable Objects 與 gitty-js 將 Git 擴展至 4,000 萬個儲存庫"
 description: "深入解析 Cloudflare 如何為自主 AI Agent 重構 Git 架構：以單一儲存庫對應單一 Durable Object、雙層 SQLite 儲存、Web Streams 驅動的 gitty-js、repo-scoped 短期權杖、shallow-fork 與 ArtifactFS 支撐 4,000 萬+ 儲存庫。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T04:39:47+01:00
 category: "Architecture"
 tags: ["Cloudflare", "Git", "AI Agents", "Durable Objects", "Storage"]
 author: "Alex.Hsiao"

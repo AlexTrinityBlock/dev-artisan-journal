@@ -1,7 +1,7 @@
 ---
 title: "GPT-6.3 Astra 深度解析：原生影音感知、24 小時 Persistent Mode 與十倍性價比的代理式編程"
 description: "深入解析 OpenAI 旗艦模型 GPT-6.3 Astra：涵蓋 Terminal-Bench 4.1 成本效率、LVBench 原生影音 Token 化與 20 倍降本、CAD/PCB 物理工程、24 小時 Persistent Mode 及 Preparedness Framework 安全評估。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T08:48:35+01:00
 category: "AI Models"
 tags: ["OpenAI", "GPT-6.3 Astra", "多模態 AI", "代理式編程", "基準測試"]
 keywords: ["GPT-6.3 Astra", "gpt-6.3-astra", "OpenAI", "Terminal-Bench 4.1", "LVBench", "Persistent Mode", "原生影音感知", "代理式編程", "物理工程", "Preparedness Framework"]

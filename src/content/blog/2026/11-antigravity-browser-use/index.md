@@ -1,7 +1,7 @@
 ---
 title: "Google Antigravity Browser Use: Built-in Browser vs. Chrome DevTools MCP (/browser)"
 description: "How Google Antigravity automates web verification across the App, CLI, IDE, and VS Code—comparing the zero-setup Built-in Browser (v2.30.0+) with local Chrome v144+ via Chrome DevTools MCP, remote debugging setup, and security policies."
-pubDate: 2026-11-30
+pubDate: 2026-11-30T16:33:10+01:00
 category: "AI"
 tags: ["Antigravity", "Browser Use", "Chrome DevTools MCP", "MCP", "AI Agents"]
 keywords: ["Google Antigravity", "Browser Use", "Chrome DevTools MCP", "Model Context Protocol", "AI Browser Automation", "Agentic AI", "E2E Verification", "Context Engineering", "AI Engineer", "Developer Tools"]

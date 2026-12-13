@@ -1,7 +1,7 @@
 ---
 title: "Pydantic Monty & Code Mode: Solving Large-Data Bottlenecks in MCP Without Heavy Containers"
 description: "An engineering deep dive into Pydantic Monty—a minimal, secure Python interpreter written in Rust—and how Code Mode transforms MCP from sequential JSON tool calling into single-turn, large-data-safe agent execution."
-pubDate: 2026-12-13
+pubDate: 2026-12-13T07:42:54+01:00
 category: "AI Infrastructure"
 tags: ["Pydantic Monty", "Code Mode", "MCP", "AI Agents", "Rust", "Sandboxing", "LLM", "Context Window"]
 keywords: ["Pydantic Monty", "Code Mode MCP", "Python sandbox in Rust", "LLM code execution", "Model Context Protocol large data", "Context window token bloat", "Programmatic tool calling", "JSON tool calling vs Code Mode", "Monty snapshot resume", "Microsecond Python sandbox", "Docker vs Pyodide vs Monty", "Pydantic AI CodeMode", "Rust bytecode VM", "AI agent security sandbox", "V8 Isolate vs Monty", "FFI external functions", "MCP architecture evolution", "Ruff parser Ty type checker"]

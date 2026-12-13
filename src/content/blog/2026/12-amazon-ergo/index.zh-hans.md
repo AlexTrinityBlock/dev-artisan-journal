@@ -1,7 +1,7 @@
 ---
 title: "Amazon Ergo 深度解析：1.1T 开源权重编码 MoE、3:1 混合注意力与 Trainium3SR 2,200 tok/s 推理"
 description: "深入解析 Amazon Frontier Model Research 推出的 1.1T 总参数（55B 激活）开源权重模型 Amazon Ergo：1M 上下文、3:1 SWA-512 + Global NoPE 混合注意力、ReLU² MoE 专家、3.24B Ergo-dspark 投机解码草稿模型，以及 Trainium3 / SGLang / vLLM 部署指南。"
-pubDate: 2026-12-06
+pubDate: 2026-12-06T23:15:36+01:00
 category: "AI Research"
 tags: ["LLM", "Amazon Ergo", "MoE", "Speculative Decoding", "Coding Agents", "Trainium3", "SGLang", "vLLM"]
 keywords: ["Amazon Ergo", "Mixture of Experts (MoE)", "投机解码", "Trainium3", "SGLang", "vLLM", "Coding Agents", "1M 上下文", "LLM 推理架构", "AI 工程师"]

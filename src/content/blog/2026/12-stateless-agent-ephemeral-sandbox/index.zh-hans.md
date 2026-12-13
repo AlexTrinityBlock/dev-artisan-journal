@@ -1,7 +1,7 @@
 ---
 title: "无状态 AI Agent 沙箱实战：用“下载 → 执行 → 回传静态存储 → 还原”安全完成复杂文件编辑"
 description: "解析为什么持久有状态容器会成为 AI Agent 文件编辑的脏数据与跨租户隐患，并拆解基于独立容器文件系统、Pre-signed 对象存储与毫秒级沙箱还原的五步无状态工作流。"
-pubDate: 2026-12-07
+pubDate: 2026-12-07T17:27:09+01:00
 category: "Systems"
 tags: ["AI Agents", "Sandboxing", "Containers", "Object Storage", "OverlayFS", "Architecture"]
 keywords: ["无状态 AI Agent 沙箱", "即抛型容器沙箱", "OverlayFS 毫秒级还原", "Pre-signed 对象存储边界", "多租户安全隔离", "Agent 代码执行环境", "AI 工程师", "Agentic AI 架构", "云原生安全", "系统架构设计"]

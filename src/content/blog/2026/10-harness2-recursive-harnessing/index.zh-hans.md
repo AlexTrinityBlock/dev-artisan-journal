@@ -1,7 +1,7 @@
 ---
 title: "Harness²：当 Harness 学会改写 Harness"
 description: "细读 Harness2（arXiv:2610.14224）：八个可编辑的 harness 组件、在没有标准答案验证器时仍能运转的对比式 Propose–Probe–Compose 循环，以及教会「改进者」本身的第二层递归。"
-pubDate: 2026-10-24
+pubDate: 2026-10-24T20:54:53+08:00
 category: "AI"
 tags: ["Agent", "Harness", "RSI", "LLM", "论文笔记"]
 keywords: ["Harness2", "递归自我改进", "Agentic AI", "Agent 系统架构", "Context Engineering", "AI 工程师", "LLM 评估", "多智能体系统", "Production AI", "资深 AI 架构师"]

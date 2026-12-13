@@ -1,7 +1,7 @@
 ---
 title: "Designing Multi-Keyword grep & search Tools for AI Agents: One Call, Wider Recall, Less Effort"
 description: "Why allowing an Agent's grep and search tools to accept an array of keywords in a single call cuts LLM round-trips, widens recall across synonyms and naming conventions, and deduplicates context."
-pubDate: 2026-11-30
+pubDate: 2026-11-30T02:22:16+01:00
 category: "AI"
 tags: ["AI Agents", "Tool Design", "ripgrep", "MCP", "Search"]
 keywords: ["AI Agents", "Multi-Keyword Search", "ripgrep", "Tool Design", "Model Context Protocol (MCP)", "Context Engineering", "Agentic AI", "LLM Tool Use", "AI Engineer", "Production AI"]

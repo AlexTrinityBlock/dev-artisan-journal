@@ -1,7 +1,7 @@
 ---
 title: "Claude Code Auto-Compact Drops to 400K on 1M Models: Why -p, SDK Runs, and Telemetry-Off Environments Got It First"
 description: "Breaking down Claude Code v2.1.334's shift from 1M to a 400K per-model auto-compact default (~367K trigger): why Anthropic lowered it, how -p and Agent SDK runs behave, why 3rd-party/telemetry-off environments get it immediately, and how to opt out with /autocompact 1m."
-pubDate: 2026-12-02
+pubDate: 2026-12-02T17:58:49+01:00
 category: "Engineering"
 tags: ["Claude Code", "AI Agents", "Context Management", "Auto-Compact", "Agent SDK", "CLI"]
 keywords: ["Claude Code", "Auto-Compact 400K", "Claude Agent SDK", "Context Management", "Context Engineering", "Token Optimization", "Coding Agents", "Agentic AI", "AI Engineer", "Developer Productivity"]

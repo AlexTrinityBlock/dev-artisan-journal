@@ -1,7 +1,7 @@
 ---
 title: "Beyond the Hivemind: Escaping LLM Homogeneity via Meta-Persona Anchoring and Sequential Temperature Scaling"
 description: "A deep dive into arXiv:2608.02618: how decoupling Top-p filtering from extreme temperature scaling (FTS) and pairing it with autonomous Meta-Persona Anchoring (MPA) breaks intra- and inter-model homogeneity without sacrificing coherence."
-pubDate: 2026-12-03
+pubDate: 2026-12-03T16:46:27+01:00
 category: "AI Research"
 tags: ["LLM", "Generative Diversity", "Sampling", "Paper Review", "AI Systems"]
 keywords: ["arXiv:2608.02618", "Meta-Persona Anchoring", "Sequential Temperature Scaling", "Top-p Sampling", "Generative Diversity", "LLM Inference", "AI Research", "Machine Learning Engineer", "LLMOps", "AI Systems"]

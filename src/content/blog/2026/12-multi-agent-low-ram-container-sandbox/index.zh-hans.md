@@ -1,7 +1,7 @@
 ---
 title: "多 Agent 超轻量沙箱：单一低内存 Linux 容器内的轻量隔离方案选型"
 description: "当服务器只有 512 MB 内存、只能运行单一 Linux 容器时，如何让多个用户的 AI Agent 安全共存？本文用通俗比喻与内核机制解析 Landlock LSM、进程内 UID 降权与 PR_SET_NO_NEW_PRIVS 陷阱、bubblewrap/nsjail 嵌套限制，以及 cgroups v2 实战选型蓝图。"
-pubDate: 2026-12-07
+pubDate: 2026-12-07T17:27:08+01:00
 category: "Systems"
 tags: ["AI Agents", "Linux", "Sandboxing", "Landlock", "Containers", "Security"]
 keywords: ["Container Sandbox", "Linux 安全", "Landlock LSM", "多 Agent 隔离", "cgroups v2", "seccomp-BPF", "PR_SET_NO_NEW_PRIVS", "Agentic AI", "平台工程师", "AI 基础设施"]

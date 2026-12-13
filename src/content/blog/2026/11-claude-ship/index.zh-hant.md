@@ -1,7 +1,7 @@
 ---
 title: "Claude Ship 與代理編碼的最後一哩"
 description: "Claude Ship 把拉取請求拆成三種權力：Code Review 找問題、PR Steward 修問題、Claude Approvals 做決定。真正有趣的是政策邊界，不是補丁。"
-pubDate: 2026-11-25
+pubDate: 2026-11-25T23:27:39+01:00
 category: "AI"
 tags: ["Claude Ship", "程式碼審查", "AI 代理", "CI", "治理"]
 keywords: ["Claude Ship", "Agentic Coding", "自動化程式碼審查", "PR Steward", "CI/CD 治理", "Agentic AI", "Agent 系統架構", "平台工程", "AI 工程師", "資深軟體工程師"]

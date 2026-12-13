@@ -1,7 +1,7 @@
 ---
 title: "Real-Time Query Agents Under a 20s SLA: Speculative Parallelism, Direct Execution Verification, and Background Knowledge Distillation"
 description: "How to design a time-bounded query Agent (e.g., PromQL generation) that must answer within 20 seconds: parallel speculative generation, direct Prometheus verification, strict timeout pruning, and an async background Agent that tests and distills verified queries into a RAG knowledge base."
-pubDate: 2026-12-03
+pubDate: 2026-12-03T00:35:11+01:00
 category: "Engineering"
 tags: ["AI Agents", "PromQL", "Prometheus", "Speculative Execution", "RAG", "Real-Time Systems"]
 keywords: ["Real-Time AI Agents", "Speculative Parallel Execution", "PromQL Generation", "Prometheus Verification", "Background Knowledge Distillation", "RAG Knowledge Base", "20s SLA Architecture", "Agentic AI", "AI Engineer", "Observability & AIOps"]

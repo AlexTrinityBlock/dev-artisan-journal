@@ -1,7 +1,7 @@
 ---
 title: "CycloneDX VEX Explained: Eliminating SBOM Alert Fatigue with Machine-Readable Exploitability Triage"
 description: "A practical engineering guide to OWASP CycloneDX VEX (Vulnerability Exploitability eXchange): how VEX complements SBOMs and VDRs, the 6 analysis states and 9 justifications in CycloneDX 1.6/1.7, decoupled BOM-Link (urn:cdx) architecture, valid JSON examples, and comparison with OpenVEX and CSAF."
-pubDate: 2026-12-06
+pubDate: 2026-12-06T10:02:01+01:00
 category: "Security"
 tags: ["CycloneDX", "VEX", "SBOM", "Supply Chain Security", "Vulnerability Management", "OWASP", "DevSecOps"]
 keywords: ["CycloneDX VEX", "OWASP CycloneDX 1.7", "SBOM", "BOM-Link urn:cdx", "OpenVEX", "CSAF", "Software Supply Chain Security", "DevSecOps", "Vulnerability Management", "Security Architect"]

@@ -1,7 +1,7 @@
 ---
 title: "有限範圍 RAG 中的搜索 Agent 提示詞：用四大邊界規範，終結「溫暖卻致命」的常識補腦"
 description: "當我們用 LLM-as-a-Judge 審查企業有限範圍 RAG 系統時，最痛苦的往往不是檢索失敗，而是 Agent 總會『多猜那麼一點』、用常識補齊文獻空白。本文拆解四條實戰級 System Prompt 規範：積極多路搜尋、資格逐條列舉、嚴格邊界隔離與文件衝突不自行裁定，並附互動式對比模擬器與完整範本。"
-pubDate: 2026-12-02
+pubDate: 2026-12-02T17:32:22+01:00
 category: "Engineering"
 tags: ["RAG", "AI Agents", "Prompt Engineering", "LLM-as-a-Judge", "Enterprise Search", "Hallucination"]
 keywords: ["Bounded-Scope RAG", "LLM-as-a-Judge", "搜尋 Agent 提示詞", "幻覺抑制", "企業級 RAG", "Context Engineering", "提示詞工程", "Agentic AI", "AI 工程師", "Agent 系統架構"]

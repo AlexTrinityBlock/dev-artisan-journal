@@ -1,7 +1,7 @@
 ---
 title: "Cloudflare 开源 Rust 推理引擎 Infire：从 Prefill/Decode 分离到 MoE/MLA 性能调优实战"
 description: "深度解析 Cloudflare 开源的 Rust 2024 LLM 推理引擎 Infire：如何通过 AI Agent 闭环调优 CUDA Kernel、交错流水线并行与 Mooncake RDMA 分离式推理，在 8× H200 上实现比 SGLang 0.5.18 快 44% 的 Prefill 吞吐与更低 TTFT，以及为何最终转向 SGLang/vLLM 之上的 Agent 抽象层。"
-pubDate: 2026-12-12
+pubDate: 2026-12-12T03:51:12+01:00
 category: "AI Systems"
 tags: ["ai-systems", "rust", "llm-inference", "cloudflare", "cuda", "open-source"]
 keywords: ["Cloudflare Infire", "Rust 推理引擎", "Prefill Decode 分离架构", "LLM 推理优化", "Mooncake RDMA", "SGLang", "CUDA Kernel", "AI 系统工程", "MLOps", "AI Engineer"]

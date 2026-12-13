@@ -1,7 +1,7 @@
 ---
 title: "Cloudflare Artifacts: Scaling Git to 40 Million Repos on Durable Objects and gitty-js"
 description: "How Cloudflare rearchitected Git for autonomous AI agents—backing 40M+ isolated repositories with per-repo Durable Objects, dual SQLite storage, Web Streams in gitty-js, repo-scoped tokens, shallow-fork, and ArtifactFS."
-pubDate: 2026-12-12
+pubDate: 2026-12-12T04:39:47+01:00
 category: "Architecture"
 tags: ["Cloudflare", "Git", "AI Agents", "Durable Objects", "Storage"]
 author: "Alex.Hsiao"

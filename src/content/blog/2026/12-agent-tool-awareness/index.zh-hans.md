@@ -1,7 +1,7 @@
 ---
 title: "「我手上有哪些工具」：AI Agent 工具说明与环境感知的重要性"
 description: "关闭联网功能后，AI Agent 还是总以为自己能上网？本文从系统提示词、工具启闭状态提示到对话历程变更注入，拆解如何通过动态工具清单与剩余上下文感知，让 Agent 真正看清自己的执行环境。"
-pubDate: 2026-12-02
+pubDate: 2026-12-02T06:19:20+01:00
 category: "AI"
 tags: ["AI Agents", "Tool Use", "Context Engineering", "Prompt Design", "Architecture"]
 keywords: ["AI Agents", "动态工具清单", "运行环境感知", "Context Engineering", "提示词工程", "上下文预算", "Agent 系统架构", "LLMOps", "AI 工程师", "系统设计"]

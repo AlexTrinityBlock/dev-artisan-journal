@@ -1,7 +1,7 @@
 ---
 title: "FastMCP Code Mode Transform 深度解析：解决大型工具目录、海量数据传输与 Code Mode MCP 演进"
 description: "深入解析 FastMCP 3.1 的 CodeMode Transform：如何通过渐进式工具发现（BM25 Search、GetSchemas、GetTags）消除上下文膨胀、如何利用 Pydantic Monty 的 Rust 微型沙盒在单次执行中过滤与聚合大型数据集，以及它如何桥接 Cloudflare V8 Code Mode 与 Python MCP 生态。"
-pubDate: 2026-12-13
+pubDate: 2026-12-13T07:42:53+01:00
 category: "AI Engineering"
 tags: ["FastMCP", "MCP", "Code Mode", "Pydantic Monty", "AI Agents", "Python", "Sandbox", "LLM"]
 keywords: ["FastMCP CodeMode", "FastMCP transforms 转换器", "Code Mode MCP", "Model Context Protocol 模型上下文协议", "MontySandboxProvider", "Pydantic Monty Python 沙盒", "渐进式工具发现 Progressive Discovery", "BM25 工具搜索", "MCP 上下文膨胀", "LLM 工具调用延迟 Round-Trip Latency", "Cloudflare Code Mode V8", "Anthropic code execution with MCP", "CodeModeClient FastMCP", "ClientGroup 多服务器 MCP", "MCP Meta-tools 元工具", "LLM 大型数据过滤聚合", "AI Agent 工具编排", "FastMCP 3.1.0"]

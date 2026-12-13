@@ -1,7 +1,7 @@
 ---
 title: "Wake Me When It's Done: Automatic AI Agent Wakeup Mechanisms"
 description: "Why AI Agents get trapped between blocking waits and silent background sleep on long-running tasks—and how event-driven automatic wakeup triggers, fan-in barriers, and TTL watchdogs solve it."
-pubDate: 2026-12-09
+pubDate: 2026-12-09T17:56:41+01:00
 category: "Engineering"
 tags: ["AI Agents", "Async Architecture", "Event-Driven", "System Design", "Wakeup Mechanism", "Resilience", "TypeScript"]
 keywords: ["Agent Wakeup Mechanism", "Event-Driven Architecture", "Fan-In Barrier", "TTL Watchdog", "Async AI Agents", "Agentic AI", "Distributed Systems", "TypeScript", "Staff Engineer", "AI Systems Architect"]

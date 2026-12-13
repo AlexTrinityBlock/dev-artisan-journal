@@ -1,7 +1,7 @@
 ---
 title: "A Page You Can Edit by Typing"
 description: "A live, front-end-only demo of a title and body you can edit by typing — plus the browser support, React traps, and save queue behind a reliable contentEditable editor."
-pubDate: 2026-11-25
+pubDate: 2026-11-25T23:14:08+01:00
 category: "Web"
 tags: ["contentEditable", "React", "TanStack Query", "UX", "Web"]
 keywords: ["contentEditable", "plaintext-only", "React Editor Architecture", "TanStack Query", "Optimistic UI", "Save Queue Pipeline", "Frontend Architecture", "Web Standards", "System Design", "Staff Frontend Engineer"]

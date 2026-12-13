@@ -1,7 +1,7 @@
 ---
 title: "循環 Transformer 深度解析：用同一組權重思考兩次"
 description: "深度剖析 David Louapre 實證研究與 Inkling 2 Mini、GLM-5.4 架構：當神經網路對每個詞元重複執行同一組核心權重，為何能解出遠超單次深度的多跳推理，卻無法多記住任何一條事實？"
-pubDate: 2026-12-03
+pubDate: 2026-12-03T22:12:15+01:00
 category: "AI Research"
 tags: ["Looped Transformers", "LLM", "Test-Time Compute", "Architecture", "Deep Dive"]
 keywords: ["Looped Transformers", "循環 Transformer", "Test-Time Compute", "權重共享", "Inkling 2 Mini", "GLM-5.4", "LLM 推理架構", "AI 研究", "機器學習工程師", "AI 工程師"]

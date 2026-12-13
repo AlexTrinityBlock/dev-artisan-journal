@@ -1,7 +1,7 @@
 ---
 title: "Google's SEO Starter Guide for Web Engineers: Crawling, Indexing, and What Actually Matters"
 description: "An engineering breakdown of Google Search Central's official SEO Starter Guide: how Crawling, Indexing, and Serving work, robots.txt vs. noindex, canonical URLs, title links, snippets, image/video SEO, link hygiene, and the myths Google explicitly debunks."
-pubDate: 2026-12-12
+pubDate: 2026-12-12T10:48:09+01:00
 category: "Engineering"
 tags: ["seo", "google-search", "web-engineering", "html", "technical-seo", "structured-data"]
 keywords: ["Google SEO Starter Guide", "Google Search Central", "Technical SEO", "Crawling and Indexing", "robots.txt vs noindex", "rel canonical", "Title Link", "Meta Description", "Image SEO", "Link Hygiene", "JSON-LD", "Google Search Console"]

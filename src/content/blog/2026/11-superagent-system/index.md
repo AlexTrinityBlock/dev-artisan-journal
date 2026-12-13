@@ -1,7 +1,7 @@
 ---
 title: "The Super-agent Is a System, Not a Session"
 description: "A close reading of DeepSeek Harness's Super-agent design and the dsh-superagent-prototype: a resident Router, isolated Workers, event-driven Triggers, a full-duplex ReAct loop, and the separation of compute, state, and environment."
-pubDate: 2026-11-26
+pubDate: 2026-11-26T06:30:28+01:00
 category: "AI"
 tags: ["AI Agents", "DeepSeek", "Harness", "Architecture", "RepoNotes"]
 keywords: ["DeepSeek Harness", "dsh-superagent-prototype", "Super-agent Architecture", "ReAct Loop", "Event-Driven Agents", "Agentic AI", "Distributed Systems", "System Design", "AI Engineer", "Production AI"]

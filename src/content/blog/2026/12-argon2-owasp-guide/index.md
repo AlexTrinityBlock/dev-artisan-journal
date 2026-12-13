@@ -1,7 +1,7 @@
 ---
 title: "Argon2d, Argon2i, and Argon2id Explained: OWASP Minimum Thresholds and Production Tuning"
 description: "A technical guide to Argon2's three variants (Argon2d, Argon2i, Argon2id) under RFC 9106 and the OWASP Password Storage Cheat Sheet, covering Option A (46 MiB, t=1, p=1), Option B (19 MiB, t=2, p=1), 100–300 ms host tuning, concurrency RAM budgets, and production code."
-pubDate: 2026-12-06
+pubDate: 2026-12-06T21:49:51+01:00
 category: "Security"
 tags: ["Argon2", "Argon2id", "OWASP", "Password Hashing", "Cryptography", "Authentication", "RFC 9106"]
 keywords: ["Argon2id", "Argon2d", "Argon2i", "RFC 9106", "OWASP Password Storage", "Memory-Hard KDF", "Authentication Security", "Application Security", "DevSecOps", "Security Architect"]

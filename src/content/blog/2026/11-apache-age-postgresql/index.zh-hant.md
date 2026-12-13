@@ -1,7 +1,7 @@
 ---
 title: "PostgreSQL + Apache AGE 完整入門與架構深度解析：從圖知識庫、三元組到單一資料庫混合 SQL 與 openCypher"
 description: "給工程師最平易近人卻又直達底層的 PostgreSQL + Apache AGE 深度實戰指南：從圖知識庫與 RDF 三元組出發，拆解 PostgreSQL 擴充架構、Apache AGE v1.8.0 核心表結構與 graphid 編碼、混合 SQL + openCypher + pgvector GraphRAG 實作，並附上兩組互動式實驗室與商用授權重點說明。"
-pubDate: 2026-11-30
+pubDate: 2026-11-30T05:08:59+01:00
 category: "Data"
 tags: ["PostgreSQL", "Apache AGE", "Graph Database", "Knowledge Graph", "openCypher", "Database"]
 keywords: ["PostgreSQL", "Apache AGE", "openCypher", "pgvector", "GraphRAG", "知識圖譜", "混合查詢架構", "RAG", "資深後端架構", "資料工程師"]

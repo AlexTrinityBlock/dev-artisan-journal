@@ -1,7 +1,7 @@
 ---
 title: "Amazon Ergo: 1.1T Open-Weights Coding MoE, 3:1 Hybrid Attention, and 2,200 tok/s on Trainium3SR"
 description: "Inside Amazon Ergo (Amazon-FMR/Ergo), a 1.1T-total / 55B-active Mixture-of-Experts model with 1M context, 3:1 SWA-512 + Global NoPE attention, ReLU² MoE experts, the 3.24B Ergo-dspark speculative draft model, and Trainium3 / SGLang / vLLM serving."
-pubDate: 2026-12-06
+pubDate: 2026-12-06T23:15:36+01:00
 category: "AI Research"
 tags: ["LLM", "Amazon Ergo", "MoE", "Speculative Decoding", "Coding Agents", "Trainium3", "SGLang", "vLLM"]
 keywords: ["Amazon Ergo", "Mixture of Experts (MoE)", "Speculative Decoding", "Trainium3", "SGLang", "vLLM", "Coding Agents", "1M Context", "LLM Inference", "AI Engineer"]

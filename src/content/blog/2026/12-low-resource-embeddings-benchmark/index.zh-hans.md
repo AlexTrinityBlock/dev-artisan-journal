@@ -1,7 +1,7 @@
 ---
 title: "低资源嵌入实测报告：521 题真实查询下的哈希、LSA、Bekko Static、Blink 与 a8m 全面对决"
 description: "接续 2026 低资源嵌入模型指南，本文整理 521 题真实对话检索与 300 题单线程延迟实测数据，完整比较 BM25、哈希向量、TF-IDF/BM25 加权哈希、LSA（128/256 维）、bekko-static、blink-multilingual-64M、bekko-a8m、multilingual-e5-small 与 potion-multilingual-128M 的 R@10、R@20、MRR、内存与 p50/p95 延迟，并揭示 RRF 权重降至 w=0.3 与多账号免重训生产架构的关键结论。"
-pubDate: 2026-12-06
+pubDate: 2026-12-06T06:48:08+01:00
 category: "AI"
 tags: ["Embeddings", "Benchmark", "Low-Resource AI", "Information Retrieval", "Model2Vec", "Static Embeddings"]
 keywords: ["嵌入模型评测", "向量检索", "BM25", "RRF 混合检索", "Model2Vec", "Blink-64M", "Bekko-a8m", "信息检索", "低资源 AI", "AI 工程师"]

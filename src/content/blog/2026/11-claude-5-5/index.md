@@ -1,7 +1,7 @@
 ---
 title: "Claude 5.5 Deep Dive: Adaptive Thinking, Cost Curves, and the Three-Tier Agent Stack"
 description: "Part 2 of the 2026 Frontier Models series: a technical breakdown of Anthropic's Claude Opus 5.5, Sonnet 5.5, and Haiku 5.5 across benchmarks, adaptive thinking, prompt-caching economics, Haiku's 100K pricing cliff, and alignment audits."
-pubDate: 2026-11-28
+pubDate: 2026-11-28T20:09:02+01:00
 category: "AI"
 tags: ["Frontier Models", "Claude", "Anthropic", "AI Agents", "Benchmarks", "LLM Pricing"]
 keywords: ["Claude 5.5", "Anthropic", "Claude Opus 5.5", "Adaptive Thinking", "Prompt Caching", "Frontier Models 2026", "Agentic AI", "LLM Cost Optimization", "AI Engineer", "Production AI"]
