@@ -351,7 +351,7 @@ const en: CVData = {
       location: 'Chiayi City',
       role: 'Faculty Advisor / Technical Consultant',
       bullets: [
-        'Invited as faculty advisor and guest lecturer during the club’s founding period, helping define its AIGC research direction and academic ethics guidelines.',
+        'Invited as faculty advisor and instructor during the club’s founding period, teaching a full-semester hands-on generative AI curriculum with weekly technical workshops.',
         'Taught in person throughout the term, sharing the latest generative AI trends and hands-on practice with members and raising the club’s overall technical level.',
         'Advised club operations and organizational development, helping the club clear the university’s review and run stably.',
       ],
@@ -691,7 +691,7 @@ const zhHant: CVData = {
       location: '嘉義市',
       role: '社團指導老師 / 專業技術顧問（Faculty Advisor）',
       bullets: [
-        '於社團草創期受邀擔任指導老師與專業講師，協助定義 AIGC 技術研究方向與學術倫理規範。',
+        '於社團草創期受邀擔任指導老師並實際授課完整一學期，規劃生成式 AI 實作課程與每週技術演練。',
         '於學期中親自授課，將生成式 AI 的最新趨勢與實作經驗傳授給社員，提升整體技術水平。',
         '指導社務運作與組織發展，協助社團順利通過校方審核並穩定運作。',
       ],
@@ -1031,7 +1031,7 @@ const zhHans: CVData = {
       location: '嘉义市',
       role: '社团指导老师 / 专业技术顾问（Faculty Advisor）',
       bullets: [
-        '在社团草创期受邀担任指导老师与专业讲师，协助定义 AIGC 技术研究方向与学术伦理规范。',
+        '在社团草创期受邀担任指导老师并实际授课完整一学期，规划生成式 AI 实战课程与每周技术演练。',
         '于学期中亲自授课，将生成式 AI 的最新趋势与实作经验传授给社员，提升整体技术水平。',
         '指导社务运作与组织发展，协助社团通过校方审核并稳定运作。',
       ],
