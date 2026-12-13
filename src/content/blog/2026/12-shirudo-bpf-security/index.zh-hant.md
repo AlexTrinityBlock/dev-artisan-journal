@@ -25,7 +25,33 @@ cardImageAlt: "Shirudo 原始碼深度解析專題封面，呈現 OpenAI 與 Cis
 
 ---
 
-## 1. 白話名詞速查：掌握核心技術縮寫與概念
+## 1. Shirudo 究竟能解決什麼問題？（4 大實戰場景與內建 `upatches`）
+
+在深入探討 C 語言核心修補與二進位標頭之前，先用白話回答一個核心問題：**Shirudo 在真實生產環境中究竟用來做什麼？** 根據官方 `README.md`，Shirudo 主要鎖定四大實戰應用場景：
+
+1. **執行時期安全與防竄改可觀測性（`kernel-obs`）**：即時追蹤主機上的行程執行、網路連線、DNS 回應與權限提升。即使攻擊者攻破服務並取得 **`root`** 權限，也無法卸載或遮蔽已簽章的 eBPF 感測器。
+2. **免重開機線上熱修補（`kernel-cve`、`java-sql-inj`、`java-base64`、`java-pqc-tls`、`tls-pqc-kex`）**：透過 eBPF `fmod_ret` 在不重開機的情況下即時攔截存在漏洞的核心程式路徑，或以已簽章的 Java Agent upatch 保護執行中的 Java／JVM 服務（例如 SQL 注入防護、Base64 原生溢位防護與後量子 TLS）。
+3. **容器、Kubernetes Pod 與 LLM Agent 沙盒隔離（`app-sandbox`）**：為容器、Kubernetes Pod 與自主 AI／LLM Agent 強制套用核心層級的沙盒與最小權限邊界——嚴格限制可執行的程式、可連線的網路與可寫入的檔案。
+4. **嵌入式／邊緣裝置機群分發與合規證明**：透過 OCI 登錄庫將極小型的已簽章 `.upatch` 套件推送至作業系統更新週期緩慢的邊緣裝置，並利用 **TPM 2.0** 遠端證明驗證每一台機器確實處於受保護狀態。
+
+### 內建 `upatches/` 套件總覽：各自解決什麼問題
+
+專案的 `upatches/` 目錄內建了 8 個可直接建置的套件（另含 `test/` 測試範例），下表整理每個套件在真實場景中的功能：
+
+| 套件名稱（`upatches/`） | 邊界層級 | 解決的實戰問題 |
+| :--- | :--- | :--- |
+| **`kernel-obs`** | 核心層（僅觀測） | 追蹤已執行程式、網路對端與流量、監聽埠、DNS 回應、權限轉換、憑證／持久化檔案存取，以及 `unshare()` 使用者命名空間呼叫次數（`userns-unshare-counter`）。 |
+| **`kernel-cve`** | 核心層（`fmod_ret`／偵測） | 免重開機即可部署的核心漏洞偵測與攔截（如 `CVE-2025-71093` e1000 TBI、`CVE-2026-31675` netem、`CVE-2026-63984` RPL 與 `CVE-2026-31431` `AF_ALG`／`alg_splice` 阻斷）。 |
+| **`app-sandbox`** | 核心層（eBPF LSM） | 限制應用程式可執行的二進位檔、對外連線網路與可寫入／更名／截斷的檔案路徑（內附 Apache httpd 與 PHP-FPM 沙盒，可緩解 PHP2Shell `CVE-2026-109618`／`CVE-2026-109619` 入侵後橫向擴散）。 |
+| **`tls-pqc-kex`** | 核心層（OpenSSL 探針） | 強制 OpenSSL（`libssl.so.3`）支援的 nginx 與 Apache httpd 僅接受具備 ML-KEM 的 TLS 1.3 金鑰交換（`X25519MLKEM768`、`SecP256r1MLKEM768`、`SecP384r1MLKEM1024` 或 `MLKEM512/768/1024`），阻斷純傳統演算法交握。 |
+| **`java-sql-inj`** | JVM 使用者空間（`-javaagent`） | 以 Byte Buddy 實作的 Java Agent，插樁所有 JDBC `Statement` 呼叫（`execute`、`executeQuery`、`executeUpdate`），在 SQL 送達資料庫前攔截結構性 SQL 注入（如註解前引號或 `OR 1=1` 恆真式）並拋出 `SecurityException`。 |
+| **`java-pqc-tls`** | JVM 使用者空間（`-javaagent`） | 註冊 BouncyCastle 的 `BCJSSE` 提供者，讓內建 JSSE 尚未支援後量子群組的 JVM 也能協商混合式 `X25519MLKEM768` TLS 金鑰交換。 |
+| **`java-base64`** | JVM 使用者空間（`-javaagent`） | 基於 JDK Class-File API 的 Java Agent，保護 `java.util.Base64$Decoder.decode0` 免受 x64 AVX-512 尾端下溢漏洞（`CVE-2026-114938`）影響，在原生指令越界寫入前即拒絕惡意輸入。 |
+| **`java-watch`** | 核心／行程（僅觀測） | 列出主機上執行中的 JVM（映射 `libjvm.so` 的行程）與各 JVM 開啟的 `/run/shirudo-java/*.jar` 密封代理程式，藉此揪出未被保護的 JVM（如早於套件啟動、位於容器內或未套用 `JAVA_TOOL_OPTIONS` 者）。 |
+
+---
+
+## 2. 白話名詞速查：掌握核心技術縮寫與概念
 
 Shirudo 的程式碼橫跨 Linux 核心內部機制、後量子密碼學、硬體信任根與形式化驗證。在進入 C 語言原始碼導讀前，下表先為讀者清楚界定文中出現的每個專業術語：
 
@@ -43,7 +69,7 @@ Shirudo 的程式碼橫跨 Linux 核心內部機制、後量子密碼學、硬�
 
 ---
 
-## 2. 系統架構與核心基礎建設
+## 3. 系統架構與核心基礎建設
 
 Shirudo 的威脅模型假設**攻擊者在開機後可能取得任意 `root` 程式碼執行權限**，但仍無法載入未簽章的 eBPF 程式、竄改已固定的安全策略、偽造 TPM 量測紀錄，或欺騙遠端證明（Attestation）。
 
@@ -91,7 +117,7 @@ Shirudo 的威脅模型假設**攻擊者在開機後可能取得任意 `root` �
 
 ---
 
-## 3. `.upatch` 容器格式、簽章載入器與內建套件
+## 4. `.upatch` 容器格式、簽章載入器與內建套件
 
 由於開機後 `bpf_gates` 會封鎖任意的 `bpf()` 呼叫，所有執行時期的策略、觀測探針或熱修補都必須包裝在經過簽章的 **`.upatch`** 容器中（`include/shirudo/upatch.h`、`builtin-upatch.c`）。
 
@@ -146,7 +172,7 @@ Shirudo 的威脅模型假設**攻擊者在開機後可能取得任意 `root` �
 
 ---
 
-## 4. TPM 2.0 量測暫存器、遠端證明與金鑰管理
+## 5. TPM 2.0 量測暫存器、遠端證明與金鑰管理
 
 為了向遠端驗證者證明主機確實以乾淨狀態開機且僅載入授權的 upatch，Shirudo 在 `builtin-attest.c`、`builtin-keys.c`、`builtin-genkey.c` 與 `tools/quote-check/` 中建立了一套僅可附加（Append-only）的硬體量測鏈。
 
@@ -185,7 +211,7 @@ Shirudo 在 **`0x01818E00`**（定義於 `util/paths.h` 的 `NV_INDEX`）配置�
 
 ---
 
-## 5. OCI 分發、OpenTelemetry 心跳與形式化驗證
+## 6. OCI 分發、OpenTelemetry 心跳與形式化驗證
 
 ### 拉取式 OCI 分發與 `upatch tree`（`builtin-bpm.c`）
 
@@ -215,7 +241,7 @@ Shirudo 透過 **`Beefile`** 清單檔，使用 `shirudo bpm build` 編譯出具
 
 ---
 
-## 6. 實作指南：Shirudo 快速上手與端對端 CLI 工作流程
+## 7. 實作指南：Shirudo 快速上手與端對端 CLI 工作流程
 
 如果你想先在不配置本地硬體的情況下體驗 Shirudo，Isovalent 在瀏覽器中提供了互動式環境：[Shirudo Getting Started Lab](https://labs.isovalent.com/#/lab/shirudo-getting-started)。若要在本地端完整演練整個生命週期，Shirudo 的官方快速指南會啟動一台本地測試目標虛擬機（VM），並套用與正式環境完全相同的核心 LSM 與 TPM 策略。
 
@@ -326,7 +352,7 @@ make -C testing vm-clean VM_NAME=quickstart
 
 ---
 
-## 7. 給安全與系統工程師的關鍵啟示
+## 8. 給安全與系統工程師的關鍵啟示
 
 1. **核心層級的 `root` 權限分離**：透過在 `builtin-init.c` 中封裝 `KEY_SPEC_BPF_KEYRING` 並將 `bpf_gates` 放在最後掛載，Shirudo 成功把「載入未簽章 eBPF」從 `root` 的能力集中剝離，讓離線保存的 ML-DSA-87 金鑰成為真正的策略權威根源。
 2. **先稽核、再卸載**：先將事件擴展寫入 `0x01818E00` *再*解除 upatch 固定，並以前後兩次 `NV certify` 夾擊 TPM Quote，精準封堵了執行時期遠端證明常見的 TOCTOU（檢查時間與使用時間差）漏洞。

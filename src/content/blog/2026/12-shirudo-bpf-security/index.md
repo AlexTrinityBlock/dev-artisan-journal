@@ -25,7 +25,33 @@ cardImageAlt: "Editorial cover for Shirudo source-code deep dive featuring OpenA
 
 ---
 
-## 1. Plain-Language Primer: Key Acronyms & Concepts
+## 1. What Is Shirudo Actually Used For? (4 Real-World Scenarios & Built-in `upatches`)
+
+Before diving into C kernel patches and binary headers, it helps to answer a simple question: **what concrete problems does Shirudo solve in production?** According to `README.md`, Shirudo targets four real-world operational scenarios:
+
+1. **Runtime Security & Tamper-Proof Observability (`kernel-obs`)**: Track process execution, network activity, DNS answers, and privilege escalations across Linux hosts. Even if an attacker compromises a service and gains **`root`**, they cannot unload or blind the signed eBPF sensors.
+2. **Zero-Reboot Live Mitigations (`kernel-cve`, `java-sql-inj`, `java-base64`, `java-pqc-tls`, `tls-pqc-kex`)**: Block vulnerable kernel code paths on the fly via eBPF `fmod_ret` without rebooting servers, or protect running Java/JVM services with signed Java agent upatches (such as SQL injection guards, Base64 native-stub guards, and post-quantum TLS).
+3. **Container, Kubernetes Pod & LLM Agent Sandboxing (`app-sandbox`)**: Enforce kernel-level sandboxing and least-privilege boundaries around containers, Kubernetes Pods, and autonomous AI/LLM agents—restricting what they can execute, which networks they can reach, and which files they can modify.
+4. **Embedded / Edge Fleet Delivery & Compliance Proof**: Push tiny signed `.upatch` packages over OCI registries to embedded or edge devices with slow OS release cycles, and verify via **TPM 2.0** attestation that every machine in the fleet is actually running the intended protections.
+
+### Built-in `upatches/` Catalog: What Each Package Solves
+
+The repository ships eight ready-to-build packages under `upatches/` (plus `test/` fixtures). Here is what each package actually does:
+
+| Package (`upatches/`) | Boundary | Real-World Problem It Solves |
+| :--- | :--- | :--- |
+| **`kernel-obs`** | Kernel (observe-only) | Tracks executed programs, network peers/volumes, listeners, DNS answers, privilege transitions, credential/persistence file access, and `unshare()` user-namespace calls (`userns-unshare-counter`). |
+| **`kernel-cve`** | Kernel (`fmod_ret` / detector) | Delivers live kernel vulnerability detectors and blocks (e.g., `CVE-2025-71093` e1000 TBI, `CVE-2026-31675` netem, `CVE-2026-63984` RPL, and `CVE-2026-31431` `AF_ALG` / `alg_splice` block) without rebooting. |
+| **`app-sandbox`** | Kernel (eBPF LSM) | Locks applications to allowed executables, networks, and writable paths (ships Apache httpd & PHP-FPM policies mitigating PHP2Shell `CVE-2026-109618` / `CVE-2026-109619` post-exploitation). |
+| **`tls-pqc-kex`** | Kernel (OpenSSL probe) | Forces nginx and Apache httpd on OpenSSL (`libssl.so.3`) to require TLS 1.3 with ML-KEM (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`, or `MLKEM512/768/1024`), blocking classical-only handshakes. |
+| **`java-sql-inj`** | JVM userspace (`-javaagent`) | Byte Buddy agent that instruments JDBC `Statement` calls (`execute`, `executeQuery`, `executeUpdate`) and throws `SecurityException` on structural SQL injections (such as quote-before-comment or `OR 1=1`). |
+| **`java-pqc-tls`** | JVM userspace (`-javaagent`) | Registers BouncyCastle's `BCJSSE` provider so JVMs lacking native PQC groups negotiate hybrid `X25519MLKEM768` TLS key exchange. |
+| **`java-base64`** | JVM userspace (`-javaagent`) | JDK Class-File API agent guarding `java.util.Base64$Decoder.decode0` against the x64 AVX-512 tail-underflow bug (`CVE-2026-114938`) before native code writes past the destination array. |
+| **`java-watch`** | Kernel/Proc (observe-only) | Lists running JVMs (`libjvm.so` mappings) and reports which sealed `/run/shirudo-java/*.jar` agents each opened—exposing unpatched JVMs (started early, in containers, or missing `JAVA_TOOL_OPTIONS`). |
+
+---
+
+## 2. Plain-Language Primer: Key Acronyms & Concepts
 
 Shirudo spans kernel internals, post-quantum cryptography, hardware roots of trust, and formal verification. Before walking through the C source code, here is a quick reference for every technical term used throughout this analysis:
 
@@ -43,7 +69,7 @@ Shirudo spans kernel internals, post-quantum cryptography, hardware roots of tru
 
 ---
 
-## 2. Architecture & Kernel Foundation
+## 3. Architecture & Kernel Foundation
 
 Shirudo's threat model assumes **an adversary can achieve arbitrary `root` code execution after boot**, yet must not be able to load unsigned eBPF programs, tamper with pinned security policies, forge TPM measurements, or spoof remote attestation.
 
@@ -91,7 +117,7 @@ When the system boots (typically inside an `initrd` or `UKI` backed by `dm-verit
 
 ---
 
-## 3. `.upatch` Container, Signed Loader & Built-in Packages
+## 4. `.upatch` Container, Signed Loader & Built-in Packages
 
 Because `bpf_gates` blocks arbitrary `bpf()` usage after boot, every runtime policy, probe, or hotpatch must arrive inside a signed **`.upatch`** container (`include/shirudo/upatch.h`, `builtin-upatch.c`).
 
@@ -146,7 +172,7 @@ High-frequency observability packages (such as `upatches/kernel-obs/obs_table.h`
 
 ---
 
-## 4. TPM 2.0 Measurement Register, Attestation & Key Management
+## 5. TPM 2.0 Measurement Register, Attestation & Key Management
 
 To prove to a remote verifier that a host booted cleanly and loaded only authorized upatches, Shirudo builds an append-only hardware measurement chain in `builtin-attest.c`, `builtin-keys.c`, `builtin-genkey.c`, and `tools/quote-check/`.
 
@@ -185,7 +211,7 @@ Operators can run offline **`challenge` / `predict` / `verify`** workflows or pi
 
 ---
 
-## 5. OCI Delivery, OpenTelemetry Keepalive & Formal Verification
+## 6. OCI Delivery, OpenTelemetry Keepalive & Formal Verification
 
 ### Pull-Based OCI Delivery & `upatch tree` (`builtin-bpm.c`)
 
@@ -215,7 +241,7 @@ Few security agents back their C and eBPF code with multi-layered formal methods
 
 ---
 
-## 6. How to Use Shirudo: Quickstart & End-to-End CLI Workflow
+## 7. How to Use Shirudo: Quickstart & End-to-End CLI Workflow
 
 If you want to try Shirudo without provisioning local hardware first, Isovalent hosts a browser-based interactive environment at the [Shirudo Getting Started Lab](https://labs.isovalent.com/#/lab/shirudo-getting-started). To run the full lifecycle locally, Shirudo's [Quickstart](https://docs.shirudo.dev/) boots a local test target VM that enforces the exact same kernel LSM and TPM policies as a production host.
 
@@ -326,7 +352,7 @@ Note that unloading does not revert the TPM measurement register—it advances t
 
 ---
 
-## 7. Key Takeaways for Security & Systems Engineers
+## 8. Key Takeaways for Security & Systems Engineers
 
 1. **Kernel-enforced root separation**: By sealing `KEY_SPEC_BPF_KEYRING` and attaching `bpf_gates` last in `builtin-init.c`, Shirudo removes unsigned eBPF loading from `root`'s capabilities—turning an offline ML-DSA-87 key into the true root of policy authority.
 2. **Auditability before teardown**: Extending `0x01818E00` *before* unpinning an upatch and bracketing quotes with opening/closing `NV certify` closes classic TOCTOU (Time-of-Check to Time-of-Use) gaps in runtime attestation.
