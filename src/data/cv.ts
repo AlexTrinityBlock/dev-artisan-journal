@@ -394,10 +394,12 @@ const en: CVData = {
         'Conducted advanced research in deep learning and cybersecurity intrusion detection for web application security.',
         'Designed a novel hybrid architecture combining Multi-Model CNN, Bidirectional GRU, and Multi-Head Self-Attention for SQLi and XSS attack detection.',
         "Published peer-reviewed master's thesis research in IEEE Xplore (Doc: 10210155).",
+        'Participated as a Graduate Research Assistant in NSTC Project (NSTC 111-2221-E-415-010-, Aug 2022 – Oct 2023): "Realization of Malicious Attack Resistance Secret Sharing and Secure Multiparty Computation in IoT Environment and Its Applications on Privacy Preserving".',
+        'Participated as a Graduate Research Assistant in MOST Project (MOST 110-2221-E-415-003-, Aug 2021 – Oct 2022): "High-Performance Attribute-Based Secure Data Sharing and Multicast System with Revocable Access and Partial Encryption/Decryption in IoT via Proxy Server".',
         'Developed machine learning pipelines and research demonstration web platforms with Python, Django, Flask, PyTorch, and TensorFlow.',
       ],
       stack:
-        'Python, PyTorch, TensorFlow, Django, Flask, Deep Learning, IEEE Publication',
+        'Python, PyTorch, TensorFlow, Django, Flask, Deep Learning, Secret Sharing, Secure MPC, Attribute-Based Encryption, IEEE Publication',
     },
     {
       tag: 'NODE // EARLY CAREER',
@@ -732,10 +734,12 @@ const zhHant: CVData = {
         '從事深度學習與網路安全入侵偵測研究，聚焦網頁應用安全。',
         '設計結合多模型 CNN、雙向 GRU 與多頭自注意力的混合架構，用於 SQLi 與 XSS 攻擊偵測。',
         '碩士論文研究發表於 IEEE Xplore（文獻編號 10210155）。',
+        '擔任國科會補助專題研究計畫（NSTC 111-2221-E-415-010-，2022 年 8 月 – 2023 年 10 月）碩士班兼任研究助理：「抵抗惡意攻擊之機密分享與安全多方計算於物聯網環境之實現及其在隱私保護之應用」。',
+        '擔任科技部補助專題研究計畫（MOST 110-2221-E-415-003-，2021 年 8 月 – 2022 年 10 月）碩士班兼任研究助理：「以代理伺服器建構物聯網中具撤銷存取及部分加解密之高效能屬性基礎安全資料分享及群播系統」。',
         '以 Python、Django、Flask、PyTorch 與 TensorFlow 開發機器學習管線與研究展示平台。',
       ],
       stack:
-        'Python、PyTorch、TensorFlow、Django、Flask、深度學習、IEEE 論文',
+        'Python、PyTorch、TensorFlow、Django、Flask、深度學習、機密分享、安全多方計算（MPC）、屬性基加密（ABE）、IEEE 論文',
     },
     {
       tag: 'NODE // EARLY CAREER',
@@ -1070,9 +1074,12 @@ const zhHans: CVData = {
         '从事深度学习与网络安全入侵检测研究，聚焦 Web 应用安全。',
         '设计结合多模型 CNN、双向 GRU 与多头自注意力的混合架构，用于 SQLi 与 XSS 攻击检测。',
         '硕士论文研究发表于 IEEE Xplore（文献编号 10210155）。',
+        '担任国科会补助专题研究计划（NSTC 111-2221-E-415-010-，2022 年 8 月 – 2023 年 10 月）硕士班兼任研究助理：「抵抗恶意攻击之机密分享与安全多方计算于物联网环境之实现及其在隐私保护之应用」。',
+        '担任科技部补助专题研究计划（MOST 110-2221-E-415-003-，2021 年 8 月 – 2022 年 10 月）硕士班兼任研究助理：「以代理服务器建构物联网中具撤销存取及部分加解密之高效能属性基础安全资料分享及群播系统」。',
         '以 Python、Django、Flask、PyTorch 与 TensorFlow 开发机器学习管道与研究展示平台。',
       ],
-      stack: 'Python、PyTorch、TensorFlow、Django、Flask、深度学习、IEEE 论文',
+      stack:
+        'Python、PyTorch、TensorFlow、Django、Flask、深度学习、机密分享、安全多方计算（MPC）、属性基加密（ABE）、IEEE 论文',
     },
     {
       tag: 'NODE // EARLY CAREER',
