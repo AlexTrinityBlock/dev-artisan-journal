@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="580" viewBox="0 0 1120 580">
+  <rect width="1120" height="580" fill="#F0EFEB"/>
+  <!-- Header -->
+  <text x="44" y="44" fill="#1C1C1A" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="20" font-weight="bold">Workload &amp; Ecosystem Decision Matrix (December 2026)</text>
+  <text x="44" y="67" fill="#8F8E88" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5">Comparative engineering strength across prefix caching, cold concurrency, hardware breadth, and RL rollout</text>
+  <line x1="44" y1="84" x2="1076" y2="84" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Column Headers -->
+  <text x="62" y="110" fill="#6A6963" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="bold" letter-spacing="1">EVALUATION DIMENSION</text>
+  <text x="304" y="110" fill="#1C1C1A" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">vLLM V1 (PyTorch Foundation)</text>
+  <text x="704" y="110" fill="#1C1C1A" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">SGLang (RadixArk)</text>
+
+  
+  <g>
+    <rect x="44" y="126" width="1032" height="76" rx="10" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="62" y="158" fill="#1C1C1A" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold">Warm TTFT</text>
+    <text x="62" y="178" fill="#6A6963" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11">Shared Prefix > 60%</text>
+
+    <line x1="286" y1="138" x2="286" y2="190" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="304" y="152" fill="#1C1C1A" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">Block-level APC (16-tok boundary)</text>
+    
+    <rect x="304" y="168" width="280" height="10" rx="5" fill="#D8D7D1"/>
+    <rect x="304" y="168" width="202" height="10" rx="5" fill="#6A6963"/>
+    <text x="596" y="177" fill="#4A4944" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold">72%</text>
+
+    <line x1="686" y1="138" x2="686" y2="190" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="704" y="152" fill="#1C1C1A" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">Token-level Radix Tree + Overlap</text>
+    <rect x="1014" y="138" width="46" height="18" rx="9" fill="#1C1C1A"/><text x="1037" y="150.5" fill="#F0EFEB" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.5" font-weight="bold" text-anchor="middle">LEAD</text>
+    <rect x="704" y="168" width="280" height="10" rx="5" fill="#D8D7D1"/>
+    <rect x="704" y="168" width="263" height="10" rx="5" fill="#1C1C1A"/>
+    <text x="996" y="177" fill="#4A4944" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold">94%</text>
+  </g>
+
+  <g>
+    <rect x="44" y="212" width="1032" height="76" rx="10" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="62" y="244" fill="#1C1C1A" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold">Cold RPS Concurrency</text>
+    <text x="62" y="264" fill="#6A6963" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11">Uncached Batch Serving</text>
+
+    <line x1="286" y1="224" x2="286" y2="276" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="304" y="238" fill="#1C1C1A" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">V1 ZMQ EngineCore + Disagg Prefill</text>
+    
+    <rect x="304" y="254" width="280" height="10" rx="5" fill="#D8D7D1"/>
+    <rect x="304" y="254" width="246" height="10" rx="5" fill="#6A6963"/>
+    <text x="596" y="263" fill="#4A4944" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold">88%</text>
+
+    <line x1="686" y1="224" x2="686" y2="276" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="704" y="238" fill="#1C1C1A" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">Zero-Overhead CPU/GPU Overlap</text>
+    
+    <rect x="704" y="254" width="280" height="10" rx="5" fill="#D8D7D1"/>
+    <rect x="704" y="254" width="252" height="10" rx="5" fill="#6A6963"/>
+    <text x="996" y="263" fill="#4A4944" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold">90%</text>
+  </g>
+
+  <g>
+    <rect x="44" y="298" width="1032" height="76" rx="10" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="62" y="330" fill="#1C1C1A" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold">Hardware Plugin Breadth</text>
+    <text x="62" y="350" fill="#6A6963" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11">Non-NVIDIA Silicon</text>
+
+    <line x1="286" y1="310" x2="286" y2="362" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="304" y="324" fill="#1C1C1A" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">CUDA, ROCm, TPU, Gaudi, Ascend, Spyre</text>
+    <rect x="614" y="310" width="46" height="18" rx="9" fill="#1C1C1A"/><text x="637" y="322.5" fill="#F0EFEB" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.5" font-weight="bold" text-anchor="middle">LEAD</text>
+    <rect x="304" y="340" width="280" height="10" rx="5" fill="#D8D7D1"/>
+    <rect x="304" y="340" width="269" height="10" rx="5" fill="#1C1C1A"/>
+    <text x="596" y="349" fill="#4A4944" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold">96%</text>
+
+    <line x1="686" y1="310" x2="686" y2="362" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="704" y="324" fill="#1C1C1A" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">CUDA, ROCm, sglang-jax (TPU)</text>
+    
+    <rect x="704" y="340" width="280" height="10" rx="5" fill="#D8D7D1"/>
+    <rect x="704" y="340" width="179" height="10" rx="5" fill="#6A6963"/>
+    <text x="996" y="349" fill="#4A4944" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold">64%</text>
+  </g>
+
+  <g>
+    <rect x="44" y="384" width="1032" height="76" rx="10" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="62" y="416" fill="#1C1C1A" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold">RL Post-Training Rollout</text>
+    <text x="62" y="436" fill="#6A6963" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11">verl / Miles Integration</text>
+
+    <line x1="286" y1="396" x2="286" y2="448" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="304" y="410" fill="#1C1C1A" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">Supported via verl / OpenRLHF</text>
+    
+    <rect x="304" y="426" width="280" height="10" rx="5" fill="#D8D7D1"/>
+    <rect x="304" y="426" width="213" height="10" rx="5" fill="#6A6963"/>
+    <text x="596" y="435" fill="#4A4944" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold">76%</text>
+
+    <line x1="686" y1="396" x2="686" y2="448" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="704" y="410" fill="#1C1C1A" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">Default Rollout Engine (verl / Miles)</text>
+    <rect x="1014" y="396" width="46" height="18" rx="9" fill="#1C1C1A"/><text x="1037" y="408.5" fill="#F0EFEB" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="9.5" font-weight="bold" text-anchor="middle">LEAD</text>
+    <rect x="704" y="426" width="280" height="10" rx="5" fill="#D8D7D1"/>
+    <rect x="704" y="426" width="266" height="10" rx="5" fill="#1C1C1A"/>
+    <text x="996" y="435" fill="#4A4944" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold">95%</text>
+  </g>
+
+  <!-- Bottom Decision Takeaway -->
+  <rect x="44" y="476" width="1032" height="58" rx="10" fill="#1C1C1A"/>
+  <text x="62" y="499" fill="#F0EFEB" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">Choose vLLM: Heterogeneous accelerators (TPU/Gaudi/Ascend), PyTorch ecosystem governance, broad model day-0 support.</text>
+  <text x="62" y="520" fill="#DCDAD2" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">Choose SGLang: Multi-turn agents, shared-prefix RAG (>60%), JSON/FSM decoding, and verl / Miles RL rollout pipelines.</text>
+
+  <!-- Source line -->
+  <text x="44" y="560" fill="#8F8E88" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10" font-weight="bold" letter-spacing="1.2">DECISION MATRIX · PRODUCTION SERVING &amp; RL ECOSYSTEM · DECEMBER 2026</text>
+</svg>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="580" viewBox="0 0 1120 580">
+  <rect width="1120" height="580" fill="#F0EFEB"/>
+  <!-- Header -->
+  <text x="44" y="44" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="20" font-weight="bold">工作負載與生態系決策矩陣 (2026 年 12 月)</text>
+  <text x="44" y="67" fill="#8F8E88" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="12.5">涵蓋前綴快取溫啟動 TTFT、冷啟動並發吞吐、異質硬體廣度與 RL 後訓練 Rollout 之工程對比</text>
+  <line x1="44" y1="84" x2="1076" y2="84" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Column Headers -->
+  <text x="62" y="110" fill="#6A6963" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="bold" letter-spacing="1">評估維度</text>
+  <text x="304" y="110" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">vLLM V1 (PyTorch 基金會)</text>
+  <text x="704" y="110" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">SGLang (RadixArk)</text>
+
+  
+  <g>
+    <rect x="44" y="126" width="1032" height="76" rx="10" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="62" y="158" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold">溫啟動 TTFT</text>
+    <text x="62" y="178" fill="#6A6963" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11">共享前綴 > 60%</text>
+
+    <line x1="286" y1="138" x2="286" y2="190" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="304" y="152" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">區塊級 APC (16-Token 邊界)</text>
+    
+    <rect x="304" y="168" width="280" height="10" rx="5" fill="#D8D7D1"/>
+    <rect x="304" y="168" width="202" height="10" rx="5" fill="#6A6963"/>
+    <text x="596" y="177" fill="#4A4944" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold">72%</text>
+
+    <line x1="686" y1="138" x2="686" y2="190" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="704" y="152" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">詞元級 Radix 樹 + 重疊排程</text>
+    <rect x="1014" y="138" width="46" height="18" rx="9" fill="#1C1C1A"/><text x="1037" y="150.5" fill="#F0EFEB" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.5" font-weight="bold" text-anchor="middle">領先</text>
+    <rect x="704" y="168" width="280" height="10" rx="5" fill="#D8D7D1"/>
+    <rect x="704" y="168" width="263" height="10" rx="5" fill="#1C1C1A"/>
+    <text x="996" y="177" fill="#4A4944" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold">94%</text>
+  </g>
+
+  <g>
+    <rect x="44" y="212" width="1032" height="76" rx="10" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="62" y="244" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold">冷啟動 RPS 並發</text>
+    <text x="62" y="264" fill="#6A6963" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11">無快取批次推理</text>
+
+    <line x1="286" y1="224" x2="286" y2="276" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="304" y="238" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">V1 ZMQ 核心 + 分離式 Prefill</text>
+    
+    <rect x="304" y="254" width="280" height="10" rx="5" fill="#D8D7D1"/>
+    <rect x="304" y="254" width="246" height="10" rx="5" fill="#6A6963"/>
+    <text x="596" y="263" fill="#4A4944" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold">88%</text>
+
+    <line x1="686" y1="224" x2="686" y2="276" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="704" y="238" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">零開銷 CPU/GPU 非同步重疊</text>
+    
+    <rect x="704" y="254" width="280" height="10" rx="5" fill="#D8D7D1"/>
+    <rect x="704" y="254" width="252" height="10" rx="5" fill="#6A6963"/>
+    <text x="996" y="263" fill="#4A4944" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold">90%</text>
+  </g>
+
+  <g>
+    <rect x="44" y="298" width="1032" height="76" rx="10" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="62" y="330" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold">硬體外掛廣度</text>
+    <text x="62" y="350" fill="#6A6963" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11">非 NVIDIA 加速器</text>
+
+    <line x1="286" y1="310" x2="286" y2="362" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="304" y="324" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">CUDA, ROCm, TPU, Gaudi, Ascend, Spyre</text>
+    <rect x="614" y="310" width="46" height="18" rx="9" fill="#1C1C1A"/><text x="637" y="322.5" fill="#F0EFEB" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.5" font-weight="bold" text-anchor="middle">領先</text>
+    <rect x="304" y="340" width="280" height="10" rx="5" fill="#D8D7D1"/>
+    <rect x="304" y="340" width="269" height="10" rx="5" fill="#1C1C1A"/>
+    <text x="596" y="349" fill="#4A4944" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold">96%</text>
+
+    <line x1="686" y1="310" x2="686" y2="362" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="704" y="324" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">CUDA, ROCm, sglang-jax (TPU)</text>
+    
+    <rect x="704" y="340" width="280" height="10" rx="5" fill="#D8D7D1"/>
+    <rect x="704" y="340" width="179" height="10" rx="5" fill="#6A6963"/>
+    <text x="996" y="349" fill="#4A4944" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold">64%</text>
+  </g>
+
+  <g>
+    <rect x="44" y="384" width="1032" height="76" rx="10" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="62" y="416" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold">RL 後訓練 Rollout</text>
+    <text x="62" y="436" fill="#6A6963" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11">verl / Miles 整合度</text>
+
+    <line x1="286" y1="396" x2="286" y2="448" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="304" y="410" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">支援 verl / OpenRLHF</text>
+    
+    <rect x="304" y="426" width="280" height="10" rx="5" fill="#D8D7D1"/>
+    <rect x="304" y="426" width="213" height="10" rx="5" fill="#6A6963"/>
+    <text x="596" y="435" fill="#4A4944" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold">76%</text>
+
+    <line x1="686" y1="396" x2="686" y2="448" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="704" y="410" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">verl / Miles 預設 Rollout 引擎</text>
+    <rect x="1014" y="396" width="46" height="18" rx="9" fill="#1C1C1A"/><text x="1037" y="408.5" fill="#F0EFEB" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.5" font-weight="bold" text-anchor="middle">領先</text>
+    <rect x="704" y="426" width="280" height="10" rx="5" fill="#D8D7D1"/>
+    <rect x="704" y="426" width="266" height="10" rx="5" fill="#1C1C1A"/>
+    <text x="996" y="435" fill="#4A4944" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold">95%</text>
+  </g>
+
+  <!-- Bottom Decision Takeaway -->
+  <rect x="44" y="476" width="1032" height="58" rx="10" fill="#1C1C1A"/>
+  <text x="62" y="499" fill="#F0EFEB" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">選用 vLLM：需部署於異質加速器 (TPU/Gaudi/Ascend)、重視 PyTorch 基金會治理與廣泛模型首日支援。</text>
+  <text x="62" y="520" fill="#DCDAD2" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold">選用 SGLang：多輪 Agent 對話、高重疊前綴 RAG (>60%)、JSON 受限解碼與 verl / Miles RL 訓練管線。</text>
+
+  <!-- Source line -->
+  <text x="44" y="560" fill="#8F8E88" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="10" font-weight="bold" letter-spacing="1.2">決策矩陣 · 生產環境推理與強化學習生態系 · 2026 年 12 月</text>
+</svg>

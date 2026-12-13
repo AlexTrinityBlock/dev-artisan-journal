@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640">
+  <rect width="1120" height="640" fill="#F0EFEB"/>
+  <!-- Header -->
+  <text x="44" y="44" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="20" font-weight="bold">PagedAttention 區塊前綴快取 vs. RadixAttention 詞元基數樹</text>
+  <text x="44" y="67" fill="#8F8E88" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="12.5">KV-Cache 記憶體配置、排程管線與結構化受限解碼架構對比</text>
+  <line x1="44" y1="84" x2="1076" y2="84" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- LEFT PANEL: vLLM V1 -->
+  <g transform="translate(44, 102)">
+    <rect x="0" y="0" width="500" height="486" rx="14" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="1"/>
+    <rect x="0" y="0" width="500" height="52" rx="14" fill="#1C1C1A"/>
+    <rect x="0" y="38" width="500" height="14" fill="#1C1C1A"/>
+    <text x="20" y="25" fill="#F0EFEB" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold">vLLM V1 架構</text>
+    <text x="20" y="43" fill="#B0AFA9" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11">PagedAttention · 區塊級 APC · 模組化後端</text>
+
+    <!-- Step 1: API Server -> ZMQ -> EngineCore -->
+    <rect x="20" y="68" width="200" height="44" rx="8" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="1"/>
+    <text x="120" y="95" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">API 伺服器 (HTTP)</text>
+    <line x1="220" y1="90" x2="274" y2="90" stroke="#1C1C1A" stroke-width="1.5"/>
+    <polygon points="274,86 282,90 274,94" fill="#1C1C1A"/>
+    <text x="249" y="83" fill="#6A6963" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="10" font-weight="bold" text-anchor="middle">ZMQ</text>
+    <rect x="282" y="68" width="198" height="44" rx="8" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+    <text x="381" y="95" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">EngineCore 排程器</text>
+
+    <!-- Connector down -->
+    <line x1="250" y1="112" x2="250" y2="128" stroke="#6A6963" stroke-width="1.2"/>
+    <polygon points="246,126 250,134 254,126" fill="#6A6963"/>
+
+    <!-- Step 2: Logical Block Table -->
+    <rect x="20" y="134" width="460" height="62" rx="8" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="34" y="156" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold">邏輯區塊表 (固定 16-Token 分頁)</text>
+    <text x="34" y="178" fill="#6A6963" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11">僅在 16-Token 區塊邊界進行雜湊前綴比對</text>
+
+    <!-- Connector down -->
+    <line x1="250" y1="196" x2="250" y2="212" stroke="#6A6963" stroke-width="1.2"/>
+    <polygon points="246,210 250,218 254,210" fill="#6A6963"/>
+
+    <!-- Step 3: Physical KV Cache Pool -->
+    <rect x="20" y="218" width="460" height="162" rx="8" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="34" y="240" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold">實體 KV 快取池</text>
+    <!-- 4x2 Block Grid -->
+    <g transform="translate(34, 254)">
+      <rect x="0" y="0" width="98" height="34" rx="5" fill="#1C1C1A"/>
+      <text x="49" y="21" fill="#F0EFEB" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">共享雜湊 #0</text>
+      <rect x="108" y="0" width="98" height="34" rx="5" fill="#1C1C1A"/>
+      <text x="157" y="21" fill="#F0EFEB" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">共享雜湊 #1</text>
+      <rect x="216" y="0" width="98" height="34" rx="5" fill="#4A4944"/>
+      <text x="265" y="21" fill="#F0EFEB" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">生成中 #2</text>
+      <rect x="324" y="0" width="98" height="34" rx="5" fill="#DEDDD6" stroke="#B0AFA9" stroke-width="1"/>
+      <text x="373" y="21" fill="#6A6963" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="10.5" text-anchor="middle">閒置 #3</text>
+
+      <rect x="0" y="44" width="98" height="34" rx="5" fill="#4A4944"/>
+      <text x="49" y="65" fill="#F0EFEB" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">生成中 #4</text>
+      <rect x="108" y="44" width="98" height="34" rx="5" fill="#DEDDD6" stroke="#B0AFA9" stroke-width="1"/>
+      <text x="157" y="65" fill="#6A6963" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="10.5" text-anchor="middle">閒置 #5</text>
+      <rect x="216" y="44" width="98" height="34" rx="5" fill="#1C1C1A"/>
+      <text x="265" y="65" fill="#F0EFEB" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">共享雜湊 #6</text>
+      <rect x="324" y="44" width="98" height="34" rx="5" fill="#DEDDD6" stroke="#B0AFA9" stroke-width="1"/>
+      <text x="373" y="65" fill="#6A6963" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="10.5" text-anchor="middle">閒置 #7</text>
+    </g>
+    <text x="34" y="366" fill="#6A6963" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11">未對齊區塊邊界的尾端詞元需重新計算</text>
+
+    <!-- Connector down -->
+    <line x1="250" y1="380" x2="250" y2="396" stroke="#6A6963" stroke-width="1.2"/>
+    <polygon points="246,394 250,402 254,394" fill="#6A6963"/>
+
+    <!-- Step 4: Modular Backends -->
+    <rect x="20" y="402" width="460" height="66" rx="8" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+    <text x="34" y="427" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold">V1 模組化硬體後端與解碼</text>
+    <text x="34" y="449" fill="#4A4944" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11">FlashAttn · Pallas (TPU) · Gaudi · Ascend · xGrammar</text>
+  </g>
+
+  <!-- RIGHT PANEL: SGLang -->
+  <g transform="translate(576, 102)">
+    <rect x="0" y="0" width="500" height="486" rx="14" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="1"/>
+    <rect x="0" y="0" width="500" height="52" rx="14" fill="#1C1C1A"/>
+    <rect x="0" y="38" width="500" height="14" fill="#1C1C1A"/>
+    <text x="20" y="25" fill="#F0EFEB" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold">SGLang 架構</text>
+    <text x="20" y="43" fill="#B0AFA9" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11">RadixAttention · 零開銷重疊排程 · XGrammar</text>
+
+    <!-- Step 1: HTTP/Tokenizer -> Overlap Scheduler -->
+    <rect x="20" y="68" width="166" height="44" rx="8" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="1"/>
+    <text x="103" y="95" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">HTTP / 分詞器</text>
+    <line x1="186" y1="90" x2="212" y2="90" stroke="#1C1C1A" stroke-width="1.5"/>
+    <polygon points="212,86 220,90 212,94" fill="#1C1C1A"/>
+    <rect x="220" y="68" width="260" height="44" rx="8" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+    <text x="350" y="95" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle">零開銷重疊排程器 (CPU/GPU 非同步)</text>
+
+    <!-- Connector down -->
+    <line x1="250" y1="112" x2="250" y2="128" stroke="#6A6963" stroke-width="1.2"/>
+    <polygon points="246,126 250,134 254,126" fill="#6A6963"/>
+
+    <!-- Step 2: Radix Tree -->
+    <rect x="20" y="134" width="460" height="196" rx="8" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="34" y="156" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold">基數樹 Radix Tree (詞元級前綴快取)</text>
+    <!-- Tree Edges -->
+    <g stroke="#4A4944" stroke-width="1.4" fill="none">
+      <line x1="250" y1="196" x2="155" y2="226"/>
+      <line x1="250" y1="196" x2="345" y2="226"/>
+      <line x1="155" y1="254" x2="96" y2="278"/>
+      <line x1="155" y1="254" x2="214" y2="278"/>
+      <line x1="345" y1="254" x2="345" y2="278" stroke-dasharray="4 3" stroke="#8F8E88"/>
+    </g>
+    <!-- Root Node -->
+    <rect x="196" y="168" width="108" height="28" rx="6" fill="#1C1C1A"/>
+    <text x="250" y="186" fill="#F0EFEB" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold" text-anchor="middle">系統提示</text>
+    <!-- Mid Nodes -->
+    <rect x="101" y="226" width="108" height="28" rx="6" fill="#4A4944"/>
+    <text x="155" y="244" fill="#F0EFEB" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold" text-anchor="middle">對話輪次 1</text>
+    <rect x="291" y="226" width="108" height="28" rx="6" fill="#4A4944"/>
+    <text x="345" y="244" fill="#F0EFEB" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11" font-weight="bold" text-anchor="middle">少樣本範例</text>
+    <!-- Leaf Nodes -->
+    <rect x="52" y="278" width="88" height="26" rx="6" fill="#6A6963"/>
+    <text x="96" y="295" fill="#F0EFEB" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">請求 A</text>
+    <rect x="170" y="278" width="88" height="26" rx="6" fill="#6A6963"/>
+    <text x="214" y="295" fill="#F0EFEB" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">請求 B</text>
+    <rect x="295" y="278" width="100" height="26" rx="6" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="345" y="295" fill="#6A6963" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="10.5" text-anchor="middle">LRU 汰換</text>
+    <text x="34" y="320" fill="#6A6963" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11">精確至單一詞元的前綴複用，無對齊浪費</text>
+
+    <!-- Connector down -->
+    <line x1="250" y1="330" x2="250" y2="344" stroke="#6A6963" stroke-width="1.2"/>
+    <polygon points="246,342 250,350 254,342" fill="#6A6963"/>
+
+    <!-- Step 3: Paged KV Pool -->
+    <rect x="20" y="350" width="460" height="36" rx="8" fill="#DEDDD6" stroke="#B0AFA9" stroke-width="1"/>
+    <text x="250" y="373" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle">分頁 KV 池 · 零拷貝前綴共享</text>
+
+    <!-- Connector down -->
+    <line x1="250" y1="386" x2="250" y2="396" stroke="#6A6963" stroke-width="1.2"/>
+    <polygon points="246,394 250,402 254,394" fill="#6A6963"/>
+
+    <!-- Step 4: Execution &amp; XGrammar -->
+    <rect x="20" y="402" width="460" height="66" rx="8" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+    <text x="34" y="427" fill="#1C1C1A" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="12" font-weight="bold">執行引擎與受限解碼</text>
+    <text x="34" y="449" fill="#4A4944" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="11">CUDA · ROCm · sglang-jax · XGrammar 壓縮狀態機</text>
+  </g>
+
+  <!-- Source line -->
+  <text x="44" y="616" fill="#8F8E88" font-family="Inter, 'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="10" font-weight="bold" letter-spacing="1.2">架構對比 · VLLM V1 與 SGLANG · 2026 年 12 月</text>
+</svg>
