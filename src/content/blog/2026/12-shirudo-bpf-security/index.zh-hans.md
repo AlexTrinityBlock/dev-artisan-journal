@@ -224,11 +224,19 @@ Shirudo 的代码横跨 Linux 内核内部机制、Java／JVM 插桩、后量子
   <figcaption>图 4 — Python 开发者心智模型地图：Python 应用、<code>root</code> 与 JVM <code>-javaagent</code> 位于用户态，<code>syscall</code> 边界发生了什么，以及为何内核 eBPF LSM 闸门、<code>bpffs</code> 与硬件 TPM 2.0 位于 <code>root</code> 之下。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
+### 生活化比喻：到底什么是 eBPF 与 LSM？
+
+如果你平时没有接触过操作系统底层，**eBPF** 与 **LSM** 听起来很容易像硬核黑话。用一个日常机场安检的比喻，就能秒懂两者的分工：
+
+- **为什么 Linux 内核需要安全的“插件机制”**：把 Linux 内核想象成**整座机场的中央航管与安保塔台**。过去想给内核加上一条新的安全规则，要么得整座机场停摆重建（重新编译并重启内核），要么直接塞入未受约束的传统内核模块——只要有一行代码写错，整台服务器就会当场 **Kernel Panic（内核恐慌／死机）**。
+- **eBPF 到底是什么（*Extended Berkeley Packet Filter*）**：把 **eBPF** 想象成一颗**“可热插拔、且上岗前必经严格安检的微芯片”**。在内核放行任何 eBPF 程序之前，内置的 **Verifier（验证器，宛如铁面质检员）** 会逐行检查所有指令，保证**绝无死循环**、**绝无越界内存访问**——因此它能以原生速度在内核中监控或拦截行为，而且**无需重启、也不会弄崩机器**。*（小补充：它最初诞生于网络数据包过滤 *Packet Filter*，后来被 *Extended* 扩展到能监控进程、文件、系统调用与各类函数。）*
+- **LSM 到底是什么（*Linux Security Modules*）**：把 **LSM** 想象成内核里每一道敏感门槛前**“早已建好的标准化安检闸门（旋转闸机）”**——例如“正要执行程序”、“正要打开文件”、“正要建立网络连接”。过去只有 SELinux、AppArmor 这类庞大的传统规则引擎能插上这些闸门；而 **eBPF LSM** 让 Shirudo 能把已签名的 eBPF 微芯片直接卡上闸门——只要攻击者或被劫持的 AI Agent 试图读取 `.env` 或启动 `bash`，闸门就会在动作发生前一刻冻结现场，转头问 eBPF 芯片“放行还是拦截？”，哪怕调用者手握 `root` 权限也当场挡下。
+
 | 术语／缩写 | Python／日常心智模型与在 Shirudo 中的角色 |
 | :--- | :--- |
 | **用户态 vs. 内核与 `syscall` 边界** | **用户态**是你的 `FastAPI` 应用、Python 脚本甚至 `root` Shell 运行的地方；**Linux 内核**则是操作系统最高权限的裁判。所有操作系统动作都要跨越 **`syscall` 边界**：`subprocess.run()` → `execve()`、`socket.connect()` → `connect()`、`open(..., "w")` → `open(..., O_WRONLY)`。内核拒绝（`-EACCES` / `-EPERM`）在 Python 中会变成 `PermissionError`。 |
 | **`upatch` 与 `.upatch`** | **微补丁套件（Micropatch）**——Shirudo 免重启应用安全防护的已签名独立补丁容器（无需重编内核或重建容器镜像）。分为 **BPF upatch**（内核 eBPF 规则或热补丁）与 **Java upatch**（由 JVM 加载的已签名 Byte Buddy `.jar` 代理）。 |
-| **eBPF 与 LSM** | **eBPF** 是内核内置的安全沙盒插件引擎（加载前会先通过安全检查，确保不会死机或死循环）。**LSM**（Linux Security Modules）是内核在敏感系统调用前设下的“安检关卡”——Shirudo 将已签名的 eBPF 规则接在关卡上，当场放行或拦截。 |
+| **eBPF 与 LSM** | **eBPF**（源自网络数据包过滤 *Packet Filter*）是内核塔台里**“可热插拔、必经安检的微芯片”**——加载前由内置 **Verifier** 证明无死循环、无越界内存访问，免重启也不弄崩系统。**LSM**（Linux Security Modules）则是内核敏感门槛前（执行程序、打开文件、联网）的**标准化安检旋转闸门**；**eBPF LSM** 将已签名的 eBPF 芯片卡上闸门，哪怕面对 `root` 也能当场决定放行或拦截。 |
 | **`fmod_ret`、`fentry`、`uprobe` 与 BTF** | **`fmod_ret`** 宛如内核里的 `@unittest.mock.patch`，在有漏洞的内核函数执行前直接返回错误（用于在线 **CVE** 热补丁）。**`fentry`** 挂钩于内核函数入口；**`uprobe`** 挂钩于用户态 C 函数（例如 Python `ssl` 底层的 `libssl.so.3`）。**BTF** 就像内核结构体的 `.pyi` 类型存根，让 eBPF 程序能够跨内核版本可移植执行。 |
 | **`bpffs` 固定、`xattr`、`inode`、`dentry` 与策略位** | **`bpffs`** 是虚拟文件系统，用来**固定（Pin）** eBPF 程序与 Map，防止 CLI 退出后被垃圾回收（GC）。**`xattr`** 是像 `file.__dict__` 一样附加在文件 **`inode`**（操作系统唯一文件记录）上的键值元数据，而 **`dentry`** 则是目录项（类似 `pathlib.Path`）。**策略位**（类似 `enum.IntFlag`，如 `0x4`）会自动由所有子进程继承。 |
 | **`unshare()`、`userns`、`BPF_MAP_FREEZE` 与 `BPF Arena`** | **`unshare()`／`userns`** 创建隔离的 Linux UID 命名空间——就像 Linux 权限的 `venv`。**`BPF_MAP_FREEZE`** 将已加载的 eBPF Map 锁死为只读（如同 `types.MappingProxyType`）。**双缓冲 `BPF Arena`** 是内核与用户态之间的无锁 `mmap` A/B 缓冲区切换。 |
