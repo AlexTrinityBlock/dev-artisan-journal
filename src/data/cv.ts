@@ -511,7 +511,7 @@ const zhHant: CVData = {
   certs: [
     {
       tag: 'CREDENTIAL // 01 · GENAI',
-      title: 'NVIDIA 生成式 AI 大型語言模型專業認證',
+      title: 'NVIDIA 生成式 AI 大型語言模型專業認證（NVIDIA Certified Professional: Generative AI LLMs）',
       issuer: 'NVIDIA // CREDLY VERIFIED',
       id: 'f2df353f-b36d-41d5-b652-fbcea74abc6c',
       url: 'https://www.credly.com/badges/f2df353f-b36d-41d5-b652-fbcea74abc6c/public_url',
@@ -522,7 +522,7 @@ const zhHant: CVData = {
     },
     {
       tag: 'CREDENTIAL // 02 · CLOUD NATIVE',
-      title: 'Kubernetes 管理員認證（CKA）',
+      title: 'Kubernetes 管理員認證（Certified Kubernetes Administrator, CKA）',
       issuer: 'LINUX FOUNDATION / CNCF',
       id: 'fcbae132-9ad2-4995-ae14-6feeaa914d28',
       url: 'https://www.credly.com/badges/fcbae132-9ad2-4995-ae14-6feeaa914d28/public_url',
@@ -533,7 +533,7 @@ const zhHant: CVData = {
     },
     {
       tag: 'CREDENTIAL // 03 · CLOUD ARCHITECTURE',
-      title: 'AWS 解決方案架構師 – 專業級（SAP）',
+      title: 'AWS 解決方案架構師 – 專業級（AWS Certified Solutions Architect – Professional, SAP）',
       issuer: 'AMAZON WEB SERVICES',
       id: '13a54046-b8d0-40df-9094-8222ec7b0d2e',
       url: 'https://www.credly.com/badges/13a54046-b8d0-40df-9094-8222ec7b0d2e',
@@ -544,7 +544,7 @@ const zhHant: CVData = {
     },
     {
       tag: 'CREDENTIAL // 04 · CLOUD ARCHITECTURE',
-      title: 'Google Cloud 專業雲端架構師（PCA）',
+      title: 'Google Cloud 專業雲端架構師（Google Cloud Professional Cloud Architect, PCA）',
       issuer: 'GOOGLE CLOUD',
       id: 'd0031cb8-c858-4a63-8f54-521020f54a44',
       url: 'https://www.credly.com/badges/d0031cb8-c858-4a63-8f54-521020f54a44',
@@ -555,7 +555,7 @@ const zhHant: CVData = {
     },
     {
       tag: 'CREDENTIAL // 05 · SECURITY GOVERNANCE',
-      title: 'ISO/IEC 27001 主導稽核員訓練課程通過',
+      title: 'ISO/IEC 27001 主導稽核員訓練課程通過（ISO/IEC 27001 Lead Auditor Training Course Passed）',
       issuer: 'TKSG // ISMS GOVERNANCE',
       id: '5615205852WH',
       url: 'https://tksg.org/admin/tool/certificate/index.php?code=5615205852WH',
@@ -566,7 +566,7 @@ const zhHant: CVData = {
     },
     {
       tag: 'CREDENTIAL // 06 · PYTHON ENGINEERING',
-      title: 'PCPP1™ – Python 專業程式設計師認證 Level 1',
+      title: 'PCPP1™ – Python 專業程式設計師認證 Level 1（Certified Professional in Python Programming 1）',
       issuer: 'OPENEDG PYTHON INSTITUTE // CREDLY VERIFIED',
       id: '07249b48-0f1a-4b15-bf4a-f875a4fbec6b',
       url: 'https://www.credly.com/badges/07249b48-0f1a-4b15-bf4a-f875a4fbec6b',
@@ -577,7 +577,7 @@ const zhHant: CVData = {
     },
     {
       tag: 'PUBLICATION // 07 · IEEE PEER-REVIEWED',
-      title: 'IEEE Xplore：SQLi 與 XSS 深度學習偵測論文',
+      title: 'IEEE Xplore：SQLi 與 XSS 深度學習偵測論文（Deep Learning for SQLi & XSS Detection）',
       issuer: 'IEEE XPLORE // PEER REVIEWED',
       id: '10210155',
       url: 'https://ieeexplore.ieee.org/abstract/document/10210155',
@@ -851,7 +851,7 @@ const zhHans: CVData = {
   certs: [
     {
       tag: 'CREDENTIAL // 01 · GENAI',
-      title: 'NVIDIA 生成式 AI 大语言模型专业认证',
+      title: 'NVIDIA 生成式 AI 大语言模型专业认证（NVIDIA Certified Professional: Generative AI LLMs）',
       issuer: 'NVIDIA // CREDLY VERIFIED',
       id: 'f2df353f-b36d-41d5-b652-fbcea74abc6c',
       url: 'https://www.credly.com/badges/f2df353f-b36d-41d5-b652-fbcea74abc6c/public_url',
@@ -862,7 +862,7 @@ const zhHans: CVData = {
     },
     {
       tag: 'CREDENTIAL // 02 · CLOUD NATIVE',
-      title: 'Kubernetes 管理员认证（CKA）',
+      title: 'Kubernetes 管理员认证（Certified Kubernetes Administrator, CKA）',
       issuer: 'LINUX FOUNDATION / CNCF',
       id: 'fcbae132-9ad2-4995-ae14-6feeaa914d28',
       url: 'https://www.credly.com/badges/fcbae132-9ad2-4995-ae14-6feeaa914d28/public_url',
@@ -873,7 +873,7 @@ const zhHans: CVData = {
     },
     {
       tag: 'CREDENTIAL // 03 · CLOUD ARCHITECTURE',
-      title: 'AWS 解决方案架构师 – 专业级（SAP）',
+      title: 'AWS 解决方案架构师 – 专业级（AWS Certified Solutions Architect – Professional, SAP）',
       issuer: 'AMAZON WEB SERVICES',
       id: '13a54046-b8d0-40df-9094-8222ec7b0d2e',
       url: 'https://www.credly.com/badges/13a54046-b8d0-40df-9094-8222ec7b0d2e',
@@ -884,7 +884,7 @@ const zhHans: CVData = {
     },
     {
       tag: 'CREDENTIAL // 04 · CLOUD ARCHITECTURE',
-      title: 'Google Cloud 专业云架构师（PCA）',
+      title: 'Google Cloud 专业云架构师（Google Cloud Professional Cloud Architect, PCA）',
       issuer: 'GOOGLE CLOUD',
       id: 'd0031cb8-c858-4a63-8f54-521020f54a44',
       url: 'https://www.credly.com/badges/d0031cb8-c858-4a63-8f54-521020f54a44',
@@ -895,7 +895,7 @@ const zhHans: CVData = {
     },
     {
       tag: 'CREDENTIAL // 05 · SECURITY GOVERNANCE',
-      title: 'ISO/IEC 27001 主任审核员培训课程通过',
+      title: 'ISO/IEC 27001 主任审核员培训课程通过（ISO/IEC 27001 Lead Auditor Training Course Passed）',
       issuer: 'TKSG // ISMS GOVERNANCE',
       id: '5615205852WH',
       url: 'https://tksg.org/admin/tool/certificate/index.php?code=5615205852WH',
@@ -906,7 +906,7 @@ const zhHans: CVData = {
     },
     {
       tag: 'CREDENTIAL // 06 · PYTHON ENGINEERING',
-      title: 'PCPP1™ – Python 专业程序员认证 Level 1',
+      title: 'PCPP1™ – Python 专业程序员认证 Level 1（Certified Professional in Python Programming 1）',
       issuer: 'OPENEDG PYTHON INSTITUTE // CREDLY VERIFIED',
       id: '07249b48-0f1a-4b15-bf4a-f875a4fbec6b',
       url: 'https://www.credly.com/badges/07249b48-0f1a-4b15-bf4a-f875a4fbec6b',
@@ -917,7 +917,7 @@ const zhHans: CVData = {
     },
     {
       tag: 'PUBLICATION // 07 · IEEE PEER-REVIEWED',
-      title: 'IEEE Xplore：SQLi 与 XSS 深度学习检测论文',
+      title: 'IEEE Xplore：SQLi 与 XSS 深度学习检测论文（Deep Learning for SQLi & XSS Detection）',
       issuer: 'IEEE XPLORE // PEER REVIEWED',
       id: '10210155',
       url: 'https://ieeexplore.ieee.org/abstract/document/10210155',
