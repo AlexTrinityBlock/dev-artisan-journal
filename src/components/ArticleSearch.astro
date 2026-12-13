@@ -108,10 +108,14 @@ const i18nPayload = JSON.stringify({
   }
 
   .search-bar-wrapper {
-    background-color: var(--mono-grid);
-    padding: var(--mono-border-w, 0.7px);
+    background-color: var(--mono-l5, #B0AFA9);
+    padding: 1px;
     width: 100%;
     transition: background-color 0.15s ease;
+  }
+
+  .search-bar-wrapper:hover {
+    background-color: var(--mono-l2, #4A4944);
   }
 
   .search-bar-wrapper:focus-within {
@@ -122,14 +126,19 @@ const i18nPayload = JSON.stringify({
     display: flex;
     align-items: center;
     gap: 12px;
-    background-color: var(--mono-card-bg);
+    background-color: var(--mono-bg-subtle, #E8E7E1);
     padding: 12px 18px;
     color: var(--mono-ink);
+    transition: background-color 0.15s ease;
+  }
+
+  .search-bar-wrapper:focus-within .search-bar-inner {
+    background-color: #E2E0D8;
   }
 
   .search-icon {
     flex: none;
-    color: var(--mono-muted);
+    color: var(--mono-l2, #4A4944);
     transition: color 0.15s ease;
   }
 
@@ -151,7 +160,7 @@ const i18nPayload = JSON.stringify({
   }
 
   .search-input::placeholder {
-    color: var(--mono-muted);
+    color: var(--mono-label, #65645E);
     font-weight: 400;
   }
 
@@ -171,9 +180,9 @@ const i18nPayload = JSON.stringify({
     font-family: var(--mono-font-mono);
     font-size: 11px;
     font-weight: 600;
-    color: var(--mono-label);
-    background: var(--mono-bg-subtle);
-    border: var(--mono-border-w, 0.7px) solid var(--mono-grid);
+    color: var(--mono-l2, #4A4944);
+    background: var(--mono-l7, #D8D7D1);
+    border: 1px solid var(--mono-l5, #B0AFA9);
     border-radius: var(--mono-tag-radius, 4px);
     user-select: none;
   }
@@ -192,10 +201,10 @@ const i18nPayload = JSON.stringify({
     width: 26px;
     height: 26px;
     padding: 0;
-    border: var(--mono-border-w, 0.7px) solid var(--mono-grid);
+    border: 1px solid var(--mono-l5, #B0AFA9);
     border-radius: var(--mono-btn-radius, 4px);
-    background: var(--mono-bg-subtle);
-    color: var(--mono-label);
+    background: var(--mono-l7, #D8D7D1);
+    color: var(--mono-l2, #4A4944);
     cursor: pointer;
     transition: all 0.15s ease;
   }
