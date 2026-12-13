@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" style="font-family: Inter, system-ui, -apple-system, sans-serif;">
+  <rect width="920" height="580" rx="16" fill="#F0EFEB"/>
+  <text x="28" y="42" font-size="17" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">Kubernetes v1.38 shifts cgroup discovery to CRI and cleans up kubectl</text>
+  <text x="28" y="63" font-size="11.5" font-weight="400" fill="#8F8E88">Architecture &amp; breaking-changes matrix · Planned GA Dec 16, 2026 · KEP-2837 to KEP-5793</text>
+  <line x1="28" y1="80" x2="892" y2="80" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <text x="50" y="110" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6A6963">COMPONENT &amp; KEP</text>
+  <text x="218" y="110" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6A6963">V1.38 CHANGE</text>
+  <text x="534" y="110" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6A6963">ACTION REQUIRED</text>
+  <text x="848" y="110" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6A6963">STATUS</text>
+  <line x1="28" y1="122" x2="892" y2="122" stroke="#1C1C1A" stroke-width="1"/>
+
+  
+    <g transform="translate(28, 128)">
+      <line x1="0" y1="68" x2="864" y2="68" stroke="#DEDDD6" stroke-width="0.7"/>
+      <circle cx="8" cy="26" r="3.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="22" y="29" font-size="13" font-weight="700" fill="#1C1C1A">kubectl CLI</text>
+      <text x="22" y="47" font-family="monospace" font-size="10.5" font-weight="600" fill="#8F8E88">KEP-4006 · 3104</text>
+
+      <text x="190" y="29" font-size="12" font-weight="500" fill="#1C1C1A">Drops WebSocket opt-out env vars</text>
+      <text x="190" y="47" font-size="12" font-weight="500" fill="#4A4944">&amp; kuberc v1 name alias</text>
+
+      <text x="506" y="29" font-size="11.5" font-weight="400" fill="#1C1C1A">Remove env vars from CI;</text>
+      <text x="506" y="47" font-size="11.5" font-weight="400" fill="#4A4944">rename name → command</text>
+
+      <rect x="776" y="21" width="88" height="24" rx="12" fill="#1C1C1A" stroke="none" stroke-width="0.8"/>
+      <text x="820" y="37" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">REMOVED</text>
+    </g>
+    <g transform="translate(28, 196)">
+      <line x1="0" y1="68" x2="864" y2="68" stroke="#DEDDD6" stroke-width="0.7"/>
+      <circle cx="8" cy="26" r="3.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="22" y="29" font-size="13" font-weight="700" fill="#1C1C1A">kubelet / CRI</text>
+      <text x="22" y="47" font-family="monospace" font-size="10.5" font-weight="600" fill="#8F8E88">KEP-4033</text>
+
+      <text x="190" y="29" font-size="12" font-weight="500" fill="#1C1C1A">Reads cgroup driver via CRI RPC;</text>
+      <text x="190" y="47" font-size="12" font-weight="500" fill="#4A4944">rejects cgroupDriver in config</text>
+
+      <text x="506" y="29" font-size="11.5" font-weight="400" fill="#1C1C1A">Start runtime before kubelet;</text>
+      <text x="506" y="47" font-size="11.5" font-weight="400" fill="#4A4944">upgrade older runtimes</text>
+
+      <rect x="776" y="21" width="88" height="24" rx="12" fill="#1C1C1A" stroke="none" stroke-width="0.8"/>
+      <text x="820" y="37" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">BREAKING</text>
+    </g>
+    <g transform="translate(28, 264)">
+      <line x1="0" y1="68" x2="864" y2="68" stroke="#DEDDD6" stroke-width="0.7"/>
+      <circle cx="8" cy="26" r="3.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="22" y="29" font-size="13" font-weight="700" fill="#1C1C1A">kubelet / Swap</text>
+      <text x="22" y="47" font-family="monospace" font-size="10.5" font-weight="600" fill="#8F8E88">KEP-2837</text>
+
+      <text x="190" y="29" font-size="12" font-weight="500" fill="#1C1C1A">LimitedSwap enforces Pod memory</text>
+      <text x="190" y="47" font-size="12" font-weight="500" fill="#4A4944">(req == limit → 0 swap)</text>
+
+      <text x="506" y="29" font-size="11.5" font-weight="400" fill="#1C1C1A">Audit swap-reliant workloads</text>
+      <text x="506" y="47" font-size="11.5" font-weight="400" fill="#4A4944">on cgroup v2 Linux nodes</text>
+
+      <rect x="776" y="21" width="88" height="24" rx="12" fill="#1C1C1A" stroke="none" stroke-width="0.8"/>
+      <text x="820" y="37" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">BREAKING</text>
+    </g>
+    <g transform="translate(28, 332)">
+      <line x1="0" y1="68" x2="864" y2="68" stroke="#DEDDD6" stroke-width="0.7"/>
+      <circle cx="8" cy="26" r="2.7" fill="none" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="22" y="29" font-size="13" font-weight="700" fill="#1C1C1A">Node / Kernel</text>
+      <text x="22" y="47" font-family="monospace" font-size="10.5" font-weight="600" fill="#8F8E88">KEP-5573</text>
+
+      <text x="190" y="29" font-size="12" font-weight="500" fill="#1C1C1A">cgroup v1 phase-out continues</text>
+      <text x="190" y="47" font-size="12" font-weight="500" fill="#4A4944">(failCgroupV1: false temporary)</text>
+
+      <text x="506" y="29" font-size="11.5" font-weight="400" fill="#1C1C1A">Schedule node OS migration</text>
+      <text x="506" y="47" font-size="11.5" font-weight="400" fill="#4A4944">to cgroup v2</text>
+
+      <rect x="776" y="21" width="88" height="24" rx="12" fill="#E4E3DC" stroke="#C6C5BF" stroke-width="0.8"/>
+      <text x="820" y="37" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">ONGOING</text>
+    </g>
+    <g transform="translate(28, 400)">
+      <line x1="0" y1="68" x2="864" y2="68" stroke="#DEDDD6" stroke-width="0.7"/>
+      <circle cx="8" cy="26" r="2.7" fill="none" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="22" y="29" font-size="13" font-weight="700" fill="#1C1C1A">API / Webhooks</text>
+      <text x="22" y="47" font-family="monospace" font-size="10.5" font-weight="600" fill="#8F8E88">KEP-5793</text>
+
+      <text x="190" y="29" font-size="12" font-weight="500" fill="#1C1C1A">Excludes virtual TokenReview &amp;</text>
+      <text x="190" y="47" font-size="12" font-weight="500" fill="#4A4944">SubjectAccessReview requests</text>
+
+      <text x="506" y="29" font-size="11.5" font-weight="400" fill="#1C1C1A">Remove virtual auth resources</text>
+      <text x="506" y="47" font-size="11.5" font-weight="400" fill="#4A4944">from webhook rules</text>
+
+      <rect x="776" y="21" width="88" height="24" rx="12" fill="#E4E3DC" stroke="#C6C5BF" stroke-width="0.8"/>
+      <text x="820" y="37" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">ONGOING</text>
+    </g>
+    <g transform="translate(28, 468)">
+      <line x1="0" y1="68" x2="864" y2="68" stroke="#DEDDD6" stroke-width="0.7"/>
+      <circle cx="8" cy="26" r="2.7" fill="none" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="22" y="29" font-size="13" font-weight="700" fill="#1C1C1A">DRA &amp; Eviction</text>
+      <text x="22" y="47" font-family="monospace" font-size="10.5" font-weight="600" fill="#8F8E88">KEP-4815 · 4563</text>
+
+      <text x="190" y="29" font-size="12" font-weight="500" fill="#1C1C1A">DRA partitionable devices → GA;</text>
+      <text x="190" y="47" font-size="12" font-weight="500" fill="#4A4944">EvictionRequest API → Alpha</text>
+
+      <text x="506" y="29" font-size="11.5" font-weight="400" fill="#1C1C1A">Test EvictionRequestAPI gate</text>
+      <text x="506" y="47" font-size="11.5" font-weight="400" fill="#4A4944">alongside existing PDBs</text>
+
+      <rect x="776" y="21" width="88" height="24" rx="12" fill="#E4E3DC" stroke="#C6C5BF" stroke-width="0.8"/>
+      <text x="820" y="37" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">GA / ALPHA</text>
+    </g>
+
+  <text x="28" y="558" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">KUBERNETES V1.38 SNEAK PEEK · ARCHITECTURE &amp; BREAKING CHANGES MATRIX · MONO-EDITORIAL</text>
+</svg>

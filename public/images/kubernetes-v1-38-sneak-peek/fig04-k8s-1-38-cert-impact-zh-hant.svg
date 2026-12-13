@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" style="font-family: Inter, system-ui, -apple-system, sans-serif;">
+  <rect width="920" height="520" rx="16" fill="#F0EFEB"/>
+  <text x="28" y="42" font-size="17" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">Linux Foundation 認證考試滯後 GA 約 4–8 週，CKA 受影響最大</text>
+  <text x="28" y="63" font-size="11.5" font-weight="400" fill="#8F8E88">認證版本滯後時程與考科影響對比 · CKA、CKAD 與 CKS</text>
+  <line x1="28" y1="80" x2="892" y2="80" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <text x="28" y="104" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6A6963">LINUX FOUNDATION 認證考試版本滯後流程</text>
+  
+    <g transform="translate(28, 118)">
+      <rect width="198" height="74" rx="8" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+      <text x="14" y="22" font-family="monospace" font-size="10" font-weight="700" letter-spacing="0.6" fill="#6A6963">2026/11/17–23</text>
+      <text x="14" y="44" font-size="13" font-weight="700" fill="#1C1C1A">程式碼凍結與預覽</text>
+      <text x="14" y="61" font-size="11" font-weight="400" fill="#6A6963">v1.38 變更範圍公布</text>
+    </g>
+      <line x1="230" y1="155" x2="242" y2="155" stroke="#4A4944" stroke-width="1" stroke-dasharray="none"/>
+      <polygon points="246,155 240,151 240,159" fill="#4A4944"/>
+    <g transform="translate(250, 118)">
+      <rect width="198" height="74" rx="8" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+      <text x="14" y="22" font-family="monospace" font-size="10" font-weight="700" letter-spacing="0.6" fill="#6A6963">2026/12/16</text>
+      <text x="14" y="44" font-size="13" font-weight="700" fill="#1C1C1A">v1.38 預計發布 GA</text>
+      <text x="14" y="61" font-size="11" font-weight="400" fill="#6A6963">考場仍維持 v1.37</text>
+    </g>
+      <line x1="452" y1="155" x2="464" y2="155" stroke="#4A4944" stroke-width="1" stroke-dasharray="none"/>
+      <polygon points="468,155 462,151 462,159" fill="#4A4944"/>
+    <g transform="translate(472, 118)">
+      <rect width="198" height="74" rx="8" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+      <text x="14" y="22" font-family="monospace" font-size="10" font-weight="700" letter-spacing="0.6" fill="#6A6963">+4 至 8 週</text>
+      <text x="14" y="44" font-size="13" font-weight="700" fill="#1C1C1A">LF 考場對齊滯後期</text>
+      <text x="14" y="61" font-size="11" font-weight="400" fill="#6A6963">題庫與實作環境更新</text>
+    </g>
+      <line x1="674" y1="155" x2="686" y2="155" stroke="#4A4944" stroke-width="1" stroke-dasharray="3 3"/>
+      <polygon points="690,155 684,151 684,159" fill="#4A4944"/>
+    <g transform="translate(694, 118)">
+      <rect width="198" height="74" rx="8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.2"/>
+      <text x="14" y="22" font-family="monospace" font-size="10" font-weight="700" letter-spacing="0.6" fill="#C6C5BF">2027/01–02</text>
+      <text x="14" y="44" font-size="13" font-weight="700" fill="#F0EFEB">考場切換至 v1.38</text>
+      <text x="14" y="61" font-size="11" font-weight="400" fill="#C6C5BF">CKA · CKAD · CKS</text>
+    </g>
+  
+    <g transform="translate(28, 224)">
+      <rect width="276" height="260" rx="12" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+      <text x="18" y="34" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#F0EFEB">CKA</text>
+      <text x="18" y="54" font-size="12" font-weight="500" fill="#B0AFA9">叢集管理員</text>
+      <rect x="168" y="18" width="92" height="22" rx="11" fill="#F0EFEB"/>
+      <text x="214" y="33" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">高影響</text>
+      <line x1="16" y1="72" x2="260" y2="72" stroke="#2E2D29" stroke-width="0.8"/>
+      
+      <circle cx="20" cy="100" r="2.2" fill="#F0EFEB"/>
+      <text x="32" y="104" font-size="11.5" font-weight="400" fill="#F0EFEB">kubeadm 預檢要求 CRI RuntimeConfig</text>
+      <line x1="16" y1="120" x2="260" y2="120" stroke="#2E2D29" stroke-width="0.6" stroke-dasharray="2 3"/>
+      <circle cx="20" cy="140" r="2.2" fill="#F0EFEB"/>
+      <text x="32" y="144" font-size="11.5" font-weight="400" fill="#F0EFEB">勿在 kubelet 設定寫死 cgroupDriver</text>
+      <line x1="16" y1="160" x2="260" y2="160" stroke="#2E2D29" stroke-width="0.6" stroke-dasharray="2 3"/>
+      <circle cx="20" cy="180" r="2.2" fill="#F0EFEB"/>
+      <text x="32" y="184" font-size="11.5" font-weight="400" fill="#F0EFEB">cgroup v2 與執行期優先啟動順序</text>
+      <line x1="16" y1="200" x2="260" y2="200" stroke="#2E2D29" stroke-width="0.6" stroke-dasharray="2 3"/>
+      <circle cx="20" cy="220" r="2.2" fill="#F0EFEB"/>
+      <text x="32" y="224" font-size="11.5" font-weight="400" fill="#F0EFEB">Pod 層級 spec.resources (GA) 排錯</text>
+      
+    </g>
+    <g transform="translate(322, 224)">
+      <rect width="276" height="260" rx="12" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+      <text x="18" y="34" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#1C1C1A">CKAD</text>
+      <text x="18" y="54" font-size="12" font-weight="500" fill="#6A6963">應用開發者</text>
+      <rect x="168" y="18" width="92" height="22" rx="11" fill="#E4E3DC"/>
+      <text x="214" y="33" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">中影響</text>
+      <line x1="16" y1="72" x2="260" y2="72" stroke="#DEDDD6" stroke-width="0.8"/>
+      
+      <circle cx="20" cy="100" r="2.2" fill="#1C1C1A"/>
+      <text x="32" y="104" font-size="11.5" font-weight="400" fill="#1C1C1A">Pod 層級與容器層級 spec.resources</text>
+      <line x1="16" y1="120" x2="260" y2="120" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+      <circle cx="20" cy="140" r="2.2" fill="#1C1C1A"/>
+      <text x="32" y="144" font-size="11.5" font-weight="400" fill="#1C1C1A">LimitedSwap：req == limit 無 swap</text>
+      <line x1="16" y1="160" x2="260" y2="160" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+      <circle cx="20" cy="180" r="2.2" fill="#1C1C1A"/>
+      <text x="32" y="184" font-size="11.5" font-weight="400" fill="#1C1C1A">kuberc v1：allowlist 改用 command</text>
+      <line x1="16" y1="200" x2="260" y2="200" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+      <circle cx="20" cy="220" r="2.2" fill="#1C1C1A"/>
+      <text x="32" y="224" font-size="11.5" font-weight="400" fill="#1C1C1A">EvictionRequest (Alpha) 與 PDB</text>
+      
+    </g>
+    <g transform="translate(616, 224)">
+      <rect width="276" height="260" rx="12" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+      <text x="18" y="34" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#1C1C1A">CKS</text>
+      <text x="18" y="54" font-size="12" font-weight="500" fill="#6A6963">安全專家</text>
+      <rect x="168" y="18" width="92" height="22" rx="11" fill="#E4E3DC"/>
+      <text x="214" y="33" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">中影響</text>
+      <line x1="16" y1="72" x2="260" y2="72" stroke="#DEDDD6" stroke-width="0.8"/>
+      
+      <circle cx="20" cy="100" r="2.2" fill="#1C1C1A"/>
+      <text x="32" y="104" font-size="11.5" font-weight="400" fill="#1C1C1A">Webhook 略過虛擬 TokenReview / SAR</text>
+      <line x1="16" y1="120" x2="260" y2="120" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+      <circle cx="20" cy="140" r="2.2" fill="#1C1C1A"/>
+      <text x="32" y="144" font-size="11.5" font-weight="400" fill="#1C1C1A">kuberc v1 白名單強化外掛安全控制</text>
+      <line x1="16" y1="160" x2="260" y2="160" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+      <circle cx="20" cy="180" r="2.2" fill="#1C1C1A"/>
+      <text x="32" y="184" font-size="11.5" font-weight="400" fill="#1C1C1A">cgroup v2 隔離與執行期安全強化</text>
+      <line x1="16" y1="200" x2="260" y2="200" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+      <circle cx="20" cy="220" r="2.2" fill="#1C1C1A"/>
+      <text x="32" y="224" font-size="11.5" font-weight="400" fill="#1C1C1A">預約考試前確認 LF FAQ 當前版本</text>
+      
+    </g>
+
+  <text x="28" y="504" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">LINUX FOUNDATION 考試版本對齊 · V1.37 至 V1.38 過渡期 · MONO-EDITORIAL</text>
+</svg>

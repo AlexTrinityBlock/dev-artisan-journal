@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" style="font-family: Inter, system-ui, -apple-system, sans-serif;">
+  <rect width="920" height="580" rx="16" fill="#F0EFEB"/>
+  <text x="28" y="42" font-size="17" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">Kubernetes v1.38 將 cgroup 探索移交 CRI 並清理 kubectl 舊設定</text>
+  <text x="28" y="63" font-size="11.5" font-weight="400" fill="#8F8E88">架構與破壞性變更矩陣 · 預計 2026 年 12 月 16 日 GA · KEP-2837 至 KEP-5793</text>
+  <line x1="28" y1="80" x2="892" y2="80" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <text x="50" y="110" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6A6963">元件與 KEP</text>
+  <text x="218" y="110" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6A6963">V1.38 變更內容</text>
+  <text x="534" y="110" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6A6963">維運與升級建議</text>
+  <text x="848" y="110" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6A6963">狀態</text>
+  <line x1="28" y1="122" x2="892" y2="122" stroke="#1C1C1A" stroke-width="1"/>
+
+  
+    <g transform="translate(28, 128)">
+      <line x1="0" y1="68" x2="864" y2="68" stroke="#DEDDD6" stroke-width="0.7"/>
+      <circle cx="8" cy="26" r="3.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="22" y="29" font-size="13" font-weight="700" fill="#1C1C1A">kubectl CLI</text>
+      <text x="22" y="47" font-family="monospace" font-size="10.5" font-weight="600" fill="#8F8E88">KEP-4006 · 3104</text>
+
+      <text x="190" y="29" font-size="12" font-weight="500" fill="#1C1C1A">移除 WebSocket 停用環境變數</text>
+      <text x="190" y="47" font-size="12" font-weight="500" fill="#4A4944">與 kuberc v1 的 name 別名</text>
+
+      <text x="506" y="29" font-size="11.5" font-weight="400" fill="#1C1C1A">清理 CI 腳本環境變數；</text>
+      <text x="506" y="47" font-size="11.5" font-weight="400" fill="#4A4944">將 name 改為 command</text>
+
+      <rect x="776" y="21" width="88" height="24" rx="12" fill="#1C1C1A" stroke="none" stroke-width="0.8"/>
+      <text x="820" y="37" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">REMOVED</text>
+    </g>
+    <g transform="translate(28, 196)">
+      <line x1="0" y1="68" x2="864" y2="68" stroke="#DEDDD6" stroke-width="0.7"/>
+      <circle cx="8" cy="26" r="3.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="22" y="29" font-size="13" font-weight="700" fill="#1C1C1A">kubelet / CRI</text>
+      <text x="22" y="47" font-family="monospace" font-size="10.5" font-weight="600" fill="#8F8E88">KEP-4033</text>
+
+      <text x="190" y="29" font-size="12" font-weight="500" fill="#1C1C1A">改由 CRI RuntimeConfig 取得驅動；</text>
+      <text x="190" y="47" font-size="12" font-weight="500" fill="#4A4944">拒絕設定檔中的 cgroupDriver</text>
+
+      <text x="506" y="29" font-size="11.5" font-weight="400" fill="#1C1C1A">確保容器執行期先啟動；</text>
+      <text x="506" y="47" font-size="11.5" font-weight="400" fill="#4A4944">升級不相容的舊版執行期</text>
+
+      <rect x="776" y="21" width="88" height="24" rx="12" fill="#1C1C1A" stroke="none" stroke-width="0.8"/>
+      <text x="820" y="37" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">BREAKING</text>
+    </g>
+    <g transform="translate(28, 264)">
+      <line x1="0" y1="68" x2="864" y2="68" stroke="#DEDDD6" stroke-width="0.7"/>
+      <circle cx="8" cy="26" r="3.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="22" y="29" font-size="13" font-weight="700" fill="#1C1C1A">kubelet / Swap</text>
+      <text x="22" y="47" font-family="monospace" font-size="10.5" font-weight="600" fill="#8F8E88">KEP-2837</text>
+
+      <text x="190" y="29" font-size="12" font-weight="500" fill="#1C1C1A">LimitedSwap 依 Pod 層級記憶體</text>
+      <text x="190" y="47" font-size="12" font-weight="500" fill="#4A4944">設定套用 (req == limit 無 swap)</text>
+
+      <text x="506" y="29" font-size="11.5" font-weight="400" fill="#1C1C1A">盤點 cgroup v2 節點上</text>
+      <text x="506" y="47" font-size="11.5" font-weight="400" fill="#4A4944">依賴 swap 的工作負載</text>
+
+      <rect x="776" y="21" width="88" height="24" rx="12" fill="#1C1C1A" stroke="none" stroke-width="0.8"/>
+      <text x="820" y="37" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">BREAKING</text>
+    </g>
+    <g transform="translate(28, 332)">
+      <line x1="0" y1="68" x2="864" y2="68" stroke="#DEDDD6" stroke-width="0.7"/>
+      <circle cx="8" cy="26" r="2.7" fill="none" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="22" y="29" font-size="13" font-weight="700" fill="#1C1C1A">Node / Kernel</text>
+      <text x="22" y="47" font-family="monospace" font-size="10.5" font-weight="600" fill="#8F8E88">KEP-5573</text>
+
+      <text x="190" y="29" font-size="12" font-weight="500" fill="#1C1C1A">持續淘汰 cgroup v1 支援</text>
+      <text x="190" y="47" font-size="12" font-weight="500" fill="#4A4944">(failCgroupV1: false 僅為短期方案)</text>
+
+      <text x="506" y="29" font-size="11.5" font-weight="400" fill="#1C1C1A">規劃節點作業系統</text>
+      <text x="506" y="47" font-size="11.5" font-weight="400" fill="#4A4944">全面遷移至 cgroup v2</text>
+
+      <rect x="776" y="21" width="88" height="24" rx="12" fill="#E4E3DC" stroke="#C6C5BF" stroke-width="0.8"/>
+      <text x="820" y="37" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">ONGOING</text>
+    </g>
+    <g transform="translate(28, 400)">
+      <line x1="0" y1="68" x2="864" y2="68" stroke="#DEDDD6" stroke-width="0.7"/>
+      <circle cx="8" cy="26" r="2.7" fill="none" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="22" y="29" font-size="13" font-weight="700" fill="#1C1C1A">API / Webhooks</text>
+      <text x="22" y="47" font-family="monospace" font-size="10.5" font-weight="600" fill="#8F8E88">KEP-5793</text>
+
+      <text x="190" y="29" font-size="12" font-weight="500" fill="#1C1C1A">Webhook 預設排除虛擬的</text>
+      <text x="190" y="47" font-size="12" font-weight="500" fill="#4A4944">TokenReview 與 SAR 授權請求</text>
+
+      <text x="506" y="29" font-size="11.5" font-weight="400" fill="#1C1C1A">從 Webhook 規則中</text>
+      <text x="506" y="47" font-size="11.5" font-weight="400" fill="#4A4944">移除虛擬授權資源設定</text>
+
+      <rect x="776" y="21" width="88" height="24" rx="12" fill="#E4E3DC" stroke="#C6C5BF" stroke-width="0.8"/>
+      <text x="820" y="37" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">ONGOING</text>
+    </g>
+    <g transform="translate(28, 468)">
+      <line x1="0" y1="68" x2="864" y2="68" stroke="#DEDDD6" stroke-width="0.7"/>
+      <circle cx="8" cy="26" r="2.7" fill="none" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="22" y="29" font-size="13" font-weight="700" fill="#1C1C1A">DRA &amp; Eviction</text>
+      <text x="22" y="47" font-family="monospace" font-size="10.5" font-weight="600" fill="#8F8E88">KEP-4815 · 4563</text>
+
+      <text x="190" y="29" font-size="12" font-weight="500" fill="#1C1C1A">DRA 可分割裝置升格 GA；</text>
+      <text x="190" y="47" font-size="12" font-weight="500" fill="#4A4944">EvictionRequest 進入 Alpha</text>
+
+      <text x="506" y="29" font-size="11.5" font-weight="400" fill="#1C1C1A">搭配現有 PDB 測試</text>
+      <text x="506" y="47" font-size="11.5" font-weight="400" fill="#4A4944">EvictionRequestAPI 功能閘道</text>
+
+      <rect x="776" y="21" width="88" height="24" rx="12" fill="#E4E3DC" stroke="#C6C5BF" stroke-width="0.8"/>
+      <text x="820" y="37" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">GA / ALPHA</text>
+    </g>
+
+  <text x="28" y="558" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">KUBERNETES V1.38 SNEAK PEEK · 架構與破壞性變更矩陣 · MONO-EDITORIAL</text>
+</svg>
