@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="100%">
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 8 5 L 1 9 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+  <rect width="880" height="420" fill="#F0EFEB"/>
+  <text x="24" y="30" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="800" letter-spacing="0.6" fill="#1C1C1A">IIS2BLEED EXPLOIT CHAIN (CVE-2026-145705)</text>
+  <text x="24" y="48" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.3" fill="#8F8E88">HTTP.SYS KERNEL OUT-OF-BOUNDS READ -&gt; MACHINEKEY LEAK -&gt; VIEWSTATE RCE</text>
+  <line x1="24" y1="58" x2="856" y2="58" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <rect x="24" y="74" width="193" height="180" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <rect x="24" y="74" width="193" height="28" fill="#E6E5DF"/>
+  <line x1="24" y1="102" x2="217" y2="102" stroke="#8F8E88" stroke-width="0.8"/>
+  <text x="36" y="92" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#4A4944">STEP 01</text>
+  <text x="205" y="92" text-anchor="end" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#4A4944">HTTP/2 &amp; 3</text>
+  <text x="36" y="126" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">Multipart Range Req</text>
+  <text x="36" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">Attacker sends crafted</text>
+  <text x="36" y="165" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">HTTP/2 or HTTP/3 request</text>
+  <text x="36" y="182" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">with multiple Range headers</text>
+  <rect x="34" y="206" width="173" height="34" fill="#E6E5DF" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="120.5" y="227" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">Range: bytes=0-1, 999999-</text>
+  <line x1="219" y1="164" x2="234" y2="164" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+  <rect x="237" y="74" width="193" height="180" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <rect x="237" y="74" width="193" height="28" fill="#E6E5DF"/>
+  <line x1="237" y1="102" x2="430" y2="102" stroke="#8F8E88" stroke-width="0.8"/>
+  <text x="249" y="92" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#4A4944">STEP 02</text>
+  <text x="418" y="92" text-anchor="end" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#4A4944">KERNEL MODE</text>
+  <text x="249" y="126" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">HTTP.sys OOB Read</text>
+  <text x="249" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">HTTP.sys drops unsatisfiable</text>
+  <text x="249" y="165" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">range but miscalculates</text>
+  <text x="249" y="182" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">count, triggering OOB read</text>
+  <rect x="247" y="206" width="173" height="34" fill="#E6E5DF" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="333.5" y="227" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">HTTP.sys rangeCount bug</text>
+  <line x1="432" y1="164" x2="447" y2="164" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+  <rect x="450" y="74" width="193" height="180" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <rect x="450" y="74" width="193" height="28" fill="#E6E5DF"/>
+  <line x1="450" y1="102" x2="643" y2="102" stroke="#8F8E88" stroke-width="0.8"/>
+  <text x="462" y="92" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#4A4944">STEP 03</text>
+  <text x="631" y="92" text-anchor="end" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#4A4944">INFO LEAK</text>
+  <text x="462" y="126" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">MachineKey Exposed</text>
+  <text x="462" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">Adjacent kernel/response</text>
+  <text x="462" y="165" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">cache memory leaks</text>
+  <text x="462" y="182" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">web.config &lt;machineKey&gt;</text>
+  <rect x="460" y="206" width="173" height="34" fill="#E6E5DF" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="546.5" y="227" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">validationKey + decryptKey</text>
+  <line x1="645" y1="164" x2="660" y2="164" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+  <rect x="663" y="74" width="193" height="180" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
+  <rect x="663" y="74" width="193" height="28" fill="#1C1C1A"/>
+  <line x1="663" y1="102" x2="856" y2="102" stroke="#1C1C1A" stroke-width="0.8"/>
+  <text x="675" y="92" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#F0EFEB">STEP 04</text>
+  <text x="844" y="92" text-anchor="end" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#F0EFEB">SYSTEM RCE</text>
+  <text x="675" y="126" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">Forged ViewState RCE</text>
+  <text x="675" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">Attacker signs malicious</text>
+  <text x="675" y="165" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">__VIEWSTATE payload;</text>
+  <text x="675" y="182" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">w3wp.exe deserializes it</text>
+  <rect x="673" y="206" width="173" height="34" fill="#E6E5DF" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="759.5" y="227" text-anchor="middle" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">Signed ViewState -&gt; RCE</text>
+  <!-- Bottom Technical Strip -->
+  <rect x="24" y="272" width="832" height="126" fill="#E6E5DF" stroke="#C6C5BF" stroke-width="0.9"/>
+  <line x1="440" y1="284" x2="440" y2="386" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+  <text x="40" y="295" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#1C1C1A">01 // KERNEL-MODE MEMORY BLEED</text>
+  <rect x="40" y="306" width="384" height="30" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.8"/>
+  <text x="50" y="325" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#1C1C1A">HTTP.sys: droppedRange -&gt; stale rangeCount</text>
+  <text x="40" y="356" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">Unsatisfiable byte ranges cause HTTP.sys to read past buffer</text>
+  <text x="40" y="374" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">boundaries, returning adjacent kernel/cache pages to client.</text>
+
+  <text x="456" y="295" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#1C1C1A">02 // CRYPTOGRAPHIC FORGERY TO RCE</text>
+  <rect x="456" y="306" width="384" height="30" fill="#1C1C1A"/>
+  <text x="466" y="325" font-family="JetBrains Mono, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#F0EFEB">__VIEWSTATE = HMAC(leakedKey, gadgetPayload)</text>
+  <text x="456" y="356" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">With leaked ASP.NET machineKey secrets, any forged</text>
+  <text x="456" y="374" font-family="Inter, -apple-system, BlinkMacSystemFont, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">ViewState passes MAC validation and executes in w3wp.exe.</text>
+</svg>
