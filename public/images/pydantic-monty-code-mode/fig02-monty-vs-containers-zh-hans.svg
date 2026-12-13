@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380">
+  <rect width="880" height="380" rx="16" fill="#F0EFEB"/>
+  <text x="24" y="28" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="#8F8E88">架构对比 // CODE MODE 执行环境</text>
+  <text x="24" y="50" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="17" font-weight="800" letter-spacing="-0.3" fill="#1C1C1A">传统容器 vs Pyodide vs Pydantic Monty</text>
+  <text x="24" y="68" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">冷启动延迟、内存占用、隔离模型与宿主回调（Host Callback）机制对比</text>
+  
+      <rect x="24" y="82" width="266" height="264" rx="12" fill="#E8E7E1" stroke="#D3D2CA" stroke-width="1"/>
+      <text x="42" y="106" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#6A6963">执行环境 // 01</text>
+      <text x="42" y="128" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#1C1C1A">Docker / MicroVM</text>
+      <text x="42" y="144" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6A6963">完整操作系统或虚拟机容器</text>
+      
+        <line x1="42" y1="152" x2="272" y2="152" stroke="#D8D7D1" stroke-width="0.7"/>
+        <text x="42" y="168" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#6A6963">冷启动</text>
+        <text x="272" y="168" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">100 ms – 2+ s</text>
+      
+        <line x1="42" y1="180" x2="272" y2="180" stroke="#D8D7D1" stroke-width="0.7"/>
+        <text x="42" y="196" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#6A6963">内存</text>
+        <text x="272" y="196" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">50 MB – 500+ MB</text>
+      
+        <line x1="42" y1="208" x2="272" y2="208" stroke="#D8D7D1" stroke-width="0.7"/>
+        <text x="42" y="224" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#6A6963">隔离边界</text>
+        <text x="272" y="224" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">OS / Hypervisor</text>
+      
+        <line x1="42" y1="236" x2="272" y2="236" stroke="#D8D7D1" stroke-width="0.7"/>
+        <text x="42" y="252" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#6A6963">宿主调用</text>
+        <text x="272" y="252" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">HTTP / IPC 桥接</text>
+      
+        <line x1="42" y1="264" x2="272" y2="264" stroke="#D8D7D1" stroke-width="0.7"/>
+        <text x="42" y="280" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#6A6963">状态快照</text>
+        <text x="272" y="280" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">笨重镜像存储</text>
+      
+      <line x1="42" y1="296" x2="272" y2="296" stroke="#D8D7D1" stroke-width="0.7"/>
+      <rect x="42" y="306" width="230" height="6" rx="3" fill="#D8D7D1"/>
+      <rect x="42" y="306" width="230" height="6" rx="3" fill="#4A4944"/>
+      <text x="42" y="330" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="#6A6963">启动最慢</text>
+    
+      <rect x="307" y="82" width="266" height="264" rx="12" fill="#E8E7E1" stroke="#D3D2CA" stroke-width="1"/>
+      <text x="325" y="106" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#6A6963">执行环境 // 02</text>
+      <text x="325" y="128" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#1C1C1A">Pyodide (WASM)</text>
+      <text x="325" y="144" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6A6963">编译为 WebAssembly 的 CPython</text>
+      
+        <line x1="325" y1="152" x2="555" y2="152" stroke="#D8D7D1" stroke-width="0.7"/>
+        <text x="325" y="168" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#6A6963">冷启动</text>
+        <text x="555" y="168" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">150 ms – 1 s</text>
+      
+        <line x1="325" y1="180" x2="555" y2="180" stroke="#D8D7D1" stroke-width="0.7"/>
+        <text x="325" y="196" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#6A6963">内存</text>
+        <text x="555" y="196" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">30 MB – 100 MB</text>
+      
+        <line x1="325" y1="208" x2="555" y2="208" stroke="#D8D7D1" stroke-width="0.7"/>
+        <text x="325" y="224" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#6A6963">隔离边界</text>
+        <text x="555" y="224" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">WASM 线性内存</text>
+      
+        <line x1="325" y1="236" x2="555" y2="236" stroke="#D8D7D1" stroke-width="0.7"/>
+        <text x="325" y="252" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#6A6963">宿主调用</text>
+        <text x="555" y="252" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">JS / WASM FFI</text>
+      
+        <line x1="325" y1="264" x2="555" y2="264" stroke="#D8D7D1" stroke-width="0.7"/>
+        <text x="325" y="280" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#6A6963">状态快照</text>
+        <text x="555" y="280" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Heap 序列化复杂</text>
+      
+      <line x1="325" y1="296" x2="555" y2="296" stroke="#D8D7D1" stroke-width="0.7"/>
+      <rect x="325" y="306" width="230" height="6" rx="3" fill="#D8D7D1"/>
+      <rect x="325" y="306" width="156" height="6" rx="3" fill="#4A4944"/>
+      <text x="325" y="330" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="#6A6963">中等启动延迟</text>
+    
+      <rect x="590" y="82" width="266" height="264" rx="12" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+      <text x="608" y="106" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#A8A7A0">执行环境 // 03</text>
+      <text x="608" y="128" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#F0EFEB">Pydantic Monty</text>
+      <text x="608" y="144" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#A8A7A0">Rust 编写的极简 Python 解释器</text>
+      
+        <line x1="608" y1="152" x2="838" y2="152" stroke="#353430" stroke-width="0.7"/>
+        <text x="608" y="168" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#A8A7A0">冷启动</text>
+        <text x="838" y="168" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">&lt; 60 µs（微秒级）</text>
+      
+        <line x1="608" y1="180" x2="838" y2="180" stroke="#353430" stroke-width="0.7"/>
+        <text x="608" y="196" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#A8A7A0">内存</text>
+        <text x="838" y="196" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">约 100 KB / 实例</text>
+      
+        <line x1="608" y1="208" x2="838" y2="208" stroke="#353430" stroke-width="0.7"/>
+        <text x="608" y="224" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#A8A7A0">隔离边界</text>
+        <text x="838" y="224" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">零文件系统 / 零网络</text>
+      
+        <line x1="608" y1="236" x2="838" y2="236" stroke="#353430" stroke-width="0.7"/>
+        <text x="608" y="252" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#A8A7A0">宿主调用</text>
+        <text x="838" y="252" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">暂停 / 恢复（Yield）</text>
+      
+        <line x1="608" y1="264" x2="838" y2="264" stroke="#353430" stroke-width="0.7"/>
+        <text x="608" y="280" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#A8A7A0">状态快照</text>
+        <text x="838" y="280" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">极简字节状态</text>
+      
+      <line x1="608" y1="296" x2="838" y2="296" stroke="#353430" stroke-width="0.7"/>
+      <rect x="608" y="306" width="230" height="6" rx="3" fill="#353430"/>
+      <rect x="608" y="306" width="9" height="6" rx="3" fill="#F0EFEB"/>
+      <text x="608" y="330" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="#A8A7A0">启动快 3,000 倍以上</text>
+    
+  <text x="24" y="366" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" letter-spacing="1.1" fill="#8F8E88">单色编辑图表 // 专为 AI AGENT CODE MODE 设计</text>
+</svg>

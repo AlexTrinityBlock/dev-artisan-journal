@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+  <rect width="880" height="360" rx="16" fill="#F0EFEB"/>
+  <text x="24" y="28" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="#8F8E88">DATA FLOW // IN-SANDBOX FILTERING &amp; TOKEN REDUCTION</text>
+  <text x="24" y="50" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="17" font-weight="800" letter-spacing="-0.3" fill="#1C1C1A">How Monty + Code Mode Keeps Large Payloads Out of LLM Context</text>
+  <text x="24" y="68" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">Raw API/DB payloads stay inside the Rust sandbox; only compact summaries return to the model</text>
+
+  <!-- Step 1 Card -->
+  <rect x="24" y="88" width="220" height="190" rx="12" fill="#E8E7E1" stroke="#D3D2CA" stroke-width="1"/>
+  <text x="40" y="112" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="#6A6963">STEP 01 // LLM AGENT</text>
+  <text x="40" y="134" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="800" fill="#1C1C1A">Writes Python Script</text>
+  <line x1="40" y1="148" x2="228" y2="148" stroke="#D3D2CA" stroke-width="0.7"/>
+  <circle cx="46" cy="172" r="3" fill="#1C1C1A"/>
+  <text x="56" y="176" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">~120 tokens generated</text>
+  <circle cx="46" cy="202" r="3" fill="#6A6963"/>
+  <text x="56" y="206" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">Calls host tool functions</text>
+  <circle cx="46" cy="232" r="3" fill="#6A6963"/>
+  <text x="56" y="236" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">Loops, filters &amp; joins</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="248" y1="183" x2="282" y2="183" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 2 Card (Dark Highlight) -->
+  <rect x="290" y="88" width="300" height="190" rx="12" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="308" y="112" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="#A8A7A0">STEP 02 // MONTY RUST SANDBOX (&lt; 60 µs)</text>
+  <text x="308" y="134" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="800" fill="#F0EFEB">Executes &amp; Filters In-Memory</text>
+
+  <rect x="308" y="150" width="264" height="50" rx="8" fill="#2A2925" stroke="#4A4944" stroke-width="0.7"/>
+  <text x="322" y="171" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">Host Callback: fetch_logs()</text>
+  <text x="322" y="188" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="#A8A7A0">2.4 MB JSON / 50,000 rows</text>
+
+  <rect x="308" y="212" width="264" height="50" rx="8" fill="#2A2925" stroke="#4A4944" stroke-width="0.7"/>
+  <text x="322" y="233" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">In-Sandbox Aggregation</text>
+  <text x="322" y="250" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="#A8A7A0">Zero raw rows enter LLM context</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="594" y1="183" x2="628" y2="183" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 3 Card -->
+  <rect x="636" y="88" width="220" height="190" rx="12" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="652" y="112" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="#6A6963">STEP 03 // COMPACT RESULT</text>
+  <text x="652" y="134" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="800" fill="#1C1C1A">Returns Summary Only</text>
+  <line x1="652" y1="148" x2="840" y2="148" stroke="#D3D2CA" stroke-width="0.7"/>
+  <circle cx="658" cy="172" r="3" fill="#1C1C1A"/>
+  <text x="668" y="176" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">~80 tokens returned</text>
+  <circle cx="658" cy="202" r="3" fill="#6A6963"/>
+  <text x="668" y="206" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">Top-5 anomalies + counts</text>
+  <circle cx="658" cy="232" r="3" fill="#1C1C1A"/>
+  <text x="668" y="236" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">95%+ context saved</text>
+
+  <!-- Bottom Host Callback Strip -->
+  <rect x="24" y="292" width="832" height="34" rx="8" fill="#E4E3DC" stroke="#D3D2CA" stroke-width="0.7"/>
+  <text x="440" y="313" text-anchor="middle" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">PAUSE / RESUME HOST CALLBACKS: Monty yields on external call -> Host runs I/O -> Resumes Monty with data</text>
+
+  <text x="24" y="346" font-family="Inter, 'Noto Sans TC', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" letter-spacing="1.1" fill="#8F8E88">CODE MODE ARCHITECTURE // ZERO CONTEXT BLOAT</text>
+</svg>

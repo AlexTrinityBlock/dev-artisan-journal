@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360">
+  <rect width="880" height="360" fill="#F0EFEB"/>
+  <!-- Header -->
+  <text x="32" y="36" fill="#1C1C1A" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="bold">Raw MCP Tool Catalog vs. FastMCP CodeMode Architecture</text>
+  <text x="32" y="56" fill="#6A6963" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5">Eliminating upfront schema bloat and intermediate payload round-trips across large toolsets</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- LEFT PANEL: Traditional MCP -->
+  <g transform="translate(32, 84)">
+    <rect x="0" y="0" width="396" height="236" rx="10" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="1"/>
+    <rect x="0" y="0" width="396" height="44" rx="10" fill="#DEDDD6"/>
+    <rect x="0" y="30" width="396" height="14" fill="#DEDDD6"/>
+    <text x="16" y="21" fill="#1C1C1A" font-family="Inter, DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold">Traditional MCP (100+ Tools)</text>
+    <text x="16" y="37" fill="#6A6963" font-family="Inter, DejaVu Sans, sans-serif" font-size="10.5">Full catalog + multi-hop context</text>
+
+    <rect x="14" y="54" width="368" height="44" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="26" y="72" fill="#1C1C1A" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold">Upfront Schema Bloat</text>
+    <text x="26" y="89" fill="#6A6963" font-family="Inter, DejaVu Sans, sans-serif" font-size="10">100+ full JSON schemas injected into prompt (~40K-80K+ tokens)</text>
+
+    <rect x="14" y="106" width="368" height="44" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="26" y="124" fill="#1C1C1A" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold">Sequential Round-Trips</text>
+    <text x="26" y="141" fill="#6A6963" font-family="Inter, DejaVu Sans, sans-serif" font-size="10">Every tool call requires an LLM inference turn and wait</text>
+
+    <rect x="14" y="158" width="368" height="44" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="26" y="176" fill="#1C1C1A" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold">Large Intermediate Payloads</text>
+    <text x="26" y="193" fill="#6A6963" font-family="Inter, DejaVu Sans, sans-serif" font-size="10">Raw records &amp; JSON pass through LLM context on every hop</text>
+
+    <text x="198" y="222" fill="#6A6963" font-family="Inter, DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">High token cost + context saturation</text>
+  </g>
+
+  <!-- RIGHT PANEL: FastMCP CodeMode -->
+  <g transform="translate(452, 84)">
+    <rect x="0" y="0" width="396" height="236" rx="10" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+    <rect x="0" y="0" width="396" height="44" rx="10" fill="#2A2925"/>
+    <rect x="0" y="30" width="396" height="14" fill="#2A2925"/>
+    <text x="16" y="21" fill="#F0EFEB" font-family="Inter, DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold">FastMCP CodeMode Transform</text>
+    <text x="16" y="37" fill="#B0AFA9" font-family="Inter, DejaVu Sans, sans-serif" font-size="10.5">3 meta-tools + sandboxed Python</text>
+
+    <rect x="14" y="54" width="368" height="44" rx="6" fill="#2A2925" stroke="#4A4944" stroke-width="1"/>
+    <text x="26" y="72" fill="#F0EFEB" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold">Constant Meta-Tool Surface</text>
+    <text x="26" y="89" fill="#C6C5BF" font-family="Inter, DejaVu Sans, sans-serif" font-size="10">Only search, get_schema, execute exposed (~600 tokens)</text>
+
+    <rect x="14" y="106" width="368" height="44" rx="6" fill="#2A2925" stroke="#4A4944" stroke-width="1"/>
+    <text x="26" y="124" fill="#F0EFEB" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold">Single-Turn Script Chaining</text>
+    <text x="26" y="141" fill="#C6C5BF" font-family="Inter, DejaVu Sans, sans-serif" font-size="10">LLM writes Python calling N tools inside MontySandboxProvider</text>
+
+    <rect x="14" y="158" width="368" height="44" rx="6" fill="#2A2925" stroke="#4A4944" stroke-width="1"/>
+    <text x="26" y="176" fill="#F0EFEB" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold">In-Sandbox Data Filtering</text>
+    <text x="26" y="193" fill="#C6C5BF" font-family="Inter, DejaVu Sans, sans-serif" font-size="10">Loop, filter, and aggregate large data before returning</text>
+
+    <text x="198" y="222" fill="#F0EFEB" font-family="Inter, DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">Minimal tokens + single compact return</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="32" y="344" fill="#8F8E88" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" letter-spacing="0.6">ARCHITECTURE COMPARISON // CONTEXT FOOTPRINT &amp; INTERMEDIATE PAYLOAD FLOW</text>
+</svg>

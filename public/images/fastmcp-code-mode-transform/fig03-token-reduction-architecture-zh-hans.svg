@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360">
+  <rect width="880" height="360" fill="#F0EFEB"/>
+  <!-- Header -->
+  <text x="32" y="36" fill="#1C1C1A" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="bold">传统 MCP 工具目录 vs. FastMCP CodeMode 架构</text>
+  <text x="32" y="56" fill="#6A6963" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5">消除百余个工具的预加载 Schema 膨胀与多轮大型中间数据往返</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- LEFT PANEL: Traditional MCP -->
+  <g transform="translate(32, 84)">
+    <rect x="0" y="0" width="396" height="236" rx="10" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="1"/>
+    <rect x="0" y="0" width="396" height="44" rx="10" fill="#DEDDD6"/>
+    <rect x="0" y="30" width="396" height="14" fill="#DEDDD6"/>
+    <text x="16" y="21" fill="#1C1C1A" font-family="Inter, DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold">传统 MCP（100+ 工具）</text>
+    <text x="16" y="37" fill="#6A6963" font-family="Inter, DejaVu Sans, sans-serif" font-size="10.5">全量目录 + 多轮上下文往返</text>
+
+    <rect x="14" y="54" width="368" height="44" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="26" y="72" fill="#1C1C1A" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold">预加载 Schema 膨胀</text>
+    <text x="26" y="89" fill="#6A6963" font-family="Inter, DejaVu Sans, sans-serif" font-size="10">100+ 完整 JSON Schema 直接注入提示词（约 40K-80K+ tokens）</text>
+
+    <rect x="14" y="106" width="368" height="44" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="26" y="124" fill="#1C1C1A" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold">顺序推理往返</text>
+    <text x="26" y="141" fill="#6A6963" font-family="Inter, DejaVu Sans, sans-serif" font-size="10">每次工具调用都必须经过一次 LLM 推理与等待</text>
+
+    <rect x="14" y="158" width="368" height="44" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="26" y="176" fill="#1C1C1A" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold">大型中间载荷</text>
+    <text x="26" y="193" fill="#6A6963" font-family="Inter, DejaVu Sans, sans-serif" font-size="10">原始记录与 JSON 在每一跳都穿透 LLM 上下文窗口</text>
+
+    <text x="198" y="222" fill="#6A6963" font-family="Inter, DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">高 Token 消耗 + 上下文饱和</text>
+  </g>
+
+  <!-- RIGHT PANEL: FastMCP CodeMode -->
+  <g transform="translate(452, 84)">
+    <rect x="0" y="0" width="396" height="236" rx="10" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+    <rect x="0" y="0" width="396" height="44" rx="10" fill="#2A2925"/>
+    <rect x="0" y="30" width="396" height="14" fill="#2A2925"/>
+    <text x="16" y="21" fill="#F0EFEB" font-family="Inter, DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold">FastMCP CodeMode Transform</text>
+    <text x="16" y="37" fill="#B0AFA9" font-family="Inter, DejaVu Sans, sans-serif" font-size="10.5">3 个元工具 + 沙盒 Python 执行</text>
+
+    <rect x="14" y="54" width="368" height="44" rx="6" fill="#2A2925" stroke="#4A4944" stroke-width="1"/>
+    <text x="26" y="72" fill="#F0EFEB" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold">恒定元工具接口</text>
+    <text x="26" y="89" fill="#C6C5BF" font-family="Inter, DejaVu Sans, sans-serif" font-size="10">仅暴露 search、get_schema、execute（约 600 tokens）</text>
+
+    <rect x="14" y="106" width="368" height="44" rx="6" fill="#2A2925" stroke="#4A4944" stroke-width="1"/>
+    <text x="26" y="124" fill="#F0EFEB" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold">单轮脚本串联</text>
+    <text x="26" y="141" fill="#C6C5BF" font-family="Inter, DejaVu Sans, sans-serif" font-size="10">LLM 编写 Python 在 MontySandboxProvider 内串联多个工具</text>
+
+    <rect x="14" y="158" width="368" height="44" rx="6" fill="#2A2925" stroke="#4A4944" stroke-width="1"/>
+    <text x="26" y="176" fill="#F0EFEB" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold">沙盒内数据过滤</text>
+    <text x="26" y="193" fill="#C6C5BF" font-family="Inter, DejaVu Sans, sans-serif" font-size="10">在沙盒完成循环、筛选与聚合，仅返回精简结果</text>
+
+    <text x="198" y="222" fill="#F0EFEB" font-family="Inter, DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">极低 Token 消耗 + 单次精简返回</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="32" y="344" fill="#8F8E88" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" letter-spacing="0.6">架构对比 // 上下文占用与中间数据流向</text>
+</svg>
