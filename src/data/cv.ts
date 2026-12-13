@@ -363,12 +363,12 @@ const en: CVData = {
       location: 'Zhongzheng Dist., Taipei',
       role: 'Software Engineer',
       bullets: [
-        'Drove cloud security initiatives and contributed directly to the development of the <strong>AWS Government Configuration Baseline</strong> for national infrastructure.',
-        'Researched and implemented cutting-edge AI features and autonomous workflows using LangGraph and Multi-Agent LLMs.',
-        'Constructed secure serverless and containerized APIs with Next.js, FastAPI, and MongoDB backend storage.',
+        '<strong>Cloud Security Baselines</strong>: Drove cloud security initiatives, contributed directly to the development of the <strong>AWS Government Configuration Baseline (GCB)</strong> for national infrastructure, and validated compliant configurations with CloudFormation.',
+        '<strong>Cybersecurity Technical Assessment</strong>: Executed <strong>cybersecurity technical assessments</strong> and system security evaluations to identify potential risks and provide remediation recommendations.',
+        '<strong>R&D PoC (AI × Full-Stack)</strong>: Participated in an R&D proof-of-concept (PoC) for autonomous AI workflows using <strong>LangGraph</strong> and Multi-Agent LLMs, and built secure serverless and containerized API prototypes with <strong>Next.js, FastAPI, and MongoDB</strong>.',
       ],
       stack:
-        'Python, Next.js, LangGraph, FastAPI, CloudFormation, MongoDB, AWS Security Baselines',
+        'AWS Government Configuration Baseline (GCB), Cybersecurity Technical Assessment, CloudFormation, Python, LangGraph, Next.js, FastAPI, MongoDB',
     },
     {
       tag: 'NODE // CLOUD ARCHITECTURE',
@@ -703,12 +703,12 @@ const zhHant: CVData = {
       location: '台北市中正區',
       role: '軟體工程師',
       bullets: [
-        '推動雲端安全計畫，直接參與國家基礎設施的 <strong>AWS 政府組態基準（GCB）</strong>制定。',
-        '研究並實作以 LangGraph 與多代理 LLM 為核心的前沿 AI 功能與自主工作流程。',
-        '以 Next.js、FastAPI 與 MongoDB 建構安全的無伺服器與容器化 API。',
+        '<strong>雲端安全基準制定</strong>：推動雲端安全計畫，直接參與國家基礎設施的 <strong>AWS 政府組態基準（GCB）</strong>制定，並以 CloudFormation 驗證合規組態。',
+        '<strong>資訊安全技術檢測</strong>：執行<strong>資訊安全技術檢測</strong>與系統安全評估，協助發掘潛在風險並提出修補建議。',
+        '<strong>前瞻研究計畫 PoC（AI × 全端）</strong>：參與前瞻 AI 研究計畫技術驗證（PoC），使用 <strong>LangGraph</strong> 與多代理 LLM 設計自主工作流程，並以 <strong>Next.js、FastAPI 與 MongoDB</strong> 建構安全的無伺服器與容器化 API 原型。',
       ],
       stack:
-        'Python、Next.js、LangGraph、FastAPI、CloudFormation、MongoDB、AWS 安全基準',
+        'AWS 政府組態基準（GCB）、資訊安全技術檢測、CloudFormation、Python、LangGraph、Next.js、FastAPI、MongoDB',
     },
     {
       tag: 'NODE // CLOUD ARCHITECTURE',
@@ -1043,12 +1043,12 @@ const zhHans: CVData = {
       location: '台北市中正区',
       role: '软件工程师',
       bullets: [
-        '推动云安全计划，直接参与国家基础设施的 <strong>AWS 政府配置基线（GCB）</strong>制定。',
-        '研究并实现以 LangGraph 与多代理 LLM 为核心的前沿 AI 功能与自主工作流。',
-        '以 Next.js、FastAPI 与 MongoDB 构建安全的无服务器与容器化 API。',
+        '<strong>云安全基线制定</strong>：推动云安全计划，直接参与国家基础设施的 <strong>AWS 政府配置基线（GCB）</strong>制定，并以 CloudFormation 验证合规配置。',
+        '<strong>信息安全技术检测</strong>：执行<strong>信息安全技术检测</strong>与系统安全评估，协助发掘潜在风险并提出修复建议。',
+        '<strong>前瞻研究计划 PoC（AI × 全栈）</strong>：参与前瞻 AI 研究计划技术验证（PoC），使用 <strong>LangGraph</strong> 与多代理 LLM 设计自主工作流，并以 <strong>Next.js、FastAPI 与 MongoDB</strong> 构建安全的无服务器与容器化 API 原型。',
       ],
       stack:
-        'Python、Next.js、LangGraph、FastAPI、CloudFormation、MongoDB、AWS 安全基线',
+        'AWS 政府配置基线（GCB）、信息安全技术检测、CloudFormation、Python、LangGraph、Next.js、FastAPI、MongoDB',
     },
     {
       tag: 'NODE // CLOUD ARCHITECTURE',
