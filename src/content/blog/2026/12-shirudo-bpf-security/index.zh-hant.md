@@ -14,7 +14,7 @@ cardImageAlt: "Shirudo 原始碼深度解析專題封面，呈現 OpenAI 與 Cis
 
 # Shirudo 原始碼深度解析：OpenAI 與 Cisco 聯手打造的簽章 eBPF Linux 安全平台
 
-由 **OpenAI** 與 **Cisco**（包含 Cisco 旗下 Isovalent eBPF 工程團隊）共同發布的開源專案 **Shirudo**（`shirudo-dev/shirudo`），是一套專為 Linux 執行時期設計的安全平台。即使攻擊者或惡意工作負載取得了主機的 **`root` 權限**，只要他們沒有掌握維運團隊離線保存的簽章私鑰（就像鎖在保險箱裡的「官方防偽鋼印」，只有它蓋出的補丁才能通過核心驗印，駭客拿不到就無法偽造），Shirudo 依然能強制執行核心層級的可觀測性、熱修補（Hotpatching）與強制存取控制。Shirudo 不依賴傳統容易被竄改的使用者空間守護進程（Daemon）或未簽章的核心模組，而是將信任根（Root of Trust）錨定在支援 **eBPF**（Extended Berkeley Packet Filter——可想像成「Linux 核心內建的安全外掛引擎」，讓通過安全檢查的小程式不用重開機就能直接在核心裡監控或攔截系統動作）程式簽章的釘選 Linux 核心中：在開機早期鎖死 `bpf()` 系統呼叫、將執行時期策略封裝進後量子密碼學（**PQC**，Post-Quantum Cryptography）**ML-DSA-87** 簽章的 **`.upatch`** 容器（即 **Micropatch 微修補套件**——由維運端離線簽章封裝的輕量級安全補丁檔案，體積通常僅數十 KB，用來承載 eBPF 核心策略、CVE 熱修補或 Java Agent 規則，無須重開機即可動態載入與卸載）、把每次狀態轉換寫入 **TPM 2.0**（Trusted Platform Module 2.0，可信平台模組）量測暫存器，並透過無狀態密碼學證明與形式化驗證確保整個機群的完整性。
+由 **OpenAI** 與 **Cisco**（包含 Cisco 旗下 Isovalent eBPF 工程團隊）共同發布的開源專案 **Shirudo**（`shirudo-dev/shirudo`），是一套專為 Linux 執行時期設計的安全平台。即使攻擊者或惡意工作負載取得了主機的 **`root` 權限**，只要他們沒有掌握維運團隊離線保存的簽章私鑰（就像鎖在保險箱裡的「官方防偽鋼印」，只有它蓋出的補丁才能通過核心驗印，駭客拿不到就無法偽造），Shirudo 依然能強制執行核心層級的可觀測性、熱修補（Hotpatching）與強制存取控制。Shirudo 不依賴傳統容易被竄改的使用者空間守護進程（一般背景程式，例如 Python／FastAPI 伺服器）或未簽章的核心模組，而是將信任根錨定在支援 **eBPF**（Extended Berkeley Packet Filter——可想像成「Linux 核心（OS 最高權限裁判）內建的安全外掛引擎」，讓通過安全檢查的小程式不用重開機就能直接在核心裡監控或攔截系統動作）程式簽章的釘選 Linux 核心中：在開機早期鎖死 `bpf()` 系統呼叫、將執行時期策略封裝進後量子密碼學（**PQC**，Post-Quantum Cryptography）**ML-DSA-87** 簽章的 **`.upatch`** 容器（即 **Micropatch 微修補套件**——由維運端離線簽章封裝的輕量級安全補丁檔案，體積通常僅數十 KB，用來承載 eBPF 核心策略、CVE 熱修補或 Java Agent 規則，無須重開機即可動態載入與卸載）、把每次狀態轉換寫入 **TPM 2.0**（Trusted Platform Module 2.0，焊在主機板上的硬體公證晶片）量測暫存器，並透過無狀態密碼學證明與形式化驗證確保整個機群的完整性。
 
 <p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a> · <a href="https://openai.com/index/introducing-shirudo/" target="_blank" rel="noopener noreferrer">Introducing Shirudo (OpenAI)</a> · <a href="https://isovalent.com/blog/post/cisco-openai-shirudo/" target="_blank" rel="noopener noreferrer">Cisco and OpenAI Introduce Shirudo (Isovalent)</a> · <a href="https://docs.shirudo.dev/" target="_blank" rel="noopener noreferrer">Shirudo Documentation (docs.shirudo.dev)</a></p>
 
@@ -30,7 +30,7 @@ cardImageAlt: "Shirudo 原始碼深度解析專題封面，呈現 OpenAI 與 Cis
 在深入探討 C 語言核心修補與二進位標頭之前，先用白話回答一個核心問題：**Shirudo 在真實生產環境中究竟用來做什麼？** 根據官方 `README.md`，Shirudo 主要鎖定四大實戰應用場景：
 
 1. **執行時期安全與防竄改可觀測性（`kernel-obs`）**：即時追蹤主機上的行程執行、網路連線、DNS 回應與權限提升。即使攻擊者攻破服務並取得 **`root`** 權限，也無法卸載或遮蔽已簽章的 eBPF 感測器。
-2. **免重開機線上熱修補（`kernel-cve`、`java-sql-inj`、`java-base64`、`java-pqc-tls`、`tls-pqc-kex`）**：透過 eBPF `fmod_ret` 在不重開機的情況下即時攔截存在漏洞的核心程式路徑，或以已簽章的 Java Agent upatch 保護執行中的 Java／JVM 服務（例如 SQL 注入防護、Base64 原生溢位防護與後量子 TLS）。
+2. **免重開機線上熱修補（`kernel-cve`、`java-sql-inj`、`java-base64`、`java-pqc-tls`、`tls-pqc-kex`）**：透過 eBPF `fmod_ret`（作用類似 `@unittest.mock.patch`，在有漏洞的核心函式執行前直接攔截並回傳錯誤）在不重開機的情況下即時攔截存在漏洞的核心程式路徑，或以已簽章的 Java Agent upatch 保護執行中的 Java／JVM 服務（例如 SQL 注入防護、Base64 原生溢位防護與後量子 TLS）。
 3. **容器、Kubernetes Pod 與 LLM Agent 沙盒隔離（`app-sandbox`）**：為容器、Kubernetes Pod 與自主 AI／LLM Agent 強制套用核心層級的沙盒與最小權限邊界——嚴格限制可執行的程式、可連線的網路與可寫入的檔案。
 4. **嵌入式／邊緣裝置機群分發與合規證明**：透過 OCI 登錄庫將極小型的已簽章 `.upatch` 套件推送至作業系統更新週期緩慢的邊緣裝置，並利用 **TPM 2.0** 遠端證明驗證每一台機器確實處於受保護狀態。
 
@@ -40,21 +40,21 @@ cardImageAlt: "Shirudo 原始碼深度解析專題封面，呈現 OpenAI 與 Cis
 
 | 套件名稱（`upatches/`） | 邊界層級 | 解決的實戰問題 |
 | :--- | :--- | :--- |
-| **`kernel-obs`** | 核心層（僅觀測） | 追蹤已執行程式、網路對端與流量、監聽埠、DNS 回應、權限轉換、憑證／持久化檔案存取，以及 `unshare()` 使用者命名空間呼叫次數（`userns-unshare-counter`）。 |
-| **`kernel-cve`** | 核心層（`fmod_ret`／偵測） | 免重開機即可部署的核心漏洞偵測與攔截（如 `CVE-2025-71093` e1000 TBI、`CVE-2026-31675` netem、`CVE-2026-63984` RPL 與 `CVE-2026-31431` `AF_ALG`／`alg_splice` 阻斷）。 |
+| **`kernel-obs`** | 核心層（僅觀測） | 追蹤已執行程式、網路對端與流量、監聽埠、DNS 回應、權限轉換、憑證／持久化檔案存取，以及 `unshare()` 使用者命名空間呼叫次數（`userns-unshare-counter`，追蹤隔離的 UID 沙盒——宛如 Linux 權限的 `venv`）。 |
+| **`kernel-cve`** | 核心層（`fmod_ret`／偵測） | 免重開機即可部署的核心漏洞偵測與攔截（如 `CVE-2025-71093` e1000 TBI、`CVE-2026-31675` netem、`CVE-2026-63984` RPL 與 `CVE-2026-31431` `AF_ALG`／`alg_splice` 阻斷——其中 `AF_ALG` 是 Linux 核心的 Socket 加密介面）。 |
 | **`app-sandbox`** | 核心層（eBPF LSM） | 限制應用程式可執行的二進位檔、對外連線網路與可寫入／更名／截斷的檔案路徑（內附 Apache httpd 與 PHP-FPM 沙盒，可緩解 PHP2Shell `CVE-2026-109618`／`CVE-2026-109619` 入侵後橫向擴散）。 |
-| **`tls-pqc-kex`** | 核心層（OpenSSL 探針） | 強制 OpenSSL（`libssl.so.3`）支援的 nginx 與 Apache httpd 僅接受具備 ML-KEM 的 TLS 1.3 金鑰交換（`X25519MLKEM768`、`SecP256r1MLKEM768`、`SecP384r1MLKEM1024` 或 `MLKEM512/768/1024`），阻斷純傳統演算法交握。 |
-| **`java-sql-inj`** | JVM 使用者空間（`-javaagent`） | 以 Byte Buddy 實作的 Java Agent，插樁所有 JDBC `Statement` 呼叫（`execute`、`executeQuery`、`executeUpdate`），在 SQL 送達資料庫前攔截結構性 SQL 注入（如註解前引號或 `OR 1=1` 恆真式）並拋出 `SecurityException`。 |
-| **`java-pqc-tls`** | JVM 使用者空間（`-javaagent`） | 註冊 BouncyCastle 的 `BCJSSE` 提供者，讓內建 JSSE 尚未支援後量子群組的 JVM 也能協商混合式 `X25519MLKEM768` TLS 金鑰交換。 |
-| **`java-base64`** | JVM 使用者空間（`-javaagent`） | 基於 JDK Class-File API 的 Java Agent，保護 `java.util.Base64$Decoder.decode0` 免受 x64 AVX-512 尾端下溢漏洞（`CVE-2026-114938`）影響，在原生指令越界寫入前即拒絕惡意輸入。 |
-| **`java-watch`** | 核心／行程（僅觀測） | 列出主機上執行中的 JVM（映射 `libjvm.so` 的行程）與各 JVM 開啟的 `/run/shirudo-java/*.jar` 密封代理程式，藉此揪出未被保護的 JVM（如早於套件啟動、位於容器內或未套用 `JAVA_TOOL_OPTIONS` 者）。 |
+| **`tls-pqc-kex`** | 核心層（OpenSSL 探針） | 將 **`uprobe`**（使用者空間函式掛勾）掛在 OpenSSL C 引擎（`libssl.so.3`，即 Python `ssl` 模組底層的共用函式庫）上，強制 nginx 與 Apache httpd 僅接受具備 **ML-KEM**（後量子金鑰交換）的 TLS 1.3（`X25519MLKEM768`、`SecP256r1MLKEM768`、`SecP384r1MLKEM1024` 或 `MLKEM512/768/1024`），阻斷純傳統演算法交握。 |
+| **`java-sql-inj`** | JVM 使用者空間（`-javaagent`） | 以 **Byte Buddy**（執行時期位元組碼改寫，類似 Python 的猴子補丁或 AST 匯入掛勾）實作的 Java Agent，插樁所有 **JDBC `Statement`** 呼叫（`execute`、`executeQuery`、`executeUpdate`——相當於 Python DB-API 的 `cursor.execute(sql)`），在 SQL 送達資料庫前攔截結構性 SQL 注入（如註解前引號或 `OR 1=1` 恆真式）並拋出 `SecurityException`。 |
+| **`java-pqc-tls`** | JVM 使用者空間（`-javaagent`） | 註冊 BouncyCastle 的 **`BCJSSE`** 提供者（類似把 Python 內建 `ssl` 模組換成 `cryptography`／OpenSSL），讓內建 JSSE 尚未支援後量子群組的 **JVM**（Java 虛擬機，相當於 CPython 直譯器）也能協商混合式 `X25519MLKEM768` TLS 金鑰交換。 |
+| **`java-base64`** | JVM 使用者空間（`-javaagent`） | 基於 **JDK Class-File API** 的 Java Agent，保護 `java.util.Base64$Decoder.decode0` 免受 **x64 AVX-512 尾端下溢漏洞**（`CVE-2026-114938`）影響——防止 CPU 向量指令像 C 擴充套件寫爆 `bytearray` 一樣越界寫入目的陣列。 |
+| **`java-watch`** | 核心／行程（僅觀測） | 列出主機上執行中的 JVM（映射 `libjvm.so` 的行程——JVM 的核心 C 引擎，如同 `libpython.so`）與各 JVM 開啟的 `/run/shirudo-java/*.jar` 密封代理程式，藉此揪出未被保護的 JVM（如早於套件啟動、位於容器內或未套用 `JAVA_TOOL_OPTIONS` 者）。 |
 
 ### 為什麼內建 `upatches/` 有一半都是 Java？對 Java 特別好嗎？
 
 並不是 Shirudo 偏心 Java，而是因為**兩個現實原因剛好碰在一起**：
 
 1. **核心層的 eBPF 看不懂 JVM 虛擬機裡面的業務邏輯**：像 SQL 注入、Base64 解析溢位或 TLS 加密套件設定，都發生在 **Java 程式內部的方法呼叫**。在作業系統核心眼裡，那只是一支 `java` 行程在傳送一般網路封包，eBPF 沒辦法在核心層拆解 Java 類別與參數驗證。
-2. **Java 天生有「免改碼、免重編」的標準外掛機制（`-javaagent`）**：跟 Python、Go 或 C++ 不同，Java 允許維運人員透過 `JAVA_TOOL_OPTIONS` 在 JVM 啟動時自動掛載 `.jar` 外掛，不用等開發團隊花幾週重編舊系統。
+2. **Java 天生有「免改碼、免重編」的標準外掛機制（`-javaagent`）**：跟 Python、Go 或 C++ 不同，Java 允許維運人員透過 `JAVA_TOOL_OPTIONS` 在 JVM 啟動時自動掛載 `.jar` 外掛（概念上類似設定 `PYTHONPATH` 搭配 `sitecustomize.py` 在 `main()` 之前自動載入掛勾），不用等開發團隊花幾週重編舊系統。
 
 白話來說：**Linux 核心層的 eBPF + TPM 才是所有語言（Python、Go、C++、容器、AI Agent）共同的主防線**；而 **Java upatch** 則是替企業大量「祖傳 Java 微服務」多補的一層應用防護盾。唯一要注意的是：Java upatch 只在 **JVM 啟動時**載入，已經在跑的舊 JVM 要重啟一次才會吃進新外掛。
 
@@ -75,10 +75,10 @@ cardImageAlt: "Shirudo 原始碼深度解析專題封面，呈現 OpenAI 與 Cis
 
 若只依賴應用層的提示詞護欄（「請不要執行 `curl`」），一旦 Agent 擁有 Shell 或子行程呼叫能力，被注入的指令就會以 Agent 的完整作業系統權限執行。透過 Shirudo 的 **`app-sandbox`**，圍堵直接發生在 Linux 核心層：
 
-1. **一次標記、全體子行程繼承**：`Beefile` 中的 `[[upatches.policy]]` 會將策略位元標記在 Agent 執行檔的 `security.bpf.shirudo.policy` 擴展屬性上。Agent 一啟動即進入沙盒，且**它所衍生的每一個子行程或輔助腳本都會自動繼承相同的沙盒策略位元**。
+1. **一次標記、全體子行程繼承**：`Beefile` 中的 `[[upatches.policy]]` 會將**策略位元**（類似 `enum.IntFlag` 的位元旗標，例如 `0x4`）標記在 Agent 執行檔的 `security.bpf.shirudo.policy` **擴展屬性**（`xattr`——附加在檔案上的額外鍵值對中繼資料，就像 `file.__dict__`）上。Agent 一啟動即進入沙盒，且**它所衍生的每一個子行程或輔助腳本都會自動繼承相同的沙盒策略位元**。
 2. **透過 `sandbox.toml` 強制執行三道邊界**：
    - **`exec`**：嚴格限制 Agent 可執行的二進位檔白名單（例如僅允許自身執行檔或指定的 `mcp-tools` 策略）。未經標記的 `/bin/bash` 或 `/usr/bin/curl` 根本無法啟動。
-   - **`network`**：以 **CIDR**（Classless Inter-Domain Routing，無類別域間路由——例如 `10.0.0.0/8` 的 IP 網段表示法）白名單限制對外連線僅能前往 `@localnet` 或指定的內部 LLM API 代理伺服器 IP，並全面封鎖 Raw Socket 與 Packet Socket。
+   - **`network`**：以 **CIDR**（Classless Inter-Domain Routing，無類別域間路由——例如 `10.0.0.0/8` 的 IP 網段表示法）白名單限制對外連線僅能前往 `@localnet` 或指定的內部 LLM API 代理伺服器 IP，並全面封鎖 **Raw Socket 與 Packet Socket**（繞過一般 TCP/UDP 的低階封包介面，如同手動組裝原始封包而非使用 `urllib` 或 `socket.SOCK_STREAM`）。
    - **`deny.create`／`deny.rename`／`deny.write`**：透過檔名樣式禁止建立、更名或覆寫敏感檔案與持久化腳本（例如 `*.sh`、`*.py` 或 `.bashrc`）。
 3. **就算提權成 `root` 也無法逃逸**：即使被注入的惡意負載利用本地漏洞將權限提升至 **`root`**，只要嘗試卸載 eBPF 沙盒或竄改 `/run/shirudo/bpffs`，Shirudo 密封的 `.bpf` 金鑰環與 **`bpf_gates`** 就會直接回傳 **`-EPERM`**（*Operation not permitted*，Linux 核心代表「操作不允許」的錯誤碼）。
 
@@ -105,11 +105,11 @@ rename = ["*.sh", "*.py", ".env*"]
 write  = ["*.sh", "*.py", ".env*", "*.bashrc"]
 ```
 
-當遭 Prompt Injection 劫持的 Agent 試圖執行三步攻擊時，核心 eBPF LSM 掛勾（`app-sandbox.bpf.c`）會立即以 `-EACCES`（*Permission denied*，權限遭拒）攔截每一次系統呼叫，而 `bpf_gates` 則會以 `-EPERM`（*Operation not permitted*）阻擋任何 `root` 卸載企圖：
+當遭 Prompt Injection 劫持的 Agent 試圖執行三步攻擊時，核心 eBPF LSM 掛勾（`app-sandbox.bpf.c`）會在 **系統呼叫（`syscall`）邊界**（Python 呼叫跨越至核心的邊境）立即以 `-EACCES`（*Permission denied*——在 Python 中會拋出 `PermissionError`）攔截每一次呼叫，而 `bpf_gates` 則會以 `-EPERM`（*Operation not permitted*）阻擋任何 `root` 卸載企圖：
 
-- `execve("/bin/bash", ...)` 或 `execve("/usr/bin/curl", ...)` → **直接阻斷**（未標記的二進位檔不在 `exec` 白名單內）。
-- `connect()` 至 `198.51.100.42:443`（外部資料外洩伺服器）→ **直接阻斷**（超出 `@llm_proxy` CIDR 範圍）。
-- `open(".bashrc", O_WRONLY)` 或 `create("backdoor.sh")` → **直接阻斷**（命中 `deny.write`／`deny.create`），任何 `bpf()` 卸載嘗試則回傳 **`-EPERM`**。
+- `execve("/bin/bash", ...)`（`subprocess.run()` 底層呼叫的系統呼叫）或 `execve("/usr/bin/curl", ...)` → **直接阻斷**（未標記的二進位檔不在 `exec` 白名單內）。
+- `connect()` 至 `198.51.100.42:443`（`socket.connect()` 底層呼叫）→ **直接阻斷**（超出 `@llm_proxy` CIDR 範圍）。
+- `open(".bashrc", O_WRONLY)`（`open(".bashrc", "w")` 底層呼叫）或 `create("backdoor.sh")` → **直接阻斷**（命中 `deny.write`／`deny.create`），任何 `bpf()` 卸載嘗試則回傳 **`-EPERM`**。
 
 ### 具體案例 2 — 真實的 `upatches/app-sandbox/demo/`：防堵 Web 應用 PHP2Shell（`CVE-2026-109618`／`CVE-2026-109619`）
 
@@ -201,37 +201,43 @@ write = ["*.php", "*.phar", "*.phtml", "*.pht", "*.php?"]
 ### 供給 AI 異常偵測的抗篡改遙測
 
 - **結構化區間行為增量（`upatches/kernel-obs`）**：`kernel-obs` 套件（包含 `obs_exec.bpf.c`、`obs_net.bpf.c`、`obs_dns.bpf.c`、`obs_priv.bpf.c`、`obs_file.bpf.c` 與 `userns-unshare-counter.bpf.c`）會匯出精簡的每個匯出區間增量——涵蓋執行過的二進位檔、網路對端與流量、DNS 回應、提權轉換、敏感檔案開啟以及 `unshare()` 使用者命名空間呼叫。每筆快照皆附帶 `interval.overflow` 與 `interval.lost` 計數器及 **TPM 簽署的 `keepalive` 心跳**，讓 AI 偵測模型能明確區分「主機很安靜」與「遙測被丟棄或遭篡改」。
-- **高信心度的篡改與完整性訊號**：Shirudo 會追蹤專門用於規避偵測與竊取記憶體的操作——例如 `ptrace`（行程除錯／注入）、`/proc/<pid>/mem`、`process_vm_readv`（跨行程記憶體讀取）、`DevMem`（`/dev/mem` 實體記憶體存取）以及 `KexecSignature`（試圖透過 `kexec` 載入未簽章核心）。對 AI 入侵偵測系統而言，這些篡改計數器一旦飆升，幾乎是零誤報的入侵後活動指標。
+- **高信心度的篡改與完整性訊號**：Shirudo 會追蹤專門用於規避偵測與竊取記憶體的操作——例如 `ptrace`（行程除錯／注入，就像把 `pdb` 附加到另一個執行中行程）、`/proc/<pid>/mem` 與 `process_vm_readv`（直接讀取其他行程的記憶體）、`DevMem`（`/dev/mem` 實體記憶體存取）以及 `KexecSignature`（試圖透過 `kexec` 在不完整重開機的情況下熱替換執行中的核心）。對 AI 入侵偵測系統而言，這些篡改計數器一旦飆升，幾乎是零誤報的入侵後活動指標。
 - **結合離線金鑰隔離的 AI 閉環回應**：正如 Shirudo 的 `README.md` 所強調，`.upatch` 程式是小巧、邏輯獨立的單元，**無論工程師或 AI Agent 都能閱讀、生成與維護**。這催生出一套安全的閉環防禦工作流：
   1. AI 事件回應 Agent 查詢 ClickHouse OTLP 資料表，關聯出多階段入侵鏈。
   2. AI 自動草擬更嚴格的 `sandbox.toml` 策略或針對性的 `fmod_ret` `.upatch` 緩解補丁。
-  3. **人工／離線簽章閘道**：由於 AI Agent 本身**不持有**離線 **ML-DSA-87** 簽章金鑰，它會將候選補丁交給人類維運人員或離線簽章 HSM（硬體安全模組）簽署後再透過 OCI 推送——在不賦予 AI 原始核心簽章權限的前提下，快速完成防禦閉環。
+  3. **人工／離線簽章閘道**：由於 AI Agent 本身**不持有**離線 **ML-DSA-87** 簽章金鑰，它會將候選補丁交給人類維運人員或離線簽章 **HSM**（Hardware Security Module，硬體安全模組——宛如鎖在保險庫裡的伺服器級 YubiKey）簽署後再透過 OCI 推送——在不賦予 AI 原始核心簽章權限的前提下，快速完成防禦閉環。
 
 ### 來自 `upatches/` 的更多真實應用場景
 
-- **憑證與持久化檔案監看（`kernel-obs/file-watch.list`）**：自動記錄任何開啟 SSH 金鑰（`id_rsa`、`id_ed25519`、`authorized_keys`）、雲端／Git／容器機密（`.kube/config`、`.docker/config.json`、`.git-credentials`、`shadow`）或寫入持久化路徑（`ld.so.preload`、`crontab`、`cron.d/*`、`modules-load.d/*`）的執行檔、cgroup 與憑證身分——在不阻斷正常維運工具的前提下，及早揪出憑證竊取與持久化植入。
-- **容器逃逸早期預警（`userns-unshare-counter`）**：透過單調遞增的 OTLP 計數器 `kernel_obs.userns_unshare_calls` 統計每一次請求建立新使用者命名空間的 `unshare()` 呼叫。非特權使用者命名空間的異常激增，正是 Linux 核心提權與容器逃逸漏洞利用的典型前兆。
-- **後量子密碼學平滑過渡（`tls-pqc-kex` 與 `java-pqc-tls`）**：無需重寫舊版應用程式，即可防範「*先竊取留存、待量子電腦問世後再解密*」的威脅。`tls-pqc-kex` 透過 eBPF 在 `nginx` 與 Apache `httpd` 上強制執行 **ML-KEM**（FIPS 203，如 `X25519MLKEM768`）金鑰交換；`java-pqc-tls` 則為運行中的 JVM 掛載 BouncyCastle `BCJSSE` 提供者，讓舊版 JDK 自動協商混合後量子 TLS 1.3。
+- **憑證與持久化檔案監看（`kernel-obs/file-watch.list`）**：自動記錄任何開啟 SSH 金鑰（`id_rsa`、`id_ed25519`、`authorized_keys`）、雲端／Git／容器機密（`.kube/config`、`.docker/config.json`、`.git-credentials`、`shadow`）或寫入持久化路徑（`ld.so.preload`——C 語言動態連結器版的 `sitecustomize.py`，會在每個程式啟動前預先載入指定函式庫——加上 `crontab`、`cron.d/*`、`modules-load.d/*`）的執行檔、cgroup 與憑證身分——在不阻斷正常維運工具的前提下，及早揪出憑證竊取與持久化植入。
+- **容器逃逸早期預警（`userns-unshare-counter`）**：透過單調遞增的 OTLP 計數器 `kernel_obs.userns_unshare_calls` 統計每一次請求建立新**使用者命名空間（`userns`）**（隔離的 UID 沙盒，宛如 Linux 權限的 `venv`）的 `unshare()` 呼叫。非特權使用者命名空間的異常激增，正是 Linux 核心提權與容器逃逸漏洞利用的典型前兆。
+- **後量子密碼學平滑過渡（`tls-pqc-kex` 與 `java-pqc-tls`）**：無需重寫舊版應用程式，即可防範「*先竊取留存、待量子電腦問世後再解密*」的威脅。`tls-pqc-kex` 透過 eBPF `uprobe` 在 `nginx` 與 Apache `httpd` 上強制執行 **ML-KEM**（FIPS 203，如 `X25519MLKEM768`——用於 TLS 交握的後量子金鑰交換，不同於 ML-DSA-87 簽章）；`java-pqc-tls` 則為運行中的 JVM 掛載 BouncyCastle `BCJSSE` 提供者，讓舊版 JDK 自動協商混合後量子 TLS 1.3。
 
 ---
 
-## 5. 白話名詞速查：掌握核心技術縮寫與概念
+## 5. 白話名詞速查：掌握核心技術縮寫與 Python 心智模型
 
-Shirudo 的程式碼橫跨 Linux 核心內部機制、後量子密碼學、硬體信任根與形式化驗證。在進入 C 語言原始碼導讀前，下表先為讀者清楚界定文中出現的每個專業術語：
+Shirudo 的程式碼橫跨 Linux 核心內部機制、Java／JVM 插樁、後量子密碼學、硬體信任根與形式化驗證。如果你平常主要撰寫 Python，下面的圖解與速查表會先將每個專業術語對應到熟悉的 Python 或生活化心智模型，再帶你閱讀 C 語言原始碼：
 
-| 術語／縮寫 | 在 Shirudo 中的角色與白話解釋 |
+<figure class="mfig">
+  <img src="/images/shirudo/userspace-kernel-border.zh-hant.avif" alt="專為 Python 開發者設計的心智模型圖，顯示使用者空間（Python、root、JVM -javaagent）與 Linux 核心（LSM、bpf_gates、bpffs）及硬體 TPM 2.0 之間的 syscall 邊界" loading="lazy" />
+  <figcaption>圖 4 — Python 開發者心智模型地圖：Python 應用、<code>root</code> 與 JVM <code>-javaagent</code> 位於使用者空間，<code>syscall</code> 邊界發生了什麼事，以及為何核心 eBPF LSM 閘門、<code>bpffs</code> 與硬體 TPM 2.0 位於 <code>root</code> 之下。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+</figure>
+
+| 術語／縮寫 | Python／日常心智模型與在 Shirudo 中的角色 |
 | :--- | :--- |
-| **`upatch` 與 `.upatch`** | **微修補套件（Micropatch）**——Shirudo 用來免重開機套用安全防護的已簽章獨立補丁容器（不必整台重編核心或重建容器映像）。分為兩種：**BPF upatch**（在核心執行可觀測性、`app-sandbox` 隔離或 `fmod_ret` CVE 熱修補的 eBPF 程式）與 **Java upatch**（由受控 JVM 載入的已簽章 Byte Buddy `.jar` 代理）。 |
-| **eBPF 與 LSM** | **eBPF**（Extended Berkeley Packet Filter）就像「Linux 核心內建的安全外掛引擎」：小程式先通過核心內建安全檢查（確保不會當機或無限迴圈），就能**不用重開機、不用改核心原始碼**直接跑在核心裡。**LSM**（Linux Security Modules）則是核心在關鍵動作前設下的「保全安檢關卡」——每當程式想執行檔、開機密檔案或連網路時，核心都會先問過這道關卡「准不准過」，Shirudo 就是把簽章後的安全規則接在這些關卡上即時放行或擋下。 |
-| **`fmod_ret` 與 BTF** | **`fmod_ret`** 是一種可修改核心函式回傳值的 eBPF 掛載類型（Shirudo 用它來進行線上 **CVE**〔Common Vulnerabilities and Exposures，公開揭露的安全性漏洞〕熱修補）。**BTF**（BPF Type Format）提供精簡的核心型別中繼資料，讓 eBPF 程式能跨核心版本可攜執行。 |
-| **`bpffs` 與 `xattr`** | **`bpffs`** 是用來固定（Pin）eBPF 程式與 Map 的虛擬檔案系統。**`xattr`**（Extended Attributes，擴展屬性）是附加在檔案／inode 上的鍵值對中繼資料——Shirudo 會在固定物件上寫入 `security.bpf.shirudo.payload`。 |
-| **`initrd`、`dm-verity` 與 `UKI`** | **`initrd`**（Initial RAM Disk）是開機早期的暫時根檔案系統。**`dm-verity`** 透過雜湊樹（Merkle tree）提供唯讀區塊層級的透明完整性校驗。**`UKI`**（Unified Kernel Image）將核心、`initrd` 與啟動參數打包成單一經 **UEFI**（Unified Extensible Firmware Interface，現代韌體開機標準）簽章的映像檔。 |
-| **TPM 2.0、`PCR`、`NV Index`、`AK`/`EK`** | **TPM 2.0** 是主機板上的硬體安全晶片。**`PCR`**（平台組態暫存器）儲存開機量測值；**`NV Index`** 是 TPM 內的非揮發性儲存空間（Shirudo 使用位於 `0x01818E00` 的 `TPM2_NT_EXTEND` 暫存器）。**`EK`**（背書金鑰）代表實體晶片身分；**`AK`**（證明金鑰）負責簽署遠端驗證所需的 Quote。 |
-| **軟體簽章、簽章私鑰與憑證** | 把 **軟體簽章** 想像成 **「貼在程式上的防偽官方鋼印」**：只有鎖在離線電腦裡的 **簽章私鑰（印章本尊）** 才蓋得出來；開機時鎖死在 Linux 核心裡的 **憑證／公鑰** 則是 **「防偽驗印機」**。每次要載入 `.upatch` 前，核心都會先驗印——只要來源不對或內容被偷改過哪怕 1 個位元（就算駭客取得 `root` 硬塞），核心一律直接退件拒收。 |
-| **ML-DSA-87 與 CMS** | **ML-DSA-87**（FIPS 204 標準的模組格數位簽章演算法）是抗量子計算攻擊的簽章方案。**CMS**（Cryptographic Message Syntax，RFC 5652 / PKCS#7）則是封裝分離式簽章的 DER 編碼容器格式。 |
-| **OCI、`SBOM`/`SPDX`** | **OCI**（Open Container Initiative）容器登錄庫用來分發簽章後的 `.bee` 套件與 `upatch` 樹。**SBOM**（軟體物料清單）採用 **SPDX**（System Package Data Exchange，SBOM 的開放標準格式）記錄建置中的所有元件。 |
-| **OTLP 與 UDF** | **OTLP**（OpenTelemetry Protocol）負責傳輸心跳遙測資料；**UDF**（使用者自訂函式）則在 ClickHouse 資料庫內執行 `tpm_quote_check`，於資料寫入時即時驗證 TPM Quote。 |
-| **Lean 4、CBMC、Coccinelle** | **Lean 4** 是用於嚴格數學證明的互動式定理證明器；**CBMC** 是檢查 C 語言記憶體與整數安全性的有界模型檢查器；**Coccinelle** 則是透過語意修補規則強制執行 C 程式碼不變量的靜態分析工具。 |
+| **使用者空間 vs. 核心與 `syscall` 邊界** | **使用者空間**是你的 `FastAPI` 應用、Python 腳本甚至 `root` Shell 運行的地方；**Linux 核心**則是 OS 最高權限的裁判。所有 OS 操作都要跨越 **`syscall` 邊界**：`subprocess.run()` → `execve()`、`socket.connect()` → `connect()`、`open(..., "w")` → `open(..., O_WRONLY)`。核心拒絕（`-EACCES` / `-EPERM`）在 Python 中會成為 `PermissionError`。 |
+| **`upatch` 與 `.upatch`** | **微修補套件（Micropatch）**——Shirudo 免重開機套用安全防護的已簽章獨立補丁容器（無需重編核心或重建容器映像）。分為 **BPF upatch**（核心 eBPF 規則或熱修補）與 **Java upatch**（由 JVM 載入的已簽章 Byte Buddy `.jar` 代理）。 |
+| **eBPF 與 LSM** | **eBPF** 是核心內建的安全沙盒外掛引擎（載入前會先通過安全檢查，確保不會當機或無窮迴圈）。**LSM**（Linux Security Modules）是核心在敏感系統呼叫前設下的「安檢關卡」——Shirudo 將已簽章的 eBPF 規則接在關卡上，當場放行或攔截。 |
+| **`fmod_ret`、`fentry`、`uprobe` 與 BTF** | **`fmod_ret`** 宛如核心裡的 `@unittest.mock.patch`，在有漏洞的核心函式執行前直接回傳錯誤（用於線上 **CVE** 熱修補）。**`fentry`** 掛勾於核心函式入口；**`uprobe`** 掛勾於使用者空間 C 函式（例如 Python `ssl` 底層的 `libssl.so.3`）。**BTF** 就像核心結構體的 `.pyi` 型別存根，讓 eBPF 程式能跨核心版本可攜執行。 |
+| **`bpffs` 固定、`xattr`、`inode`、`dentry` 與策略位元** | **`bpffs`** 是虛擬檔案系統，用來**固定（Pin）** eBPF 程式與 Map，防止 CLI 結束後遭記憶體回收（GC）。**`xattr`** 是像 `file.__dict__` 一樣附加在檔案 **`inode`**（OS 唯一檔案記錄）上的鍵值中繼資料，而 **`dentry`** 則是目錄項目（類似 `pathlib.Path`）。**策略位元**（類似 `enum.IntFlag`，如 `0x4`）會自動由所有子行程繼承。 |
+| **`unshare()`、`userns`、`BPF_MAP_FREEZE` 與 `BPF Arena`** | **`unshare()`／`userns`** 建立隔離的 Linux UID 命名空間——就像 Linux 權限的 `venv`。**`BPF_MAP_FREEZE`** 將已載入的 eBPF Map 鎖死為唯讀（如同 `types.MappingProxyType`）。**雙緩衝 `BPF Arena`** 是核心與使用者空間之間的無鎖 `mmap` A/B 緩衝區切換。 |
+| **JVM、`-javaagent`、`Byte Buddy` 與 `BCJSSE`** | **JVM／`libjvm.so`** 是 Java 的執行引擎（相當於 CPython／`libpython.so`）。**`-javaagent` + `JAVA_TOOL_OPTIONS`** 宛如 `PYTHONPATH` + `sitecustomize.py`，於啟動時自動載入外掛。**Byte Buddy／JDK Class-File API** 在載入時改寫位元組碼（類似猴子補丁或 AST 匯入掛勾），**`JDBC Statement`** 相當於 `cursor.execute(sql)`，而 **`BCJSSE`／`JSSE`** 則是 TLS 提供者（如同 `cryptography` 對比內建 `ssl`）。 |
+| **`initrd`、`dm-verity`、`Merkle tree` 與 `UKI`** | **`initrd`** 是開機早期載入 RAM 的小型暫時根檔案系統。**`dm-verity`** 透過 **Merkle tree**（類似 Git 雜湊樹的架構）驗證唯讀磁碟區塊的完整性。**`UKI`** 將核心、`initrd` 與開機參數打包成單一經 **UEFI Secure Boot** 韌體簽章的二進位檔。 |
+| **TPM 2.0、`PCR`、`NV Index`、`EK`/`AK`、`Nonce` 與 `TOCTOU`** | **TPM 2.0** 是焊在主機板上的硬體公證晶片。**`PCR`** 與 **`NV Index`**（`0x01818E00`）為僅可附加的雜湊鏈（只能向前 hash-extend，無法抹除）。**`EK`** 是晶片出廠護照；**`AK`** 負責搭配 **`Nonce`**（`secrets.token_hex(32)`）簽署 **`Quote`**（公證狀態快照）。**前後夾擊證明**會在 Quote 前後各檢查一次 NV 暫存器——宛如公證餘額核對，防堵 **`TOCTOU`**（檢查與使用時間差）競態條件。 |
+| **軟體簽章、`ML-DSA-87`、`ML-KEM`、`DER`、`CMS` 與 `HSM`** | **軟體簽章**是由離線私鑰（由 **HSM** 伺服器級 YubiKey 保管）蓋出的防偽鋼印，並由開機鎖死的核心憑證驗印。**ML-DSA-87**（FIPS 204）是後量子*簽章*（封裝於二進位 **`DER`**／**`CMS SignedData`**，相對於 `.pem` 純文字）；**ML-KEM**（FIPS 203）則是後量子 *TLS 金鑰交換*。常數時間比對（`hmac.compare_digest()`）可防範時序側通道外洩。 |
+| **OCI、`ustar`、`SBOM`/`SPDX`、`OTLP` 與 `UDF`** | **OCI** 是通用製品登錄庫（類似存放已簽章封包的 PyPI／Docker Hub）；**`ustar`** 是標準 `tar`（`tarfile`），以決定性方式打包並附帶 **SPDX SBOM**（如同標準化的 `uv.lock` 相依清單）。**`OTLP`**（`opentelemetry-python` 傳輸協定）將心跳送往 ClickHouse，並由 **`UDF`** 在寫入時執行 `tpm_quote_check`。 |
+| **Lean 4、CBMC、Coccinelle 與 `libFuzzer`** | **Lean 4** 證明狀態機數學正確性；**CBMC** 檢查 C 程式碼是否存在記憶體／整數溢位；**Coccinelle** 如同針對 C 語言的 AST 語意檢查與改寫器；**`libFuzzer`／AFL++** 則以變異輸入狂轟解析器（如同強化版 Hypothesis）以揪出崩潰漏洞。 |
 
 ---
 
@@ -241,16 +247,16 @@ Shirudo 的威脅模型假設**攻擊者在開機後可能取得任意 `root` �
 
 <figure class="mfig">
   <img src="/images/shirudo/architecture.avif" alt="Shirudo 系統架構圖，展示釘選的 bpf-next 核心、builtin-init 開機早期鎖定流程、bpf2 與 seal LSM 以及使用者空間 CLI" loading="lazy" />
-  <figcaption>圖 4 — Shirudo 系統架構：釘選的 <code>bpf-next</code> 核心基礎、開機早期 <code>builtin-init.c</code> 封裝鎖定、<code>bpf2</code> / <code>seal</code> LSM 閘門與使用者空間控制平面。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+  <figcaption>圖 5 — Shirudo 系統架構：釘選的 <code>bpf-next</code> 核心基礎、開機早期 <code>builtin-init.c</code> 封裝鎖定、<code>bpf2</code> / <code>seal</code> LSM 閘門與使用者空間控制平面。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
 ### 釘選的 `bpf-next` 核心與 Signed-Loader ABI
 
-在 `Makefile.config` 與 `kernel/` 中，Shirudo 釘選了特定的 `bpf-next` 提交版本（`2bf3351c5f89...`），並在編譯時啟用 `CONFIG_LSM="bpf"`、`CONFIG_CRYPTO_MLDSA=y`（核心內建後量子 ML-DSA 支援）與 `CONFIG_BPF_FMODRET_SCAN`（掃描已載入的 `fmod_ret` 掛載點）。該核心整合了 **Signed-Loader ABI**（應用程式二進位介面），將 eBPF 載入器程式與其 Map 內容、密碼學簽章嚴格綁定：
+在 `Makefile.config` 與 `kernel/` 中，Shirudo 釘選了特定的 `bpf-next` 提交版本（`2bf3351c5f89...`），並在編譯時啟用 `CONFIG_LSM="bpf"`、`CONFIG_CRYPTO_MLDSA=y`（核心內建後量子 ML-DSA 支援）與 `CONFIG_BPF_FMODRET_SCAN`（掃描已載入的 `fmod_ret` 掛載點）。該核心整合了 **Signed-Loader ABI**（應用程式二進位介面——已編譯 eBPF 載入器與核心之間精確的二進位結構合約，類似 C 擴充套件的二進位相容性），將 eBPF 載入器程式與其 Map 內容、密碼學簽章嚴格綁定：
 
 - **`bpf_map.sha` 與 `bpf_map.excl_prog_sha`**：確保凍結後的 `__loader.map` 資料與專屬載入器指令，完全符合簽章所覆蓋的雜湊摘要。
 - **`bpf_prog_aux.sig`**：將已驗證的簽章狀態附加到核心內部的程式輔助結構上。
-- **`.bpf` 金鑰環（`KEY_SPEC_BPF_KEYRING`）**：專用的核心金鑰環，存放維運團隊註冊的 ML-DSA-87 DER（可辨別編碼規則）X.509 憑證，並在開機後鎖定禁止動態新增。
+- **`.bpf` 金鑰環（`KEY_SPEC_BPF_KEYRING`）**：專用的核心金鑰環，存放維運團隊註冊的 ML-DSA-87 **DER**（Distinguished Encoding Rules——精簡的二進位憑證格式，相對於 Base64 的 `.pem` 純文字格式）X.509 憑證，並在開機後鎖定禁止動態新增。
 
 ### 內建的 8 個核心修補程式（`kernel/patches/`）
 
@@ -261,16 +267,16 @@ Shirudo 的威脅模型假設**攻擊者在開機後可能取得任意 `root` �
 3. **`0018-riscv-build-without-LLVM-s-GlobalMerge-pass.patch`**：在 RISC-V 架構停用 LLVM 的 `GlobalMerge` 最佳化，避免產生與核心修補不相容的重定位（Relocation）。
 4. **`0020-tpm-Let-LSMs-inspect-userspace-commands.patch`**：引入 `tpm_command` LSM 掛勾，讓 eBPF LSM 程式能檢查並阻擋來自使用者空間送往 `/dev/tpm*` 的未授權 TPM 指令。
 5. **`0021-bpf-Read-security.bpf-xattrs-for-LSM-programs-without-the-callers-permission.patch`**：允許 eBPF LSM 程式直接讀取 `security.bpf.*` 擴展屬性，無須呼叫端行程具備讀取權限。
-6. **`0022-bpf-Let-sleepable-LSM-programs-attach-to-the-remaining-inode-hooks.patch`**：讓可睡眠（Sleepable）的 eBPF LSM 程式能掛載到其餘的 **inode**（虛擬檔案系統 VFS 的檔案中繼資料節點）生命週期掛勾點。
-7. **`0023-bpf-Treat-dentry-d_parent-as-a-trusted-pointer.patch`**：在 eBPF 驗證器中將 `dentry->d_parent`（其中 **`dentry`** 為 VFS 的目錄項目）標記為可信指標，以支援安全的路徑遍歷策略。
-8. **`0024-mm-Let-LSMs-check-read-only-remote-mm-access-under-CAP_PERFMON.patch`**：讓 LSM 能在 **`CAP_PERFMON`**（控管效能監控與可觀測性存取的 Linux Capability 權限）下管控唯讀的遠端 **`mm_struct`**（核心中描述行程記憶體位址空間的結構體）存取（`mm_read_access`）。
+6. **`0022-bpf-Let-sleepable-LSM-programs-attach-to-the-remaining-inode-hooks.patch`**：讓**可睡眠（Sleepable）**的 eBPF LSM 程式（類似允許在配置記憶體或 I/O 時暫停等待的 `async` 掛勾）能掛載到其餘的 **inode**（虛擬檔案系統 VFS 的唯一檔案中繼資料記錄）生命週期掛勾點。
+7. **`0023-bpf-Treat-dentry-d_parent-as-a-trusted-pointer.patch`**：在 eBPF 驗證器中將 `dentry->d_parent`（其中 **`dentry`** 為 VFS 的目錄項目，類似將名稱映射到 inode 的 `pathlib.Path`）標記為可信指標，以支援安全的路徑遍歷策略。
+8. **`0024-mm-Let-LSMs-check-read-only-remote-mm-access-under-CAP_PERFMON.patch`**：讓 LSM 能在 **`CAP_PERFMON`**（無須完整 `root` 權限即可控管效能監控與可觀測性存取的 Linux Capability）下管控唯讀的遠端 **`mm_struct`**（核心中描述行程記憶體位址空間的物件）存取（`mm_read_access`）。
 
 ### 開機早期鎖定流程（`builtin-init.c`、`bpf/bpf2.c`、`bpf/seal.c`）
 
 系統啟動時（通常位於由 `dm-verity` 保護的 `initrd` 或 `UKI` 內），`shirudo init`（`builtin-init.c`）會在任何不可信的使用者空間行程啟動前，依序執行嚴格的鎖定流程：
 
 1. **`preflight_run()`**：驗證核心組態、TPM 可用性與掛載拓撲。
-2. **私有 `bpffs`**：掛載獨立的 `/run/shirudo/bpffs`，與一般 `/sys/fs/bpf` 隔離以防竄改。
+2. **私有 `bpffs`**：掛載獨立的 `/run/shirudo/bpffs`，與一般 `/sys/fs/bpf` 隔離以防竄改（將 eBPF 物件固定在此處，可確保 CLI 結束後不會遭自動回收）。
 3. **`init_bpf_keyring()`**：將維運團隊的 ML-DSA-87 DER 憑證匯入 `KEY_SPEC_BPF_KEYRING`，隨即以 `KEYCTL_RESTRICT_KEYRING` 鎖死金鑰環，確保之後連 `root` 也無法塞入偽造的簽章金鑰。
 4. **`seal_label_tree()`**：填入並封裝供 `seal.c` 使用的檔案系統與 Socket 策略標籤。
 5. **`lsm_attach()`（`bpf2` + `seal` 與 `bpf_gates`）**：掛載核心的 **`bpf2`**（`bpf/bpf2.c`）與 **`seal`**（`bpf/seal.c`）eBPF LSM 程式。關鍵在於：透過 **`bpf_gates`** 鎖死 `bpf()` 系統呼叫本身是**最後一步**——在 `shirudo init` 載入完自身核心守衛之後才關上大門，此後任何行程（包含 `root`）都無法再載入未簽章的 eBPF 程式或繞過 `bpffs` 固定規則。
@@ -278,7 +284,7 @@ Shirudo 的威脅模型假設**攻擊者在開機後可能取得任意 `root` �
 
 <figure class="mfig">
   <img src="/images/shirudo/trust-boundaries.avif" alt="Shirudo 信任邊界圖，呈現離線簽章私鑰與不可信 root 使用者空間、核心 eBPF LSM 閘門及硬體 TPM 2.0 之間的隔離" loading="lazy" />
-  <figcaption>圖 5 — Shirudo 信任邊界：透過核心金鑰環封裝、<code>bpf2</code>／<code>seal</code> LSM 與 TPM 2.0 硬體保護，將離線 ML-DSA-87 簽章權限與不可信的 <code>root</code> 使用者空間徹底隔離。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+  <figcaption>圖 6 — Shirudo 信任邊界：透過核心金鑰環封裝、<code>bpf2</code>／<code>seal</code> LSM 與 TPM 2.0 硬體保護，將離線 ML-DSA-87 簽章權限與不可信的 <code>root</code> 使用者空間徹底隔離。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
 ---
@@ -289,12 +295,12 @@ Shirudo 的威脅模型假設**攻擊者在開機後可能取得任意 `root` �
 
 <figure class="mfig">
   <img src="/images/shirudo/upatch-layout.avif" alt="小端序 .upatch 容器二進位佈局圖，顯示 360 位元組的 upatch_header、載入器指令、含 SGTR 尾標的資料區段與分離式 ML-DSA-87 CMS 簽章" loading="lazy" />
-  <figcaption>圖 6 — 小端序 <code>.upatch</code> 容器二進位佈局：360 位元組 <code>upatch_header</code>（<code>SHRDUNAP</code>）、eBPF 載入器指令、由 <code>SGTR</code> 尾標索引的已簽章區段，以及分離式 ML-DSA-87 CMS <code>SignedData</code>。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+  <figcaption>圖 7 — 小端序 <code>.upatch</code> 容器二進位佈局：360 位元組 <code>upatch_header</code>（<code>SHRDUNAP</code>）、eBPF 載入器指令、由 <code>SGTR</code> 尾標索引的已簽章區段，以及分離式 ML-DSA-87 CMS <code>SignedData</code>。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
 ### 二進位格式與防拆分尾標（`include/shirudo/upatch.h`）
 
-`.upatch` 檔案全程採用**小端序（Little-Endian）**，大小上限為 **16 MiB**，開頭為 **360 位元組的 `struct upatch_header`**（編譯期透過 `BUILD_BUG_ON(sizeof(struct upatch_header) != 360)` 強制驗證）：
+`.upatch` 檔案全程採用**小端序（Little-Endian）**（最低有效位元組排在最前面，就像 Python 的 `struct.pack("<Q", ...)`），大小上限為 **16 MiB**，開頭為 **360 位元組的 `struct upatch_header`**（編譯期透過 `BUILD_BUG_ON(sizeof(struct upatch_header) != 360)` 強制驗證——類似編譯期 `assert`，結構大小不符便直接建置失敗）：
 
 ```c
 #define UPATCH_MAGIC               0x53485244554e4150ULL /* "SHRDUNAP" */
@@ -314,19 +320,24 @@ Shirudo 的威脅模型假設**攻擊者在開機後可能取得任意 `root` �
 
 ### 載入與卸載生命週期（`builtin-upatch.c`）
 
+<figure class="mfig">
+  <img src="/images/shirudo/upatch-signed-lifecycle.zh-hant.avif" alt="已簽章 .upatch 生命週期圖，展示 BPF_MAP_FREEZE、BPF_PROG_TYPE_SYSCALL 簽章驗證、BPF_PROG_TEST_RUN 執行、bpffs 固定、TPM NV 擴展與前後夾擊證明" loading="lazy" />
+  <figcaption>圖 8 — 已簽章 <code>.upatch</code> 的載入、卸載與前後夾擊證明生命週期：凍結 <code>__loader.map</code>、於核心內驗證 ML-DSA-87、透過 <code>BPF_PROG_TEST_RUN</code> 執行、固定於 <code>bpffs</code>，以及在解除固定前先擴展 TPM <code>0x01818E00</code>。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+</figure>
+
 1. **BPF 載入路徑**：
-   - 建立並填入 `__loader.map`，接著呼叫 **`BPF_MAP_FREEZE`** 將 Map 鎖定為唯讀。
-   - 以 **`BPF_PROG_TYPE_SYSCALL`**（一種允許從核心內部呼叫 `bpf()` 進行 Map 與程式設定的特殊 eBPF 程式類型，由 `bpf_object__gen_loader()` 產生）呼叫 `BPF_PROG_LOAD`，並傳入分離式 ML-DSA-87 CMS 簽章；核心會針對 `.bpf`（`KEY_SPEC_BPF_KEYRING`）驗證簽章。
+   - 建立並填入 `__loader.map`，接著呼叫 **`BPF_MAP_FREEZE`** 將 Map 鎖定為唯讀（就像用 Python `types.MappingProxyType` 包住 `dict`，載入後禁止竄改）。
+   - 以 **`BPF_PROG_TYPE_SYSCALL`**（一種允許從核心內部呼叫 `bpf()` 進行 Map 與程式設定的特殊 eBPF 程式類型，由 `bpf_object__gen_loader()` 產生）呼叫 `BPF_PROG_LOAD`，並傳入分離式 ML-DSA-87 **CMS `SignedData`** 簽章；核心會針對 `.bpf`（`KEY_SPEC_BPF_KEYRING`）驗證簽章。
    - 透過 **`BPF_PROG_TEST_RUN`**（`kernel = true`，核心內部用來執行已簽章載入器的測試執行原語）在核心內部執行已驗證的載入器，由它建立目標 Map／程式並完成掛載。
-   - 將產生的 Link 與 Map 固定於 `/run/shirudo/bpffs`，寫入 `security.bpf.shirudo.payload` `xattr`，並將 `shirudo-upatch` 事件擴展至 TPM NV 暫存器。
+   - 將產生的 Link 與 Map 固定於 `/run/shirudo/bpffs`（避免 CLI 結束後遭回收），寫入 `security.bpf.shirudo.payload` `xattr`，並將 `shirudo-upatch` 事件擴展至 TPM NV 暫存器。
 2. **BPF 卸載路徑**：
    - 以 **`verify_only = true`** 載入已簽章的卸載指令——核心只驗證 ML-DSA-87 簽章，**絕不執行載入器**。
-   - 對 `security.bpf.shirudo.payload` 執行**常數時間（Constant-time）的 `xattr` 比對**。
+   - 對 `security.bpf.shirudo.payload` 執行**常數時間（Constant-time）的 `xattr` 比對**（如同 `hmac.compare_digest()`，防止時序側通道推測）。
    - **先**將 `shirudo-unload` 事件擴展至 TPM NV 暫存器，**再**解除物件固定（Unpin），確保即使在卸載途中發生當機，仍保有不可偽造的稽核軌跡。
 
 ### 雙緩衝 Arena 與內建 Upatch 套件（`upatches/`）
 
-高頻率的可觀測性套件（例如 `upatches/kernel-obs/obs_table.h`）採用**雙緩衝 BPF Arena 資料表**（**BPF Arena** 是直接映射於 eBPF 程式與使用者空間之間的共用記憶體區域），讓讀取端與寫入端在不產生鎖競爭（Lock Contention）的情況下原子性地切換作用中資料表。專案 `upatches/` 目錄下附帶了多個開箱即用的內建套件：
+高頻率的可觀測性套件（例如 `upatches/kernel-obs/obs_table.h`）採用**無鎖雙緩衝 BPF Arena 資料表**（**BPF Arena** 是直接映射於 eBPF 程式與使用者空間之間的共用記憶體區域——就像 `mmap` A/B 緩衝區切換，核心寫入 A 區時使用者空間讀取 B 區，接著原子切換且零鎖競爭）。專案 `upatches/` 目錄下附帶了多個開箱即用的內建套件：
 
 | 套件名稱 | 用途 | 運作機制 |
 | :--- | :--- | :--- |
@@ -344,7 +355,7 @@ Shirudo 的威脅模型假設**攻擊者在開機後可能取得任意 `root` �
 
 <figure class="mfig">
   <img src="/images/shirudo/attest-evidence.avif" alt="Shirudo TPM 2.0 遠端證明流程圖，顯示 PCR 9 nvpcr-init 錨點、0x01818E00 NV 擴展索引、前後夾擊的 NV certify、AK Quote 與無狀態 quote-check 驗證" loading="lazy" />
-  <figcaption>圖 7 — Shirudo TPM 2.0 量測與遠端證明流程：<code>PCR 9</code> <code>nvpcr-init</code> 錨點、受 <code>PolicyOR(written, init)</code> 保護的 <code>0x01818E00</code> NV 擴展暫存器、前後夾擊的 <code>NV certify</code> + <code>AK</code> Quote，以及無狀態的 <code>shirudo-quote-check</code> 驗證器。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+  <figcaption>圖 9 — Shirudo TPM 2.0 量測與遠端證明流程：<code>PCR 9</code> <code>nvpcr-init</code> 錨點、受 <code>PolicyOR(written, init)</code> 保護的 <code>0x01818E00</code> NV 擴展暫存器、前後夾擊的 <code>NV certify</code> + <code>AK</code> Quote，以及無狀態的 <code>shirudo-quote-check</code> 驗證器。來源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
 ### NV 擴展暫存器 `0x01818E00` 與 `PCR 9` 錨點
@@ -362,13 +373,13 @@ Shirudo 在 **`0x01818E00`**（定義於 `util/paths.h` 的 `NV_INDEX`）配置�
 
 ### 前後夾擊證明（Bracketed Attestation）與無狀態驗證
 
-當 `shirudo attest` 產生證明封包時，它會使用 **ECC NIST P-384 證明金鑰（`AK`）** 並以「前後夾擊」方式保護 Quote，徹底消除競態條件（Race Condition）：
+當 `shirudo attest` 產生證明封包時，它會使用 **ECC NIST P-384 證明金鑰（`AK`）** 並以「前後夾擊」方式（如同公證人的前後餘額核對）保護 Quote，徹底消除 **TOCTOU** 競態條件：
 
 1. **前置 `NV certify`**：在產生 Quote 前，先對 `0x01818E00` 目前的值進行認證。
-2. **TPM Quote**：搭配呼叫端提供的隨機數（Nonce），對包含 `PCR 9` 在內的 `PCR` 群組簽署 Quote。
+2. **TPM Quote**：搭配呼叫端提供的隨機數（Nonce，如 `secrets.token_hex(32)`），對包含 `PCR 9` 在內的 `PCR` 群組簽署 Quote。
 3. **後置 `NV certify`**：在 Quote 完成後再次認證 `0x01818E00`——只要前後兩次摘要完全一致，就能確定證明過程中沒有任何併發的擴展寫入偷偷介入。
 
-維運人員可執行離線的 **`challenge` / `predict` / `verify`** 流程，或將證據導向 **`shirudo-quote-check`**（`tools/quote-check/`）——這是一個無狀態的串流驗證器，會將 `/var/lib/shirudo/eventlog` 重播並核對 TPM Quote 與 NV 認證結果。
+維運人員可執行離線的 **`challenge` / `predict` / `verify`** 流程，或將證據導向 **`shirudo-quote-check`**（`tools/quote-check/`）——這是一個**無狀態的串流驗證器**（只靠證明封包即可從頭重播 `/var/lib/shirudo/eventlog` 並核對 TPM Quote 與 NV 認證結果，無須維護主機歷史狀態資料庫）。
 
 ### 後量子金鑰產生與簽章撤銷
 
@@ -381,17 +392,17 @@ Shirudo 在 **`0x01818E00`**（定義於 `util/paths.h` 的 `NV_INDEX`）配置�
 
 ### 拉取式 OCI 分發與 `upatch tree`（`builtin-bpm.c`）
 
-Shirudo 透過 **`Beefile`** 清單檔，使用 `shirudo bpm build` 編譯出具備決定性（Deterministic）的 **`.bee` `ustar` 封存檔**（**`ustar`** 為 POSIX 標準的 `tar` 封存格式，此處包含可重現的時間戳記、排序項目與 **SPDX SBOM** 中繼資料）。機群節點會從 **OCI** 登錄庫拉取 **`bpm-index:stable`**，並協調僅可附加的 **`upatch tree`**：
+Shirudo 透過 **`Beefile`** 清單檔，使用 `shirudo bpm build` 編譯出具備**決定性（Deterministic）的 `.bee` `ustar` 封存檔**（**`ustar`** 為 POSIX 標準的 `tar` 封存格式——類似 Python 的 `tarfile` 模組——此處確保每次建置產出位元完全一致，包含可重現的時間戳記、排序項目與 **SPDX SBOM** 中繼資料，宛如標準化的 `uv.lock`）。機群節點會從 **OCI** 登錄庫（通用製品倉庫，宛如存放已簽章封包的 PyPI 或 Docker Hub）拉取 **`bpm-index:stable`**，並協調僅可附加的 **`upatch tree`**：
 
 - **目標選擇器（Target Selectors）**：規則可依據 `kernel_release_prefix`、`architecture`、`kconfig` 與 `labels` 精準匹配主機。
-- **抗當機恢復**：狀態轉換進行中會寫入 **`pending.json`** 日誌，確保主機若在重開機中途斷電，恢復後仍能正確對齊預期的 upatch 狀態。
+- **抗當機恢復**：狀態轉換進行中會寫入 **`pending.json`** 日誌（預寫日誌 / WAL），確保主機若在重開機中途斷電，恢復後仍能正確對齊預期的 upatch 狀態。
 
 ### OTLP 心跳與 ClickHouse UDF（`builtin-status.c`、`tools/backend/`）
 
 執行 `shirudo status --otel` 會將每台主機的 TPM 遠端證明轉化為持續性的機群健康心跳：
 
-1. 主機使用最新的 **TPM Quote** 簽署心跳內容，並透過 **OTLP HTTP/TLS** 送出（`builtin-status.c`）。
-2. 後端（`tools/backend/`）利用 ClickHouse 的 **`tpm_quote_check` UDF** 即時檢驗每筆傳入紀錄。
+1. 主機使用最新的 **TPM Quote** 簽署心跳內容，並透過 **OTLP HTTP/TLS** 送出（`builtin-status.c`，與 `opentelemetry-python` 相同的傳輸協定）。
+2. 後端（`tools/backend/`）利用 ClickHouse 的 **`tpm_quote_check` UDF**（於資料寫入 ClickHouse 分析資料庫時即時執行的自訂驗證函式）檢驗每筆傳入紀錄。
 3. 密碼學驗證通過的心跳會進入 **`shirudo.keepalive`** 資料表；遭到竄改、重放（Replay）或未經證明的封包則直接被導流至 **`shirudo.rejected`**。
 
 ### 形式化驗證與模糊測試的工程嚴謹度（`testing/`）
@@ -413,7 +424,7 @@ Shirudo 透過 **`Beefile`** 清單檔，使用 `shirudo bpm build` 編譯出具
 
 ### 前置需求與從原始碼建置
 
-本地端快速上手需要一台 `x86-64` 或 `arm64` 架構的 Linux 主機，並具備以下環境：可讀寫 `/dev/kvm` 的 **KVM**（Kernel-based Virtual Machine，Linux 內建的硬體虛擬化模組）、將 `ulimit -l` 設為 `unlimited`（讓 Shirudo 鎖定敏感記憶體分頁避免置換到磁碟）、Docker 或 Podman、QEMU、**`swtpm`**（Software TPM，用於測試的軟體模擬 TPM 2.0 裝置）、**`dracut`**（負責建置開機早期使用的 **`initrd`** 初始記憶體磁碟的工具）、`jq`、`openssl`（3.5+），以及具備 BPF 目標且位於 `/usr/bin/clang` 的 `clang`/LLVM 23 工具鏈。在 Ubuntu 24.04 上，`dracut` 060 還需要建立一個符號連結，讓 `systemd-pcrphase-initrd.service` 能找到對應的執行檔：
+本地端快速上手需要一台 `x86-64` 或 `arm64` 架構的 Linux 主機，並具備以下環境：可讀寫 `/dev/kvm` 的 **KVM**（Kernel-based Virtual Machine，Linux 內建的硬體虛擬化模組）、將 `ulimit -l` 設為 `unlimited`（讓 Shirudo 鎖定敏感記憶體分頁避免置換到磁碟）、Docker 或 Podman、**QEMU**（開源虛擬機模擬器）、**`swtpm`**（Software TPM，用於測試的軟體模擬 TPM 2.0 裝置——如同 Python 測試中用 `moto` 模擬 AWS）、**`dracut`**（負責打包開機早期使用的 **`initrd`** 初始記憶體磁碟的工具）、`jq`、`openssl`（3.5+），以及具備 BPF 目標且位於 `/usr/bin/clang` 的 `clang`/LLVM 23 工具鏈。在 Ubuntu 24.04 上，`dracut` 060 還需要建立一個符號連結，讓 `systemd-pcrphase-initrd.service` 能找到對應的執行檔：
 
 ```bash
 sudo ln -s systemd-pcrextend /usr/lib/systemd/systemd-pcrphase

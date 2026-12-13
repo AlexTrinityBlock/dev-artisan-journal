@@ -14,7 +14,7 @@ cardImageAlt: "Editorial cover for Shirudo source-code deep dive featuring OpenA
 
 # Shirudo Source-Code Deep Dive: OpenAI & Cisco's Signed eBPF Linux Security Platform
 
-**Shirudo** (`shirudo-dev/shirudo`), jointly introduced by **OpenAI** and **Cisco** (including Cisco's Isovalent eBPF engineering team), is an open-source Linux runtime security platform designed to enforce kernel-level observability, hotpatching, and mandatory access control even when an attacker or rogue workload obtains **`root` privileges**—as long as they do not hold the operator's offline signing key (a cryptographic "official seal" kept off the server so attackers cannot forge valid security updates). Rather than trusting traditional mutable userspace daemons or unsigned kernel modules, Shirudo anchors trust in a pinned Linux kernel with **eBPF** (Extended Berkeley Packet Filter—think of it as a safe, built-in "plugin engine" inside the Linux kernel that lets verified mini-programs observe or block system behavior without rebooting or crashing the OS) program signing, seals the `bpf()` system call during early boot, packages runtime policies into post-quantum (**PQC**, Post-Quantum Cryptography) **ML-DSA-87** signed **`.upatch`** containers (micropatches: tiny, self-contained signed security patch bundles—typically tens of kilobytes—carrying eBPF kernel policies, live CVE hotpatches, or Java Agent rules that can be loaded and unloaded without rebooting), records every state transition into a **TPM 2.0** (Trusted Platform Module 2.0) measurement register, and verifies fleet health through stateless cryptographic attestation and formal proofs.
+**Shirudo** (`shirudo-dev/shirudo`), jointly introduced by **OpenAI** and **Cisco** (including Cisco's Isovalent eBPF engineering team), is an open-source Linux runtime security platform designed to enforce kernel-level observability, hotpatching, and mandatory access control even when an attacker or rogue workload obtains **`root` privileges**—as long as they do not hold the operator's offline signing key (a cryptographic "official seal" kept off the server so attackers cannot forge valid security updates). Rather than trusting traditional mutable userspace daemons (normal background processes like a Python/FastAPI server) or unsigned kernel modules, Shirudo anchors trust in a pinned Linux kernel (the OS's privileged core referee) with **eBPF** (Extended Berkeley Packet Filter—think of it as a safe, built-in "plugin engine" inside the Linux kernel that lets verified mini-programs observe or block system behavior without rebooting or crashing the OS) program signing, seals the `bpf()` system call during early boot, packages runtime policies into post-quantum (**PQC**, Post-Quantum Cryptography) **ML-DSA-87** signed **`.upatch`** containers (micropatches: tiny, self-contained signed security patch bundles—typically tens of kilobytes—carrying eBPF kernel policies, live CVE hotpatches, or Java Agent rules that can be loaded and unloaded without rebooting), records every state transition into a **TPM 2.0** (Trusted Platform Module 2.0—a hardware notary chip soldered onto the motherboard) measurement register, and verifies fleet health through stateless cryptographic attestation and formal proofs.
 
 <p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a> · <a href="https://openai.com/index/introducing-shirudo/" target="_blank" rel="noopener noreferrer">Introducing Shirudo (OpenAI)</a> · <a href="https://isovalent.com/blog/post/cisco-openai-shirudo/" target="_blank" rel="noopener noreferrer">Cisco and OpenAI Introduce Shirudo (Isovalent)</a> · <a href="https://docs.shirudo.dev/" target="_blank" rel="noopener noreferrer">Shirudo Documentation (docs.shirudo.dev)</a></p>
 
@@ -30,7 +30,7 @@ cardImageAlt: "Editorial cover for Shirudo source-code deep dive featuring OpenA
 Before diving into C kernel patches and binary headers, it helps to answer a simple question: **what concrete problems does Shirudo solve in production?** According to `README.md`, Shirudo targets four real-world operational scenarios:
 
 1. **Runtime Security & Tamper-Proof Observability (`kernel-obs`)**: Track process execution, network activity, DNS answers, and privilege escalations across Linux hosts. Even if an attacker compromises a service and gains **`root`**, they cannot unload or blind the signed eBPF sensors.
-2. **Zero-Reboot Live Mitigations (`kernel-cve`, `java-sql-inj`, `java-base64`, `java-pqc-tls`, `tls-pqc-kex`)**: Block vulnerable kernel code paths on the fly via eBPF `fmod_ret` without rebooting servers, or protect running Java/JVM services with signed Java agent upatches (such as SQL injection guards, Base64 native-stub guards, and post-quantum TLS).
+2. **Zero-Reboot Live Mitigations (`kernel-cve`, `java-sql-inj`, `java-base64`, `java-pqc-tls`, `tls-pqc-kex`)**: Block vulnerable kernel code paths on the fly via eBPF `fmod_ret` (an eBPF hook that acts like `@unittest.mock.patch`, returning an error before a buggy kernel function executes) without rebooting servers, or protect running Java/JVM services with signed Java agent upatches (such as SQL injection guards, Base64 native-stub guards, and post-quantum TLS).
 3. **Container, Kubernetes Pod & LLM Agent Sandboxing (`app-sandbox`)**: Enforce kernel-level sandboxing and least-privilege boundaries around containers, Kubernetes Pods, and autonomous AI/LLM agents—restricting what they can execute, which networks they can reach, and which files they can modify.
 4. **Embedded / Edge Fleet Delivery & Compliance Proof**: Push tiny signed `.upatch` packages over OCI registries to embedded or edge devices with slow OS release cycles, and verify via **TPM 2.0** attestation that every machine in the fleet is actually running the intended protections.
 
@@ -40,21 +40,21 @@ The repository ships eight ready-to-build packages under `upatches/` (plus `test
 
 | Package (`upatches/`) | Boundary | Real-World Problem It Solves |
 | :--- | :--- | :--- |
-| **`kernel-obs`** | Kernel (observe-only) | Tracks executed programs, network peers/volumes, listeners, DNS answers, privilege transitions, credential/persistence file access, and `unshare()` user-namespace calls (`userns-unshare-counter`). |
-| **`kernel-cve`** | Kernel (`fmod_ret` / detector) | Delivers live kernel vulnerability detectors and blocks (e.g., `CVE-2025-71093` e1000 TBI, `CVE-2026-31675` netem, `CVE-2026-63984` RPL, and `CVE-2026-31431` `AF_ALG` / `alg_splice` block) without rebooting. |
+| **`kernel-obs`** | Kernel (observe-only) | Tracks executed programs, network peers/volumes, listeners, DNS answers, privilege transitions, credential/persistence file access, and `unshare()` user-namespace calls (`userns-unshare-counter`, tracking isolated UID sandboxes—like Linux's `venv` for user permissions). |
+| **`kernel-cve`** | Kernel (`fmod_ret` / detector) | Delivers live kernel vulnerability detectors and blocks (e.g., `CVE-2025-71093` e1000 TBI, `CVE-2026-31675` netem, `CVE-2026-63984` RPL, and `CVE-2026-31431` `AF_ALG` / `alg_splice` block—where `AF_ALG` is Linux's socket-based kernel crypto interface) without rebooting. |
 | **`app-sandbox`** | Kernel (eBPF LSM) | Locks applications to allowed executables, networks, and writable paths (ships Apache httpd & PHP-FPM policies mitigating PHP2Shell `CVE-2026-109618` / `CVE-2026-109619` post-exploitation). |
-| **`tls-pqc-kex`** | Kernel (OpenSSL probe) | Forces nginx and Apache httpd on OpenSSL (`libssl.so.3`) to require TLS 1.3 with ML-KEM (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`, or `MLKEM512/768/1024`), blocking classical-only handshakes. |
-| **`java-sql-inj`** | JVM userspace (`-javaagent`) | Byte Buddy agent that instruments JDBC `Statement` calls (`execute`, `executeQuery`, `executeUpdate`) and throws `SecurityException` on structural SQL injections (such as quote-before-comment or `OR 1=1`). |
-| **`java-pqc-tls`** | JVM userspace (`-javaagent`) | Registers BouncyCastle's `BCJSSE` provider so JVMs lacking native PQC groups negotiate hybrid `X25519MLKEM768` TLS key exchange. |
-| **`java-base64`** | JVM userspace (`-javaagent`) | JDK Class-File API agent guarding `java.util.Base64$Decoder.decode0` against the x64 AVX-512 tail-underflow bug (`CVE-2026-114938`) before native code writes past the destination array. |
-| **`java-watch`** | Kernel/Proc (observe-only) | Lists running JVMs (`libjvm.so` mappings) and reports which sealed `/run/shirudo-java/*.jar` agents each opened—exposing unpatched JVMs (started early, in containers, or missing `JAVA_TOOL_OPTIONS`). |
+| **`tls-pqc-kex`** | Kernel (OpenSSL probe) | Attaches a **`uprobe`** (a userspace function hook) to OpenSSL's C engine (`libssl.so.3`, the shared library underneath Python's `ssl` module) so nginx and Apache httpd require TLS 1.3 with **ML-KEM** (post-quantum key exchange, e.g., `X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`, or `MLKEM512/768/1024`), blocking classical-only handshakes. |
+| **`java-sql-inj`** | JVM userspace (`-javaagent`) | **Byte Buddy** agent (runtime bytecode rewriting, like monkey-patching or AST import hooks in Python) that instruments **JDBC `Statement`** calls (`execute`, `executeQuery`, `executeUpdate`—Java's equivalent of `cursor.execute(sql)`) and throws `SecurityException` on structural SQL injections (such as quote-before-comment or `OR 1=1`). |
+| **`java-pqc-tls`** | JVM userspace (`-javaagent`) | Registers BouncyCastle's **`BCJSSE`** TLS provider (analogous to swapping Python's built-in `ssl` module for `cryptography`/OpenSSL) so **JVMs** (Java Virtual Machines—Java's runtime, like CPython) lacking native PQC groups negotiate hybrid `X25519MLKEM768` TLS key exchange. |
+| **`java-base64`** | JVM userspace (`-javaagent`) | **JDK Class-File API** agent guarding `java.util.Base64$Decoder.decode0` against the **x64 AVX-512 tail-underflow** bug (`CVE-2026-114938`)—where a CPU vector instruction writes past the end of a destination buffer, like a C extension overflowing a `bytearray`. |
+| **`java-watch`** | Kernel/Proc (observe-only) | Lists running JVMs (`libjvm.so` mappings—the JVM's core C engine, like `libpython.so`) and reports which sealed `/run/shirudo-java/*.jar` agents each opened—exposing unpatched JVMs (started early, in containers, or missing `JAVA_TOOL_OPTIONS`). |
 
 ### Why Are Half of the Built-in `upatches/` for Java?
 
 Shirudo does not favor Java because of language preference—it comes down to **two practical facts**:
 
 1. **Kernel eBPF cannot see inside a JVM's Java logic**: Bugs like SQL injection inside a `Statement`, Base64 parsing overflows, or TLS cipher choices happen inside **Java method calls** inside the JVM. To the Linux kernel, that just looks like a `java` process sending bytes over a TCP socket—eBPF cannot read Java method arguments or rewrite JDBC checks.
-2. **Java already has a built-in "no-recompile plugin hook" (`-javaagent`)**: Unlike Python, Go, or C++, Java lets operations teams attach a signed `.jar` agent via `JAVA_TOOL_OPTIONS` at JVM startup without editing or recompiling legacy enterprise apps.
+2. **Java already has a built-in "no-recompile plugin hook" (`-javaagent`)**: Unlike Python, Go, or C++, Java lets operations teams attach a signed `.jar` agent via `JAVA_TOOL_OPTIONS` at JVM startup (conceptually similar to setting `PYTHONPATH` + `sitecustomize.py` to auto-run a hook before `main()`) without editing or recompiling legacy enterprise apps.
 
 In short, **kernel eBPF + TPM remain Shirudo's primary defense for all workloads** (Python, Go, C++, containers, AI agents), while **Java upatches** act as a signed application-layer shield for legacy enterprise JVMs—with one clear caveat: a Java upatch only loads when a JVM **starts** (already-running JVMs keep their old agents until restarted).
 
@@ -75,10 +75,10 @@ Suppose you run an autonomous coding agent or **MCP** (Model Context Protocol—
 
 Without kernel enforcement, application-level guardrails ("please don't run `curl`") are brittle: once an agent has shell or subprocess access, any prompt-injected command runs with the agent's full OS permissions. With Shirudo's **`app-sandbox`**, containment happens inside the Linux kernel:
 
-1. **Label once, inherit everywhere**: `Beefile` `[[upatches.policy]]` tags the agent executable with a policy bit stored in the `security.bpf.shirudo.policy` extended attribute. The moment the agent starts, it enters the sandbox—and **every child process or helper script it spawns automatically inherits the same sandbox policy bit**.
+1. **Label once, inherit everywhere**: `Beefile` `[[upatches.policy]]` tags the agent executable with a **policy bit** (an `enum.IntFlag`-style bitmask like `0x4`) stored in the `security.bpf.shirudo.policy` **extended attribute** (`xattr`—extra key-value metadata attached directly to a file, like `file.__dict__`). The moment the agent starts, it enters the sandbox—and **every child process or helper script it spawns automatically inherits the same sandbox policy bit**.
 2. **Enforce three strict boundaries in `sandbox.toml`**:
    - **`exec`**: An allowlist of executables the agent is permitted to run (e.g., only its own runtime or a dedicated `mcp-tools` policy). Shells like `/bin/bash` or `/usr/bin/curl` are not labeled, so they cannot start.
-   - **`network`**: A **CIDR** (Classless Inter-Domain Routing—an IP range notation such as `10.0.0.0/8`) allowlist restricting outbound connections to `@localnet` or an explicit LLM API proxy IP, while blocking all raw and packet sockets.
+   - **`network`**: A **CIDR** (Classless Inter-Domain Routing—an IP range notation such as `10.0.0.0/8`) allowlist restricting outbound connections to `@localnet` or an explicit LLM API proxy IP, while blocking all **raw and packet sockets** (low-level sockets that bypass normal TCP/UDP, akin to crafting raw packets instead of using `urllib` or `socket.SOCK_STREAM`).
    - **`deny.create` / `deny.rename` / `deny.write`**: Filename patterns blocking the agent from creating, renaming, or overwriting sensitive files or persistence scripts (such as `*.sh`, `*.py`, or `.bashrc`).
 3. **Immune to `root` escape**: Even if the prompt-injected payload exploits a local bug to escalate to **`root`**, Shirudo's sealed `.bpf` keyring and **`bpf_gates`** return **`-EPERM`** (*Operation not permitted*—the Linux kernel error code for a forbidden privileged action) if anything tries to unload the eBPF sandbox or tamper with `/run/shirudo/bpffs`.
 
@@ -105,11 +105,11 @@ rename = ["*.sh", "*.py", ".env*"]
 write  = ["*.sh", "*.py", ".env*", "*.bashrc"]
 ```
 
-When the prompt-injected agent attempts its three attack steps, the kernel eBPF LSM hooks (`app-sandbox.bpf.c`) immediately reject each syscall with `-EACCES` (*Permission denied*), while `bpf_gates` blocks any `root` attempt to unload the policy with `-EPERM` (*Operation not permitted*):
+When the prompt-injected agent attempts its three attack steps, the kernel eBPF LSM hooks (`app-sandbox.bpf.c`) immediately intercept each **syscall** (the userspace-to-kernel border crossed by Python calls) and reject it with `-EACCES` (*Permission denied*—which Python surfaces as `PermissionError`), while `bpf_gates` blocks any `root` attempt to unload the policy with `-EPERM` (*Operation not permitted*):
 
-- `execve("/bin/bash", ...)` or `execve("/usr/bin/curl", ...)` → **blocked** (unlabeled binary not in `exec`).
-- `connect()` to `198.51.100.42:443` (external exfiltration server) → **blocked** (outside `@llm_proxy` CIDR).
-- `open(".bashrc", O_WRONLY)` or `create("backdoor.sh")` → **blocked** (matches `deny.write` / `deny.create`), and any `bpf()` unload attempt → **`-EPERM`**.
+- `execve("/bin/bash", ...)` (what `subprocess.run()` calls under the hood) or `execve("/usr/bin/curl", ...)` → **blocked** (unlabeled binary not in `exec`).
+- `connect()` to `198.51.100.42:443` (what `socket.connect()` calls) → **blocked** (outside `@llm_proxy` CIDR).
+- `open(".bashrc", O_WRONLY)` (what `open(".bashrc", "w")` calls) or `create("backdoor.sh")` → **blocked** (matches `deny.write` / `deny.create`), and any `bpf()` unload attempt → **`-EPERM`**.
 
 ### Concrete Example 2 — Real `upatches/app-sandbox/demo/`: Stopping Web App PHP2Shell (`CVE-2026-109618` / `CVE-2026-109619`)
 
@@ -201,37 +201,43 @@ Beyond blocking attacks in real time, Shirudo solves a fundamental problem for *
 ### Tamper-Resistant Telemetry for AI Anomaly Detection
 
 - **Structured Per-Interval Behavioral Deltas (`upatches/kernel-obs`)**: The `kernel-obs` package (`obs_exec.bpf.c`, `obs_net.bpf.c`, `obs_dns.bpf.c`, `obs_priv.bpf.c`, `obs_file.bpf.c`, and `userns-unshare-counter.bpf.c`) exports compact per-interval deltas—covering executed binaries, network peers and byte volumes, DNS answers, privilege transitions, sensitive file opens, and `unshare()` user-namespace calls. Every snapshot tracks `interval.overflow` and `interval.lost` counters alongside **TPM-signed `keepalive` heartbeats**, so an AI detector knows whether a sudden silence means "quiet host" or "dropped/tampered telemetry."
-- **High-Confidence Tamper & Integrity Signals**: Shirudo tracks specific evasion and memory-scraping attempts—such as `ptrace` (process debugging/injection), `/proc/<pid>/mem`, `process_vm_readv` (cross-process memory reads), `DevMem` (`/dev/mem` physical memory access), and `KexecSignature` (attempts to load an unsigned replacement kernel via `kexec`). For an AI intrusion detector, a spike in these tamper counters is a near-zero-false-positive indicator of active post-exploitation.
+- **High-Confidence Tamper & Integrity Signals**: Shirudo tracks specific evasion and memory-scraping attempts—such as `ptrace` (process debugging/injection, like attaching `pdb` to another running process), `/proc/<pid>/mem` and `process_vm_readv` (reading another process's RAM directly), `DevMem` (`/dev/mem` raw physical memory access), and `KexecSignature` (attempts to hot-swap the running Linux kernel via `kexec` without a full reboot). For an AI intrusion detector, a spike in these tamper counters is a near-zero-false-positive indicator of active post-exploitation.
 - **Closed-Loop AI Response with Offline Key Separation**: As Shirudo's `README.md` explicitly notes, `.upatch` programs are small, logically contained units that **both engineers and AI agents can read, generate, and maintain**. This enables a safe closed-loop defense workflow:
   1. An AI incident-response agent queries ClickHouse OTLP tables and correlates a multi-step intrusion chain.
   2. The AI drafts a tighter `sandbox.toml` policy or a targeted `fmod_ret` `.upatch` mitigation.
-  3. **Human / Offline Signing Gate**: Because the AI agent does *not* hold the offline **ML-DSA-87** signing key, it hands the candidate patch to a human operator or offline signing HSM (Hardware Security Module) to sign and push via OCI—closing the loop rapidly without granting an AI raw kernel-signing authority.
+  3. **Human / Offline Signing Gate**: Because the AI agent does *not* hold the offline **ML-DSA-87** signing key, it hands the candidate patch to a human operator or offline signing **HSM** (Hardware Security Module—like a tamper-resistant, server-grade YubiKey locked in a vault) to sign and push via OCI—closing the loop rapidly without granting an AI raw kernel-signing authority.
 
 ### More Real-World Use Cases from `upatches/`
 
-- **Credential & Persistence File Watch (`kernel-obs/file-watch.list`)**: Automatically records the executable, cgroup, and credentials of any process opening SSH keys (`id_rsa`, `id_ed25519`, `authorized_keys`), cloud/git/container secrets (`.kube/config`, `.docker/config.json`, `.git-credentials`, `shadow`), or write-access persistence targets (`ld.so.preload`, `crontab`, `cron.d/*`, `modules-load.d/*`)—catching credential theft and persistence early without blocking legitimate ops tools.
-- **Container-Escape Early Warning (`userns-unshare-counter`)**: Counts every `unshare()` call requesting a new user namespace via the monotonic OTLP counter `kernel_obs.userns_unshare_calls`. Sudden spikes in unprivileged user-namespace creation are a classic precursor to Linux kernel privilege-escalation and container-escape exploits.
-- **Post-Quantum Cryptography Transition (`tls-pqc-kex` & `java-pqc-tls`)**: Protects against *"harvest now, decrypt later"* quantum threats without rewriting legacy applications. `tls-pqc-kex` enforces **ML-KEM** (FIPS 203, e.g., `X25519MLKEM768`) key exchange on `nginx` and Apache `httpd` via eBPF, while `java-pqc-tls` attaches BouncyCastle's `BCJSSE` provider to running JVMs so older JDKs negotiate hybrid post-quantum TLS 1.3 automatically.
+- **Credential & Persistence File Watch (`kernel-obs/file-watch.list`)**: Automatically records the executable, cgroup, and credentials of any process opening SSH keys (`id_rsa`, `id_ed25519`, `authorized_keys`), cloud/git/container secrets (`.kube/config`, `.docker/config.json`, `.git-credentials`, `shadow`), or write-access persistence targets (`ld.so.preload`—the C dynamic linker's equivalent of `sitecustomize.py` that preloads code into every process—plus `crontab`, `cron.d/*`, `modules-load.d/*`)—catching credential theft and persistence early without blocking legitimate ops tools.
+- **Container-Escape Early Warning (`userns-unshare-counter`)**: Counts every `unshare()` call requesting a new **user namespace** (an isolated UID sandbox, like a `venv` for Linux user permissions) via the monotonic OTLP counter `kernel_obs.userns_unshare_calls`. Sudden spikes in unprivileged user-namespace creation are a classic precursor to Linux kernel privilege-escalation and container-escape exploits.
+- **Post-Quantum Cryptography Transition (`tls-pqc-kex` & `java-pqc-tls`)**: Protects against *"harvest now, decrypt later"* quantum threats without rewriting legacy applications. `tls-pqc-kex` enforces **ML-KEM** (FIPS 203, e.g., `X25519MLKEM768`—post-quantum key exchange for TLS handshakes, distinct from ML-DSA-87 signatures) on `nginx` and Apache `httpd` via eBPF `uprobe`, while `java-pqc-tls` attaches BouncyCastle's `BCJSSE` provider to running JVMs so older JDKs negotiate hybrid post-quantum TLS 1.3 automatically.
 
 ---
 
-## 5. Plain-Language Primer: Key Acronyms & Concepts
+## 5. Plain-Language Primer: Key Acronyms & Python Mental Models
 
-Shirudo spans kernel internals, post-quantum cryptography, hardware roots of trust, and formal verification. Before walking through the C source code, here is a quick reference for every technical term used throughout this analysis:
+Shirudo spans kernel internals, Java/JVM instrumentation, post-quantum cryptography, hardware roots of trust, and formal verification. If you primarily write Python, the diagram and reference table below map every technical term to a familiar Python or everyday mental model before we dive into the C source code:
 
-| Term / Acronym | What It Means in Shirudo |
+<figure class="mfig">
+  <img src="/images/shirudo/userspace-kernel-border.avif" alt="Mental-model diagram for Python developers showing userspace (Python, root, JVM -javaagent) separated by the syscall border from the Linux kernel (LSM, bpf_gates, bpffs) and hardware TPM 2.0" loading="lazy" />
+  <figcaption>Figure 4 — Mental-model map for Python developers: where Python apps, <code>root</code>, and JVM <code>-javaagent</code> live in userspace, what happens at the <code>syscall</code> border, and how kernel eBPF LSM gates, <code>bpffs</code>, and hardware TPM 2.0 sit below <code>root</code>. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
+</figure>
+
+| Term / Acronym | Python / Everyday Mental Model & Role in Shirudo |
 | :--- | :--- |
-| **`upatch` & `.upatch`** | **Micropatch** — Shirudo's signed, self-contained security patch container (distinct from a full OS kernel reboot or container rebuild). It comes in two forms: **BPF upatches** (eBPF programs for kernel observability, `app-sandbox` isolation, or `fmod_ret` CVE hotpatching) and **Java upatches** (signed Byte Buddy `.jar` agents loaded by configured JVMs). |
-| **eBPF & LSM** | **eBPF** (Extended Berkeley Packet Filter) is a safe "plugin engine" inside the Linux kernel: after a built-in safety checker confirms a tiny program cannot crash the OS or loop forever, it runs directly inside the kernel without rebooting. **LSM** (Linux Security Modules) are the kernel's built-in "security checkpoints" placed right before sensitive actions (running a program, opening a file, opening a network socket)—Shirudo plugs its signed rules into those checkpoints to say "allow" or "block" on the spot. |
-| **`fmod_ret` & BTF** | **`fmod_ret`** is an eBPF attachment type that can modify kernel function return values (used by Shirudo for live **CVE** [Common Vulnerabilities and Exposures — publicly disclosed security vulnerabilities] hotpatching). **BTF** (BPF Type Format) supplies compact kernel type metadata so eBPF programs are portable across kernel builds. |
-| **`bpffs` & `xattr`** | **`bpffs`** is the virtual filesystem where pinned eBPF programs and maps live. **`xattr`** (Extended Attributes) are key-value metadata attached to files/inodes—Shirudo stores `security.bpf.shirudo.payload` on pinned objects. |
-| **`initrd`, `dm-verity` & `UKI`** | **`initrd`** (Initial RAM Disk) is the early boot root filesystem. **`dm-verity`** provides transparent read-only block-level integrity checking via a Merkle tree. **`UKI`** (Unified Kernel Image) bundles kernel, `initrd`, and command line into a single **UEFI** (Unified Extensible Firmware Interface — the modern firmware boot standard)-signed binary. |
-| **TPM 2.0, `PCR`, `NV Index`, `AK`/`EK`** | **TPM 2.0** is a hardware security chip. **`PCR`** (Platform Configuration Register) stores boot measurements. **`NV Index`** is Non-Volatile storage inside the TPM (Shirudo uses a `TPM2_NT_EXTEND` register at `0x01818E00`). **`EK`** (Endorsement Key) identifies the physical chip; **`AK`** (Attestation Key) signs quotes for remote verifiers. |
-| **Software Signing & Private Key / Certificate** | Think of **software signing** like an **anti-counterfeit official seal** stamped onto a program before it leaves the factory. Only the **offline private signing key** (locked away off the server) can stamp a valid seal; the **certificate / public key** is the "seal checker" locked inside the Linux kernel at boot. Before any `.upatch` runs, the kernel checks the seal—if even 1 bit was altered or an attacker (even with `root`) tries to load an unstamped file, the kernel rejects it. |
-| **ML-DSA-87 & CMS** | **ML-DSA-87** (Module-Lattice-Based Digital Signature Algorithm, FIPS 204) is a post-quantum signature scheme. **CMS** (Cryptographic Message Syntax, RFC 5652 / PKCS#7) is the DER-encoded container wrapping the detached signature. |
-| **OCI, `SBOM`/`SPDX`** | **OCI** (Open Container Initiative) registries distribute signed `.bee` packages and `upatch` trees. **SBOM** (Software Bill of Materials) in **SPDX** (System Package Data Exchange — the open standard format for SBOMs) format inventories every component in a build. |
-| **OTLP & UDF** | **OTLP** (OpenTelemetry Protocol) transports keepalive telemetry; **UDF** (User-Defined Function) runs `tpm_quote_check` inside ClickHouse to validate TPM quotes on ingestion. |
-| **Lean 4, CBMC, Coccinelle** | **Lean 4** is an interactive theorem prover for formal mathematical proofs; **CBMC** is a Bounded Model Checker for C memory/integer safety; **Coccinelle** is a semantic patch engine for enforcing C coding invariants. |
+| **Userspace vs. Kernel & `syscall` border** | **Userspace** is where your `FastAPI` app, Python scripts, and even `root` shells run; the **Linux kernel** is the OS's privileged referee. Every OS action crosses the **`syscall` border**: `subprocess.run()` → `execve()`, `socket.connect()` → `connect()`, `open(..., "w")` → `open(..., O_WRONLY)`. Kernel rejections (`-EACCES` / `-EPERM`) surface in Python as `PermissionError`. |
+| **`upatch` & `.upatch`** | **Micropatch** — Shirudo's signed, self-contained security patch container (no full OS reboot or container rebuild). Comes as **BPF upatches** (kernel eBPF rules/hotpatches) or **Java upatches** (signed Byte Buddy `.jar` agents loaded by JVMs). |
+| **eBPF & LSM** | **eBPF** is a safe, sandboxed "plugin engine" inside the kernel (verified at load time so it cannot crash the OS or loop forever). **LSM** (Linux Security Modules) are the kernel's security checkpoints right before sensitive syscalls—Shirudo plugs signed eBPF rules into these checkpoints to allow or block actions on the spot. |
+| **`fmod_ret`, `fentry`, `uprobe` & BTF** | **`fmod_ret`** acts like `@unittest.mock.patch` inside the kernel, returning an error before a buggy kernel function runs (for live **CVE** hotpatching). **`fentry`** hooks right at kernel function entry; **`uprobe`** hooks userspace C functions (e.g., `libssl.so.3`, the C engine under Python's `ssl`). **BTF** provides `.pyi`-like type stubs for kernel structs so eBPF code stays portable across kernel builds. |
+| **`bpffs` pinning, `xattr`, `inode`, `dentry` & policy bit** | **`bpffs`** is the virtual filesystem where eBPF programs/maps are **pinned** so they aren't garbage-collected when the CLI exits. **`xattr`** is `file.__dict__`-style key-value metadata attached to a file's **`inode`** (its unique OS file record), while **`dentry`** is the directory entry (like `pathlib.Path`). A **policy bit** (like `enum.IntFlag`, e.g., `0x4`) is inherited by all child processes. |
+| **`unshare()`, `userns`, `BPF_MAP_FREEZE` & `BPF Arena`** | **`unshare()` / `userns`** creates an isolated Linux UID namespace—like a `venv` for user permissions. **`BPF_MAP_FREEZE`** locks a loaded eBPF map read-only (like `types.MappingProxyType`). A **double-buffered `BPF Arena`** is a lockless `mmap` A/B buffer swap between kernel and userspace. |
+| **JVM, `-javaagent`, `Byte Buddy` & `BCJSSE`** | **JVM / `libjvm.so`** is Java's runtime engine (analogous to CPython / `libpython.so`). **`-javaagent` + `JAVA_TOOL_OPTIONS`** works like `PYTHONPATH` + `sitecustomize.py`, auto-loading a plugin at startup. **Byte Buddy / JDK Class-File API** rewrites bytecode at load time (like monkey-patching or AST import hooks), **`JDBC Statement`** is Java's `cursor.execute(sql)`, and **`BCJSSE`/`JSSE`** are TLS providers (like `cryptography` vs. built-in `ssl`). |
+| **`initrd`, `dm-verity`, `Merkle tree` & `UKI`** | **`initrd`** is the tiny temporary root filesystem loaded into RAM at early boot. **`dm-verity`** verifies every read-only disk block against a **Merkle tree** (a hash tree like Git's commit/tree hashes). **`UKI`** bundles kernel, `initrd`, and cmdline into a single **UEFI Secure Boot** firmware-signed binary. |
+| **TPM 2.0, `PCR`, `NV Index`, `EK`/`AK`, `Nonce` & `TOCTOU`** | **TPM 2.0** is a hardware notary chip soldered onto the motherboard. **`PCR`** and **`NV Index`** (`0x01818E00`) are append-only hash chains (you can only hash-extend forward, never erase). **`EK`** is the chip's factory passport; **`AK`** signs a **`Quote`** (notarized state snapshot) with a **`Nonce`** (`secrets.token_hex(32)`). **Bracketed Attestation** checks the NV register before and after the quote—like a notarized balance check preventing **`TOCTOU`** (Time-of-Check to Time-of-Use) race conditions. |
+| **Software Signing, `ML-DSA-87`, `ML-KEM`, `DER`, `CMS` & `HSM`** | **Software signing** is an anti-counterfeit official seal stamped by an offline private key (guarded in an **HSM**, a server-grade YubiKey) and checked by a boot-locked kernel certificate. **ML-DSA-87** (FIPS 204) is a post-quantum *signature* (wrapped in binary **`DER`** / **`CMS SignedData`**, vs. `.pem` text); **ML-KEM** (FIPS 203) is post-quantum *TLS key exchange*. Constant-time checks (`hmac.compare_digest()`) prevent timing leaks. |
+| **OCI, `ustar`, `SBOM`/`SPDX`, `OTLP` & `UDF`** | **OCI** is a generic artifact registry (like PyPI/Docker Hub for signed bundles); **`ustar`** is standard `tar` (`tarfile`), packed deterministically with an **SPDX SBOM** (standardized dependency manifest like `uv.lock`). **`OTLP`** (`opentelemetry-python` wire protocol) streams heartbeats to ClickHouse, where a **`UDF`** runs `tpm_quote_check` on ingest. |
+| **Lean 4, CBMC, Coccinelle & `libFuzzer`** | **Lean 4** proves state-machine math; **CBMC** checks C code for memory/integer overflows; **Coccinelle** is an AST-like semantic linter/rewriter for C; **`libFuzzer` / AFL++** hammers parsers with mutated inputs (like Hypothesis on steroids) to catch crashes. |
 
 ---
 
@@ -241,16 +247,16 @@ Shirudo's threat model assumes **an adversary can achieve arbitrary `root` code 
 
 <figure class="mfig">
   <img src="/images/shirudo/architecture.avif" alt="Shirudo system architecture showing the pinned bpf-next kernel, builtin-init early boot sequence, bpf2 and seal LSMs, and userspace CLI" loading="lazy" />
-  <figcaption>Figure 4 — Shirudo system architecture: pinned <code>bpf-next</code> kernel foundation, early-boot <code>builtin-init.c</code> sealing, <code>bpf2</code> / <code>seal</code> LSM gates, and userspace control plane. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
+  <figcaption>Figure 5 — Shirudo system architecture: pinned <code>bpf-next</code> kernel foundation, early-boot <code>builtin-init.c</code> sealing, <code>bpf2</code> / <code>seal</code> LSM gates, and userspace control plane. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
 
 ### Pinned `bpf-next` Kernel & Signed-Loader ABI
 
-In `Makefile.config` and `kernel/`, Shirudo pins a specific `bpf-next` commit (`2bf3351c5f89...`) compiled with `CONFIG_LSM="bpf"`, `CONFIG_CRYPTO_MLDSA=y` (in-kernel post-quantum ML-DSA support), and `CONFIG_BPF_FMODRET_SCAN` (scanning loaded `fmod_ret` attachments). The kernel carries the **signed-loader ABI** (Application Binary Interface), which binds an eBPF loader program to its exact map contents and cryptographic signature:
+In `Makefile.config` and `kernel/`, Shirudo pins a specific `bpf-next` commit (`2bf3351c5f89...`) compiled with `CONFIG_LSM="bpf"`, `CONFIG_CRYPTO_MLDSA=y` (in-kernel post-quantum ML-DSA support), and `CONFIG_BPF_FMODRET_SCAN` (scanning loaded `fmod_ret` attachments). The kernel carries the **signed-loader ABI** (Application Binary Interface—the exact binary-level struct contract between compiled eBPF loaders and the kernel, akin to C-extension binary compatibility), which binds an eBPF loader program to its exact map contents and cryptographic signature:
 
 - **`bpf_map.sha` & `bpf_map.excl_prog_sha`**: Ensures the frozen `__loader.map` data and the exclusive loader program instructions match the digest covered by the signature.
 - **`bpf_prog_aux.sig`**: Attaches the verified signature state to the kernel's internal program auxiliary structure.
-- **`.bpf` keyring (`KEY_SPEC_BPF_KEYRING`)**: A dedicated kernel keyring holding the operator's enrolled ML-DSA-87 DER (Distinguished Encoding Rules) X.509 certificates, sealed against runtime additions.
+- **`.bpf` keyring (`KEY_SPEC_BPF_KEYRING`)**: A dedicated kernel keyring holding the operator's enrolled ML-DSA-87 **DER** (Distinguished Encoding Rules—compact binary certificate format, as opposed to Base64 `.pem` text) X.509 certificates, sealed against runtime additions.
 
 ### The 8 Carried Kernel Patches (`kernel/patches/`)
 
@@ -261,16 +267,16 @@ On top of `bpf-next`, Shirudo carries eight focused kernel patches in `kernel/pa
 3. **`0018-riscv-build-without-LLVM-s-GlobalMerge-pass.patch`**: Disables LLVM's `GlobalMerge` pass on RISC-V builds to avoid relocations incompatible with kernel patching.
 4. **`0020-tpm-Let-LSMs-inspect-userspace-commands.patch`**: Introduces the `tpm_command` LSM hook, allowing eBPF LSM programs to inspect and block unauthorized userspace commands sent to `/dev/tpm*`.
 5. **`0021-bpf-Read-security.bpf-xattrs-for-LSM-programs-without-the-callers-permission.patch`**: Lets eBPF LSM programs read `security.bpf.*` extended attributes directly without requiring the unprivileged caller to hold read permission.
-6. **`0022-bpf-Let-sleepable-LSM-programs-attach-to-the-remaining-inode-hooks.patch`**: Enables sleepable eBPF LSM programs to attach to the remaining **inode** (Virtual File System [VFS] file metadata node) lifecycle hooks.
-7. **`0023-bpf-Treat-dentry-d_parent-as-a-trusted-pointer.patch`**: Marks `dentry->d_parent` (where **`dentry`** is a VFS directory entry) as a trusted pointer in the eBPF verifier for safe path-traversal policies.
-8. **`0024-mm-Let-LSMs-check-read-only-remote-mm-access-under-CAP_PERFMON.patch`**: Lets LSMs mediate read-only remote **`mm_struct`** (the kernel memory-management descriptor for a process's address space) access (`mm_read_access`) under **`CAP_PERFMON`** (the Linux capability governing performance-monitoring and observability access).
+6. **`0022-bpf-Let-sleepable-LSM-programs-attach-to-the-remaining-inode-hooks.patch`**: Enables **sleepable** eBPF LSM programs (analogous to `async` hooks that are allowed to pause/wait for memory allocation or I/O) to attach to the remaining **inode** (Virtual File System [VFS] unique file metadata record) lifecycle hooks.
+7. **`0023-bpf-Treat-dentry-d_parent-as-a-trusted-pointer.patch`**: Marks `dentry->d_parent` (where **`dentry`** is a VFS directory entry, analogous to `pathlib.Path` mapping a name to an inode) as a trusted pointer in the eBPF verifier for safe path-traversal policies.
+8. **`0024-mm-Let-LSMs-check-read-only-remote-mm-access-under-CAP_PERFMON.patch`**: Lets LSMs mediate read-only remote **`mm_struct`** (the kernel memory-map object for a process's address space) access (`mm_read_access`) under **`CAP_PERFMON`** (the Linux capability granting performance-monitoring/profiling access without full `root`).
 
 ### Early-Boot Sealing Sequence (`builtin-init.c`, `bpf/bpf2.c`, `bpf/seal.c`)
 
 When the system boots (typically inside an `initrd` or `UKI` backed by `dm-verity`), `shirudo init` (`builtin-init.c`) executes a strict, ordered lockdown sequence before untrusted userspace starts:
 
 1. **`preflight_run()`**: Validates kernel config, TPM availability, and mount topology.
-2. **Private `bpffs`**: Mounts a private `/run/shirudo/bpffs` instance isolated from general `/sys/fs/bpf` tampering.
+2. **Private `bpffs`**: Mounts a private `/run/shirudo/bpffs` instance isolated from general `/sys/fs/bpf` tampering (pinning eBPF objects here keeps them alive after the CLI exits, preventing automatic garbage collection).
 3. **`init_bpf_keyring()`**: Enrolls the operator's ML-DSA-87 DER certificates into `KEY_SPEC_BPF_KEYRING` and immediately locks the keyring with `KEYCTL_RESTRICT_KEYRING` so even `root` cannot inject a rogue signing key later.
 4. **`seal_label_tree()`**: Populates and seals filesystem/socket policy labels used by `seal.c`.
 5. **`lsm_attach()` (`bpf2` + `seal` & `bpf_gates`)**: Attaches the core **`bpf2`** (`bpf/bpf2.c`) and **`seal`** (`bpf/seal.c`) eBPF LSM programs. Crucially, locking down the `bpf()` syscall itself via **`bpf_gates`** happens **last**—after `shirudo init` has finished loading its own core guards—so no subsequent process (even `root`) can load unsigned eBPF programs or bypass `bpffs` pinning rules.
@@ -278,7 +284,7 @@ When the system boots (typically inside an `initrd` or `UKI` backed by `dm-verit
 
 <figure class="mfig">
   <img src="/images/shirudo/trust-boundaries.avif" alt="Shirudo trust boundaries separating the offline signing key from untrusted root userspace, kernel eBPF LSM gates, and hardware TPM 2.0" loading="lazy" />
-  <figcaption>Figure 5 — Trust boundaries in Shirudo: separating the offline ML-DSA-87 signing authority from untrusted <code>root</code> userspace via kernel keyring sealing, <code>bpf2</code>/<code>seal</code> LSMs, and TPM 2.0 hardware protection. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
+  <figcaption>Figure 6 — Trust boundaries in Shirudo: separating the offline ML-DSA-87 signing authority from untrusted <code>root</code> userspace via kernel keyring sealing, <code>bpf2</code>/<code>seal</code> LSMs, and TPM 2.0 hardware protection. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
 
 ---
@@ -289,12 +295,12 @@ Because `bpf_gates` blocks arbitrary `bpf()` usage after boot, every runtime pol
 
 <figure class="mfig">
   <img src="/images/shirudo/upatch-layout.avif" alt="Binary layout of the little-endian .upatch container showing the 360-byte upatch_header, loader instructions, data with SGTR trailer, and detached ML-DSA-87 CMS signature" loading="lazy" />
-  <figcaption>Figure 6 — Binary layout of the little-endian <code>.upatch</code> container: 360-byte <code>upatch_header</code> (<code>SHRDUNAP</code>), eBPF loader instructions, signed sections indexed by the <code>SGTR</code> trailer, and detached ML-DSA-87 CMS <code>SignedData</code>. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
+  <figcaption>Figure 7 — Binary layout of the little-endian <code>.upatch</code> container: 360-byte <code>upatch_header</code> (<code>SHRDUNAP</code>), eBPF loader instructions, signed sections indexed by the <code>SGTR</code> trailer, and detached ML-DSA-87 CMS <code>SignedData</code>. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
 
 ### Binary Format & Anti-Split Trailer (`include/shirudo/upatch.h`)
 
-The `.upatch` file is **little-endian throughout**, capped at **16 MiB**, and opens with a **360-byte `struct upatch_header`** (verified at compile time with `BUILD_BUG_ON(sizeof(struct upatch_header) != 360)`):
+The `.upatch` file is **little-endian throughout** (least-significant byte first, like `struct.pack("<Q", ...)` in Python), capped at **16 MiB**, and opens with a **360-byte `struct upatch_header`** (verified at compile time with `BUILD_BUG_ON(sizeof(struct upatch_header) != 360)`—a compile-time `assert` that fails the build if the struct size drifts):
 
 ```c
 #define UPATCH_MAGIC               0x53485244554e4150ULL /* "SHRDUNAP" */
@@ -314,19 +320,24 @@ Inside the file:
 
 ### Load & Unload Lifecycle (`builtin-upatch.c`)
 
+<figure class="mfig">
+  <img src="/images/shirudo/upatch-signed-lifecycle.avif" alt="Lifecycle diagram of a signed .upatch showing BPF_MAP_FREEZE, BPF_PROG_TYPE_SYSCALL verification, BPF_PROG_TEST_RUN execution, bpffs pinning, TPM NV extend, and bracketed attestation" loading="lazy" />
+  <figcaption>Figure 8 — Signed <code>.upatch</code> load, unload, and bracketed attestation lifecycle: freezing <code>__loader.map</code>, verifying ML-DSA-87 in-kernel, running via <code>BPF_PROG_TEST_RUN</code>, pinning in <code>bpffs</code>, and extending TPM <code>0x01818E00</code> before unpinning. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
+</figure>
+
 1. **BPF Load Path**:
-   - Creates and populates `__loader.map` and locks it read-only with **`BPF_MAP_FREEZE`**.
-   - Calls `BPF_PROG_LOAD` with **`BPF_PROG_TYPE_SYSCALL`** (a special eBPF program type permitted to invoke `bpf()` map and program setup operations from inside the kernel, generated by `bpf_object__gen_loader()`), passing the detached ML-DSA-87 CMS signature. The kernel verifies the signature against `.bpf` (`KEY_SPEC_BPF_KEYRING`).
-   - Executes the verified loader in-kernel via **`BPF_PROG_TEST_RUN`** (`kernel = true`, a kernel-internal test-run primitive used here to run the signed loader once), which instantiates the target maps/programs and attaches them.
-   - Pins the resulting links/maps under `/run/shirudo/bpffs`, writes the `security.bpf.shirudo.payload` `xattr`, and extends the TPM NV register with a `shirudo-upatch` event.
+   - Creates and populates `__loader.map` and locks it read-only with **`BPF_MAP_FREEZE`** (like wrapping a Python `dict` in `types.MappingProxyType` so it cannot be mutated after loading).
+   - Calls `BPF_PROG_LOAD` with **`BPF_PROG_TYPE_SYSCALL`** (a special eBPF program type permitted to invoke `bpf()` map and program setup operations from inside the kernel, generated by `bpf_object__gen_loader()`), passing the detached ML-DSA-87 **CMS `SignedData`** signature. The kernel verifies the signature against `.bpf` (`KEY_SPEC_BPF_KEYRING`).
+   - Executes the verified loader in-kernel via **`BPF_PROG_TEST_RUN`** (`kernel = true`, a kernel-internal test-run primitive repurposed here to run the signed loader once), which instantiates the target maps/programs and attaches them.
+   - Pins the resulting links/maps under `/run/shirudo/bpffs` (preventing GC when the CLI exits), writes the `security.bpf.shirudo.payload` `xattr`, and extends the TPM NV register with a `shirudo-upatch` event.
 2. **BPF Unload Path**:
    - Loads the signed unload directive with **`verify_only = true`**—the kernel verifies the ML-DSA-87 signature **without ever executing the loader**.
-   - Performs a **constant-time `xattr` match** against `security.bpf.shirudo.payload`.
+   - Performs a **constant-time `xattr` match** (like `hmac.compare_digest()`, preventing timing side-channels) against `security.bpf.shirudo.payload`.
    - Extends the TPM NV register with `shirudo-unload` **before** unpinning the objects, guaranteeing an unforgeable audit trail even if a crash occurs mid-teardown.
 
 ### Double-Buffered Arenas & Built-in Upatch Packages (`upatches/`)
 
-High-frequency observability packages (such as `upatches/kernel-obs/obs_table.h`) use **double-buffered BPF arena tables** (where a **BPF arena** is a shared memory region mapped directly between eBPF programs and userspace) so readers and writers swap active tables atomically without lock contention. The repository ships concrete, ready-to-build packages under `upatches/`:
+High-frequency observability packages (such as `upatches/kernel-obs/obs_table.h`) use **lockless double-buffered BPF arena tables** (where a **BPF arena** is a shared memory region mapped directly between eBPF programs and userspace—like an `mmap` A/B buffer swap where the kernel writes to buffer A while userspace reads buffer B, then swaps atomically with zero lock contention). The repository ships concrete, ready-to-build packages under `upatches/`:
 
 | Package | Purpose | Mechanism |
 | :--- | :--- | :--- |
@@ -344,7 +355,7 @@ To prove to a remote verifier that a host booted cleanly and loaded only authori
 
 <figure class="mfig">
   <img src="/images/shirudo/attest-evidence.avif" alt="Shirudo TPM 2.0 attestation flow showing PCR 9 nvpcr-init anchor, NV extend index 0x01818E00, opening and closing NV certify, AK quote, and stateless quote-check verification" loading="lazy" />
-  <figcaption>Figure 7 — TPM 2.0 measurement and attestation flow: <code>PCR 9</code> <code>nvpcr-init</code> anchor, <code>0x01818E00</code> NV extend register protected by <code>PolicyOR(written, init)</code>, bracketed <code>NV certify</code> + <code>AK</code> quote, and stateless <code>shirudo-quote-check</code> verification. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
+  <figcaption>Figure 9 — TPM 2.0 measurement and attestation flow: <code>PCR 9</code> <code>nvpcr-init</code> anchor, <code>0x01818E00</code> NV extend register protected by <code>PolicyOR(written, init)</code>, bracketed <code>NV certify</code> + <code>AK</code> quote, and stateless <code>shirudo-quote-check</code> verification. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
 
 ### NV Extend Register `0x01818E00` & `PCR 9` Anchor
@@ -362,13 +373,13 @@ Shirudo defines a `TPM2_NT_EXTEND` non-volatile index at **`0x01818E00`** (`NV_I
 
 ### Bracketed Attestation & Stateless Verification
 
-When `shirudo attest` generates an attestation bundle, it uses an **ECC NIST P-384 Attestation Key (`AK`)** and brackets the quote to prevent race conditions:
+When `shirudo attest` generates an attestation bundle, it uses an **ECC NIST P-384 Attestation Key (`AK`)** and **brackets** the quote (like a before-and-after notarized bank balance check) to prevent **TOCTOU** race conditions:
 
 1. **Opening `NV certify`**: Certifies the current value of `0x01818E00` before quoting.
-2. **TPM Quote**: Quotes the `PCR` bank (including `PCR 9`) with a caller-supplied **nonce** (a one-time random number).
+2. **TPM Quote**: Quotes the `PCR` bank (including `PCR 9`) with a caller-supplied **nonce** (a one-time random number, like `secrets.token_hex(32)`).
 3. **Closing `NV certify`**: Re-certifies `0x01818E00` after the quote—if the opening and closing digests match, no concurrent extend slipped in during attestation.
 
-Operators can run offline **`challenge` / `predict` / `verify`** workflows or pipe evidence through **`shirudo-quote-check`** (`tools/quote-check/`), a stateless streaming verifier that replays `/var/lib/shirudo/eventlog` against the TPM quote and NV certifications.
+Operators can run offline **`challenge` / `predict` / `verify`** workflows or pipe evidence through **`shirudo-quote-check`** (`tools/quote-check/`), a **stateless streaming verifier** (it verifies the quote and replays `/var/lib/shirudo/eventlog` from scratch using only the bundle, without needing a database of past host state).
 
 ### Post-Quantum Key Generation & Signed Revocation
 
@@ -381,17 +392,17 @@ Operators can run offline **`challenge` / `predict` / `verify`** workflows or pi
 
 ### Pull-Based OCI Delivery & `upatch tree` (`builtin-bpm.c`)
 
-Shirudo packages upatches and runtime assets using a **`Beefile`** manifest compiled by `shirudo bpm build` into a deterministic **`.bee` `ustar` archive** (**`ustar`** is the POSIX standard `tar` archive format, built here with reproducible timestamps, sorted entries, and **SPDX SBOM** metadata). Fleets pull updates from an **OCI** registry via **`bpm-index:stable`** and reconcile an append-only **`upatch tree`**:
+Shirudo packages upatches and runtime assets using a **`Beefile`** manifest compiled by `shirudo bpm build` into a **deterministic `.bee` `ustar` archive** (**`ustar`** is the POSIX standard `tar` archive format—like Python's `tarfile` module—built deterministically for byte-for-byte identical output with reproducible timestamps, sorted entries, and **SPDX SBOM** metadata, analogous to a standardized `uv.lock`). Fleets pull updates from an **OCI** registry (a generic artifact store, like PyPI or Docker Hub for signed bundles) via **`bpm-index:stable`** and reconcile an append-only **`upatch tree`**:
 
 - **Target selectors**: Rules match hosts by `kernel_release_prefix`, `architecture`, `kconfig`, and `labels`.
-- **Crash-safe recovery**: In-flight tree transitions write a **`pending.json`** journal so an interrupted reboot cleanly reconciles the expected upatch state.
+- **Crash-safe recovery**: In-flight tree transitions write a **`pending.json`** journal (a write-ahead log / WAL) so an interrupted reboot cleanly reconciles the expected upatch state.
 
 ### OTLP Keepalive & ClickHouse UDF (`builtin-status.c`, `tools/backend/`)
 
 Running `shirudo status --otel` turns each host's TPM attestation into a continuous fleet heartbeat:
 
-1. The host signs a keepalive body with a fresh **TPM quote** and sends it over **OTLP HTTP/TLS** (`builtin-status.c`).
-2. The backend (`tools/backend/`) evaluates each incoming record with a ClickHouse **`tpm_quote_check` UDF**.
+1. The host signs a keepalive body with a fresh **TPM quote** and sends it over **OTLP HTTP/TLS** (`builtin-status.c`, the same wire protocol used by `opentelemetry-python`).
+2. The backend (`tools/backend/`) evaluates each incoming record with a ClickHouse **`tpm_quote_check` UDF** (a custom verification function running inside the ClickHouse analytics DB on ingest).
 3. Cryptographically valid heartbeats route to **`shirudo.keepalive`**; tampered, replayed, or unattested payloads route directly to **`shirudo.rejected`**.
 
 ### Formal Verification & Fuzzing Rigor (`testing/`)
@@ -413,7 +424,7 @@ If you want to try Shirudo without provisioning local hardware first, Isovalent 
 
 ### Prerequisites & Building from Source
 
-The local quickstart requires a Linux host (`x86-64` or `arm64`) with **KVM** (Kernel-based Virtual Machine, Linux's built-in hardware virtualization) readable/writable at `/dev/kvm`, `ulimit -l` set to `unlimited` (so Shirudo can lock sensitive memory pages), Docker or Podman, QEMU, **`swtpm`** (Software TPM, a software-emulated TPM 2.0 device for testing), **`dracut`** (a tool that builds the **`initrd`**—Initial RAM Disk—used during early boot), `jq`, `openssl` (3.5+), and a `clang`/LLVM 23 toolchain with the BPF target at `/usr/bin/clang`. On Ubuntu 24.04, `dracut` 060 also requires one symlink so `systemd-pcrphase-initrd.service` can locate the binary:
+The local quickstart requires a Linux host (`x86-64` or `arm64`) with **KVM** (Kernel-based Virtual Machine, Linux's built-in hardware virtualization) readable/writable at `/dev/kvm`, `ulimit -l` set to `unlimited` (so Shirudo can lock sensitive RAM pages and prevent them from swapping to disk), Docker or Podman, **QEMU** (the open-source VM emulator), **`swtpm`** (Software TPM—a mock software TPM 2.0 device for testing, like `moto` mocking AWS in Python tests), **`dracut`** (a tool that packs the **`initrd`**—Initial RAM Disk—used during early boot), `jq`, `openssl` (3.5+), and a `clang`/LLVM 23 toolchain with the BPF target at `/usr/bin/clang`. On Ubuntu 24.04, `dracut` 060 also requires one symlink so `systemd-pcrphase-initrd.service` can locate the binary:
 
 ```bash
 sudo ln -s systemd-pcrextend /usr/lib/systemd/systemd-pcrphase
