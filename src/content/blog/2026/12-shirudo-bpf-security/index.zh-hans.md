@@ -56,7 +56,7 @@ cardImageAlt: "Shirudo 源码深度解析专题封面，呈现 OpenAI 与 Cisco 
 光知道 Shirudo 会为 eBPF 程序签名还不够——更重要的是看清**当系统真正遭到攻击或失控时，它究竟拦下了什么**。以下通过三个具体的日常与生产环境案例，展示 Shirudo 如何在 Linux 内核层保护 AI Agent、Web 服务器与线上集群。
 
 <figure class="mfig">
-  <img src="/images/shirudo/agent-sandbox-enforcement.avif" alt="图解 Shirudo app-sandbox 如何在 Linux 内核 LSM 边界拦截遭 Prompt Injection 劫持的 AI Agent，阻止启动 bash、通过 curl 外泄 .env 或写入持久化脚本" loading="lazy" />
+  <img src="/images/shirudo/agent-sandbox-enforcement.zh-hans.avif" alt="图解 Shirudo app-sandbox 如何在 Linux 内核 LSM 边界拦截遭 Prompt Injection 劫持的 AI Agent，阻止启动 bash、通过 curl 外泄 .env 或写入持久化脚本" loading="lazy" />
   <figcaption>图 2 — Shirudo 的 <code>app-sandbox</code> 如何围堵遭 Prompt Injection 劫持的 AI Agent：子进程自动继承沙盒策略位，内核 eBPF LSM 挂钩实时阻断未授权的 <code>execve()</code>、对外 <code>connect()</code> 与文件写入——即便进程获取 <code>root</code> 权限也无法解除。来源：改编自 <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a> 的 <code>upatches/app-sandbox/</code>。</figcaption>
 </figure>
 
@@ -153,7 +153,60 @@ write = ["*.php", "*.phar", "*.phtml", "*.pht", "*.php?"]
 
 ---
 
-## 3. 通俗术语速查：掌握核心技术缩写与概念
+## 3. 为什么光靠 Docker、Landlock、seccomp 与 VM 还不够？（各工具适用边界）
+
+工程师常会问：“*我们已经有了 Landlock、`seccomp`、Docker 容器与 microVM，为什么还需要 Shirudo？*”简短的回答是：**每层工具守护的信任边界不同**，一旦攻击者在主机或客户机操作系统内取得 `root` 权限，传统隔离工具就无法阻止他——也无法免重启热修补内核漏洞，或通过硬件 TPM 向远程证明机群的实时防护状态。
+
+| 能力／维度 | **Landlock** | **Docker**（`namespaces` / `cgroups` / `seccomp` / AppArmor） | **VM / microVM**（Hypervisor 虚拟机监控器） | **Shirudo**（签名 eBPF + TPM 2.0） |
+| :--- | :--- | :--- | :--- | :--- |
+| **强制执行层级** | 由进程自身主动启用的内核 **LSM**（`landlock_restrict_self()`） | 共用的宿主机 Linux 内核（资源隔离与系统调用过滤） | 各独立客户机内核*之间*的硬件／Hypervisor 隔离 | 宿主机或客户机 Linux 内核（`bpf-next` LSM、`fmod_ret`、uprobe）+ TPM 2.0 |
+| **能否防御被攻陷的 `root`？** | **否。** 仅限制调用进程及其子进程；沙盒外的 `root` 进程完全不受限 | **否。** 容器共用宿主机内核；容器逃逸或被攻陷的宿主机 `root` 可绕过容器边界 | **VM 之间：可以。VM 内部被攻陷：否**（客户机 `root` 仍掌控客户机内核） | **可以**（在其威胁模型内：没有离线签名密钥的 `root` 无法卸载或致盲策略） |
+| **零重启内核／JVM 热修补** | **否**（仅支持文件系统／网络沙盒） | **否**（须重建镜像或重启容器／内核） | **否**（须重启客户机内核或替换整台 VM） | **是**（`fmod_ret` 内核 CVE 护盾 + 已签名 JVM Byte Buddy 代理） |
+| **硬件 TPM 机群远程证明** | **否** | **否** | **仅限宿主机层**（即使启用 vTPM，仍无已签名的 eBPF 状态日志） | **是**（`NV_INDEX` 扩展写入 + ClickHouse 无状态验证 `TPM2_Quote`） |
+
+用通俗语言拆解各工具的边界，就能看清 Shirudo 补上的拼图：
+
+- **Landlock**（Linux 非特权沙盒机制）属于**自我限制（Self-imposed）**：程序必须主动调用 `landlock_restrict_self()` 来锁住自己与子进程。它无法从外部强制约束未修改的第三方二进制文件，挡不住已经沦陷的 `root` 账号，也无法向远程仪表板提供密码学证明。
+- **Docker**（结合 Linux **namespaces** 视野隔离、**cgroups** 资源配额、**seccomp**〔Secure Computing Mode，系统调用过滤〕与 **AppArmor** 强制访问控制）是在**共用的宿主机内核**上隔离工作负载。正如 Shirudo 的 `Documentation/security/threat-model.rst` 所指出，一旦管理员账号沦陷或出现共用内核的容器逃逸漏洞，容器边界随即失效；而且 Docker 也无法在周五深夜不停机热修补内核 CVE 或为运行中的 JVM 加上防护。
+- **VM 与 microVM** 通过 **Hypervisor** 隔离*不同虚拟机之间*，却无法保护*单一已被攻陷的 VM 内部*。一旦攻击者在云端 VM 内取得 `root`，Hypervisor 并不会阻止他篡改 VM 内的安全代理。Shirudo 官方文档也指出，Shirudo 可直接部署于搭载 **vTPM**（Virtual TPM，虚拟 TPM）与 **UEFI Secure Boot** 的云端 VM 或 microVM *内部*，从客户机内核内部建立防线。
+
+**实务选型建议（诚实的工程准则）：** 如果你运行的是单机或本地容器环境、充分信任宿主机 `root` 且能接受停机重启，那么 **Docker + Landlock + `seccomp`** 更简单且完全够用。**Shirudo** 则是为生产环境、多租户、AI Agent 与边缘／嵌入式机群打造——在这些场景中，就连 `root` 也可能沦陷、重启代价极高，且合规审计要求具备硬件 TPM 的密码学证明。
+
+### 生活化比喻：裸机、容器与 Kubernetes 集群
+
+- **裸机（Bare Metal）**：就像直接焊死在钢筋水泥地基里的防盗锁与监控摄像头。即使小偷偷走了大楼总管家的万能钥匙（`root`），也无法从内部拆掉锁头（`bpf2`／`seal` LSM 闸门与已封装锁定的 `.bpf` 密钥环）或关掉摄像头（`kernel-obs`）。
+- **容器 / Docker（Containers）**：就像在同一栋大楼里共用同一套水电管线与地基（共用的宿主机 Linux 内核）的出租套房。房门锁（`Namespaces` + `seccomp` + `Landlock`）能防住普通租客，但若有人凿穿隔间墙（容器逃逸）或搞定了房东（`root`），Shirudo 会直接在内核的主水电总阀处强制执行规则。
+- **Kubernetes / K8s 集群**：就像管理数百栋公寓大楼（Node 节点）的物业总部。通过 OCI `upatch` 树状选择器（`[upatches.tree.selector.labels]`，例如 `role = ["web"]`），每栋大楼会自动拉取对应住户所需的防护规则，并每天回传经过硬件签名的点名报到（TPM 2.0 `shirudo attest` + OTLP `keepalive` 送进 ClickHouse），证明没有任何门锁遭到破坏。
+
+---
+
+## 4. Shirudo 如何赋能 AI 驱动的入侵检测与闭环防御（及更多实战场景）
+
+<figure class="mfig">
+  <img src="/images/shirudo/ai-intrusion-closed-loop.zh-hans.avif" alt="图解 Shirudo 驱动的 AI 入侵检测与闭环防御管线：从 kernel-obs eBPF 遥测与经 TPM 签名的 OTLP 心跳送入 ClickHouse，到 AI 草拟 .upatch 缓解补丁并由离线 ML-DSA-87 密钥签名闸道放行" loading="lazy" />
+  <figcaption>图 3 — Shirudo 的 AI 驱动入侵检测与闭环防御架构：<code>kernel-obs</code> eBPF 传感器将抗篡改、具 TPM 证明的 OTLP 遥测送入 ClickHouse；AI 事件响应 Agent 关联攻击链并草拟更严格的 <code>.upatch</code> 或 <code>sandbox.toml</code> 策略，最后由离线人类／HSM 签名闸道保有专属 ML-DSA-87 签名权并通过 OCI 推送。来源：改编自 <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+</figure>
+
+除了实时阻断攻击，Shirudo 也解决了 **AI 安全与异常检测管线** 的根本难题：*“垃圾进、垃圾出”的不可信遥测数据*。在普通 Linux 主机上，攻击者取得 `root` 后便能杀掉 EDR 代理、伪造日志或致盲传感器。Shirudo 则将**抗篡改、具 TPM 证明的 OTLP 遥测数据**直接送入 ClickHouse，为 AI 模型提供高信噪比且可信的行为数据。
+
+### 供给 AI 异常检测的抗篡改遥测
+
+- **结构化区间行为增量（`upatches/kernel-obs`）**：`kernel-obs` 软件包（包含 `obs_exec.bpf.c`、`obs_net.bpf.c`、`obs_dns.bpf.c`、`obs_priv.bpf.c`、`obs_file.bpf.c` 与 `userns-unshare-counter.bpf.c`）会导出精简的每个导出区间增量——涵盖执行过的二进制文件、网络对端与流量、DNS 响应、提权转换、敏感文件打开以及 `unshare()` 用户命名空间调用。每条快照均附带 `interval.overflow` 与 `interval.lost` 计数器及 **TPM 签署的 `keepalive` 心跳**，让 AI 检测模型能明确区分“主机很安静”与“遥测被丢弃或遭篡改”。
+- **高置信度的篡改与完整性信号**：Shirudo 会追踪专门用于规避检测与窃取内存的操作——例如 `ptrace`（进程调试／注入）、`/proc/<pid>/mem`、`process_vm_readv`（跨进程内存读取）、`DevMem`（`/dev/mem` 物理内存访问）以及 `KexecSignature`（试图通过 `kexec` 加载未签名内核）。对 AI 入侵检测系统而言，这些篡改计数器一旦飙升，几乎是零误报的入侵后活动指标。
+- **结合离线密钥隔离的 AI 闭环响应**：正如 Shirudo 的 `README.md` 所强调，`.upatch` 程序是小巧、逻辑独立的单元，**无论工程师或 AI Agent 都能阅读、生成与维护**。这催生出一套安全的闭环防御工作流：
+  1. AI 事件响应 Agent 查询 ClickHouse OTLP 数据表，关联出多阶段入侵链。
+  2. AI 自动草拟更严格的 `sandbox.toml` 策略或针对性的 `fmod_ret` `.upatch` 缓解补丁。
+  3. **人工／离线签名闸道**：由于 AI Agent 本身**不持有**离线 **ML-DSA-87** 签名密钥，它会将候选补丁交给人类运维人员或离线签名 HSM（硬件安全模块）签署后再通过 OCI 推送——在不赋予 AI 原始内核签名权限的前提下，快速完成防御闭环。
+
+### 来自 `upatches/` 的更多真实应用场景
+
+- **凭据与持久化文件监控（`kernel-obs/file-watch.list`）**：自动记录任何打开 SSH 密钥（`id_rsa`、`id_ed25519`、`authorized_keys`）、云端／Git／容器机密（`.kube/config`、`.docker/config.json`、`.git-credentials`、`shadow`）或写入持久化路径（`ld.so.preload`、`crontab`、`cron.d/*`、`modules-load.d/*`）的可执行文件、cgroup 与凭据身份——在不阻断正常运维工具的前提下，及早揪出凭据窃取与持久化植入。
+- **容器逃逸早期预警（`userns-unshare-counter`）**：通过单调递增的 OTLP 计数器 `kernel_obs.userns_unshare_calls` 统计每一次请求创建新用户命名空间的 `unshare()` 调用。非特权用户命名空间的异常激增，正是 Linux 内核提权与容器逃逸漏洞利用的典型前兆。
+- **后量子密码学平滑过渡（`tls-pqc-kex` 与 `java-pqc-tls`）**：无需重写旧版应用程序，即可防范“*先窃取留存、待量子计算机问世后再解密*”的威胁。`tls-pqc-kex` 通过 eBPF 在 `nginx` 与 Apache `httpd` 上强制执行 **ML-KEM**（FIPS 203，如 `X25519MLKEM768`）密钥交换；`java-pqc-tls` 则为运行中的 JVM 挂载 BouncyCastle `BCJSSE` 提供者，让旧版 JDK 自动协商混合后量子 TLS 1.3。
+
+---
+
+## 5. 通俗术语速查：掌握核心技术缩写与概念
 
 Shirudo 的代码横跨 Linux 内核内部机制、后量子密码学、硬件信任根与形式化验证。在深入 C 语言源码导读之前，下表先为读者清晰界定文中出现的每个专业术语：
 
@@ -171,13 +224,13 @@ Shirudo 的代码横跨 Linux 内核内部机制、后量子密码学、硬件�
 
 ---
 
-## 4. 系统架构与内核基础设施
+## 6. 系统架构与内核基础设施
 
 Shirudo 的威胁模型假设**攻击者在启动后可能获得任意 `root` 代码执行权限**，但依然无法加载未签名的 eBPF 程序、篡改已固定的安全策略、伪造 TPM 度量记录，或欺骗远程证明（Attestation）。
 
 <figure class="mfig">
   <img src="/images/shirudo/architecture.avif" alt="Shirudo 系统架构图，展示固定的 bpf-next 内核、builtin-init 启动早期锁定流程、bpf2 与 seal LSM 以及用户态 CLI" loading="lazy" />
-  <figcaption>图 3 — Shirudo 系统架构：固定的 <code>bpf-next</code> 内核基础、启动早期 <code>builtin-init.c</code> 封装锁定、<code>bpf2</code> / <code>seal</code> LSM 闸门与用户态控制平面。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+  <figcaption>图 4 — Shirudo 系统架构：固定的 <code>bpf-next</code> 内核基础、启动早期 <code>builtin-init.c</code> 封装锁定、<code>bpf2</code> / <code>seal</code> LSM 闸门与用户态控制平面。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
 ### 固定的 `bpf-next` 内核与 Signed-Loader ABI
@@ -214,18 +267,18 @@ Shirudo 的威胁模型假设**攻击者在启动后可能获得任意 `root` �
 
 <figure class="mfig">
   <img src="/images/shirudo/trust-boundaries.avif" alt="Shirudo 信任边界图，展示离线签名私钥与不可信 root 用户态、内核 eBPF LSM 闸门及硬件 TPM 2.0 之间的隔离" loading="lazy" />
-  <figcaption>图 4 — Shirudo 信任边界：通过内核密钥环封装、<code>bpf2</code>／<code>seal</code> LSM 与 TPM 2.0 硬件保护，将离线 ML-DSA-87 签名权限与不可信的 <code>root</code> 用户态彻底隔离。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+  <figcaption>图 5 — Shirudo 信任边界：通过内核密钥环封装、<code>bpf2</code>／<code>seal</code> LSM 与 TPM 2.0 硬件保护，将离线 ML-DSA-87 签名权限与不可信的 <code>root</code> 用户态彻底隔离。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
 ---
 
-## 5. `.upatch` 容器格式、签名加载器与内置软件包
+## 7. `.upatch` 容器格式、签名加载器与内置软件包
 
 由于启动后 `bpf_gates` 会封锁任意的 `bpf()` 调用，所有运行时的策略、观测探针或热补丁都必须封装在经过签名的 **`.upatch`** 容器中（`include/shirudo/upatch.h`、`builtin-upatch.c`）。
 
 <figure class="mfig">
   <img src="/images/shirudo/upatch-layout.avif" alt="小端序 .upatch 容器二进制布局图，显示 360 字节的 upatch_header、加载器指令、含 SGTR 尾标的数据区段与分离式 ML-DSA-87 CMS 签名" loading="lazy" />
-  <figcaption>图 5 — 小端序 <code>.upatch</code> 容器二进制布局：360 字节 <code>upatch_header</code>（<code>SHRDUNAP</code>）、eBPF 加载器指令、由 <code>SGTR</code> 尾标索引的已签名区段，以及分离式 ML-DSA-87 CMS <code>SignedData</code>。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+  <figcaption>图 6 — 小端序 <code>.upatch</code> 容器二进制布局：360 字节 <code>upatch_header</code>（<code>SHRDUNAP</code>）、eBPF 加载器指令、由 <code>SGTR</code> 尾标索引的已签名区段，以及分离式 ML-DSA-87 CMS <code>SignedData</code>。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
 ### 二进制格式与防拆分尾标（`include/shirudo/upatch.h`）
@@ -274,13 +327,13 @@ Shirudo 的威胁模型假设**攻击者在启动后可能获得任意 `root` �
 
 ---
 
-## 6. TPM 2.0 度量寄存器、远程证明与密钥管理
+## 8. TPM 2.0 度量寄存器、远程证明与密钥管理
 
 为了向远程验证者证明主机确实以干净状态启动且仅加载了授权的 upatch，Shirudo 在 `builtin-attest.c`、`builtin-keys.c`、`builtin-genkey.c` 与 `tools/quote-check/` 中构建了一套仅可追加（Append-only）的硬件度量链。
 
 <figure class="mfig">
   <img src="/images/shirudo/attest-evidence.avif" alt="Shirudo TPM 2.0 远程证明流程图，显示 PCR 9 nvpcr-init 锚点、0x01818E00 NV 扩展索引、前后夹击的 NV certify、AK Quote 与无状态 quote-check 验证" loading="lazy" />
-  <figcaption>图 6 — Shirudo TPM 2.0 度量与远程证明流程：<code>PCR 9</code> <code>nvpcr-init</code> 锚点、受 <code>PolicyOR(written, init)</code> 保护的 <code>0x01818E00</code> NV 扩展寄存器、前后夹击的 <code>NV certify</code> + <code>AK</code> Quote，以及无状态的 <code>shirudo-quote-check</code> 验证器。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+  <figcaption>图 7 — Shirudo TPM 2.0 度量与远程证明流程：<code>PCR 9</code> <code>nvpcr-init</code> 锚点、受 <code>PolicyOR(written, init)</code> 保护的 <code>0x01818E00</code> NV 扩展寄存器、前后夹击的 <code>NV certify</code> + <code>AK</code> Quote，以及无状态的 <code>shirudo-quote-check</code> 验证器。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
 ### NV 扩展寄存器 `0x01818E00` 与 `PCR 9` 锚点
@@ -313,7 +366,7 @@ Shirudo 在 **`0x01818E00`**（定义于 `util/paths.h` 的 `NV_INDEX`）定义�
 
 ---
 
-## 7. OCI 分发、OpenTelemetry 心跳与形式化验证
+## 9. OCI 分发、OpenTelemetry 心跳与形式化验证
 
 ### 拉取式 OCI 分发与 `upatch tree`（`builtin-bpm.c`）
 
@@ -343,7 +396,7 @@ Shirudo 通过 **`Beefile`** 清单文件，使用 `shirudo bpm build` 编译出
 
 ---
 
-## 8. 实战指南：Shirudo 快速上手与端到端 CLI 工作流
+## 10. 实战指南：Shirudo 快速上手与端到端 CLI 工作流
 
 如果你想先在不配置本地硬件的情况下体验 Shirudo，Isovalent 在浏览器中提供了交互式实验环境：[Shirudo Getting Started Lab](https://labs.isovalent.com/#/lab/shirudo-getting-started)。若要在本地完整演练整个生命周期，Shirudo 的官方快速指南会启动一台本地测试目标虚拟机（VM），并应用与生产环境完全一致的内核 LSM 与 TPM 策略。
 
@@ -454,7 +507,7 @@ make -C testing vm-clean VM_NAME=quickstart
 
 ---
 
-## 9. 给安全与系统工程师的关键启示
+## 11. 给安全与系统工程师的关键启示
 
 1. **内核层级的 `root` 权限分离**：通过在 `builtin-init.c` 中封装 `KEY_SPEC_BPF_KEYRING` 并将 `bpf_gates` 放在最后挂载，Shirudo 成功把“加载未签名 eBPF”从 `root` 的能力集中剥离，让离线保存的 ML-DSA-87 密钥成为真正的策略权威根源。
 2. **先审计、再卸载**：先将事件扩展写入 `0x01818E00` *再*解除 upatch 固定，并以前后两次 `NV certify` 夹击 TPM Quote，精准封堵了运行时远程证明常见的 TOCTOU（检查时间与使用时间差）漏洞。

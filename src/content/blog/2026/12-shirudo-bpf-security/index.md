@@ -153,7 +153,60 @@ That buys operations teams critical breathing room to schedule a clean PHP upgra
 
 ---
 
-## 3. Plain-Language Primer: Key Acronyms & Concepts
+## 3. Why Docker, Landlock, seccomp, and VMs Alone Aren't Enough (When to Use What)
+
+A common engineering question is: *"We already have Landlock, `seccomp`, Docker containers, and microVMs—why add Shirudo?"* The short answer is that **each layer defends a different trust boundary**, and none of the traditional tools protect you once an attacker gains `root` inside the host or guest OS—nor can they live-patch a kernel vulnerability or prove fleet-wide runtime state via hardware TPM.
+
+| Capability / Dimension | **Landlock** | **Docker** (`namespaces` / `cgroups` / `seccomp` / AppArmor) | **VM / microVM** (Hypervisor) | **Shirudo** (Signed eBPF + TPM 2.0) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Enforcement Layer** | In-kernel **LSM** opted into by the process itself (`landlock_restrict_self()`) | Shared host Linux kernel (resource isolation + syscall filtering) | Hardware/hypervisor isolation *between* separate guest kernels | Host or guest Linux kernel (`bpf-next` LSM, `fmod_ret`, uprobes) + TPM 2.0 |
+| **Protects Against Compromised `root`?** | **No.** Only restricts the calling process and its children; a `root` process outside it is unconstrained | **No.** Containers share the host kernel; container escapes or compromised host `root` bypass container walls | **Between VMs: Yes.** **Inside a compromised VM: No** (guest `root` owns the guest kernel) | **Yes** (within its threat model: `root` without the offline signing key cannot unload or blind policies) |
+| **Zero-Reboot Kernel / JVM Hotpatching** | **No** (filesystem/network sandboxing only) | **No** (requires container/kernel rebuild or restart) | **No** (requires guest kernel reboot or VM replacement) | **Yes** (`fmod_ret` kernel CVE shields + signed JVM Byte Buddy agents) |
+| **Hardware TPM Fleet Proof** | **No** | **No** | **Host-level only** (unless guest has vTPM, still no signed eBPF state log) | **Yes** (`NV_INDEX` extend + `TPM2_Quote` verified statelessly in ClickHouse) |
+
+In plain language, here is where each tool stops and where Shirudo picks up:
+
+- **Landlock** (a Linux unprivileged sandboxing mechanism) is **self-imposed**: a program must explicitly call `landlock_restrict_self()` to restrict itself and its future children. It cannot enforce rules on unmodified third-party binaries from the outside, cannot stop an already-compromised `root` account, and provides no cryptographic attestation to a remote dashboard.
+- **Docker** (using Linux **namespaces** for visibility isolation, **cgroups** for resource quotas, **seccomp** [Secure Computing Mode] for system-call filtering, and **AppArmor** for mandatory access control) isolates workloads on a **shared host kernel**. As Shirudo's `Documentation/security/threat-model.rst` highlights, a compromised administrator account or a container-escape exploit against that shared kernel bypasses container boundaries—and Docker cannot hotpatch a Friday-night kernel CVE or instrument a running JVM without restarting it.
+- **VMs and microVMs** use a **hypervisor** to isolate *between* virtual machines, not *inside* a compromised guest OS. Once an attacker gains `root` inside a cloud VM, the hypervisor does not stop them from tampering with agents inside that VM. In fact, Shirudo's documentation notes that Shirudo can run **inside** cloud VMs and microVMs backed by a **vTPM** (Virtual TPM) and **UEFI Secure Boot** to protect the guest kernel from within.
+
+**When to use what (an honest engineering rule of thumb):** If you are running a single-machine or local container setup where you already trust the host `root` account and can afford reboots, **Docker + Landlock + `seccomp`** is simpler and completely sufficient. **Shirudo** is purpose-built for production, multi-tenant, AI-agent, and edge/embedded fleets where even `root` might be compromised, reboots are expensive, and compliance requires cryptographic TPM proof.
+
+### Everyday Analogies: Bare Metal, Containers, and Kubernetes
+
+- **Bare Metal**: Think of steel-reinforced building locks and security cameras wired directly into the concrete foundation. Even if an intruder steals the building superintendent's master key (`root`), they cannot unscrew the locks (`bpf2` / `seal` LSM gates + sealed `.bpf` keyring) or turn off the cameras (`kernel-obs`) from inside.
+- **Containers (Docker)**: Like rented rooms sharing the same building's plumbing and foundation (the shared host Linux kernel). Room locks (`Namespaces` + `seccomp` + `Landlock`) keep normal tenants in, but if someone breaks through the drywall (container escape) or compromises the landlord (`root`), Shirudo enforces rules directly at the main utility valves inside the kernel.
+- **Kubernetes (K8s)**: Like a property-management headquarters governing hundreds of apartment buildings (Nodes). Using OCI `upatch` tree selectors (`[upatches.tree.selector.labels]`, e.g., `role = ["web"]`), each building automatically pulls only the security rules meant for its tenants, and sends hardware-signed daily check-ins (TPM 2.0 `shirudo attest` + OTLP `keepalive` to ClickHouse) proving no lock was tampered with.
+
+---
+
+## 4. How Shirudo Enables AI-Driven Intrusion Detection & Closed-Loop Defense (Plus More Use Cases)
+
+<figure class="mfig">
+  <img src="/images/shirudo/ai-intrusion-closed-loop.avif" alt="Diagram showing Shirudo's closed-loop AI intrusion detection and defense pipeline from kernel-obs eBPF telemetry and TPM-signed OTLP keepalives in ClickHouse to AI-drafted .upatch mitigations gated by an offline ML-DSA-87 signing key" loading="lazy" />
+  <figcaption>Figure 3 — Closed-loop AI-driven intrusion detection and defense with Shirudo: <code>kernel-obs</code> eBPF sensors stream tamper-resistant, TPM-attested OTLP telemetry into ClickHouse; an AI incident-response agent correlates attack chains and drafts a tighter <code>.upatch</code> or <code>sandbox.toml</code> policy, while an offline human/HSM signing gate retains exclusive ML-DSA-87 authority before pushing via OCI. Source: adapted from <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
+</figure>
+
+Beyond blocking attacks in real time, Shirudo solves a fundamental problem for **AI security and anomaly-detection pipelines**: *garbage-in, garbage-out telemetry*. On a standard Linux host, an attacker who reaches `root` can kill the EDR agent, spoof logs, or blind sensors. Shirudo feeds **tamper-resistant, TPM-attested OTLP telemetry** directly into ClickHouse, giving AI models high-signal, trustworthy behavioral data.
+
+### Tamper-Resistant Telemetry for AI Anomaly Detection
+
+- **Structured Per-Interval Behavioral Deltas (`upatches/kernel-obs`)**: The `kernel-obs` package (`obs_exec.bpf.c`, `obs_net.bpf.c`, `obs_dns.bpf.c`, `obs_priv.bpf.c`, `obs_file.bpf.c`, and `userns-unshare-counter.bpf.c`) exports compact per-interval deltas—covering executed binaries, network peers and byte volumes, DNS answers, privilege transitions, sensitive file opens, and `unshare()` user-namespace calls. Every snapshot tracks `interval.overflow` and `interval.lost` counters alongside **TPM-signed `keepalive` heartbeats**, so an AI detector knows whether a sudden silence means "quiet host" or "dropped/tampered telemetry."
+- **High-Confidence Tamper & Integrity Signals**: Shirudo tracks specific evasion and memory-scraping attempts—such as `ptrace` (process debugging/injection), `/proc/<pid>/mem`, `process_vm_readv` (cross-process memory reads), `DevMem` (`/dev/mem` physical memory access), and `KexecSignature` (attempts to load an unsigned replacement kernel via `kexec`). For an AI intrusion detector, a spike in these tamper counters is a near-zero-false-positive indicator of active post-exploitation.
+- **Closed-Loop AI Response with Offline Key Separation**: As Shirudo's `README.md` explicitly notes, `.upatch` programs are small, logically contained units that **both engineers and AI agents can read, generate, and maintain**. This enables a safe closed-loop defense workflow:
+  1. An AI incident-response agent queries ClickHouse OTLP tables and correlates a multi-step intrusion chain.
+  2. The AI drafts a tighter `sandbox.toml` policy or a targeted `fmod_ret` `.upatch` mitigation.
+  3. **Human / Offline Signing Gate**: Because the AI agent does *not* hold the offline **ML-DSA-87** signing key, it hands the candidate patch to a human operator or offline signing HSM (Hardware Security Module) to sign and push via OCI—closing the loop rapidly without granting an AI raw kernel-signing authority.
+
+### More Real-World Use Cases from `upatches/`
+
+- **Credential & Persistence File Watch (`kernel-obs/file-watch.list`)**: Automatically records the executable, cgroup, and credentials of any process opening SSH keys (`id_rsa`, `id_ed25519`, `authorized_keys`), cloud/git/container secrets (`.kube/config`, `.docker/config.json`, `.git-credentials`, `shadow`), or write-access persistence targets (`ld.so.preload`, `crontab`, `cron.d/*`, `modules-load.d/*`)—catching credential theft and persistence early without blocking legitimate ops tools.
+- **Container-Escape Early Warning (`userns-unshare-counter`)**: Counts every `unshare()` call requesting a new user namespace via the monotonic OTLP counter `kernel_obs.userns_unshare_calls`. Sudden spikes in unprivileged user-namespace creation are a classic precursor to Linux kernel privilege-escalation and container-escape exploits.
+- **Post-Quantum Cryptography Transition (`tls-pqc-kex` & `java-pqc-tls`)**: Protects against *"harvest now, decrypt later"* quantum threats without rewriting legacy applications. `tls-pqc-kex` enforces **ML-KEM** (FIPS 203, e.g., `X25519MLKEM768`) key exchange on `nginx` and Apache `httpd` via eBPF, while `java-pqc-tls` attaches BouncyCastle's `BCJSSE` provider to running JVMs so older JDKs negotiate hybrid post-quantum TLS 1.3 automatically.
+
+---
+
+## 5. Plain-Language Primer: Key Acronyms & Concepts
 
 Shirudo spans kernel internals, post-quantum cryptography, hardware roots of trust, and formal verification. Before walking through the C source code, here is a quick reference for every technical term used throughout this analysis:
 
@@ -171,13 +224,13 @@ Shirudo spans kernel internals, post-quantum cryptography, hardware roots of tru
 
 ---
 
-## 4. Architecture & Kernel Foundation
+## 6. Architecture & Kernel Foundation
 
 Shirudo's threat model assumes **an adversary can achieve arbitrary `root` code execution after boot**, yet must not be able to load unsigned eBPF programs, tamper with pinned security policies, forge TPM measurements, or spoof remote attestation.
 
 <figure class="mfig">
   <img src="/images/shirudo/architecture.avif" alt="Shirudo system architecture showing the pinned bpf-next kernel, builtin-init early boot sequence, bpf2 and seal LSMs, and userspace CLI" loading="lazy" />
-  <figcaption>Figure 3 — Shirudo system architecture: pinned <code>bpf-next</code> kernel foundation, early-boot <code>builtin-init.c</code> sealing, <code>bpf2</code> / <code>seal</code> LSM gates, and userspace control plane. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
+  <figcaption>Figure 4 — Shirudo system architecture: pinned <code>bpf-next</code> kernel foundation, early-boot <code>builtin-init.c</code> sealing, <code>bpf2</code> / <code>seal</code> LSM gates, and userspace control plane. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
 
 ### Pinned `bpf-next` Kernel & Signed-Loader ABI
@@ -214,18 +267,18 @@ When the system boots (typically inside an `initrd` or `UKI` backed by `dm-verit
 
 <figure class="mfig">
   <img src="/images/shirudo/trust-boundaries.avif" alt="Shirudo trust boundaries separating the offline signing key from untrusted root userspace, kernel eBPF LSM gates, and hardware TPM 2.0" loading="lazy" />
-  <figcaption>Figure 4 — Trust boundaries in Shirudo: separating the offline ML-DSA-87 signing authority from untrusted <code>root</code> userspace via kernel keyring sealing, <code>bpf2</code>/<code>seal</code> LSMs, and TPM 2.0 hardware protection. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
+  <figcaption>Figure 5 — Trust boundaries in Shirudo: separating the offline ML-DSA-87 signing authority from untrusted <code>root</code> userspace via kernel keyring sealing, <code>bpf2</code>/<code>seal</code> LSMs, and TPM 2.0 hardware protection. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
 
 ---
 
-## 5. `.upatch` Container, Signed Loader & Built-in Packages
+## 7. `.upatch` Container, Signed Loader & Built-in Packages
 
 Because `bpf_gates` blocks arbitrary `bpf()` usage after boot, every runtime policy, probe, or hotpatch must arrive inside a signed **`.upatch`** container (`include/shirudo/upatch.h`, `builtin-upatch.c`).
 
 <figure class="mfig">
   <img src="/images/shirudo/upatch-layout.avif" alt="Binary layout of the little-endian .upatch container showing the 360-byte upatch_header, loader instructions, data with SGTR trailer, and detached ML-DSA-87 CMS signature" loading="lazy" />
-  <figcaption>Figure 5 — Binary layout of the little-endian <code>.upatch</code> container: 360-byte <code>upatch_header</code> (<code>SHRDUNAP</code>), eBPF loader instructions, signed sections indexed by the <code>SGTR</code> trailer, and detached ML-DSA-87 CMS <code>SignedData</code>. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
+  <figcaption>Figure 6 — Binary layout of the little-endian <code>.upatch</code> container: 360-byte <code>upatch_header</code> (<code>SHRDUNAP</code>), eBPF loader instructions, signed sections indexed by the <code>SGTR</code> trailer, and detached ML-DSA-87 CMS <code>SignedData</code>. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
 
 ### Binary Format & Anti-Split Trailer (`include/shirudo/upatch.h`)
@@ -274,13 +327,13 @@ High-frequency observability packages (such as `upatches/kernel-obs/obs_table.h`
 
 ---
 
-## 6. TPM 2.0 Measurement Register, Attestation & Key Management
+## 8. TPM 2.0 Measurement Register, Attestation & Key Management
 
 To prove to a remote verifier that a host booted cleanly and loaded only authorized upatches, Shirudo builds an append-only hardware measurement chain in `builtin-attest.c`, `builtin-keys.c`, `builtin-genkey.c`, and `tools/quote-check/`.
 
 <figure class="mfig">
   <img src="/images/shirudo/attest-evidence.avif" alt="Shirudo TPM 2.0 attestation flow showing PCR 9 nvpcr-init anchor, NV extend index 0x01818E00, opening and closing NV certify, AK quote, and stateless quote-check verification" loading="lazy" />
-  <figcaption>Figure 6 — TPM 2.0 measurement and attestation flow: <code>PCR 9</code> <code>nvpcr-init</code> anchor, <code>0x01818E00</code> NV extend register protected by <code>PolicyOR(written, init)</code>, bracketed <code>NV certify</code> + <code>AK</code> quote, and stateless <code>shirudo-quote-check</code> verification. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
+  <figcaption>Figure 7 — TPM 2.0 measurement and attestation flow: <code>PCR 9</code> <code>nvpcr-init</code> anchor, <code>0x01818E00</code> NV extend register protected by <code>PolicyOR(written, init)</code>, bracketed <code>NV certify</code> + <code>AK</code> quote, and stateless <code>shirudo-quote-check</code> verification. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
 
 ### NV Extend Register `0x01818E00` & `PCR 9` Anchor
@@ -313,7 +366,7 @@ Operators can run offline **`challenge` / `predict` / `verify`** workflows or pi
 
 ---
 
-## 7. OCI Delivery, OpenTelemetry Keepalive & Formal Verification
+## 9. OCI Delivery, OpenTelemetry Keepalive & Formal Verification
 
 ### Pull-Based OCI Delivery & `upatch tree` (`builtin-bpm.c`)
 
@@ -343,7 +396,7 @@ Few security agents back their C and eBPF code with multi-layered formal methods
 
 ---
 
-## 8. How to Use Shirudo: Quickstart & End-to-End CLI Workflow
+## 10. How to Use Shirudo: Quickstart & End-to-End CLI Workflow
 
 If you want to try Shirudo without provisioning local hardware first, Isovalent hosts a browser-based interactive environment at the [Shirudo Getting Started Lab](https://labs.isovalent.com/#/lab/shirudo-getting-started). To run the full lifecycle locally, Shirudo's [Quickstart](https://docs.shirudo.dev/) boots a local test target VM that enforces the exact same kernel LSM and TPM policies as a production host.
 
@@ -454,7 +507,7 @@ Note that unloading does not revert the TPM measurement register—it advances t
 
 ---
 
-## 9. Key Takeaways for Security & Systems Engineers
+## 11. Key Takeaways for Security & Systems Engineers
 
 1. **Kernel-enforced root separation**: By sealing `KEY_SPEC_BPF_KEYRING` and attaching `bpf_gates` last in `builtin-init.c`, Shirudo removes unsigned eBPF loading from `root`'s capabilities—turning an offline ML-DSA-87 key into the true root of policy authority.
 2. **Auditability before teardown**: Extending `0x01818E00` *before* unpinning an upatch and bracketing quotes with opening/closing `NV certify` closes classic TOCTOU (Time-of-Check to Time-of-Use) gaps in runtime attestation.
