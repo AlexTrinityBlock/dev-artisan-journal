@@ -49,6 +49,15 @@ The repository ships eight ready-to-build packages under `upatches/` (plus `test
 | **`java-base64`** | JVM userspace (`-javaagent`) | JDK Class-File API agent guarding `java.util.Base64$Decoder.decode0` against the x64 AVX-512 tail-underflow bug (`CVE-2026-114938`) before native code writes past the destination array. |
 | **`java-watch`** | Kernel/Proc (observe-only) | Lists running JVMs (`libjvm.so` mappings) and reports which sealed `/run/shirudo-java/*.jar` agents each opened—exposing unpatched JVMs (started early, in containers, or missing `JAVA_TOOL_OPTIONS`). |
 
+### Why Are Half of the Built-in `upatches/` for Java?
+
+Shirudo does not favor Java because of language preference—it comes down to **two practical facts**:
+
+1. **Kernel eBPF cannot see inside a JVM's Java logic**: Bugs like SQL injection inside a `Statement`, Base64 parsing overflows, or TLS cipher choices happen inside **Java method calls** inside the JVM. To the Linux kernel, that just looks like a `java` process sending bytes over a TCP socket—eBPF cannot read Java method arguments or rewrite JDBC checks.
+2. **Java already has a built-in "no-recompile plugin hook" (`-javaagent`)**: Unlike Python, Go, or C++, Java lets operations teams attach a signed `.jar` agent via `JAVA_TOOL_OPTIONS` at JVM startup without editing or recompiling legacy enterprise apps.
+
+In short, **kernel eBPF + TPM remain Shirudo's primary defense for all workloads** (Python, Go, C++, containers, AI agents), while **Java upatches** act as a signed application-layer shield for legacy enterprise JVMs—with one clear caveat: a Java upatch only loads when a JVM **starts** (already-running JVMs keep their old agents until restarted).
+
 ---
 
 ## 2. How Shirudo Makes AI Agents & Everyday Apps Safer: Concrete Demos & Scenarios

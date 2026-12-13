@@ -49,6 +49,15 @@ cardImageAlt: "Shirudo 原始碼深度解析專題封面，呈現 OpenAI 與 Cis
 | **`java-base64`** | JVM 使用者空間（`-javaagent`） | 基於 JDK Class-File API 的 Java Agent，保護 `java.util.Base64$Decoder.decode0` 免受 x64 AVX-512 尾端下溢漏洞（`CVE-2026-114938`）影響，在原生指令越界寫入前即拒絕惡意輸入。 |
 | **`java-watch`** | 核心／行程（僅觀測） | 列出主機上執行中的 JVM（映射 `libjvm.so` 的行程）與各 JVM 開啟的 `/run/shirudo-java/*.jar` 密封代理程式，藉此揪出未被保護的 JVM（如早於套件啟動、位於容器內或未套用 `JAVA_TOOL_OPTIONS` 者）。 |
 
+### 為什麼內建 `upatches/` 有一半都是 Java？對 Java 特別好嗎？
+
+並不是 Shirudo 偏心 Java，而是因為**兩個現實原因剛好碰在一起**：
+
+1. **核心層的 eBPF 看不懂 JVM 虛擬機裡面的業務邏輯**：像 SQL 注入、Base64 解析溢位或 TLS 加密套件設定，都發生在 **Java 程式內部的方法呼叫**。在作業系統核心眼裡，那只是一支 `java` 行程在傳送一般網路封包，eBPF 沒辦法在核心層拆解 Java 類別與參數驗證。
+2. **Java 天生有「免改碼、免重編」的標準外掛機制（`-javaagent`）**：跟 Python、Go 或 C++ 不同，Java 允許維運人員透過 `JAVA_TOOL_OPTIONS` 在 JVM 啟動時自動掛載 `.jar` 外掛，不用等開發團隊花幾週重編舊系統。
+
+白話來說：**Linux 核心層的 eBPF + TPM 才是所有語言（Python、Go、C++、容器、AI Agent）共同的主防線**；而 **Java upatch** 則是替企業大量「祖傳 Java 微服務」多補的一層應用防護盾。唯一要注意的是：Java upatch 只在 **JVM 啟動時**載入，已經在跑的舊 JVM 要重啟一次才會吃進新外掛。
+
 ---
 
 ## 2. Shirudo 如何讓 AI Agent 與日常應用更安全：具體實戰案例與示範
