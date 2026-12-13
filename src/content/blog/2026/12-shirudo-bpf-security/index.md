@@ -14,7 +14,7 @@ cardImageAlt: "Editorial cover for Shirudo source-code deep dive featuring OpenA
 
 # Shirudo Source-Code Deep Dive: OpenAI & Cisco's Signed eBPF Linux Security Platform
 
-**Shirudo** (`shirudo-dev/shirudo`), jointly introduced by **OpenAI** and **Cisco** (including Cisco's Isovalent eBPF engineering team), is an open-source Linux runtime security platform designed to enforce kernel-level observability, hotpatching, and mandatory access control even when an attacker or rogue workload obtains **`root` privileges**—as long as they do not hold the operator's offline signing key (a cryptographic "official seal" kept off the server so attackers cannot forge valid security updates). Rather than trusting traditional mutable userspace daemons (normal background processes like a Python/FastAPI server) or unsigned kernel modules, Shirudo anchors trust in a pinned Linux kernel (the OS's privileged core referee) with **eBPF** (Extended Berkeley Packet Filter—think of it as a safe, built-in "plugin engine" inside the Linux kernel that lets verified mini-programs observe or block system behavior without rebooting or crashing the OS) program signing, seals the `bpf()` system call during early boot, packages runtime policies into post-quantum (**PQC**, Post-Quantum Cryptography) **ML-DSA-87** signed **`.upatch`** containers (micropatches: tiny, self-contained signed security patch bundles—typically tens of kilobytes—carrying eBPF kernel policies, live CVE hotpatches, or Java Agent rules that can be loaded and unloaded without rebooting), records every state transition into a **TPM 2.0** (Trusted Platform Module 2.0—a hardware notary chip soldered onto the motherboard) measurement register, and verifies fleet health through stateless cryptographic attestation and formal proofs.
+On normal Linux, **`root` is king**: if an attacker or a hijacked AI Agent steals `root` privileges, they can kill security agents, unload kernel modules, and blind the entire operating system. **Shirudo** (`shirudo-dev/shirudo`), jointly introduced by **OpenAI** and **Cisco** (including Cisco's Isovalent eBPF team), solves this by moving the defense line **below `root`, directly into the Linux Kernel itself**. Even if an intruder compromises a machine and becomes `root`, they still cannot disable monitoring, escape sandboxes, or tamper with live security patches—as long as they do not hold the operator's offline signing key.
 
 <p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a> · <a href="https://openai.com/index/introducing-shirudo/" target="_blank" rel="noopener noreferrer">Introducing Shirudo (OpenAI)</a> · <a href="https://isovalent.com/blog/post/cisco-openai-shirudo/" target="_blank" rel="noopener noreferrer">Cisco and OpenAI Introduce Shirudo (Isovalent)</a> · <a href="https://docs.shirudo.dev/" target="_blank" rel="noopener noreferrer">Shirudo Documentation (docs.shirudo.dev)</a></p>
 
@@ -23,14 +23,48 @@ cardImageAlt: "Editorial cover for Shirudo source-code deep dive featuring OpenA
   <figcaption>Figure 1 — End-to-end operational flow of Shirudo: offline ML-DSA-87 signing, kernel keyring verification, eBPF LSM enforcement, and TPM 2.0 measurement attestation. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
 
-> **30-Second Plain-Language Primer (Before You Dive In):**
-> 1. **What are eBPF & LSM?** Think of the Linux kernel as an **airport control tower**. **eBPF** is a hot-swappable, Verifier-checked safety microchip that runs inside the kernel without rebooting or crashing the OS, and **LSM** (Linux Security Modules) are standardized security turnstiles at sensitive kernel doorways (`execve`, `open`, `connect`) where eBPF chips decide *Allow* or *Deny*. *(Details in Section 5.)*
-> 2. **What is a `.upatch` "container"? (Not Docker!)** It is **not** a Docker runtime container (a running process/filesystem sandbox). It is a **sealed, tamper-evident armored courier parcel**—a static single binary file (≤ 16 MiB, like a `.zip` or `.mp4` file container) bundling the patch payload and its ML-DSA-87 cryptographic seal. *(Details in Section 7.)*
-> 3. **If even `root` can't load unsigned eBPF, who loads the first one—and why can't a virus?** Normal users cannot load eBPF (`CAP_BPF` required), though on traditional Linux a compromised `root` *can* load malicious eBPF freely. In Shirudo, **`shirudo init` (PID 1)** runs *first* from a read-only, hardware-verified boot image (`UEFI Secure Boot` + `dm-verity`), enrolls the public keyring, attaches `bpf2`/`seal` guards, and **locks `bpf_gates` as the final step** before any app or `root` shell starts—so afterward, even `root` (or a virus holding `root`) cannot load unsigned eBPF (`-EPERM`). *(Details in Section 6.)*
+---
+
+## 1. Starting from the Linux Kernel: Why `root` Breaks Traditional Security and How Shirudo Builds Up
+
+To understand why Shirudo is designed the way it is, it helps to start from the bottom—the **Linux Kernel**—and build upward one layer at a time.
+
+### Step 1 — The Linux Kernel & `root`'s Blind Spot
+
+Every Linux machine is split into two worlds:
+- **Userspace** is where your applications live—Python scripts, FastAPI servers, databases, Docker containers, AI agents, and even interactive `root` shells.
+- The **Linux Kernel** is the building's **central security & air-traffic control tower**. Whenever any userspace program wants to open a file (`open`), start a subprocess (`execve`), or connect to the network (`connect`), it must cross the **`syscall` (system call) border** and ask the kernel to perform the action.
+
+Traditional Linux security tools run as normal background daemons in userspace—and the kernel obeys `root` blindly. If an attacker exploits a bug or hijacks an AI agent and escalates to **`root`**, they stand at the same privilege level as the security daemon: they can simply kill the agent, delete logs, or load malicious code into the kernel, leaving the OS completely blind.
+
+### Step 2 — eBPF & LSM: Hot-Swappable Security Turnstiles Inside the Kernel
+
+To stop `root`, the defense has to live **inside the kernel control tower**, not in userspace. Historically, adding a new security check to the kernel meant either recompiling and rebooting the entire OS, or loading a raw kernel module where one buggy pointer dereference crashes the machine (**Kernel Panic**). Shirudo avoids both using two built-in Linux mechanisms:
+
+- **LSM (Linux Security Modules)** are **standardized security turnstiles** already built into every sensitive doorway inside the kernel ("about to execute a program," "about to open a file," "about to open a network socket").
+- **eBPF (Extended Berkeley Packet Filter)** is a **hot-swappable, safety-inspected microchip** for that control tower. Before the kernel accepts any eBPF program, its built-in **Verifier** inspects every instruction to prove there are **no infinite loops** and **no out-of-bounds memory accesses**.
+
+By snapping eBPF microchips onto LSM turnstiles (**eBPF LSM**), Shirudo can inspect or block dangerous syscalls at native speed **without rebooting and without risking a crash**—and when an attacker or hijacked AI agent tries to open `.env` or spawn `bash`, the turnstile blocks it on the spot even if the caller is `root`.
+
+### Step 3 — Chicken-and-Egg: If Even `root` Can't Load eBPF, Who Loads It First?
+
+Wait—if Shirudo blocks `root` from loading eBPF programs, how does Shirudo load its *own* eBPF guards, and why can't a virus do the same thing?
+
+On normal Linux, ordinary users cannot load eBPF (`CAP_BPF` is required), **but** any virus or attacker that reaches `root` can load malicious eBPF freely. Shirudo closes that loophole at **early boot**:
+1. Before any application, network service, or `root` shell ever starts, **`shirudo init` runs as PID 1** from a **read-only, hardware-verified boot image** (`UEFI Secure Boot` + `dm-verity`).
+2. It enrolls the operator's public signing keyring into the kernel, attaches its core `bpf2` and `seal` LSM guards, and **locks `bpf_gates` as its very last step**.
+3. Once that gate shuts, **every subsequent `bpf()` syscall—even from `root`—returns `-EPERM` (*Operation not permitted*)** unless it carries a valid cryptographic signature matching the boot-locked keyring.
+
+### Step 4 — `.upatch` Armored Courier Parcels (Not Docker!) & TPM 2.0 Hardware Notary
+
+Once `bpf_gates` is locked, how do engineers ship new security rules or live CVE fixes without rebooting? And how does the fleet prove nobody tampered with the machine?
+
+- **`.upatch` is NOT a Docker container:** Do not confuse the word *"container"* with a Docker/OCI runtime container (which runs isolated processes and filesystems). A **`.upatch`** is a **sealed, tamper-evident armored courier parcel**—a static single binary file (≤ 16 MiB, like a `.zip` or `.mp4` file container) carrying eBPF rules, live kernel hotpatches, or Java Agent policies, stamped offline with a post-quantum **ML-DSA-87** signature. Even when distributed via an OCI registry, the kernel opens the parcel, verifies the seal against its boot-locked keyring itself, and applies the patch directly without spinning up any Docker container.
+- **TPM 2.0 (Hardware Notary):** Every boot event and `.upatch` load/unload is hash-extended into an append-only register inside a **TPM 2.0** chip soldered onto the motherboard. Even `root` cannot erase or rewrite that hardware log, allowing remote servers to cryptographically verify that every machine in the fleet is genuinely protected.
 
 ---
 
-## 1. What Is Shirudo Actually Used For? (4 Real-World Scenarios & Built-in `upatches`)
+## 2. What Is Shirudo Actually Used For? (4 Real-World Scenarios & Built-in `upatches`)
 
 Before diving into C kernel patches and binary headers, it helps to answer a simple question: **what concrete problems does Shirudo solve in production?** According to `README.md`, Shirudo targets four real-world operational scenarios:
 
@@ -65,7 +99,7 @@ In short, **kernel eBPF + TPM remain Shirudo's primary defense for all workloads
 
 ---
 
-## 2. How Shirudo Makes AI Agents & Everyday Apps Safer: Concrete Demos & Scenarios
+## 3. How Shirudo Makes AI Agents & Everyday Apps Safer: Concrete Demos & Scenarios
 
 Knowing that Shirudo signs eBPF programs is one thing—seeing **what it actually stops when something goes wrong** is another. Below are three concrete, everyday scenarios showing how Shirudo protects AI agents, web servers, and production fleets at the Linux kernel level.
 
@@ -167,7 +201,7 @@ That buys operations teams critical breathing room to schedule a clean PHP upgra
 
 ---
 
-## 3. Why Docker, Landlock, seccomp, and VMs Alone Aren't Enough (When to Use What)
+## 4. Why Docker, Landlock, seccomp, and VMs Alone Aren't Enough (When to Use What)
 
 A common engineering question is: *"We already have Landlock, `seccomp`, Docker containers, and microVMs—why add Shirudo?"* The short answer is that **each layer defends a different trust boundary**, and none of the traditional tools protect you once an attacker gains `root` inside the host or guest OS—nor can they live-patch a kernel vulnerability or prove fleet-wide runtime state via hardware TPM.
 
@@ -194,7 +228,7 @@ In plain language, here is where each tool stops and where Shirudo picks up:
 
 ---
 
-## 4. How Shirudo Enables AI-Driven Intrusion Detection & Closed-Loop Defense (Plus More Use Cases)
+## 5. How Shirudo Enables AI-Driven Intrusion Detection & Closed-Loop Defense (Plus More Use Cases)
 
 <figure class="mfig">
   <img src="/images/shirudo/ai-intrusion-closed-loop.avif" alt="Diagram showing Shirudo's closed-loop AI intrusion detection and defense pipeline from kernel-obs eBPF telemetry and TPM-signed OTLP keepalives in ClickHouse to AI-drafted .upatch mitigations gated by an offline ML-DSA-87 signing key" loading="lazy" />
@@ -220,7 +254,7 @@ Beyond blocking attacks in real time, Shirudo solves a fundamental problem for *
 
 ---
 
-## 5. Plain-Language Primer: Key Acronyms & Python Mental Models
+## 6. Plain-Language Primer: Key Acronyms & Python Mental Models
 
 Shirudo spans kernel internals, Java/JVM instrumentation, post-quantum cryptography, hardware roots of trust, and formal verification. If you primarily write Python, the diagram and reference table below map every technical term to a familiar Python or everyday mental model before we dive into the C source code:
 
@@ -228,14 +262,6 @@ Shirudo spans kernel internals, Java/JVM instrumentation, post-quantum cryptogra
   <img src="/images/shirudo/userspace-kernel-border.avif" alt="Mental-model diagram for Python developers showing userspace (Python, root, JVM -javaagent) separated by the syscall border from the Linux kernel (LSM, bpf_gates, bpffs) and hardware TPM 2.0" loading="lazy" />
   <figcaption>Figure 4 — Mental-model map for Python developers: where Python apps, <code>root</code>, and JVM <code>-javaagent</code> live in userspace, what happens at the <code>syscall</code> border, and how kernel eBPF LSM gates, <code>bpffs</code>, and hardware TPM 2.0 sit below <code>root</code>. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
-
-### Everyday Analogy: What Are eBPF and LSM, Really?
-
-If you haven't worked on OS internals, **eBPF** and **LSM** can sound like opaque kernel jargon. Here is an everyday airport analogy that makes both crystal clear:
-
-- **Why the kernel needs a safe plugin mechanism**: Think of the Linux kernel as an **airport's central security & air-traffic control tower**. In the past, adding a new security check meant either shutting down and rebuilding the entire airport (recompiling and rebooting the kernel) or plugging in an unverified raw kernel module where a single buggy line crashes the entire OS (**Kernel Panic**).
-- **What eBPF is (*Extended Berkeley Packet Filter*)**: Think of **eBPF** as a **hot-swappable, safety-inspected microchip** for that control tower. Before the kernel accepts an eBPF program, an internal **Verifier** (a strict QA inspector) checks every instruction to guarantee **no infinite loops** and **no out-of-bounds memory access**—so it can observe or block actions inside the kernel at native speed **without rebooting and without crashing the machine**. *(Historically, it started as a simple network "Packet Filter" and was later "Extended" to watch processes, files, syscalls, and functions.)*
-- **What LSM is (*Linux Security Modules*)**: Think of **LSM** as **standardized security checkpoints / turnstiles** already built into every sensitive doorway inside the kernel ("about to run a program," "about to open a file," "about to open a network socket"). Traditionally, only monolithic rule engines (like SELinux or AppArmor) plugged into those turnstiles. **eBPF LSM** lets Shirudo snap signed eBPF microchips directly onto those turnstiles—so the instant an attacker or hijacked AI Agent tries to open `.env` or spawn `bash`, the turnstile freezes the action and asks the eBPF chip *"Allow or Deny?"*, blocking it on the spot even if the caller holds `root`.
 
 | Term / Acronym | Python / Everyday Mental Model & Role in Shirudo |
 | :--- | :--- |
@@ -254,7 +280,7 @@ If you haven't worked on OS internals, **eBPF** and **LSM** can sound like opaqu
 
 ---
 
-## 6. Architecture & Kernel Foundation
+## 7. Architecture & Kernel Foundation
 
 Shirudo's threat model assumes **an adversary can achieve arbitrary `root` code execution after boot**, yet must not be able to load unsigned eBPF programs, tamper with pinned security policies, forge TPM measurements, or spoof remote attestation.
 
@@ -300,20 +326,11 @@ When the system boots (typically inside an `initrd` or `UKI` backed by `dm-verit
   <figcaption>Figure 6 — Trust boundaries in Shirudo: separating the offline ML-DSA-87 signing authority from untrusted <code>root</code> userspace via kernel keyring sealing, <code>bpf2</code>/<code>seal</code> LSMs, and TPM 2.0 hardware protection. Source: <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>.</figcaption>
 </figure>
 
-> **The Chicken-and-Egg Q&A — "If even `root` cannot load unsigned eBPF, who loads the very first eBPF—and why can't a virus just load eBPF whenever it wants?"**
-> 1. **Can a virus load eBPF anytime on normal Linux?** Ordinary users cannot (`kernel.unprivileged_bpf_disabled=1`; loading requires `CAP_BPF` or `root`). **However**, on traditional Linux, once a virus or attacker escalates to `root`, they *can* load malicious eBPF freely.
-> 2. **Who loads the very first eBPF in Shirudo?** Not a post-boot `root` shell—it is `shirudo init` (`builtin-init.c`), running as **PID 1** from a **read-only, hardware-verified boot image** (`UEFI Secure Boot` + `dm-verity`-checked `initrd`/`UKI`) *before* any app, network service, or `root` login ever starts. It enrolls the `.bpf` keyring, attaches the `bpf2` & `seal` LSM guards, and **locks the `bpf_gates` door behind it as the very last step**.
-> 3. **How do admins update eBPF afterward?** Post-boot, `bpf_gates` rejects unsigned `bpf()` calls even from `root` (`-EPERM`). Admins must sign a `.upatch` parcel with the offline ML-DSA-87 private key—the kernel verifies the cryptographic seal against the boot-locked public keyring, so a virus holding `root` still cannot forge or load malicious eBPF.
-
 ---
 
-## 7. `.upatch` Container, Signed Loader & Built-in Packages
+## 8. `.upatch` Container, Signed Loader & Built-in Packages
 
 Because `bpf_gates` blocks arbitrary `bpf()` usage after boot, every runtime policy, probe, or hotpatch must arrive inside a signed **`.upatch`** container (`include/shirudo/upatch.h`, `builtin-upatch.c`).
-
-> **Clarification — `.upatch` is NOT a Docker Container:** Don't confuse the word *"container"* here with a **Docker/OCI runtime container** (an isolated Linux process and filesystem sandbox built on namespaces and `cgroups`).
-> - **Docker Container** = a **running, furnished studio apartment (or shipping container)** with its own isolated processes, filesystem, and CPU/RAM limits.
-> - **`.upatch` Container** = a **sealed, tamper-evident armored courier parcel** (a *file container*, just like `.zip` or `.mp4`): it is simply a static single binary file (max 16 MiB) that bundles eBPF bytecode or a Java `.jar`, metadata sections, and a detached ML-DSA-87 cryptographic seal. Even when distributed via an OCI registry (like Docker Hub or GHCR), it is only using those warehouse shelves to ship the parcel—the kernel opens the seal, verifies the signature, and applies the patch directly without ever spinning up a Docker container.
 
 <figure class="mfig">
   <img src="/images/shirudo/upatch-layout.avif" alt="Binary layout of the little-endian .upatch container showing the 360-byte upatch_header, loader instructions, data with SGTR trailer, and detached ML-DSA-87 CMS signature" loading="lazy" />
@@ -371,7 +388,7 @@ High-frequency observability packages (such as `upatches/kernel-obs/obs_table.h`
 
 ---
 
-## 8. TPM 2.0 Measurement Register, Attestation & Key Management
+## 9. TPM 2.0 Measurement Register, Attestation & Key Management
 
 To prove to a remote verifier that a host booted cleanly and loaded only authorized upatches, Shirudo builds an append-only hardware measurement chain in `builtin-attest.c`, `builtin-keys.c`, `builtin-genkey.c`, and `tools/quote-check/`.
 
@@ -410,7 +427,7 @@ Operators can run offline **`challenge` / `predict` / `verify`** workflows or pi
 
 ---
 
-## 9. OCI Delivery, OpenTelemetry Keepalive & Formal Verification
+## 10. OCI Delivery, OpenTelemetry Keepalive & Formal Verification
 
 ### Pull-Based OCI Delivery & `upatch tree` (`builtin-bpm.c`)
 
@@ -440,7 +457,7 @@ Few security agents back their C and eBPF code with multi-layered formal methods
 
 ---
 
-## 10. How to Use Shirudo: Quickstart & End-to-End CLI Workflow
+## 11. How to Use Shirudo: Quickstart & End-to-End CLI Workflow
 
 If you want to try Shirudo without provisioning local hardware first, Isovalent hosts a browser-based interactive environment at the [Shirudo Getting Started Lab](https://labs.isovalent.com/#/lab/shirudo-getting-started). To run the full lifecycle locally, Shirudo's [Quickstart](https://docs.shirudo.dev/) boots a local test target VM that enforces the exact same kernel LSM and TPM policies as a production host.
 
@@ -551,7 +568,7 @@ Note that unloading does not revert the TPM measurement register—it advances t
 
 ---
 
-## 11. Key Takeaways for Security & Systems Engineers
+## 12. Key Takeaways for Security & Systems Engineers
 
 1. **Kernel-enforced root separation**: By sealing `KEY_SPEC_BPF_KEYRING` and attaching `bpf_gates` last in `builtin-init.c`, Shirudo removes unsigned eBPF loading from `root`'s capabilities—turning an offline ML-DSA-87 key into the true root of policy authority.
 2. **Auditability before teardown**: Extending `0x01818E00` *before* unpinning an upatch and bracketing quotes with opening/closing `NV certify` closes classic TOCTOU (Time-of-Check to Time-of-Use) gaps in runtime attestation.

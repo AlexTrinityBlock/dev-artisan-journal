@@ -14,7 +14,7 @@ cardImageAlt: "Shirudo 源码深度解析专题封面，呈现 OpenAI 与 Cisco 
 
 # Shirudo 源码深度解析：OpenAI 与 Cisco 联手打造的签名 eBPF Linux 安全平台
 
-由 **OpenAI** 与 **Cisco**（包含 Cisco 旗下 Isovalent eBPF 工程团队）联合发布的开源项目 **Shirudo**（`shirudo-dev/shirudo`），是一套专为 Linux 运行时设计的安全平台。即便攻击者或恶意工作负载获取了主机的 **`root` 权限**，只要他们没有掌握运维团队离线保存的签名私钥（就像锁在保险箱里的“官方防伪钢印”，只有它盖出的补丁才能通过内核验印，黑客拿不到就无法伪造），Shirudo 依然能够强制执行内核级的可观测性、热补丁（Hotpatching）与强制访问控制。Shirudo 不依赖传统易被篡改的用户态守护进程（普通后台程序，例如 Python／FastAPI 服务器）或未签名的内核模块，而是将信任根锚定在支持 **eBPF**（Extended Berkeley Packet Filter——可想象成“Linux 内核（操作系统最高权限裁判）内置的安全插件引擎”，让通过安全检查的小程序无需重启即可直接在内核中监控或拦截系统动作）程序签名的固定 Linux 内核中：在启动早期锁死 `bpf()` 系统调用、将运行时策略封装进后量子密码学（**PQC**，Post-Quantum Cryptography）**ML-DSA-87** 签名的 **`.upatch`** 容器（即 **Micropatch 微补丁套件**——由运维端离线签名封装的轻量级安全补丁文件，体积通常仅数十 KB，用于承载 eBPF 内核策略、CVE 热补丁或 Java Agent 规则，无需重启即可动态加载与卸载）、把每次状态转换写入 **TPM 2.0**（Trusted Platform Module 2.0，焊在主板上的硬件公证芯片）度量寄存器，并通过无状态密码学证明与形式化验证确保整个集群的完整性。
+在普通的 Linux 系统上，**`root` 就是绝对权威**：一旦黑客或被劫持的 AI Agent 抢到 `root` 权限，就能直接关掉杀毒与监控程序、卸载内核模块，让整个操作系统形同盲人。由 **OpenAI** 与 **Cisco**（包含 Cisco 旗下 Isovalent eBPF 工程团队）联合推出的开源安全平台 **Shirudo**（`shirudo-dev/shirudo`），正是为了解决这个根本死穴——它把防线**往下移到 `root` 之下，直接建进 Linux 内核（Kernel）里面**。就算入侵者攻破主机并获取 `root`，只要没有运维团队离线保存的签名私钥，依然无法关闭监控、逃出沙盒或篡改任何安全补丁。
 
 <p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a> · <a href="https://openai.com/index/introducing-shirudo/" target="_blank" rel="noopener noreferrer">Introducing Shirudo (OpenAI)</a> · <a href="https://isovalent.com/blog/post/cisco-openai-shirudo/" target="_blank" rel="noopener noreferrer">Cisco and OpenAI Introduce Shirudo (Isovalent)</a> · <a href="https://docs.shirudo.dev/" target="_blank" rel="noopener noreferrer">Shirudo Documentation (docs.shirudo.dev)</a></p>
 
@@ -23,14 +23,48 @@ cardImageAlt: "Shirudo 源码深度解析专题封面，呈现 OpenAI 与 Cisco 
   <figcaption>图 1 — Shirudo 端到端运行流程：离线 ML-DSA-87 签名、内核密钥环验证、eBPF LSM 强制执行与 TPM 2.0 度量远程证明。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
-> **读前 30 秒通俗导览（先搞懂这三个核心概念再往下看）：**
-> 1. **eBPF 与 LSM 是什么？** 把 Linux 内核想成**机场航管塔台**：**eBPF** 是一颗可热插拔、上岗前经过严格 Verifier 安检的微芯片（免重启也不会弄崩系统），而 **LSM**（Linux Security Modules）则是内核敏感门槛前（`execve`、`open`、`connect`）的标准化安检旋转闸门，让 eBPF 芯片当场决定*放行*或*拦截*。*（详见第 5 节。）*
-> 2. **`.upatch`“容器”是什么？（不是 Docker！）** 它**不是**正在运行的 Docker 沙盒容器，而是一个**贴上防篡改封条的装甲快递包裹**——一份静态单一二进制文件（≤ 16 MiB，类似 `.zip` 或 `.mp4` 文件容器），把补丁载荷与 ML-DSA-87 密码学封条打包在一起。*（详见第 7 节。）*
-> 3. **连 `root` 都不能加载未签名 eBPF，那最初谁加载、为什么病毒不能随便加载？** 普通用户本来就不能加载 eBPF（需 `CAP_BPF`），但在传统 Linux 上一旦黑客或病毒拿到 `root` 就能自由加载恶意 eBPF。在 Shirudo 里，由只读且经硬件校验的启动镜像（`UEFI Secure Boot` + `dm-verity`）在任何 App 与 `root` 登录启动**之前**先跑 **`shirudo init`（PID 1）**：注册公钥环、挂上 `bpf2`／`seal` 守卫，并在**最后一步锁死 `bpf_gates`**——此后就算病毒拿到 `root`，也无法再加载未签名的 eBPF（返回 `-EPERM`）。*（详见第 6 节。）*
+---
+
+## 1. 从 Linux 内核讲起：为什么传统防护挡不住 `root`，Shirudo 如何从底层重建防线？
+
+要看懂 Shirudo 的设计，最好的方式就是**从最底层的 Linux 内核（Kernel）一路往上拆解**，搞懂每一层各自解决什么问题：
+
+### 第一层 — Linux 内核（Kernel）与 `root` 的死穴
+
+每一台 Linux 主机都分成两个世界：
+- **用户态（Userspace）**：你的所有应用程序都跑在这里——Python 脚本、FastAPI 服务器、数据库、Docker 容器、AI Agent，甚至管理员登录的 `root` Shell。
+- **Linux 内核（Kernel）**：相当于整座机场的**中央航管与安保塔台**。用户态的任何程序只要想打开文件（`open`）、启动子进程（`execve`）或联网（`connect`），都必须跨越 **`syscall`（系统调用）边界**，向内核塔台申请放行。
+
+传统 Linux 的安全或监控工具大多是跑在用户态的后台程序，而且内核对 `root` 是无条件服从的。一旦黑客靠漏洞或 Prompt Injection 提权拿到 **`root`**，他就站在跟安全软件同一层甚至更高的位置，可以直接杀掉守护进程、抹除日志，甚至塞入恶意程序，让整台主机彻底失明。
+
+### 第二层 — eBPF 与 LSM：不重启也能在内核装安检闸门
+
+既然用户态挡不住 `root`，防线就必须**搬进内核塔台里面**。过去想给 Linux 内核加装安全检查，要么得整台重编内核并重启，要么得加载未受约束的传统内核模块——只要有一行指针写错，整台机器就会当场 **Kernel Panic（内核恐慌／死机）**。Shirudo 通过两项 Linux 原生机制同时解决这两个难题：
+
+- **LSM（Linux Security Modules）**：是内核里每一道敏感门槛前**早已建好的标准化安检旋转闸门**（“正要执行程序”、“正要打开文件”、“正要联网”）。
+- **eBPF（Extended Berkeley Packet Filter）**：是一颗**可热插拔、且上岗前必经严格安检的微芯片**。在内核放行任何 eBPF 程序之前，内置的 **Verifier（验证器）** 会逐行检查指令，保证**绝无死循环**、**绝无越界内存访问**。
+
+Shirudo 把 eBPF 微芯片直接卡上 LSM 闸门（**eBPF LSM**），就能以原生速度在内核里监控或拦截危险的系统调用——**无需重启、也不会弄崩系统**。只要遭劫持的 AI Agent 或攻击者想偷读 `.env` 或启动 `bash`，闸门当场拦截，就算调用者是 `root` 也一样照挡不误。
+
+### 第三层 — 先有鸡还是先有蛋：连 `root` 都不能加载 eBPF，最初谁加载？（为什么病毒进不来）
+
+看到这里你一定会问：既然 Shirudo 连 `root` 都不让随便加载 eBPF，那 Shirudo 自己的 eBPF 守卫是谁加载的？为什么病毒不能比照办理？
+
+在普通 Linux 上，普通用户本来就不能加载 eBPF（需要 `CAP_BPF`），**但**只要病毒或黑客拿到 `root` 就能随意加载恶意 eBPF。Shirudo 用**启动早期锁门**彻底堵死这个漏洞：
+1. 在任何应用程序、网络服务或 `root` Shell 启动**之前**，**`shirudo init` 会先以 PID 1 身份**从**只读且经硬件校验的启动镜像**（`UEFI Secure Boot` + `dm-verity`）启动。
+2. 它把运维团队的公钥环注册进内核、挂上 `bpf2` 与 `seal` 内核守卫，并在**最后一步亲手锁死 `bpf_gates`**。
+3. 大门一锁上，**此后所有的 `bpf()` 系统调用——就算来自 `root`——都会直接返回 `-EPERM`（操作不允许）**，除非它带着符合启动公钥环的合法密码学签名。
+
+### 第四层 — `.upatch` 装甲快递盒（不是 Docker！）与 TPM 2.0 硬件公证
+
+大门锁死之后，运维团队如何在不重启的情况下更新安全规则或修补 CVE？整个集群又怎么证明机器没被动过手脚？
+
+- **`.upatch` 不是 Docker 容器！**：别被“容器（Container）”这个词误导，它**不是**隔离进程与文件系统的 Docker／OCI 运行时容器。**`.upatch`** 只是一份静态的单一二进制文件（≤ 16 MiB，就像 `.zip` 或 `.mp4` 文件容器），宛如一个**贴上防伪封条的装甲快递包裹**，里面打包了 eBPF 规则、在线热补丁或 Java Agent 策略，并由离线私钥盖上后量子 **ML-DSA-87** 签名。就算通过 OCI 镜像仓库分发，也是内核自己拆封验章并应用补丁，完全不会启动任何 Docker 容器。
+- **TPM 2.0（主板上的硬件公证芯片）**：每次启动与 `.upatch` 加载／卸载的状态转换，都会写进焊在主板上的 **TPM 2.0** 仅可追加哈希寄存器。就算 `root` 也抹不掉这份硬件公证记录，让远程服务器能随时验明整群主机的真实安全状态。
 
 ---
 
-## 1. Shirudo 究竟能解决什么问题？（4 大实战场景与内置 `upatches`）
+## 2. Shirudo 究竟能解决什么问题？（4 大实战场景与内置 `upatches`）
 
 在深入探讨 C 语言内核补丁与二进制头部之前，先用通俗语言回答一个核心问题：**Shirudo 在真实生产环境中究竟用来做什么？** 根据官方 `README.md`，Shirudo 主要锁定四大实战应用场景：
 
@@ -65,7 +99,7 @@ cardImageAlt: "Shirudo 源码深度解析专题封面，呈现 OpenAI 与 Cisco 
 
 ---
 
-## 2. Shirudo 如何让 AI Agent 与日常应用更安全：具体实战案例与演示
+## 3. Shirudo 如何让 AI Agent 与日常应用更安全：具体实战案例与演示
 
 光知道 Shirudo 会为 eBPF 程序签名还不够——更重要的是看清**当系统真正遭到攻击或失控时，它究竟拦下了什么**。以下通过三个具体的日常与生产环境案例，展示 Shirudo 如何在 Linux 内核层保护 AI Agent、Web 服务器与线上集群。
 
@@ -167,7 +201,7 @@ write = ["*.php", "*.phar", "*.phtml", "*.pht", "*.php?"]
 
 ---
 
-## 3. 为什么光靠 Docker、Landlock、seccomp 与 VM 还不够？（各工具适用边界）
+## 4. 为什么光靠 Docker、Landlock、seccomp 与 VM 还不够？（各工具适用边界）
 
 工程师常会问：“*我们已经有了 Landlock、`seccomp`、Docker 容器与 microVM，为什么还需要 Shirudo？*”简短的回答是：**每层工具守护的信任边界不同**，一旦攻击者在主机或客户机操作系统内取得 `root` 权限，传统隔离工具就无法阻止他——也无法免重启热修补内核漏洞，或通过硬件 TPM 向远程证明机群的实时防护状态。
 
@@ -194,7 +228,7 @@ write = ["*.php", "*.phar", "*.phtml", "*.pht", "*.php?"]
 
 ---
 
-## 4. Shirudo 如何赋能 AI 驱动的入侵检测与闭环防御（及更多实战场景）
+## 5. Shirudo 如何赋能 AI 驱动的入侵检测与闭环防御（及更多实战场景）
 
 <figure class="mfig">
   <img src="/images/shirudo/ai-intrusion-closed-loop.zh-hans.avif" alt="图解 Shirudo 驱动的 AI 入侵检测与闭环防御管线：从 kernel-obs eBPF 遥测与经 TPM 签名的 OTLP 心跳送入 ClickHouse，到 AI 草拟 .upatch 缓解补丁并由离线 ML-DSA-87 密钥签名闸道放行" loading="lazy" />
@@ -220,7 +254,7 @@ write = ["*.php", "*.phar", "*.phtml", "*.pht", "*.php?"]
 
 ---
 
-## 5. 通俗术语速查：掌握核心技术缩写与 Python 心智模型
+## 6. 通俗术语速查：掌握核心技术缩写与 Python 心智模型
 
 Shirudo 的代码横跨 Linux 内核内部机制、Java／JVM 插桩、后量子密码学、硬件信任根与形式化验证。如果你平时主要写 Python，下面的图解与速查表会先把每个专业术语映射到熟悉的 Python 或生活化心智模型，再带你阅读 C 语言源码：
 
@@ -228,14 +262,6 @@ Shirudo 的代码横跨 Linux 内核内部机制、Java／JVM 插桩、后量子
   <img src="/images/shirudo/userspace-kernel-border.zh-hans.avif" alt="专为 Python 开发者设计的心智模型图，显示用户态（Python、root、JVM -javaagent）与 Linux 内核（LSM、bpf_gates、bpffs）及硬件 TPM 2.0 之间的 syscall 边界" loading="lazy" />
   <figcaption>图 4 — Python 开发者心智模型地图：Python 应用、<code>root</code> 与 JVM <code>-javaagent</code> 位于用户态，<code>syscall</code> 边界发生了什么，以及为何内核 eBPF LSM 闸门、<code>bpffs</code> 与硬件 TPM 2.0 位于 <code>root</code> 之下。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
-
-### 生活化比喻：到底什么是 eBPF 与 LSM？
-
-如果你平时没有接触过操作系统底层，**eBPF** 与 **LSM** 听起来很容易像硬核黑话。用一个日常机场安检的比喻，就能秒懂两者的分工：
-
-- **为什么 Linux 内核需要安全的“插件机制”**：把 Linux 内核想象成**整座机场的中央航管与安保塔台**。过去想给内核加上一条新的安全规则，要么得整座机场停摆重建（重新编译并重启内核），要么直接塞入未受约束的传统内核模块——只要有一行代码写错，整台服务器就会当场 **Kernel Panic（内核恐慌／死机）**。
-- **eBPF 到底是什么（*Extended Berkeley Packet Filter*）**：把 **eBPF** 想象成一颗**“可热插拔、且上岗前必经严格安检的微芯片”**。在内核放行任何 eBPF 程序之前，内置的 **Verifier（验证器，宛如铁面质检员）** 会逐行检查所有指令，保证**绝无死循环**、**绝无越界内存访问**——因此它能以原生速度在内核中监控或拦截行为，而且**无需重启、也不会弄崩机器**。*（小补充：它最初诞生于网络数据包过滤 *Packet Filter*，后来被 *Extended* 扩展到能监控进程、文件、系统调用与各类函数。）*
-- **LSM 到底是什么（*Linux Security Modules*）**：把 **LSM** 想象成内核里每一道敏感门槛前**“早已建好的标准化安检闸门（旋转闸机）”**——例如“正要执行程序”、“正要打开文件”、“正要建立网络连接”。过去只有 SELinux、AppArmor 这类庞大的传统规则引擎能插上这些闸门；而 **eBPF LSM** 让 Shirudo 能把已签名的 eBPF 微芯片直接卡上闸门——只要攻击者或被劫持的 AI Agent 试图读取 `.env` 或启动 `bash`，闸门就会在动作发生前一刻冻结现场，转头问 eBPF 芯片“放行还是拦截？”，哪怕调用者手握 `root` 权限也当场挡下。
 
 | 术语／缩写 | Python／日常心智模型与在 Shirudo 中的角色 |
 | :--- | :--- |
@@ -254,7 +280,7 @@ Shirudo 的代码横跨 Linux 内核内部机制、Java／JVM 插桩、后量子
 
 ---
 
-## 6. 系统架构与内核基础设施
+## 7. 系统架构与内核基础设施
 
 Shirudo 的威胁模型假设**攻击者在启动后可能获得任意 `root` 代码执行权限**，但依然无法加载未签名的 eBPF 程序、篡改已固定的安全策略、伪造 TPM 度量记录，或欺骗远程证明（Attestation）。
 
@@ -300,20 +326,11 @@ Shirudo 的威胁模型假设**攻击者在启动后可能获得任意 `root` �
   <figcaption>图 6 — Shirudo 信任边界：通过内核密钥环封装、<code>bpf2</code>／<code>seal</code> LSM 与 TPM 2.0 硬件保护，将离线 ML-DSA-87 签名权限与不可信的 <code>root</code> 用户态彻底隔离。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
 </figure>
 
-> **先有鸡还是先有蛋 Q&A——“如果连 `root` 都不能加载未签名的 eBPF，那最初的 eBPF 是谁加载的？为什么病毒不能随时自己加载 eBPF？”**
-> 1. **在普通 Linux 上，病毒能随时加载 eBPF 吗？** 普通用户不行（`kernel.unprivileged_bpf_disabled=1`，需要 `CAP_BPF` 或 `root` 权限）；**但**在传统 Linux 上，一旦病毒或攻击者提权拿到 `root`，确实就能肆意加载恶意 eBPF。
-> 2. **在 Shirudo 里，谁加载最初的 eBPF？** 不是启动后的 `root` Shell，而是作为 **PID 1** 运行的 `shirudo init`（`builtin-init.c`）。它来自**只读且经硬件校验的启动镜像**（`UEFI Secure Boot` 配合经 `dm-verity` 校验的 `initrd`／`UKI`），在任何应用程序、网络服务或 `root` 登录启动**之前**就先运行：加载 `.bpf` 密钥环、挂上 `bpf2` 与 `seal` LSM 守卫，并在**最后一步才亲手锁上 `bpf_gates` 大门**。
-> 3. **那运维人员之后要怎么更新 eBPF？** 启动后，`bpf_gates` 会拒绝所有未签名的 `bpf()` 调用，连 `root` 也不例外（返回 `-EPERM`）。运维人员必须使用离线 ML-DSA-87 私钥签名 `.upatch` 包裹——内核会用启动时已锁死的公钥环校验密码学封条，因此就算病毒取得 `root` 权限，依然无法伪造或加载恶意 eBPF。
-
 ---
 
-## 7. `.upatch` 容器格式、签名加载器与内置软件包
+## 8. `.upatch` 容器格式、签名加载器与内置软件包
 
 由于启动后 `bpf_gates` 会封锁任意的 `bpf()` 调用，所有运行时的策略、观测探针或热补丁都必须封装在经过签名的 **`.upatch`** 容器中（`include/shirudo/upatch.h`、`builtin-upatch.c`）。
-
-> **名词澄清——`.upatch` 容器“不是”Docker 容器**：这里的“容器（Container）”**并不是**使用 Linux namespaces 与 `cgroups` 隔离进程及文件系统的 **Docker／OCI 运行时容器**。
-> - **Docker 容器**＝一间**正在运行、附带水电家具的独立套房（或集装箱）**，里面有专属的隔离进程、文件系统与 CPU／RAM 资源限制。
-> - **`.upatch` 容器**＝一个**贴上防篡改封条的装甲快递包裹**（也就是像 `.zip` 或 `.mp4` 一样的*文件容器*）：它本质上只是一份静态的单一二进制文件（上限 16 MiB），把 eBPF 字节码或 Java `.jar`、元数据区段，以及分离式的 ML-DSA-87 密码学封条打包在一起。就算通过 OCI 制品仓库（如 Docker Hub 或 GHCR）分发，也只是借用仓库货架来运送这只包裹——内核拆封验章后便直接应用补丁，完全不会启动任何 Docker 容器。
 
 <figure class="mfig">
   <img src="/images/shirudo/upatch-layout.avif" alt="小端序 .upatch 容器二进制布局图，显示 360 字节的 upatch_header、加载器指令、含 SGTR 尾标的数据区段与分离式 ML-DSA-87 CMS 签名" loading="lazy" />
@@ -371,7 +388,7 @@ Shirudo 的威胁模型假设**攻击者在启动后可能获得任意 `root` �
 
 ---
 
-## 8. TPM 2.0 度量寄存器、远程证明与密钥管理
+## 9. TPM 2.0 度量寄存器、远程证明与密钥管理
 
 为了向远程验证者证明主机确实以干净状态启动且仅加载了授权的 upatch，Shirudo 在 `builtin-attest.c`、`builtin-keys.c`、`builtin-genkey.c` 与 `tools/quote-check/` 中构建了一套仅可追加（Append-only）的硬件度量链。
 
@@ -410,7 +427,7 @@ Shirudo 在 **`0x01818E00`**（定义于 `util/paths.h` 的 `NV_INDEX`）定义�
 
 ---
 
-## 9. OCI 分发、OpenTelemetry 心跳与形式化验证
+## 10. OCI 分发、OpenTelemetry 心跳与形式化验证
 
 ### 拉取式 OCI 分发与 `upatch tree`（`builtin-bpm.c`）
 
@@ -440,7 +457,7 @@ Shirudo 通过 **`Beefile`** 清单文件，使用 `shirudo bpm build` 编译出
 
 ---
 
-## 10. 实战指南：Shirudo 快速上手与端到端 CLI 工作流
+## 11. 实战指南：Shirudo 快速上手与端到端 CLI 工作流
 
 如果你想先在不配置本地硬件的情况下体验 Shirudo，Isovalent 在浏览器中提供了交互式实验环境：[Shirudo Getting Started Lab](https://labs.isovalent.com/#/lab/shirudo-getting-started)。若要在本地完整演练整个生命周期，Shirudo 的官方快速指南会启动一台本地测试目标虚拟机（VM），并应用与生产环境完全一致的内核 LSM 与 TPM 策略。
 
@@ -551,7 +568,7 @@ make -C testing vm-clean VM_NAME=quickstart
 
 ---
 
-## 11. 给安全与系统工程师的关键启示
+## 12. 给安全与系统工程师的关键启示
 
 1. **内核层级的 `root` 权限分离**：通过在 `builtin-init.c` 中封装 `KEY_SPEC_BPF_KEYRING` 并将 `bpf_gates` 放在最后挂载，Shirudo 成功把“加载未签名 eBPF”从 `root` 的能力集中剥离，让离线保存的 ML-DSA-87 密钥成为真正的策略权威根源。
 2. **先审计、再卸载**：先将事件扩展写入 `0x01818E00` *再*解除 upatch 固定，并以前后两次 `NV certify` 夹击 TPM Quote，精准封堵了运行时远程证明常见的 TOCTOU（检查时间与使用时间差）漏洞。
