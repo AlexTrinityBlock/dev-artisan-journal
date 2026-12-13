@@ -1,0 +1,224 @@
+---
+title: "Shirudo 源码深度解析：OpenAI 与 Cisco 联手打造的签名 eBPF Linux 安全平台"
+description: "从源码层级拆解 shirudo-dev/shirudo：固定的 bpf-next 内核补丁、ML-DSA-87 签名的 .upatch 容器、TPM 2.0 NV 扩展远程证明、OCI 拉取分发、ClickHouse OTLP 心跳验证，以及 Lean 4 + CBMC 形式化验证。"
+pubDate: 2026-12-13T11:55:00+01:00
+category: "Security"
+tags: ["Shirudo", "eBPF", "Linux Security", "TPM 2.0", "Post-Quantum Cryptography", "Formal Verification", "OpenAI", "Cisco"]
+keywords: ["shirudo-dev/shirudo", "OpenAI Cisco Shirudo", "eBPF LSM fmod_ret", "ML-DSA-87 CMS SignedData", "upatch_header SHRDUNAP", "TPM 2.0 NV_INDEX 0x01818E00", "nvpcr-init PCR 9", "shirudo-quote-check", "Beefile OCI bpm-index", "Lean 4 CBMC Coccinelle libFuzzer"]
+featured: false
+author: "Alex.Hsiao"
+readTime: "阅读时间约 16 分钟"
+cardImage: ./cover.webp
+cardImageAlt: "Shirudo 源码深度解析专题封面，呈现 OpenAI 与 Cisco 打造的签名 eBPF Linux 安全平台、TPM 2.0 远程证明与后量子 ML-DSA-87 验证架构"
+---
+
+# Shirudo 源码深度解析：OpenAI 与 Cisco 联手打造的签名 eBPF Linux 安全平台
+
+由 **OpenAI** 与 **Cisco**（包含 Cisco 旗下 Isovalent eBPF 工程团队）联合发布的开源项目 **Shirudo**（`shirudo-dev/shirudo`），是一套专为 Linux 运行时设计的安全平台。即便攻击者或恶意工作负载获取了主机的 **`root` 权限**，只要他们没有掌握运维团队离线保存的签名私钥，Shirudo 依然能够强制执行内核级的可观测性、热补丁（Hotpatching）与强制访问控制。Shirudo 不依赖传统易被篡改的用户态守护进程（Daemon）或未签名的内核模块，而是将信任根（Root of Trust）锚定在支持 **eBPF**（Extended Berkeley Packet Filter，内核内沙盒虚拟机）程序签名的固定 Linux 内核中：在启动早期锁死 `bpf()` 系统调用、将运行时策略封装进后量子密码学（**PQC**，Post-Quantum Cryptography）**ML-DSA-87** 签名的 `.upatch` 容器、把每次状态转换写入 **TPM 2.0**（Trusted Platform Module 2.0，可信平台模块）度量寄存器，并通过无状态密码学证明与形式化验证确保整个集群的完整性。
+
+<p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a> · <a href="https://openai.com/index/introducing-shirudo/" target="_blank" rel="noopener noreferrer">Introducing Shirudo (OpenAI)</a> · <a href="https://isovalent.com/blog/post/cisco-openai-shirudo/" target="_blank" rel="noopener noreferrer">Cisco and OpenAI Introduce Shirudo (Isovalent)</a> · <a href="https://docs.shirudo.dev/" target="_blank" rel="noopener noreferrer">Shirudo Documentation (docs.shirudo.dev)</a></p>
+
+<figure class="mfig">
+  <img src="/images/shirudo/how-it-works.avif" alt="Shirudo 端到端运行流程图，展示从离线 ML-DSA-87 签名构建、内核密钥环验证到 eBPF LSM 强制执行与 TPM 2.0 远程证明" loading="lazy" />
+  <figcaption>图 1 — Shirudo 端到端运行流程：离线 ML-DSA-87 签名、内核密钥环验证、eBPF LSM 强制执行与 TPM 2.0 度量远程证明。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+</figure>
+
+---
+
+## 1. 通俗术语速查：掌握核心技术缩写与概念
+
+Shirudo 的代码横跨 Linux 内核内部机制、后量子密码学、硬件信任根与形式化验证。在深入 C 语言源码导读之前，下表先为读者清晰界定文中出现的每个专业术语：
+
+| 术语／缩写 | 在 Shirudo 中的角色与通俗解释 |
+| :--- | :--- |
+| **eBPF 与 LSM** | **eBPF**（Extended Berkeley Packet Filter）让通过验证器检查的字节码在 Linux 内核中安全执行；**LSM**（Linux Security Modules）提供安全挂钩点（`security_*`），让安全策略决定放行或拒绝系统操作。 |
+| **`fmod_ret` 与 BTF** | **`fmod_ret`** 是一种可修改内核函数返回值的 eBPF 挂载类型（Shirudo 用它来进行在线 **CVE**〔Common Vulnerabilities and Exposures，公开披露的安全漏洞〕热补丁）。**BTF**（BPF Type Format）提供精简的内核类型元数据，使 eBPF 程序能够跨内核版本可移植执行。 |
+| **`bpffs` 与 `xattr`** | **`bpffs`** 是用于固定（Pin）eBPF 程序与 Map 的虚拟文件系统。**`xattr`**（Extended Attributes，扩展属性）是附加在文件／inode 上的键值对元数据——Shirudo 会在固定对象上写入 `security.bpf.shirudo.payload`。 |
+| **`initrd`、`dm-verity` 与 `UKI`** | **`initrd`**（Initial RAM Disk）是启动早期的临时根文件系统。**`dm-verity`** 通过哈希树（Merkle tree）提供只读块级透明完整性校验。**`UKI`**（Unified Kernel Image）将内核、`initrd` 与启动参数打包成单一经 **UEFI**（Unified Extensible Firmware Interface，现代固件启动标准）签名的镜像。 |
+| **TPM 2.0、`PCR`、`NV Index`、`AK`/`EK`** | **TPM 2.0** 是主板上的硬件安全芯片。**`PCR`**（平台配置寄存器）存储启动度量值；**`NV Index`** 是 TPM 内的非易失性存储空间（Shirudo 使用位于 `0x01818E00` 的 `TPM2_NT_EXTEND` 寄存器）。**`EK`**（背书密钥）代表物理芯片身份；**`AK`**（证明密钥）负责签署远程验证所需的 Quote。 |
+| **ML-DSA-87 与 CMS** | **ML-DSA-87**（FIPS 204 标准的模块格数字签名算法）是抗量子计算攻击的签名方案。**CMS**（Cryptographic Message Syntax，RFC 5652 / PKCS#7）则是封装分离式签名的 DER 编码容器格式。 |
+| **OCI、`SBOM`/`SPDX`** | **OCI**（Open Container Initiative）容器镜像仓库用于分发签名后的 `.bee` 软件包与 `upatch` 树。**SBOM**（软件物料清单）采用 **SPDX**（System Package Data Exchange，SBOM 的开放标准格式）记录构建中的所有组件。 |
+| **OTLP 与 UDF** | **OTLP**（OpenTelemetry Protocol）负责传输心跳遥测数据；**UDF**（用户自定义函数）则在 ClickHouse 数据库内执行 `tpm_quote_check`，在数据写入时实时验证 TPM Quote。 |
+| **Lean 4、CBMC、Coccinelle** | **Lean 4** 是用于严格数学证明的交互式定理证明器；**CBMC** 是检查 C 语言内存与整数安全性的有界模型检查器；**Coccinelle** 则是通过语义补丁规则强制执行 C 代码不变量的静态分析工具。 |
+
+---
+
+## 2. 系统架构与内核基础设施
+
+Shirudo 的威胁模型假设**攻击者在启动后可能获得任意 `root` 代码执行权限**，但依然无法加载未签名的 eBPF 程序、篡改已固定的安全策略、伪造 TPM 度量记录，或欺骗远程证明（Attestation）。
+
+<figure class="mfig">
+  <img src="/images/shirudo/architecture.avif" alt="Shirudo 系统架构图，展示固定的 bpf-next 内核、builtin-init 启动早期锁定流程、bpf2 与 seal LSM 以及用户态 CLI" loading="lazy" />
+  <figcaption>图 2 — Shirudo 系统架构：固定的 <code>bpf-next</code> 内核基础、启动早期 <code>builtin-init.c</code> 封装锁定、<code>bpf2</code> / <code>seal</code> LSM 闸门与用户态控制平面。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+</figure>
+
+### 固定的 `bpf-next` 内核与 Signed-Loader ABI
+
+在 `Makefile.config` 和 `kernel/` 中，Shirudo 固定了特定的 `bpf-next` 提交版本（`2bf3351c5f89...`），并在编译时启用 `CONFIG_LSM="bpf"`、`CONFIG_CRYPTO_MLDSA=y`（内核原生后量子 ML-DSA 支持）以及 `CONFIG_BPF_FMODRET_SCAN`（扫描已加载的 `fmod_ret` 挂载点）。该内核集成了 **Signed-Loader ABI**（应用二进制接口），将 eBPF 加载器程序与其 Map 内容、密码学签名严格绑定：
+
+- **`bpf_map.sha` 与 `bpf_map.excl_prog_sha`**：确保冻结后的 `__loader.map` 数据与专属加载器指令完全匹配签名覆盖的哈希摘要。
+- **`bpf_prog_aux.sig`**：将已验证的签名状态附加到内核内部的程序辅助结构体上。
+- **`.bpf` 密钥环（`KEY_SPEC_BPF_KEYRING`）**：专用的内核密钥环，存放运维团队注册的 ML-DSA-87 DER（可辨别编码规则）X.509 证书，并在启动后锁定禁止动态新增。
+
+### 随附的 8 个内核补丁（`kernel/patches/`）
+
+在 `bpf-next` 之上，Shirudo 在 `kernel/patches/` 中维护了 8 个精准的内核补丁：
+
+1. **`0001-cgroup-security-add-task_cgroup_attach-LSM-hook.patch`**：新增 `task_cgroup_attach` LSM 挂钩，使 eBPF 策略能够管控 **cgroup**（Linux 控制组，用于进程资源隔离）迁移。
+2. **`0002-kbuild-drop-a-.0-sublevel-and-the-rc-suffix-from-the.patch`**：规范化 `KERNELVERSION`，移除 `.0` 子版本号与 `-rc` 后缀以便精确匹配版本。
+3. **`0018-riscv-build-without-LLVM-s-GlobalMerge-pass.patch`**：在 RISC-V 架构禁用 LLVM 的 `GlobalMerge` 优化，避免产生与内核补丁不兼容的重定位（Relocation）。
+4. **`0020-tpm-Let-LSMs-inspect-userspace-commands.patch`**：引入 `tpm_command` LSM 挂钩，使 eBPF LSM 程序能够检查并拦截来自用户态发往 `/dev/tpm*` 的未授权 TPM 指令。
+5. **`0021-bpf-Read-security.bpf-xattrs-for-LSM-programs-without-the-callers-permission.patch`**：允许 eBPF LSM 程序直接读取 `security.bpf.*` 扩展属性，无需调用方进程具备读取权限。
+6. **`0022-bpf-Let-sleepable-LSM-programs-attach-to-the-remaining-inode-hooks.patch`**：让可睡眠（Sleepable）的 eBPF LSM 程序能够挂载到其余的 **inode**（虚拟文件系统 VFS 的文件元数据节点）生命周期挂钩点。
+7. **`0023-bpf-Treat-dentry-d_parent-as-a-trusted-pointer.patch`**：在 eBPF 验证器中将 `dentry->d_parent`（其中 **`dentry`** 为 VFS 的目录项）标记为可信指针，以支持安全的路径遍历策略。
+8. **`0024-mm-Let-LSMs-check-read-only-remote-mm-access-under-CAP_PERFMON.patch`**：使 LSM 能够在 **`CAP_PERFMON`**（管控性能监控与可观测性访问的 Linux Capability 权限）下管控只读的远程 **`mm_struct`**（内核中描述进程内存地址空间的结构体）访问（`mm_read_access`）。
+
+### 启动早期锁定流程（`builtin-init.c`、`bpf/bpf2.c`、`bpf/seal.c`）
+
+系统启动时（通常位于由 `dm-verity` 保护的 `initrd` 或 `UKI` 内），`shirudo init`（`builtin-init.c`）会在任何不可信的用户态进程启动之前，按严格顺序执行锁定流程：
+
+1. **`preflight_run()`**：校验内核配置、TPM 可用性与挂载拓扑。
+2. **私有 `bpffs`**：挂载独立的 `/run/shirudo/bpffs`，与常规 `/sys/fs/bpf` 隔离以防篡改。
+3. **`init_bpf_keyring()`**：将运维团队的 ML-DSA-87 DER 证书导入 `KEY_SPEC_BPF_KEYRING`，随即调用 `KEYCTL_RESTRICT_KEYRING` 锁死密钥环，确保此后连 `root` 也无法注入伪造的签名密钥。
+4. **`seal_label_tree()`**：填充并封装供 `seal.c` 使用的文件系统与 Socket 策略标签。
+5. **`lsm_attach()`（`bpf2` + `seal` 与 `bpf_gates`）**：挂载核心的 **`bpf2`**（`bpf/bpf2.c`）与 **`seal`**（`bpf/seal.c`）eBPF LSM 程序。关键在于：通过 **`bpf_gates`** 锁死 `bpf()` 系统调用本身是**最后一步**——在 `shirudo init` 加载完自身核心守卫之后才关上大门，此后任何进程（包括 `root`）都无法再加载未签名的 eBPF 程序或绕过 `bpffs` 固定规则。
+6. **运行时镜像、Upatch 还原与 TPM 扩展**：挂载经 `dm-verity` 校验的运行时镜像、恢复已持久化的签名 `.upatch` 软件包，并将 `shirudo-init` 启动事件扩展写入 TPM 2.0 NV 寄存器。
+
+<figure class="mfig">
+  <img src="/images/shirudo/trust-boundaries.avif" alt="Shirudo 信任边界图，展示离线签名私钥与不可信 root 用户态、内核 eBPF LSM 闸门及硬件 TPM 2.0 之间的隔离" loading="lazy" />
+  <figcaption>图 3 — Shirudo 信任边界：通过内核密钥环封装、<code>bpf2</code>／<code>seal</code> LSM 与 TPM 2.0 硬件保护，将离线 ML-DSA-87 签名权限与不可信的 <code>root</code> 用户态彻底隔离。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+</figure>
+
+---
+
+## 3. `.upatch` 容器格式、签名加载器与内置软件包
+
+由于启动后 `bpf_gates` 会封锁任意的 `bpf()` 调用，所有运行时的策略、观测探针或热补丁都必须封装在经过签名的 **`.upatch`** 容器中（`include/shirudo/upatch.h`、`builtin-upatch.c`）。
+
+<figure class="mfig">
+  <img src="/images/shirudo/upatch-layout.avif" alt="小端序 .upatch 容器二进制布局图，显示 360 字节的 upatch_header、加载器指令、含 SGTR 尾标的数据区段与分离式 ML-DSA-87 CMS 签名" loading="lazy" />
+  <figcaption>图 4 — 小端序 <code>.upatch</code> 容器二进制布局：360 字节 <code>upatch_header</code>（<code>SHRDUNAP</code>）、eBPF 加载器指令、由 <code>SGTR</code> 尾标索引的已签名区段，以及分离式 ML-DSA-87 CMS <code>SignedData</code>。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+</figure>
+
+### 二进制格式与防拆分尾标（`include/shirudo/upatch.h`）
+
+`.upatch` 文件全程采用**小端序（Little-Endian）**，大小上限为 **16 MiB**，开头为 **360 字节的 `struct upatch_header`**（编译期通过 `BUILD_BUG_ON(sizeof(struct upatch_header) != 360)` 强制验证）：
+
+```c
+#define UPATCH_MAGIC               0x53485244554e4150ULL /* "SHRDUNAP" */
+#define UPATCH_SIGNED_TRAILER_MAGIC 0x52544753u          /* "SGTR" le  */
+```
+
+文件内部结构包含：
+- **`payload_sha256`**：`insns || data` 的 SHA-256 哈希值（有别于内核加载器仅对 `insns` 计算的 `excl_prog_hash`）。该摘要会写入固定对象的 `xattr`、记录在 TPM NV 寄存器中，并在卸载时作为匹配目标。
+- **分离式 DER CMS `SignedData`**：使用后量子 **ML-DSA-87**（FIPS 204）算法对 `insns || data` 生成的签名。
+- **已签名区段与 `SGTR` 防拆分尾标**：在签名前附加于 `data` 块之后，并通过 `data` 末尾 16 字节的 `upatch_signed_trailer`（`SGTR`）定位——确保内核的签名校验能够覆盖所有元数据，同时不干扰 `gen_loader` 执行。支持的区段标签包括：
+  - `NAME`（`UPATCH_SECTION_NAME`）：软件包目标名称。
+  - `UPGM`（`UPATCH_SECTION_ATTACH`）：程序挂载元数据。
+  - `UNLD`（`UPATCH_SECTION_UNLOAD`）：卸载指令，指定目标名称与预期的 `payload_sha256`。
+  - `DCDB`（`UPATCH_SECTION_DECODERS`）：内嵌于软件包中的 **Lua 解码器**，供用户态解析遥测事件。
+  - `SHPL`（`UPATCH_SECTION_POLICY_LABELS`）：策略标签映射表（`struct upatch_policy_label_entry`）。
+  - `PTYP`（`UPATCH_SECTION_TYPE`）与 `JAVA`（`UPATCH_SECTION_JAR`）：载荷类型标识与已签名的 Java Agent `.jar`。
+
+### 加载与卸载生命周期（`builtin-upatch.c`）
+
+1. **BPF 加载路径**：
+   - 创建并填充 `__loader.map`，随后调用 **`BPF_MAP_FREEZE`** 将 Map 锁定为只读。
+   - 以 **`BPF_PROG_TYPE_SYSCALL`**（一种允许从内核内部调用 `bpf()` 进行 Map 与程序设置的特殊 eBPF 程序类型，由 `bpf_object__gen_loader()` 生成）调用 `BPF_PROG_LOAD`，并传入分离式 ML-DSA-87 CMS 签名；内核会针对 `.bpf`（`KEY_SPEC_BPF_KEYRING`）校验签名。
+   - 通过 **`BPF_PROG_TEST_RUN`**（`kernel = true`，内核内部用于执行已签名加载器的测试运行原语）在内核内部执行已验证的加载器，由其创建目标 Map／程序并完成挂载。
+   - 将生成的 Link 与 Map 固定于 `/run/shirudo/bpffs`，写入 `security.bpf.shirudo.payload` `xattr`，并将 `shirudo-upatch` 事件扩展至 TPM NV 寄存器。
+2. **BPF 卸载路径**：
+   - 以 **`verify_only = true`** 加载已签名的卸载指令——内核仅校验 ML-DSA-87 签名，**绝不执行加载器**。
+   - 对 `security.bpf.shirudo.payload` 执行**常数时间（Constant-time）的 `xattr` 匹配**。
+   - **先**将 `shirudo-unload` 事件扩展至 TPM NV 寄存器，**再**解除对象固定（Unpin），确保即使在卸载中途发生崩溃，仍保留不可伪造的审计轨迹。
+
+### 双缓冲 Arena 与内置 Upatch 软件包（`upatches/`）
+
+高频的可观测性软件包（例如 `upatches/kernel-obs/obs_table.h`）采用**双缓冲 BPF Arena 数据表**（**BPF Arena** 是直接映射于 eBPF 程序与用户态之间的共享内存区域），让读取端与写入端在不产生锁竞争（Lock Contention）的情况下原子性地切换活动数据表。仓库 `upatches/` 目录下附带了多个开箱即用的内置软件包：
+
+| 软件包名称 | 用途 | 运行机制 |
+| :--- | :--- | :--- |
+| **`kernel-obs`** | 全内核系统调用、进程、文件与网络遥测 | eBPF Tracepoint/LSM + 双缓冲 BPF Arena（`obs_table.h`）+ `DCDB` Lua 解码器 |
+| **`kernel-cve`** | 内核漏洞在线热补丁 | 已签名的 `fmod_ret` eBPF 挂钩，覆写存在漏洞的内核函数返回路径 |
+| **`app-sandbox`** | 细粒度应用沙盒隔离 | 绑定 `SHPL` 策略标签的 eBPF LSM 访问控制 |
+| **`tls-pqc-kex`** | 后量子 TLS 密钥交换强制／观测 | 内核层级的 Socket 与密码学协商检查 |
+| **`java-watch`**、**`java-sql-inj`**、**`java-pqc-tls`**、**`java-base64`** | **JVM**（Java Virtual Machine，Java 虚拟机）运行时检测与 SQL 注入／PQC TLS／Base64 防护 | 通过用户态环境变量 **`JAVA_TOOL_OPTIONS`**（JVM 启动时自动读取的标准环境变量）注入已签名的 `.jar`（`JAVA` 区段）**Java Agent**（在 JVM 启动时加载的字节码插桩插件）；需注意 Java upatch 运行于用户态 JVM 边界，并非内核 `root` 防护边界 |
+
+---
+
+## 4. TPM 2.0 度量寄存器、远程证明与密钥管理
+
+为了向远程验证者证明主机确实以干净状态启动且仅加载了授权的 upatch，Shirudo 在 `builtin-attest.c`、`builtin-keys.c`、`builtin-genkey.c` 与 `tools/quote-check/` 中构建了一套仅可追加（Append-only）的硬件度量链。
+
+<figure class="mfig">
+  <img src="/images/shirudo/attest-evidence.avif" alt="Shirudo TPM 2.0 远程证明流程图，显示 PCR 9 nvpcr-init 锚点、0x01818E00 NV 扩展索引、前后夹击的 NV certify、AK Quote 与无状态 quote-check 验证" loading="lazy" />
+  <figcaption>图 5 — Shirudo TPM 2.0 度量与远程证明流程：<code>PCR 9</code> <code>nvpcr-init</code> 锚点、受 <code>PolicyOR(written, init)</code> 保护的 <code>0x01818E00</code> NV 扩展寄存器、前后夹击的 <code>NV certify</code> + <code>AK</code> Quote，以及无状态的 <code>shirudo-quote-check</code> 验证器。来源：<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo</a>。</figcaption>
+</figure>
+
+### NV 扩展寄存器 `0x01818E00` 与 `PCR 9` 锚点
+
+Shirudo 在 **`0x01818E00`**（定义于 `util/paths.h` 的 `NV_INDEX`）定义了一个 `TPM2_NT_EXTEND` 非易失性索引。其授权策略结合了 **`PolicyOR(written, init)`** 与 **`PolicySigned`**，并绑定至**每次启动独立生成的 RSA-3072 NV 写入密钥**：
+
+- 启动时，**`PCR 9`** 会记录一条 **`nvpcr-init`** 锚点（`nvpcr-init:shirudo:0x1818e00:<hex>`），关闭 `init` 分支并将本次启动的 NV 寄存器实例绑定到度量启动链中。
+- 内核的 `lsm/tpm_command` 挂钩（`0020-tpm-Let-LSMs-inspect-userspace-commands.patch`）会拦截未经授权的用户态进程向 `0x01818E00` 发送原始 TPM 扩展或取消定义指令。
+- 每次生命周期转换都会将**带有域标签（Domain-tagged）的 SHA-256 事件**同步写入 TPM NV 寄存器与 `/var/lib/shirudo/eventlog`：
+  - `shirudo-init`
+  - `shirudo-upatch`
+  - `shirudo-unload`
+  - `shirudo-tree`
+  - `shirudo-key-revoke`
+
+### 前后夹击证明（Bracketed Attestation）与无状态验证
+
+当 `shirudo attest` 生成证明包时，它会使用 **ECC NIST P-384 证明密钥（`AK`）** 并以“前后夹击”方式保护 Quote，彻底消除竞态条件（Race Condition）：
+
+1. **前置 `NV certify`**：在生成 Quote 前，先对 `0x01818E00` 当前的值进行认证。
+2. **TPM Quote**：搭配调用方提供的随机数（Nonce），对包含 `PCR 9` 在内的 `PCR` 组签署 Quote。
+3. **后置 `NV certify`**：在 Quote 完成后再次认证 `0x01818E00`——只要前后两次摘要完全一致，即可确定证明过程中没有并发的扩展写入悄悄介入。
+
+运维人员可执行离线的 **`challenge` / `predict` / `verify`** 流程，或将证据传给 **`shirudo-quote-check`**（`tools/quote-check/`）——这是一个无状态的流式验证器，会重放 `/var/lib/shirudo/eventlog` 并核对 TPM Quote 与 NV 认证结果。
+
+### 后量子密钥生成与签名吊销
+
+- **`shirudo genkey`**（`builtin-genkey.c`）：使用 **OpenSSL >= 3.5** 生成 **ML-DSA-87** 密钥对与 X.509 证书。
+- **密钥吊销**（`builtin-keys.c`）：`keys_revoke_image()` 会处理已签名的配置镜像，解除受损密钥的链接、将 `shirudo-key-revoke` 事件写入 TPM NV 寄存器，并立即清除所有由该吊销密钥签名的活动 upatch。
+
+---
+
+## 5. OCI 分发、OpenTelemetry 心跳与形式化验证
+
+### 拉取式 OCI 分发与 `upatch tree`（`builtin-bpm.c`）
+
+Shirudo 通过 **`Beefile`** 清单文件，使用 `shirudo bpm build` 编译出具备确定性（Deterministic）的 **`.bee` `ustar` 归档文件**（**`ustar`** 为 POSIX 标准的 `tar` 归档格式，此处包含可复现的时间戳、排序条目与 **SPDX SBOM** 元数据）。集群节点会从 **OCI** 镜像仓库拉取 **`bpm-index:stable`**，并协调仅可追加的 **`upatch tree`**：
+
+- **目标选择器（Target Selectors）**：规则可根据 `kernel_release_prefix`、`architecture`、`kconfig` 与 `labels` 精确匹配主机。
+- **抗崩溃恢复**：状态转换进行中会写入 **`pending.json`** 日志，确保主机若在重启中途断电，恢复后仍能准确对齐预期的 upatch 状态。
+
+### OTLP 心跳与 ClickHouse UDF（`builtin-status.c`、`tools/backend/`）
+
+执行 `shirudo status --otel` 会将每台主机的 TPM 远程证明转化为持续性的集群健康心跳：
+
+1. 主机使用最新的 **TPM Quote** 签署心跳内容，并通过 **OTLP HTTP/TLS** 发送（`builtin-status.c`）。
+2. 后端（`tools/backend/`）利用 ClickHouse 的 **`tpm_quote_check` UDF** 实时检验每条传入记录。
+3. 密码学验证通过的心跳会路由至 **`shirudo.keepalive`** 数据表；遭到篡改、重放（Replay）或未经证明的载荷则直接被分流至 **`shirudo.rejected`**。
+
+### 形式化验证与模糊测试的工程严谨度（`testing/`）
+
+很少有运行时安全代理能够同时以多层形式化方法为其 C 与 eBPF 代码背书。Shirudo 的 `testing/` 目录集成了四大互补的验证支柱：
+
+| 验证层级 | `testing/` 中的规模 | 证明或捕获的问题 |
+| :--- | :--- | :--- |
+| **Lean 4** | **15 个模块**（如 `TreeSync.lean`），并以 `leanchecker` 与 `nanoda_bin` 双重复验 | `upatch tree` 状态转换与协调不变量的数学正确性 |
+| **CBMC** | **180 个有界模型检查测试（Harnesses）**（**171 个活动证明**） | 证明 C 语言解析器与头文件不存在缓冲区溢出、整数溢出与未定义行为 |
+| **Coccinelle** | **59 条语义补丁规则** | 自动化强制执行内核与用户态 C 代码不变量及安全 API 用法 |
+| **libFuzzer / AFL++** | **34 个模糊测试目标（Fuzz Targets）** | 覆盖率导向的模糊测试引擎，通过喂入变异或畸形输入来揭露 `.upatch` 头部、`SGTR` 尾标、`.bee` 归档与事件日志中的解析器崩溃及内存漏洞 |
+
+---
+
+## 6. 给安全与系统工程师的关键启示
+
+1. **内核层级的 `root` 权限分离**：通过在 `builtin-init.c` 中封装 `KEY_SPEC_BPF_KEYRING` 并将 `bpf_gates` 放在最后挂载，Shirudo 成功把“加载未签名 eBPF”从 `root` 的能力集中剥离，让离线保存的 ML-DSA-87 密钥成为真正的策略权威根源。
+2. **先审计、再卸载**：先将事件扩展写入 `0x01818E00` *再*解除 upatch 固定，并以前后两次 `NV certify` 夹击 TPM Quote，精准封堵了运行时远程证明常见的 TOCTOU（检查时间与使用时间差）漏洞。
+3. **将形式化验证视为一等公民**：在开源项目中同时交付 15 个 Lean 4 模块、171 个有效 CBMC 证明、59 条 Coccinelle 规则与 34 个模糊测试目标，为基础设施级别的安全工具树立了极高的工程标杆。
+
+<p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener noreferrer">shirudo-dev/shirudo (GitHub Repository)</a> · <a href="https://openai.com/index/introducing-shirudo/" target="_blank" rel="noopener noreferrer">Introducing Shirudo (OpenAI)</a> · <a href="https://isovalent.com/blog/post/cisco-openai-shirudo/" target="_blank" rel="noopener noreferrer">Cisco and OpenAI Introduce Shirudo (Isovalent)</a> · <a href="https://docs.shirudo.dev/" target="_blank" rel="noopener noreferrer">Shirudo Documentation (docs.shirudo.dev)</a></p>
