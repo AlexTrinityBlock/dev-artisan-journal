@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+
+  <!-- Paper Background -->
+  <rect width="880" height="420" fill="#F0EFEB"/>
+  <rect x="12" y="12" width="856" height="396" fill="none" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A">ok-use 架构：跨越 Windows UIPI 权限边界</text>
+  <text x="28" y="56" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">普通权限 MCP stdio 桥接 → 计划任务提权 → 本地 HTTP + Bearer Token</text>
+  <line x1="28" y1="68" x2="852" y2="68" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Zone Headers -->
+  <text x="28" y="88" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#8F8E88">普通用户完整性（MEDIUM）</text>
+  <text x="458" y="88" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#1C1C1A">高权限完整性（HIGH / ADMIN）</text>
+
+  <!-- UIPI Boundary Line -->
+  <line x1="436" y1="76" x2="436" y2="376" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="376" y="352" width="120" height="22" rx="3" fill="#1C1C1A"/>
+  <text x="436" y="367" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">UIPI 权限边界</text>
+
+  <!-- Box 1: Coding Agent -->
+  <polygon points="28,106 184,106 194,116 194,196 38,196 28,186" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+  <text x="42" y="125" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" letter-spacing="0.7" fill="#8F8E88">CODING AGENT</text>
+  <text x="42" y="146" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Claude Code / Codex</text>
+  <text x="42" y="163" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Antigravity</text>
+  <text x="42" y="183" font-family="DejaVu Sans Mono, monospace" font-size="10" fill="#6A6963">MCP 客户端 (stdio)</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="194" y1="151" x2="226" y2="151" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr)"/>
+
+  <!-- Box 2: ok-use stdio bridge -->
+  <polygon points="230,106 386,106 396,116 396,196 240,196 230,186" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+  <text x="244" y="125" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" letter-spacing="0.7" fill="#8F8E88">STDIO 桥接器</text>
+  <text x="244" y="150" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700" fill="#1C1C1A">ok-use</text>
+  <text x="244" y="176" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#6A6963">轻量级本地代理</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="313" y1="196" x2="313" y2="234" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr)"/>
+
+  <!-- Note Box: Zero UAC -->
+  <rect x="28" y="238" width="166" height="90" rx="4" fill="#E8E7E1" stroke="#B0AFA9" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="42" y="258" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" letter-spacing="0.7" fill="#4A4944">日常零 UAC 弹窗</text>
+  <text x="42" y="282" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">按需唤醒提权服务</text>
+  <text x="42" y="302" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#6A6963">不常驻后台消耗资源</text>
+
+  <!-- Box 3: Scheduled Task -->
+  <polygon points="230,238 386,238 396,248 396,328 240,328 230,318" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+  <text x="244" y="257" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" letter-spacing="0.7" fill="#8F8E88">一次性 UAC 授权</text>
+  <text x="244" y="281" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">OK Use MCP</text>
+  <text x="244" y="304" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#6A6963">Windows 计划任务</text>
+
+  <!-- Arrow crossing UIPI: Box 3 -> Box 4 -->
+  <path d="M 396 283 L 436 283 L 436 224 L 472 224" fill="none" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="390" y="201" width="94" height="17" rx="2" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="436" y="212.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700" fill="#1C1C1A">127.0.0.1:8791</text>
+
+  <!-- Box 4: Elevated HTTP Server (Dark card emphasis) -->
+  <polygon points="476,144 638,144 648,154 648,304 486,304 476,294" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="492" y="166" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" letter-spacing="0.7" fill="#8F8E88">高权限 HTTP 服务器</text>
+  <text x="492" y="192" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" fill="#F0EFEB">ok-use Daemon</text>
+  <line x1="492" y1="206" x2="632" y2="206" stroke="#3A3935" stroke-width="0.8"/>
+  <text x="492" y="228" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#DCDAD2">· 127.0.0.1:8791</text>
+  <text x="492" y="250" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#DCDAD2">· Bearer Token</text>
+  <text x="492" y="272" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#B0AFA9">· 空闲 30 分钟自动退出</text>
+
+  <!-- Branching Arrows to 3 Backends -->
+  <path d="M 648 220 L 666 220 L 666 138 L 680 138" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="648" y1="224" x2="680" y2="224" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 648 228 L 666 228 L 666 310 L 680 310" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Backend 1: Win32 / UIA / MSAA -->
+  <polygon points="684,104 842,104 852,114 852,172 694,172 684,162" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+  <text x="698" y="130" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">Win32 / UIA / MSAA</text>
+  <text x="698" y="152" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#6A6963">后台输入与无障碍树</text>
+
+  <!-- Backend 2: Playwright CDP -->
+  <polygon points="684,190 842,190 852,200 852,258 694,258 684,248" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+  <text x="698" y="216" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">Playwright CDP</text>
+  <text x="698" y="238" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#6A6963">持久化浏览器会话</text>
+
+  <!-- Backend 3: Admin run_command -->
+  <polygon points="684,276 842,276 852,286 852,344 694,344 684,334" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+  <text x="698" y="302" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">Admin run_command</text>
+  <text x="698" y="324" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#6A6963">管理员权限终端执行</text>
+
+  <!-- Footer -->
+  <text x="28" y="396" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="0.6" fill="#8F8E88">SOURCE: OK-OLDKING/OK-USE · UIPI = USER INTERFACE PRIVILEGE ISOLATION</text>
+</svg>

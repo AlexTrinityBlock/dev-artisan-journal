@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+
+  <!-- Paper Background -->
+  <rect width="880" height="380" fill="#F0EFEB"/>
+  <rect x="12" y="12" width="856" height="356" fill="none" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A">inspect_window 方法路由：以無障礙樹為優先</text>
+  <text x="28" y="56" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">ok-use 探測視窗一次後，自動路由至最低 Token、支援背景執行的控制路徑</text>
+  <line x1="28" y1="68" x2="852" y2="68" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Entry Probe Box -->
+  <polygon points="28,158 176,158 186,168 186,268 38,268 28,258" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="42" y="180" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" letter-spacing="0.7" fill="#8F8E88">入口探測</text>
+  <text x="42" y="205" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700" fill="#F0EFEB">inspect_window()</text>
+  <line x1="42" y1="217" x2="170" y2="217" stroke="#3A3935" stroke-width="0.8"/>
+  <text x="42" y="236" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#C6C5BF">偵測無障礙樹、</text>
+  <text x="42" y="252" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#C6C5BF">UI 框架與焦點策略</text>
+
+  
+  <!-- Lane y=86 -->
+  <path d="M 186 213 L 204 213 L 204 113 L 222 113" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="226" y="86" width="212" height="54" rx="4" fill="#FFFFFF" stroke="#B0AFA9" stroke-width="1"/>
+  <text x="238" y="108" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">accessible_app</text>
+  <text x="238" y="126" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#6A6963">Win32 · WPF · WinUI · Office</text>
+
+  <line x1="438" y1="113" x2="466" y2="113" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <polygon points="470,86 842,86 852,96 852,140 480,140 470,130" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1" />
+  <text x="484" y="109" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">UIA / MSAA (find_elements + element_action)</text>
+  <rect x="484" y="116" width="196" height="18" rx="2" fill="#1C1C1A"/>
+  <text x="492" y="128.5" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#F0EFEB">約數十 Tokens · 支援背景</text>
+
+  <!-- Lane y=152 -->
+  <path d="M 186 213 L 204 213 L 204 179 L 222 179" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="226" y="152" width="212" height="54" rx="4" fill="#FFFFFF" stroke="#B0AFA9" stroke-width="1"/>
+  <text x="238" y="174" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">chromium_app / user_browser</text>
+  <text x="238" y="192" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#6A6963">Electron · Chrome · Edge</text>
+
+  <line x1="438" y1="179" x2="466" y2="179" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <polygon points="470,152 842,152 852,162 852,206 480,206 470,196" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1" />
+  <text x="484" y="175" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">無障礙樹優先 + foreground 備援</text>
+  <rect x="484" y="182" width="196" height="18" rx="2" fill="#E4E3DC"/>
+  <text x="492" y="194.5" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">低 Token · 混合模式</text>
+
+  <!-- Lane y=218 -->
+  <path d="M 186 213 L 204 213 L 204 245 L 222 245" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="226" y="218" width="212" height="54" rx="4" fill="#FFFFFF" stroke="#B0AFA9" stroke-width="1"/>
+  <text x="238" y="240" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">session_browser</text>
+  <text x="238" y="258" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#6A6963">隔離 Playwright 瀏覽器</text>
+
+  <line x1="438" y1="245" x2="466" y2="245" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <polygon points="470,218 842,218 852,228 852,272 480,272 470,262" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1" />
+  <text x="484" y="241" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">持久化 CDP (ok_use.browser.session())</text>
+  <rect x="484" y="248" width="196" height="18" rx="2" fill="#E4E3DC"/>
+  <text x="492" y="260.5" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">DOM 與網路 · 隔離環境</text>
+
+  <!-- Lane y=284 -->
+  <path d="M 186 213 L 204 213 L 204 311 L 222 311" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="226" y="284" width="212" height="54" rx="4" fill="#FFFFFF" stroke="#B0AFA9" stroke-width="1"/>
+  <text x="238" y="306" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">game / no_tree</text>
+  <text x="238" y="324" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#6A6963">遊戲 · 自繪畫布 · 無樹結構</text>
+
+  <line x1="438" y1="311" x2="466" y2="311" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <polygon points="470,284 842,284 852,294 852,338 480,338 470,328" fill="#FFFFFF" stroke="#8F8E88" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="484" y="307" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">screenshot + click / key</text>
+  <rect x="484" y="314" width="196" height="18" rx="2" fill="#E4E3DC"/>
+  <text x="492" y="326.5" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">1,500–2,500 Tokens · 像素</text>
+
+  <!-- Footer -->
+  <text x="28" y="358" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="0.6" fill="#8F8E88">SOURCE: OK-OLDKING/OK-USE · INSPECT_WINDOW ROUTING DECISION TREE</text>
+</svg>
