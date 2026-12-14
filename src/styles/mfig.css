@@ -232,6 +232,22 @@
   padding: 10px 2px 12px;
 }
 
+.prose-inner figure.mfig.mfig-compact-logo {
+  overflow-x: visible;
+  padding: 14px 16px 2px;
+}
+
+.prose-inner figure.mfig.mfig-compact-logo > img {
+  width: auto;
+  max-width: 195px;
+  min-width: 0;
+  height: auto;
+  margin: 4px auto 6px;
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+}
+
 .prose-inner .mfig-svg {
   display: block;
   width: 100%;
@@ -447,7 +463,7 @@
   }
 
   .prose-inner figure.mfig > svg,
-  .prose-inner figure.mfig > img[src$=".svg"] {
+  .prose-inner figure.mfig:not(.mfig-compact-logo) > img[src$=".svg"] {
     min-width: 680px;
     max-width: none;
   }

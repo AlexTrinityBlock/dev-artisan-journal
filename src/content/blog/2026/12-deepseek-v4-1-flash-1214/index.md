@@ -14,7 +14,7 @@ cardImageAlt: "Editorial cover for DeepSeek-V4.1-Flash-1214 covering its Causal 
 
 # DeepSeek-V4.1-Flash-1214: 763B Causal Encoder-Decoder, 890 B/Token KV Cache, Parallel Tools & Native Computer Use
 
-<figure class="mfig">
+<figure class="mfig mfig-compact-logo">
   <img src="/images/deepseek-v4-1-flash-1214/deepseek-logo.svg" alt="DeepSeek official emblem" width="160" height="40" loading="eager" />
   <figcaption>DeepSeek-V4.1-Flash-1214 — released December 14, 2026 under the MIT License and routed via <code>deepseek-flash</code>.</figcaption>
 </figure>

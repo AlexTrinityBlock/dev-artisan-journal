@@ -14,7 +14,7 @@ cardImageAlt: "DeepSeek-V4.1-Flash-1214 技術解析封面：因果編解碼架�
 
 # DeepSeek-V4.1-Flash-1214 深度解析：763B 因果編解碼架構、890 B/Token KV 快取、並行工具調用與原生電腦操控
 
-<figure class="mfig">
+<figure class="mfig mfig-compact-logo">
   <img src="/images/deepseek-v4-1-flash-1214/deepseek-logo.svg" alt="DeepSeek 官方標誌" width="160" height="40" loading="eager" />
   <figcaption>DeepSeek-V4.1-Flash-1214 — 於 2026 年 12 月 14 日以 MIT 授權釋出開源權重，並透過 <code>deepseek-flash</code> API 路由提供服務。</figcaption>
 </figure>
