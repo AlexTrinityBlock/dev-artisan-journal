@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <rect width="960" height="640" rx="16" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="639" rx="16" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <text x="32" y="40" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="18" font-weight="800">五大設計系統的 Stepper 與精靈進度列對比</text>
+  <text x="32" y="62" fill="#6A6963" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="12">節點幾何、當前狀態視覺線索與 Progress Footer 導覽規範橫向比較</text>
+  <line x1="32" y1="78" x2="928" y2="78" stroke="#DEDDD6" stroke-width="1"/>
+
+  <g>
+      <rect x="32" y="92" width="896" height="90" rx="10" fill="#FAF9F6" stroke="#DEDDD6" stroke-width="1"/>
+      <text x="48" y="122" fill="#8F8E88" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700">01</text>
+      <text x="48" y="142" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="13.5" font-weight="800">Material Design</text>
+      <text x="48" y="160" fill="#6A6963" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10.5">Stepper</text>
+      <line x1="252" y1="104" x2="252" y2="170" stroke="#DEDDD6" stroke-width="1"/>
+      
+      <line x1="318" y1="130" x2="412" y2="130" stroke="#1C1C1A" stroke-width="1.6"/>
+      <line x1="444" y1="130" x2="538" y2="130" stroke="#C6C5BF" stroke-width="1.4"/>
+      <line x1="570" y1="130" x2="664" y2="130" stroke="#C6C5BF" stroke-width="1.4"/>
+      <circle cx="302" cy="130" r="12" fill="#1C1C1A"/>
+      <polyline points="297.5,130 301,133.5 307,126.5" fill="none" stroke="#F0EFEB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="428" cy="130" r="12" fill="#1C1C1A"/>
+      <text x="428" y="134" text-anchor="middle" fill="#F0EFEB" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="11" font-weight="700">2</text>
+      <circle cx="554" cy="130" r="12" fill="#8F8E88"/>
+      <text x="554" y="134" text-anchor="middle" fill="#F0EFEB" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="11" font-weight="700">3</text>
+      <circle cx="680" cy="130" r="12" fill="#B0AFA9"/>
+      <text x="680" y="134" text-anchor="middle" fill="#F0EFEB" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="11" font-weight="700">4</text>
+      <text x="302" y="158" text-anchor="middle" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="500">帳號</text><text x="428" y="158" text-anchor="middle" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="700">資料</text><text x="554" y="158" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="500">付款</text><text x="680" y="158" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="500">確認</text>
+    
+      <line x1="728" y1="104" x2="728" y2="170" stroke="#DEDDD6" stroke-width="1"/>
+      <text x="744" y="132" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="700">實心圓圈 ＋ 步驟數字</text>
+      <text x="744" y="150" fill="#6A6963" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.5">支援標籤置右 / 置下與 Optional</text>
+    </g>
+  <g>
+      <rect x="32" y="194" width="896" height="90" rx="10" fill="#FAF9F6" stroke="#DEDDD6" stroke-width="1"/>
+      <text x="48" y="224" fill="#8F8E88" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700">02</text>
+      <text x="48" y="244" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="13.5" font-weight="800">IBM Carbon</text>
+      <text x="48" y="262" fill="#6A6963" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10.5">Progress indicator</text>
+      <line x1="252" y1="206" x2="252" y2="272" stroke="#DEDDD6" stroke-width="1"/>
+      
+        <rect x="288" y="214" width="98" height="3" fill="#1C1C1A"/>
+        <circle cx="297" cy="238" r="8" fill="none" stroke="#1C1C1A" stroke-width="1.6"/><polyline points="293.5,238 296,240.5 300.5,235.5" fill="none" stroke="#1C1C1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="311" y="242" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="500">帳號</text>
+      
+        <rect x="396" y="214" width="98" height="3" fill="#1C1C1A"/>
+        <circle cx="405" cy="238" r="8" fill="none" stroke="#1C1C1A" stroke-width="1.8"/><path d="M 405 230 A 8 8 0 0 0 405 246 Z" fill="#1C1C1A"/>
+        <text x="419" y="242" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="700">資料</text>
+      
+        <rect x="504" y="214" width="98" height="3" fill="#D8D7D1"/>
+        <circle cx="513" cy="238" r="8" fill="none" stroke="#8F8E88" stroke-width="1.5"/>
+        <text x="527" y="242" fill="#8F8E88" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="500">付款</text>
+      
+        <rect x="612" y="214" width="98" height="3" fill="#D8D7D1"/>
+        <circle cx="621" cy="238" r="8" fill="none" stroke="#8F8E88" stroke-width="1.5"/>
+        <text x="635" y="242" fill="#8F8E88" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="500">確認</text>
+      
+      <line x1="728" y1="206" x2="728" y2="272" stroke="#DEDDD6" stroke-width="1"/>
+      <text x="744" y="234" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="700">頂部進度線 ＋ 半填滿當前節點</text>
+      <text x="744" y="252" fill="#6A6963" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.5">左對齊等寬欄位與狀態圖示</text>
+    </g>
+  <g>
+      <rect x="32" y="296" width="896" height="90" rx="10" fill="#FAF9F6" stroke="#DEDDD6" stroke-width="1"/>
+      <text x="48" y="326" fill="#8F8E88" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700">03</text>
+      <text x="48" y="346" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="13.5" font-weight="800">Atlassian</text>
+      <text x="48" y="364" fill="#6A6963" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10.5">Progress tracker</text>
+      <line x1="252" y1="308" x2="252" y2="374" stroke="#DEDDD6" stroke-width="1"/>
+      
+      <line x1="320" y1="332" x2="423" y2="332" stroke="#1C1C1A" stroke-width="2.5"/>
+      <line x1="445" y1="332" x2="548" y2="332" stroke="#C6C5BF" stroke-width="2"/>
+      <line x1="564" y1="332" x2="670" y2="332" stroke="#DEDDD6" stroke-width="2"/>
+      <circle cx="312" cy="332" r="6" fill="#1C1C1A"/>
+      <circle cx="434" cy="332" r="10" fill="#DEDDD6"/>
+      <circle cx="434" cy="332" r="6.5" fill="#1C1C1A"/>
+      <circle cx="556" cy="332" r="6" fill="#F0EFEB" stroke="#6A6963" stroke-width="2"/>
+      <circle cx="678" cy="332" r="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+      <text x="312" y="358" text-anchor="middle" fill="#4A4944" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="500">帳號</text><text x="434" y="358" text-anchor="middle" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="700">資料</text><text x="556" y="358" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="500">付款</text><text x="678" y="358" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="500">確認</text>
+    
+      <line x1="728" y1="308" x2="728" y2="374" stroke="#DEDDD6" stroke-width="1"/>
+      <text x="744" y="336" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="700">精簡圓點節點 ＋ 連續軌道</text>
+      <text x="744" y="354" fill="#6A6963" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.5">已造訪 / 當前 / 未造訪 / 停用</text>
+    </g>
+  <g>
+      <rect x="32" y="398" width="896" height="90" rx="10" fill="#FAF9F6" stroke="#DEDDD6" stroke-width="1"/>
+      <text x="48" y="428" fill="#8F8E88" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700">04</text>
+      <text x="48" y="448" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="13.5" font-weight="800">Ant Design</text>
+      <text x="48" y="466" fill="#6A6963" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10.5">Steps</text>
+      <line x1="252" y1="410" x2="252" y2="476" stroke="#DEDDD6" stroke-width="1"/>
+      
+      <line x1="317" y1="428" x2="411" y2="428" stroke="#1C1C1A" stroke-width="1.5"/>
+      <line x1="445" y1="428" x2="539" y2="428" stroke="#C6C5BF" stroke-width="1.2"/>
+      <line x1="569" y1="428" x2="665" y2="428" stroke="#C6C5BF" stroke-width="1.2"/>
+      <circle cx="302" cy="428" r="11" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.5"/>
+      <polyline points="298,428 301,431 306.5,424.5" fill="none" stroke="#1C1C1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="428" cy="428" r="15" fill="none" stroke="#D8D7D1" stroke-width="2.5"/>
+      <path d="M 428 413 A 15 15 0 1 1 415.5 436" fill="none" stroke="#1C1C1A" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="428" cy="428" r="11" fill="#1C1C1A"/>
+      <text x="428" y="432" text-anchor="middle" fill="#F0EFEB" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700">2</text>
+      <circle cx="554" cy="428" r="11" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.4"/>
+      <text x="554" y="432" text-anchor="middle" fill="#6A6963" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10.5">3</text>
+      <circle cx="680" cy="428" r="11" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1.4"/>
+      <text x="680" y="432" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10.5">4</text>
+      <text x="302" y="453" text-anchor="middle" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="500">帳號</text><text x="428" y="453" text-anchor="middle" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="700">資料</text><text x="554" y="453" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="500">付款</text><text x="680" y="453" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="500">確認</text>
+      <text x="284" y="473" fill="#8F8E88" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9">DOT:</text>
+      <line x1="326" y1="470" x2="680" y2="470" stroke="#DEDDD6" stroke-width="1.2"/>
+      <line x1="326" y1="470" x2="428" y2="470" stroke="#1C1C1A" stroke-width="1.6"/>
+      <circle cx="326" cy="470" r="3.5" fill="#1C1C1A"/>
+      <circle cx="428" cy="470" r="5" fill="#1C1C1A"/>
+      <circle cx="554" cy="470" r="3.5" fill="#B0AFA9"/>
+      <circle cx="680" cy="470" r="3.5" fill="#B0AFA9"/>
+    
+      <line x1="728" y1="410" x2="728" y2="476" stroke="#DEDDD6" stroke-width="1"/>
+      <text x="744" y="438" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="700">圓環百分比 ＋ 數字圓圈</text>
+      <text x="744" y="456" fill="#6A6963" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.5">內建標準圓圈與點狀（Dot）變體</text>
+    </g>
+  <g>
+      <rect x="32" y="500" width="896" height="90" rx="10" fill="#FAF9F6" stroke="#DEDDD6" stroke-width="1"/>
+      <text x="48" y="530" fill="#8F8E88" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700">05</text>
+      <text x="48" y="550" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="13.5" font-weight="800">Fluent / Windows</text>
+      <text x="48" y="568" fill="#6A6963" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10.5">Wizard + Progress Footer</text>
+      <line x1="252" y1="512" x2="252" y2="578" stroke="#DEDDD6" stroke-width="1"/>
+      
+    <text x="288" y="526" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="700">第 2 / 4 步</text>
+    <rect x="378" y="519" width="330" height="5" rx="2.5" fill="#DEDDD6"/>
+    <rect x="378" y="519" width="165" height="5" rx="2.5" fill="#1C1C1A"/>
+    <rect x="288" y="540" width="420" height="40" rx="8" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="302" y="564" fill="#6A6963" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="600">儲存草稿</text>
+    <rect x="518" y="547" width="78" height="26" rx="5" fill="#FAF9F6" stroke="#8F8E88" stroke-width="1"/>
+    <text x="557" y="564" text-anchor="middle" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="600">上一步</text>
+    <rect x="604" y="547" width="92" height="26" rx="5" fill="#1C1C1A"/>
+    <text x="650" y="564" text-anchor="middle" fill="#F0EFEB" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="700">繼續</text>
+  
+      <line x1="728" y1="512" x2="728" y2="578" stroke="#DEDDD6" stroke-width="1"/>
+      <text x="744" y="540" fill="#1C1C1A" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="700">第 2 / 4 步計數 ＋ 進度頁尾</text>
+      <text x="744" y="558" fill="#6A6963" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.5">上一步 · 儲存草稿 · 繼續</text>
+    </g>
+
+  <text x="32" y="620" fill="#8F8E88" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8">DESIGN SYSTEM COMPARISON // MATERIAL · CARBON · ATLASSIAN · ANT DESIGN · FLUENT / WINDOWS</text>
+</svg>

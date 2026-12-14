@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <!-- Paper Card Ground -->
+  <rect x="0" y="0" width="960" height="450" rx="20" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="928" height="418" rx="14" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="50" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">因果编解码架构 + 并行工具调用流程</text>
+  <text x="36" y="70" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">20 层 8B 编码器预填充 · 890 B/tok FP4/CSA2 KV 缓存 · 20 层 16B 解码器 · 并行工具循环</text>
+  <line x1="36" y1="84" x2="924" y2="84" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Node 0: Context Input -->
+  <polygon points="36,142 122,142 132,152 132,248 36,248" fill="#E4E3DC" stroke="#B0AFA9" stroke-width="1"/>
+  <text x="84" y="175" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#1C1C1A">上下文输入</text>
+  <line x1="52" y1="186" x2="116" y2="186" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="84" y="206" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" fill="#4A4944">提示词 +</text>
+  <text x="84" y="224" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" fill="#4A4944">工具返回结果</text>
+
+  <!-- Arrow 0 -> 1 -->
+  <line x1="132" y1="195" x2="158" y2="195" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <!-- Node 1: Causal Encoder -->
+  <polygon points="164,124 344,124 358,138 358,266 164,266" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="180" y="146" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#8F8E88">阶段 1 · 预填充</text>
+  <text x="180" y="170" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">因果编码器 (Encoder)</text>
+  <rect x="180" y="182" width="162" height="26" rx="4" fill="#E4E3DC"/>
+  <text x="261" y="199" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="800" fill="#1C1C1A">20 层 · 8B 激活参数</text>
+  <text x="180" y="230" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#4A4944">单次因果编码处理输入</text>
+  <text x="180" y="247" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#4A4944">与外部工具观测结果</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="358" y1="195" x2="384" y2="195" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <!-- Node 2: FP4 / CSA2 KV Cache (Dark Focal Block) -->
+  <polygon points="390,124 568,124 582,138 582,266 390,266" fill="#1C1C1A"/>
+  <text x="406" y="146" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#8F8E88">阶段 2 · 状态压缩</text>
+  <text x="406" y="170" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#F0EFEB">FP4 / CSA2 KV 缓存</text>
+  <rect x="406" y="182" width="160" height="30" rx="4" fill="#2E2D29" stroke="#55554F" stroke-width="0.8"/>
+  <text x="486" y="202" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="800" fill="#F0EFEB">890 B / tok</text>
+  <text x="406" y="232" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#C6C5BF">FP4 量化与 CSA2 稀疏压缩</text>
+  <text x="406" y="249" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#C6C5BF">供解码器重复读取</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="582" y1="195" x2="608" y2="195" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <!-- Node 3: Causal Decoder -->
+  <polygon points="614,124 794,124 808,138 808,266 614,266" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="630" y="146" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#8F8E88">阶段 3 · 自回归生成</text>
+  <text x="630" y="170" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">因果解码器 (Decoder)</text>
+  <rect x="630" y="182" width="162" height="26" rx="4" fill="#E4E3DC"/>
+  <text x="711" y="199" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="800" fill="#1C1C1A">20 层 · 16B 激活参数</text>
+  <text x="630" y="230" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#4A4944">进行长链推理思考并</text>
+  <text x="630" y="247" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="400" fill="#4A4944">派发并行工具调用</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="808" y1="195" x2="834" y2="195" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <!-- Node 4: Output -->
+  <polygon points="840,142 914,142 924,152 924,248 840,248" fill="#E4E3DC" stroke="#B0AFA9" stroke-width="1"/>
+  <text x="882" y="175" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#1C1C1A">模型输出</text>
+  <line x1="852" y1="186" x2="912" y2="186" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="882" y="206" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" fill="#4A4944">推论文本 /</text>
+  <text x="882" y="224" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" fill="#4A4944">工具调用</text>
+
+  <!-- Feedback Loop: Decoder -> Parallel Tool Calling -> Context Input -->
+  <path d="M 711 266 L 711 340 L 680 340" fill="none" stroke="#6A6963" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+
+  <!-- Parallel Tool Calling Container -->
+  <rect x="260" y="294" width="414" height="92" rx="8" fill="#E4E3DC" stroke="#B0AFA9" stroke-width="1"/>
+  <text x="278" y="314" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="9" font-weight="700" letter-spacing="0.9" fill="#6A6963">并行代理执行循环</text>
+  <text x="278" y="332" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">并行工具调用 (Parallel Tool Calling)</text>
+
+  <!-- 3 Parallel Tool Pills -->
+  <rect x="278" y="344" width="116" height="28" rx="14" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="336" y="362" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="600" fill="#1C1C1A">工具调用 1</text>
+
+  <rect x="408" y="344" width="116" height="28" rx="14" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="466" y="362" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="600" fill="#1C1C1A">工具调用 2</text>
+
+  <rect x="538" y="344" width="118" height="28" rx="14" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="597" y="362" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="600" fill="#1C1C1A">工具调用 N</text>
+
+  <!-- Return Path to Context Input -->
+  <path d="M 260 340 L 84 340 L 84 254" fill="none" stroke="#6A6963" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+  <text x="172" y="330" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" font-weight="500" fill="#6A6963">批次结果回传至下一轮预填充</text>
+
+  <!-- Source Line -->
+  <line x1="36" y1="402" x2="924" y2="402" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="36" y="420" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.0" fill="#8F8E88">ARCHITECTURE · DEEPSEEK-V4.1-FLASH-1214 · CAUSAL ENCODER–DECODER + PARALLEL TOOL CALLING</text>
+</svg>
