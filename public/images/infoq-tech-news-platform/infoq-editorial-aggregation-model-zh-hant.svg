@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A4944"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1080" height="560" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="1048" height="528" rx="6" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="48" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="18" font-weight="700"  fill="#1C1C1A">InfoQ 實戰者策展編輯聚合模型</text>
+  <text x="36" y="70" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">C4Media「求精不求快」訊號過濾：從原始工程產出到結構化知識交付</text>
+  <text x="1044" y="48" text-anchor="end" font-family="DejaVu Sans Mono, Noto Sans Mono CJK TC, monospace" font-size="10" font-weight="600" letter-spacing="0.06em" fill="#8F8E88">INFOQ // EDITORIAL PIPELINE</text>
+  <line x1="36" y1="84" x2="1044" y2="84" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Column Headers -->
+  <text x="36" y="108" font-family="DejaVu Sans Mono, Noto Sans Mono CJK TC, monospace" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#6A6963">01 / 原始訊號來源</text>
+  <text x="292" y="108" font-family="DejaVu Sans Mono, Noto Sans Mono CJK TC, monospace" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#6A6963">02 / 編輯過濾閘道</text>
+  <text x="554" y="108" font-family="DejaVu Sans Mono, Noto Sans Mono CJK TC, monospace" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#6A6963">03 / 內容與領域矩陣</text>
+  <text x="846" y="108" font-family="DejaVu Sans Mono, Noto Sans Mono CJK TC, monospace" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#6A6963">04 / 結構化輸出</text>
+
+  <!-- Stage 1: Raw Sources -->
+  
+  <rect x="36" y="120" width="208" height="62" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="36" y="120" width="4" height="62" rx="1" fill="#4A4944"/>
+  <text x="52" y="145" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">開源版本發布</text>
+  <text x="52" y="165" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#6A6963">主流框架與執行環境更新</text>
+  <rect x="36" y="194" width="208" height="62" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="36" y="194" width="4" height="62" rx="1" fill="#4A4944"/>
+  <text x="52" y="219" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">工程團隊部落格</text>
+  <text x="52" y="239" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#6A6963">故障復盤與大規模架構實戰</text>
+  <rect x="36" y="268" width="208" height="62" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="36" y="268" width="4" height="62" rx="1" fill="#4A4944"/>
+  <text x="52" y="293" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">RFC 與技術標準</text>
+  <text x="52" y="313" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#6A6963">協定規範、JEP 與 W3C 草案</text>
+  <rect x="36" y="342" width="208" height="62" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="36" y="342" width="4" height="62" rx="1" fill="#4A4944"/>
+  <text x="52" y="367" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">學術論文</text>
+  <text x="52" y="387" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#6A6963">arXiv 與系統頂會論文</text>
+  <rect x="36" y="416" width="208" height="62" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="36" y="416" width="4" height="62" rx="1" fill="#4A4944"/>
+  <text x="52" y="441" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">QCon 大會演講</text>
+  <text x="52" y="461" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#6A6963">一線實戰者舞台經驗分享</text>
+
+  <!-- Connectors 1 -> 2 -->
+  <line x1="244" y1="151" x2="266" y2="151" stroke="#8F8E88" stroke-width="1"/>
+  <line x1="244" y1="225" x2="266" y2="225" stroke="#8F8E88" stroke-width="1"/>
+  <line x1="244" y1="299" x2="266" y2="299" stroke="#8F8E88" stroke-width="1"/>
+  <line x1="244" y1="373" x2="266" y2="373" stroke="#8F8E88" stroke-width="1"/>
+  <line x1="244" y1="447" x2="266" y2="447" stroke="#8F8E88" stroke-width="1"/>
+  <line x1="266" y1="151" x2="266" y2="447" stroke="#8F8E88" stroke-width="1"/>
+  <line x1="266" y1="299" x2="288" y2="299" stroke="#4A4944" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Editorial Filter (Hero Dark Card) -->
+  <rect x="292" y="120" width="216" height="358" rx="6" fill="#1C1C1A"/>
+  <text x="400" y="156" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#F0EFEB">領域實戰者編輯群</text>
+  <rect x="322" y="174" width="156" height="36" rx="4" fill="#F0EFEB"/>
+  <text x="400" y="197" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#1C1C1A">「求精，不求快」</text>
+  <text x="400" y="236" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11" font-weight="400" fill="#B0AFA9">仍在一線的資深工程師與架構師</text>
+  <line x1="312" y1="260" x2="488" y2="260" stroke="#363531" stroke-width="1"/>
+  <text x="312" y="284" font-family="DejaVu Sans Mono, Noto Sans Mono CJK TC, monospace" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="#8F8E88">VERIFICATION GATE</text>
+  
+  <rect x="308" y="302" width="184" height="32" rx="3" fill="#2A2926" stroke="#4A4944" stroke-width="0.8"/>
+  <circle cx="322" cy="318" r="3" fill="#F0EFEB"/>
+  <text x="333" y="322" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11" font-weight="500" fill="#DCDAD2">生產環境驗證的真實訊號</text>
+  <rect x="308" y="344" width="184" height="32" rx="3" fill="#2A2926" stroke="#4A4944" stroke-width="0.8"/>
+  <circle cx="322" cy="360" r="3" fill="#F0EFEB"/>
+  <text x="333" y="364" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11" font-weight="500" fill="#DCDAD2">交叉查核數據與原始碼</text>
+  <rect x="308" y="386" width="184" height="32" rx="3" fill="#2A2926" stroke="#4A4944" stroke-width="0.8"/>
+  <circle cx="322" cy="402" r="3" fill="#F0EFEB"/>
+  <text x="333" y="406" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11" font-weight="500" fill="#DCDAD2">過濾廠商公關與炒作雜訊</text>
+  <line x1="312" y1="436" x2="488" y2="436" stroke="#363531" stroke-width="1"/>
+  <text x="400" y="458" text-anchor="middle" font-family="DejaVu Sans Mono, Noto Sans Mono CJK TC, monospace" font-size="9.5" font-weight="600" letter-spacing="0.05em" fill="#8F8E88">人工策展 // 無演算法推薦</text>
+
+  <!-- Connectors 2 -> 3 -->
+  <line x1="508" y1="299" x2="530" y2="299" stroke="#4A4944" stroke-width="1.4"/>
+  <line x1="530" y1="202" x2="530" y2="392" stroke="#4A4944" stroke-width="1.4"/>
+  <line x1="530" y1="202" x2="550" y2="202" stroke="#4A4944" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="530" y1="392" x2="550" y2="392" stroke="#4A4944" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3 Top: 5 Content Formats -->
+  <rect x="554" y="120" width="246" height="164" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="568" y="143" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">5 種內容格式</text>
+  
+  <rect x="568" y="158" width="104" height="30" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="620" y="177" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">新聞 News</text>
+  <rect x="682" y="158" width="104" height="30" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="734" y="177" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">深度文章</text>
+  <rect x="568" y="198" width="104" height="30" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="620" y="217" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">演講影片</text>
+  <rect x="682" y="198" width="104" height="30" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="734" y="217" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">Podcast</text>
+  <rect x="568" y="238" width="218" height="30" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="677" y="257" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">電子雜誌 eMag</text>
+
+  <!-- Stage 3 Bottom: 5 Core Communities -->
+  <rect x="554" y="302" width="246" height="176" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="568" y="326" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">5 大核心技術社群</text>
+  
+  <line x1="568" y1="366" x2="786" y2="366" stroke="#EAE9E3" stroke-width="0.8"/>
+  <rect x="568" y="349" width="6" height="6" fill="#4A4944"/>
+  <text x="582" y="356" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="500" fill="#1C1C1A">軟體開發 (Development)</text>
+  <line x1="568" y1="394" x2="786" y2="394" stroke="#EAE9E3" stroke-width="0.8"/>
+  <rect x="568" y="377" width="6" height="6" fill="#4A4944"/>
+  <text x="582" y="384" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="500" fill="#1C1C1A">架構與設計 (Architecture)</text>
+  <line x1="568" y1="422" x2="786" y2="422" stroke="#EAE9E3" stroke-width="0.8"/>
+  <rect x="568" y="405" width="6" height="6" fill="#4A4944"/>
+  <text x="582" y="412" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="500" fill="#1C1C1A">AI / ML 與資料工程</text>
+  <line x1="568" y1="450" x2="786" y2="450" stroke="#EAE9E3" stroke-width="0.8"/>
+  <rect x="568" y="433" width="6" height="6" fill="#4A4944"/>
+  <text x="582" y="440" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="500" fill="#1C1C1A">文化與方法 (Culture)</text>
+  <line x1="568" y1="478" x2="786" y2="478" stroke="#EAE9E3" stroke-width="0.8"/>
+  <rect x="568" y="461" width="6" height="6" fill="#4A4944"/>
+  <text x="582" y="468" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="500" fill="#1C1C1A">DevOps 與雲端運算</text>
+
+  <!-- Connectors 3 -> 4 -->
+  <line x1="800" y1="202" x2="842" y2="202" stroke="#4A4944" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="800" y1="392" x2="842" y2="392" stroke="#4A4944" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4 Top: Trends Reports + Adoption Curve -->
+  <rect x="846" y="120" width="198" height="164" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="860" y="144" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">年度趨勢報告</text>
+  <text x="860" y="162" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#6A6963">技術採用生命週期曲線</text>
+  <!-- Mini Adoption Curve -->
+  <line x1="862" y1="244" x2="1028" y2="244" stroke="#DEDDD6" stroke-width="1"/>
+  <path d="M 866 242 C 894 242, 912 184, 945 184 C 978 184, 996 242, 1024 242" fill="none" stroke="#1C1C1A" stroke-width="2"/>
+  <line x1="912" y1="184" x2="912" y2="244" stroke="#C6C5BF" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <line x1="978" y1="184" x2="978" y2="244" stroke="#C6C5BF" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <circle cx="912" cy="204" r="3" fill="#1C1C1A"/>
+  <circle cx="945" cy="184" r="3" fill="#1C1C1A"/>
+  <circle cx="978" cy="204" r="3" fill="#1C1C1A"/>
+  <text x="886" y="262" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="9" font-weight="600" fill="#6A6963">創新者</text>
+  <text x="945" y="262" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="9" font-weight="600" fill="#1C1C1A">早期採用</text>
+  <text x="1004" y="262" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="9" font-weight="600" fill="#6A6963">早期大眾</text>
+
+  <!-- Stage 4 Bottom: RSS XML Feed -->
+  <rect x="846" y="302" width="198" height="176" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="860" y="328" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">RSS XML 訂閱源</text>
+  <rect x="860" y="344" width="170" height="32" rx="3" fill="#1C1C1A"/>
+  <text x="945" y="364" text-anchor="middle" font-family="DejaVu Sans Mono, Noto Sans Mono CJK TC, monospace" font-size="11.5" font-weight="700" fill="#F0EFEB">feed.infoq.com</text>
+  <circle cx="866" cy="404" r="2.5" fill="#4A4944"/>
+  <text x="876" y="408" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">支援主題與全站 XML 訂閱</text>
+  <circle cx="866" cy="430" r="2.5" fill="#4A4944"/>
+  <text x="876" y="434" font-family="Noto Sans CJK TC, Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">依時間排序，零演算法追蹤</text>
+  <rect x="860" y="448" width="42" height="18" rx="2" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="881" y="460" text-anchor="middle" font-family="DejaVu Sans Mono, Noto Sans Mono CJK TC, monospace" font-size="9" font-weight="700" fill="#1C1C1A">XML</text>
+  <rect x="908" y="448" width="42" height="18" rx="2" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="929" y="460" text-anchor="middle" font-family="DejaVu Sans Mono, Noto Sans Mono CJK TC, monospace" font-size="9" font-weight="700" fill="#1C1C1A">RSS</text>
+
+  <!-- Footer Source Line -->
+  <line x1="36" y1="504" x2="1044" y2="504" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="36" y="526" font-family="DejaVu Sans Mono, Noto Sans Mono CJK TC, monospace" font-size="9.5" font-weight="500" letter-spacing="0.06em" fill="#8F8E88">資料來源：INFOQ / C4MEDIA 編輯準則與 QCON 知識架構</text>
+</svg>

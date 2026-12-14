@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" width="1180" height="560">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6A6963"/>
+    </marker>
+    <style>
+      .f-sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1180" height="560" fill="#ffffff"/>
+  <rect x="16" y="16" width="1148" height="528" rx="12" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="40" y="50" class="f-mono" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#8F8E88">FIG. 01 · END-TO-END CONTROL PLANE TO EDGE ARCHITECTURE</text>
+  <text x="40" y="76" class="f-sans" font-size="20" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">Cloudflare DNS Targeted Zone Builds &amp; Quicksilver Replication</text>
+  <text x="40" y="96" class="f-sans" font-size="12.5" font-weight="400" fill="#4A4944">From API mutations and replica-lag buffering to targeted compilation, soft-committed offsets, and lock-free edge reads</text>
+
+  <!-- Stage 01: Control Plane -->
+  <g transform="translate(40, 118)">
+    <rect width="248" height="384" rx="8" fill="#ffffff" stroke="#DEDDD6" stroke-width="1.2"/>
+    <rect x="16" y="16" width="26" height="20" rx="4" fill="#1C1C1A"/>
+    <text x="29" y="30" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#F0EFEB">01</text>
+    <text x="52" y="30" class="f-sans" font-size="14" font-weight="700" fill="#1C1C1A">Control Plane</text>
+    <line x1="16" y1="46" x2="232" y2="46" stroke="#DEDDD6" stroke-width="1"/>
+
+    <!-- Sub-box A -->
+    <rect x="16" y="58" width="216" height="76" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="28" y="80" class="f-sans" font-size="12.5" font-weight="700" fill="#1C1C1A">API / Zone Settings</text>
+    <text x="28" y="100" class="f-sans" font-size="11.5" fill="#4A4944">• DNS record &amp; setting writes</text>
+    <text x="28" y="118" class="f-sans" font-size="11.5" fill="#4A4944">• Auth &amp; schema validation</text>
+
+    <!-- Down Arrow -->
+    <line x1="124" y1="134" x2="124" y2="154" stroke="#6A6963" stroke-width="1.4" marker-end="url(#arrow-muted)"/>
+
+    <!-- Sub-box B -->
+    <rect x="16" y="158" width="216" height="84" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="28" y="180" class="f-sans" font-size="12.5" font-weight="700" fill="#1C1C1A">Primary DB + Kafka Topics</text>
+    <text x="28" y="200" class="f-sans" font-size="11.5" fill="#4A4944">• Authoritative SQL state</text>
+    <text x="28" y="218" class="f-sans" font-size="11.5" fill="#4A4944">• Record &amp; setting event topics</text>
+    <text x="28" y="234" class="f-mono" font-size="10" fill="#8F8E88">ASYNC READ REPLICAS</text>
+
+    <!-- Context Note -->
+    <rect x="16" y="258" width="216" height="80" rx="6" fill="#ffffff" stroke="#DEDDD6" stroke-dasharray="3 3" stroke-width="1"/>
+    <text x="28" y="280" class="f-sans" font-size="11.5" font-weight="600" fill="#1C1C1A">Replication Gap Hazard</text>
+    <text x="28" y="299" class="f-sans" font-size="11" fill="#4A4944">Kafka event can arrive before</text>
+    <text x="28" y="315" class="f-sans" font-size="11" fill="#4A4944">DB read replicas catch up to</text>
+    <text x="28" y="331" class="f-sans" font-size="11" fill="#4A4944">the latest primary mutation.</text>
+
+    <line x1="16" y1="350" x2="232" y2="350" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="16" y="370" class="f-mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">INGESTION LAYER</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="292" y1="310" x2="316" y2="310" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arrow-dark)"/>
+
+  <!-- Stage 02: DNS Kafka Aggregator -->
+  <g transform="translate(322, 118)">
+    <rect width="248" height="384" rx="8" fill="#ffffff" stroke="#DEDDD6" stroke-width="1.2"/>
+    <rect x="16" y="16" width="26" height="20" rx="4" fill="#1C1C1A"/>
+    <text x="29" y="30" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#F0EFEB">02</text>
+    <text x="52" y="30" class="f-sans" font-size="14" font-weight="700" fill="#1C1C1A">DNS Kafka Aggregator</text>
+    <line x1="16" y1="46" x2="232" y2="46" stroke="#DEDDD6" stroke-width="1"/>
+
+    <!-- Sub-box A -->
+    <rect x="16" y="58" width="216" height="84" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="28" y="80" class="f-sans" font-size="12.5" font-weight="700" fill="#1C1C1A">Topic Consumer &amp; Dedup</text>
+    <text x="28" y="100" class="f-sans" font-size="11.5" fill="#4A4944">• Consumes raw change events</text>
+    <text x="28" y="118" class="f-sans" font-size="11.5" fill="#4A4944">• Coalesces bursts per zone</text>
+    <text x="28" y="134" class="f-mono" font-size="10" fill="#8F8E88">REDUCES REDUNDANT TRIGGERS</text>
+
+    <!-- Down Arrow -->
+    <line x1="124" y1="142" x2="124" y2="162" stroke="#6A6963" stroke-width="1.4" marker-end="url(#arrow-muted)"/>
+
+    <!-- Sub-box B -->
+    <rect x="16" y="166" width="216" height="96" rx="6" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="28" y="188" class="f-sans" font-size="12.5" font-weight="700" fill="#F0EFEB">Replica-Lag Buffer</text>
+    <text x="28" y="208" class="f-sans" font-size="11.5" fill="#DCDAD2">• Intentional holdback window</text>
+    <text x="28" y="226" class="f-sans" font-size="11.5" fill="#DCDAD2">• Lets read replicas catch up</text>
+    <text x="28" y="244" class="f-sans" font-size="11.5" fill="#DCDAD2">• Prevents stale zone reads</text>
+
+    <!-- Context Note -->
+    <rect x="16" y="278" width="216" height="60" rx="6" fill="#ffffff" stroke="#DEDDD6" stroke-dasharray="3 3" stroke-width="1"/>
+    <text x="28" y="298" class="f-sans" font-size="11.5" font-weight="600" fill="#1C1C1A">Consolidated Output</text>
+    <text x="28" y="317" class="f-sans" font-size="11" fill="#4A4944">Emits clean build requests</text>
+    <text x="28" y="331" class="f-sans" font-size="11" fill="#4A4944">annotated with change type.</text>
+
+    <line x1="16" y1="350" x2="232" y2="350" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="16" y="370" class="f-mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">BUFFERING &amp; COALESCING</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="574" y1="310" x2="598" y2="310" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arrow-dark)"/>
+
+  <!-- Stage 03: Zone Builder -->
+  <g transform="translate(604, 118)">
+    <rect width="248" height="384" rx="8" fill="#ffffff" stroke="#DEDDD6" stroke-width="1.2"/>
+    <rect x="16" y="16" width="26" height="20" rx="4" fill="#1C1C1A"/>
+    <text x="29" y="30" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#F0EFEB">03</text>
+    <text x="52" y="30" class="f-sans" font-size="14" font-weight="700" fill="#1C1C1A">Zone Builder</text>
+    <line x1="16" y1="46" x2="232" y2="46" stroke="#DEDDD6" stroke-width="1"/>
+
+    <!-- Sub-box A -->
+    <rect x="16" y="58" width="216" height="78" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="28" y="80" class="f-sans" font-size="12.5" font-weight="700" fill="#1C1C1A">Targeted Build Planner</text>
+    <text x="28" y="100" class="f-sans" font-size="11.5" fill="#4A4944">• Maps setting → affected types</text>
+    <text x="28" y="118" class="f-sans" font-size="11.5" fill="#4A4944">• Skips untouched build work</text>
+
+    <!-- Down Arrow -->
+    <line x1="124" y1="136" x2="124" y2="154" stroke="#6A6963" stroke-width="1.4" marker-end="url(#arrow-muted)"/>
+
+    <!-- Sub-box B -->
+    <rect x="16" y="158" width="216" height="78" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="28" y="180" class="f-sans" font-size="12.5" font-weight="700" fill="#1C1C1A">Unified Scheduler</text>
+    <text x="28" y="200" class="f-sans" font-size="11.5" fill="#4A4944">• Single priority build queue</text>
+    <text x="28" y="218" class="f-sans" font-size="11.5" fill="#4A4944">• Eliminates duplicate builds</text>
+
+    <!-- Down Arrow -->
+    <line x1="124" y1="236" x2="124" y2="254" stroke="#6A6963" stroke-width="1.4" marker-end="url(#arrow-muted)"/>
+
+    <!-- Sub-box C -->
+    <rect x="16" y="258" width="216" height="80" rx="6" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="28" y="280" class="f-sans" font-size="12.5" font-weight="700" fill="#F0EFEB">Kafka Soft Committing</text>
+    <text x="28" y="300" class="f-sans" font-size="11.5" fill="#DCDAD2">• Tracks in-flight offsets in RAM</text>
+    <text x="28" y="318" class="f-sans" font-size="11.5" fill="#DCDAD2">• Commits only on completion</text>
+
+    <line x1="16" y1="350" x2="232" y2="350" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="16" y="370" class="f-mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">COMPILATION &amp; SCHEDULING</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="856" y1="310" x2="880" y2="310" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arrow-dark)"/>
+
+  <!-- Stage 04: Quicksilver -> Edge -->
+  <g transform="translate(886, 118)">
+    <rect width="254" height="384" rx="8" fill="#ffffff" stroke="#DEDDD6" stroke-width="1.2"/>
+    <rect x="16" y="16" width="26" height="20" rx="4" fill="#1C1C1A"/>
+    <text x="29" y="30" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#F0EFEB">04</text>
+    <text x="52" y="30" class="f-sans" font-size="14" font-weight="700" fill="#1C1C1A">Quicksilver → Edge</text>
+    <line x1="16" y1="46" x2="238" y2="46" stroke="#DEDDD6" stroke-width="1"/>
+
+    <!-- Sub-box A -->
+    <rect x="16" y="58" width="222" height="88" rx="6" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="28" y="79" class="f-sans" font-size="12.5" font-weight="700" fill="#F0EFEB">Quicksilver Top-Mains</text>
+    <text x="28" y="98" class="f-sans" font-size="11.5" fill="#DCDAD2">• Elected write aggregator</text>
+    <text x="28" y="115" class="f-sans" font-size="11.5" fill="#DCDAD2">• Monotonic sequence IDs</text>
+    <text x="28" y="132" class="f-sans" font-size="11.5" fill="#DCDAD2">• Snappy + LMDB snapshots</text>
+
+    <!-- Down Arrow -->
+    <line x1="127" y1="146" x2="127" y2="164" stroke="#6A6963" stroke-width="1.4" marker-end="url(#arrow-muted)"/>
+
+    <!-- Sub-box B -->
+    <rect x="16" y="168" width="222" height="70" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="28" y="189" class="f-sans" font-size="12.5" font-weight="700" fill="#1C1C1A">DC Main-Nodes</text>
+    <text x="28" y="208" class="f-sans" font-size="11.5" fill="#4A4944">• Regional tree fan-out</text>
+    <text x="28" y="225" class="f-sans" font-size="11.5" fill="#4A4944">• Delta stream replication</text>
+
+    <!-- Down Arrow -->
+    <line x1="127" y1="238" x2="127" y2="256" stroke="#6A6963" stroke-width="1.4" marker-end="url(#arrow-muted)"/>
+
+    <!-- Sub-box C -->
+    <rect x="16" y="260" width="222" height="78" rx="6" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
+    <text x="28" y="281" class="f-sans" font-size="12.5" font-weight="700" fill="#1C1C1A">Global Edge PoPs</text>
+    <text x="28" y="300" class="f-sans" font-size="11.5" fill="#4A4944">• Local LMDB mmap store</text>
+    <text x="28" y="317" class="f-sans" font-size="11.5" fill="#4A4944">• Lock-free µs DNS reads</text>
+
+    <line x1="16" y1="350" x2="238" y2="350" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="16" y="370" class="f-mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">GLOBAL DISTRIBUTION</text>
+  </g>
+
+  <!-- Source Line -->
+  <text x="40" y="527" class="f-mono" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">ARCHITECTURE SYNTHESIS · CLOUDFLARE BLOG: TARGETED ZONE BUILDS (2026) &amp; QUICKSILVER REPLICATION (2025)</text>
+</svg>

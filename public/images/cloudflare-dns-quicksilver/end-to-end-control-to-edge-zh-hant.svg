@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" width="1180" height="560">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6A6963"/>
+    </marker>
+    <style>
+      .f-sans { font-family: Inter, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1180" height="560" fill="#ffffff"/>
+  <rect x="16" y="16" width="1148" height="528" rx="12" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="40" y="50" class="f-mono" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#8F8E88">FIG. 01 · 端到端控制平面至邊緣節點架構</text>
+  <text x="40" y="76" class="f-sans" font-size="20" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">Cloudflare DNS 定向區域建置與 Quicksilver 全球複製管線</text>
+  <text x="40" y="96" class="f-sans" font-size="12.5" font-weight="400" fill="#4A4944">從 API 寫入與副本延遲緩衝，到定向編譯、Kafka 軟提交，以及邊緣節點微秒級無鎖讀取</text>
+
+  <!-- Stage 01: Control Plane -->
+  <g transform="translate(40, 118)">
+    <rect width="248" height="384" rx="8" fill="#ffffff" stroke="#DEDDD6" stroke-width="1.2"/>
+    <rect x="16" y="16" width="26" height="20" rx="4" fill="#1C1C1A"/>
+    <text x="29" y="30" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#F0EFEB">01</text>
+    <text x="52" y="30" class="f-sans" font-size="14" font-weight="700" fill="#1C1C1A">控制平面 (Control Plane)</text>
+    <line x1="16" y1="46" x2="232" y2="46" stroke="#DEDDD6" stroke-width="1"/>
+
+    <!-- Sub-box A -->
+    <rect x="16" y="58" width="216" height="76" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="28" y="80" class="f-sans" font-size="12.5" font-weight="700" fill="#1C1C1A">API / 區域設定層</text>
+    <text x="28" y="100" class="f-sans" font-size="11.5" fill="#4A4944">• DNS 記錄與設定寫入</text>
+    <text x="28" y="118" class="f-sans" font-size="11.5" fill="#4A4944">• 身分驗證與格式校驗</text>
+
+    <!-- Down Arrow -->
+    <line x1="124" y1="134" x2="124" y2="154" stroke="#6A6963" stroke-width="1.4" marker-end="url(#arrow-muted)"/>
+
+    <!-- Sub-box B -->
+    <rect x="16" y="158" width="216" height="84" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="28" y="180" class="f-sans" font-size="12.5" font-weight="700" fill="#1C1C1A">主資料庫 + Kafka 主題</text>
+    <text x="28" y="200" class="f-sans" font-size="11.5" fill="#4A4944">• 權威 SQL 狀態儲存</text>
+    <text x="28" y="218" class="f-sans" font-size="11.5" fill="#4A4944">• 記錄與設定變更事件主題</text>
+    <text x="28" y="234" class="f-mono" font-size="10" fill="#8F8E88">ASYNC READ REPLICAS</text>
+
+    <!-- Context Note -->
+    <rect x="16" y="258" width="216" height="80" rx="6" fill="#ffffff" stroke="#DEDDD6" stroke-dasharray="3 3" stroke-width="1"/>
+    <text x="28" y="280" class="f-sans" font-size="11.5" font-weight="600" fill="#1C1C1A">副本同步落差風險</text>
+    <text x="28" y="299" class="f-sans" font-size="11" fill="#4A4944">Kafka 事件可能早於資料庫</text>
+    <text x="28" y="315" class="f-sans" font-size="11" fill="#4A4944">唯讀副本完成同步前抵達，</text>
+    <text x="28" y="331" class="f-sans" font-size="11" fill="#4A4944">導致讀取到舊版區域資料。</text>
+
+    <line x1="16" y1="350" x2="232" y2="350" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="16" y="370" class="f-mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">INGESTION · 寫入攝取層</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="292" y1="310" x2="316" y2="310" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arrow-dark)"/>
+
+  <!-- Stage 02: DNS Kafka Aggregator -->
+  <g transform="translate(322, 118)">
+    <rect width="248" height="384" rx="8" fill="#ffffff" stroke="#DEDDD6" stroke-width="1.2"/>
+    <rect x="16" y="16" width="26" height="20" rx="4" fill="#1C1C1A"/>
+    <text x="29" y="30" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#F0EFEB">02</text>
+    <text x="52" y="30" class="f-sans" font-size="14" font-weight="700" fill="#1C1C1A">DNS Kafka 聚合器</text>
+    <line x1="16" y1="46" x2="232" y2="46" stroke="#DEDDD6" stroke-width="1"/>
+
+    <!-- Sub-box A -->
+    <rect x="16" y="58" width="216" height="84" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="28" y="80" class="f-sans" font-size="12.5" font-weight="700" fill="#1C1C1A">主題消費與事件去重</text>
+    <text x="28" y="100" class="f-sans" font-size="11.5" fill="#4A4944">• 消費原始變更事件流</text>
+    <text x="28" y="118" class="f-sans" font-size="11.5" fill="#4A4944">• 合併同區域短時間突發更新</text>
+    <text x="28" y="134" class="f-mono" font-size="10" fill="#8F8E88">REDUCES REDUNDANT TRIGGERS</text>
+
+    <!-- Down Arrow -->
+    <line x1="124" y1="142" x2="124" y2="162" stroke="#6A6963" stroke-width="1.4" marker-end="url(#arrow-muted)"/>
+
+    <!-- Sub-box B -->
+    <rect x="16" y="166" width="216" height="96" rx="6" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="28" y="188" class="f-sans" font-size="12.5" font-weight="700" fill="#F0EFEB">副本延遲緩衝區</text>
+    <text x="28" y="208" class="f-sans" font-size="11.5" fill="#DCDAD2">• 主動保留短暫延遲視窗</text>
+    <text x="28" y="226" class="f-sans" font-size="11.5" fill="#DCDAD2">• 等待唯讀副本追上主庫</text>
+    <text x="28" y="244" class="f-sans" font-size="11.5" fill="#DCDAD2">• 杜絕讀取過期區域狀態</text>
+
+    <!-- Context Note -->
+    <rect x="16" y="278" width="216" height="60" rx="6" fill="#ffffff" stroke="#DEDDD6" stroke-dasharray="3 3" stroke-width="1"/>
+    <text x="28" y="298" class="f-sans" font-size="11.5" font-weight="600" fill="#1C1C1A">精簡建置請求輸出</text>
+    <text x="28" y="317" class="f-sans" font-size="11" fill="#4A4944">附帶精確變更類型標籤，</text>
+    <text x="28" y="331" class="f-sans" font-size="11" fill="#4A4944">送往 Zone Builder 進行編譯。</text>
+
+    <line x1="16" y1="350" x2="232" y2="350" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="16" y="370" class="f-mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">BUFFERING · 緩衝與聚合層</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="574" y1="310" x2="598" y2="310" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arrow-dark)"/>
+
+  <!-- Stage 03: Zone Builder -->
+  <g transform="translate(604, 118)">
+    <rect width="248" height="384" rx="8" fill="#ffffff" stroke="#DEDDD6" stroke-width="1.2"/>
+    <rect x="16" y="16" width="26" height="20" rx="4" fill="#1C1C1A"/>
+    <text x="29" y="30" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#F0EFEB">03</text>
+    <text x="52" y="30" class="f-sans" font-size="14" font-weight="700" fill="#1C1C1A">區域建置器 (Zone Builder)</text>
+    <line x1="16" y1="46" x2="232" y2="46" stroke="#DEDDD6" stroke-width="1"/>
+
+    <!-- Sub-box A -->
+    <rect x="16" y="58" width="216" height="78" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="28" y="80" class="f-sans" font-size="12.5" font-weight="700" fill="#1C1C1A">定向建置規劃器 (Planner)</text>
+    <text x="28" y="100" class="f-sans" font-size="11.5" fill="#4A4944">• 映射設定變更至受影響類型</text>
+    <text x="28" y="118" class="f-sans" font-size="11.5" fill="#4A4944">• 跳過未變動記錄的無效編譯</text>
+
+    <!-- Down Arrow -->
+    <line x1="124" y1="136" x2="124" y2="154" stroke="#6A6963" stroke-width="1.4" marker-end="url(#arrow-muted)"/>
+
+    <!-- Sub-box B -->
+    <rect x="16" y="158" width="216" height="78" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="28" y="180" class="f-sans" font-size="12.5" font-weight="700" fill="#1C1C1A">統一排程器 (Scheduler)</text>
+    <text x="28" y="200" class="f-sans" font-size="11.5" fill="#4A4944">• 單一優先級建置佇列</text>
+    <text x="28" y="218" class="f-sans" font-size="11.5" fill="#4A4944">• 消除跨佇列重複建置工作</text>
+
+    <!-- Down Arrow -->
+    <line x1="124" y1="236" x2="124" y2="254" stroke="#6A6963" stroke-width="1.4" marker-end="url(#arrow-muted)"/>
+
+    <!-- Sub-box C -->
+    <rect x="16" y="258" width="216" height="80" rx="6" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="28" y="280" class="f-sans" font-size="12.5" font-weight="700" fill="#F0EFEB">Kafka 軟提交 (Soft Commit)</text>
+    <text x="28" y="300" class="f-sans" font-size="11.5" fill="#DCDAD2">• 記憶體追蹤進行中 Offset</text>
+    <text x="28" y="318" class="f-sans" font-size="11.5" fill="#DCDAD2">• 僅於建置完成後才正式提交</text>
+
+    <line x1="16" y1="350" x2="232" y2="350" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="16" y="370" class="f-mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">COMPILATION · 編譯與排程層</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="856" y1="310" x2="880" y2="310" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arrow-dark)"/>
+
+  <!-- Stage 04: Quicksilver -> Edge -->
+  <g transform="translate(886, 118)">
+    <rect width="254" height="384" rx="8" fill="#ffffff" stroke="#DEDDD6" stroke-width="1.2"/>
+    <rect x="16" y="16" width="26" height="20" rx="4" fill="#1C1C1A"/>
+    <text x="29" y="30" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#F0EFEB">04</text>
+    <text x="52" y="30" class="f-sans" font-size="14" font-weight="700" fill="#1C1C1A">Quicksilver → 全球邊緣</text>
+    <line x1="16" y1="46" x2="238" y2="46" stroke="#DEDDD6" stroke-width="1"/>
+
+    <!-- Sub-box A -->
+    <rect x="16" y="58" width="222" height="88" rx="6" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="28" y="79" class="f-sans" font-size="12.5" font-weight="700" fill="#F0EFEB">Quicksilver Top-Mains</text>
+    <text x="28" y="98" class="f-sans" font-size="11.5" fill="#DCDAD2">• 選舉產生的寫入聚合節點</text>
+    <text x="28" y="115" class="f-sans" font-size="11.5" fill="#DCDAD2">• 單調遞增全域序列 ID</text>
+    <text x="28" y="132" class="f-sans" font-size="11.5" fill="#DCDAD2">• Snappy 壓縮 + LMDB 快照</text>
+
+    <!-- Down Arrow -->
+    <line x1="127" y1="146" x2="127" y2="164" stroke="#6A6963" stroke-width="1.4" marker-end="url(#arrow-muted)"/>
+
+    <!-- Sub-box B -->
+    <rect x="16" y="168" width="222" height="70" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+    <text x="28" y="189" class="f-sans" font-size="12.5" font-weight="700" fill="#1C1C1A">DC Main-Nodes (資料中心主節點)</text>
+    <text x="28" y="208" class="f-sans" font-size="11.5" fill="#4A4944">• 區域樹狀分發拓撲</text>
+    <text x="28" y="225" class="f-sans" font-size="11.5" fill="#4A4944">• 增量 Delta 串流複製</text>
+
+    <!-- Down Arrow -->
+    <line x1="127" y1="238" x2="127" y2="256" stroke="#6A6963" stroke-width="1.4" marker-end="url(#arrow-muted)"/>
+
+    <!-- Sub-box C -->
+    <rect x="16" y="260" width="222" height="78" rx="6" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
+    <text x="28" y="281" class="f-sans" font-size="12.5" font-weight="700" fill="#1C1C1A">全球邊緣 PoP 節點</text>
+    <text x="28" y="300" class="f-sans" font-size="11.5" fill="#4A4944">• 本地 LMDB mmap 記憶體映射</text>
+    <text x="28" y="317" class="f-sans" font-size="11.5" fill="#4A4944">• 微秒級無鎖 DNS 查詢讀取</text>
+
+    <line x1="16" y1="350" x2="238" y2="350" stroke="#DEDDD6" stroke-width="1"/>
+    <text x="16" y="370" class="f-mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">DISTRIBUTION · 全球分發層</text>
+  </g>
+
+  <!-- Source Line -->
+  <text x="40" y="527" class="f-mono" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">ARCHITECTURE SYNTHESIS · CLOUDFLARE BLOG: TARGETED ZONE BUILDS (2026) &amp; QUICKSILVER REPLICATION (2025)</text>
+</svg>
