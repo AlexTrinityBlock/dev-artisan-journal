@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="1120" height="580">
+  <defs>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="580" rx="12" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="40" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" letter-spacing="0.4" fill="#1C1C1A">WEBGL2 网格引擎 · 自适应网格与逐帧变形管线</text>
+  <text x="32" y="60" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" fill="#6A6963">加载期轴线断点三角剖分、5 阶段 deformPart() 运动学链与硬件 Stencil / FBO 遮罩合成</text>
+  <text x="1088" y="40" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700" fill="#4A4944">60 FPS · 零分配 GPU 管线</text>
+  <line x1="32" y1="74" x2="1088" y2="74" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Band 1: Init-Time -->
+  <text x="36" y="96" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#6A6963">1. 加载期网格与表面构建</text>
+
+  <rect x="36" y="108" width="168" height="114" rx="8" fill="#1C1C1A"/>
+  <text x="120" y="148" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#F0EFEB">rig.json + RGBA PNGs</text>
+  <text x="120" y="174" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#C6C5BF">47 个分层部件</text>
+  <text x="120" y="194" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#8F8E88">遮罩与物理参数</text>
+
+  <line x1="204" y1="165" x2="232" y2="165" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- loadRig() box -->
+  <rect x="236" y="104" width="488" height="122" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="252" y="126" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#1C1C1A">loadRig() 自适应网格剖分</text>
+
+  <rect x="250" y="138" width="224" height="36" rx="5" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="260" y="154" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">buildAxisBreaks()</text>
+  <text x="260" y="168" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6A6963">胸部区域加密细分</text>
+
+  <rect x="486" y="138" width="224" height="36" rx="5" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="496" y="154" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">refineAxisBreaks()</text>
+  <text x="496" y="168" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6A6963">颈部 / 衣领 3px 高密度</text>
+
+  <rect x="250" y="180" width="224" height="36" rx="5" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="260" y="196" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">gripAxisBreaks()</text>
+  <text x="260" y="210" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6A6963">手部握持锚点切分</text>
+
+  <rect x="486" y="180" width="224" height="36" rx="5" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="496" y="196" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">tr–bl 四边形三角化</text>
+  <text x="496" y="210" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6A6963">对角线切分确保对称弯折</text>
+
+  <line x1="724" y1="165" x2="752" y2="165" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- SkullSurface box -->
+  <rect x="756" y="104" width="328" height="122" rx="8" fill="#FFFFFF" stroke="#4A4944" stroke-width="1.5"/>
+  <text x="774" y="132" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="800" fill="#1C1C1A">SkullSurface Alpha 轮廓</text>
+  <line x1="774" y1="144" x2="1066" y2="144" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="774" y="168" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#4A4944">• 提取 face_base Alpha 边界轮廓</text>
+  <text x="774" y="192" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#4A4944">• 建立 9 轴转头用 3D 表面投影查找表</text>
+
+  <!-- Down Arrow Band 1 -> Band 2 -->
+  <line x1="560" y1="226" x2="560" y2="246" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- Band 2: Per-Frame -->
+  <rect x="36" y="250" width="1048" height="176" rx="10" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="1" stroke-dasharray="5 3"/>
+  <text x="52" y="272" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#4A4944">2. 逐帧运动学与 deformPart() 变形链</text>
+
+  <!-- prepareFrameKinematics -->
+  <rect x="52" y="286" width="174" height="124" rx="8" fill="#1C1C1A"/>
+  <text x="139" y="318" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#F0EFEB">prepareFrameKinematics()</text>
+  <line x1="68" y1="330" x2="210" y2="330" stroke="#4A4944" stroke-width="1"/>
+  <text x="68" y="352" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#DCDAD2">• 弹簧阻尼物理求解</text>
+  <text x="68" y="372" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#DCDAD2">• head9Axis 与 Body6Dof</text>
+  <text x="68" y="392" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#8F8E88">• 眨眼与呼吸包络线</text>
+
+  <line x1="226" y1="348" x2="244" y2="348" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- 5-step deformPart() chain -->
+  <rect x="248" y="286" width="146" height="124" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="321" y="336" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="#1C1C1A">1. 胸部软组织物理</text>
+  <text x="321" y="362" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">径向与重力弹性形变</text>
+
+  <line x1="394" y1="348" x2="406" y2="348" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <rect x="410" y="286" width="156" height="124" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="488" y="336" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="#1C1C1A">2. 4×4 三次贝塞尔曲面</text>
+  <text x="488" y="362" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">FFD / 1D Path 样条变形</text>
+
+  <line x1="566" y1="348" x2="578" y2="348" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <rect x="582" y="286" width="162" height="124" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="663" y="336" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">3. SkullSurface.project()</text>
+  <text x="663" y="362" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">+ head9Axis 偏航/俯仰</text>
+
+  <line x1="744" y1="348" x2="756" y2="348" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <rect x="760" y="286" width="140" height="124" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="830" y="336" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">4. Body6Dof 躯干运动</text>
+  <text x="830" y="362" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">躯干视差与 Z 轴倾斜</text>
+
+  <line x1="900" y1="348" x2="912" y2="348" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <rect x="916" y="286" width="152" height="124" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="992" y="336" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">5. applyGripBindings()</text>
+  <text x="992" y="362" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">手部道具锁定绑定</text>
+
+  <!-- Down Arrow Band 2 -> Band 3 -->
+  <line x1="560" y1="426" x2="560" y2="448" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- Band 3: WebGL2 Compositing -->
+  <rect x="36" y="452" width="724" height="96" rx="8" fill="#1C1C1A"/>
+  <text x="56" y="488" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#F0EFEB">WebGL2 硬件 Stencil 缓冲与 FBO 软遮罩合成</text>
+  <text x="56" y="518" font-family="ui-monospace, monospace" font-size="11" fill="#C6C5BF">u_mode = 2 (标准 Alpha)  ·  u_mode = 3 (Stencil 裁切)  ·  u_mode = 4 (FBO 软遮罩)  ·  u_mode = 5 (混合模式)</text>
+
+  <rect x="784" y="452" width="300" height="96" rx="8" fill="#FFFFFF" stroke="#4A4944" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="804" y="488" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="800" fill="#1C1C1A">可选线框覆盖层</text>
+  <text x="804" y="516" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6A6963">绘制 tr–bl 三角形边缘供网格检视</text>
+</svg>

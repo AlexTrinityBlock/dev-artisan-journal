@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 530" width="1120" height="530">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="530" rx="12" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="40" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" letter-spacing="0.4" fill="#1C1C1A">NANO BANANA 3 · 4-PASS 分层切片与对齐管线</text>
+  <text x="32" y="60" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" fill="#6A6963">多轮 Gemini 图层拆解、SIFT+RANSAC 仿射对齐与后发遮挡闸门验证</text>
+  <text x="1088" y="40" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700" fill="#4A4944">输出：47 个部件 · RIG.JSON</text>
+  <line x1="32" y1="74" x2="1088" y2="74" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Col 1: Master Illustration -->
+  <rect x="32" y="218" width="132" height="124" rx="8" fill="#1C1C1A"/>
+  <text x="98" y="264" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#8F8E88">MASTER</text>
+  <text x="98" y="286" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#F0EFEB">主立绘原画</text>
+  <text x="98" y="312" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#C6C5BF">单张 2D 角色原图</text>
+
+  <!-- Arrow Col 1 -> Col 2 -->
+  <line x1="164" y1="280" x2="190" y2="280" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Col 2: Pass 1 -->
+  <rect x="194" y="192" width="198" height="176" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.5"/>
+  <path d="M 194 200 a 8 8 0 0 1 8 -8 h 182 a 8 8 0 0 1 8 8 v 26 h -198 z" fill="#1C1C1A"/>
+  <text x="204" y="214" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#F0EFEB">PASS 1 · p1_body.txt</text>
+  <text x="382" y="214" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="700" fill="#C6C5BF">6 层</text>
+  <text x="206" y="248" font-family="ui-monospace, monospace" font-size="11" fill="#1C1C1A">• bg, back_hair</text>
+  <text x="206" y="268" font-family="ui-monospace, monospace" font-size="11" fill="#1C1C1A">• body_inner, arms</text>
+  <text x="206" y="288" font-family="ui-monospace, monospace" font-size="11" fill="#1C1C1A">• ref_head_whole</text>
+  <text x="206" y="308" font-family="ui-monospace, monospace" font-size="11" fill="#1C1C1A">• headwear</text>
+  <line x1="206" y1="326" x2="380" y2="326" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="206" y="346" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">躯干轮廓 + 头部参考</text>
+
+  <!-- Fork Pass 1 -> Pass 2 & Pass 3 -->
+  <path d="M 392 280 H 410 V 178 H 424" fill="none" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 410 280 V 374 H 424" fill="none" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="383" y="268" width="54" height="20" rx="10" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="410" y="281" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="700" fill="#4A4944">并行执行</text>
+
+  <!-- Col 3 Top: Pass 2 -->
+  <rect x="428" y="100" width="204" height="156" rx="8" fill="#FFFFFF" stroke="#4A4944" stroke-width="1.5"/>
+  <path d="M 428 108 a 8 8 0 0 1 8 -8 h 188 a 8 8 0 0 1 8 8 v 26 h -204 z" fill="#4A4944"/>
+  <text x="438" y="122" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#F0EFEB">PASS 2 · p2_face.txt</text>
+  <text x="622" y="122" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="700" fill="#D8D7D1">5 层</text>
+  <text x="440" y="156" font-family="ui-monospace, monospace" font-size="11" fill="#1C1C1A">• face_base, brow</text>
+  <text x="440" y="176" font-family="ui-monospace, monospace" font-size="11" fill="#1C1C1A">• ref_eyes_whole</text>
+  <text x="440" y="196" font-family="ui-monospace, monospace" font-size="11" fill="#1C1C1A">• nose_mouth</text>
+  <line x1="440" y1="214" x2="620" y2="214" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="440" y="234" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">锚定至 ref_head_whole</text>
+
+  <!-- Col 3 Bottom: Pass 3 -->
+  <rect x="428" y="292" width="204" height="164" rx="8" fill="#FFFFFF" stroke="#4A4944" stroke-width="1.5"/>
+  <path d="M 428 300 a 8 8 0 0 1 8 -8 h 188 a 8 8 0 0 1 8 8 v 26 h -204 z" fill="#4A4944"/>
+  <text x="438" y="314" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#F0EFEB">PASS 3 · p3_hair.txt</text>
+  <text x="622" y="314" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="700" fill="#D8D7D1">5 层</text>
+  <text x="440" y="348" font-family="ui-monospace, monospace" font-size="11" fill="#1C1C1A">• hair_bangs</text>
+  <text x="440" y="368" font-family="ui-monospace, monospace" font-size="11" fill="#1C1C1A">• hair_side_R / L</text>
+  <rect x="438" y="384" width="184" height="28" rx="5" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="530" y="402" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">Shadowed Rear Hair Insert</text>
+  <text x="440" y="436" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">Behind face &amp; collar depth</text>
+
+  <!-- Arrow Pass 2 -> Pass 4 -->
+  <line x1="632" y1="178" x2="660" y2="178" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Col 4: Pass 4 -->
+  <rect x="664" y="100" width="190" height="156" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.5"/>
+  <path d="M 664 108 a 8 8 0 0 1 8 -8 h 174 a 8 8 0 0 1 8 8 v 26 h -190 z" fill="#1C1C1A"/>
+  <text x="674" y="122" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#F0EFEB">PASS 4 · p4_eyes.txt</text>
+  <text x="844" y="122" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="700" fill="#C6C5BF">6 层</text>
+  <text x="676" y="156" font-family="ui-monospace, monospace" font-size="11" fill="#1C1C1A">• eye_sclera</text>
+  <text x="676" y="176" font-family="ui-monospace, monospace" font-size="11" fill="#1C1C1A">• eye_iris, highlight</text>
+  <text x="676" y="196" font-family="ui-monospace, monospace" font-size="11" fill="#1C1C1A">• lashes_upper / lower</text>
+  <line x1="676" y1="214" x2="842" y2="214" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="676" y="234" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">锚定至 ref_eyes_whole</text>
+
+  <!-- Routing into Post-Processing Gates -->
+  <line x1="854" y1="152" x2="884" y2="152" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 632 374 H 650 V 274 H 868 V 168 H 884" fill="none" stroke="#6A6963" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+  <path d="M 293 368 V 488 H 868 V 184 H 884" fill="none" stroke="#6A6963" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+  <text x="580" y="481" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#6A6963">Pass 1–4 拆解图层 → 进入配准阶段</text>
+
+  <!-- Col 5: Post-Processing Gates -->
+  <rect x="888" y="100" width="200" height="104" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="902" y="128" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#1C1C1A">SIFT + RANSAC 配准</text>
+  <text x="902" y="152" font-family="ui-monospace, monospace" font-size="10" fill="#4A4944">premultiplied float32 仿射变换</text>
+  <text x="902" y="172" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">亚像素级对齐至主原画</text>
+
+  <line x1="988" y1="204" x2="988" y2="224" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="888" y="228" width="200" height="104" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="902" y="256" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#1C1C1A">check_rear_hair.py</text>
+  <text x="902" y="278" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#4A4944">遮挡闸门 (Occlusion Gate)</text>
+  <text x="902" y="298" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">检查颈部与衣领 Alpha 穿帮</text>
+
+  <line x1="988" y1="332" x2="988" y2="352" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="888" y="356" width="200" height="110" rx="8" fill="#1C1C1A"/>
+  <text x="902" y="388" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#F0EFEB">rigkit 原子封包</text>
+  <text x="902" y="414" font-family="ui-monospace, monospace" font-size="10" fill="#DCDAD2">rig.json · 47 部件 · Z 轴排序</text>
+  <text x="902" y="436" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#8F8E88">直出 WebGL2 网格引擎</text>
+</svg>

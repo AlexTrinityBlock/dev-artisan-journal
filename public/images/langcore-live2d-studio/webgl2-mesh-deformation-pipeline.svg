@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="1120" height="580">
+  <defs>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="580" rx="12" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="40" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" letter-spacing="0.4" fill="#1C1C1A">WEBGL2 MESH ENGINE · ADAPTIVE GRID &amp; PER-FRAME DEFORMATION</text>
+  <text x="32" y="60" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" fill="#6A6963">Init-time axis-break triangulation, 5-stage deformPart() kinematics, and hardware stencil/FBO clipping</text>
+  <text x="1088" y="40" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700" fill="#4A4944">60 FPS · ZERO-ALLOCATION GPU</text>
+  <line x1="32" y1="74" x2="1088" y2="74" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Band 1: Init-Time -->
+  <text x="36" y="96" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#6A6963">1. INIT-TIME MESH &amp; SURFACE</text>
+
+  <rect x="36" y="108" width="168" height="114" rx="8" fill="#1C1C1A"/>
+  <text x="120" y="148" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#F0EFEB">rig.json + RGBA PNGs</text>
+  <text x="120" y="174" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#C6C5BF">47 layered parts</text>
+  <text x="120" y="194" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#8F8E88">Clip masks &amp; physics</text>
+
+  <line x1="204" y1="165" x2="232" y2="165" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- loadRig() box -->
+  <rect x="236" y="104" width="488" height="122" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="252" y="126" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#1C1C1A">loadRig() Adaptive Grid Mesh</text>
+
+  <rect x="250" y="138" width="224" height="36" rx="5" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="260" y="154" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">buildAxisBreaks()</text>
+  <text x="260" y="168" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6A6963">Bust region refinement</text>
+
+  <rect x="486" y="138" width="224" height="36" rx="5" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="496" y="154" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">refineAxisBreaks()</text>
+  <text x="496" y="168" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6A6963">3px neck / collar density</text>
+
+  <rect x="250" y="180" width="224" height="36" rx="5" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="260" y="196" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">gripAxisBreaks()</text>
+  <text x="260" y="210" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6A6963">Hand-object anchor cuts</text>
+
+  <rect x="486" y="180" width="224" height="36" rx="5" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="496" y="196" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">tr–bl Quad Triangulation</text>
+  <text x="496" y="210" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#6A6963">Symmetric diagonal split</text>
+
+  <line x1="724" y1="165" x2="752" y2="165" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- SkullSurface box -->
+  <rect x="756" y="104" width="328" height="122" rx="8" fill="#FFFFFF" stroke="#4A4944" stroke-width="1.5"/>
+  <text x="774" y="132" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="800" fill="#1C1C1A">SkullSurface Alpha Contour</text>
+  <line x1="774" y1="144" x2="1066" y2="144" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="774" y="168" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#4A4944">• Extracts face_base alpha silhouette</text>
+  <text x="774" y="192" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#4A4944">• Builds 3D contour lookup for 9-axis turns</text>
+
+  <!-- Down Arrow Band 1 -> Band 2 -->
+  <line x1="560" y1="226" x2="560" y2="246" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- Band 2: Per-Frame -->
+  <rect x="36" y="250" width="1048" height="176" rx="10" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="1" stroke-dasharray="5 3"/>
+  <text x="52" y="272" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#4A4944">2. PER-FRAME KINEMATICS &amp; deformPart() CHAIN</text>
+
+  <!-- prepareFrameKinematics -->
+  <rect x="52" y="286" width="174" height="124" rx="8" fill="#1C1C1A"/>
+  <text x="139" y="318" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#F0EFEB">prepareFrameKinematics()</text>
+  <line x1="68" y1="330" x2="210" y2="330" stroke="#4A4944" stroke-width="1"/>
+  <text x="68" y="352" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#DCDAD2">• Spring-damper physics</text>
+  <text x="68" y="372" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#DCDAD2">• head9Axis &amp; Body6Dof</text>
+  <text x="68" y="392" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#8F8E88">• Blink &amp; breath envelopes</text>
+
+  <line x1="226" y1="348" x2="244" y2="348" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- 5-step deformPart() chain -->
+  <rect x="248" y="286" width="146" height="124" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="321" y="336" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="#1C1C1A">1. Bust Soft-Body</text>
+  <text x="321" y="362" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">Radial &amp; gravity bounce</text>
+
+  <line x1="394" y1="348" x2="406" y2="348" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <rect x="410" y="286" width="156" height="124" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="488" y="336" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="#1C1C1A">2. 4×4 Cubic Bézier</text>
+  <text x="488" y="362" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">FFD / 1D Path spline</text>
+
+  <line x1="566" y1="348" x2="578" y2="348" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <rect x="582" y="286" width="162" height="124" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="663" y="336" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">3. SkullSurface.project()</text>
+  <text x="663" y="362" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">+ head9Axis yaw/pitch</text>
+
+  <line x1="744" y1="348" x2="756" y2="348" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <rect x="760" y="286" width="140" height="124" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="830" y="336" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">4. Body6Dof</text>
+  <text x="830" y="362" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">Torso parallax &amp; Z-tilt</text>
+
+  <line x1="900" y1="348" x2="912" y2="348" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <rect x="916" y="286" width="152" height="124" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="992" y="336" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">5. applyGripBindings()</text>
+  <text x="992" y="362" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">Hand-prop lock</text>
+
+  <!-- Down Arrow Band 2 -> Band 3 -->
+  <line x1="560" y1="426" x2="560" y2="448" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- Band 3: WebGL2 Compositing -->
+  <rect x="36" y="452" width="724" height="96" rx="8" fill="#1C1C1A"/>
+  <text x="56" y="488" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#F0EFEB">WebGL2 Hardware Stencil Buffer &amp; FBO Soft Clip Mask</text>
+  <text x="56" y="518" font-family="ui-monospace, monospace" font-size="11" fill="#C6C5BF">u_mode = 2 (Standard Alpha)  ·  u_mode = 3 (Stencil Clip)  ·  u_mode = 4 (FBO Soft Mask)  ·  u_mode = 5 (Blend)</text>
+
+  <rect x="784" y="452" width="300" height="96" rx="8" fill="#FFFFFF" stroke="#4A4944" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="804" y="488" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="800" fill="#1C1C1A">Optional Wireframe Overlay</text>
+  <text x="804" y="516" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6A6963">Renders tr–bl triangle edges for mesh inspection</text>
+</svg>
