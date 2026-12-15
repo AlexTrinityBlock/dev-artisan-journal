@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450" role="img" aria-label="Next.js PR 103313 Dual-Compiler Monorepo Architecture splitting TypeScript 7.0.2 native CLI and TypeScript 6.0.2 JS API">
+  <defs>
+    <style>
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 2 1 L 8 5 L 2 9" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 2 1 L 8 5 L 2 9" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="880" height="450" fill="#fafafa"/>
+  <rect x="0.5" y="0.5" width="879" height="449" fill="none" stroke="#e5e7eb" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="32" class="sans" font-size="16.5" font-weight="700" letter-spacing="-0.3" fill="#111827">Next.js PR #103313: Dual-Compiler Monorepo Architecture</text>
+  <text x="28" y="50" class="sans" font-size="11.5" font-weight="400" fill="#6b7280">Routing CLI builds &amp; type checks to native TypeScript 7 while isolating JS API consumers on TypeScript 6</text>
+  <line x1="28" y1="64" x2="852" y2="64" stroke="#e5e7eb" stroke-width="1"/>
+
+  <!-- TOP ROOT NODE: vercel/next.js -->
+  <g transform="translate(260, 82)">
+    <rect x="0" y="0" width="360" height="62" rx="4" fill="#111827"/>
+    <rect x="14" y="11" width="96" height="17" rx="2" fill="#374151"/>
+    <text x="62" y="23" text-anchor="middle" class="mono" font-size="9" font-weight="600" letter-spacing="0.8" fill="#e5e7eb">MONOREPO ROOT</text>
+    <text x="122" y="23.5" class="mono" font-size="12" font-weight="700" fill="#fafafa">vercel/next.js</text>
+    <text x="14" y="46" class="sans" font-size="11" fill="#d1d5db">27 Workspaces · Root package.json alias split (Dec 14, 2026)</text>
+  </g>
+
+  <!-- Split Connector Lines from Root (440, 144) -->
+  <line x1="440" y1="144" x2="440" y2="164" stroke="#111827" stroke-width="1.3"/>
+  <line x1="226" y1="164" x2="654" y2="164" stroke="#9ca3af" stroke-width="1.2"/>
+  <line x1="226" y1="164" x2="226" y2="188" stroke="#111827" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+  <line x1="654" y1="164" x2="654" y2="188" stroke="#6b7280" stroke-width="1.3" marker-end="url(#arr-muted)"/>
+
+  <!-- ==================== BRANCH A: TYPESCRIPT 7 (NATIVE CLI) ==================== -->
+  <g transform="translate(28, 192)">
+    <!-- Outer container card -->
+    <rect x="0" y="0" width="396" height="206" rx="4" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
+
+    <!-- Branch A Header -->
+    <rect x="14" y="14" width="112" height="19" rx="2" fill="#111827"/>
+    <text x="70" y="27" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#fafafa">BRANCH A // CLI</text>
+    <text x="136" y="27.5" class="mono" font-size="12" font-weight="700" fill="#111827">tsc → native Go binary</text>
+
+    <!-- Alias pill -->
+    <rect x="14" y="43" width="368" height="28" rx="3" fill="#f3f4f6" stroke="#d1d5db" stroke-width="0.9"/>
+    <text x="24" y="61" class="mono" font-size="10.5" font-weight="600" fill="#111827">"typescript7": "npm:typescript@7.0.2"</text>
+
+    <!-- Workloads -->
+    <text x="14" y="92" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#6b7280">PRIMARY WORKLOADS (ALL 27 WORKSPACES)</text>
+
+    <g transform="translate(14, 102)">
+      <rect x="0" y="0" width="178" height="28" rx="3" fill="#fafafa" stroke="#d1d5db" stroke-width="0.9"/>
+      <text x="10" y="18" class="sans" font-size="10.5" font-weight="600" fill="#111827">Workspace Builds</text>
+
+      <rect x="190" y="0" width="178" height="28" rx="3" fill="#fafafa" stroke="#d1d5db" stroke-width="0.9"/>
+      <text x="200" y="18" class="sans" font-size="10.5" font-weight="600" fill="#111827">.d.ts Emit &amp; Watch</text>
+
+      <rect x="0" y="34" width="368" height="28" rx="3" fill="#fafafa" stroke="#d1d5db" stroke-width="0.9"/>
+      <text x="10" y="52" class="sans" font-size="10.5" font-weight="600" fill="#111827">Full Monorepo Semantic Type Checking</text>
+    </g>
+
+    <!-- Measured Speedup Bar -->
+    <rect x="14" y="172" width="368" height="24" rx="3" fill="#111827"/>
+    <text x="24" y="188" class="mono" font-size="10.5" font-weight="700" fill="#fafafa">27.15s → 5.42s  (~5.0× faster type check)</text>
+  </g>
+
+  <!-- ==================== BRANCH B: TYPESCRIPT 6 (LEGACY JS API) ==================== -->
+  <g transform="translate(456, 192)">
+    <!-- Outer container card -->
+    <rect x="0" y="0" width="396" height="206" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+    <!-- Branch B Header -->
+    <rect x="14" y="14" width="124" height="19" rx="2" fill="#f3f4f6" stroke="#d1d5db" stroke-width="0.8"/>
+    <text x="76" y="27" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#4b5563">BRANCH B // JS API</text>
+    <text x="148" y="27.5" class="mono" font-size="12" font-weight="700" fill="#374151">tsc6 → V8 / Node.js</text>
+
+    <!-- Alias pill -->
+    <rect x="14" y="43" width="368" height="28" rx="3" fill="#f9fafb" stroke="#e5e7eb" stroke-width="0.9"/>
+    <text x="24" y="61" class="mono" font-size="10" font-weight="600" fill="#374151">"typescript": "npm:@typescript/typescript6@6.0.2"</text>
+
+    <!-- Consumers -->
+    <text x="14" y="92" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#6b7280">IN-PROCESS JS COMPILER API CONSUMERS</text>
+
+    <g transform="translate(14, 102)">
+      <rect x="0" y="0" width="178" height="28" rx="3" fill="#f9fafb" stroke="#d1d5db" stroke-width="0.9"/>
+      <text x="10" y="18" class="sans" font-size="10.5" font-weight="600" fill="#374151">ESLint Type-Aware Rules</text>
+
+      <rect x="190" y="0" width="178" height="28" rx="3" fill="#f9fafb" stroke="#d1d5db" stroke-width="0.9"/>
+      <text x="200" y="18" class="sans" font-size="10.5" font-weight="600" fill="#374151">ncc Bundler Integration</text>
+
+      <rect x="0" y="34" width="368" height="28" rx="3" fill="#f9fafb" stroke="#d1d5db" stroke-width="0.9"/>
+      <text x="10" y="52" class="sans" font-size="10.5" font-weight="600" fill="#374151">Next.js TypeScript Language-Service Plugin</text>
+    </g>
+
+    <!-- Status Bar -->
+    <rect x="14" y="172" width="368" height="24" rx="3" fill="#f3f4f6" stroke="#d1d5db" stroke-width="0.8"/>
+    <text x="24" y="188" class="mono" font-size="10" font-weight="600" fill="#4b5563">Preserves TS Program / AST API compatibility</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="28" y1="416" x2="852" y2="416" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="28" y="434" class="mono" font-size="9" font-weight="500" letter-spacing="0.8" fill="#6b7280">MONOREPO TOPOLOGY · VERCEL/NEXT.JS PR #103313 · DUAL-COMPILER SPLIT</text>
+  <text x="852" y="434" text-anchor="end" class="mono" font-size="9" font-weight="500" letter-spacing="0.8" fill="#9ca3af">FIG. 03</text>
+</svg>
