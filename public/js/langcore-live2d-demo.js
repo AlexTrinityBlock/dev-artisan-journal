@@ -178,34 +178,635 @@
   `;
 
   // =========================================================================
-  // UPSTREAM MATH PRIMITIVES (from bezierWarp.ts & hairRoots.ts)
+  // UPSTREAM 3D VOLUMETRIC MATH (ported from hairKeyforms.ts & webglRenderer.ts)
   // =========================================================================
-  const CROWN_DEPTH_X = 0.38;
-  const CROWN_DEPTH_Y = 0.68;
-  const CROWN_PERSPECTIVE = 0.048;
-
   function smoothstep01(edge0, edge1, x) {
     const u = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0 || 1e-6)));
     return u * u * (3 - 2 * u);
   }
 
-  function hairRootBand(bangs, back, eyeY) {
-    if (!bangs || !back) return null;
-    const top = Math.max(bangs.y, back.y);
-    const bottom = Math.min(bangs.y + bangs.h, back.y + back.h, eyeY);
-    const overlap = Math.min(bangs.x + bangs.w, back.x + back.w) - Math.max(bangs.x, back.x);
-    if (overlap <= 0 || bottom <= top || !Number.isFinite(bottom - top)) return null;
-    const height = bottom - top;
-    return { fixedUntil: bottom + height * 0.08, freeFrom: bottom + height * 0.68 };
+  // --- HAIR_KEYFORMS & HairDome (from hairKeyforms.ts) ---
+  const HK_U0 = -2.4;
+  const HK_V0 = -2.4;
+  const HK_STEP = 0.4;
+  const HK_NU = 13;
+  const HK_NV = 11;
+  const HK_HALF = 7;
+
+  function hkSample(f, cols, x, y) {
+    const fx = Math.max(0, Math.min(cols - 1.0001, x));
+    const fy = Math.max(0, Math.min(HK_NV - 1.0001, y));
+    const i = Math.floor(fx), j = Math.floor(fy), a = fx - i, b = fy - j;
+    const k = j * cols + i;
+    return ((f[k] * (1 - a) + f[k + 1] * a) * (1 - b) + (f[k + cols] * (1 - a) + f[k + cols + 1] * a) * b) / 100;
   }
 
-  function hairRootWeight(band, y, strandV) {
-    if (!band || y >= band.freeFrom || strandV >= 1) return 0;
-    const release = (y - band.fixedUntil) / (band.freeFrom - band.fixedUntil);
-    const u = Math.max(release, (strandV - 0.8) / 0.2);
-    if (u <= 0) return 1;
-    return 1 - u * u * (3 - 2 * u);
+  function domeTurn(d, u, v) {
+    const e = Math.min(1, Math.max(0, (d.equator - v) / (d.equator - d.top)));
+    const a = d.width * Math.sqrt(Math.max(0.0025, 1 - e * e));
+    const n = d.profile.length - 1;
+    const f = (Math.max(-1, Math.min(1, u / a)) + 1) / 2 * n;
+    const i = Math.min(n - 1, Math.floor(f));
+    const x = d.profile[i] + (d.profile[i + 1] - d.profile[i]) * (f - i);
+    const tip = Math.min(1, Math.max(0, (v - d.tipV) / (d.tipEnd - d.tipV)));
+    return a * x * (1 - (1 - d.tipKeep) * tip);
   }
+
+  function hairKeyformOffset(k, u, v, yaw, pitch, out, onLimb = false) {
+    const t = Math.min(1, Math.abs(yaw)), sg = yaw < 0 ? -1 : 1;
+    const p = Math.min(1, Math.abs(pitch)), up = pitch >= 0;
+    const x = (u * sg - HK_U0) / HK_STEP, y = (v - HK_V0) / HK_STEP, xs = Math.abs(u) / HK_STEP;
+    const measured = hkSample(k.turn, HK_NU, x, y);
+    const level = k.dome ? domeTurn(k.dome, onLimb ? Math.sign(u * sg) * 1e3 : u * sg, v) : measured;
+    const pitched = hkSample(up ? k.up : k.down, HK_HALF, xs, y);
+    const bothU = hkSample(up ? k.turnUpU : k.turnDownU, HK_NU, x, y) - measured + level;
+    const bothV = hkSample(up ? k.turnUpV : k.turnDownV, HK_NU, x, y);
+    out.du = sg * t * ((1 - p) * level + p * bothU);
+    out.dv = (1 - t) * p * pitched + t * p * bothV;
+  }
+
+  const HAIR_KEYFORMS = {
+    bangs: {
+      turn: [
+         2,    2,    2,    2,    2,    4,    5,    2,    0,    0,    0,    0,    0,
+         7,    7,    7,    7,    7,   13,   14,    7,   -1,   -1,   -1,   -1,   -1,
+        11,   11,   11,   11,   11,   22,   23,   12,   -2,   -2,   -2,   -2,   -2,
+        18,   18,   18,   18,   37,   56,   64,   44,   17,   -9,   -9,   -9,   -9,
+        33,   33,   33,   33,   59,   76,   82,   61,   29,   -3,   -3,   -3,   -3,
+        41,   41,   41,   41,   67,   82,   83,   62,   29,   -3,   -3,   -3,   -3,
+        46,   46,   46,   46,   64,   76,   75,   56,   26,   -3,   -3,   -3,   -3,
+        49,   49,   49,   49,   59,   66,   62,   46,   23,   -3,   -3,   -3,   -3,
+        55,   55,   55,   55,   55,   55,   55,   36,   18,   18,   18,   18,   18,
+        55,   55,   55,   55,   55,   55,   55,   36,   18,   18,   18,   18,   18,
+        55,   55,   55,   55,   55,   55,   55,   36,   18,   18,   18,   18,   18
+      ],
+      up: [
+        -1,    0,    1,    1,    1,    1,    1,
+        -3,   -1,    4,    4,    4,    4,    4,
+        -4,   -1,    6,    6,    6,    6,    6,
+       -19,  -13,   -2,   12,   12,   12,   12,
+       -30,  -22,   -7,   11,   11,   11,   11,
+       -31,  -24,   -8,    9,    9,    9,    9,
+       -29,  -24,  -10,    4,    4,    4,    4,
+       -24,  -21,  -13,   -2,   -2,   -2,   -2,
+       -18,  -18,  -13,  -13,  -13,  -13,  -13,
+       -18,  -18,  -13,  -13,  -13,  -13,  -13,
+       -18,  -18,  -13,  -13,  -13,  -13,  -13
+      ],
+      down: [
+        31,   29,   27,   27,   27,   27,   27,
+        31,   29,   27,   27,   27,   27,   27,
+        31,   29,   27,   27,   27,   27,   27,
+        36,   34,   30,   26,   26,   26,   26,
+        40,   37,   31,   26,   26,   26,   26,
+        41,   37,   31,   25,   25,   25,   25,
+        38,   35,   29,   24,   24,   24,   24,
+        31,   30,   25,   21,   21,   21,   21,
+        23,   23,   21,   21,   21,   21,   21,
+        23,   23,   21,   21,   21,   21,   21,
+        23,   23,   21,   21,   21,   21,   21
+      ],
+      turnUpU: [
+       -50,  -50,  -50,  -50,  -50,  -43,  -38,  -35,  -34,  -34,  -34,  -34,  -34,
+       -46,  -46,  -46,  -46,  -46,  -34,  -28,  -30,  -35,  -35,  -35,  -35,  -35,
+       -41,  -41,  -41,  -41,  -41,  -25,  -19,  -25,  -35,  -35,  -35,  -35,  -35,
+       -30,  -30,  -30,  -30,   -8,   17,   27,    9,  -15,  -38,  -38,  -38,  -38,
+        -5,   -5,   -5,   -5,   22,   43,   48,   28,   -2,  -31,  -31,  -31,  -31,
+        16,   16,   16,   16,   39,   53,   54,   34,    2,  -28,  -28,  -28,  -28,
+        30,   30,   30,   30,   46,   55,   53,   34,    5,  -23,  -23,  -23,  -23,
+        43,   43,   43,   43,   49,   53,   48,   32,    9,  -17,  -17,  -17,  -17,
+        54,   54,   54,   54,   54,   51,   51,   29,   11,   11,   11,   11,   11,
+        54,   54,   54,   54,   54,   51,   51,   29,   11,   11,   11,   11,   11,
+        54,   54,   54,   54,   54,   51,   51,   29,   11,   11,   11,   11,   11
+      ],
+      turnUpV: [
+        25,   25,   25,   25,   25,   13,    4,    4,   10,   10,   10,   10,   10,
+        25,   25,   25,   25,   25,   13,    4,    4,   10,   10,   10,   10,   10,
+        25,   25,   25,   25,   25,   13,    4,    4,   10,   10,   10,   10,   10,
+        30,   30,   30,   30,   11,   -6,  -15,   -9,    1,   12,   12,   12,   12,
+        23,   23,   23,   23,   -1,  -20,  -27,  -18,   -6,    7,    7,    7,    7,
+        20,   20,   20,   20,   -5,  -25,  -30,  -24,  -13,   -1,   -1,   -1,   -1,
+        15,   15,   15,   15,   -6,  -24,  -31,  -28,  -20,  -10,  -10,  -10,  -10,
+         9,    9,    9,    9,   -7,  -21,  -28,  -29,  -25,  -19,  -19,  -19,  -19,
+        -8,   -8,   -8,   -8,   -8,  -18,  -18,  -28,  -28,  -28,  -28,  -28,  -28,
+        -8,   -8,   -8,   -8,   -8,  -18,  -18,  -28,  -28,  -28,  -28,  -28,  -28,
+        -8,   -8,   -8,   -8,   -8,  -18,  -18,  -28,  -28,  -28,  -28,  -28,  -28
+      ],
+      turnDownU: [
+         8,    8,    8,    8,    8,   12,   13,   11,    8,    8,    8,    8,    8,
+        12,   12,   12,   12,   12,   20,   23,   16,    7,    7,    7,    7,    7,
+        17,   17,   17,   17,   17,   29,   32,   21,    7,    7,    7,    7,    7,
+        20,   20,   20,   20,   41,   64,   72,   51,   23,   -2,   -2,   -2,   -2,
+        35,   35,   35,   35,   63,   84,   88,   67,   34,    2,    2,    2,    2,
+        44,   44,   44,   44,   71,   88,   89,   68,   35,    3,    3,    3,    3,
+        49,   49,   49,   49,   69,   81,   80,   62,   32,    2,    2,    2,    2,
+        52,   52,   52,   52,   63,   69,   66,   51,   27,    2,    2,    2,    2,
+        57,   57,   57,   57,   57,   57,   57,   39,   21,   21,   21,   21,   21,
+        57,   57,   57,   57,   57,   57,   57,   39,   21,   21,   21,   21,   21,
+        57,   57,   57,   57,   57,   57,   57,   39,   21,   21,   21,   21,   21
+      ],
+      turnDownV: [
+        40,   40,   40,   40,   40,   38,   35,   30,   24,   24,   24,   24,   24,
+        40,   40,   40,   40,   40,   38,   35,   30,   24,   24,   24,   24,   24,
+        40,   40,   40,   40,   40,   38,   35,   30,   24,   24,   24,   24,   24,
+        42,   42,   42,   42,   41,   40,   34,   27,   21,   16,   16,   16,   16,
+        41,   41,   41,   41,   42,   42,   33,   24,   18,   14,   14,   14,   14,
+        40,   40,   40,   40,   42,   42,   34,   23,   18,   13,   13,   13,   13,
+        38,   38,   38,   38,   39,   38,   33,   24,   17,   11,   11,   11,   11,
+        34,   34,   34,   34,   33,   32,   27,   21,   14,    8,    8,    8,    8,
+        28,   28,   28,   28,   28,   25,   25,   16,   11,   11,   11,   11,   11,
+        28,   28,   28,   28,   28,   25,   25,   16,   11,   11,   11,   11,   11,
+        28,   28,   28,   28,   28,   25,   25,   16,   11,   11,   11,   11,   11
+      ],
+      dome: {
+        width: 1.42, top: -2.15, equator: -0.47,
+        tipV: -0.4, tipEnd: 0.4, tipKeep: 0.76,
+        profile: [0.346, 0.376, 0.406, 0.436, 0.465, 0.492, 0.516, 0.536, 0.553, 0.567, 0.578, 0.587, 0.594, 0.600, 0.603, 0.605, 0.605, 0.603, 0.600, 0.596, 0.590, 0.583, 0.574, 0.563, 0.551, 0.538, 0.523, 0.506, 0.487, 0.467, 0.444, 0.419, 0.392, 0.362, 0.328, 0.292, 0.252, 0.210, 0.168, 0.125, 0.083]
+      }
+    },
+    back: {
+      turn: [
+       -24,  -29,  -40,  -40,  -40,  -40,  -39,  -39,  -39,  -39,  -39,  -30,  -25,
+       -24,  -24,  -24,  -24,  -22,  -22,  -24,  -29,  -34,  -36,  -36,  -29,  -25,
+       -21,  -18,  -12,  -12,   -2,   -7,  -18,  -24,  -31,  -36,  -36,  -19,  -11,
+       -22,  -16,  -19,   -6,    8,  -12,  -33,  -33,  -34,  -39,  -45,  -18,   -8,
+       -22,  -17,  -18,   -5,    3,  -27,  -50,  -40,  -37,  -42,  -50,  -19,   -7,
+       -20,  -15,  -18,   -7,   -4,  -32,  -53,  -42,  -40,  -47,  -55,  -19,   -4,
+       -26,  -20,  -18,   -8,   -7,  -32,  -54,  -46,  -45,  -52,  -61,  -17,    0,
+       -28,  -21,  -17,   -7,  -10,  -35,  -58,  -52,  -50,  -58,  -66,  -40,  -32,
+       -25,  -19,  -14,   -5,  -14,  -41,  -63,  -59,  -56,  -62,  -70,  -53,  -48,
+       -16,  -13,  -11,   -7,  -23,  -51,  -69,  -67,  -63,  -65,  -71,  -70,  -73,
+        -5,   -9,   -9,  -16,  -37,  -65,  -78,  -75,  -72,  -70,  -71,  -67,  -65
+      ],
+      up: [
+        27,   28,   30,   30,   30,   30,   30,
+        24,   24,   26,   27,   27,   27,   27,
+        26,   23,   21,   23,   23,   23,   23,
+        36,   30,   17,   20,   24,   24,   24,
+        45,   37,   19,   19,   23,   23,   23,
+        46,   39,   21,   20,   24,   24,   24,
+        46,   40,   25,   23,   26,   26,   26,
+        47,   42,   31,   29,   30,   30,   30,
+        49,   45,   38,   34,   34,   34,   34,
+        52,   49,   42,   38,   36,   35,   35,
+        56,   54,   46,   40,   37,   35,   34
+      ],
+      down: [
+        16,   16,   17,   17,   17,   17,   17,
+        14,   16,   18,   20,   20,   20,   20,
+        10,   16,   20,   20,   20,   20,   20,
+        15,   17,   21,   19,   17,   17,   17,
+        17,   14,   18,   17,   15,   15,   15,
+        13,    9,   14,   14,   11,   11,   11,
+         7,    3,    8,   10,    7,    7,    7,
+         1,   -2,    1,    3,    1,    1,    1,
+        -5,   -7,   -6,   -4,   -5,   -5,   -5,
+       -13,  -13,  -11,  -10,  -10,  -11,  -11,
+       -23,  -21,  -17,  -15,  -14,  -16,  -17
+      ],
+      turnUpU: [
+        16,  -14,  -74,  -74,  -74,  -74,  -73,  -72,  -70,  -70,  -70,  -63,  -59,
+        16,   -8,  -57,  -57,  -55,  -54,  -55,  -59,  -63,  -64,  -64,  -61,  -59,
+        16,   -4,  -42,  -42,  -33,  -37,  -47,  -52,  -57,  -61,  -61,  -60,  -59,
+       -19,  -24,  -47,  -34,  -20,  -39,  -59,  -59,  -59,  -62,  -67,  -49,  -43,
+       -35,  -34,  -43,  -31,  -23,  -51,  -73,  -63,  -59,  -64,  -70,  -44,  -35,
+       -40,  -37,  -40,  -30,  -27,  -53,  -73,  -63,  -60,  -66,  -74,  -37,  -23,
+       -42,  -37,  -37,  -28,  -27,  -51,  -72,  -64,  -62,  -70,  -77,  -42,  -28,
+       -39,  -34,  -33,  -24,  -26,  -51,  -74,  -68,  -65,  -73,  -81,  -55,  -46,
+       -34,  -29,  -28,  -19,  -28,  -54,  -76,  -73,  -69,  -74,  -82,  -62,  -56,
+       -18,  -18,  -22,  -18,  -33,  -62,  -80,  -78,  -73,  -75,  -81,  -84,  -88,
+        -1,   -9,  -17,  -24,  -44,  -72,  -85,  -82,  -79,  -76,  -77,  -89,  -96
+      ],
+      turnUpV: [
+        38,   38,   38,   38,   38,   34,   31,   31,   31,   31,   31,   31,   31,
+        35,   35,   35,   35,   32,   29,   27,   26,   26,   26,   26,   26,   26,
+        30,   30,   30,   30,   25,   26,   29,   24,   20,   21,   21,   21,   21,
+        34,   34,   34,   27,   20,   33,   39,   31,   17,   18,   19,   19,   19,
+        33,   33,   33,   26,   22,   41,   48,   38,   18,   16,   18,   18,   18,
+        34,   34,   34,   26,   24,   42,   49,   39,   21,   18,   19,   19,   19,
+        36,   36,   36,   29,   27,   43,   48,   40,   25,   21,   21,   21,   21,
+        39,   39,   39,   34,   34,   45,   49,   42,   30,   26,   25,   25,   25,
+        42,   42,   42,   40,   41,   48,   51,   45,   36,   30,   28,   28,   28,
+        45,   45,   44,   44,   47,   52,   55,   49,   40,   33,   29,   26,   26,
+        44,   44,   45,   47,   51,   58,   59,   54,   44,   35,   30,   26,   23
+      ],
+      turnDownU: [
+         1,   -5,  -17,  -17,  -17,  -18,  -16,  -16,  -16,  -16,  -16,  -22,  -25,
+         1,    0,   -3,   -3,   -2,   -4,   -7,  -10,  -14,  -15,  -15,  -22,  -25,
+         1,    3,    7,    7,   16,    8,   -6,   -9,  -13,  -16,  -16,  -22,  -25,
+        -2,    2,   -2,   11,   26,    5,  -18,  -17,  -18,  -21,  -27,  -19,  -17,
+        -3,    1,   -3,   10,   20,  -10,  -33,  -23,  -21,  -27,  -34,  -13,   -6,
+        -6,   -1,   -4,    8,   12,  -15,  -37,  -27,  -26,  -33,  -42,  -12,   -1,
+       -11,   -6,   -5,    6,    7,  -17,  -39,  -32,  -31,  -40,  -49,  -10,    5,
+       -14,   -7,   -4,    6,    4,  -21,  -44,  -39,  -38,  -47,  -56,  -30,  -21,
+       -13,   -6,   -2,    7,   -1,  -28,  -51,  -48,  -45,  -52,  -61,  -46,  -44,
+        -6,   -3,    1,    5,  -11,  -40,  -58,  -57,  -54,  -57,  -64,  -56,  -56,
+         1,   -1,    1,   -7,  -27,  -55,  -68,  -67,  -65,  -64,  -66,  -52,  -46
+      ],
+      turnDownV: [
+        18,   18,   18,   18,   18,   17,   17,   16,   16,   16,   16,   16,   16,
+        21,   21,   21,   21,   20,   19,   17,   17,   17,   16,   16,   16,   16,
+        21,   21,   21,   21,   23,   20,   14,   16,   18,   16,   16,   16,   16,
+        16,   16,   16,   19,   23,   20,   18,   17,   19,   15,   13,   13,   13,
+        15,   15,   15,   18,   22,   18,   19,   14,   16,   14,   11,   11,   11,
+        15,   15,   15,   19,   20,   14,   16,   10,   12,   11,    8,    8,    8,
+        14,   14,   14,   17,   16,   10,   11,    5,    7,    7,    4,    4,    4,
+        11,   11,   11,   13,   10,    5,    6,    1,    1,    1,   -1,   -1,   -1,
+         7,    7,    7,    8,    4,    1,    1,   -3,   -5,   -4,   -6,   -6,   -6,
+         1,    1,    2,    2,   -1,   -4,   -6,   -8,   -9,   -9,  -11,  -14,  -14,
+        -1,   -2,   -2,   -3,   -7,  -13,  -16,  -16,  -13,  -13,  -15,  -18,  -21
+      ]
+    }
+  };
+
+  // --- SkullSurface & FaceProfile (from webglRenderer.ts:103-646) ---
+  const TURN_RAD = 0.66;
+  const TURN_SQUEEZE = 0.717;
+  const TILT_UP = 0.154;
+  const TILT_DOWN = 0.906;
+  const EYE_SWAY = [1.11, 1.02, 0.955, 0.79, 0.63];
+  const NOSE_SWAY = [1.13, 1.05, 0.99, 0.88, 0.79];
+  const MOUTH_SWAY = [1.08, 1.04, 0.99, 0.93, 0.875];
+  const EYE_OPEN_UP = -0.016;
+  const EYE_OPEN_DOWN = 0.111;
+  const EYE_FAR_UP = 0.064;
+  const EYE_FAR_DOWN = 0.075;
+  const EYE_NEAR_DOWN = 0.032;
+
+  const TURN_ROWS = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.94, 0.97, 0.99, 1];
+  const TURN_NEAR = [
+    [0.172, 0.173, 0.176, 0.166, 0.134, 0.109, 0.101, 0.097, 0.094, 0.092, 0.088, 0.097, 0.111, 0.128, 0.133],
+    [0.268, 0.33, 0.34, 0.331, 0.286, 0.228, 0.205, 0.198, 0.189, 0.188, 0.179, 0.199, 0.232, 0.257, 0.275],
+    [0.117, 0.143, 0.151, 0.149, 0.13, 0.108, 0.09, 0.081, 0.083, 0.087, 0.09, 0.105, 0.113, 0.13, 0.136],
+    [0.182, 0.276, 0.298, 0.294, 0.268, 0.219, 0.181, 0.163, 0.169, 0.177, 0.181, 0.206, 0.23, 0.263, 0.282],
+    [0.055, 0.114, 0.13, 0.131, 0.124, 0.107, 0.082, 0.063, 0.072, 0.08, 0.092, 0.104, 0.119, 0.131, 0.145],
+    [0.111, 0.228, 0.26, 0.262, 0.251, 0.214, 0.163, 0.127, 0.143, 0.158, 0.179, 0.205, 0.231, 0.265, 0.282],
+    [0.013, 0.065, 0.082, 0.087, 0.087, 0.073, 0.058, 0.046, 0.053, 0.06, 0.069, 0.078, 0.099, 0.126, 0.139],
+    [0.009, 0.124, 0.163, 0.175, 0.175, 0.153, 0.121, 0.095, 0.099, 0.109, 0.119, 0.133, 0.175, 0.233, 0.273],
+    [-0.056, 0.016, 0.038, 0.048, 0.049, 0.042, 0.034, 0.034, 0.038, 0.043, 0.046, 0.048, 0.081, 0.125, 0.14],
+    [-0.108, 0.03, 0.07, 0.096, 0.102, 0.096, 0.076, 0.068, 0.064, 0.067, 0.07, 0.057, 0.073, 0.163, 0.226]
+  ];
+  const TURN_FAR = [
+    [0.13, 0.056, 0.025, 0.012, 0.007, 0.012, 0.017, 0.041, 0.062, 0.072, 0.081, 0.091, 0.108, 0.121, 0.127],
+    [0.216, 0.115, 0.08, 0.065, 0.062, 0.067, 0.071, 0.114, 0.148, 0.159, 0.177, 0.196, 0.225, 0.249, 0.264],
+    [0.054, 0.034, 0.011, 0.002, 0.002, 0.005, 0.01, 0.033, 0.056, 0.063, 0.072, 0.084, 0.107, 0.121, 0.13],
+    [0.126, 0.08, 0.056, 0.049, 0.05, 0.057, 0.06, 0.097, 0.136, 0.143, 0.163, 0.185, 0.22, 0.248, 0.266],
+    [0.037, 0.006, -0.005, -0.006, -0.004, 0.002, 0.007, 0.023, 0.05, 0.056, 0.061, 0.081, 0.104, 0.121, 0.129],
+    [0.081, 0.033, 0.028, 0.032, 0.037, 0.048, 0.051, 0.08, 0.125, 0.131, 0.139, 0.173, 0.213, 0.251, 0.266],
+    [-0.022, -0.042, -0.048, -0.048, -0.039, -0.034, -0.021, 0.004, 0.034, 0.039, 0.041, 0.063, 0.096, 0.117, 0.129],
+    [-0.029, -0.061, -0.059, -0.049, -0.032, -0.022, -0.005, 0.049, 0.093, 0.097, 0.11, 0.15, 0.208, 0.249, 0.267],
+    [-0.038, -0.079, -0.086, -0.083, -0.067, -0.063, -0.046, -0.017, 0.015, 0.024, 0.03, 0.048, 0.078, 0.113, 0.132],
+    [-0.088, -0.141, -0.133, -0.116, -0.09, -0.077, -0.046, 0.02, 0.06, 0.067, 0.087, 0.13, 0.192, 0.248, 0.272]
+  ];
+
+  function sampleRows(t, f) {
+    f = Math.max(0, Math.min(1, f));
+    let i = 0;
+    while (i < TURN_ROWS.length - 2 && TURN_ROWS[i + 1] < f) i++;
+    const g0 = TURN_ROWS[i], g1 = TURN_ROWS[i + 1];
+    return t[i] + (t[i + 1] - t[i]) * (f - g0) / (g1 - g0);
+  }
+
+  function turnShift(t, yaw, pitch, f) {
+    const a = Math.min(1, Math.abs(yaw));
+    const pt = (Math.max(-1, Math.min(1, pitch)) + 1) * 2;
+    const pi = Math.min(3, Math.floor(pt)), pf = pt - pi;
+    const at = (row) => {
+      const half = sampleRows(t[row * 2], f);
+      return a <= 0.5 ? half * a * 2 : half + (sampleRows(t[row * 2 + 1], f) - half) * (a * 2 - 1);
+    };
+    return at(pi) + (at(pi + 1) - at(pi)) * pf;
+  }
+
+  function sampleTable(t, f) {
+    const x = Math.max(0, Math.min(1, f)) * (t.length - 1);
+    const i = Math.min(t.length - 2, Math.floor(x));
+    return t[i] + (t[i + 1] - t[i]) * (x - i);
+  }
+
+  function readAlpha(img) {
+    try {
+      const w = img.naturalWidth, h = img.naturalHeight;
+      if (!w || !h) return null;
+      const cv = document.createElement('canvas');
+      cv.width = w;
+      cv.height = h;
+      const ctx = cv.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return null;
+      ctx.drawImage(img, 0, 0);
+      const d = ctx.getImageData(0, 0, w, h).data;
+      const a = new Uint8Array(w * h);
+      for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3];
+      return { w, h, data: a };
+    } catch {
+      return null;
+    }
+  }
+
+  const SKULL_ROLE = {
+    FACE_BASE: 0,
+    EYE: 1,
+    NOSE: 2,
+    MOUTH: 3,
+    BANGS: 4,
+    BACK_HAIR: 5
+  };
+
+  class SkullSurface {
+    constructor() {
+      this.chin = 1.22;
+      this.mouth = 0.74;
+      this.eyeAngle = 0;
+      this.active = false;
+      this.x = 0;
+      this.y = 0;
+      this.cx = 0;
+      this.cy = 0;
+      this.c = 1;
+      this.s = 0;
+      this.size = 80.8;
+      this.sinX = 0;
+      this.cosX = 1;
+      this.sinY = 0;
+      this.cosY = 1;
+      this.yaw = 0;
+      this.pitch = 0;
+      this.du = 0;
+      this.dv = 0;
+      this.profile = null;
+      this.pivotU = 0;
+      this.neckU = 0;
+      this.neckV = 0;
+      this.hair = { du: 0, dv: 0 };
+    }
+
+    smooth(t) {
+      t = Math.max(0, Math.min(1, t));
+      return t * t * (3 - 2 * t);
+    }
+
+    prepare(rig, span, yaw, pitch) {
+      this.active = span > 0;
+      if (!this.active) return;
+      const [a, b] = rig.eyeL, [d, e] = rig.eyeR;
+      this.cx = (a + d) * 0.5;
+      this.cy = (b + e) * 0.5;
+      this.size = span;
+      const angle = Math.atan2(b - e, a - d);
+      this.c = Math.cos(angle);
+      this.s = Math.sin(angle);
+      this.chin = this.profile ? Math.max(0.85, Math.min(1.45, this.profile.bot)) : 1.22;
+      this.mouth = Math.max(0.35, ((rig.mouthCenter[1] - this.cy) * this.c -
+        (rig.mouthCenter[0] - this.cx) * this.s) / span);
+      this.eyeAngle = angle;
+      this.yaw = yaw;
+      this.pitch = pitch;
+      const lift = pitch * 0.295;
+      const turn = Math.min(1, Math.abs(yaw));
+      this.sinX = Math.sin(TURN_RAD) * Math.sign(yaw) * turn;
+      this.cosX = 1 - (1 - TURN_SQUEEZE) * turn;
+      this.sinY = Math.sin(lift);
+      this.cosY = Math.cos(lift);
+    }
+
+    buildProfile(alpha, scanBounds, fullW, fullH) {
+      if (!this.active || !alpha) return null;
+      const b = scanBounds;
+      const corners = [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h]];
+      let uMin = Infinity, uMax = -Infinity, vMin = Infinity, vMax = -Infinity;
+      for (const [x, y] of corners) {
+        const u = ((x - this.cx) * this.c + (y - this.cy) * this.s) / this.size;
+        const v = (-(x - this.cx) * this.s + (y - this.cy) * this.c) / this.size;
+        uMin = Math.min(uMin, u); uMax = Math.max(uMax, u);
+        vMin = Math.min(vMin, v); vMax = Math.max(vMax, v);
+      }
+      const step = 0.02, du = 0.008;
+      const n = Math.ceil((vMax - vMin) / step) + 1;
+      const L = new Float32Array(n).fill(NaN), R = new Float32Array(n).fill(NaN);
+      for (let i = 0; i < n; i++) {
+        const v = vMin + i * step;
+        for (let u = uMin; u <= uMax; u += du) {
+          const x = this.cx + (u * this.c - v * this.s) * this.size;
+          const y = this.cy + (u * this.s + v * this.c) * this.size;
+          const px = Math.floor((x / fullW) * alpha.w);
+          const py = Math.floor((y / fullH) * alpha.h);
+          if (px < 0 || py < 0 || px >= alpha.w || py >= alpha.h || alpha.data[py * alpha.w + px] < 128) continue;
+          if (Number.isNaN(L[i])) L[i] = u;
+          R[i] = u;
+        }
+      }
+      let first = -1, last = -1;
+      for (let i = 0; i < n; i++) {
+        if (!Number.isNaN(L[i])) {
+          if (first < 0) first = i;
+          last = i;
+        }
+      }
+      if (first < 0 || last - first < 10) return null;
+      const m = last - first + 1;
+      const pl = new Float32Array(m), pr = new Float32Array(m);
+      let width = 0, left = Infinity, right = -Infinity;
+      for (let i = 0; i < m; i++) {
+        const k = first + i;
+        pl[i] = Number.isNaN(L[k]) ? pl[i - 1] : L[k];
+        pr[i] = Number.isNaN(R[k]) ? pr[i - 1] : R[k];
+        width = Math.max(width, pr[i] - pl[i]);
+        left = Math.min(left, pl[i]);
+        right = Math.max(right, pr[i]);
+      }
+      const v0 = vMin + first * step;
+      return { v0, step, L: pl, R: pr, top: v0, bot: v0 + (m - 1) * step, width, left, right };
+    }
+
+    edgesAt(v) {
+      const p = this.profile;
+      const t = Math.max(0, Math.min(p.L.length - 1, (v - p.v0) / p.step));
+      const i = Math.min(p.L.length - 2, Math.floor(t)), f = t - i;
+      return [p.L[i] + (p.L[i + 1] - p.L[i]) * f, p.R[i] + (p.R[i + 1] - p.R[i]) * f];
+    }
+
+    strandWeight(x, y) {
+      return this.smooth(((-(x - this.cx) * this.s + (y - this.cy) * this.c) / this.size + 0.55) / 1.4);
+    }
+
+    offsetLevel(u, v, role) {
+      const { sinX, cosX, yaw } = this;
+      this.sinX = 0;
+      this.cosX = 1;
+      this.yaw = 0;
+      this.offset(u, v, role, false);
+      this.sinX = sinX;
+      this.cosX = cosX;
+      this.yaw = yaw;
+    }
+
+    offset(u, v, role, feature) {
+      if (role === SKULL_ROLE.BANGS || role === SKULL_ROLE.BACK_HAIR) {
+        const kf = role === SKULL_ROLE.BANGS ? HAIR_KEYFORMS.bangs : HAIR_KEYFORMS.back;
+        hairKeyformOffset(kf, u, v, this.yaw, this.pitch, this.hair, false);
+        let du = this.hair.du - this.neckU;
+        const dv = this.hair.dv - this.neckV;
+        // Smooth crown-top continuity: keep rearHair's top dome cohesive with bangs on ±30° yaw
+        // (prevents a secondary "double-dome" bump at the top-left/top-right while preserving lower swing)
+        if (role === SKULL_ROLE.BACK_HAIR && v < -1.05) {
+          const crownBlend = this.smooth((-1.05 - v) / 0.75) * 0.62;
+          const tmp = { du: 0, dv: 0 };
+          hairKeyformOffset(HAIR_KEYFORMS.bangs, u, v, this.yaw, this.pitch, tmp, false);
+          du += (tmp.du - this.neckU - du) * crownBlend;
+        }
+        this.du = du;
+        this.dv = dv;
+        return;
+      }
+
+      const cap = 1 - this.smooth((v + 1.0) / 0.85);
+      const side = Math.min(1.24, Math.abs(u));
+      const rim = this.smooth((side - 0.56) / 0.53);
+      const jaw = this.smooth((v - 0.18) / 0.83);
+      const shell = 0.32 - 0.12 * side * side;
+      const temple = 0.28 + 0.06 * jaw;
+      const cheek = temple + (1 - rim) * (0.43 - 0.28 * jaw);
+
+      let z = temple;
+      let curvature = 0;
+      // Smooth continuous nose/mouth weights when projecting single-layer facial features
+      let wNose = 0;
+      let wMouth = 0;
+      if (feature) {
+        if (role === SKULL_ROLE.NOSE) {
+          wNose = 1;
+        } else if (role === SKULL_ROLE.MOUTH) {
+          wMouth = 1;
+        } else if (role === SKULL_ROLE.FACE_BASE) {
+          wNose = (1 - this.smooth((Math.abs(u) - 0.14) / 0.22)) *
+            this.smooth((v - 0.10) / 0.16) * (1 - this.smooth((v - 0.48) / 0.18));
+          wMouth = (1 - this.smooth((Math.abs(u) - 0.22) / 0.26)) *
+            this.smooth((v - 0.52) / 0.18) * (1 - this.smooth((v - 0.86) / 0.16));
+        }
+        z = 0.83 - 0.42 * side * side - 0.12 * jaw + 0.12 * wNose + 0.07 * wMouth;
+        curvature = 1;
+      } else {
+        z = cheek;
+        curvature = 0.6;
+      }
+      z += (shell - z) * cap;
+
+      const h = v + 0.34;
+      const dz = z * this.cosY + h * this.sinY * 0.24;
+      const flatten = feature ? 1 : 0.42 + 0.58 * curvature * (1 - rim) * (1 - cap);
+      let du = u * (this.cosX - 1) * flatten + dz * this.sinX + this.pivotU;
+      const tilt = -this.sinX * (TILT_UP * Math.max(0, this.sinY) + TILT_DOWN * Math.max(0, -this.sinY));
+      let dv = h * (this.cosY - 1) * 0.65 - z * this.sinY + tilt * u * 0.74;
+
+      const up = Math.max(0, this.pitch), down = Math.max(0, -this.pitch);
+      const depth = this.chin;
+      const lower = this.smooth((v / depth - 0.25) / 0.73);
+      const turn = this.yaw;
+      const cross = tilt * u;
+      const a = Math.min(1, Math.abs(turn));
+      const chinLift = depth * up * a * (1.6 - 0.6 * a) * lower;
+
+      if (feature) {
+        const pt = (this.pitch + 1) * 0.5;
+        const wEye = Math.max(0, 1 - wNose - wMouth);
+        const sway = wEye * sampleTable(EYE_SWAY, pt) +
+          wNose * sampleTable(NOSE_SWAY, pt) +
+          wMouth * sampleTable(MOUTH_SWAY, pt);
+        du += dz * this.sinX * (sway - 1);
+
+        const center = wMouth * this.mouth + wNose * (this.mouth * 0.5);
+        const farEye = this.smooth((u * Math.sign(this.yaw) + 0.2) / 0.4);
+        const turned = Math.min(1, Math.abs(this.yaw));
+        const eyeOpen = EYE_OPEN_UP * up + EYE_OPEN_DOWN * down +
+          turned * (farEye * (EYE_FAR_UP * up - EYE_FAR_DOWN * down) + (1 - farEye) * EYE_NEAR_DOWN * down);
+        const genericOpen = 0.11 * up * up + 0.095 * down * down;
+        const foreshorten = (v - center) * (wEye * eyeOpen + (1 - wEye) * genericOpen);
+
+        const arc = Math.min(1, side * side);
+        const rise = wEye * 0.125 + wNose * 0.16 + wMouth * 0.145;
+        const fall = wEye * 0.225 + wNose * 0.23 + wMouth * 0.20;
+        dv = depth * ((fall - 0.066 * arc) * down - (rise - 0.095 * arc) * up) -
+          foreshorten + cross - 0.07 * chinLift;
+
+        du += turn * (wEye * 0.01 + wNose * 0.058 + wMouth * 0.04);
+        du -= u * (0.035 * up * up + 0.018 * down * down);
+      } else {
+        const cheekBand = this.smooth((v / depth + 0.26) / 0.70);
+        const contour = this.smooth((v / depth - 0.55) / 0.45);
+        const faceWeight = (1 - cap) * (1 - this.smooth((side - 1.06) / 0.34)) *
+          (1 - this.smooth((v / depth - 0.96) / 0.42));
+        const jawY = depth * (down * (0.17 - 0.115 * lower) - up * (0.20 - 0.235 * lower)) *
+          (1 - 0.8 * rim) + (this.sinY > 0 ? cross * (1 - lower) : cross * (1 - 0.6 * lower)) - 0.09 * chinLift;
+        dv += faceWeight * (jawY - dv);
+
+        const eyeBand = this.smooth((v / depth + 0.45) / 0.45) * (1 - this.smooth((v / depth - 0.3) / 0.4));
+        const underJaw = this.smooth((v / depth - 0.2) / 0.45);
+        du += faceWeight * (u * (0.085 * up * eyeBand + 0.145 * up * underJaw + 0.06 * up * contour -
+          0.035 * down * cheekBand) + turn * (0.14 * contour - 0.038 * rim));
+
+        const far = this.smooth((u * Math.sign(turn) - 0.45) / 0.5);
+        const under = this.smooth((v / depth - 0.05) / 0.3) * (1 - this.smooth((v / depth - 0.62) / 0.3));
+        du -= faceWeight * turn * far * (0.075 * under - 0.03 * (1 - this.smooth((v / depth + 0.1) / 0.3)));
+
+        // Forehead-under-fringe lock: v < -0.95 blends smoothly into HAIR_KEYFORMS.bangs
+        const underFringe = this.smooth((-0.95 - v) / 0.65);
+        if (underFringe > 0) {
+          hairKeyformOffset(HAIR_KEYFORMS.bangs, u, v, this.yaw, this.pitch, this.hair, false);
+          du += (this.hair.du - this.neckU - du) * underFringe;
+          dv += (this.hair.dv - this.neckV - dv) * underFringe;
+        }
+      }
+      this.du = du;
+      this.dv = dv;
+    }
+
+    project(x, y, role, feature) {
+      if (!this.yaw && !this.pitch) {
+        this.x = x;
+        this.y = y;
+        return;
+      }
+      const u = ((x - this.cx) * this.c + (y - this.cy) * this.s) / this.size;
+      const v = (-(x - this.cx) * this.s + (y - this.cy) * this.c) / this.size;
+      this.offset(u, v, role, feature);
+      let du = this.du;
+      const dv = this.dv;
+      const p = this.profile;
+      if (p && this.yaw && role === SKULL_ROLE.FACE_BASE && !feature) {
+        const [l0, r0] = this.edgesAt(v);
+        const f = (v - p.top) / (p.bot - p.top);
+        const yaw = this.yaw, w = p.width * Math.sign(yaw);
+        const near = turnShift(TURN_NEAR, yaw, this.pitch, f);
+        const far = turnShift(TURN_FAR, yaw, this.pitch, f);
+        this.offsetLevel(l0, v, role);
+        let targetL = this.du + w * (yaw > 0 ? near : far) - this.pivotU;
+        this.offsetLevel(r0, v, role);
+        let targetR = this.du + w * (yaw > 0 ? far : near) - this.pivotU;
+        const w0 = r0 - l0;
+        const fold = 0.35 * w0 - (w0 + targetR - targetL);
+        if (fold > 0) {
+          targetL -= fold * 0.5;
+          targetR += fold * 0.5;
+        }
+        this.offset(l0, v, role, false);
+        const cL = targetL - this.du;
+        this.offset(r0, v, role, false);
+        const cR = targetR - this.du;
+        const t = (u - l0) / Math.max(1e-3, w0);
+        let corr = cL * (1 - this.smooth(t / 0.65)) + cR * this.smooth((t - 0.35) / 0.65);
+        const narrow = 1 - this.smooth((w0 / p.width - 0.25) / 0.45);
+        if (narrow > 0) {
+          const tu = (u - (l0 + r0) * 0.5) / Math.max(w0, 0.12 * p.width) + 0.5;
+          corr += (cL + (cR - cL) * this.smooth(tu) - corr) * narrow;
+        }
+        du += corr;
+      }
+      this.x = x + (du * this.c - dv * this.s) * this.size;
+      this.y = y + (du * this.s + dv * this.c) * this.size;
+    }
+  }
+
+  const skull = new SkullSurface();
 
   // Zero-GC 4x4 Cubic Bezier Warp Deformer (evalCubicWarpDeltaInto)
   function evalCubicWarpDeltaInto(u, v, gridDx, gridDy, out) {
@@ -333,7 +934,9 @@
     eyeMidX: 374.4,
     eyeMidY: 257.5,
     eyeSpan: 80.8,
+    noseCenter: [374.4, 290.0],
     mouthCenter: [374.5, 317.0],
+    chinY: 356.0,
     headBase0X: 375.0,
     headBase0Y: 344.0,
     neckBase0X: 375.0,
@@ -348,8 +951,6 @@
     head: { x: 276, y: 112, w: 198, h: 244 },
     frontHair: { x: 250, y: 92, w: 246, h: 414 }
   };
-
-  const HAIR_ROOTS = hairRootBand(BBOX.frontHair, BBOX.rearHair, RIG.eyeMidY);
 
   function buildAxisBreaks(count) {
     const arr = [];
@@ -434,8 +1035,8 @@
   const PARTS = {
     rearHair: buildPartMesh(
       'rearHair', BBOX.rearHair,
-      buildAxisBreaks(10),
-      refineAxisBreaks(buildAxisBreaks(10), 0.30, 0.92, 2),
+      buildAxisBreaks(14),
+      refineAxisBreaks(buildAxisBreaks(12), 0.25, 0.90, 2),
       [0.39, 0.45, 0.55, 0.36]
     ),
     body: buildPartMesh(
@@ -446,14 +1047,14 @@
     ),
     head: buildPartMesh(
       'head', BBOX.head,
-      refineAxisBreaks(buildAxisBreaks(10), 0.18, 0.82, 2),
-      refineAxisBreaks(buildAxisBreaks(10), 0.40, 0.88, 2),
+      buildAxisBreaks(28),
+      buildAxisBreaks(28),
       [0.22, 0.74, 0.97, 0.44]
     ),
     frontHair: buildPartMesh(
       'frontHair', BBOX.frontHair,
-      buildAxisBreaks(10),
-      refineAxisBreaks(buildAxisBreaks(10), 0.35, 0.92, 2),
+      buildAxisBreaks(14),
+      refineAxisBreaks(buildAxisBreaks(12), 0.25, 0.90, 2),
       [0.22, 0.74, 0.97, 0.52]
     )
   };
@@ -490,9 +1091,11 @@ uniform vec2 u_pan;
 uniform vec2 u_offsetPx;
 
 out vec2 v_uv;
+out vec2 v_pos;
 
 void main() {
   v_uv = a_uv;
+  v_pos = a_pos;
   float modelAspect = u_canvasSize.x / u_canvasSize.y;
   float viewAspect = u_viewportSize.x / u_viewportSize.y;
 
@@ -512,15 +1115,24 @@ void main() {
 }
 `;
 
-  // Premultiplied alpha sampling (UNPACK_PREMULTIPLY_ALPHA_WEBGL = true) -> zero dark fringes
+  // Premultiplied alpha sampling + 3D volumetric face & nose-bridge shading (from webglRenderer.ts:1011-1068)
   const FRAG_SRC = `#version 300 es
 precision highp float;
 in vec2 v_uv;
+in vec2 v_pos;
 
 uniform sampler2D u_tex;
 uniform float u_opacity;
 uniform int u_mode; // 0 = textured premultiplied RGBA, 1 = solid/wireframe overlay
 uniform vec4 u_color;
+uniform vec2 u_canvasSize;
+uniform int u_isFace;
+uniform vec2 u_headAngles;
+uniform vec2 u_faceCenter;
+uniform float u_faceSpan;
+uniform float u_faceAngle;
+uniform vec3 u_nose;     // projected nose tip (rig px), interocular span (rig px)
+uniform vec2 u_noseAxis; // cos/sin of eye line after head roll
 
 out vec4 outColor;
 
@@ -531,6 +1143,56 @@ void main() {
   }
   vec4 c = texture(u_tex, v_uv);
   if (c.a <= 0.002) discard;
+
+  if (u_isFace == 1 && (u_headAngles.x != 0.0 || u_headAngles.y != 0.0)) {
+    // Face-local coordinates follow the painted eye line in interocular span units.
+    vec2 r = (v_uv * u_canvasSize - u_faceCenter) / u_faceSpan;
+    float ct = cos(u_faceAngle), st = sin(u_faceAngle);
+    vec2 f = vec2(ct * r.x + st * r.y, -st * r.x + ct * r.y);
+
+    // Pitch-down lower-face & side-plane shadow
+    float down = max(0.0, -u_headAngles.y);
+    float side = smoothstep(0.33, 1.04, abs(f.x));
+    float shade = down * (0.058 * smoothstep(0.10, 0.74, f.y) + 0.052 * side);
+    c.rgb *= vec3(1.0) - vec3(0.76, 0.90, 1.0) * shade;
+
+    // Yaw far-cheek cool-slate volumetric shadow + subtle near-side highlight
+    if (u_headAngles.x != 0.0) {
+      float yaw = u_headAngles.x;
+      float farMask = smoothstep(0.14, 0.92, -f.x * yaw);
+      float nearMask = smoothstep(0.18, 0.85, f.x * yaw) * (1.0 - smoothstep(0.55, 1.05, abs(f.y)));
+      c.rgb *= vec3(1.0) - vec3(0.72, 0.86, 1.0) * farMask * 0.135;
+      c.rgb = min(vec3(c.a), c.rgb * (1.0 + nearMask * 0.03));
+    }
+
+    // Subtle 3D nose-bridge shadow on yaw turns
+    if (u_nose.z > 0.0 && abs(u_headAngles.x) > 0.02) {
+      vec2 d = v_pos - u_nose.xy;
+      vec2 q = vec2(u_noseAxis.x * d.x + u_noseAxis.y * d.y,
+                   -u_noseAxis.y * d.x + u_noseAxis.x * d.y) / u_nose.z;
+      float yaw = u_headAngles.x;
+      float k = smoothstep(0.08, 0.75, abs(yaw));
+      q.x *= sign(yaw);
+      vec2 B = vec2(-0.05 * k, -0.16);
+      vec2 C = vec2(-0.035 * k, 0.062);
+      float aa = max(fwidth(q.x), fwidth(q.y));
+      float soft = max(0.007, aa);
+      float tU = clamp(dot(q, B) / dot(B, B), 0.0, 1.0);
+      float tL = clamp(dot(q, C) / dot(C, C), 0.0, 1.0);
+      float lineU = (1.0 - smoothstep(0.002, 0.004 + 1.6 * soft, length(q - B * tU)))
+        * (1.0 - tU) * (1.0 - tU) * 0.22;
+      float wL = 0.0045 * (1.2 - 0.6 * tL);
+      float lineL = (1.0 - smoothstep(wL - 0.002, wL + soft, length(q - C * tL))) * (1.0 - 0.5 * tL);
+      float line = max(lineU, lineL) * k;
+      float edge = q.y < 0.0 ? B.x * (q.y / B.y) : C.x * (q.y / C.y);
+      float behind = edge - q.x;
+      float plane = smoothstep(0.0, 0.015, behind) * (1.0 - smoothstep(0.02, 0.10, behind))
+        * smoothstep(-0.18, -0.06, q.y) * (1.0 - smoothstep(0.04, 0.09, q.y)) * k;
+      c.rgb *= vec3(1.0) - vec3(0.55, 0.68, 0.80) * plane * 0.15;
+      c.rgb = mix(c.rgb, c.rgb * vec3(0.68, 0.73, 0.80), line * 0.62);
+    }
+  }
+
   outColor = c * u_opacity;
 }
 `;
@@ -585,7 +1247,14 @@ void main() {
       tex: ctx.getUniformLocation(prog, 'u_tex'),
       opacity: ctx.getUniformLocation(prog, 'u_opacity'),
       mode: ctx.getUniformLocation(prog, 'u_mode'),
-      color: ctx.getUniformLocation(prog, 'u_color')
+      color: ctx.getUniformLocation(prog, 'u_color'),
+      isFace: ctx.getUniformLocation(prog, 'u_isFace'),
+      headAngles: ctx.getUniformLocation(prog, 'u_headAngles'),
+      faceCenter: ctx.getUniformLocation(prog, 'u_faceCenter'),
+      faceSpan: ctx.getUniformLocation(prog, 'u_faceSpan'),
+      faceAngle: ctx.getUniformLocation(prog, 'u_faceAngle'),
+      nose: ctx.getUniformLocation(prog, 'u_nose'),
+      noseAxis: ctx.getUniformLocation(prog, 'u_noseAxis')
     };
 
     // Build GPU buffers for each part
@@ -689,6 +1358,13 @@ void main() {
     im.decoding = 'async';
     im.onload = () => {
       imgs[key] = im;
+      if (key === 'head') {
+        const alpha = readAlpha(im);
+        if (alpha) {
+          skull.prepare(RIG, RIG.eyeSpan, 0, 0);
+          skull.profile = skull.buildProfile(alpha, BBOX.head, SRC_W, SRC_H);
+        }
+      }
       if (gl && PARTS[key] && PARTS[key].gl) {
         PARTS[key].gl.texture = uploadTexture(gl, im);
       }
@@ -792,44 +1468,42 @@ void main() {
     hairFrontChain.stepInto(dt, gravityTarget * 0.85, rootImpulse * 0.9, 1.0, 1.0, hairFrontOut);
   }
 
-  // Deform all 4 layers in unified 750x1000 canvas-pixel space
+  // Deform all 4 layers in unified 750x1000 canvas-pixel space using 3D SkullSurface & HAIR_KEYFORMS
   function deformAllParts() {
     const fAx = state.ax / 30; // [-1, 1]
     const fAy = state.ay / 30; // [-1, 1] (+1 = looking up)
-    const headRoll = fAx * 0.024;
+    const poseSpan = RIG.eyeSpan;
+    const headRoll = fAx * 0.022;
     const cosRoll = Math.cos(headRoll);
     const sinRoll = Math.sin(headRoll);
 
-    const liveHeadPivotX = RIG.headBase0X + fAx * 3.8;
-    const liveHeadPivotY = RIG.headBase0Y + Math.abs(fAx) * 1.1 - fAy * 2.4;
+    // Prepare 3D SkullSurface & coupled neck/head pivot (from webglRenderer.ts:2835-2878)
+    skull.prepare(RIG, poseSpan, fAx, fAy);
+    skull.pivotU = 0.075 * fAx;
+    const shoulderLift = poseSpan * 0.06 * fAy;
+    const neckFollowX = fAx * poseSpan * 0.035;
+    skull.neckU = neckFollowX / poseSpan;
+    const neckLenScale = 1 + fAy * 0.08;
+    const neckVecX = (RIG.headBase0X - RIG.neckBase0X) + neckFollowX;
+    const neckVecY = (RIG.headBase0Y - RIG.neckBase0Y) * neckLenScale;
+    skull.neckV = ((RIG.headBase0Y - RIG.neckBase0Y) * (neckLenScale - 1) - shoulderLift) / poseSpan;
 
-    // Unified canvas-pixel head transform (ported from webglRenderer.ts applyHeadTransformInPlace)
-    const applyHeadTransform = (x, y, depthX, depthY, perspScale, out) => {
-      let rx = x - RIG.headBase0X + fAx * 14.5 * depthX;
-      let ry = y - RIG.headBase0Y - fAy * 10.5 * depthY;
-      // Asymmetric SkullSurface horizontal foreshortening (near side keeps more width, far side compresses)
-      const side = rx * fAx;
-      const asymPersp = side >= 0 ? perspScale * 0.65 : perspScale * 1.45;
-      const shrinkX = 1 - Math.abs(fAx) * asymPersp;
-      const rxNorm = rx / 180;
-      const symCurveY = -(rxNorm * rxNorm) * fAy * 2.2 * depthX;
-      rx *= shrinkX;
-      ry += symCurveY;
-      out[0] = liveHeadPivotX + rx * cosRoll - ry * sinRoll;
-      out[1] = liveHeadPivotY + rx * sinRoll + ry * cosRoll;
+    const breathY = state.breath * 1.4;
+    const liveNeckBaseX = RIG.neckBase0X;
+    const liveNeckBaseY = RIG.neckBase0Y - shoulderLift + breathY;
+    const liveHeadPivotX = liveNeckBaseX + neckVecX;
+    const liveHeadPivotY = liveNeckBaseY + neckVecY;
+
+    // Project any point via 3D SkullSurface + head roll around liveHeadPivot
+    const applySkullPoint = (x, y, role, feature, out) => {
+      skull.project(x, y, role, feature);
+      const dx = skull.x - RIG.headBase0X;
+      const dy = skull.y - RIG.headBase0Y;
+      out[0] = liveHeadPivotX + dx * cosRoll - dy * sinRoll;
+      out[1] = liveHeadPivotY + dx * sinRoll + dy * cosRoll;
     };
 
-    const applyHairTransform = (x, y, rootWeight, depthX, depthY, persp, out) => {
-      applyHeadTransform(
-        x, y,
-        depthX + (CROWN_DEPTH_X - depthX) * rootWeight,
-        depthY + (CROWN_DEPTH_Y - depthY) * rootWeight,
-        persp + (CROWN_PERSPECTIVE - persp) * rootWeight,
-        out
-      );
-    };
-
-    // 1. Rear Hair: 4x4 Cubic Bezier FFD (row 0 strictly 0) + hairRootWeight crown lock
+    // 1. Rear Hair: HAIR_KEYFORMS.back + 4x4 Cubic Bezier FFD (row 0 strictly 0)
     backHairWarpDx.fill(0);
     backHairWarpDy.fill(0);
     const s1 = hairBackOut[0] * 19;
@@ -854,14 +1528,13 @@ void main() {
         const free = strandWeight(by0);
         const x = bx0 + warpOut[0] * free;
         const y = by0 + warpOut[1] * free;
-        const rw = hairRootWeight(HAIR_ROOTS, by0, v);
-        applyHairTransform(x, y, rw, -0.45, -0.32, 0.04, tmpPt);
+        applySkullPoint(x, y, SKULL_ROLE.BACK_HAIR, false, tmpPt);
         dp[i2] = tmpPt[0];
         dp[i2 + 1] = tmpPt[1];
       }
     }
 
-    // 2. Body: strings anchored at top, neck smoothly tracks headBase0, torso subtle breathing + counter-tilt
+    // 2. Body: strings anchored at top, neck smoothly tracks liveHeadPivot, shoulders follow shoulderLift
     {
       const p = PARTS.body;
       const bp = p.basePositions, dp = p.deformedPositions;
@@ -870,15 +1543,16 @@ void main() {
       for (let i = 0; i < p.vertCount; i++) {
         const i2 = i * 2;
         const bx0 = bp[i2], by0 = bp[i2 + 1];
-        // Linear-smooth taper from top ceiling (y=0) to shoulders (y=440) keeps marionette strings taut & kink-free
+        // Linear-smooth taper from top ceiling (y=0) to shoulders (y=440) keeps marionette strings taut
         const rigFactor = Math.max(0, Math.min(1, by0 / 440));
         const hipFalloff = 1 - smoothstep01(520, 960, by0) * 0.45;
-        const isNeckCol = Math.abs(bx0 - RIG.neckBase0X) < 52 && by0 >= 325 && by0 <= 395;
-        let dx = fAx * 5.2 * rigFactor * hipFalloff;
-        let dy = (-fAy * 2.2 * rigFactor + state.breath * 1.4 * rigFactor) * hipFalloff;
+        const chestW = smoothstep01(340, 420, by0) * (1 - smoothstep01(520, 680, by0));
+        const isNeckCol = Math.abs(bx0 - RIG.neckBase0X) < 54 && by0 >= 320 && by0 <= 398;
+        let dx = fAx * 3.8 * rigFactor * hipFalloff + chestW * (bx0 - RIG.neckBase0X) * (shoulderLift * 0.14 / poseSpan);
+        let dy = (-shoulderLift * 0.72 * rigFactor + breathY * rigFactor) * hipFalloff;
         if (isNeckCol) {
-          const neckTopW = 1 - smoothstep01(340, 386, by0);
-          const colFade = 1 - smoothstep01(28, 52, Math.abs(bx0 - RIG.neckBase0X));
+          const neckTopW = 1 - smoothstep01(340, 388, by0);
+          const colFade = 1 - smoothstep01(28, 54, Math.abs(bx0 - RIG.neckBase0X));
           const nw = neckTopW * colFade;
           dx = dx * (1 - nw) + neckDeltaX * nw;
           dy = dy * (1 - nw) + neckDeltaY * nw;
@@ -888,14 +1562,15 @@ void main() {
       }
     }
 
-    // 3. Head: SkullSurface + Forehead-under-fringe lock + Eye blink squash + Mouth open stretch
+    // 3. Head (28x28): True 3D SkullSurface blending FACE_BASE (TURN_NEAR/TURN_FAR) & convex features
     {
       const p = PARTS.head;
-      const bp = p.basePositions, dp = p.deformedPositions, luv = p.localUV;
+      const bp = p.basePositions, dp = p.deformedPositions;
+      const basePt = new Float32Array(2);
+      const featPt = new Float32Array(2);
       for (let i = 0; i < p.vertCount; i++) {
         const i2 = i * 2;
         const bx0 = bp[i2], by0 = bp[i2 + 1];
-        const v = luv[i2 + 1];
 
         // Local eye blink squash around eyeMidY (257.5)
         let localY = by0;
@@ -904,34 +1579,32 @@ void main() {
           const bandW = 1 - smoothstep01(14, 25, Math.abs(dist));
           localY -= dist * (1 - state.eyeOpen) * 0.42 * bandW;
         }
-        // Local mouth/jaw open stretch below y=308
+        // Local mouth/jaw open stretch below y=306
         if (state.mouthOpen > 0.01 && by0 > 306) {
           const tMouth = smoothstep01(306, 352, by0);
           localY += state.mouthOpen * tMouth * 7.5;
         }
 
-        // Chin lock so lower jaw stays anchored to the neck
-        const chinLock = 1 - Math.pow(Math.max(0, (v - 0.58) / 0.42), 1.5) * 0.68;
-        let depthX = 0.42 * chinLock;
-        let depthY = 0.36 * chinLock;
-        let persp = 0.055;
+        // Eye-line local (u, v) for central facial-feature blend mask
+        const u = ((bx0 - skull.cx) * skull.c + (localY - skull.cy) * skull.s) / skull.size;
+        const v = (-(bx0 - skull.cx) * skull.s + (localY - skull.cy) * skull.c) / skull.size;
+        const featMask = (1 - skull.smooth((Math.abs(u) - 0.58) / 0.34)) *
+          skull.smooth((v + 0.42) / 0.32) *
+          (1 - skull.smooth((v - 0.76) / 0.34));
 
-        // Forehead-under-fringe lock: above brow line (y < 246), blend strictly to CROWN_DEPTH_X/Y
-        // so the bald cranium of puppet-head.avif NEVER peeks past front/rear hair at any yaw/pitch!
-        const underFringe = 1 - smoothstep01(195, 246, by0);
-        if (underFringe > 0) {
-          depthX += (CROWN_DEPTH_X - depthX) * underFringe;
-          depthY += (CROWN_DEPTH_Y - depthY) * underFringe;
-          persp += (CROWN_PERSPECTIVE - persp) * underFringe;
+        applySkullPoint(bx0, localY, SKULL_ROLE.FACE_BASE, false, basePt);
+        if (featMask > 0.001) {
+          applySkullPoint(bx0, localY, SKULL_ROLE.FACE_BASE, true, featPt);
+          dp[i2] = basePt[0] + (featPt[0] - basePt[0]) * featMask;
+          dp[i2 + 1] = basePt[1] + (featPt[1] - basePt[1]) * featMask;
+        } else {
+          dp[i2] = basePt[0];
+          dp[i2 + 1] = basePt[1];
         }
-
-        applyHeadTransform(bx0, localY, depthX, depthY, persp, tmpPt);
-        dp[i2] = tmpPt[0];
-        dp[i2 + 1] = tmpPt[1];
       }
     }
 
-    // 4. Front Hair: hairRootWeight crown lock + strandWeight-gated lower side-lock pendulum sway
+    // 4. Front Hair: HAIR_KEYFORMS.bangs (with 3D HairDome) + strandWeight-gated lower side-lock sway
     {
       const p = PARTS.frontHair;
       const bp = p.basePositions, dp = p.deformedPositions, luv = p.localUV;
@@ -944,14 +1617,27 @@ void main() {
         const tipW = Math.pow(Math.max(0, (v - 0.18) / 0.82), 1.55);
         const swayX = (hairFrontOut[0] * 14 * midW + hairFrontOut[1] * 26 * tipW) * free;
         const liftY = -Math.abs(swayX) * 0.12 * tipW;
-        const rw = hairRootWeight(HAIR_ROOTS, by0, v);
-        applyHairTransform(bx0 + swayX, by0 + liftY, rw, 0.88, 0.82, 0.05, tmpPt);
+        applySkullPoint(bx0 + swayX, by0 + liftY, SKULL_ROLE.BANGS, false, tmpPt);
         dp[i2] = tmpPt[0];
         dp[i2 + 1] = tmpPt[1];
       }
     }
 
-    return { applyHeadTransform };
+    // Project nose tip for fragment-shader 3D nose-bridge shading
+    const nosePt = new Float32Array(2);
+    applySkullPoint(RIG.noseCenter[0], RIG.noseCenter[1], SKULL_ROLE.NOSE, true, nosePt);
+    const noseAngle = skull.eyeAngle + headRoll;
+
+    return {
+      applySkullPoint,
+      fAx,
+      fAy,
+      noseX: nosePt[0],
+      noseY: nosePt[1],
+      noseSpan: poseSpan,
+      noseCos: Math.cos(noseAngle),
+      noseSin: Math.sin(noseAngle)
+    };
   }
 
   // Helper: map 750x1000 rig-space point to 640x520 Canvas2D stage (for Slicer & Canvas2D fallback)
@@ -962,7 +1648,7 @@ void main() {
   // =========================================================================
   // RENDERING: WEBGL2 PRIMARY + CANVAS2D FALLBACK
   // =========================================================================
-  function renderWebGL2(applyHeadTransform, isDark) {
+  function renderWebGL2(frame, isDark) {
     const W = meshCanvas.width;
     const H = meshCanvas.height;
     gl.viewport(0, 0, W, H);
@@ -984,6 +1670,13 @@ void main() {
     gl.uniform1f(glState.loc.zoom, zoom);
     gl.uniform2f(glState.loc.pan, 0.0, panY);
     gl.uniform2f(glState.loc.offsetPx, 0.0, 0.0);
+    gl.uniform1i(glState.loc.isFace, 0);
+    gl.uniform2f(glState.loc.headAngles, frame.fAx, frame.fAy);
+    gl.uniform2f(glState.loc.faceCenter, RIG.eyeMidX, RIG.eyeMidY);
+    gl.uniform1f(glState.loc.faceSpan, RIG.eyeSpan);
+    gl.uniform1f(glState.loc.faceAngle, skull.eyeAngle);
+    gl.uniform3f(glState.loc.nose, frame.noseX, frame.noseY, frame.noseSpan);
+    gl.uniform2f(glState.loc.noseAxis, frame.noseCos, frame.noseSin);
 
     // 1. Editorial blueprint grid lines
     gl.uniform1i(glState.loc.mode, 1);
@@ -1005,12 +1698,14 @@ void main() {
       gl.bindBuffer(gl.ARRAY_BUFFER, g.posBuf);
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, part.deformedPositions);
 
-      // Textured pass
+      // Textured pass (with 3D volumetric face & nose-bridge shading on head)
       gl.uniform1i(glState.loc.mode, 0);
+      gl.uniform1i(glState.loc.isFace, part.id === 'head' ? 1 : 0);
       gl.uniform1f(glState.loc.opacity, 1.0);
       gl.bindTexture(gl.TEXTURE_2D, g.texture);
       gl.bindVertexArray(g.vao);
       gl.drawElements(gl.TRIANGLES, part.triIndices.length, gl.UNSIGNED_SHORT, 0);
+      gl.uniform1i(glState.loc.isFace, 0);
 
       // Optional tr–bl wireframe overlay
       if (state.wireframe) {
@@ -1022,45 +1717,46 @@ void main() {
 
       // Draw closed-eyelid lash accent & mouth cavity right after head, behind frontHair
       if (part.id === 'head') {
-        drawFaceAccentsWebGL2(applyHeadTransform);
+        drawFaceAccentsWebGL2(frame.applySkullPoint);
       }
     }
     gl.bindVertexArray(null);
   }
 
-  function drawFaceAccentsWebGL2(applyHeadTransform) {
+  function drawFaceAccentsWebGL2(applySkullPoint) {
     const fAx = state.ax / 30;
     gl.uniform1i(glState.loc.mode, 1);
     gl.bindVertexArray(glState.overlayVao);
     gl.bindBuffer(gl.ARRAY_BUFFER, glState.overlayBuf);
 
-    // Closed-eyelid lash curve when blinking deeply
+    // Closed-eyelid lash curve when blinking deeply (projected via 3D SkullSurface EYE feature)
     if (state.eyeOpen < 0.45) {
       const lidAlpha = Math.min(1, (0.45 - state.eyeOpen) / 0.35) * 0.88;
       gl.uniform4f(glState.loc.color, 0.06, 0.09, 0.16, lidAlpha);
       for (const [ex, ey, side] of [[RIG.eyeR[0], RIG.eyeR[1], -1], [RIG.eyeL[0], RIG.eyeL[1], 1]]) {
-        applyHeadTransform(ex, ey, 0.42, 0.36, 0.055, tmpPt);
-        const cx = tmpPt[0], cy = tmpPt[1];
-        const ew = 25 * ((side * fAx < 0) ? 0.80 : 1.0);
+        const ew = 25 * ((side * fAx > 0) ? (1 - 0.30 * Math.abs(fAx)) : (1 - 0.10 * Math.abs(fAx)));
         const segs = 12;
         const strip = new Float32Array((segs + 1) * 4);
         for (let k = 0; k <= segs; k++) {
           const u = k / segs;
-          const x = cx + (u * 2 - 1) * ew;
-          const y = cy + Math.sin(u * Math.PI) * 5.5;
-          strip[k * 4] = x; strip[k * 4 + 1] = y - 1.8;
-          strip[k * 4 + 2] = x; strip[k * 4 + 3] = y + 1.8;
+          const rx = ex + (u * 2 - 1) * ew;
+          const ry = ey + Math.sin(u * Math.PI) * 5.5;
+          applySkullPoint(rx, ry, SKULL_ROLE.EYE, true, tmpPt);
+          strip[k * 4] = tmpPt[0]; strip[k * 4 + 1] = tmpPt[1] - 1.8;
+          strip[k * 4 + 2] = tmpPt[0]; strip[k * 4 + 3] = tmpPt[1] + 1.8;
         }
         gl.bufferSubData(gl.ARRAY_BUFFER, 0, strip);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, (segs + 1) * 2);
       }
     }
 
-    // Subtle mouth cavity when mouthOpen > 0.08
+    // Subtle mouth cavity when mouthOpen > 0.08 (projected via 3D SkullSurface MOUTH feature)
     if (state.mouthOpen > 0.08) {
-      applyHeadTransform(RIG.mouthCenter[0], RIG.mouthCenter[1] + state.mouthOpen * 3.5, 0.40, 0.34, 0.055, tmpPt);
+      const mcRestX = RIG.mouthCenter[0];
+      const mcRestY = RIG.mouthCenter[1] + state.mouthOpen * 3.5;
+      applySkullPoint(mcRestX, mcRestY, SKULL_ROLE.MOUTH, true, tmpPt);
       const mcX = tmpPt[0], mcY = tmpPt[1];
-      const mw = 12.5 * (1 - 0.16 * Math.abs(fAx));
+      const mw = 12.5 * (1 - (1 - TURN_SQUEEZE) * Math.abs(fAx));
       const mh = 2.8 + state.mouthOpen * 9.5;
       const segs = 20;
       const fan = new Float32Array((segs + 2) * 2);
@@ -1163,10 +1859,10 @@ void main() {
 
   function renderCharacter() {
     const isDark = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark';
-    const { applyHeadTransform } = deformAllParts();
+    const frame = deformAllParts();
 
     if (gl && glState) {
-      renderWebGL2(applyHeadTransform, isDark);
+      renderWebGL2(frame, isDark);
     } else if (mctx) {
       renderCanvas2DFallback(isDark);
     }
@@ -1177,9 +1873,9 @@ void main() {
       totalTris += part.triCount;
       totalVerts += part.vertCount;
     }
-    const fAx = Math.abs(state.ax / 30);
-    const nearScale = (1 - fAx * 0.055 * 0.65).toFixed(2);
-    const farScale = (1 - fAx * 0.055 * 1.45).toFixed(2);
+    const turn = Math.min(1, Math.abs(state.ax / 30));
+    const nearScale = (1 - (1 - TURN_SQUEEZE) * 0.28 * turn).toFixed(2);
+    const farScale = (1 - (1 - TURN_SQUEEZE) * 1.48 * turn).toFixed(2);
 
     lblAx.textContent = `${state.ax.toFixed(1)}°`;
     lblAy.textContent = `${state.ay.toFixed(1)}°`;
