@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="620" viewBox="0 0 1140 620">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+  <rect width="1140" height="620" fill="#ffffff"/>
+
+  <text x="40" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.8" fill="#0284c7">图 01 // CSI 卷加密生命周期</text>
+  <text x="40" y="68" font-family="system-ui, -apple-system, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="800" fill="#0f172a">Longhorn CSI + dm-crypt / LUKS2 生命周期</text>
+  <text x="40" y="92" font-family="system-ui, -apple-system, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="13.5" fill="#475569">挂载、LUKS2 暂存解密、绑定发布至 Pod 与安全卸载四阶段流程</text>
+  <line x1="40" y1="108" x2="1100" y2="108" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- PHASE 1 (x=40, w=190) -->
+  <rect x="40" y="132" width="190" height="420" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="40" y="132" width="190" height="32" rx="8" fill="#0f172a"/>
+  <rect x="40" y="152" width="190" height="12" fill="#0f172a"/>
+  <text x="135" y="153" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#ffffff">01 · 控制面挂载</text>
+  <text x="135" y="190" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#0f172a">ControllerPublish</text>
+
+  <rect x="56" y="216" width="158" height="72" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="135" y="244" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Longhorn Manager</text>
+  <text x="135" y="268" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">将卷挂载至节点</text>
+
+  <line x1="135" y1="288" x2="135" y2="332" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <rect x="56" y="336" width="158" height="84" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="135" y="364" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">原始块设备</text>
+  <text x="135" y="388" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#0284c7">/dev/longhorn/&lt;vol&gt;</text>
+
+  <text x="135" y="458" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#64748b">尚未解密的块设备</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="230" y1="272" x2="258" y2="272" stroke="#0284c7" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+
+  <!-- PHASE 2 (x=262, w=364) -->
+  <rect x="262" y="132" width="364" height="420" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+  <rect x="262" y="132" width="364" height="32" rx="8" fill="#0284c7"/>
+  <rect x="262" y="152" width="364" height="12" fill="#0284c7"/>
+  <text x="444" y="153" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#ffffff">02 · 节点暂存 (LUKS2)</text>
+  <text x="444" y="190" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#0f172a">NodeStage</text>
+
+  <rect x="282" y="204" width="324" height="36" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1"/>
+  <text x="444" y="227" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">读取 K8s Secret（密钥与算法）</text>
+  <line x1="444" y1="240" x2="444" y2="258" stroke="#0284c7" stroke-width="1.2" marker-end="url(#arrBlue)"/>
+
+  <rect x="344" y="262" width="200" height="32" rx="16" fill="#0f172a"/>
+  <text x="444" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">cryptsetup isLuks</text>
+
+  <path d="M 388 294 L 388 308 L 360 308 L 360 320" fill="none" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 500 294 L 500 308 L 528 308 L 528 320" fill="none" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <rect x="276" y="324" width="166" height="58" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+  <text x="359" y="346" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#475569">首次创建（无头部）</text>
+  <text x="359" y="368" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700" fill="#0284c7">luksFormat --type luks2</text>
+
+  <rect x="452" y="324" width="160" height="58" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="532" y="346" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#475569">已有 LUKS2 头部</text>
+  <text x="532" y="368" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0f172a">跳过格式化</text>
+
+  <path d="M 359 382 L 359 396 L 444 396 L 444 410" fill="none" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 532 382 L 532 396 L 444 396" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+
+  <rect x="282" y="414" width="324" height="48" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="444" y="434" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#0f172a">cryptsetup luksOpen</text>
+  <text x="444" y="452" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#0284c7">→ /dev/mapper/&lt;vol&gt;</text>
+
+  <line x1="444" y1="462" x2="444" y2="480" stroke="#0284c7" stroke-width="1.2" marker-end="url(#arrBlue)"/>
+
+  <rect x="282" y="484" width="324" height="50" rx="5" fill="#0f172a"/>
+  <text x="444" y="505" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">mkfs（首次）+ mount</text>
+  <text x="444" y="523" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#bae6fd">→ 全局暂存路径 (Staging)</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="626" y1="272" x2="654" y2="272" stroke="#0284c7" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+
+  <!-- PHASE 3 (x=658, w=194) -->
+  <rect x="658" y="132" width="194" height="420" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="658" y="132" width="194" height="32" rx="8" fill="#0f172a"/>
+  <rect x="658" y="152" width="194" height="12" fill="#0f172a"/>
+  <text x="755" y="153" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#ffffff">03 · 节点发布</text>
+  <text x="755" y="190" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#0f172a">NodePublish</text>
+
+  <rect x="672" y="216" width="166" height="72" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="755" y="244" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Bind Mount 绑定挂载</text>
+  <text x="755" y="268" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">暂存路径 → Pod</text>
+
+  <line x1="755" y1="288" x2="755" y2="332" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <rect x="672" y="336" width="166" height="84" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="755" y="362" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Kubelet Pod 路径</text>
+  <text x="755" y="384" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#0284c7">/var/lib/kubelet/</text>
+  <text x="755" y="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#0284c7">pods/&lt;uid&gt;/...</text>
+
+  <text x="755" y="458" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#64748b">Pod 内可见明文文件系统</text>
+
+  <!-- Arrow 3 -> 4 (54px gap: x=852..906) -->
+  <line x1="852" y1="272" x2="902" y2="272" stroke="#475569" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="879" y="246" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="#475569">Pod 停止</text>
+  <text x="879" y="260" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="#475569">或迁移</text>
+
+  <!-- PHASE 4 (x=906, w=194) -->
+  <rect x="906" y="132" width="194" height="420" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="906" y="132" width="194" height="32" rx="8" fill="#334155"/>
+  <rect x="906" y="152" width="194" height="12" fill="#334155"/>
+  <text x="1003" y="153" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#ffffff">04 · 节点解除暂存</text>
+  <text x="1003" y="190" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#0f172a">NodeUnstage</text>
+
+  <rect x="920" y="216" width="166" height="68" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="1003" y="244" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Unmount 卸载</text>
+  <text x="1003" y="266" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">全局暂存路径</text>
+
+  <line x1="1003" y1="284" x2="1003" y2="316" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <rect x="920" y="320" width="166" height="72" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="1003" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#0f172a">cryptsetup luksClose</text>
+  <text x="1003" y="370" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">关闭 dm-crypt 映射</text>
+
+  <line x1="1003" y1="392" x2="1003" y2="424" stroke="#0f172a" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <rect x="920" y="428" width="166" height="72" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="1003" y="456" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#475569">/dev/mapper/&lt;vol&gt;</text>
+  <text x="1003" y="478" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#64748b">映射设备安全移除</text>
+
+  <line x1="40" y1="576" x2="1100" y2="576" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="40" y="598" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#64748b">DEV ARTISAN // JOURNAL — Longhorn CSI 卷加密架构</text>
+</svg>

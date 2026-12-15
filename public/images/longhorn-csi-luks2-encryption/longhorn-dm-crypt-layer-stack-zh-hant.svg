@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660">
+  <defs>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrBBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+  <rect width="960" height="660" fill="#ffffff"/>
+
+  <text x="40" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.8" fill="#0284c7">圖 02 // 區塊層加密堆疊與靜態資料邊界</text>
+  <text x="40" y="68" font-family="system-ui, -apple-system, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="800" fill="#0f172a">Worker Node I/O 堆疊與加密邊界</text>
+  <text x="40" y="92" font-family="system-ui, -apple-system, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="13.5" fill="#475569">dm-crypt 之上為明文 POSIX I/O；Longhorn Engine 與底層儲存全程僅見密文</text>
+  <line x1="40" y1="108" x2="920" y2="108" stroke="#cbd5e1" stroke-width="1"/>
+
+  <path d="M 132 132 L 116 132 L 116 280 L 132 280" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <text x="104" y="206" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#64748b">明文區</text>
+
+  <path d="M 132 326 L 116 326 L 116 594 L 132 594" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="104" y="460" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#0f172a">密文區</text>
+
+  <rect x="152" y="132" width="768" height="64" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="176" y="159" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Pod（明文 I/O）</text>
+  <text x="176" y="180" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">應用程式透過標準 POSIX 系統呼叫讀寫未加密位元組</text>
+
+  <line x1="536" y1="196" x2="536" y2="212" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrB)"/>
+
+  <rect x="152" y="216" width="768" height="64" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="176" y="243" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Linux 檔案系統 (ext4 / xfs)</text>
+  <text x="176" y="264" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">核心 Page Cache 與檔案系統中繼資料（掛載於 /dev/mapper/&lt;vol&gt;）</text>
+
+  <line x1="40" y1="303" x2="920" y2="303" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="172" y="290" width="236" height="24" rx="12" fill="#0284c7"/>
+  <text x="290" y="306" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#ffffff">加密邊界 (dm-crypt)</text>
+
+  <line x1="536" y1="280" x2="536" y2="322" stroke="#0284c7" stroke-width="1.5" marker-end="url(#arrBBlue)"/>
+
+  <rect x="152" y="326" width="768" height="72" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="176" y="355" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" fill="#0f172a">dm-crypt  ·  /dev/mapper/&lt;vol&gt;</text>
+  <text x="176" y="378" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#0369a1">AES-XTS-Plain64（256/512 位元金鑰）即時加解密每個 512B / 4K 磁區</text>
+
+  <line x1="536" y1="398" x2="536" y2="418" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrB)"/>
+
+  <rect x="152" y="422" width="768" height="72" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="176" y="451" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14.5" font-weight="700" fill="#0f172a">LUKS2 標頭 (16 MiB) + /dev/longhorn/&lt;vol&gt; 密文區塊</text>
+  <text x="176" y="474" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">LUKS2 Keyslots（Argon2id / PBKDF2）與原始 Longhorn 裝置上的加密資料區塊</text>
+
+  <line x1="536" y1="494" x2="536" y2="514" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arrB)"/>
+
+  <rect x="152" y="518" width="768" height="76" rx="6" fill="#0f172a"/>
+  <text x="176" y="549" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#ffffff">Longhorn Engine → Replicas / Snapshots / S3-NFS Backups</text>
+  <text x="176" y="574" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#cbd5e1">全程皆為密文：Longhorn 副本同步、快照與異地備份均只處理不透明加密區塊</text>
+
+  <line x1="40" y1="616" x2="920" y2="616" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="40" y="638" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#64748b">DEV ARTISAN // JOURNAL — 零信任靜態資料保護邊界</text>
+</svg>
