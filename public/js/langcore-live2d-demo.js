@@ -9,7 +9,7 @@
     en: {
       eyebrow: 'INTERACTIVE LAB // LIVE2DWEBGLRENDERER & NB3 SLICER',
       title: '2.5D Mesh Deformation & 4-Pass Layer Decomposition Sandbox',
-      subtitle: 'Drag the head-turn sliders or move your pointer to inspect SkullSurface asymmetric squeeze, tr–bl adaptive grid triangulation, and MultiPendulumChain hair physics on the NB3-generated editorial puppet—or switch to the 4-pass slicer.',
+      subtitle: 'Drag the head-turn sliders or move your pointer to inspect WebGL2 SkullSurface asymmetric squeeze, hairRootWeight crown locking, tr–bl adaptive grid triangulation, and MultiPendulumChain cubic-Bézier FFD hair physics—or switch to the 4-pass slicer.',
       tabMesh: '1. 2.5D Mesh & Physics',
       tabSlicer: '2. NB3 4-Pass Slicer',
       angleX: 'ParamAngleX (Yaw)',
@@ -34,13 +34,13 @@
         { id: 'sift', label: 'SIFT + Gate', title: 'SIFT + RANSAC Registration & Rear-Hair Occlusion Gate', badge: 'VERIFICATION', desc: 'Aligns every generated pass back to the original 2K canvas using OpenCV SIFT (6000 features, Lowe ratio 0.75, RANSAC 3.0px, ≥10 inliers) and premultiplied float32 INTER_CUBIC warping.', stats: [['Features', 'SIFT_create(nfeatures=6000)'], ['Match', 'Lowe 0.75 · RANSAC 3.0px (≥10)'], ['Warp', 'Premultiplied float32 INTER_CUBIC'], ['Alpha Check', 'hasNativeAlpha + Fake-Checkerboard Gate']] },
         { id: 'rig', label: 'rig.json (47P)', title: 'rigkit Atomic Pack Output (rig.json schema: 2)', badge: 'PACKED', desc: 'Packs all verified RGBA parts, meshCols × meshRows dimensions, clipBy masks, and 11 coupled physics pendulums atomically into rig.json via createAtomicPackWriter.', stats: [['Schema', 'rig.json (schema: 2)'], ['Total Parts', '47 Parts (55 PartRole enum)'], ['Physics', '11 Coupled Pendulums'], ['Writer', 'createAtomicPackWriter (Atomic)']] }
       ],
-      footLeft: 'CLIENT-SIDE CANVAS2D AFFINE MESH ENGINE · ZERO EXTERNAL DEPS',
+      footLeft: 'CLIENT-SIDE WEBGL2 MESH ENGINE · PREMULTIPLIED ALPHA · ZERO EXTERNAL DEPS',
       footRight: 'NB3 PUPPET ASSET · MISAKAGO/LANGCORE-LIVE2D-STUDIO'
     },
     'zh-hant': {
       eyebrow: '互動實驗室 // LIVE2DWEBGLRENDERER & NB3 分層管線',
       title: '2.5D 網格變形與 Nano Banana 3 四階段拆層沙盒',
-      subtitle: '拖曳轉頭滑桿或移動游標，即時觀察 NB3 生成傀儡人型上的 SkullSurface 非對稱擠壓、tr–bl 自適應網格三角化與 MultiPendulumChain 頭髮物理擺動；或切換至四階段拆層檢視器。',
+      subtitle: '拖曳轉頭滑桿或移動游標，即時觀察 WebGL2 渲染管線上的 SkullSurface 非對稱擠壓、hairRootWeight 頭頂鎖定、tr–bl 自適應網格與 MultiPendulumChain 貝茲物理擺動；或切換至四階段拆層檢視器。',
       tabMesh: '1. 2.5D 網格與物理沙盒',
       tabSlicer: '2. NB3 四階段拆層檢視',
       angleX: 'ParamAngleX (水平轉頭)',
@@ -59,19 +59,19 @@
       slicerStages: [
         { id: 'input', label: 'Input (2K)', title: '原始 2K 傀儡立繪 (1752×2336 / 未拆層)', badge: 'SOURCE', desc: '由 gemini-nano-banana-3 生成的單張單色板岩風格球形關節傀儡原畫。若直接對整張圖做網格變形，轉頭時會撕裂脖子、瀏海遮擋眼睛，並在臉部後方露出空洞。', stats: [['解析度', '2K (gemini-nano-banana-3)'], ['推理深度', 'thinking_level: "high"'], ['提示工程', 'Canvas Lock + Native RGBA'], ['輸出目標', 'rig.json 47 個組件 (schema: 2)']] },
         { id: 'p1', label: 'Pass 1: Body', title: 'Pass 1 — 身體、頸部與球形關節手臂', badge: 'P1 (SEQUENTIAL)', desc: '拆出軀幹、延伸頸部、深板岩色禮服外套與球形關節懸絲手臂。頸部與軀幹套用局部自適應網格加密，讓 Body6Dof 傾斜與錨點平滑變形。', stats: [['圖層資產', 'puppet-body.avif (RGBA)'], ['網格', '10×12 → 頸部區域加密'], ['綁定', 'Body6Dof 反向傾斜補償'], ['層序', '位於頭部與前髮後方']] },
-        { id: 'p2', label: 'Pass 2: Face', title: 'Pass 2 — 頭部基底與五官五官層', badge: 'P2 (PARALLEL)', desc: '與 Pass 3 並行執行。拆出完整額頭與臉部輪廓、雙眉、冰青色虹膜雙眼、鼻與嘴。五官貼合 SkullSurface 投影面，於左右轉頭時產生非對稱 TURN_NEAR / TURN_FAR 擠壓。', stats: [['圖層資產', 'puppet-head.avif (RGBA)'], ['網格', '14×14 (眼/嘴區域加密)'], ['投影', 'SkullSurface + head9Axis'], ['眨眼/張嘴', '網格壓縮 + 眼瞼曲線']] },
+        { id: 'p2', label: 'Pass 2: Face', title: 'Pass 2 — 頭部基底與五官層', badge: 'P2 (PARALLEL)', desc: '與 Pass 3 並行執行。拆出完整額頭與臉部輪廓、雙眉、冰青色虹膜雙眼、鼻與嘴。五官貼合 SkullSurface 投影面，於左右轉頭時產生非對稱 TURN_NEAR / TURN_FAR 擠壓。', stats: [['圖層資產', 'puppet-head.avif (RGBA)'], ['網格', '14×14 (眼/嘴區域加密)'], ['投影', 'SkullSurface + head9Axis'], ['眨眼/張嘴', '網格壓縮 + 眼瞼曲線']] },
         { id: 'p3', label: 'Pass 3: Hair + Insert', title: 'Pass 3 — 前髮瀏海與後髮陰影補片', badge: 'P3 (PARALLEL)', desc: '拆出前髮瀏海／鬢角與後髮，並生成關鍵的「獨立陰影內層後髮補片」——專門填補臉部後方被遮擋的區域，確保 ±30° 轉頭不露餡。', stats: [['圖層資產', 'rear-hair + front-hair.avif'], ['物理', 'MultiPendulumChain (阻尼 FK)'], ['補繪', '被遮擋的內層後髮陰影補片'], ['閘門', 'check_rear_hair.py 覆蓋驗證']] },
         { id: 'p4', label: 'Pass 4: Eyes', title: 'Pass 4 — 眼部與 Stencil 遮罩', badge: 'P4 (SEQUENTIAL)', desc: '拆出 sclera_L/R、冰青色 iris_L/R 與上下眼瞼。虹膜圖層透過 clipBy: sclera 綁定 WebGL2 Stencil / FBO 裁切，確保眨眼與大角度轉頭時瞳孔不溢出眼白。', stats: [['組件數', '6 個眼部圖層'], ['裁切', 'WebGL2 Stencil / FBO (clipBy)'], ['網格', '14×14 (眼瞼 1D 貝茲彎曲)'], ['跟隨', '眼線視差 + 眨眼壓縮']] },
         { id: 'sift', label: 'SIFT + Gate', title: 'SIFT + RANSAC 對齊與後髮遮擋檢查閘門', badge: 'VERIFICATION', desc: '使用 OpenCV SIFT (6000 特徵點、Lowe 比率 0.75、RANSAC 3.0px、≥10 內點) 與預乘 float32 INTER_CUBIC 仿射變換將各 Pass 對齊回 2K 原畫，並執行偽棋盤格與後髮缺口檢查。', stats: [['特徵提取', 'SIFT_create(nfeatures=6000)'], ['匹配過濾', 'Lowe 0.75 · RANSAC 3.0px (≥10)'], ['重採樣', 'Premultiplied float32 INTER_CUBIC'], ['透明檢查', 'hasNativeAlpha + 偽棋盤格攔截']] },
         { id: 'rig', label: 'rig.json (47P)', title: 'rigkit 原子化打包輸出 (rig.json schema: 2)', badge: 'PACKED', desc: '透過 createAtomicPackWriter 將全部驗證通過的 RGBA 圖層、meshCols × meshRows 網格規格、clipBy 遮罩關係與 11 條耦合鐘擺物理鏈原子寫入 rig.json。', stats: [['格式', 'rig.json (schema: 2)'], ['總組件', '47 個組件 (55 種 PartRole)'], ['物理鏈', '11 條耦合鐘擺鏈'], ['寫入器', 'createAtomicPackWriter (原子寫入)']] }
       ],
-      footLeft: '純前端 CANVAS2D 仿射紋理網格引擎 · 零外部相依',
+      footLeft: '純前端 WEBGL2 網格變形引擎 · 預乘透明混合 · 零外部相依',
       footRight: 'NB3 傀儡資產 · MISAKAGO/LANGCORE-LIVE2D-STUDIO'
     },
     'zh-hans': {
       eyebrow: '互动实验室 // LIVE2DWEBGLRENDERER & NB3 分层管线',
       title: '2.5D 网格变形与 Nano Banana 3 四阶段拆层沙盒',
-      subtitle: '拖动转头滑杆或移动光标，实时观察 NB3 生成傀儡人型上的 SkullSurface 非对称挤压、tr–bl 自适应网格三角化与 MultiPendulumChain 头发物理摆动；或切换至四阶段拆层查看器。',
+      subtitle: '拖动转头滑杆或移动光标，实时观察 WebGL2 渲染管线上的 SkullSurface 非对称挤压、hairRootWeight 头顶锁定、tr–bl 自适应网格与 MultiPendulumChain 贝塞尔物理摆动；或切换至四阶段拆层查看器。',
       tabMesh: '1. 2.5D 网格与物理沙盒',
       tabSlicer: '2. NB3 四阶段拆层查看',
       angleX: 'ParamAngleX (水平转头)',
@@ -92,18 +92,18 @@
         { id: 'p1', label: 'Pass 1: Body', title: 'Pass 1 — 身体、颈部与球形关节手臂', badge: 'P1 (SEQUENTIAL)', desc: '拆出躯干、延伸颈部、深板岩色礼服外套与球形关节悬丝手臂。颈部与躯干应用局部自适应网格加密，让 Body6Dof 倾斜与锚点平滑变形。', stats: [['图层资产', 'puppet-body.avif (RGBA)'], ['网格', '10×12 → 颈部区域加密'], ['绑定', 'Body6Dof 反向倾斜补偿'], ['层序', '位于头部与前发后方']] },
         { id: 'p2', label: 'Pass 2: Face', title: 'Pass 2 — 头部基底与五官层', badge: 'P2 (PARALLEL)', desc: '与 Pass 3 并行执行。拆出完整额头与脸部轮廓、双眉、冰青色虹膜双眼、鼻与嘴。五官贴合 SkullSurface 投影面，在左右转头时产生非对称 TURN_NEAR / TURN_FAR 挤压。', stats: [['图层资产', 'puppet-head.avif (RGBA)'], ['网格', '14×14 (眼/嘴区域加密)'], ['投影', 'SkullSurface + head9Axis'], ['眨眼/张嘴', '网格压缩 + 眼睑曲线']] },
         { id: 'p3', label: 'Pass 3: Hair + Insert', title: 'Pass 3 — 前发刘海与后发阴影补片', badge: 'P3 (PARALLEL)', desc: '拆出前发刘海／鬓角与后发，并生成关键的“独立阴影内层后发补片”——专门填补脸部后方被遮挡的区域，确保 ±30° 转头不露馅。', stats: [['图层资产', 'rear-hair + front-hair.avif'], ['物理', 'MultiPendulumChain (阻尼 FK)'], ['补绘', '被遮挡的内层后发阴影补片'], ['闸门', 'check_rear_hair.py 覆盖验证']] },
-        { id: 'p4', label: 'Pass 4: Eyes', title: 'Pass 4 — 眼部与 Stencil 遮罩', badge: 'P4 (SEQUENTIAL)', desc: '拆出 sclera_L/R、冰青色 iris_L/R 与上下眼睑。虹膜图层通过 clipBy: sclera 绑定 WebGL2 Stencil / FBO 裁切，确保眨眼与大角度转头时瞳孔不溢出眼白。', stats: [['组件数', '6 个眼部图层'], ['裁切', 'WebGL2 Stencil / FBO (clipBy)'], ['网格', '14×14 (眼睑 1D 贝兹弯曲)'], ['跟随', '眼线视差 + 眨眼压缩']] },
+        { id: 'p4', label: 'Pass 4: Eyes', title: 'Pass 4 — 眼部与 Stencil 遮罩', badge: 'P4 (SEQUENTIAL)', desc: '拆出 sclera_L/R、冰青色 iris_L/R 与上下眼睑。虹膜图层通过 clipBy: sclera 绑定 WebGL2 Stencil / FBO 裁切，确保眨眼与大角度转头时瞳孔不溢出眼白。', stats: [['组件数', '6 个眼部图层'], ['裁切', 'WebGL2 Stencil / FBO (clipBy)'], ['网格', '14×14 (眼睑 1D 贝塞尔弯曲)'], ['跟随', '眼线视差 + 眨眼压缩']] },
         { id: 'sift', label: 'SIFT + Gate', title: 'SIFT + RANSAC 对齐与后发遮挡检查闸门', badge: 'VERIFICATION', desc: '使用 OpenCV SIFT (6000 特征点、Lowe 比率 0.75、RANSAC 3.0px、≥10 内点) 与预乘 float32 INTER_CUBIC 仿射变换将各 Pass 对齐回 2K 原画，并执行伪棋盘格与后发缺口检查。', stats: [['特征提取', 'SIFT_create(nfeatures=6000)'], ['匹配过滤', 'Lowe 0.75 · RANSAC 3.0px (≥10)'], ['重采样', 'Premultiplied float32 INTER_CUBIC'], ['透明检查', 'hasNativeAlpha + 伪棋盘格拦截']] },
         { id: 'rig', label: 'rig.json (47P)', title: 'rigkit 原子化打包输出 (rig.json schema: 2)', badge: 'PACKED', desc: '通过 createAtomicPackWriter 将全部验证通过的 RGBA 图层、meshCols × meshRows 网格规格、clipBy 遮罩关系与 11 条耦合钟摆物理链原子写入 rig.json。', stats: [['格式', 'rig.json (schema: 2)'], ['总组件', '47 个组件 (55 种 PartRole)'], ['物理链', '11 条耦合钟摆链'], ['写入器', 'createAtomicPackWriter (原子写入)']] }
       ],
-      footLeft: '纯前端 CANVAS2D 仿射纹理网格引擎 · 零外部依赖',
+      footLeft: '纯前端 WEBGL2 网格变形引擎 · 预乘透明混合 · 零外部依赖',
       footRight: 'NB3 傀儡资产 · MISAKAGO/LANGCORE-LIVE2D-STUDIO'
     }
   };
 
   const t = I18N[lang] || I18N.en;
 
-  // Build DOM
+  // Build DOM (preserving 100% of DOM IDs, classes, roles, and controls)
   root.innerHTML = `
     <div class="lc2d-shell">
       <div class="lc2d-head">
@@ -178,84 +178,179 @@
   `;
 
   // =========================================================================
-  // ASSET LOADING (NB3-generated 750x1000 RGBA AVIF layers)
+  // UPSTREAM MATH PRIMITIVES (from bezierWarp.ts & hairRoots.ts)
   // =========================================================================
-  const ASSET_BASE = '/images/langcore-live2d-studio/';
-  const ASSET_URLS = {
-    rearHair: ASSET_BASE + 'puppet-rear-hair.avif',
-    body: ASSET_BASE + 'puppet-body.avif',
-    head: ASSET_BASE + 'puppet-head.avif',
-    frontHair: ASSET_BASE + 'puppet-front-hair.avif',
-    full: ASSET_BASE + 'puppet-full.avif'
-  };
-  const imgs = {};
-  let assetsReady = false;
-  let loadedCount = 0;
-  const totalAssets = Object.keys(ASSET_URLS).length;
+  const CROWN_DEPTH_X = 0.38;
+  const CROWN_DEPTH_Y = 0.68;
+  const CROWN_PERSPECTIVE = 0.048;
 
-  Object.entries(ASSET_URLS).forEach(([key, url]) => {
-    const im = new Image();
-    im.decoding = 'async';
-    im.onload = () => {
-      imgs[key] = im;
-      loadedCount += 1;
-      if (loadedCount === totalAssets) {
-        assetsReady = true;
-        if (activeTab === 'slicer') drawSlicerStage();
+  function smoothstep01(edge0, edge1, x) {
+    const u = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0 || 1e-6)));
+    return u * u * (3 - 2 * u);
+  }
+
+  function hairRootBand(bangs, back, eyeY) {
+    if (!bangs || !back) return null;
+    const top = Math.max(bangs.y, back.y);
+    const bottom = Math.min(bangs.y + bangs.h, back.y + back.h, eyeY);
+    const overlap = Math.min(bangs.x + bangs.w, back.x + back.w) - Math.max(bangs.x, back.x);
+    if (overlap <= 0 || bottom <= top || !Number.isFinite(bottom - top)) return null;
+    const height = bottom - top;
+    return { fixedUntil: bottom + height * 0.08, freeFrom: bottom + height * 0.68 };
+  }
+
+  function hairRootWeight(band, y, strandV) {
+    if (!band || y >= band.freeFrom || strandV >= 1) return 0;
+    const release = (y - band.fixedUntil) / (band.freeFrom - band.fixedUntil);
+    const u = Math.max(release, (strandV - 0.8) / 0.2);
+    if (u <= 0) return 1;
+    return 1 - u * u * (3 - 2 * u);
+  }
+
+  // Zero-GC 4x4 Cubic Bezier Warp Deformer (evalCubicWarpDeltaInto)
+  function evalCubicWarpDeltaInto(u, v, gridDx, gridDy, out) {
+    const su = 1 - u;
+    const su2 = su * su;
+    const u2 = u * u;
+    const bu0 = su2 * su;
+    const bu1 = 3 * su2 * u;
+    const bu2 = 3 * su * u2;
+    const bu3 = u2 * u;
+
+    const sv = 1 - v;
+    const sv2 = sv * sv;
+    const v2 = v * v;
+    const bv0 = sv2 * sv;
+    const bv1 = 3 * sv2 * v;
+    const bv2 = 3 * sv * v2;
+    const bv3 = v2 * v;
+
+    out[0] =
+      bv0 * (bu0 * gridDx[0] + bu1 * gridDx[1] + bu2 * gridDx[2] + bu3 * gridDx[3]) +
+      bv1 * (bu0 * gridDx[4] + bu1 * gridDx[5] + bu2 * gridDx[6] + bu3 * gridDx[7]) +
+      bv2 * (bu0 * gridDx[8] + bu1 * gridDx[9] + bu2 * gridDx[10] + bu3 * gridDx[11]) +
+      bv3 * (bu0 * gridDx[12] + bu1 * gridDx[13] + bu2 * gridDx[14] + bu3 * gridDx[15]);
+
+    out[1] =
+      bv0 * (bu0 * gridDy[0] + bu1 * gridDy[1] + bu2 * gridDy[2] + bu3 * gridDy[3]) +
+      bv1 * (bu0 * gridDy[4] + bu1 * gridDy[5] + bu2 * gridDy[6] + bu3 * gridDy[7]) +
+      bv2 * (bu0 * gridDy[8] + bu1 * gridDy[9] + bu2 * gridDy[10] + bu3 * gridDy[11]) +
+      bv3 * (bu0 * gridDy[12] + bu1 * gridDy[13] + bu2 * gridDy[14] + bu3 * gridDy[15]);
+  }
+
+  // Coupled N-stage damped angular ODE (MultiPendulumChain from bezierWarp.ts)
+  class MultiPendulumChain {
+    constructor(configs) {
+      this.configs = configs;
+      this.nodes = configs.map(() => ({ angle: 0, vel: 0, prevAngle: 0 }));
+    }
+    reset() {
+      for (let i = 0; i < this.nodes.length; i++) {
+        this.nodes[i].angle = 0;
+        this.nodes[i].vel = 0;
+        this.nodes[i].prevAngle = 0;
       }
-    };
-    im.src = url;
-  });
+    }
+    impulse(vel0, vel1 = 0) {
+      if (this.nodes[0]) this.nodes[0].vel += vel0;
+      if (this.nodes[1]) this.nodes[1].vel += vel1;
+    }
+    stepInto(dt, targetAngle, rootImpulse, stiffnessMult, dampingMult, out) {
+      let parentAccel = rootImpulse;
+      let parentAngle = targetAngle;
+      for (let i = 0; i < this.nodes.length; i++) {
+        const cfg = this.configs[i];
+        const st = this.nodes[i];
+        st.prevAngle = st.angle;
+        const k = (cfg.stiffness * stiffnessMult) / Math.max(0.35, cfg.length);
+        const c = cfg.damping * dampingMult;
+        const force = (parentAngle - st.angle) * k + parentAccel * cfg.reaction;
+        st.vel += force * dt;
+        st.vel *= Math.exp(-c * dt);
+        st.angle += st.vel * dt;
+        if (st.angle > 1.35) {
+          st.angle = 1.35;
+          st.vel *= -0.2;
+        } else if (st.angle < -1.35) {
+          st.angle = -1.35;
+          st.vel *= -0.2;
+        }
+        const segVel = (st.angle - st.prevAngle) / Math.max(0.001, dt);
+        parentAccel = parentAccel * 0.45 + segVel * 0.95;
+        parentAngle = st.angle * 0.85 + targetAngle * 0.15;
+        out[i] = Math.max(-1.25, Math.min(1.25, st.angle * cfg.scale));
+      }
+    }
+  }
 
-  // Tab switching
-  const tabBtns = root.querySelectorAll('.lc2d-tabs button');
-  const panels = root.querySelectorAll('.lc2d-panel');
-  let activeTab = 'mesh';
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      activeTab = btn.getAttribute('data-tab');
-      tabBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
-      panels.forEach(p => p.classList.toggle('is-active', p.getAttribute('data-panel') === activeTab));
-      if (activeTab === 'slicer') drawSlicerStage();
-    });
-  });
+  // One-Euro Adaptive Low-Pass Filter (from bezierWarp.ts)
+  class OneEuroFilter {
+    constructor(minCutoff = 1.8, beta = 0.08, dCutoff = 1.0) {
+      this.xPrev = null;
+      this.dxPrev = 0;
+      this.minCutoff = minCutoff;
+      this.beta = beta;
+      this.dCutoff = dCutoff;
+    }
+    alpha(cutoff, dt) {
+      const tau = 1 / (2 * Math.PI * cutoff);
+      return 1 / (1 + tau / Math.max(0.001, dt));
+    }
+    reset() {
+      this.xPrev = null;
+      this.dxPrev = 0;
+    }
+    filter(x, dt) {
+      if (this.xPrev === null) {
+        this.xPrev = x;
+        return x;
+      }
+      const dx = (x - this.xPrev) / Math.max(0.001, dt);
+      const ad = this.alpha(this.dCutoff, dt);
+      const dxHat = ad * dx + (1 - ad) * this.dxPrev;
+      const cutoff = this.minCutoff + this.beta * Math.abs(dxHat);
+      const a = this.alpha(cutoff, dt);
+      const xHat = a * x + (1 - a) * this.xPrev;
+      this.xPrev = xHat;
+      this.dxPrev = dxHat;
+      return xHat;
+    }
+  }
 
   // =========================================================================
-  // PART 1: REAL-TIME 2.5D TEXTURED MESH & PHYSICS SANDBOX
+  // UNIFIED 750x1000 RIG-SPACE ANCHORS & ADAPTIVE MESH TOPOLOGY
   // =========================================================================
-  const meshCanvas = document.getElementById('lc2d-mesh-canvas');
-  const mctx = meshCanvas.getContext('2d');
+  const SRC_W = 750;
+  const SRC_H = 1000;
+  const STAGE_SCALE = 0.50; // 375 x 500 on 640 x 520 canvas
+  const STAGE_OX = (640 - SRC_W * STAGE_SCALE) * 0.5;
+  const STAGE_OY = 12;
 
-  const inAx = document.getElementById('lc2d-in-ax');
-  const inAy = document.getElementById('lc2d-in-ay');
-  const inEye = document.getElementById('lc2d-in-eye');
-  const inMouth = document.getElementById('lc2d-in-mouth');
-  const chkWire = document.getElementById('lc2d-chk-wire');
-  const chkTrack = document.getElementById('lc2d-chk-track');
-  const btnImpulse = document.getElementById('lc2d-btn-impulse');
-  const btnReset = document.getElementById('lc2d-btn-reset');
-
-  const lblAx = document.getElementById('lc2d-lbl-ax');
-  const lblAy = document.getElementById('lc2d-lbl-ay');
-  const lblEye = document.getElementById('lc2d-lbl-eye');
-  const lblMouth = document.getElementById('lc2d-lbl-mouth');
-  const valTris = document.getElementById('lc2d-val-tris');
-  const valVerts = document.getElementById('lc2d-val-verts');
-  const valSkull = document.getElementById('lc2d-val-skull');
-  const valPend = document.getElementById('lc2d-val-pend');
-
-  const state = {
-    ax: 0, ay: 0, eyeOpen: 1.0, mouthOpen: 0.0,
-    targetAx: 0, targetAy: 0,
-    wireframe: true,
-    track: false,
-    // 2-segment damped pendulum chain for hair physics (MultiPendulumChain style)
-    hairTheta1: 0, hairOmega1: 0,
-    hairTheta2: 0, hairOmega2: 0,
-    prevAx: 0
+  // Measured directly from puppet-head.avif & puppet-body.avif RGBA alpha
+  const RIG = {
+    eyeR: [334.0, 257.7],
+    eyeL: [414.8, 257.3],
+    eyeMidX: 374.4,
+    eyeMidY: 257.5,
+    eyeSpan: 80.8,
+    mouthCenter: [374.5, 317.0],
+    headBase0X: 375.0,
+    headBase0Y: 344.0,
+    neckBase0X: 375.0,
+    neckBase0Y: 386.0,
+    bodyPivotX: 375.0,
+    bodyPivotY: 620.0
   };
 
-  // Mirrors webglRenderer.ts buildAxisBreaks() + refineAxisBreaks()
+  const BBOX = {
+    rearHair: { x: 130, y: 92, w: 490, h: 610 },
+    body: { x: 80, y: 0, w: 590, h: 980 },
+    head: { x: 276, y: 112, w: 198, h: 244 },
+    frontHair: { x: 250, y: 92, w: 246, h: 414 }
+  };
+
+  const HAIR_ROOTS = hairRootBand(BBOX.frontHair, BBOX.rearHair, RIG.eyeMidY);
+
   function buildAxisBreaks(count) {
     const arr = [];
     for (let i = 0; i <= count; i++) arr.push(i / count);
@@ -275,104 +370,744 @@
     return out;
   }
 
-  // Adaptive grids tailored to each layer's 750x1000 bounding box
-  const rearHairX = buildAxisBreaks(10);
-  const rearHairY = refineAxisBreaks(buildAxisBreaks(10), 0.45, 0.95, 2);
-  const bodyX = refineAxisBreaks(buildAxisBreaks(8), 0.35, 0.65, 2);
-  const bodyY = refineAxisBreaks(buildAxisBreaks(10), 0.30, 0.46, 2);
-  const headX = refineAxisBreaks(buildAxisBreaks(10), 0.18, 0.82, 2);
-  const headY = refineAxisBreaks(buildAxisBreaks(10), 0.42, 0.88, 2);
-  const frontHairX = buildAxisBreaks(10);
-  const frontHairY = refineAxisBreaks(buildAxisBreaks(8), 0.45, 0.90, 2);
-
-  // Source bounding boxes in 750x1000 puppet space
-  const SRC_W = 750;
-  const SRC_H = 1000;
-  const STAGE_SCALE = 0.50; // 375 x 500 on 640 x 520 canvas
-  const STAGE_OX = (640 - SRC_W * STAGE_SCALE) * 0.5;
-  const STAGE_OY = 12;
-
-  const BBOX = {
-    rearHair: { x: 130, y: 92, w: 490, h: 610 },
-    body: { x: 80, y: 0, w: 590, h: 980 },
-    head: { x: 276, y: 112, w: 198, h: 244 },
-    frontHair: { x: 130, y: 92, w: 490, h: 572 }
-  };
-
-  // SkullSurface horizontal asymmetric squeeze (TURN_NEAR / TURN_FAR)
-  function skullProject(nx, ny, yawDeg, pitchDeg, depthBias = 0) {
-    const yaw = yawDeg / 30; // -1..1
-    const pitch = pitchDeg / 30;
-    const side = nx * yaw;
-    const scaleX = side >= 0 ? (1 - 0.10 * Math.abs(yaw)) : (1 - 0.26 * Math.abs(yaw));
-    const shiftX = yaw * (18 + depthBias * 12);
-    const shiftY = pitch * (12 + depthBias * 7);
-    const curveY = (1 - nx * nx) * pitch * -5 + Math.abs(nx) * Math.abs(yaw) * 2.5;
-    return {
-      x: nx * scaleX + shiftX / 110,
-      y: ny + (shiftY + curveY) / 130,
-      nearScale: (1 - 0.10 * Math.abs(yaw)).toFixed(2),
-      farScale: (1 - 0.26 * Math.abs(yaw)).toFixed(2)
-    };
-  }
-
-  function createTexturedGrid(xs, ys, box, deformFn) {
-    const rows = ys.length;
+  // Build rest-pose mesh in full 750x1000 rig-space coordinates with tr–bl triangulation
+  function buildPartMesh(id, bounds, xs, ys, wireColor) {
     const cols = xs.length;
-    const verts = new Array(rows * cols);
+    const rows = ys.length;
+    const vertCount = rows * cols;
+    const basePositions = new Float32Array(vertCount * 2);
+    const deformedPositions = new Float32Array(vertCount * 2);
+    const uvs = new Float32Array(vertCount * 2);
+    const localUV = new Float32Array(vertCount * 2);
+
+    let vi = 0;
     for (let r = 0; r < rows; r++) {
       const v = ys[r];
+      const by0 = bounds.y + v * bounds.h;
       for (let c = 0; c < cols; c++) {
         const u = xs[c];
-        const sx = box.x + u * box.w;
-        const sy = box.y + v * box.h;
-        const dst = deformFn(sx, sy, u, v);
-        verts[r * cols + c] = { sx, sy, dx: dst.x, dy: dst.y };
+        const bx0 = bounds.x + u * bounds.w;
+        basePositions[vi] = bx0;
+        basePositions[vi + 1] = by0;
+        deformedPositions[vi] = bx0;
+        deformedPositions[vi + 1] = by0;
+        uvs[vi] = bx0 / SRC_W;
+        uvs[vi + 1] = by0 / SRC_H;
+        localUV[vi] = u;
+        localUV[vi + 1] = v;
+        vi += 2;
       }
     }
-    return { verts, rows, cols };
+
+    const quadCount = (rows - 1) * (cols - 1);
+    const triIndices = new Uint16Array(quadCount * 6);
+    const wireIndices = new Uint16Array(quadCount * 10);
+    let ti = 0;
+    let wi = 0;
+    for (let r = 0; r < rows - 1; r++) {
+      for (let c = 0; c < cols - 1; c++) {
+        const tl = r * cols + c;
+        const tr = tl + 1;
+        const bl = (r + 1) * cols + c;
+        const br = bl + 1;
+        // Upstream tr–bl diagonal triangulation (matching webglRenderer.ts)
+        triIndices[ti++] = tl; triIndices[ti++] = tr; triIndices[ti++] = bl;
+        triIndices[ti++] = tr; triIndices[ti++] = br; triIndices[ti++] = bl;
+        // Wireframe edges (5 segments per quad: top, left, tr-bl diagonal, right, bottom)
+        wireIndices[wi++] = tl; wireIndices[wi++] = tr;
+        wireIndices[wi++] = tl; wireIndices[wi++] = bl;
+        wireIndices[wi++] = tr; wireIndices[wi++] = bl;
+        wireIndices[wi++] = tr; wireIndices[wi++] = br;
+        wireIndices[wi++] = bl; wireIndices[wi++] = br;
+      }
+    }
+
+    return {
+      id, bounds, rows, cols, vertCount,
+      triCount: quadCount * 2,
+      basePositions, deformedPositions, uvs, localUV,
+      triIndices, wireIndices, wireColor,
+      gl: null // populated when WebGL2 initializes
+    };
   }
 
-  // Draw one affine-textured triangle (with slight centroid expansion to eliminate AA seams)
-  function drawTexturedTri(ctx, img, v0, v1, v2) {
-    const u1 = v1.sx - v0.sx;
-    const w1 = v1.sy - v0.sy;
-    const u2 = v2.sx - v0.sx;
-    const w2 = v2.sy - v0.sy;
-    const det = u1 * w2 - u2 * w1;
+  const PARTS = {
+    rearHair: buildPartMesh(
+      'rearHair', BBOX.rearHair,
+      buildAxisBreaks(10),
+      refineAxisBreaks(buildAxisBreaks(10), 0.30, 0.92, 2),
+      [0.39, 0.45, 0.55, 0.36]
+    ),
+    body: buildPartMesh(
+      'body', BBOX.body,
+      refineAxisBreaks(buildAxisBreaks(8), 0.35, 0.65, 2),
+      refineAxisBreaks(buildAxisBreaks(10), 0.30, 0.46, 2),
+      [0.58, 0.64, 0.72, 0.28]
+    ),
+    head: buildPartMesh(
+      'head', BBOX.head,
+      refineAxisBreaks(buildAxisBreaks(10), 0.18, 0.82, 2),
+      refineAxisBreaks(buildAxisBreaks(10), 0.40, 0.88, 2),
+      [0.22, 0.74, 0.97, 0.44]
+    ),
+    frontHair: buildPartMesh(
+      'frontHair', BBOX.frontHair,
+      buildAxisBreaks(10),
+      refineAxisBreaks(buildAxisBreaks(10), 0.35, 0.92, 2),
+      [0.22, 0.74, 0.97, 0.52]
+    )
+  };
+  const DRAW_ORDER = [PARTS.rearHair, PARTS.body, PARTS.head, PARTS.frontHair];
+
+  // =========================================================================
+  // ASSET LOADING
+  // =========================================================================
+  const ASSET_BASE = '/images/langcore-live2d-studio/';
+  const ASSET_URLS = {
+    rearHair: ASSET_BASE + 'puppet-rear-hair.avif',
+    body: ASSET_BASE + 'puppet-body.avif',
+    head: ASSET_BASE + 'puppet-head.avif',
+    frontHair: ASSET_BASE + 'puppet-front-hair.avif',
+    full: ASSET_BASE + 'puppet-full.avif'
+  };
+  const imgs = {};
+  let assetsReady = false;
+  let loadedCount = 0;
+  const totalAssets = Object.keys(ASSET_URLS).length;
+
+  // =========================================================================
+  // WEBGL2 RENDERER (Ported from Misakago/langcore-live2d-studio webglRenderer.ts)
+  // =========================================================================
+  const VERT_SRC = `#version 300 es
+precision highp float;
+layout(location = 0) in vec2 a_pos;
+layout(location = 1) in vec2 a_uv;
+
+uniform vec2 u_canvasSize;
+uniform vec2 u_viewportSize;
+uniform float u_zoom;
+uniform vec2 u_pan;
+uniform vec2 u_offsetPx;
+
+out vec2 v_uv;
+
+void main() {
+  v_uv = a_uv;
+  float modelAspect = u_canvasSize.x / u_canvasSize.y;
+  float viewAspect = u_viewportSize.x / u_viewportSize.y;
+
+  float scaleX = 1.0;
+  float scaleY = 1.0;
+  if (viewAspect > modelAspect) {
+    scaleX = modelAspect / viewAspect;
+  } else {
+    scaleY = viewAspect / modelAspect;
+  }
+
+  vec2 norm = ((a_pos + u_offsetPx) / u_canvasSize) * 2.0 - 1.0;
+  norm.y = -norm.y;
+
+  vec2 fitted = vec2(norm.x * scaleX, norm.y * scaleY) * u_zoom + u_pan;
+  gl_Position = vec4(fitted, 0.0, 1.0);
+}
+`;
+
+  // Premultiplied alpha sampling (UNPACK_PREMULTIPLY_ALPHA_WEBGL = true) -> zero dark fringes
+  const FRAG_SRC = `#version 300 es
+precision highp float;
+in vec2 v_uv;
+
+uniform sampler2D u_tex;
+uniform float u_opacity;
+uniform int u_mode; // 0 = textured premultiplied RGBA, 1 = solid/wireframe overlay
+uniform vec4 u_color;
+
+out vec4 outColor;
+
+void main() {
+  if (u_mode == 1) {
+    outColor = vec4(u_color.rgb * u_color.a, u_color.a);
+    return;
+  }
+  vec4 c = texture(u_tex, v_uv);
+  if (c.a <= 0.002) discard;
+  outColor = c * u_opacity;
+}
+`;
+
+  const meshCanvas = document.getElementById('lc2d-mesh-canvas');
+  let gl = null;
+  let mctx = null;
+  let glState = null;
+
+  function compileShader(ctx, type, src) {
+    const sh = ctx.createShader(type);
+    ctx.shaderSource(sh, src);
+    ctx.compileShader(sh);
+    if (!ctx.getShaderParameter(sh, ctx.COMPILE_STATUS)) {
+      console.error('Shader compile error:', ctx.getShaderInfoLog(sh));
+      ctx.deleteShader(sh);
+      return null;
+    }
+    return sh;
+  }
+
+  function initWebGL2(canvas) {
+    const ctx = canvas.getContext('webgl2', {
+      alpha: true,
+      antialias: true,
+      premultipliedAlpha: true,
+      preserveDrawingBuffer: true
+    });
+    if (!ctx) return null;
+
+    const vs = compileShader(ctx, ctx.VERTEX_SHADER, VERT_SRC);
+    const fs = compileShader(ctx, ctx.FRAGMENT_SHADER, FRAG_SRC);
+    if (!vs || !fs) return null;
+
+    const prog = ctx.createProgram();
+    ctx.attachShader(prog, vs);
+    ctx.attachShader(prog, fs);
+    ctx.linkProgram(prog);
+    if (!ctx.getProgramParameter(prog, ctx.LINK_STATUS)) {
+      console.error('Program link error:', ctx.getProgramInfoLog(prog));
+      return null;
+    }
+    ctx.deleteShader(vs);
+    ctx.deleteShader(fs);
+
+    const loc = {
+      canvasSize: ctx.getUniformLocation(prog, 'u_canvasSize'),
+      viewportSize: ctx.getUniformLocation(prog, 'u_viewportSize'),
+      zoom: ctx.getUniformLocation(prog, 'u_zoom'),
+      pan: ctx.getUniformLocation(prog, 'u_pan'),
+      offsetPx: ctx.getUniformLocation(prog, 'u_offsetPx'),
+      tex: ctx.getUniformLocation(prog, 'u_tex'),
+      opacity: ctx.getUniformLocation(prog, 'u_opacity'),
+      mode: ctx.getUniformLocation(prog, 'u_mode'),
+      color: ctx.getUniformLocation(prog, 'u_color')
+    };
+
+    // Build GPU buffers for each part
+    for (const part of DRAW_ORDER) {
+      const vao = ctx.createVertexArray();
+      ctx.bindVertexArray(vao);
+
+      const posBuf = ctx.createBuffer();
+      ctx.bindBuffer(ctx.ARRAY_BUFFER, posBuf);
+      ctx.bufferData(ctx.ARRAY_BUFFER, part.deformedPositions, ctx.DYNAMIC_DRAW);
+      ctx.enableVertexAttribArray(0);
+      ctx.vertexAttribPointer(0, 2, ctx.FLOAT, false, 0, 0);
+
+      const uvBuf = ctx.createBuffer();
+      ctx.bindBuffer(ctx.ARRAY_BUFFER, uvBuf);
+      ctx.bufferData(ctx.ARRAY_BUFFER, part.uvs, ctx.STATIC_DRAW);
+      ctx.enableVertexAttribArray(1);
+      ctx.vertexAttribPointer(1, 2, ctx.FLOAT, false, 0, 0);
+
+      const idxBuf = ctx.createBuffer();
+      ctx.bindBuffer(ctx.ELEMENT_ARRAY_BUFFER, idxBuf);
+      ctx.bufferData(ctx.ELEMENT_ARRAY_BUFFER, part.triIndices, ctx.STATIC_DRAW);
+
+      const wireVao = ctx.createVertexArray();
+      ctx.bindVertexArray(wireVao);
+      ctx.bindBuffer(ctx.ARRAY_BUFFER, posBuf);
+      ctx.enableVertexAttribArray(0);
+      ctx.vertexAttribPointer(0, 2, ctx.FLOAT, false, 0, 0);
+      const wireIdxBuf = ctx.createBuffer();
+      ctx.bindBuffer(ctx.ELEMENT_ARRAY_BUFFER, wireIdxBuf);
+      ctx.bufferData(ctx.ELEMENT_ARRAY_BUFFER, part.wireIndices, ctx.STATIC_DRAW);
+
+      ctx.bindVertexArray(null);
+      part.gl = { vao, wireVao, posBuf, uvBuf, idxBuf, wireIdxBuf, texture: null };
+    }
+
+    // Dynamic overlay VAO (for blueprint grid, closed eyelids, and mouth cavity)
+    const overlayVao = ctx.createVertexArray();
+    ctx.bindVertexArray(overlayVao);
+    const overlayBuf = ctx.createBuffer();
+    ctx.bindBuffer(ctx.ARRAY_BUFFER, overlayBuf);
+    ctx.bufferData(ctx.ARRAY_BUFFER, 4096 * 4, ctx.DYNAMIC_DRAW);
+    ctx.enableVertexAttribArray(0);
+    ctx.vertexAttribPointer(0, 2, ctx.FLOAT, false, 0, 0);
+    ctx.bindVertexArray(null);
+
+    // Precompute editorial blueprint grid lines in rig-space coordinates covering the 640x520 stage
+    const gridVerts = [];
+    const stepRig = 32 / STAGE_SCALE; // 64px in rig space (~32px on canvas)
+    const xStart = -STAGE_OX / STAGE_SCALE;
+    const xEnd = (canvas.width - STAGE_OX) / STAGE_SCALE;
+    const yStart = -STAGE_OY / STAGE_SCALE;
+    const yEnd = (canvas.height - STAGE_OY) / STAGE_SCALE;
+    for (let gx = Math.ceil(xStart / stepRig) * stepRig; gx < xEnd; gx += stepRig) {
+      gridVerts.push(gx, yStart, gx, yEnd);
+    }
+    for (let gy = Math.ceil(yStart / stepRig) * stepRig; gy < yEnd; gy += stepRig) {
+      gridVerts.push(xStart, gy, xEnd, gy);
+    }
+    const gridData = new Float32Array(gridVerts);
+    const gridVao = ctx.createVertexArray();
+    ctx.bindVertexArray(gridVao);
+    const gridBuf = ctx.createBuffer();
+    ctx.bindBuffer(ctx.ARRAY_BUFFER, gridBuf);
+    ctx.bufferData(ctx.ARRAY_BUFFER, gridData, ctx.STATIC_DRAW);
+    ctx.enableVertexAttribArray(0);
+    ctx.vertexAttribPointer(0, 2, ctx.FLOAT, false, 0, 0);
+    ctx.bindVertexArray(null);
+
+    return {
+      prog, loc,
+      overlayVao, overlayBuf,
+      gridVao, gridCount: gridData.length / 2
+    };
+  }
+
+  function uploadTexture(ctx, img) {
+    const tex = ctx.createTexture();
+    ctx.bindTexture(ctx.TEXTURE_2D, tex);
+    ctx.pixelStorei(ctx.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_WRAP_S, ctx.CLAMP_TO_EDGE);
+    ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_WRAP_T, ctx.CLAMP_TO_EDGE);
+    ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_MIN_FILTER, ctx.LINEAR_MIPMAP_LINEAR);
+    ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_MAG_FILTER, ctx.LINEAR);
+    ctx.texImage2D(ctx.TEXTURE_2D, 0, ctx.RGBA, ctx.RGBA, ctx.UNSIGNED_BYTE, img);
+    ctx.generateMipmap(ctx.TEXTURE_2D);
+    ctx.bindTexture(ctx.TEXTURE_2D, null);
+    return tex;
+  }
+
+  gl = initWebGL2(meshCanvas);
+  if (gl) {
+    glState = gl;
+    gl = meshCanvas.getContext('webgl2');
+  } else {
+    mctx = meshCanvas.getContext('2d');
+  }
+
+  Object.entries(ASSET_URLS).forEach(([key, url]) => {
+    const im = new Image();
+    im.decoding = 'async';
+    im.onload = () => {
+      imgs[key] = im;
+      if (gl && PARTS[key] && PARTS[key].gl) {
+        PARTS[key].gl.texture = uploadTexture(gl, im);
+      }
+      loadedCount += 1;
+      if (loadedCount === totalAssets) {
+        assetsReady = true;
+        if (activeTab === 'slicer') drawSlicerStage();
+      }
+    };
+    im.src = url;
+  });
+
+  // =========================================================================
+  // UI & STATE
+  // =========================================================================
+  const tabBtns = root.querySelectorAll('.lc2d-tabs button');
+  const panels = root.querySelectorAll('.lc2d-panel');
+  let activeTab = 'mesh';
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeTab = btn.getAttribute('data-tab');
+      tabBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+      panels.forEach(p => p.classList.toggle('is-active', p.getAttribute('data-panel') === activeTab));
+      if (activeTab === 'slicer') drawSlicerStage();
+    });
+  });
+
+  const inAx = document.getElementById('lc2d-in-ax');
+  const inAy = document.getElementById('lc2d-in-ay');
+  const inEye = document.getElementById('lc2d-in-eye');
+  const inMouth = document.getElementById('lc2d-in-mouth');
+  const chkWire = document.getElementById('lc2d-chk-wire');
+  const chkTrack = document.getElementById('lc2d-chk-track');
+  const btnImpulse = document.getElementById('lc2d-btn-impulse');
+  const btnReset = document.getElementById('lc2d-btn-reset');
+
+  const lblAx = document.getElementById('lc2d-lbl-ax');
+  const lblAy = document.getElementById('lc2d-lbl-ay');
+  const lblEye = document.getElementById('lc2d-lbl-eye');
+  const lblMouth = document.getElementById('lc2d-lbl-mouth');
+  const valTris = document.getElementById('lc2d-val-tris');
+  const valVerts = document.getElementById('lc2d-val-verts');
+  const valSkull = document.getElementById('lc2d-val-skull');
+  const valPend = document.getElementById('lc2d-val-pend');
+
+  const hairBackChain = new MultiPendulumChain([
+    { length: 1.15, reaction: 0.92, damping: 5.0, stiffness: 38, scale: 0.85 },
+    { length: 1.45, reaction: 1.10, damping: 4.0, stiffness: 30, scale: 1.15 }
+  ]);
+  const hairFrontChain = new MultiPendulumChain([
+    { length: 0.95, reaction: 1.00, damping: 5.5, stiffness: 46, scale: 0.85 },
+    { length: 1.25, reaction: 1.15, damping: 4.4, stiffness: 36, scale: 1.15 }
+  ]);
+  const filterAx = new OneEuroFilter(2.2, 0.09);
+  const filterAy = new OneEuroFilter(2.2, 0.09);
+
+  const hairBackOut = new Float32Array(2);
+  const hairFrontOut = new Float32Array(2);
+  const backHairWarpDx = new Float32Array(16);
+  const backHairWarpDy = new Float32Array(16);
+  const warpOut = new Float32Array(2);
+  const tmpPt = new Float32Array(2);
+
+  const state = {
+    ax: 0, ay: 0, eyeOpen: 1.0, mouthOpen: 0.0,
+    targetAx: 0, targetAy: 0,
+    wireframe: true,
+    track: false,
+    prevAx: 0,
+    timeSec: 0,
+    breath: 0
+  };
+
+  // =========================================================================
+  // EXACT UPSTREAM UNIFIED RIG-SPACE KINEMATICS
+  // =========================================================================
+  function strandWeight(y) {
+    // 0 above eye/temple line (y <= 238), smoothstep to 1 on free lower hair (y >= 340)
+    return smoothstep01(RIG.eyeMidY - 20, RIG.eyeMidY + 84, y);
+  }
+
+  function stepPhysics(dt) {
+    state.timeSec += dt;
+    state.breath = Math.sin(state.timeSec * 2.1);
+
+    if (state.track) {
+      state.ax = filterAx.filter(state.targetAx, dt);
+      state.ay = filterAy.filter(state.targetAy, dt);
+      inAx.value = state.ax.toFixed(1);
+      inAy.value = state.ay.toFixed(1);
+    }
+
+    const dAx = (state.ax - state.prevAx) / Math.max(dt, 0.008);
+    state.prevAx = state.ax;
+
+    const fAx = state.ax / 30;
+    const gravityTarget = -fAx * 0.28;
+    const rootImpulse = -dAx * 0.032;
+
+    hairBackChain.stepInto(dt, gravityTarget, rootImpulse, 1.0, 1.0, hairBackOut);
+    hairFrontChain.stepInto(dt, gravityTarget * 0.85, rootImpulse * 0.9, 1.0, 1.0, hairFrontOut);
+  }
+
+  // Deform all 4 layers in unified 750x1000 canvas-pixel space
+  function deformAllParts() {
+    const fAx = state.ax / 30; // [-1, 1]
+    const fAy = state.ay / 30; // [-1, 1] (+1 = looking up)
+    const headRoll = fAx * 0.024;
+    const cosRoll = Math.cos(headRoll);
+    const sinRoll = Math.sin(headRoll);
+
+    const liveHeadPivotX = RIG.headBase0X + fAx * 3.8;
+    const liveHeadPivotY = RIG.headBase0Y + Math.abs(fAx) * 1.1 - fAy * 2.4;
+
+    // Unified canvas-pixel head transform (ported from webglRenderer.ts applyHeadTransformInPlace)
+    const applyHeadTransform = (x, y, depthX, depthY, perspScale, out) => {
+      let rx = x - RIG.headBase0X + fAx * 14.5 * depthX;
+      let ry = y - RIG.headBase0Y - fAy * 10.5 * depthY;
+      // Asymmetric SkullSurface horizontal foreshortening (near side keeps more width, far side compresses)
+      const side = rx * fAx;
+      const asymPersp = side >= 0 ? perspScale * 0.65 : perspScale * 1.45;
+      const shrinkX = 1 - Math.abs(fAx) * asymPersp;
+      const rxNorm = rx / 180;
+      const symCurveY = -(rxNorm * rxNorm) * fAy * 2.2 * depthX;
+      rx *= shrinkX;
+      ry += symCurveY;
+      out[0] = liveHeadPivotX + rx * cosRoll - ry * sinRoll;
+      out[1] = liveHeadPivotY + rx * sinRoll + ry * cosRoll;
+    };
+
+    const applyHairTransform = (x, y, rootWeight, depthX, depthY, persp, out) => {
+      applyHeadTransform(
+        x, y,
+        depthX + (CROWN_DEPTH_X - depthX) * rootWeight,
+        depthY + (CROWN_DEPTH_Y - depthY) * rootWeight,
+        persp + (CROWN_PERSPECTIVE - persp) * rootWeight,
+        out
+      );
+    };
+
+    // 1. Rear Hair: 4x4 Cubic Bezier FFD (row 0 strictly 0) + hairRootWeight crown lock
+    backHairWarpDx.fill(0);
+    backHairWarpDy.fill(0);
+    const s1 = hairBackOut[0] * 19;
+    const s2 = hairBackOut[1] * 36;
+    const breathSpread = state.breath * 2.6;
+    for (let c = 0; c < 4; c++) {
+      const side = (c - 1.5) / 1.5;
+      backHairWarpDx[4 + c] = s1 * 0.45;
+      backHairWarpDx[8 + c] = s1 * 0.92 + side * breathSpread * 0.5;
+      backHairWarpDx[12 + c] = s2 + side * breathSpread;
+      backHairWarpDy[8 + c] = -Math.abs(s1) * 0.14;
+      backHairWarpDy[12 + c] = -Math.abs(s2) * 0.19;
+    }
+    {
+      const p = PARTS.rearHair;
+      const bp = p.basePositions, dp = p.deformedPositions, luv = p.localUV;
+      for (let i = 0; i < p.vertCount; i++) {
+        const i2 = i * 2;
+        const bx0 = bp[i2], by0 = bp[i2 + 1];
+        const u = luv[i2], v = luv[i2 + 1];
+        evalCubicWarpDeltaInto(u, v, backHairWarpDx, backHairWarpDy, warpOut);
+        const free = strandWeight(by0);
+        const x = bx0 + warpOut[0] * free;
+        const y = by0 + warpOut[1] * free;
+        const rw = hairRootWeight(HAIR_ROOTS, by0, v);
+        applyHairTransform(x, y, rw, -0.45, -0.32, 0.04, tmpPt);
+        dp[i2] = tmpPt[0];
+        dp[i2 + 1] = tmpPt[1];
+      }
+    }
+
+    // 2. Body: strings anchored at top, neck smoothly tracks headBase0, torso subtle breathing + counter-tilt
+    {
+      const p = PARTS.body;
+      const bp = p.basePositions, dp = p.deformedPositions;
+      const neckDeltaX = liveHeadPivotX - RIG.headBase0X;
+      const neckDeltaY = liveHeadPivotY - RIG.headBase0Y;
+      for (let i = 0; i < p.vertCount; i++) {
+        const i2 = i * 2;
+        const bx0 = bp[i2], by0 = bp[i2 + 1];
+        // Linear-smooth taper from top ceiling (y=0) to shoulders (y=440) keeps marionette strings taut & kink-free
+        const rigFactor = Math.max(0, Math.min(1, by0 / 440));
+        const hipFalloff = 1 - smoothstep01(520, 960, by0) * 0.45;
+        const isNeckCol = Math.abs(bx0 - RIG.neckBase0X) < 52 && by0 >= 325 && by0 <= 395;
+        let dx = fAx * 5.2 * rigFactor * hipFalloff;
+        let dy = (-fAy * 2.2 * rigFactor + state.breath * 1.4 * rigFactor) * hipFalloff;
+        if (isNeckCol) {
+          const neckTopW = 1 - smoothstep01(340, 386, by0);
+          const colFade = 1 - smoothstep01(28, 52, Math.abs(bx0 - RIG.neckBase0X));
+          const nw = neckTopW * colFade;
+          dx = dx * (1 - nw) + neckDeltaX * nw;
+          dy = dy * (1 - nw) + neckDeltaY * nw;
+        }
+        dp[i2] = bx0 + dx;
+        dp[i2 + 1] = by0 + dy;
+      }
+    }
+
+    // 3. Head: SkullSurface + Forehead-under-fringe lock + Eye blink squash + Mouth open stretch
+    {
+      const p = PARTS.head;
+      const bp = p.basePositions, dp = p.deformedPositions, luv = p.localUV;
+      for (let i = 0; i < p.vertCount; i++) {
+        const i2 = i * 2;
+        const bx0 = bp[i2], by0 = bp[i2 + 1];
+        const v = luv[i2 + 1];
+
+        // Local eye blink squash around eyeMidY (257.5)
+        let localY = by0;
+        if (state.eyeOpen < 0.99 && by0 > 232 && by0 < 282) {
+          const dist = by0 - RIG.eyeMidY;
+          const bandW = 1 - smoothstep01(14, 25, Math.abs(dist));
+          localY -= dist * (1 - state.eyeOpen) * 0.42 * bandW;
+        }
+        // Local mouth/jaw open stretch below y=308
+        if (state.mouthOpen > 0.01 && by0 > 306) {
+          const tMouth = smoothstep01(306, 352, by0);
+          localY += state.mouthOpen * tMouth * 7.5;
+        }
+
+        // Chin lock so lower jaw stays anchored to the neck
+        const chinLock = 1 - Math.pow(Math.max(0, (v - 0.58) / 0.42), 1.5) * 0.68;
+        let depthX = 0.42 * chinLock;
+        let depthY = 0.36 * chinLock;
+        let persp = 0.055;
+
+        // Forehead-under-fringe lock: above brow line (y < 246), blend strictly to CROWN_DEPTH_X/Y
+        // so the bald cranium of puppet-head.avif NEVER peeks past front/rear hair at any yaw/pitch!
+        const underFringe = 1 - smoothstep01(195, 246, by0);
+        if (underFringe > 0) {
+          depthX += (CROWN_DEPTH_X - depthX) * underFringe;
+          depthY += (CROWN_DEPTH_Y - depthY) * underFringe;
+          persp += (CROWN_PERSPECTIVE - persp) * underFringe;
+        }
+
+        applyHeadTransform(bx0, localY, depthX, depthY, persp, tmpPt);
+        dp[i2] = tmpPt[0];
+        dp[i2 + 1] = tmpPt[1];
+      }
+    }
+
+    // 4. Front Hair: hairRootWeight crown lock + strandWeight-gated lower side-lock pendulum sway
+    {
+      const p = PARTS.frontHair;
+      const bp = p.basePositions, dp = p.deformedPositions, luv = p.localUV;
+      for (let i = 0; i < p.vertCount; i++) {
+        const i2 = i * 2;
+        const bx0 = bp[i2], by0 = bp[i2 + 1];
+        const v = luv[i2 + 1];
+        const free = strandWeight(by0);
+        const midW = Math.sin(v * Math.PI * 0.85);
+        const tipW = Math.pow(Math.max(0, (v - 0.18) / 0.82), 1.55);
+        const swayX = (hairFrontOut[0] * 14 * midW + hairFrontOut[1] * 26 * tipW) * free;
+        const liftY = -Math.abs(swayX) * 0.12 * tipW;
+        const rw = hairRootWeight(HAIR_ROOTS, by0, v);
+        applyHairTransform(bx0 + swayX, by0 + liftY, rw, 0.88, 0.82, 0.05, tmpPt);
+        dp[i2] = tmpPt[0];
+        dp[i2 + 1] = tmpPt[1];
+      }
+    }
+
+    return { applyHeadTransform };
+  }
+
+  // Helper: map 750x1000 rig-space point to 640x520 Canvas2D stage (for Slicer & Canvas2D fallback)
+  function toStage(sx, sy) {
+    return { x: STAGE_OX + sx * STAGE_SCALE, y: STAGE_OY + sy * STAGE_SCALE };
+  }
+
+  // =========================================================================
+  // RENDERING: WEBGL2 PRIMARY + CANVAS2D FALLBACK
+  // =========================================================================
+  function renderWebGL2(applyHeadTransform, isDark) {
+    const W = meshCanvas.width;
+    const H = meshCanvas.height;
+    gl.viewport(0, 0, W, H);
+
+    // Clear with editorial slate/paper background
+    if (isDark) gl.clearColor(0.078, 0.082, 0.094, 1.0);
+    else gl.clearColor(0.973, 0.980, 0.988, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(glState.prog);
+
+    // Fit 750x1000 rig space cleanly into 640x520 viewport (matching STAGE_SCALE = 0.50, STAGE_OY = 12)
+    const zoom = (SRC_H * STAGE_SCALE) / H; // 500 / 520 = 0.9615
+    const panY = 1.0 - (STAGE_OY * 2 + SRC_H * STAGE_SCALE) / H; // slight vertical alignment
+    gl.uniform2f(glState.loc.canvasSize, SRC_W, SRC_H);
+    gl.uniform2f(glState.loc.viewportSize, W, H);
+    gl.uniform1f(glState.loc.zoom, zoom);
+    gl.uniform2f(glState.loc.pan, 0.0, panY);
+    gl.uniform2f(glState.loc.offsetPx, 0.0, 0.0);
+
+    // 1. Editorial blueprint grid lines
+    gl.uniform1i(glState.loc.mode, 1);
+    if (isDark) gl.uniform4f(glState.loc.color, 0.58, 0.64, 0.72, 0.09);
+    else gl.uniform4f(glState.loc.color, 0.06, 0.09, 0.16, 0.06);
+    gl.bindVertexArray(glState.gridVao);
+    gl.drawArrays(gl.LINES, 0, glState.gridCount);
+
+    if (!assetsReady) return;
+
+    // 2. Draw all 4 deformed layers in Z-order
+    gl.activeTexture(gl.TEXTURE0);
+    gl.uniform1i(glState.loc.tex, 0);
+
+    for (const part of DRAW_ORDER) {
+      const g = part.gl;
+      if (!g || !g.texture) continue;
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, g.posBuf);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, part.deformedPositions);
+
+      // Textured pass
+      gl.uniform1i(glState.loc.mode, 0);
+      gl.uniform1f(glState.loc.opacity, 1.0);
+      gl.bindTexture(gl.TEXTURE_2D, g.texture);
+      gl.bindVertexArray(g.vao);
+      gl.drawElements(gl.TRIANGLES, part.triIndices.length, gl.UNSIGNED_SHORT, 0);
+
+      // Optional tr–bl wireframe overlay
+      if (state.wireframe) {
+        gl.uniform1i(glState.loc.mode, 1);
+        gl.uniform4fv(glState.loc.color, part.wireColor);
+        gl.bindVertexArray(g.wireVao);
+        gl.drawElements(gl.LINES, part.wireIndices.length, gl.UNSIGNED_SHORT, 0);
+      }
+
+      // Draw closed-eyelid lash accent & mouth cavity right after head, behind frontHair
+      if (part.id === 'head') {
+        drawFaceAccentsWebGL2(applyHeadTransform);
+      }
+    }
+    gl.bindVertexArray(null);
+  }
+
+  function drawFaceAccentsWebGL2(applyHeadTransform) {
+    const fAx = state.ax / 30;
+    gl.uniform1i(glState.loc.mode, 1);
+    gl.bindVertexArray(glState.overlayVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, glState.overlayBuf);
+
+    // Closed-eyelid lash curve when blinking deeply
+    if (state.eyeOpen < 0.45) {
+      const lidAlpha = Math.min(1, (0.45 - state.eyeOpen) / 0.35) * 0.88;
+      gl.uniform4f(glState.loc.color, 0.06, 0.09, 0.16, lidAlpha);
+      for (const [ex, ey, side] of [[RIG.eyeR[0], RIG.eyeR[1], -1], [RIG.eyeL[0], RIG.eyeL[1], 1]]) {
+        applyHeadTransform(ex, ey, 0.42, 0.36, 0.055, tmpPt);
+        const cx = tmpPt[0], cy = tmpPt[1];
+        const ew = 25 * ((side * fAx < 0) ? 0.80 : 1.0);
+        const segs = 12;
+        const strip = new Float32Array((segs + 1) * 4);
+        for (let k = 0; k <= segs; k++) {
+          const u = k / segs;
+          const x = cx + (u * 2 - 1) * ew;
+          const y = cy + Math.sin(u * Math.PI) * 5.5;
+          strip[k * 4] = x; strip[k * 4 + 1] = y - 1.8;
+          strip[k * 4 + 2] = x; strip[k * 4 + 3] = y + 1.8;
+        }
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, strip);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, (segs + 1) * 2);
+      }
+    }
+
+    // Subtle mouth cavity when mouthOpen > 0.08
+    if (state.mouthOpen > 0.08) {
+      applyHeadTransform(RIG.mouthCenter[0], RIG.mouthCenter[1] + state.mouthOpen * 3.5, 0.40, 0.34, 0.055, tmpPt);
+      const mcX = tmpPt[0], mcY = tmpPt[1];
+      const mw = 12.5 * (1 - 0.16 * Math.abs(fAx));
+      const mh = 2.8 + state.mouthOpen * 9.5;
+      const segs = 20;
+      const fan = new Float32Array((segs + 2) * 2);
+      fan[0] = mcX; fan[1] = mcY;
+      for (let k = 0; k <= segs; k++) {
+        const a = (k / segs) * Math.PI * 2;
+        fan[(k + 1) * 2] = mcX + Math.cos(a) * mw;
+        fan[(k + 1) * 2 + 1] = mcY + Math.sin(a) * mh;
+      }
+      gl.uniform4f(glState.loc.color, 0.20, 0.11, 0.14, 0.92);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, fan);
+      gl.drawArrays(gl.TRIANGLE_FAN, 0, segs + 2);
+    }
+  }
+
+  // Canvas2D fallback (only used if WebGL2 context is unavailable)
+  function drawTexturedTri2D(ctx, img, x0, y0, u0, v0, x1, y1, u1, v1, x2, y2, u2, v2) {
+    const sx0 = u0 * SRC_W, sy0 = v0 * SRC_H;
+    const sx1 = u1 * SRC_W, sy1 = v1 * SRC_H;
+    const sx2 = u2 * SRC_W, sy2 = v2 * SRC_H;
+    const du1 = sx1 - sx0, dv1 = sy1 - sy0;
+    const du2 = sx2 - sx0, dv2 = sy2 - sy0;
+    const det = du1 * dv2 - du2 * dv1;
     if (Math.abs(det) < 1e-5) return;
-
     const inv = 1 / det;
-    const ddx1 = v1.dx - v0.dx;
-    const ddy1 = v1.dy - v0.dy;
-    const ddx2 = v2.dx - v0.dx;
-    const ddy2 = v2.dy - v0.dy;
+    const dx1 = x1 - x0, dy1 = y1 - y0;
+    const dx2 = x2 - x0, dy2 = y2 - y0;
+    const a = (dx1 * dv2 - dx2 * dv1) * inv;
+    const b = (dy1 * dv2 - dy2 * dv1) * inv;
+    const c = (du1 * dx2 - du2 * dx1) * inv;
+    const d = (du1 * dy2 - du2 * dy1) * inv;
+    const e = x0 - a * sx0 - c * sy0;
+    const f = y0 - b * sx0 - d * sy0;
 
-    const a = (ddx1 * w2 - ddx2 * w1) * inv;
-    const b = (ddy1 * w2 - ddy2 * w1) * inv;
-    const c = (u1 * ddx2 - u2 * ddx1) * inv;
-    const d = (u1 * ddy2 - u2 * ddy1) * inv;
-    const e = v0.dx - a * v0.sx - c * v0.sy;
-    const f = v0.dy - b * v0.sx - d * v0.sy;
-
-    // Expand clip triangle ~0.45px outward from centroid to prevent sub-pixel gaps
-    const gx = (v0.dx + v1.dx + v2.dx) / 3;
-    const gy = (v0.dy + v1.dy + v2.dy) / 3;
+    const gx = (x0 + x1 + x2) / 3, gy = (y0 + y1 + y2) / 3;
     const exp = 0.45;
     const ex = (x, y) => {
-      const lx = x - gx, ly = y - gy;
-      const len = Math.hypot(lx, ly) || 1;
-      return [x + (lx / len) * exp, y + (ly / len) * exp];
+      const lx = x - gx, ly = y - gy, l = Math.hypot(lx, ly) || 1;
+      return [x + (lx / l) * exp, y + (ly / l) * exp];
     };
-    const [p0x, p0y] = ex(v0.dx, v0.dy);
-    const [p1x, p1y] = ex(v1.dx, v1.dy);
-    const [p2x, p2y] = ex(v2.dx, v2.dy);
+    const [p0x, p0y] = ex(x0, y0);
+    const [p1x, p1y] = ex(x1, y1);
+    const [p2x, p2y] = ex(x2, y2);
 
     ctx.save();
     ctx.beginPath();
-    ctx.moveTo(p0x, p0y);
-    ctx.lineTo(p1x, p1y);
-    ctx.lineTo(p2x, p2y);
+    ctx.moveTo(p0x, p0y); ctx.lineTo(p1x, p1y); ctx.lineTo(p2x, p2y);
     ctx.closePath();
     ctx.clip();
     ctx.transform(a, b, c, d, e, f);
@@ -380,89 +1115,15 @@
     ctx.restore();
   }
 
-  // Draw deformed textured mesh with tr–bl diagonal triangulation (matching webglRenderer.ts)
-  function drawTexturedMesh(ctx, img, grid, strokeWire, wireColor = 'rgba(56, 189, 248, 0.48)') {
-    const { verts, rows, cols } = grid;
-    for (let r = 0; r < rows - 1; r++) {
-      for (let c = 0; c < cols - 1; c++) {
-        const tl = verts[r * cols + c];
-        const tr = verts[r * cols + (c + 1)];
-        const bl = verts[(r + 1) * cols + c];
-        const br = verts[(r + 1) * cols + (c + 1)];
-        drawTexturedTri(ctx, img, tl, tr, bl);
-        drawTexturedTri(ctx, img, tr, br, bl);
-      }
-    }
-    if (strokeWire) {
-      ctx.save();
-      ctx.strokeStyle = wireColor;
-      ctx.lineWidth = 0.65;
-      ctx.beginPath();
-      for (let r = 0; r < rows - 1; r++) {
-        for (let c = 0; c < cols - 1; c++) {
-          const tl = verts[r * cols + c];
-          const tr = verts[r * cols + (c + 1)];
-          const bl = verts[(r + 1) * cols + c];
-          const br = verts[(r + 1) * cols + (c + 1)];
-          ctx.moveTo(tl.dx, tl.dy);
-          ctx.lineTo(tr.dx, tr.dy);
-          ctx.lineTo(bl.dx, bl.dy);
-          ctx.lineTo(tl.dx, tl.dy);
-          ctx.moveTo(tr.dx, tr.dy);
-          ctx.lineTo(br.dx, br.dy);
-          ctx.lineTo(bl.dx, bl.dy);
-        }
-      }
-      ctx.stroke();
-      ctx.restore();
-    }
-    return (rows - 1) * (cols - 1) * 2;
-  }
-
-  function stepPhysics(dt) {
-    const dAx = (state.ax - state.prevAx) / Math.max(dt, 0.008);
-    state.prevAx = state.ax;
-
-    const k1 = 38.0, damp1 = 4.2;
-    const k2 = 28.0, damp2 = 3.6;
-    const target1 = -state.ax * 0.012;
-    const acc1 = -k1 * (state.hairTheta1 - target1) - damp1 * state.hairOmega1 - dAx * 0.006;
-    state.hairOmega1 += acc1 * dt;
-    state.hairTheta1 += state.hairOmega1 * dt;
-
-    const acc2 = -k2 * (state.hairTheta2 - state.hairTheta1 * 1.15) - damp2 * state.hairOmega2;
-    state.hairOmega2 += acc2 * dt;
-    state.hairTheta2 += state.hairOmega2 * dt;
-
-    if (state.track) {
-      state.ax += (state.targetAx - state.ax) * 0.16;
-      state.ay += (state.targetAy - state.ay) * 0.16;
-      inAx.value = state.ax.toFixed(1);
-      inAy.value = state.ay.toFixed(1);
-    }
-  }
-
-  function toStage(sx, sy) {
-    return {
-      x: STAGE_OX + sx * STAGE_SCALE,
-      y: STAGE_OY + sy * STAGE_SCALE
-    };
-  }
-
-  function renderCharacter() {
-    const W = meshCanvas.width;
-    const H = meshCanvas.height;
-    const isDark = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark';
-
+  function renderCanvas2DFallback(isDark) {
+    const W = meshCanvas.width, H = meshCanvas.height;
     mctx.clearRect(0, 0, W, H);
-    // Editorial blueprint grid background
     mctx.fillStyle = isDark ? '#141518' : '#f8fafc';
     mctx.fillRect(0, 0, W, H);
     mctx.strokeStyle = isDark ? 'rgba(148,163,184,0.08)' : 'rgba(15,23,42,0.06)';
     mctx.lineWidth = 1;
     for (let x = 32; x < W; x += 32) { mctx.beginPath(); mctx.moveTo(x, 0); mctx.lineTo(x, H); mctx.stroke(); }
     for (let y = 32; y < H; y += 32) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(W, y); mctx.stroke(); }
-
     if (!assetsReady) {
       mctx.fillStyle = isDark ? '#94a3b8' : '#475569';
       mctx.font = '500 13px ui-monospace, monospace';
@@ -470,129 +1131,69 @@
       mctx.fillText(t.loading, W * 0.5, H * 0.5);
       return;
     }
-
-    const yaw = state.ax;
-    const pitch = state.ay;
-    const headCx = 375;
-    const headCy = 238;
-    let totalTris = 0;
-    let totalVerts = 0;
-
-    // 1. Rear Hair (opposite parallax + MultiPendulumChain sway)
-    const rearGrid = createTexturedGrid(rearHairX, rearHairY, BBOX.rearHair, (sx, sy, u, v) => {
-      const nx = (sx - headCx) / 245;
-      const ny = (sy - headCy) / 305;
-      const p = skullProject(nx, ny, yaw, pitch, -0.75);
-      const sway = Math.sin(state.hairTheta2) * Math.pow(v, 1.35) * 62;
-      const dx = headCx + p.x * 245 + sway - yaw * 0.75;
-      const dy = headCy + p.y * 305 - pitch * 0.28;
-      return toStage(dx, dy);
-    });
-    totalTris += drawTexturedMesh(mctx, imgs.rearHair, rearGrid, state.wireframe, 'rgba(100, 116, 139, 0.35)');
-    totalVerts += rearGrid.verts.length;
-
-    // 2. Body & Ball-Jointed Arms (Body6Dof counter-tilt, top strings anchored)
-    const torsoAnchorY = 355;
-    const bodyGrid = createTexturedGrid(bodyX, bodyY, BBOX.body, (sx, sy, u, v) => {
-      // Strings at the top (v < 0.32) stay anchored to the top bar, while shoulders/torso counter-tilt
-      const rigFactor = Math.max(0, Math.min(1, (sy - 310) / 140));
-      const hipFalloff = Math.max(0, 1 - Math.max(0, sy - 460) / 520);
-      const swayX = yaw * 0.42 * rigFactor * (0.4 + 0.6 * hipFalloff);
-      const tiltY = pitch * 0.22 * rigFactor * hipFalloff;
-      const neckFollow = sy >= 335 && sy <= 395 ? (1 - Math.abs(sy - 365) / 30) * yaw * 0.22 : 0;
-      return toStage(sx + swayX + neckFollow, sy + tiltY);
-    });
-    totalTris += drawTexturedMesh(mctx, imgs.body, bodyGrid, state.wireframe, 'rgba(148, 163, 184, 0.28)');
-    totalVerts += bodyGrid.verts.length;
-
-    // 3. Head Base & Face (SkullSurface Asymmetric Projection + Blink/Mouth mesh squash)
-    const headGrid = createTexturedGrid(headX, headY, BBOX.head, (sx, sy, u, v) => {
-      const nx = (sx - headCx) / 99;
-      const ny = (sy - headCy) / 122;
-      const p = skullProject(nx, ny, yaw, pitch, 0.22);
-
-      // Eye blink squash around eye band (v ~ 0.52..0.64)
-      let eyeOffset = 0;
-      if (state.eyeOpen < 0.99 && v > 0.48 && v < 0.66) {
-        const eyeCenterV = 0.57;
-        const dist = v - eyeCenterV;
-        eyeOffset = -dist * (1 - state.eyeOpen) * 28;
+    for (const part of DRAW_ORDER) {
+      const img = imgs[part.id];
+      if (!img) continue;
+      const dp = part.deformedPositions, uv = part.uvs, idx = part.triIndices;
+      for (let k = 0; k < idx.length; k += 3) {
+        const i0 = idx[k] * 2, i1 = idx[k + 1] * 2, i2 = idx[k + 2] * 2;
+        const p0 = toStage(dp[i0], dp[i0 + 1]);
+        const p1 = toStage(dp[i1], dp[i1 + 1]);
+        const p2 = toStage(dp[i2], dp[i2 + 1]);
+        drawTexturedTri2D(mctx, img, p0.x, p0.y, uv[i0], uv[i0 + 1], p1.x, p1.y, uv[i1], uv[i1 + 1], p2.x, p2.y, uv[i2], uv[i2 + 1]);
       }
-
-      // Mouth open stretch around mouth/chin band (v ~ 0.80..0.96)
-      let mouthOffset = 0;
-      if (state.mouthOpen > 0.01 && v > 0.80) {
-        const tMouth = Math.min(1, (v - 0.80) / 0.16);
-        mouthOffset = state.mouthOpen * tMouth * 12;
-      }
-
-      const dx = headCx + p.x * 99;
-      const dy = headCy + p.y * 122 + eyeOffset + mouthOffset;
-      return toStage(dx, dy);
-    });
-    totalTris += drawTexturedMesh(mctx, imgs.head, headGrid, state.wireframe, 'rgba(56, 189, 248, 0.42)');
-    totalVerts += headGrid.verts.length;
-
-    // Subtle closed-eyelid lash accent when blinking deeply
-    if (state.eyeOpen < 0.45) {
-      const lidAlpha = Math.min(1, (0.45 - state.eyeOpen) / 0.35);
-      mctx.save();
-      mctx.globalAlpha = lidAlpha * 0.85;
-      mctx.strokeStyle = '#0f172a';
-      mctx.lineWidth = 2.2;
-      mctx.lineCap = 'round';
-      [-1, 1].forEach(side => {
-        const ep = skullProject(side * 0.39, 0.11, yaw, pitch, 0.26);
-        const c = toStage(headCx + ep.x * 99, headCy + ep.y * 122);
-        const ew = 13 * ((side * yaw < 0) ? 0.82 : 1.0);
+      if (state.wireframe) {
+        const [r, g, b, a] = part.wireColor;
+        mctx.save();
+        mctx.strokeStyle = `rgba(${Math.round(r * 255)},${Math.round(g * 255)},${Math.round(b * 255)},${a})`;
+        mctx.lineWidth = 0.65;
         mctx.beginPath();
-        mctx.moveTo(c.x - ew, c.y);
-        mctx.quadraticCurveTo(c.x, c.y + 3.5, c.x + ew, c.y);
+        const wi = part.wireIndices;
+        for (let k = 0; k < wi.length; k += 2) {
+          const a0 = wi[k] * 2, a1 = wi[k + 1] * 2;
+          const p0 = toStage(dp[a0], dp[a0 + 1]);
+          const p1 = toStage(dp[a1], dp[a1 + 1]);
+          mctx.moveTo(p0.x, p0.y); mctx.lineTo(p1.x, p1.y);
+        }
         mctx.stroke();
-      });
-      mctx.restore();
+        mctx.restore();
+      }
     }
+  }
 
-    // Subtle mouth cavity when mouthOpen > 0.08
-    if (state.mouthOpen > 0.08) {
-      const mp = skullProject(0, 0.64, yaw, pitch, 0.28);
-      const mc = toStage(headCx + mp.x * 99, headCy + mp.y * 122 + state.mouthOpen * 3.5);
-      const mw = 6.5 * (1 - 0.14 * Math.abs(yaw / 30));
-      const mh = 1.5 + state.mouthOpen * 5.2;
-      mctx.save();
-      mctx.fillStyle = '#331c24';
-      mctx.beginPath();
-      mctx.ellipse(mc.x, mc.y, mw, mh, 0, 0, Math.PI * 2);
-      mctx.fill();
-      mctx.restore();
+  function renderCharacter() {
+    const isDark = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark';
+    const { applyHeadTransform } = deformAllParts();
+
+    if (gl && glState) {
+      renderWebGL2(applyHeadTransform, isDark);
+    } else if (mctx) {
+      renderCanvas2DFallback(isDark);
     }
-
-    // 4. Front Bangs & Side Hair Locks (SkullSurface + MultiPendulumChain lag)
-    const frontGrid = createTexturedGrid(frontHairX, frontHairY, BBOX.frontHair, (sx, sy, u, v) => {
-      const nx = (sx - headCx) / 245;
-      const ny = (sy - headCy) / 286;
-      const p = skullProject(nx, ny, yaw, pitch, 0.48);
-      const sway = Math.sin(state.hairTheta1) * Math.pow(v, 1.25) * 34;
-      return toStage(headCx + p.x * 245 + sway, headCy + p.y * 286);
-    });
-    totalTris += drawTexturedMesh(mctx, imgs.frontHair, frontGrid, state.wireframe, 'rgba(56, 189, 248, 0.50)');
-    totalVerts += frontGrid.verts.length;
 
     // Telemetry updates
-    const skullInfo = skullProject(0, 0, yaw, pitch, 0);
+    let totalTris = 0, totalVerts = 0;
+    for (const part of DRAW_ORDER) {
+      totalTris += part.triCount;
+      totalVerts += part.vertCount;
+    }
+    const fAx = Math.abs(state.ax / 30);
+    const nearScale = (1 - fAx * 0.055 * 0.65).toFixed(2);
+    const farScale = (1 - fAx * 0.055 * 1.45).toFixed(2);
+
     lblAx.textContent = `${state.ax.toFixed(1)}°`;
     lblAy.textContent = `${state.ay.toFixed(1)}°`;
     lblEye.textContent = state.eyeOpen.toFixed(2);
     lblMouth.textContent = state.mouthOpen.toFixed(2);
     valTris.textContent = String(totalTris);
     valVerts.textContent = String(totalVerts);
-    valSkull.textContent = `${skullInfo.nearScale} / ${skullInfo.farScale}`;
-    valPend.textContent = `${(state.hairTheta2 * 57.3).toFixed(1)}°`;
+    valSkull.textContent = `${nearScale} / ${farScale}`;
+    valPend.textContent = `${(hairBackOut[1] * 36).toFixed(1)}°`;
   }
 
   let lastTs = performance.now();
   function loop(now) {
-    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
     lastTs = now;
     if (activeTab === 'mesh') {
       stepPhysics(dt);
@@ -608,7 +1209,10 @@
   inEye.addEventListener('input', e => { state.eyeOpen = parseFloat(e.target.value); });
   inMouth.addEventListener('input', e => { state.mouthOpen = parseFloat(e.target.value); });
   chkWire.addEventListener('change', e => { state.wireframe = e.target.checked; });
-  chkTrack.addEventListener('change', e => { state.track = e.target.checked; });
+  chkTrack.addEventListener('change', e => {
+    state.track = e.target.checked;
+    if (!state.track) { filterAx.reset(); filterAy.reset(); }
+  });
 
   meshCanvas.addEventListener('pointermove', e => {
     if (!state.track) return;
@@ -616,20 +1220,44 @@
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
     state.targetAx = Math.max(-30, Math.min(30, nx * 30));
-    state.targetAy = Math.max(-30, Math.min(30, ny * 26));
+    state.targetAy = Math.max(-30, Math.min(30, -ny * 26));
   });
 
   btnImpulse.addEventListener('click', () => {
-    state.hairOmega1 += (Math.random() > 0.5 ? 1 : -1) * 5.2;
-    state.hairOmega2 -= 3.8;
+    const dir = Math.random() > 0.5 ? 1 : -1;
+    hairBackChain.impulse(dir * 6.5, -dir * 4.2);
+    hairFrontChain.impulse(dir * 5.4, -dir * 3.5);
   });
 
   btnReset.addEventListener('click', () => {
     state.ax = 0; state.ay = 0; state.targetAx = 0; state.targetAy = 0;
     state.eyeOpen = 1.0; state.mouthOpen = 0.0;
-    state.hairTheta1 = 0; state.hairOmega1 = 0; state.hairTheta2 = 0; state.hairOmega2 = 0;
+    hairBackChain.reset();
+    hairFrontChain.reset();
+    hairBackOut.fill(0);
+    hairFrontOut.fill(0);
+    filterAx.reset();
+    filterAy.reset();
     inAx.value = '0'; inAy.value = '0'; inEye.value = '1'; inMouth.value = '0';
   });
+
+  // Expose deterministic inspection hook for automated visual verification
+  window.__LC2D_DEMO__ = {
+    isReady: () => assetsReady,
+    isWebGL2: () => Boolean(gl && glState),
+    setPose: ({ ax = 0, ay = 0, eyeOpen = 1, mouthOpen = 0, wireframe = false, swayBack = 0, swayFront = 0 } = {}) => {
+      state.ax = ax; state.ay = ay; state.eyeOpen = eyeOpen; state.mouthOpen = mouthOpen;
+      state.wireframe = wireframe;
+      inAx.value = String(ax); inAy.value = String(ay);
+      inEye.value = String(eyeOpen); inMouth.value = String(mouthOpen);
+      chkWire.checked = wireframe;
+      hairBackOut[0] = swayBack * 0.65;
+      hairBackOut[1] = swayBack;
+      hairFrontOut[0] = swayFront * 0.65;
+      hairFrontOut[1] = swayFront;
+      renderCharacter();
+    }
+  };
 
   // =========================================================================
   // PART 2: NANO BANANA 3 4-PASS SLICER & SIFT/REAR-HAIR INSPECTOR
@@ -682,7 +1310,6 @@
     sctx.fillStyle = isDark ? '#141518' : '#f8fafc';
     sctx.fillRect(0, 0, W, H);
 
-    // Subtle transparency checkerboard indicator
     const sq = 16;
     sctx.fillStyle = isDark ? 'rgba(255,255,255,0.03)' : 'rgba(15,23,42,0.03)';
     for (let y = 0; y < H; y += sq) {
@@ -718,10 +1345,9 @@
       drawLayer(imgs.rearHair, activeStage === 'p3' ? 1.0 : dimAlpha);
       drawLayer(imgs.body, activeStage === 'p1' ? 1.0 : dimAlpha);
       drawLayer(imgs.head, (activeStage === 'p2' || activeStage === 'p4') ? 1.0 : dimAlpha);
-      drawLayer(imgs.frontHair, activeStage === 'p3' ? 0.92 : dimAlpha);
+      drawLayer(imgs.frontHair, activeStage === 'p3' ? 0.95 : dimAlpha);
     }
 
-    // Technical bounding boxes & annotations mapped from 750x1000 space
     const boxToStage = (sx, sy, sw, sh) => [ox + sx * STAGE_SCALE, oy + sy * STAGE_SCALE, sw * STAGE_SCALE, sh * STAGE_SCALE];
 
     if (activeStage === 'p1') {
