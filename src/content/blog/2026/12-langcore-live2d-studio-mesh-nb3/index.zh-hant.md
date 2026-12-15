@@ -75,6 +75,10 @@ cardImageAlt: "LangCore Live2D Studio 深度解析封面圖：結合 WebGL2 2.5D
   <figcaption>FIG 04 // 轉頭投影對比：臉部呈現近大遠小的非對稱水平擠壓，搭配後髮反向景深視差。來源：<a href="https://github.com/Misakago/langcore-live2d-studio" target="_blank" rel="noopener noreferrer">Misakago/langcore-live2d-studio</a>。</figcaption>
 </figure>
 
+若想近距離觀察 `SkullSurface` 的臉部投影細節，可以直接操作下方的**臉部特寫實驗室（Face-Only Close-Up Lab）**——它將網格線框獨立聚焦於眼部與口部，而上方的全身沙盒也同步支援依圖層篩選顯示線框。
+
+<div id="lc2d-face-demo" data-lang="zh-hant"></div>
+
 ### 3.2 `Body6Dof`、`gripBinding` 與局部解剖位移場
 
 上半身動態由 **`Body6Dof`**（`src/engine/body6Dof.ts`，其中 **DoF** 指 *Degrees of Freedom*，即 3D 平移 + 3D 旋轉共六個自由度）負責，`projectBody6DofPoint()` 會以反向微傾與呼吸縮放配合頭部轉動。

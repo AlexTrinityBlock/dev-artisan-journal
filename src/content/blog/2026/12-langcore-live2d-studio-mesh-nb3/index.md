@@ -75,6 +75,10 @@ Once smoothed, head orientation feeds two complementary systems:
   <figcaption>FIG 04 // Head-turn projection comparison: asymmetric near/far horizontal squeeze on the face paired with opposite-direction rear-hair parallax. Source: <a href="https://github.com/Misakago/langcore-live2d-studio" target="_blank" rel="noopener noreferrer">Misakago/langcore-live2d-studio</a>.</figcaption>
 </figure>
 
+To examine `SkullSurface` facial projection up close, use the **Face-Only Close-Up Lab** below—its wireframe overlay isolates the eyes and mouth exclusively, while the full-body sandbox above now also supports selective wireframe layer filtering.
+
+<div id="lc2d-face-demo" data-lang="en"></div>
+
 ### 3.2 `Body6Dof`, `gripBinding`, and Specialized Anatomical Fields
 
 Upper-body motion is handled by **`Body6Dof`** (`src/engine/body6Dof.ts`, where **DoF** stands for *Degrees of Freedom*—3D translation plus 3D rotation). `projectBody6DofPoint()` counters the head's rotation with subtle torso counter-tilt and breathing Z-scale.
