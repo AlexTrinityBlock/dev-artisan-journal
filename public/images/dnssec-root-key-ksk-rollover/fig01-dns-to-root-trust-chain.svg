@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#111827"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4B5563"/>
+    </marker>
+  </defs>
+
+  <!-- Card Ground -->
+  <rect width="960" height="500" fill="#FAFAFA"/>
+  <rect x="16" y="16" width="928" height="468" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Header -->
+  <text x="36" y="48" font-family="Inter, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.3" fill="#111827">How a browser trusts example.com from the Root Anchor</text>
+  <text x="36" y="68" font-family="Inter, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563">Internet phonebook (DNS) · Two-key lock (RSA-2048) · Fingerprint check (SHA-256) · Active Root Anchor #38696</text>
+  <line x1="36" y1="84" x2="924" y2="84" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Left Column: Browser & Built-in Anchor -->
+  <rect x="36" y="106" width="262" height="332" fill="#FAFAFA" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="54" y="130" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#4B5563">CLIENT &amp; RESOLVER</text>
+
+  <!-- Browser Box -->
+  <rect x="54" y="146" width="226" height="72" fill="#FFFFFF" stroke="#111827" stroke-width="1.1"/>
+  <text x="70" y="170" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#111827">1. Browser Request</text>
+  <text x="70" y="190" font-family="Inter, sans-serif" font-size="11" fill="#4B5563">Asks phonebook: "Where is</text>
+  <text x="70" y="205" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#111827">example.com?"</text>
+
+  <!-- Built-in Root Anchor Box -->
+  <rect x="54" y="250" width="226" height="104" fill="#111827"/>
+  <text x="70" y="274" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="#C6C5BF">BUILT-IN TRUST ANCHOR</text>
+  <text x="70" y="296" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">root-anchors.xml</text>
+  <text x="70" y="316" font-family="Inter, sans-serif" font-size="11" fill="#DEDDD6">Key Tag #38696 (KSK-2024)</text>
+  <text x="70" y="334" font-family="Inter, sans-serif" font-size="10.5" fill="#C6C5BF">SHA-256 fingerprint pinned in OS</text>
+
+  <!-- Verification Verdict -->
+  <rect x="54" y="372" width="226" height="48" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.9"/>
+  <circle cx="72" cy="396" r="5" fill="#111827"/>
+  <text x="86" y="392" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Chain Verified</text>
+  <text x="86" y="408" font-family="Inter, sans-serif" font-size="10" fill="#4B5563">No tampering from Root to site</text>
+
+  <!-- Connecting Dashed Lines from Left to Right -->
+  <line x1="280" y1="302" x2="344" y2="144" stroke="#4B5563" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#arrowMuted)"/>
+  <line x1="344" y1="406" x2="282" y2="396" stroke="#111827" stroke-width="1.1" marker-end="url(#arrowDark)"/>
+
+  <!-- Right Column: 4-Step Trust Chain -->
+  <text x="348" y="110" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#4B5563">TOP-DOWN CRYPTOGRAPHIC CHAIN OF TRUST</text>
+
+  <!-- Step 1: Root Zone (.) -->
+  <rect x="348" y="122" width="576" height="62" fill="#FFFFFF" stroke="#111827" stroke-width="1.2"/>
+  <rect x="348" y="122" width="6" height="62" fill="#111827"/>
+  <text x="368" y="146" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#111827">Root Zone ( . )</text>
+  <text x="368" y="166" font-family="Inter, sans-serif" font-size="11" fill="#4B5563">Master Key (KSK #38696) locks Daily Signing Key (ZSK) · Both RSA-2048</text>
+  <rect x="786" y="136" width="122" height="32" fill="#FAFAFA" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="847" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#111827">RSA-2048 LOCK</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="480" y1="184" x2="480" y2="210" stroke="#111827" stroke-width="1.2" marker-end="url(#arrowDark)"/>
+  <rect x="494" y="188" width="236" height="18" fill="#FAFAFA"/>
+  <text x="500" y="201" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#4B5563">Signs .com fingerprint (DS · SHA-256)</text>
+
+  <!-- Step 2: .com Registry -->
+  <rect x="348" y="212" width="576" height="62" fill="#FFFFFF" stroke="#4B5563" stroke-width="1"/>
+  <rect x="348" y="212" width="6" height="62" fill="#4B5563"/>
+  <text x="368" y="236" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#111827">.com Registry</text>
+  <text x="368" y="256" font-family="Inter, sans-serif" font-size="11" fill="#4B5563">Key verified by Root's SHA-256 fingerprint · Signs child domain keys</text>
+  <rect x="786" y="226" width="122" height="32" fill="#FAFAFA" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="847" y="246" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#4B5563">SHA-256 MATCH</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="480" y1="274" x2="480" y2="300" stroke="#111827" stroke-width="1.2" marker-end="url(#arrowDark)"/>
+  <rect x="494" y="278" width="276" height="18" fill="#FAFAFA"/>
+  <text x="500" y="291" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#4B5563">Signs example.com fingerprint (DS · SHA-256)</text>
+
+  <!-- Step 3: example.com -->
+  <rect x="348" y="302" width="576" height="62" fill="#FFFFFF" stroke="#4B5563" stroke-width="1"/>
+  <rect x="348" y="302" width="6" height="62" fill="#8F8E88"/>
+  <text x="368" y="326" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#111827">example.com</text>
+  <text x="368" y="346" font-family="Inter, sans-serif" font-size="11" fill="#4B5563">Domain ZSK signs the actual A / AAAA IP address record (RRSIG)</text>
+  <rect x="786" y="316" width="122" height="32" fill="#FAFAFA" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="847" y="336" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#4B5563">SIGNED RECORD</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="480" y1="364" x2="480" y2="386" stroke="#111827" stroke-width="1.2" marker-end="url(#arrowDark)"/>
+
+  <!-- Step 4: Verified IP -->
+  <rect x="348" y="388" width="576" height="50" fill="#111827"/>
+  <text x="368" y="418" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Authentic IP Address Delivered to Browser</text>
+  <text x="904" y="418" text-anchor="end" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#C6C5BF">93.184.215.14 · VERIFIED</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="454" x2="924" y2="454" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="36" y="472" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#8F8E88">DNSSEC TRUST CHAIN · TWO-KEY LOCK (KSK + ZSK) · SOURCE: IANA ROOT ZONE TRUST ANCHOR</text>
+</svg>

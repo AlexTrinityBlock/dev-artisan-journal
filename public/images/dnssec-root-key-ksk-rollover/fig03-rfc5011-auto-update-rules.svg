@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <defs>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#111827"/>
+    </marker>
+  </defs>
+
+  <!-- Card Ground -->
+  <rect width="960" height="480" fill="#FAFAFA"/>
+  <rect x="16" y="16" width="928" height="448" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Header -->
+  <text x="36" y="48" font-family="Inter, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.3" fill="#111827">The 4-stage safe lock-change rule (RFC 5011)</text>
+  <text x="36" y="68" font-family="Inter, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563">How resolvers automatically verify, trust, switch, and retire Root Keys without human intervention</text>
+  <line x1="36" y1="84" x2="924" y2="84" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Stage 1 -->
+  <rect x="36" y="106" width="204" height="196" fill="#FAFAFA" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="52" y="128" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="#4B5563">STAGE 01 · PRE-PUBLISH</text>
+  <text x="52" y="150" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#111827">2025-01-11</text>
+  <line x1="52" y1="162" x2="224" y2="162" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="52" y="182" font-family="Inter, sans-serif" font-size="11" fill="#111827">New key #38696 appears</text>
+  <text x="52" y="198" font-family="Inter, sans-serif" font-size="11" fill="#111827">in the Root Zone DNSKEY</text>
+  <text x="52" y="214" font-family="Inter, sans-serif" font-size="11" fill="#4B5563">alongside old key #20326.</text>
+  <rect x="52" y="236" width="172" height="50" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="62" y="254" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#4B5563">RESOLVER STATE</text>
+  <text x="62" y="272" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Trusts #20326 · Sees #38696</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="240" y1="204" x2="262" y2="204" stroke="#111827" stroke-width="1.2" marker-end="url(#arrowDark)"/>
+
+  <!-- Stage 2 -->
+  <rect x="264" y="106" width="204" height="196" fill="#FFFFFF" stroke="#4B5563" stroke-width="1"/>
+  <text x="280" y="128" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="#4B5563">STAGE 02 · 30-DAY WAIT</text>
+  <text x="280" y="150" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#111827">2025-02-10</text>
+  <line x1="280" y1="162" x2="452" y2="162" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="280" y="182" font-family="Inter, sans-serif" font-size="11" fill="#111827">Resolver observes #38696</text>
+  <text x="280" y="198" font-family="Inter, sans-serif" font-size="11" fill="#111827">continuously for 30 days</text>
+  <text x="280" y="214" font-family="Inter, sans-serif" font-size="11" fill="#4B5563">(Add Hold-Down timer).</text>
+  <rect x="280" y="236" width="172" height="50" fill="#FAFAFA" stroke="#4B5563" stroke-width="0.8"/>
+  <text x="290" y="254" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#4B5563">RESOLVER STATE</text>
+  <text x="290" y="272" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#111827">#20326 &amp; #38696 Trusted</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="468" y1="204" x2="490" y2="204" stroke="#111827" stroke-width="1.2" marker-end="url(#arrowDark)"/>
+
+  <!-- Stage 3 (Hero) -->
+  <rect x="492" y="106" width="204" height="196" fill="#111827"/>
+  <text x="508" y="128" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="#C6C5BF">STAGE 03 · ACTIVE SWITCH</text>
+  <text x="508" y="150" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">2026-10-11</text>
+  <line x1="508" y1="162" x2="680" y2="162" stroke="#4A4944" stroke-width="0.7"/>
+  <text x="508" y="182" font-family="Inter, sans-serif" font-size="11" fill="#F0EFEB">Root Zone signs ZSK</text>
+  <text x="508" y="198" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">exclusively with #38696.</text>
+  <text x="508" y="214" font-family="Inter, sans-serif" font-size="11" fill="#C6C5BF">Zero-downtime cutover.</text>
+  <rect x="508" y="236" width="172" height="50" fill="#1C1C1A" stroke="#6A6963" stroke-width="0.8"/>
+  <text x="518" y="254" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#C6C5BF">SIGNING KEY</text>
+  <text x="518" y="272" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#FFFFFF">#38696 Active · #20326 Idle</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="696" y1="204" x2="718" y2="204" stroke="#111827" stroke-width="1.2" marker-end="url(#arrowDark)"/>
+
+  <!-- Stage 4 -->
+  <rect x="720" y="106" width="204" height="196" fill="#FAFAFA" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="736" y="128" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#4B5563">STAGE 04 · REVOKE &amp; REMOVE</text>
+  <text x="736" y="150" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#111827">2027-01 / 2027-03</text>
+  <line x1="736" y1="162" x2="908" y2="162" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="736" y="182" font-family="Inter, sans-serif" font-size="11" fill="#111827">2027-01-11: #20326 marked</text>
+  <text x="736" y="198" font-family="Inter, sans-serif" font-size="11" fill="#111827">REVOKE. Removed from</text>
+  <text x="736" y="214" font-family="Inter, sans-serif" font-size="11" fill="#4B5563">Root Zone on 2027-03-22.</text>
+  <rect x="736" y="236" width="172" height="50" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="746" y="254" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#4B5563">RESOLVER STATE</text>
+  <text x="746" y="272" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Only #38696 Trusted</text>
+
+  <!-- Bottom Safety Rule Summary Strip -->
+  <rect x="36" y="324" width="888" height="90" fill="#FAFAFA" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="54" y="348" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#4B5563">WHY RFC 5011 PREVENTS AN INTERNET BLACKOUT</text>
+  <text x="54" y="370" font-family="Inter, sans-serif" font-size="11.5" fill="#111827">1. Never swap keys in one day — resolvers must verify the new key (#38696) for 30 continuous days before trusting it.</text>
+  <text x="54" y="392" font-family="Inter, sans-serif" font-size="11.5" fill="#111827">2. Never delete the old key silently — broadcast the REVOKE flag first so stale caches drop #20326 cleanly.</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="432" x2="924" y2="432" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="36" y="450" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#8F8E88">RFC 5011 AUTOMATED TRUST ANCHOR ROLLOVER · IANA KSK-2024 SCHEDULE</text>
+</svg>

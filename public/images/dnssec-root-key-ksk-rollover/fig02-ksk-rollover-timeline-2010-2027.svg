@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <defs>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#111827"/>
+    </marker>
+  </defs>
+
+  <!-- Card Ground -->
+  <rect width="960" height="480" fill="#FAFAFA"/>
+  <rect x="16" y="16" width="928" height="448" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Header -->
+  <text x="36" y="48" font-family="Inter, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.3" fill="#111827">Three Root Keys across 17 years: 2010 → 2017 → 2024 → 2027</text>
+  <text x="36" y="68" font-family="Inter, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563">Overlapping key lifespans · Every key is pre-published before taking over signing duties</text>
+  <line x1="36" y1="84" x2="924" y2="84" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Main Milestone Cards (4 columns) -->
+  <!-- Card 1: KSK-2010 -->
+  <rect x="36" y="106" width="206" height="126" fill="#FAFAFA" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="52" y="128" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="#8F8E88">ERA 01 · RETIRED</text>
+  <text x="52" y="152" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#111827">KSK-2010</text>
+  <text x="52" y="170" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#4B5563">Key Tag #19036</text>
+  <line x1="52" y1="182" x2="226" y2="182" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="52" y="200" font-family="Inter, sans-serif" font-size="10.5" fill="#4B5563">Active: Jul 2010 – Oct 2018</text>
+  <text x="52" y="216" font-family="Inter, sans-serif" font-size="10.5" fill="#8F8E88">Retired &amp; removed: 2019</text>
+
+  <!-- Card 2: KSK-2017 -->
+  <rect x="264" y="106" width="206" height="126" fill="#FFFFFF" stroke="#4B5563" stroke-width="1"/>
+  <text x="280" y="128" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="#4B5563">ERA 02 · HANDOVER</text>
+  <text x="280" y="152" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#111827">KSK-2017</text>
+  <text x="280" y="170" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#4B5563">Key Tag #20326</text>
+  <line x1="280" y1="182" x2="454" y2="182" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="280" y="200" font-family="Inter, sans-serif" font-size="10.5" fill="#111827">Signing: Oct 2018 – Oct 2026</text>
+  <text x="280" y="216" font-family="Inter, sans-serif" font-size="10.5" fill="#4B5563">Handover: Oct 11, 2026</text>
+
+  <!-- Card 3: KSK-2024 (Hero Active) -->
+  <rect x="492" y="106" width="214" height="126" fill="#111827"/>
+  <text x="508" y="128" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="#C6C5BF">ERA 03 · CURRENT ACTIVE</text>
+  <text x="508" y="152" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">KSK-2024</text>
+  <text x="508" y="170" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#DEDDD6">Key Tag #38696</text>
+  <line x1="508" y1="182" x2="690" y2="182" stroke="#4A4944" stroke-width="0.7"/>
+  <text x="508" y="200" font-family="Inter, sans-serif" font-size="10.5" fill="#F0EFEB">Generated: Jul 2024 (Cer. 54)</text>
+  <text x="508" y="216" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Active: Oct 11, 2026</text>
+
+  <!-- Card 4: 2027 Horizon -->
+  <rect x="728" y="106" width="196" height="126" fill="#FAFAFA" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="4 3"/>
+  <text x="744" y="128" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="#4B5563">ERA 04 · NEXT CYCLE</text>
+  <text x="744" y="152" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#111827">2027 Plan</text>
+  <text x="744" y="170" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#4B5563">Revoke &amp; Generate</text>
+  <line x1="744" y1="182" x2="908" y2="182" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="744" y="200" font-family="Inter, sans-serif" font-size="10.5" fill="#4B5563">Revoke #20326: Jan 2027</text>
+  <text x="744" y="216" font-family="Inter, sans-serif" font-size="10.5" fill="#4B5563">Generate KSK-2027: 2027</text>
+
+  <!-- Arrows between cards -->
+  <line x1="242" y1="169" x2="262" y2="169" stroke="#111827" stroke-width="1.2" marker-end="url(#arrowDark)"/>
+  <line x1="470" y1="169" x2="490" y2="169" stroke="#111827" stroke-width="1.2" marker-end="url(#arrowDark)"/>
+  <line x1="706" y1="169" x2="726" y2="169" stroke="#4B5563" stroke-width="1.1" stroke-dasharray="3 2" marker-end="url(#arrowDark)"/>
+
+  <!-- Lower Lifespan Overlap Chart -->
+  <text x="36" y="264" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#4B5563">KEY LIFESPAN &amp; OVERLAP WINDOWS (2010–2027)</text>
+
+  <!-- Grid & Year Axis (x=140 to x=910 -> 17 years: 2010 to 2027, ~45.3px/yr) -->
+  <!-- 2010: 140, 2017: 457, 2019: 548, 2024: 774, 2026: 865, 2027: 910 -->
+  <line x1="140" y1="278" x2="140" y2="394" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="457" y1="278" x2="457" y2="394" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="548" y1="278" x2="548" y2="394" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="774" y1="278" x2="774" y2="394" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="865" y1="278" x2="865" y2="394" stroke="#111827" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <line x1="910" y1="278" x2="910" y2="394" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+
+  <!-- Row 1: KSK-2010 -->
+  <text x="36" y="301" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#8F8E88">KSK-2010</text>
+  <rect x="140" y="290" width="372" height="14" fill="#8F8E88"/>
+  <rect x="512" y="290" width="36" height="14" fill="#DEDDD6"/>
+  <text x="556" y="301" font-family="Inter, sans-serif" font-size="9.5" fill="#8F8E88">Retired 2019</text>
+
+  <!-- Row 2: KSK-2017 -->
+  <text x="36" y="335" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#4B5563">KSK-2017</text>
+  <rect x="457" y="324" width="55" height="14" fill="#C6C5BF"/>
+  <rect x="512" y="324" width="353" height="14" fill="#4B5563"/>
+  <rect x="865" y="324" width="45" height="14" fill="#DEDDD6"/>
+  <text x="345" y="335" font-family="Inter, sans-serif" font-size="9.5" fill="#4B5563">Pre-pub 2017</text>
+
+  <!-- Row 3: KSK-2024 -->
+  <text x="36" y="369" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#111827">KSK-2024</text>
+  <rect x="774" y="358" width="91" height="14" fill="#C6C5BF"/>
+  <rect x="865" y="358" width="45" height="14" fill="#111827"/>
+  <circle cx="865" cy="365" r="5" fill="#111827"/>
+  <circle cx="865" cy="365" r="8.5" fill="none" stroke="#111827" stroke-width="1"/>
+  <text x="646" y="369" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#4B5563">Imported Jul 2024</text>
+
+  <!-- Year Axis Baseline -->
+  <line x1="140" y1="394" x2="910" y2="394" stroke="#4B5563" stroke-width="0.9"/>
+  <text x="140" y="412" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#4B5563">2010</text>
+  <text x="457" y="412" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#4B5563">2017</text>
+  <text x="548" y="412" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#8F8E88">2019</text>
+  <text x="774" y="412" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#4B5563">2024</text>
+  <text x="865" y="412" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#111827">2026</text>
+  <text x="910" y="412" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#4B5563">2027</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="432" x2="924" y2="432" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="36" y="450" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#8F8E88">IANA ROOT KSK ROLLOVER TIMELINE · DARK BAR = ACTIVE SIGNING · LIGHT BAR = PRE-PUBLISH / REVOKE</text>
+</svg>
