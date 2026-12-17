@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520">
+  <rect width="960" height="520" fill="#FFFFFF"/>
+
+  <!-- Subtle outer editorial border -->
+  <rect x="16" y="16" width="928" height="488" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+
+  <!-- Header -->
+  <text x="36" y="48" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" letter-spacing="-0.3">Python 3.11–3.16 Event Loop Initialization Migration</text>
+  <text x="36" y="68" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="400" fill="#475569">Transitioning from global EventLoopPolicy &amp; uvloop.install() to explicit loop_factory</text>
+  <line x1="36" y1="82" x2="924" y2="82" stroke="#E2E8F0" stroke-width="0.8"/>
+
+  <!-- TIMELINE SECTION (y=98..214) -->
+  <rect x="36" y="98" width="888" height="114" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="52" y="118" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#475569" letter-spacing="1">CPYTHON POLICY LIFECYCLE (PEP 761 / STDLIB DEPRECATION)</text>
+
+  <!-- Timeline horizontal line -->
+  <line x1="90" y1="152" x2="870" y2="152" stroke="#0F172A" stroke-width="1.5"/>
+
+  <!-- Node 1: 3.11 -->
+  <circle cx="130" cy="152" r="7" fill="#475569"/>
+  <text x="130" y="138" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#0F172A">Python 3.11</text>
+  <text x="130" y="176" text-anchor="middle" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10" font-weight="600" fill="#475569">uvloop.install()</text>
+  <text x="130" y="191" text-anchor="middle" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="9.5" fill="#64748B">Global policy standard</text>
+
+  <!-- Node 2: 3.12 -->
+  <circle cx="370" cy="152" r="7" fill="#0F172A"/>
+  <text x="370" y="138" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#0F172A">Python 3.12</text>
+  <text x="370" y="176" text-anchor="middle" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10" font-weight="600" fill="#0F172A">loop_factory Added</text>
+  <text x="370" y="191" text-anchor="middle" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="9.5" fill="#64748B">Policy pattern discouraged</text>
+
+  <!-- Node 3: 3.14 -->
+  <circle cx="610" cy="152" r="7" fill="#0F172A"/>
+  <text x="610" y="138" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#0F172A">Python 3.14</text>
+  <text x="610" y="176" text-anchor="middle" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10" font-weight="600" fill="#0F172A">Policy Deprecated</text>
+  <text x="610" y="191" text-anchor="middle" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="9.5" fill="#64748B">DeprecationWarning emitted</text>
+
+  <!-- Node 4: 3.16 -->
+  <rect x="843" y="145" width="14" height="14" fill="#0F172A"/>
+  <text x="850" y="138" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#0F172A">Python 3.16</text>
+  <text x="850" y="176" text-anchor="middle" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10" font-weight="600" fill="#0F172A">Policy Removed</text>
+  <text x="850" y="191" text-anchor="middle" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="9.5" fill="#64748B">EventLoopPolicy deleted</text>
+
+  <!-- BOTTOM COMPARISON CARDS (y=232..486) -->
+  <!-- Left Card: Legacy -->
+  <g transform="translate(36, 232)">
+    <rect x="0" y="0" width="424" height="254" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+    <rect x="0" y="0" width="424" height="30" fill="#475569"/>
+    <text x="14" y="19" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" letter-spacing="1">LEGACY PATTERN // AVOID IN NEW CODE</text>
+
+    <text x="18" y="54" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12" font-weight="700" fill="#0F172A">Global Policy Mutation (Deprecated)</text>
+    <text x="18" y="72" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">Mutates process-wide state before asyncio.run() creates a loop.</text>
+
+    <!-- Code block -->
+    <rect x="18" y="86" width="388" height="96" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.8"/>
+    <text x="30" y="108" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" fill="#64748B">import asyncio, uvloop</text>
+    <text x="30" y="128" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#0F172A">uvloop.install()  # sets EventLoopPolicy</text>
+    <text x="30" y="148" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#475569"># asyncio.set_event_loop_policy(uvloop.EventLoopPolicy())</text>
+    <text x="30" y="168" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" fill="#0F172A">asyncio.run(main())</text>
+
+    <!-- Warning footer -->
+    <rect x="18" y="196" width="388" height="42" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+    <text x="30" y="214" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#475569">COMPATIBILITY RISK</text>
+    <text x="30" y="229" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10" fill="#475569">Emits DeprecationWarning in Python 3.14+; breaks in 3.16.</text>
+  </g>
+
+  <!-- Arrow Left -> Right -->
+  <line x1="464" y1="358" x2="492" y2="358" stroke="#0F172A" stroke-width="1.5"/>
+  <polygon points="488,353 488,363 498,358" fill="#0F172A"/>
+
+  <!-- Right Card: Modern -->
+  <g transform="translate(500, 232)">
+    <rect x="0" y="0" width="424" height="254" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+    <rect x="0" y="0" width="424" height="30" fill="#0F172A"/>
+    <text x="14" y="19" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" letter-spacing="1">RECOMMENDED // PYTHON 3.12–3.16+</text>
+
+    <text x="18" y="54" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12" font-weight="700" fill="#0F172A">Explicit Loop Factory (Zero Global State)</text>
+    <text x="18" y="72" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">Pass loop_factory directly or use uvloop.run() as the entrypoint.</text>
+
+    <!-- Code block -->
+    <rect x="18" y="86" width="388" height="96" fill="#0F172A"/>
+    <text x="30" y="108" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" fill="#94A3B8"># Option A: uvloop's built-in runner (3.11+)</text>
+    <text x="30" y="126" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">uvloop.run(main())</text>
+    <text x="30" y="148" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" fill="#94A3B8"># Option B: stdlib asyncio.run / Runner (3.12+)</text>
+    <text x="30" y="166" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">asyncio.run(main(), loop_factory=uvloop.new_event_loop)</text>
+
+    <!-- Safe footer -->
+    <rect x="18" y="196" width="388" height="42" fill="#F8FAFC" stroke="#0F172A" stroke-width="0.9"/>
+    <text x="30" y="214" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#0F172A">FUTURE-PROOF &amp; SCOPED</text>
+    <text x="30" y="229" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10" fill="#334155">Safe for libraries, tests, and Python 3.16+ without global side effects.</text>
+  </g>
+</svg>

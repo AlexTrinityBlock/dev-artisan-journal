@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+  <defs>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrowMid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#4A4944"/>
+    </marker>
+  </defs>
+
+  <!-- Paper Ground & Outer Chamfered Frame -->
+  <rect width="960" height="440" fill="#F0EFEB"/>
+  <polygon points="28,16 932,16 944,28 944,412 932,424 28,424 16,412 16,28"
+           fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="44" y="48" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">GRANIAN 3.0 ARCHITECTURE: RUST NATIVE I/O TO PYTHON WORKERS</text>
+  <text x="44" y="68" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">Tokio, Hyper, rustls, and static file offload handle network I/O outside the GIL before PyO3 dispatches to RSGI, ASGI, or WSGI.</text>
+  <line x1="44" y1="84" x2="916" y2="84" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Column 1: Rust Core -->
+  <polygon points="56,104 332,104 344,116 344,358 332,370 56,370 44,358 44,116"
+           fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="60" y="117" width="6" height="6" fill="#1C1C1A"/>
+  <text x="72" y="124" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#1C1C1A">01 // RUST NATIVE CORE (NO GIL)</text>
+
+  <!-- Rust Sub-modules -->
+  <g>
+    <rect x="60" y="138" width="268" height="46" rx="4" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.9"/>
+    <rect x="60" y="138" width="4" height="46" rx="2" fill="#1C1C1A"/>
+    <text x="74" y="157" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">Tokio 1.51 Runtime</text>
+    <text x="74" y="174" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="#6A6963">Multi-threaded async I/O &amp; work-stealing</text>
+
+    <rect x="60" y="194" width="268" height="46" rx="4" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.9"/>
+    <rect x="60" y="194" width="4" height="46" rx="2" fill="#1C1C1A"/>
+    <text x="74" y="213" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">Hyper 1.13 HTTP Engine</text>
+    <text x="74" y="230" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="#6A6963">HTTP/1.1, HTTP/2 &amp; WebSocket framing</text>
+
+    <rect x="60" y="250" width="268" height="46" rx="4" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.9"/>
+    <rect x="60" y="250" width="4" height="46" rx="2" fill="#4A4944"/>
+    <text x="74" y="269" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">rustls TLS Stack</text>
+    <text x="74" y="286" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="#6A6963">In-process TLS 1.3 without OpenSSL</text>
+
+    <rect x="60" y="306" width="268" height="46" rx="4" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.9"/>
+    <rect x="60" y="306" width="4" height="46" rx="2" fill="#6A6963"/>
+    <text x="74" y="325" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">Static File Offload</text>
+    <text x="74" y="342" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="#6A6963">Direct disk-to-socket bypasses Python</text>
+  </g>
+
+  <!-- Arrow Col 1 -> Col 2 -->
+  <line x1="344" y1="237" x2="387" y2="237" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arrowDark)"/>
+
+  <!-- Column 2: PyO3 Bridge (Dark Inverted Focal Block) -->
+  <polygon points="402,152 558,152 568,162 568,312 558,322 402,322 392,312 392,162"
+           fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="480" y="176" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#8F8E88">02 // FFI BRIDGE</text>
+  <text x="480" y="202" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="800" fill="#F0EFEB">PyO3 0.30</text>
+  <line x1="416" y1="215" x2="544" y2="215" stroke="#3A3934" stroke-width="0.8"/>
+  <text x="480" y="236" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#DCDAD2">Zero-copy buffer handoff</text>
+  <text x="480" y="255" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#DCDAD2">Async Future ↔ Task poll</text>
+  <text x="480" y="274" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#DCDAD2">Backpressure &amp; flow</text>
+  <text x="480" y="298" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">ABI3 / PYTHON 3.10–3.14</text>
+
+  <!-- Column 3: Python Workers -->
+  <polygon points="628,104 904,104 916,116 916,358 904,370 628,370 616,358 616,116"
+           fill="#E8E7E1" stroke="#4A4944" stroke-width="1.2"/>
+  <rect x="632" y="117" width="6" height="6" fill="#4A4944"/>
+  <text x="644" y="124" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#4A4944">03 // PYTHON WORKER INTERFACES</text>
+
+  <!-- Orthogonal Branch Arrows Col 2 -> Col 3 (drawn above Col 3 container) -->
+  <line x1="568" y1="237" x2="592" y2="237" stroke="#4A4944" stroke-width="1.4"/>
+  <line x1="592" y1="168" x2="592" y2="322" stroke="#4A4944" stroke-width="1.4"/>
+  <line x1="592" y1="168" x2="628" y2="168" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrowDark)"/>
+  <line x1="592" y1="245" x2="628" y2="245" stroke="#4A4944" stroke-width="1.4" marker-end="url(#arrowMid)"/>
+  <line x1="592" y1="322" x2="628" y2="322" stroke="#4A4944" stroke-width="1.4" marker-end="url(#arrowMid)"/>
+
+  <!-- Worker Cards -->
+  <g>
+    <rect x="632" y="138" width="268" height="62" rx="4" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.1"/>
+    <rect x="632" y="138" width="5" height="62" rx="2" fill="#1C1C1A"/>
+    <text x="648" y="159" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#1C1C1A">RSGI 2.0 (Native)</text>
+    <rect x="820" y="146" width="68" height="17" rx="3" fill="#1C1C1A"/>
+    <text x="854" y="158" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">FASTEST</text>
+    <text x="648" y="177" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">Direct Rust-Python protocol, zero ASGI dict</text>
+    <text x="648" y="191" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="#6A6963">allocation; native HTTP &amp; WebSocket scopes</text>
+
+    <rect x="632" y="214" width="268" height="62" rx="4" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.9"/>
+    <rect x="632" y="214" width="5" height="62" rx="2" fill="#4A4944"/>
+    <text x="648" y="235" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">ASGI / 3</text>
+    <text x="648" y="253" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">Drop-in FastAPI, Starlette, Litestar support</text>
+    <text x="648" y="267" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="#6A6963">Asyncio / uvloop / rloop event loop host</text>
+
+    <rect x="632" y="290" width="268" height="62" rx="4" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.9"/>
+    <rect x="632" y="290" width="5" height="62" rx="2" fill="#8F8E88"/>
+    <text x="648" y="311" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">WSGI</text>
+    <text x="648" y="329" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">Django &amp; Flask sync thread-pool workers</text>
+    <text x="648" y="343" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="#6A6963">Rust HTTP parsing before thread dispatch</text>
+  </g>
+
+  <!-- Source Footer -->
+  <line x1="44" y1="388" x2="916" y2="388" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="44" y="406" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">SOURCE: EMMETT-SH/GRANIAN 3.0 ARCHITECTURE · TOKIO 1.51 · HYPER 1.13 · RUSTLS · PYO3 0.30 · RSGI 2.0</text>
+</svg>

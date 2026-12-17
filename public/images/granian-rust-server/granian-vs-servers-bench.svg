@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <!-- Paper Ground & Outer Chamfered Frame -->
+  <rect width="960" height="520" fill="#F0EFEB"/>
+  <polygon points="28,16 932,16 944,28 944,492 932,504 28,504 16,492 16,28"
+           fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="44" y="48" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">GRANIAN ASGI DELIVERS 3.1x–5.0x HIGHER THROUGHPUT THAN UVICORN</text>
+  <text x="44" y="68" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">Requests per second (RPS, higher is better) · 10KB GET · Python 3.14 · AMD Ryzen 7 5700X · 128 concurrent connections</text>
+  <line x1="44" y1="84" x2="916" y2="84" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Vertical Grid Lines (0, 40k, 80k, 120k, 160k) — split per section so headers stay clean -->
+  <line x1="220" y1="120" x2="220" y2="290" stroke="#1C1C1A" stroke-width="1"/>
+  <line x1="360" y1="120" x2="360" y2="290" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+  <line x1="500" y1="120" x2="500" y2="290" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+  <line x1="640" y1="120" x2="640" y2="290" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+  <line x1="780" y1="120" x2="780" y2="290" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+
+  <line x1="220" y1="328" x2="220" y2="444" stroke="#1C1C1A" stroke-width="1"/>
+  <line x1="360" y1="328" x2="360" y2="444" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+  <line x1="500" y1="328" x2="500" y2="444" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+  <line x1="640" y1="328" x2="640" y2="444" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+  <line x1="780" y1="328" x2="780" y2="444" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+
+  <!-- Section A: ASGI HTTP/1.1 -->
+  <text x="44" y="112" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#1C1C1A">A // ASGI HTTP/1.1 — 10KB GET (c128)</text>
+
+  <!-- Granian ASGI: 151,666 (w = 530.8) -->
+  <text x="208" y="139" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Granian ASGI</text>
+  <path d="M220,125 H740.8 A10,10 0 0 1 750.8,135 A10,10 0 0 1 740.8,145 H220 Z" fill="#1C1C1A"/>
+  <text x="760" y="139" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="800" fill="#1C1C1A">151,666 RPS</text>
+
+  <!-- Uvicorn (httptools): 48,345 (w = 169.2) -->
+  <text x="208" y="167" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">Uvicorn (httptools)</text>
+  <path d="M220,153 H379.2 A10,10 0 0 1 389.2,163 A10,10 0 0 1 379.2,173 H220 Z" fill="#4A4944"/>
+  <text x="398" y="167" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#4A4944">48,345</text>
+
+  <!-- Uvicorn (zttp): 39,914 (w = 139.7) -->
+  <text x="208" y="195" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">Uvicorn (zttp)</text>
+  <path d="M220,181 H349.7 A10,10 0 0 1 359.7,191 A10,10 0 0 1 349.7,201 H220 Z" fill="#6A6963"/>
+  <text x="369" y="195" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#6A6963">39,914</text>
+
+  <!-- Gunicorn ASGI: 34,253 (w = 119.9) -->
+  <text x="208" y="223" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">Gunicorn ASGI</text>
+  <path d="M220,209 H329.9 A10,10 0 0 1 339.9,219 A10,10 0 0 1 329.9,229 H220 Z" fill="#8F8E88"/>
+  <text x="349" y="223" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#6A6963">34,253</text>
+
+  <!-- Uvicorn (h11): 11,558 (w = 40.5) -->
+  <text x="208" y="251" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">Uvicorn (h11)</text>
+  <path d="M220,237 H250.5 A10,10 0 0 1 260.5,247 A10,10 0 0 1 250.5,257 H220 Z" fill="#B0AFA9"/>
+  <text x="270" y="251" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#6A6963">11,558</text>
+
+  <!-- Hypercorn: 7,798 (w = 27.3) -->
+  <text x="208" y="279" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">Hypercorn</text>
+  <path d="M220,265 H237.3 A10,10 0 0 1 247.3,275 A10,10 0 0 1 237.3,285 H220 Z" fill="#C6C5BF"/>
+  <text x="256" y="279" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#8F8E88">7,798</text>
+
+  <!-- Divider between Section A & Section B -->
+  <line x1="44" y1="300" x2="916" y2="300" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <!-- Section B: ASGI HTTP/2 -->
+  <text x="44" y="320" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#1C1C1A">B // ASGI HTTP/2 — 10KB GET (c128)</text>
+
+  <!-- Granian ASGI: 144,717 (w = 506.5) -->
+  <text x="208" y="347" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Granian ASGI</text>
+  <path d="M220,333 H716.5 A10,10 0 0 1 726.5,343 A10,10 0 0 1 716.5,353 H220 Z" fill="#1C1C1A"/>
+  <text x="736" y="347" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="800" fill="#1C1C1A">144,717 RPS</text>
+
+  <!-- Uvicorn (zttp): 28,951 (w = 101.3) -->
+  <text x="208" y="375" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">Uvicorn (zttp)</text>
+  <path d="M220,361 H311.3 A10,10 0 0 1 321.3,371 A10,10 0 0 1 311.3,381 H220 Z" fill="#4A4944"/>
+  <text x="330" y="375" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#4A4944">28,951</text>
+
+  <!-- Gunicorn ASGI: 6,816 (w = 23.9) -->
+  <text x="208" y="403" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">Gunicorn ASGI</text>
+  <path d="M220,389 H233.9 A10,10 0 0 1 243.9,399 A10,10 0 0 1 233.9,409 H220 Z" fill="#8F8E88"/>
+  <text x="253" y="403" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#6A6963">6,816</text>
+
+  <!-- Hypercorn: 6,002 (w = 21.0) -->
+  <text x="208" y="431" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">Hypercorn</text>
+  <path d="M220,417 H231.0 A10,10 0 0 1 241.0,427 A10,10 0 0 1 231.0,437 H220 Z" fill="#C6C5BF"/>
+  <text x="250" y="431" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#8F8E88">6,002</text>
+
+  <!-- X-axis Labels -->
+  <text x="220" y="463" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">0</text>
+  <text x="360" y="463" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">40,000</text>
+  <text x="500" y="463" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">80,000</text>
+  <text x="640" y="463" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">120,000</text>
+  <text x="780" y="463" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">160,000 RPS</text>
+
+  <!-- Source Footer -->
+  <line x1="44" y1="476" x2="916" y2="476" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="44" y="492" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">SOURCE: EMMETT-SH/GRANIAN BENCHMARKS/VS.MD (2026-12-16) · GRANIAN 3.0.0 · PYTHON 3.14</text>
+</svg>

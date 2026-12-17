@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400">
+  <!-- Paper Ground & Outer Chamfered Frame -->
+  <rect width="960" height="400" fill="#F0EFEB"/>
+  <polygon points="28,16 932,16 944,28 944,372 932,384 28,384 16,372 16,28"
+           fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="44" y="48" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">GRANIAN LEADS BY 19x IN WSGI AND 1.8x IN WEBSOCKET BROADCAST</text>
+  <text x="44" y="68" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">Throughput comparison (higher is better) · Python 3.14 · AMD Ryzen 7 5700X · 64 concurrent clients</text>
+  <line x1="44" y1="84" x2="916" y2="84" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Center Vertical Divider -->
+  <line x1="480" y1="102" x2="480" y2="338" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- ==================== PANEL A: WSGI ==================== -->
+  <text x="44" y="112" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#1C1C1A">A // WSGI 10KB GET (c64, RPS)</text>
+
+  <!-- Panel A Grid (0, 125k, 250k) -> x=166, 271, 376 -->
+  <line x1="166" y1="126" x2="166" y2="306" stroke="#1C1C1A" stroke-width="1"/>
+  <line x1="271" y1="126" x2="271" y2="306" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+  <line x1="376" y1="126" x2="376" y2="306" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+
+  <!-- Granian WSGI: 237,032 (w=199.1) -->
+  <text x="156" y="156" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Granian WSGI</text>
+  <path d="M166,142 H355.1 A10,10 0 0 1 365.1,152 A10,10 0 0 1 355.1,162 H166 Z" fill="#1C1C1A"/>
+  <text x="373" y="156" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="800" fill="#1C1C1A">237,032</text>
+
+  <!-- uWSGI: 12,256 (w=10.3) -->
+  <text x="156" y="196" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">uWSGI</text>
+  <path d="M166,182 H171.3 A5,5 0 0 1 176.3,187 V197 A5,5 0 0 1 171.3,202 H166 Z" fill="#6A6963"/>
+  <text x="184" y="196" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#6A6963">12,256</text>
+
+  <!-- Gunicorn (gevent): 11,210 (w=9.4) -->
+  <text x="156" y="236" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">Gunicorn (gevent)</text>
+  <path d="M166,222 H171.4 A4,4 0 0 1 175.4,226 V238 A4,4 0 0 1 171.4,242 H166 Z" fill="#8F8E88"/>
+  <text x="184" y="236" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#6A6963">11,210</text>
+
+  <!-- Gunicorn (gthread): 8,639 (w=7.3) -->
+  <text x="156" y="276" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">Gunicorn (gthread)</text>
+  <path d="M166,262 H169.3 A4,4 0 0 1 173.3,266 V278 A4,4 0 0 1 169.3,282 H166 Z" fill="#B0AFA9"/>
+  <text x="182" y="276" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#8F8E88">8,639</text>
+
+  <!-- Panel A X-axis -->
+  <text x="166" y="324" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">0</text>
+  <text x="271" y="324" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">125k</text>
+  <text x="376" y="324" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">250k RPS</text>
+
+  <!-- ==================== PANEL B: WEBSOCKETS ==================== -->
+  <text x="504" y="112" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#1C1C1A">B // WEBSOCKETS BROADCAST 1KB (64 CLIENTS, MSG/S)</text>
+
+  <!-- Panel B Grid (0, 130k, 260k) -> x=618, 725.5, 833 -->
+  <line x1="618" y1="126" x2="618" y2="306" stroke="#1C1C1A" stroke-width="1"/>
+  <line x1="725.5" y1="126" x2="725.5" y2="306" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+  <line x1="833" y1="126" x2="833" y2="306" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+
+  <!-- Granian RSGI: 250,916 (w=207.5) -->
+  <text x="608" y="150" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Granian RSGI</text>
+  <path d="M618,136 H815.5 A10,10 0 0 1 825.5,146 A10,10 0 0 1 815.5,156 H618 Z" fill="#1C1C1A"/>
+  <text x="834" y="150" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="800" fill="#1C1C1A">250,916</text>
+
+  <!-- Granian ASGI: 245,238 (w=202.8) -->
+  <text x="608" y="184" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Granian ASGI</text>
+  <path d="M618,170 H810.8 A10,10 0 0 1 820.8,180 A10,10 0 0 1 810.8,190 H618 Z" fill="#4A4944"/>
+  <text x="830" y="184" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="800" fill="#1C1C1A">245,238</text>
+
+  <!-- Uvicorn (h11): 138,190 (w=114.3) -->
+  <text x="608" y="218" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">Uvicorn (h11)</text>
+  <path d="M618,204 H722.3 A10,10 0 0 1 732.3,214 A10,10 0 0 1 722.3,224 H618 Z" fill="#6A6963"/>
+  <text x="741" y="218" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#6A6963">138,190</text>
+
+  <!-- Gunicorn ASGI: 130,449 (w=107.9) -->
+  <text x="608" y="252" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">Gunicorn ASGI</text>
+  <path d="M618,238 H715.9 A10,10 0 0 1 725.9,248 A10,10 0 0 1 715.9,258 H618 Z" fill="#8F8E88"/>
+  <text x="735" y="252" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#6A6963">130,449</text>
+
+  <!-- Hypercorn: 91,795 (w=75.9) -->
+  <text x="608" y="286" text-anchor="end" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#4A4944">Hypercorn</text>
+  <path d="M618,272 H683.9 A10,10 0 0 1 693.9,282 A10,10 0 0 1 683.9,292 H618 Z" fill="#B0AFA9"/>
+  <text x="703" y="286" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#8F8E88">91,795</text>
+
+  <!-- Panel B X-axis -->
+  <text x="618" y="324" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">0</text>
+  <text x="725.5" y="324" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">130k</text>
+  <text x="833" y="324" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">260k msg/s</text>
+
+  <!-- Source Footer -->
+  <line x1="44" y1="354" x2="916" y2="354" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="44" y="370" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">SOURCE: EMMETT-SH/GRANIAN BENCHMARKS/VS.MD (2026-12-16) · GRANIAN 3.0.0 · PYTHON 3.14</text>
+</svg>
