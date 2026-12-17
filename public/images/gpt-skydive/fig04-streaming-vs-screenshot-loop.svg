@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-label="Comparison of Legacy Screenshot-Loop Computer Use versus OpenAI Skydive Continuous Video and Audio Token Stream">
+  <defs>
+    <style>
+      .f-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      .t-title { font-size: 16.5px; font-weight: 700; fill: #1C1C1A; letter-spacing: -0.02em; }
+      .t-sub { font-size: 11.5px; font-weight: 400; fill: #6A6963; }
+      .t-sec { font-size: 11px; font-weight: 700; fill: #1C1C1A; letter-spacing: 0.06em; text-transform: uppercase; }
+      .t-sec-muted { font-size: 11px; font-weight: 700; fill: #4A4944; letter-spacing: 0.06em; text-transform: uppercase; }
+      .t-box-title { font-size: 12px; font-weight: 700; fill: #1C1C1A; }
+      .t-box-title-inv { font-size: 12px; font-weight: 700; fill: #F0EFEB; }
+      .t-box-sub { font-size: 10px; font-weight: 400; fill: #6A6963; }
+      .t-box-sub-inv { font-size: 10px; font-weight: 400; fill: #C6C5BF; }
+      .t-metric { font-size: 18px; font-weight: 800; fill: #1C1C1A; letter-spacing: -0.02em; }
+      .t-metric-sub { font-size: 10px; font-weight: 600; fill: #6A6963; }
+      .t-badge { font-size: 9.5px; font-weight: 700; fill: #1C1C1A; letter-spacing: 0.04em; text-transform: uppercase; }
+      .t-src { font-size: 9.5px; font-weight: 500; fill: #8F8E88; letter-spacing: 0.08em; text-transform: uppercase; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <!-- Background Card -->
+  <rect x="0" y="0" width="880" height="440" rx="16" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="879" height="439" rx="16" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="34" class="f-sans t-title">Continuous multimodal streaming eliminates the screenshot-loop bottleneck</text>
+  <text x="28" y="52" class="f-sans t-sub">Discrete turn-based polling vs. GPT-6.1 Terra live video &amp; audio token stream with synchronous safety monitors</text>
+  <line x1="28" y1="66" x2="852" y2="66" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- ==================== TOP BAND: LEGACY SCREENSHOT-LOOP ==================== -->
+  <text x="28" y="88" class="f-sans t-sec-muted">01 · Legacy Screenshot-Loop Computer Use</text>
+  <text x="28" y="102" class="f-sans t-box-sub">Stop-and-wait cycle: model blocks on every frame capture and round-trip inference</text>
+
+  <!-- Step 1 -->
+  <rect x="28" y="114" width="142" height="54" rx="8" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="99" y="137" text-anchor="middle" class="f-sans t-box-title">1. Request Frame</text>
+  <text x="99" y="153" text-anchor="middle" class="f-sans t-box-sub">Capture still PNG</text>
+
+  <line x1="170" y1="141" x2="194" y2="141" stroke="#6A6963" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 2 -->
+  <rect x="198" y="114" width="142" height="54" rx="8" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="269" y="137" text-anchor="middle" class="f-sans t-box-title">2. Wait &amp; Encode</text>
+  <text x="269" y="153" text-anchor="middle" class="f-sans t-box-sub">Upload + vision pass</text>
+
+  <line x1="340" y1="141" x2="364" y2="141" stroke="#6A6963" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 3 -->
+  <rect x="368" y="114" width="142" height="54" rx="8" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="439" y="137" text-anchor="middle" class="f-sans t-box-title">3. Single Action</text>
+  <text x="439" y="153" text-anchor="middle" class="f-sans t-box-sub">Click or keystroke</text>
+
+  <line x1="510" y1="141" x2="534" y2="141" stroke="#6A6963" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 4 -->
+  <rect x="538" y="114" width="122" height="54" rx="8" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="599" y="137" text-anchor="middle" class="f-sans t-box-title">4. Repeat</text>
+  <text x="599" y="153" text-anchor="middle" class="f-sans t-box-sub">Next poll cycle</text>
+
+  <!-- Loop-back dashed arrow -->
+  <path d="M 599 168 L 599 186 L 99 186 L 99 172" fill="none" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <rect x="275" y="177" width="150" height="17" rx="4" fill="#F0EFEB"/>
+  <text x="350" y="189" text-anchor="middle" class="f-sans t-box-sub">High cumulative turn latency</text>
+
+  <!-- Legacy Metric Box -->
+  <rect x="684" y="106" width="168" height="72" rx="10" fill="#E6E5DF" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="768" y="132" text-anchor="middle" class="f-sans t-metric">~11 min</text>
+  <text x="768" y="149" text-anchor="middle" class="f-sans t-metric-sub">OSWorld 2.1 avg. task time</text>
+  <text x="768" y="164" text-anchor="middle" class="f-sans t-box-sub">1x baseline action speed</text>
+
+  <!-- Divider -->
+  <line x1="28" y1="208" x2="852" y2="208" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- ==================== BOTTOM BAND: SKYDIVE CONTINUOUS STREAM ==================== -->
+  <text x="28" y="232" class="f-sans t-sec">02 · OpenAI Skydive Continuous Video + Audio Token Stream</text>
+  <text x="28" y="246" class="f-sans t-box-sub">Unified perception-action loop powered by GPT-6.1 Terra with real-time desktop &amp; audio context</text>
+
+  <!-- Input Stream: Video + Audio -->
+  <rect x="28" y="262" width="174" height="44" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="115" y="281" text-anchor="middle" class="f-sans t-box-title">Live Desktop Video</text>
+  <text x="115" y="296" text-anchor="middle" class="f-sans t-box-sub">Continuous frame stream</text>
+
+  <rect x="28" y="314" width="174" height="44" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="115" y="333" text-anchor="middle" class="f-sans t-box-title">Audio Token Stream</text>
+  <text x="115" y="348" text-anchor="middle" class="f-sans t-box-sub">System &amp; media audio cues</text>
+
+  <!-- Arrows from inputs to GPT-6.1 Terra -->
+  <line x1="202" y1="284" x2="236" y2="296" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="202" y1="336" x2="236" y2="324" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+  <!-- Core Model Box: GPT-6.1 Terra -->
+  <rect x="242" y="262" width="194" height="96" rx="10" fill="#1C1C1A"/>
+  <text x="339" y="293" text-anchor="middle" class="f-sans t-box-title-inv">GPT-6.1 Terra</text>
+  <text x="339" y="311" text-anchor="middle" class="f-sans t-box-sub-inv">Streaming multimodal policy</text>
+  <line x1="262" y1="322" x2="416" y2="322" stroke="#4A4944" stroke-width="0.8"/>
+  <text x="339" y="338" text-anchor="middle" class="f-sans t-box-sub-inv">Direct cursor, scroll &amp; key</text>
+  <text x="339" y="350" text-anchor="middle" class="f-sans t-box-sub-inv">trajectory emission</text>
+
+  <!-- Arrow to Safety Monitors -->
+  <line x1="436" y1="310" x2="466" y2="310" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+  <!-- Two-Tier Safety + User Input Priority -->
+  <rect x="472" y="262" width="188" height="44" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="566" y="281" text-anchor="middle" class="f-sans t-box-title">Two-Tier Safety Monitors</text>
+  <text x="566" y="296" text-anchor="middle" class="f-sans t-box-sub">Synchronous action gating</text>
+
+  <rect x="472" y="314" width="188" height="44" rx="8" fill="#F7F6F2" stroke="#4A4944" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="566" y="333" text-anchor="middle" class="f-sans t-box-title">User Input Priority</text>
+  <text x="566" y="348" text-anchor="middle" class="f-sans t-box-sub">Instant human interrupt yield</text>
+
+  <!-- Continuous feedback loop line below -->
+  <path d="M 566 364 L 566 382 L 115 382 L 115 364" fill="none" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+  <rect x="248" y="373" width="184" height="17" rx="4" fill="#F0EFEB"/>
+  <text x="340" y="385" text-anchor="middle" class="f-sans t-badge">Zero-pause real-time feedback</text>
+
+  <!-- Skydive Metric Box -->
+  <rect x="684" y="262" width="168" height="96" rx="10" fill="#1C1C1A"/>
+  <text x="768" y="293" text-anchor="middle" font-family="'Inter', sans-serif" font-size="22" font-weight="800" fill="#F0EFEB">~2 min</text>
+  <text x="768" y="312" text-anchor="middle" class="f-sans t-box-sub-inv">OSWorld 2.1 avg. task time</text>
+  <line x1="704" y1="323" x2="832" y2="323" stroke="#4A4944" stroke-width="0.8"/>
+  <text x="768" y="342" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">17x–26x faster actions</text>
+
+  <!-- Footer Source Line -->
+  <line x1="28" y1="406" x2="852" y2="406" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="28" y="424" class="f-sans t-src">ARCHITECTURE COMPARISON · OPENAI SKYDIVE (GPT-6.1 TERRA) · OSWORLD 2.1 BENCHMARK</text>
+</svg>
