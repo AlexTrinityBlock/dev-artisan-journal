@@ -214,6 +214,29 @@ docker run --rm -v "${PWD}:/src:ro" -v "$env:TEMP:/out" -w /src anchore/syft:lat
 - **指定工作目錄（`-w /src`）：** 將容器的工作目錄設為 `/src`，讓 `dir:.` 與相對輸出路徑（`sbom.cdx.json`）能直接對應至專案根目錄。
 - **隔離暫存輸出（`-v "$env:TEMP:/out"`）：** 方案 B 讓程式碼庫維持唯讀掛載（`:ro`），避免將生成的 SBOM 意外提交進版本控制，而是將檔案寫入 `$env:TEMP\sbom.cdx.json`（可用 `explorer $env:TEMP` 開啟；在 Linux/macOS 上則將 `$env:TEMP:/out` 替換為 `/tmp:/out`）。
 
+### 更多零足跡暫態（`docker run --rm` + `:ro`）輸出變化型
+
+你可以靈活組合唯讀（`:ro`）掛載、`/out` 暫存目錄、標準輸出（stdout）重導向與多重 `-o` 參數，在不汙染工作目錄的前提下完成各種跨平台盤點任務：
+
+```powershell
+# 1. 將 SPDX JSON 輸出至 $env:TEMP:/out（PowerShell，程式碼庫維持 :ro）
+docker run --rm -v "${PWD}:/src:ro" -v "$env:TEMP:/out" -w /src anchore/syft:latest dir:. --exclude ./frontend/node_modules --exclude ./backend/.venv --exclude ./.mypy_cache -o spdx-json=/out/sbom.spdx.json
+
+# 2. 單次掃描多重輸出：終端機印出表格，同時將 SPDX 與 CycloneDX 寫入 /out
+docker run --rm -v "${PWD}:/src:ro" -v "$env:TEMP:/out" -w /src anchore/syft:latest dir:. --exclude ./frontend/node_modules --exclude ./backend/.venv --exclude ./.mypy_cache -o table -o spdx-json=/out/sbom.spdx.json -o cyclonedx-json=/out/sbom.cdx.json
+
+# 4. 不掛載 /out，直接透過主機端 stdout 管線重導向（-o cyclonedx-json）
+docker run --rm -v "${PWD}:/src:ro" -w /src anchore/syft:latest dir:. --exclude ./frontend/node_modules --exclude ./backend/.venv --exclude ./.mypy_cache -o cyclonedx-json | Out-File -Encoding utf8 "$env:TEMP\sbom.cdx.json"
+
+# 5. 直接掃描遠端 OCI 映像檔並輸出至 /out（完全無須掛載原始碼）
+docker run --rm -v "$env:TEMP:/out" anchore/syft:latest registry:alpine:3.21 -o cyclonedx-json=/out/alpine.cdx.json
+```
+
+```bash
+# 3. Linux / macOS（bash/zsh）搭配 /tmp:/out（同時輸出 Syft JSON 與 PURL 清單）
+docker run --rm -v "${PWD}:/src:ro" -v "/tmp:/out" -w /src anchore/syft:latest dir:. --exclude ./frontend/node_modules --exclude ./backend/.venv --exclude ./.mypy_cache -o syft-json=/out/sbom.syft.json -o purls=/out/purls.txt
+```
+
 由於 `grype sbom:` 僅需下載輕量級漏洞資料庫，並針對已經提取好的 PURL 與 CPE 進行比對，整個產品線的夜間 CVE 重算能在數秒內完成，而非耗費數小時。
 
 ---

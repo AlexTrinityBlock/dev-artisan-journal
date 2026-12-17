@@ -214,6 +214,29 @@ Notice the two key differences from the read-only `anchore/grype` command:
 - **Working directory (`-w /src`):** Setting the container's working directory to `/src` ensures both `dir:.` and relative output paths (`sbom.cdx.json`) map directly to your project root.
 - **Isolated temp output (`-v "$env:TEMP:/out"`):** Option B keeps the repository mounted read-only (`:ro`) to prevent accidental `git add` commits of generated SBOMs, writing instead to `$env:TEMP\sbom.cdx.json` (openable via `explorer $env:TEMP`; on Linux/macOS, swap `$env:TEMP:/out` for `/tmp:/out`).
 
+### More Ephemeral (`docker run --rm` + `:ro`) Zero-Footprint Output Variants
+
+You can combine read-only (`:ro`) mounts, `/out` staging directories, stdout redirection, and multi-`-o` flags to cover common cross-platform workflows without polluting your working tree:
+
+```powershell
+# 1. SPDX JSON to $env:TEMP:/out (PowerShell, repo :ro)
+docker run --rm -v "${PWD}:/src:ro" -v "$env:TEMP:/out" -w /src anchore/syft:latest dir:. --exclude ./frontend/node_modules --exclude ./backend/.venv --exclude ./.mypy_cache -o spdx-json=/out/sbom.spdx.json
+
+# 2. Multi-output in one pass: table on terminal + both SPDX & CycloneDX files in /out
+docker run --rm -v "${PWD}:/src:ro" -v "$env:TEMP:/out" -w /src anchore/syft:latest dir:. --exclude ./frontend/node_modules --exclude ./backend/.venv --exclude ./.mypy_cache -o table -o spdx-json=/out/sbom.spdx.json -o cyclonedx-json=/out/sbom.cdx.json
+
+# 4. Stdout redirection without an /out mount (-o cyclonedx-json piped on host)
+docker run --rm -v "${PWD}:/src:ro" -w /src anchore/syft:latest dir:. --exclude ./frontend/node_modules --exclude ./backend/.venv --exclude ./.mypy_cache -o cyclonedx-json | Out-File -Encoding utf8 "$env:TEMP\sbom.cdx.json"
+
+# 5. Remote OCI registry image scan directly to /out (no source mount at all)
+docker run --rm -v "$env:TEMP:/out" anchore/syft:latest registry:alpine:3.21 -o cyclonedx-json=/out/alpine.cdx.json
+```
+
+```bash
+# 3. Linux / macOS (bash/zsh) with /tmp:/out (Syft JSON + PURL list)
+docker run --rm -v "${PWD}:/src:ro" -v "/tmp:/out" -w /src anchore/syft:latest dir:. --exclude ./frontend/node_modules --exclude ./backend/.venv --exclude ./.mypy_cache -o syft-json=/out/sbom.syft.json -o purls=/out/purls.txt
+```
+
 Because `grype sbom:` only downloads the lightweight vulnerability database and matches against already-extracted PURLs and CPEs, nightly fleet-wide CVE re-evaluations finish in seconds rather than hours.
 
 ---
