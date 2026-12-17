@@ -199,6 +199,21 @@ In this containerized workflow:
 - `--exclude ./frontend/node_modules --exclude ./backend/.venv` skips noisy or vendored dependency directories when you want to scan lockfiles/manifests or exclude specific subtrees (Syft supports `--exclude` with the exact same glob/path semantics, and `grype` embeds Syft under the hood to catalog `dir:/src`).
 - `--only-fixed` filters Grype's vulnerability output to CVEs that already have an upstream fix version available, reducing alert fatigue in CI/CD.
 
+When you want to generate an SBOM file directly with `anchore/syft:latest` on Windows PowerShell without installing Syft locally, there are two practical mount patterns:
+
+```powershell
+# Option A: Write sbom.cdx.json directly to the project root (PowerShell)
+docker run --rm -v "${PWD}:/src" -w /src anchore/syft:latest dir:. --exclude ./frontend/node_modules --exclude ./backend/.venv --exclude ./.mypy_cache -o cyclonedx-json=sbom.cdx.json
+
+# Option B: Keep the repository read-only (:ro) and write to $env:TEMP (/out)
+docker run --rm -v "${PWD}:/src:ro" -v "$env:TEMP:/out" -w /src anchore/syft:latest dir:. --exclude ./frontend/node_modules --exclude ./backend/.venv --exclude ./.mypy_cache -o cyclonedx-json=/out/sbom.cdx.json
+```
+
+Notice the two key differences from the read-only `anchore/grype` command:
+- **Writable mount (`-v "${PWD}:/src"`):** Option A omits `:ro` because Syft needs write permission to output `sbom.cdx.json` into the workspace.
+- **Working directory (`-w /src`):** Setting the container's working directory to `/src` ensures both `dir:.` and relative output paths (`sbom.cdx.json`) map directly to your project root.
+- **Isolated temp output (`-v "$env:TEMP:/out"`):** Option B keeps the repository mounted read-only (`:ro`) to prevent accidental `git add` commits of generated SBOMs, writing instead to `$env:TEMP\sbom.cdx.json` (openable via `explorer $env:TEMP`; on Linux/macOS, swap `$env:TEMP:/out` for `/tmp:/out`).
+
 Because `grype sbom:` only downloads the lightweight vulnerability database and matches against already-extracted PURLs and CPEs, nightly fleet-wide CVE re-evaluations finish in seconds rather than hours.
 
 ---

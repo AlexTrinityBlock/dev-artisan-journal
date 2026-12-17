@@ -199,6 +199,21 @@ docker run --rm -v "${PWD}:/src:ro" anchore/grype:latest dir:/src --exclude ./fr
 - `--exclude ./frontend/node_modules --exclude ./backend/.venv` 可略過雜訊較多或內含大量第三方套件的相依目錄，專注於掃描鎖定檔與清單檔（`syft` 也支援完全相同路徑與萬用字元語義的 `--exclude`，而 `grype` 在掃描 `dir:/src` 時底層正是內嵌 Syft 進行編目）。
 - `--only-fixed` 會將 Grype 的漏洞輸出過濾為「上游已提供修復版本」的 CVE，大幅降低 CI/CD 管線中的警報疲勞。
 
+如果你想在 Windows PowerShell 環境下直接透過 `anchore/syft:latest` 容器生成 SBOM 檔案而不需本機安裝，可採用以下兩種實用的掛載模式：
+
+```powershell
+# 方案 A：將 sbom.cdx.json 直接寫入專案根目錄（PowerShell）
+docker run --rm -v "${PWD}:/src" -w /src anchore/syft:latest dir:. --exclude ./frontend/node_modules --exclude ./backend/.venv --exclude ./.mypy_cache -o cyclonedx-json=sbom.cdx.json
+
+# 方案 B：維持程式碼庫唯讀（:ro），並將結果寫入 $env:TEMP（/out）避免誤提交
+docker run --rm -v "${PWD}:/src:ro" -v "$env:TEMP:/out" -w /src anchore/syft:latest dir:. --exclude ./frontend/node_modules --exclude ./backend/.venv --exclude ./.mypy_cache -o cyclonedx-json=/out/sbom.cdx.json
+```
+
+這與前述唯讀 `anchore/grype` 指令有兩項關鍵差異：
+- **可寫入掛載（`-v "${PWD}:/src"`）：** 方案 A 移除了 `:ro`，因為 Syft 需要寫入權限才能將 `sbom.cdx.json` 輸出至工作區。
+- **指定工作目錄（`-w /src`）：** 將容器的工作目錄設為 `/src`，讓 `dir:.` 與相對輸出路徑（`sbom.cdx.json`）能直接對應至專案根目錄。
+- **隔離暫存輸出（`-v "$env:TEMP:/out"`）：** 方案 B 讓程式碼庫維持唯讀掛載（`:ro`），避免將生成的 SBOM 意外提交進版本控制，而是將檔案寫入 `$env:TEMP\sbom.cdx.json`（可用 `explorer $env:TEMP` 開啟；在 Linux/macOS 上則將 `$env:TEMP:/out` 替換為 `/tmp:/out`）。
+
 由於 `grype sbom:` 僅需下載輕量級漏洞資料庫，並針對已經提取好的 PURL 與 CPE 進行比對，整個產品線的夜間 CVE 重算能在數秒內完成，而非耗費數小時。
 
 ---
