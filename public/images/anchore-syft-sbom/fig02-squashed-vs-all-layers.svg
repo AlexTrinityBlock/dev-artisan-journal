@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#18181b"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#71717a"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="480" fill="#ffffff"/>
+  <rect x="16" y="16" width="928" height="448" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#71717a" letter-spacing="1.6">FIG 02 // STEREOSCOPE LAYER RESOLUTION</text>
+  <text x="36" y="74" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="700" fill="#18181b">Container Layer Inspection: --scope squashed vs --scope all-layers</text>
+  <line x1="36" y1="90" x2="924" y2="90" stroke="#e4e4e7" stroke-width="1"/>
+
+  <!-- Left Column: OCI Image Layers -->
+  <g transform="translate(36, 110)">
+    <rect width="286" height="328" rx="4" fill="#ffffff" stroke="#27272a" stroke-width="1.5"/>
+    <rect width="286" height="38" rx="4" fill="#18181b"/>
+    <rect y="30" width="286" height="8" fill="#18181b"/>
+    <text x="14" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#ffffff">OCI IMAGE LAYER STACK</text>
+
+    <!-- Layer 3 (Top) -->
+    <rect x="14" y="54" width="258" height="74" rx="3" fill="#fafafa" stroke="#27272a" stroke-width="1.2"/>
+    <rect x="24" y="64" width="64" height="20" rx="2" fill="#18181b"/>
+    <text x="56" y="78" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff">LAYER 3</text>
+    <text x="98" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#18181b">rm /usr/bin/curl</text>
+    <text x="24" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#52525b">Whiteout: .wh.curl</text>
+    <text x="24" y="118" font-family="Inter, sans-serif" font-size="11" fill="#71717a">Marks curl deleted in upper FS</text>
+
+    <!-- Layer 2 (Middle) -->
+    <rect x="14" y="142" width="258" height="74" rx="3" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.2"/>
+    <rect x="24" y="152" width="64" height="20" rx="2" fill="#52525b"/>
+    <text x="56" y="166" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff">LAYER 2</text>
+    <text x="98" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#18181b">npm install</text>
+    <text x="24" y="190" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#52525b">+ /app/node_modules/express</text>
+    <text x="24" y="206" font-family="Inter, sans-serif" font-size="11" fill="#71717a">Adds package.json &amp; lockfile</text>
+
+    <!-- Layer 1 (Base) -->
+    <rect x="14" y="230" width="258" height="74" rx="3" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.2"/>
+    <rect x="24" y="240" width="64" height="20" rx="2" fill="#52525b"/>
+    <text x="56" y="254" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff">LAYER 1</text>
+    <text x="98" y="254" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#18181b">apk add curl</text>
+    <text x="24" y="278" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#52525b">+ /usr/bin/curl, libcurl</text>
+    <text x="24" y="294" font-family="Inter, sans-serif" font-size="11" fill="#71717a">Recorded in /lib/apk/db/installed</text>
+  </g>
+
+  <!-- Connector Paths -->
+  <path d="M 322 200 L 352 200 L 352 186 L 378 186" fill="none" stroke="#18181b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 322 340 L 352 340 L 352 356 L 378 356" fill="none" stroke="#18181b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 322 274 L 352 274 L 352 186" fill="none" stroke="#71717a" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M 322 274 L 352 274 L 352 356" fill="none" stroke="#71717a" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <!-- Right Top: squashed -->
+  <g transform="translate(382, 110)">
+    <rect width="542" height="154" rx="4" fill="#ffffff" stroke="#27272a" stroke-width="1.5"/>
+    <rect width="542" height="36" rx="4" fill="#27272a"/>
+    <rect y="28" width="542" height="8" fill="#27272a"/>
+    <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#ffffff">--scope squashed (Default)</text>
+    <text x="526" y="23" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#d4d4d8">MERGED FINAL TREE</text>
+
+    <!-- Left sub-box: Filesystem view -->
+    <rect x="16" y="50" width="248" height="88" rx="3" fill="#fafafa" stroke="#e4e4e7"/>
+    <text x="26" y="69" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#18181b">Resolved Filesystem View</text>
+    <text x="26" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#18181b">[✓] /app/node_modules/express</text>
+    <text x="26" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#71717a">[×] /usr/bin/curl (masked)</text>
+    <text x="26" y="128" font-family="Inter, sans-serif" font-size="10.5" fill="#71717a">Whiteouts hide deleted lower-layer files</text>
+
+    <!-- Arrow inside -->
+    <line x1="270" y1="94" x2="296" y2="94" stroke="#18181b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Right sub-box: SBOM Output -->
+    <rect x="300" y="50" width="226" height="88" rx="3" fill="#18181b"/>
+    <text x="312" y="70" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#a1a1aa">EMITTED SBOM ARTIFACTS</text>
+    <text x="312" y="93" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#ffffff">1. pkg:npm/express</text>
+    <text x="312" y="116" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d8">Runtime-accurate inventory</text>
+    <text x="312" y="131" font-family="Inter, sans-serif" font-size="11" fill="#a1a1aa">(curl excluded from SBOM)</text>
+  </g>
+
+  <!-- Right Bottom: all-layers -->
+  <g transform="translate(382, 284)">
+    <rect width="542" height="154" rx="4" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
+    <rect width="542" height="36" rx="4" fill="#18181b"/>
+    <rect y="28" width="542" height="8" fill="#18181b"/>
+    <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#ffffff">--scope all-layers</text>
+    <text x="526" y="23" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#d4d4d8">PER-LAYER TRAVERSAL</text>
+
+    <!-- Left sub-box: Filesystem view -->
+    <rect x="16" y="50" width="248" height="88" rx="3" fill="#fafafa" stroke="#e4e4e7"/>
+    <text x="26" y="69" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#18181b">Layer-by-Layer Resolver</text>
+    <text x="26" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#18181b">[L1] /usr/bin/curl + apk DB</text>
+    <text x="26" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#18181b">[L2] /app/node_modules/express</text>
+    <text x="26" y="128" font-family="Inter, sans-serif" font-size="10.5" fill="#71717a">Retains historical layerID provenance</text>
+
+    <!-- Arrow inside -->
+    <line x1="270" y1="94" x2="296" y2="94" stroke="#18181b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Right sub-box: SBOM Output -->
+    <rect x="300" y="50" width="226" height="88" rx="3" fill="#18181b"/>
+    <text x="312" y="70" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#a1a1aa">EMITTED SBOM ARTIFACTS</text>
+    <text x="312" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#ffffff">1. pkg:apk/alpine/curl</text>
+    <text x="312" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#ffffff">2. pkg:npm/express</text>
+    <text x="312" y="130" font-family="Inter, sans-serif" font-size="11" fill="#a1a1aa">Forensic &amp; build-history audit</text>
+  </g>
+</svg>
