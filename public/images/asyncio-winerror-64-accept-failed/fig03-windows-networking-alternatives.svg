@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#FFFFFF"/>
+  <rect x="16" y="16" width="928" height="508" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+
+  <!-- Header -->
+  <text x="36" y="48" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" letter-spacing="-0.3">Production mitigations bypass CPython's legacy Proactor accept loop</text>
+  <text x="36" y="68" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="400" fill="#475569">Architectural comparison · 5 Windows &amp; hybrid deployment options for Python &lt;= 3.13</text>
+  <line x1="36" y1="82" x2="924" y2="82" stroke="#E2E8F0" stroke-width="0.8"/>
+
+  <!-- Table Header Row (y=98..126) -->
+  <rect x="36" y="98" width="888" height="28" fill="#0F172A"/>
+  <text x="48" y="116" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">OPTION / ARCHITECTURE</text>
+  <text x="278" y="116" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">I/O ENGINE</text>
+  <text x="434" y="116" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">WINERROR 64 IMMUNITY</text>
+  <text x="644" y="116" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">KEY TRADE-OFF</text>
+  <text x="816" y="116" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">VERDICT</text>
+
+  <!-- Row 1: Granian -->
+  <g transform="translate(36, 132)">
+    <rect x="0" y="0" width="888" height="66" fill="#FFFFFF" stroke="#0F172A" stroke-width="1"/>
+    <text x="12" y="26" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#0F172A">1. Granian</text>
+    <text x="12" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">Rust ASGI/WSGI server</text>
+
+    <text x="242" y="26" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#0F172A">Tokio + Hyper</text>
+    <text x="242" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">Rust native IOCP</text>
+
+    <text x="398" y="26" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11" font-weight="600" fill="#0F172A">Full Immunity</text>
+    <text x="398" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">Bypasses asyncio accept loop</text>
+
+    <text x="608" y="26" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#0F172A">Replaces Uvicorn</text>
+    <text x="608" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">CLI / config migration</text>
+
+    <rect x="774" y="18" width="102" height="28" fill="#0F172A"/>
+    <text x="825" y="36" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">RECOMMENDED</text>
+  </g>
+
+  <!-- Row 2: winloop -->
+  <g transform="translate(36, 206)">
+    <rect x="0" y="0" width="888" height="66" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+    <text x="12" y="26" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#0F172A">2. winloop</text>
+    <text x="12" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">uvloop port for Windows</text>
+
+    <text x="242" y="26" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#0F172A">libuv (C-ext)</text>
+    <text x="242" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">Drop-in event loop</text>
+
+    <text x="398" y="26" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11" font-weight="600" fill="#0F172A">Full Immunity</text>
+    <text x="398" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">libuv ignores client RST</text>
+
+    <text x="608" y="26" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#0F172A">Native wheel dep</text>
+    <text x="608" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">Keep Uvicorn / FastAPI</text>
+
+    <rect x="774" y="18" width="102" height="28" fill="#475569"/>
+    <text x="825" y="36" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">DROP-IN FIX</text>
+  </g>
+
+  <!-- Row 3: WindowsSelectorEventLoopPolicy -->
+  <g transform="translate(36, 280)">
+    <rect x="0" y="0" width="888" height="66" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+    <text x="12" y="26" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">3. Selector Policy</text>
+    <text x="12" y="45" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#475569">WindowsSelectorEventLoop</text>
+
+    <text x="242" y="26" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#0F172A">Winsock select()</text>
+    <text x="242" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">Built-in stdlib policy</text>
+
+    <text x="398" y="26" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11" font-weight="600" fill="#0F172A">Immune to Bug</text>
+    <text x="398" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">Avoids Proactor path</text>
+
+    <text x="608" y="26" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">512 FD_SETSIZE cap</text>
+    <text x="608" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">No subprocess pipes</text>
+
+    <rect x="774" y="18" width="102" height="28" fill="#E2E8F0"/>
+    <text x="825" y="36" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#0F172A">LOW CONC.</text>
+  </g>
+
+  <!-- Row 4: Linux Container / WSL2 + IIS ARR -->
+  <g transform="translate(36, 354)">
+    <rect x="0" y="0" width="888" height="66" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+    <text x="12" y="26" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#0F172A">4. Linux / WSL2 + ARR</text>
+    <text x="12" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">Container behind IIS ARR</text>
+
+    <text x="242" y="26" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#0F172A">Linux epoll</text>
+    <text x="242" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">uvloop / POSIX</text>
+
+    <text x="398" y="26" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11" font-weight="600" fill="#0F172A">Full Immunity</text>
+    <text x="398" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">No Windows AcceptEx</text>
+
+    <text x="608" y="26" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#0F172A">Container / WSL2 ops</text>
+    <text x="608" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">Matches Linux prod</text>
+
+    <rect x="774" y="18" width="102" height="28" fill="#E2E8F0"/>
+    <text x="825" y="36" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#0F172A">CLOUD PARITY</text>
+  </g>
+
+  <!-- Row 5: Defensive Subclass + Active Probe -->
+  <g transform="translate(36, 428)">
+    <rect x="0" y="0" width="888" height="66" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8" stroke-dasharray="3 2"/>
+    <text x="12" y="26" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">5. Subclass + /healthz</text>
+    <text x="12" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">Monkey-patch + watchdog</text>
+
+    <text x="242" y="26" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#0F172A">Proactor (Patched)</text>
+    <text x="242" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">Overrides sock_accept</text>
+
+    <text x="398" y="26" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11" font-weight="600" fill="#0F172A">Mitigated</text>
+    <text x="398" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">Backports PR #161238</text>
+
+    <text x="608" y="26" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#0F172A">Private API coupling</text>
+    <text x="608" y="45" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#475569">Bridge until Python 3.14</text>
+
+    <rect x="774" y="18" width="102" height="28" fill="#F8FAFC" stroke="#475569" stroke-width="0.9"/>
+    <text x="825" y="36" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#475569">LEGACY PATCH</text>
+  </g>
+
+  <!-- Footer Source Line -->
+  <text x="36" y="514" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="500" fill="#64748B" letter-spacing="1.1">MITIGATION MATRIX · WINDOWS PRODUCTION ASGI/WSGI DEPLOYMENT · CPYTHON &lt;= 3.13</text>
+</svg>
