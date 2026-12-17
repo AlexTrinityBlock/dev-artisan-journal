@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="960" height="500" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="24" y="28" font-size="11" font-weight="600" letter-spacing="1.5" fill="#64748b">FIG 02 // EVALUATION FRAMEWORK</text>
+  <text x="24" y="52" font-size="18" font-weight="700" fill="#0f172a">LiveAV-Bench: Real-Time Audio-Visual Duplex Evaluation</text>
+  <line x1="24" y1="64" x2="936" y2="64" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Column 1: Dataset Corpus -->
+  <rect x="24" y="84" width="216" height="392" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="110" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#334155">1. CORPUS INPUT</text>
+  <text x="40" y="128" font-size="11" fill="#64748b">Continuous 3-track AV streams</text>
+
+  <!-- Stat Card 1 -->
+  <rect x="40" y="148" width="184" height="82" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+  <text x="54" y="178" font-size="24" font-weight="700" fill="#0f172a">861 Tapes</text>
+  <text x="54" y="200" font-size="12" font-weight="600" fill="#334155">16.4 hours total</text>
+  <text x="54" y="217" font-size="10.5" fill="#64748b">Unscripted live sessions</text>
+
+  <!-- Stat Card 2 -->
+  <rect x="40" y="246" width="184" height="82" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+  <text x="54" y="276" font-size="24" font-weight="700" fill="#0f172a">1,944</text>
+  <text x="54" y="298" font-size="12" font-weight="600" fill="#334155">Annotated Moments</text>
+  <text x="54" y="315" font-size="10.5" fill="#64748b">Barge-ins, cues, proactivity</text>
+
+  <!-- Stat Card 3 -->
+  <rect x="40" y="344" width="184" height="82" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+  <text x="54" y="374" font-size="24" font-weight="700" fill="#0f172a">13</text>
+  <text x="54" y="396" font-size="12" font-weight="600" fill="#334155">Real-World Scenarios</text>
+  <text x="54" y="413" font-size="10.5" fill="#64748b">DIY, tutoring, nav, cooking</text>
+
+  <text x="40" y="454" font-size="10.5" fill="#64748b">Synchronized audio + video</text>
+
+  <!-- Arrows: Col 1 -> Col 2 -->
+  <line x1="240" y1="145" x2="268" y2="145" stroke="#334155" stroke-width="1.2"/>
+  <polygon points="268,141 275,145 268,149" fill="#334155"/>
+  <line x1="240" y1="280" x2="268" y2="280" stroke="#334155" stroke-width="1.2"/>
+  <polygon points="268,276 275,280 268,284" fill="#334155"/>
+  <line x1="240" y1="415" x2="268" y2="415" stroke="#334155" stroke-width="1.2"/>
+  <polygon points="268,411 275,415 268,419" fill="#334155"/>
+
+  <!-- Column 2: Three Pillars -->
+  <!-- Pillar 1: NATURAL -->
+  <rect x="276" y="84" width="396" height="122" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="292" y="98" width="96" height="22" rx="3" fill="#0f172a"/>
+  <text x="340" y="113" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">NATURAL</text>
+  <text x="400" y="113" font-size="11.5" font-weight="700" fill="#334155">Weight: 0.40</text>
+  <text x="292" y="142" font-size="12" font-weight="600" fill="#0f172a">Backchanneling: 97.0 vs. 35.7</text>
+  <text x="292" y="160" font-size="11" fill="#475569">Holds floor on "mm-hmm" without spurious cutoffs</text>
+  <text x="292" y="180" font-size="12" font-weight="600" fill="#0f172a">Yields to Barge-in: Gradual 1.11s vs. Hard Flush 0.24s</text>
+  <text x="292" y="196" font-size="10.5" fill="#64748b">Human-like cadence trade-off over abrupt audio truncation</text>
+
+  <!-- Pillar 2: SMART -->
+  <rect x="276" y="219" width="396" height="122" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="292" y="233" width="96" height="22" rx="3" fill="#334155"/>
+  <text x="340" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">SMART</text>
+  <text x="400" y="248" font-size="11.5" font-weight="700" fill="#334155">Weight: 0.40</text>
+  <text x="292" y="277" font-size="12" font-weight="600" fill="#0f172a">Proactivity Gap: 29.3 pts</text>
+  <text x="292" y="295" font-size="11" fill="#475569">Speaks up unprompted when visual errors occur</text>
+  <text x="292" y="315" font-size="12" font-weight="600" fill="#0f172a">Continuous Visual Grounding</text>
+  <text x="292" y="331" font-size="10.5" fill="#64748b">Tracks changing state across frames while conversing</text>
+
+  <!-- Pillar 3: FAST -->
+  <rect x="276" y="354" width="396" height="122" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="292" y="368" width="96" height="22" rx="3" fill="#64748b"/>
+  <text x="340" y="383" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">FAST</text>
+  <text x="400" y="383" font-size="11.5" font-weight="700" fill="#334155">Weight: 0.20</text>
+  <text x="292" y="412" font-size="12" font-weight="600" fill="#0f172a">TTFA Latency: 0.6s vs. 2.2s</text>
+  <text x="292" y="430" font-size="11" fill="#475569">Time-To-First-Audio without VAD silence-wait penalty</text>
+  <text x="292" y="450" font-size="12" font-weight="600" fill="#0f172a">3.7x Faster Turn Response</text>
+  <text x="292" y="466" font-size="10.5" fill="#64748b">Streaming token-to-audio synthesis</text>
+
+  <!-- Arrows: Col 2 -> Col 3 -->
+  <line x1="672" y1="145" x2="698" y2="145" stroke="#0f172a" stroke-width="1.2"/>
+  <polygon points="698,141 705,145 698,149" fill="#0f172a"/>
+  <line x1="672" y1="280" x2="698" y2="280" stroke="#0f172a" stroke-width="1.2"/>
+  <polygon points="698,276 705,280 698,284" fill="#0f172a"/>
+  <line x1="672" y1="415" x2="698" y2="415" stroke="#0f172a" stroke-width="1.2"/>
+  <polygon points="698,411 705,415 698,419" fill="#0f172a"/>
+
+  <!-- Column 3: Composite Index -->
+  <rect x="706" y="84" width="230" height="202" rx="6" fill="#0f172a"/>
+  <text x="724" y="112" font-size="11" font-weight="700" letter-spacing="0.8" fill="#cbd5e1">3. GEOMETRIC INDEX</text>
+  <text x="724" y="138" font-size="15" font-weight="700" fill="#ffffff">LiveAV-Bench Score</text>
+  <line x1="724" y1="152" x2="918" y2="152" stroke="#334155" stroke-width="1"/>
+
+  <rect x="724" y="168" width="194" height="58" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="821" y="191" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">Index =</text>
+  <text x="821" y="212" text-anchor="middle" font-size="11.2" font-weight="700" fill="#e2e8f0">Natural⁰·⁴⁰ × Smart⁰·⁴⁰ × Fast⁰·²⁰</text>
+
+  <text x="724" y="250" font-size="11" fill="#cbd5e1">Geometric mean penalizes</text>
+  <text x="724" y="266" font-size="11" fill="#cbd5e1">weakness in any single pillar.</text>
+
+  <!-- Trade-off Summary Box -->
+  <rect x="706" y="302" width="230" height="174" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+  <text x="724" y="328" font-size="11.5" font-weight="700" letter-spacing="0.5" fill="#0f172a">KEY DESIGN TRADE-OFF</text>
+  <line x1="724" y1="338" x2="918" y2="338" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="724" y="360" font-size="11.5" font-weight="700" fill="#0f172a">Full-Duplex (duplex-1)</text>
+  <text x="724" y="376" font-size="10.5" fill="#334155">• 0.6s TTFA | 97.0 backchannel</text>
+  <text x="724" y="392" font-size="10.5" fill="#334155">• 1.11s gradual yield</text>
+  <text x="724" y="420" font-size="11.5" font-weight="700" fill="#64748b">Turn-Based Baseline</text>
+  <text x="724" y="436" font-size="10.5" fill="#64748b">• 2.2s TTFA | 35.7 backchannel</text>
+  <text x="724" y="452" font-size="10.5" fill="#64748b">• 0.24s hard flush (abrupt)</text>
+</svg>
