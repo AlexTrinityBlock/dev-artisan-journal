@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-label="传统截图循环 Computer Use 与 OpenAI Skydive 连续视频及音频 Token 流架构对比">
+  <defs>
+    <style>
+      .f-sans { font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      .t-title { font-size: 16.5px; font-weight: 700; fill: #1C1C1A; letter-spacing: -0.02em; }
+      .t-sub { font-size: 11.5px; font-weight: 400; fill: #6A6963; }
+      .t-sec { font-size: 11px; font-weight: 700; fill: #1C1C1A; letter-spacing: 0.06em; text-transform: uppercase; }
+      .t-sec-muted { font-size: 11px; font-weight: 700; fill: #4A4944; letter-spacing: 0.06em; text-transform: uppercase; }
+      .t-box-title { font-size: 12px; font-weight: 700; fill: #1C1C1A; }
+      .t-box-title-inv { font-size: 12px; font-weight: 700; fill: #F0EFEB; }
+      .t-box-sub { font-size: 10px; font-weight: 400; fill: #6A6963; }
+      .t-box-sub-inv { font-size: 10px; font-weight: 400; fill: #C6C5BF; }
+      .t-metric { font-size: 18px; font-weight: 800; fill: #1C1C1A; letter-spacing: -0.02em; }
+      .t-metric-sub { font-size: 10px; font-weight: 600; fill: #6A6963; }
+      .t-badge { font-size: 9.5px; font-weight: 700; fill: #1C1C1A; letter-spacing: 0.04em; text-transform: uppercase; }
+      .t-src { font-size: 9.5px; font-weight: 500; fill: #8F8E88; letter-spacing: 0.08em; text-transform: uppercase; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <!-- Background Card -->
+  <rect x="0" y="0" width="880" height="440" rx="16" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="879" height="439" rx="16" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="34" class="f-sans t-title">连续多模态流消除截图循环瓶颈</text>
+  <text x="28" y="52" class="f-sans t-sub">离散回合制轮询 vs. GPT-6.1 Terra 实时视频与音频 Token 流（搭配同步安全监控）</text>
+  <line x1="28" y1="66" x2="852" y2="66" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- ==================== TOP BAND: LEGACY SCREENSHOT-LOOP ==================== -->
+  <text x="28" y="88" class="f-sans t-sec-muted">01 · 传统截图循环 Computer Use</text>
+  <text x="28" y="102" class="f-sans t-box-sub">停等式循环：模型在每次画面截取与往返推理期间均需阻塞等待</text>
+
+  <!-- Step 1 -->
+  <rect x="28" y="114" width="142" height="54" rx="8" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="99" y="137" text-anchor="middle" class="f-sans t-box-title">1. 请求画面</text>
+  <text x="99" y="153" text-anchor="middle" class="f-sans t-box-sub">截取静态 PNG</text>
+
+  <line x1="170" y1="141" x2="194" y2="141" stroke="#6A6963" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 2 -->
+  <rect x="198" y="114" width="142" height="54" rx="8" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="269" y="137" text-anchor="middle" class="f-sans t-box-title">2. 等待与编码</text>
+  <text x="269" y="153" text-anchor="middle" class="f-sans t-box-sub">上传 + 视觉推理</text>
+
+  <line x1="340" y1="141" x2="364" y2="141" stroke="#6A6963" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 3 -->
+  <rect x="368" y="114" width="142" height="54" rx="8" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="439" y="137" text-anchor="middle" class="f-sans t-box-title">3. 单一动作</text>
+  <text x="439" y="153" text-anchor="middle" class="f-sans t-box-sub">点击或按键输入</text>
+
+  <line x1="510" y1="141" x2="534" y2="141" stroke="#6A6963" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 4 -->
+  <rect x="538" y="114" width="122" height="54" rx="8" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="599" y="137" text-anchor="middle" class="f-sans t-box-title">4. 重复循环</text>
+  <text x="599" y="153" text-anchor="middle" class="f-sans t-box-sub">下一轮轮询周期</text>
+
+  <!-- Loop-back dashed arrow -->
+  <path d="M 599 168 L 599 186 L 99 186 L 99 172" fill="none" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <rect x="275" y="177" width="150" height="17" rx="4" fill="#F0EFEB"/>
+  <text x="350" y="189" text-anchor="middle" class="f-sans t-box-sub">累积回合延迟高</text>
+
+  <!-- Legacy Metric Box -->
+  <rect x="684" y="106" width="168" height="72" rx="10" fill="#E6E5DF" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="768" y="132" text-anchor="middle" class="f-sans t-metric">~11 分钟</text>
+  <text x="768" y="149" text-anchor="middle" class="f-sans t-metric-sub">OSWorld 2.1 平均任务耗时</text>
+  <text x="768" y="164" text-anchor="middle" class="f-sans t-box-sub">1x 基准动作速度</text>
+
+  <!-- Divider -->
+  <line x1="28" y1="208" x2="852" y2="208" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- ==================== BOTTOM BAND: SKYDIVE CONTINUOUS STREAM ==================== -->
+  <text x="28" y="232" class="f-sans t-sec">02 · OpenAI Skydive 连续视频 + 音频 Token 流</text>
+  <text x="28" y="246" class="f-sans t-box-sub">由 GPT-6.1 Terra 驱动的统一感知—行动循环，具备实时桌面与音频上下文</text>
+
+  <!-- Input Stream: Video + Audio -->
+  <rect x="28" y="262" width="174" height="44" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="115" y="281" text-anchor="middle" class="f-sans t-box-title">实时桌面视频</text>
+  <text x="115" y="296" text-anchor="middle" class="f-sans t-box-sub">连续帧流</text>
+
+  <rect x="28" y="314" width="174" height="44" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="115" y="333" text-anchor="middle" class="f-sans t-box-title">音频 Token 流</text>
+  <text x="115" y="348" text-anchor="middle" class="f-sans t-box-sub">系统与媒体音频线索</text>
+
+  <!-- Arrows from inputs to GPT-6.1 Terra -->
+  <line x1="202" y1="284" x2="236" y2="296" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="202" y1="336" x2="236" y2="324" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+  <!-- Core Model Box: GPT-6.1 Terra -->
+  <rect x="242" y="262" width="194" height="96" rx="10" fill="#1C1C1A"/>
+  <text x="339" y="293" text-anchor="middle" class="f-sans t-box-title-inv">GPT-6.1 Terra</text>
+  <text x="339" y="311" text-anchor="middle" class="f-sans t-box-sub-inv">流式多模态策略</text>
+  <line x1="262" y1="322" x2="416" y2="322" stroke="#4A4944" stroke-width="0.8"/>
+  <text x="339" y="338" text-anchor="middle" class="f-sans t-box-sub-inv">直接输出光标、滚动</text>
+  <text x="339" y="350" text-anchor="middle" class="f-sans t-box-sub-inv">与按键操作轨迹</text>
+
+  <!-- Arrow to Safety Monitors -->
+  <line x1="436" y1="310" x2="466" y2="310" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+  <!-- Two-Tier Safety + User Input Priority -->
+  <rect x="472" y="262" width="188" height="44" rx="8" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="566" y="281" text-anchor="middle" class="f-sans t-box-title">双层安全监控</text>
+  <text x="566" y="296" text-anchor="middle" class="f-sans t-box-sub">同步动作门控</text>
+
+  <rect x="472" y="314" width="188" height="44" rx="8" fill="#F7F6F2" stroke="#4A4944" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="566" y="333" text-anchor="middle" class="f-sans t-box-title">用户输入优先</text>
+  <text x="566" y="348" text-anchor="middle" class="f-sans t-box-sub">实时人工中断让权</text>
+
+  <!-- Continuous feedback loop line below -->
+  <path d="M 566 364 L 566 382 L 115 382 L 115 364" fill="none" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+  <rect x="248" y="373" width="184" height="17" rx="4" fill="#F0EFEB"/>
+  <text x="340" y="385" text-anchor="middle" class="f-sans t-badge">零停顿实时反馈</text>
+
+  <!-- Skydive Metric Box -->
+  <rect x="684" y="262" width="168" height="96" rx="10" fill="#1C1C1A"/>
+  <text x="768" y="293" text-anchor="middle" font-family="'Inter', 'Noto Sans SC', sans-serif" font-size="22" font-weight="800" fill="#F0EFEB">~2 分钟</text>
+  <text x="768" y="312" text-anchor="middle" class="f-sans t-box-sub-inv">OSWorld 2.1 平均任务耗时</text>
+  <line x1="704" y1="323" x2="832" y2="323" stroke="#4A4944" stroke-width="0.8"/>
+  <text x="768" y="342" text-anchor="middle" font-family="'Inter', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">动作提速 17x–26x</text>
+
+  <!-- Footer Source Line -->
+  <line x1="28" y1="406" x2="852" y2="406" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="28" y="424" class="f-sans t-src">架构对比 · OPENAI SKYDIVE (GPT-6.1 TERRA) · OSWORLD 2.1 基准测试</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">Fairwind Beacon 访问管控与 Gemini 4 安全架构</title>
+  <desc id="desc">四阶段访问管线：从授权防御者经由抗网络钓鱼 MFA 与 CISO 审查进入 Fairwind Beacon 分级与搭载 CodeMender 及 Wiz Red Agent 的 Gemini Titanium，底层由 Gemini 4 永远开启的 CBRN 与防蒸馏安全防护以及可配置网络滥用控制提供保障。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="880" height="440" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="879" height="439" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" letter-spacing="-0.2" fill="#1C1C1A">FAIRWIND BEACON 访问管控与安全架构</text>
+  <text x="28" y="56" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">针对 Gemini Titanium 的分级防御者闸道、CISO 审查与 Gemini 4 安全控制</text>
+  <line x1="28" y1="68" x2="852" y2="68" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Stage 01: Authorized Defender -->
+  <rect x="28" y="88" width="176" height="154" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="42" y="109" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#8F8E88">01 / 调用端</text>
+  <text x="40" y="131" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">授权防御者</text>
+  <line x1="40" y1="143" x2="192" y2="143" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="40" y="164" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10.5" font-weight="500" fill="#4A4944">• 关键基础设施</text>
+  <text x="40" y="186" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10.5" font-weight="500" fill="#4A4944">• 企业 SecOps 团队</text>
+  <text x="40" y="208" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10.5" font-weight="500" fill="#4A4944">• 开源项目维护者</text>
+  <text x="40" y="229" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10" font-weight="400" fill="#8F8E88">经组织验证之请求</text>
+
+  <!-- Arrow 01 -> 02 -->
+  <line x1="204" y1="165" x2="241" y2="165" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Stage 02: Identity & Vetting Gate -->
+  <rect x="244" y="88" width="176" height="154" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2"/>
+  <text x="258" y="109" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#6A6963">02 / 身份闸道</text>
+  <text x="256" y="131" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">MFA 与 CISO 审查</text>
+  <line x1="256" y1="143" x2="408" y2="143" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="256" y="164" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10.5" font-weight="500" fill="#4A4944">• 抗网络钓鱼 MFA</text>
+  <text x="256" y="186" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10.5" font-weight="500" fill="#4A4944">• CISO 层级签核</text>
+  <text x="256" y="208" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10.5" font-weight="500" fill="#4A4944">• 组织信任验证</text>
+  <text x="256" y="229" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10" font-weight="400" fill="#8F8E88">强制使用硬件密钥</text>
+
+  <!-- Arrow 02 -> 03 -->
+  <line x1="420" y1="165" x2="457" y2="165" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Stage 03: Fairwind Beacon Tier (Primary Highlight) -->
+  <rect x="460" y="88" width="176" height="154" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="474" y="109" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#B0AFA9">03 / 访问分级</text>
+  <text x="474" y="131" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="13.5" font-weight="700" fill="#F0EFEB">Fairwind Beacon</text>
+  <line x1="474" y1="143" x2="622" y2="143" stroke="#4A4944" stroke-width="1"/>
+  <text x="474" y="164" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10.5" font-weight="500" fill="#DEDDD6">• 限定防御者额度</text>
+  <text x="474" y="186" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10.5" font-weight="500" fill="#DEDDD6">• 受政策约束会话</text>
+  <text x="474" y="208" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10.5" font-weight="500" fill="#DEDDD6">• 审计与滥用遥测</text>
+  <text x="474" y="229" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10" font-weight="400" fill="#8F8E88">闸控式能力解锁</text>
+
+  <!-- Arrow 03 -> 04 -->
+  <line x1="636" y1="165" x2="673" y2="165" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Stage 04: Gemini Titanium + Defensive Agents -->
+  <rect x="676" y="88" width="176" height="154" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
+  <text x="690" y="109" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#6A6963">04 / 运行环境</text>
+  <text x="690" y="131" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">Gemini Titanium</text>
+  <line x1="690" y1="143" x2="838" y2="143" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="690" y="164" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#1C1C1A">• CodeMender</text>
+  <text x="690" y="186" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#1C1C1A">• Wiz Red Agent</text>
+  <text x="690" y="208" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10.5" font-weight="500" fill="#4A4944">• 自主渗透测试</text>
+  <text x="690" y="229" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10" font-weight="400" fill="#8F8E88">修补与漏洞分流</text>
+
+  <!-- Vertical enforcement connectors to Safety Control Plane -->
+  <line x1="548" y1="242" x2="548" y2="275" stroke="#6A6963" stroke-width="1.1" stroke-dasharray="3,3" marker-end="url(#arrow-muted)"/>
+  <line x1="764" y1="242" x2="764" y2="275" stroke="#6A6963" stroke-width="1.1" stroke-dasharray="3,3" marker-end="url(#arrow-muted)"/>
+
+  <!-- Lower Control Plane: Left (Always-On Gemini 4 Safety) -->
+  <rect x="28" y="278" width="392" height="114" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="44" y="300" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10" font-weight="700" letter-spacing="0.5" fill="#1C1C1A">GEMINI 4 永远开启安全防护（不可覆写）</text>
+  <line x1="44" y1="310" x2="404" y2="310" stroke="#D3D2CA" stroke-width="1"/>
+  <text x="44" y="332" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#1C1C1A">• CBRN 与大规模杀伤性武器硬性拒绝</text>
+  <text x="54" y="348" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10" font-weight="400" fill="#6A6963">严格执行化学、生物、辐射与核子威胁护栏</text>
+  <text x="44" y="369" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#1C1C1A">• 防蒸馏保护机制</text>
+  <text x="54" y="384" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10" font-weight="400" fill="#6A6963">跨所有分级防止未经授权的能力萃取</text>
+
+  <!-- Lower Control Plane: Right (Configurable Cyber-Misuse Controls) -->
+  <rect x="460" y="278" width="392" height="114" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <text x="476" y="300" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10" font-weight="700" letter-spacing="0.5" fill="#1C1C1A">可配置网络滥用控制</text>
+  <line x1="476" y1="310" x2="836" y2="310" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="476" y="332" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#1C1C1A">• 双重用途漏洞利用授权</text>
+  <text x="486" y="348" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10" font-weight="400" fill="#6A6963">仅为通过 Beacon 审查的防御者解锁攻击性 PoC 合成</text>
+  <text x="476" y="369" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#1C1C1A">• 范围与目标绑定</text>
+  <text x="486" y="384" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="10" font-weight="400" fill="#6A6963">将自主渗透测试限制于授权资产与沙盒环境内</text>
+
+  <!-- Footer -->
+  <line x1="28" y1="406" x2="852" y2="406" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="28" y="424" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#8F8E88">系统架构图 · FAIRWIND BEACON 访问分级与 GEMINI 4 安全层</text>
+</svg>

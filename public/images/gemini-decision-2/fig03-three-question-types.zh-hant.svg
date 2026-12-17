@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400">
+  <!-- Paper Card Ground -->
+  <rect x="0" y="0" width="880" height="400" rx="20" fill="#F0EFEB"/>
+  <rect x="14" y="14" width="852" height="372" rx="14" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="48" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">Decisions API：三種型別化問題原語</text>
+  <text x="36" y="68" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">每次查詢皆指定型別化評估頭，無須生成文字即可回傳校準機率分布</text>
+  <line x1="36" y1="82" x2="844" y2="82" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- CARD 1: noul (Yes/No) -->
+  <polygon points="36,102 276,102 288,114 288,348 36,348" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="54" y="126" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#8F8E88">原語 01</text>
+  <text x="54" y="150" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="17" font-weight="800" fill="#1C1C1A">noul</text>
+  <text x="104" y="150" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" fill="#6A6963">二元 是 / 否</text>
+  <line x1="54" y1="164" x2="270" y2="164" stroke="#DEDDD6" stroke-width="1"/>
+
+  <text x="54" y="186" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#4A4944">輸出：P(是) ∈ [0.00, 1.00]</text>
+  <!-- Binary probability bar -->
+  <rect x="54" y="198" width="216" height="22" rx="4" fill="#DEDDD6"/>
+  <rect x="54" y="198" width="181" height="22" rx="4" fill="#1C1C1A"/>
+  <text x="64" y="213" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" fill="#F0EFEB">是 · 0.84</text>
+  <text x="262" y="213" text-anchor="end" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="#4A4944">0.16</text>
+
+  <text x="54" y="246" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">關鍵特性</text>
+  <text x="54" y="265" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">• 區間 [0, 1] 連續純量</text>
+  <text x="54" y="283" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">• 可調閾值平衡精確率與召回率</text>
+  <line x1="54" y1="300" x2="270" y2="300" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="54" y="319" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#6A6963">用途：合規護欄、事實查核、</text>
+  <text x="54" y="334" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#6A6963">幻覺檢測與安全閘門</text>
+
+  <!-- CARD 2: choice (2-255 Options) -->
+  <polygon points="314,102 554,102 566,114 566,348 314,348" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="332" y="126" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#8F8E88">原語 02</text>
+  <text x="332" y="150" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="17" font-weight="800" fill="#1C1C1A">choice</text>
+  <text x="396" y="150" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" fill="#6A6963">2–255 個離散選項</text>
+  <line x1="332" y1="164" x2="548" y2="164" stroke="#DEDDD6" stroke-width="1"/>
+
+  <text x="332" y="186" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#4A4944">輸出：Softmax 總和 = 1.00</text>
+  <!-- Choice bars -->
+  <text x="332" y="206" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="#1C1C1A">A</text>
+  <rect x="348" y="196" width="134" height="12" rx="3" fill="#1C1C1A"/>
+  <text x="548" y="206" text-anchor="end" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="#1C1C1A">0.62</text>
+
+  <text x="332" y="224" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#4A4944">B</text>
+  <rect x="348" y="214" width="52" height="12" rx="3" fill="#6A6963"/>
+  <text x="548" y="224" text-anchor="end" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#4A4944">0.24</text>
+
+  <text x="332" y="242" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#8F8E88">C</text>
+  <rect x="348" y="232" width="20" height="12" rx="3" fill="#B0AFA9"/>
+  <text x="548" y="242" text-anchor="end" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#8F8E88">0.09</text>
+
+  <text x="332" y="268" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">關鍵特性</text>
+  <text x="332" y="286" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="400" fill="#4A4944">• 互斥離散選項分布</text>
+  <line x1="332" y1="300" x2="548" y2="300" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="332" y="319" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#6A6963">用途：意圖分類、工具路由、</text>
+  <text x="332" y="334" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#6A6963">多選題問答</text>
+
+  <!-- CARD 3: score (2-255 Ordered Rubric) - Dark Focal Card -->
+  <polygon points="592,102 832,102 844,114 844,348 592,348" fill="#1C1C1A"/>
+  <text x="610" y="126" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#8F8E88">原語 03</text>
+  <text x="610" y="150" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="17" font-weight="800" fill="#F0EFEB">score</text>
+  <text x="666" y="150" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" fill="#B0AFA9">2–255 個有序量表等級</text>
+  <line x1="610" y1="164" x2="826" y2="164" stroke="#2E2D29" stroke-width="1"/>
+
+  <text x="610" y="186" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#DCDAD2">輸出：期望 score + 離散度</text>
+  <!-- Rubric level histogram -->
+  <rect x="614" y="232" width="28" height="8" rx="2" fill="#4A4944"/>
+  <rect x="652" y="226" width="28" height="14" rx="2" fill="#6A6963"/>
+  <rect x="690" y="216" width="28" height="24" rx="2" fill="#8F8E88"/>
+  <rect x="728" y="198" width="28" height="42" rx="2" fill="#F0EFEB"/>
+  <rect x="766" y="206" width="28" height="34" rx="2" fill="#DCDAD2"/>
+  <text x="628" y="254" text-anchor="middle" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">1</text>
+  <text x="666" y="254" text-anchor="middle" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" fill="#8F8E88">2</text>
+  <text x="704" y="254" text-anchor="middle" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" fill="#B0AFA9">3</text>
+  <text x="742" y="254" text-anchor="middle" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="800" fill="#F0EFEB">4</text>
+  <text x="780" y="254" text-anchor="middle" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" fill="#DCDAD2">5</text>
+
+  <rect x="610" y="264" width="216" height="24" rx="4" fill="#2E2D29"/>
+  <text x="718" y="280" text-anchor="middle" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="#F0EFEB">E[s] = 4.18 · 離散度感知 confidence</text>
+
+  <line x1="610" y1="300" x2="826" y2="300" stroke="#2E2D29" stroke-width="1"/>
+  <text x="610" y="319" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#B0AFA9">用途：量表評分、搜尋重排、</text>
+  <text x="610" y="334" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#B0AFA9">獎勵模型（Reward Modeling）</text>
+
+  <!-- Footer Source -->
+  <text x="36" y="374" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">資料來源：GOOGLE DEEPMIND · DECISIONS API 規格文件（2026）</text>
+</svg>

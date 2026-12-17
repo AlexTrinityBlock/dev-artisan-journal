@@ -56,7 +56,7 @@ cardImageAlt: "OpenAI Skydive 與 GPT-6.1 Terra 驅動 macOS 即時電腦操控�
 傳統 AI 電腦操控代理受限於結構性的**離散回合制輪詢（Discrete Turn-Based Polling）**瓶頸：每點擊一次滑鼠，就必須重新截圖、編碼、等待模型吐出單一座標指令、執行點擊，再拍一次截圖確認結果。即使單次推論不慢，只要任務需要 30 到 60 個步驟，整個流程就會拖成 11 分鐘的漫長等待。
 
 <figure class="mfig">
-  <img src="/images/gpt-skydive/fig04-streaming-vs-screenshot-loop.svg" alt="黑白極簡架構對比圖，比較傳統截圖迴圈 Computer Use（OSWorld 2.1 平均耗時約 11 分鐘，1x 基準）與 OpenAI Skydive 連續視訊與音訊 Token 串流（OSWorld 2.1 平均耗時約 2 分鐘，動作提速 17 倍至 26 倍）" width="880" height="440" loading="lazy" />
+  <img src="/images/gpt-skydive/fig04-streaming-vs-screenshot-loop.zh-hant.svg" alt="黑白極簡架構對比圖，比較傳統截圖迴圈 Computer Use（OSWorld 2.1 平均耗時約 11 分鐘，1x 基準）與 OpenAI Skydive 連續視訊與音訊 Token 串流（OSWorld 2.1 平均耗時約 2 分鐘，動作提速 17 倍至 26 倍）" width="880" height="440" loading="lazy" />
   <figcaption>圖 2 — 傳統「停頓等待式截圖輪詢」與 GPT-6.1 Terra「連續視音訊 Token 串流＋雙層同步安全閘門」之架構對比。</figcaption>
 </figure>
 

@@ -60,7 +60,7 @@ cardImageAlt: "技术封面图：展示 Gemini Decision 2 通过单次 Prefill �
 3. **概率未校准：** JSON 字符串里 `"true"` 与 `"false"` 的 Token 概率容易受引号、空白与格式语法干扰，难以直接作为精确率／召回率（Precision/Recall）阈值。
 
 <figure class="mfig">
-  <img src="/images/gemini-decision-2/fig02-single-prefill-vs-autoregressive.svg" alt="架构对比图：传统自回归 LLM 需 N 次提示调用与逐 Token 的 KV-cache 解码，而 Gemini Decision 2 通过单次 Prefill 计算并行评估 1 至 1,000 个类型化问题且零输出 Token" width="880" height="430" loading="lazy" />
+  <img src="/images/gemini-decision-2/fig02-single-prefill-vs-autoregressive.zh-hans.svg" alt="架构对比图：传统自回归 LLM 需 N 次提示调用与逐 Token 的 KV-cache 解码，而 Gemini Decision 2 通过单次 Prefill 计算并行评估 1 至 1,000 个类型化问题且零输出 Token" width="880" height="430" loading="lazy" />
   <figcaption>图 2 — 传统自回归 JSON 生成与 Gemini Decision 2 单次 Prefill 并行评估（1–1,000 个类型化问题、零输出 Token）之架构对比。</figcaption>
 </figure>
 
@@ -73,7 +73,7 @@ Gemini Decision 2 彻底移除了逐字解码循环。开发者只需发送**一
 Decisions API 请求中的每个问题都必须指定一个符合 `^[A-Za-z0-9_-]+$`（长度 `1–64` 字符）的唯一键名，并采用以下三种类型化原语之一：
 
 <figure class="mfig">
-  <img src="/images/gemini-decision-2/fig03-three-question-types.svg" alt="Decisions API 三种类型化问题原语图解：noul 输出 [0,1] 二元概率、choice 处理 2 至 255 个离散选项且总和为 1.0、score 支持 2 至 255 个有序量表等级并计算期望分数与离散度感知置信度" width="880" height="400" loading="lazy" />
+  <img src="/images/gemini-decision-2/fig03-three-question-types.zh-hans.svg" alt="Decisions API 三种类型化问题原语图解：noul 输出 [0,1] 二元概率、choice 处理 2 至 255 个离散选项且总和为 1.0、score 支持 2 至 255 个有序量表等级并计算期望分数与离散度感知置信度" width="880" height="400" loading="lazy" />
   <figcaption>图 3 — Decisions API 的三种类型化问题原语：二元是非题 <code>noul</code>、多选分类题 <code>choice</code> 与有序量表评分题 <code>score</code>。</figcaption>
 </figure>
 

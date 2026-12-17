@@ -122,7 +122,7 @@ Google DeepMind 将 Gemini Titanium 定位为专业级网络安全模型，而�
 面对具备 **63.5% Chrome ACE 利用能力**与 **87.0% 后渗透横向移动召回率**的双重用途模型，Google DeepMind 通过 **Fairwind Program** 旗下的 **Fairwind Beacon** 进行严格分级管控。
 
 <figure class="mfig">
-  <img src="/images/gemini-titanium/fig04-fairwind-beacon-arch.svg" alt="系统架构图：展示从授权防御者、抗网络钓鱼 MFA 与 CISO 审查到 Fairwind Beacon 与 Gemini Titanium 的四阶段访问管线，以及底层 Gemini 4 永远开启安全防护与可配置网络滥用控制" width="880" height="440" loading="lazy" />
+  <img src="/images/gemini-titanium/fig04-fairwind-beacon-arch.zh-hans.svg" alt="系统架构图：展示从授权防御者、抗网络钓鱼 MFA 与 CISO 审查到 Fairwind Beacon 与 Gemini Titanium 的四阶段访问管线，以及底层 Gemini 4 永远开启安全防护与可配置网络滥用控制" width="880" height="440" loading="lazy" />
   <figcaption>图 4 — Fairwind Beacon 访问控制管线与治理 Gemini Titanium 部署的 Gemini 4 双层安全架构。</figcaption>
 </figure>
 

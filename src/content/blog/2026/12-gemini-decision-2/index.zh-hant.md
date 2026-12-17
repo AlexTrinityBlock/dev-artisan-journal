@@ -60,7 +60,7 @@ cardImageAlt: "技術封面圖：展示 Gemini Decision 2 透過單次 Prefill �
 3. **機率未校準：** JSON 字串裡 `"true"` 與 `"false"` 的 Token 機率容易受引號、空白與格式語法干擾，難以直接作為精確率／召回率（Precision/Recall）閾值。
 
 <figure class="mfig">
-  <img src="/images/gemini-decision-2/fig02-single-prefill-vs-autoregressive.svg" alt="架構對比圖：傳統自迴歸 LLM 需 N 次提示呼叫與逐 Token 的 KV-cache 解碼，而 Gemini Decision 2 透過單次 Prefill 計算平行評估 1 至 1,000 個型別化問題且零輸出 Token" width="880" height="430" loading="lazy" />
+  <img src="/images/gemini-decision-2/fig02-single-prefill-vs-autoregressive.zh-hant.svg" alt="架構對比圖：傳統自迴歸 LLM 需 N 次提示呼叫與逐 Token 的 KV-cache 解碼，而 Gemini Decision 2 透過單次 Prefill 計算平行評估 1 至 1,000 個型別化問題且零輸出 Token" width="880" height="430" loading="lazy" />
   <figcaption>圖 2 — 傳統自迴歸 JSON 生成與 Gemini Decision 2 單次 Prefill 平行評估（1–1,000 個型別化問題、零輸出 Token）之架構對比。</figcaption>
 </figure>
 
@@ -73,7 +73,7 @@ Gemini Decision 2 徹底移除了逐字解碼迴圈。開發者只需傳送**一
 Decisions API 請求中的每個問題都必須指定一個符合 `^[A-Za-z0-9_-]+$`（長度 `1–64` 字元）的唯一鍵名，並採用以下三種型別化原語之一：
 
 <figure class="mfig">
-  <img src="/images/gemini-decision-2/fig03-three-question-types.svg" alt="Decisions API 三種型別化問題原語圖解：noul 輸出 [0,1] 二元機率、choice 處理 2 至 255 個離散選項且總和為 1.0、score 支援 2 至 255 個有序量表等級並計算期望分數與離散度感知信心" width="880" height="400" loading="lazy" />
+  <img src="/images/gemini-decision-2/fig03-three-question-types.zh-hant.svg" alt="Decisions API 三種型別化問題原語圖解：noul 輸出 [0,1] 二元機率、choice 處理 2 至 255 個離散選項且總和為 1.0、score 支援 2 至 255 個有序量表等級並計算期望分數與離散度感知信心" width="880" height="400" loading="lazy" />
   <figcaption>圖 3 — Decisions API 的三種型別化問題原語：二元是非題 <code>noul</code>、多選分類題 <code>choice</code> 與有序量表評分題 <code>score</code>。</figcaption>
 </figure>
 

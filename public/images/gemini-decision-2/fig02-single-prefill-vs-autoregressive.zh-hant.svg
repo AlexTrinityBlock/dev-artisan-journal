@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8F8E88"/>
+    </marker>
+  </defs>
+
+  <!-- Paper Card Ground -->
+  <rect x="0" y="0" width="880" height="430" rx="20" fill="#F0EFEB"/>
+  <rect x="14" y="14" width="852" height="402" rx="14" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="48" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">單次 Prefill 運算 vs. 自迴歸解碼</text>
+  <text x="36" y="68" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">256K 共享多模態上下文僅計費一次 + 1–1,000 個型別化問題平行評估，零輸出 Token</text>
+  <line x1="36" y1="82" x2="844" y2="82" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- LANE 1: Traditional Autoregressive LLM -->
+  <text x="36" y="106" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#8F8E88">傳統自迴歸 LLM 解碼</text>
+
+  <!-- Step 1A: Input + N Questions -->
+  <polygon points="36,118 206,118 216,128 216,204 36,204" fill="#E4E3DC" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="50" y="139" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="#4A4944">N 次提示呼叫</text>
+  <text x="50" y="159" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#6A6963">上下文重複傳送 N 次</text>
+  <text x="50" y="176" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#6A6963">或打包為冗長 JSON</text>
+  <text x="50" y="194" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#8F8E88">N 個問題</text>
+
+  <line x1="216" y1="161" x2="246" y2="161" stroke="#8F8E88" stroke-width="1.4" marker-end="url(#arrow-muted)"/>
+
+  <!-- Step 1B: Token-by-token generation -->
+  <polygon points="252,118 468,118 478,128 478,204 252,204" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="266" y="139" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="#4A4944">逐 TOKEN 解碼</text>
+  <text x="266" y="159" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#6A6963">每個輸出 Token 皆須執行</text>
+  <text x="266" y="176" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#6A6963">序列式 KV-cache 步驟</text>
+  <rect x="266" y="183" width="144" height="15" rx="3" fill="#E4E3DC"/>
+  <text x="338" y="194" text-anchor="middle" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="#4A4944">輸出 TOKEN 成本</text>
+
+  <line x1="478" y1="161" x2="508" y2="161" stroke="#8F8E88" stroke-width="1.4" marker-end="url(#arrow-muted)"/>
+
+  <!-- Step 1C: Uncalibrated / High Latency -->
+  <polygon points="514,118 834,118 844,128 844,204 514,204" fill="#E4E3DC" stroke="#C6C5BF" stroke-width="1"/>
+  <text x="528" y="139" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="#4A4944">高延遲與未校準文字輸出</text>
+  <text x="528" y="159" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#6A6963">• 秒級解碼尾端延遲</text>
+  <text x="528" y="176" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#6A6963">• 口頭給分缺乏機率校準</text>
+  <text x="528" y="193" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#6A6963">• JSON 解析與結構重試開銷</text>
+
+  <!-- Divider -->
+  <line x1="36" y1="226" x2="844" y2="226" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- LANE 2: Gemini Decision 2 Single-Prefill Pass -->
+  <text x="36" y="250" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#1C1C1A">GEMINI DECISION 2 · 單次 PREFILL 運算</text>
+
+  <!-- Step 2A: Shared Multimodal Context + Typed Questions -->
+  <polygon points="36,262 246,262 256,272 256,368 36,368" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="50" y="283" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="#1C1C1A">共享輸入 + 型別化問題</text>
+  <rect x="50" y="292" width="192" height="24" rx="4" fill="#E4E3DC"/>
+  <text x="146" y="308" text-anchor="middle" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">256K 多模態（計費 1×）</text>
+  <text x="50" y="335" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#4A4944">+ 1–1,000 個型別化問題</text>
+  <text x="50" y="352" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="400" fill="#6A6963">文字 · 圖片 · 音訊 · 影片</text>
+
+  <line x1="256" y1="315" x2="286" y2="315" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arrow-dark)"/>
+
+  <!-- Step 2B: Single-Prefill Forward Pass (Dark Focal Block) -->
+  <polygon points="292,262 522,262 534,274 534,368 292,368" fill="#1C1C1A"/>
+  <text x="308" y="283" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#B0AFA9">DECISIONS API 引擎</text>
+  <text x="308" y="305" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" font-weight="700" fill="#F0EFEB">單次 Prefill 運算</text>
+  <rect x="308" y="317" width="208" height="24" rx="4" fill="#2E2D29"/>
+  <text x="412" y="333" text-anchor="middle" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="800" fill="#F0EFEB">0 輸出 Token · 123 ms</text>
+  <text x="308" y="356" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="400" fill="#C6C5BF">中位數延遲 · 無解碼迴圈</text>
+
+  <line x1="534" y1="315" x2="564" y2="315" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arrow-dark)"/>
+
+  <!-- Step 2C: Calibrated Outputs -->
+  <polygon points="570,262 832,262 844,274 844,368 570,368" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="586" y="283" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="#1C1C1A">校準機率（PROBABILITIES）</text>
+  <text x="586" y="305" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#4A4944">• 精準校準的 probabilities [0, 1]</text>
+  <text x="586" y="323" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#4A4944">• 期望 score 與 confidence</text>
+  <text x="586" y="341" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#4A4944">• 零 JSON 解析失敗</text>
+  <text x="586" y="358" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="#1C1C1A">批次成本與延遲均攤</text>
+
+  <!-- Footer Source -->
+  <text x="36" y="398" font-family="Inter, 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">資料來源：GOOGLE DEEPMIND · GEMINI DECISION 2 公告與 API 文件（2026）</text>
+</svg>
