@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Canvas ground -->
+  <rect width="960" height="480" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="28" y="34" fill="#1C1C1A" font-size="16.5" font-weight="700" letter-spacing="-0.02em">Streaming line-by-line execution decouples perception from six-clock action timing</text>
+  <text x="28" y="52" fill="#8F8E88" font-size="11.5" font-weight="400">Change-gated screen stream · line_ms streaming planner · safety gate &amp; Esc-Esc kill switch</text>
+  <line x1="28" y1="66" x2="932" y2="66" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Upper Pipeline: 4 Stages -->
+  <!-- Stage 1 -->
+  <polygon points="28,90 212,90 224,102 224,206 40,206 28,194" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="42" y="110" class="mono" fill="#8F8E88" font-size="9.5" font-weight="600" letter-spacing="0.08em">01 // SCREEN STREAM</text>
+  <text x="42" y="130" fill="#1C1C1A" font-size="13" font-weight="700" letter-spacing="-0.01em">Change-Gated Capture</text>
+  <line x1="42" y1="140" x2="210" y2="140" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="42" y="157" fill="#4A4944" font-size="10.5" font-weight="500">Diff threshold → JPEG frame</text>
+  <text x="42" y="174" fill="#6A6963" font-size="10">Continuous background feed</text>
+  <text x="42" y="191" fill="#6A6963" font-size="10">Zero idle token burn</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="224" y1="148" x2="256" y2="148" stroke="#1C1C1A" stroke-width="1.1"/>
+  <polygon points="256,144 263,148 256,152" fill="#1C1C1A"/>
+  <text x="243" y="139" text-anchor="middle" class="mono" fill="#6A6963" font-size="9" font-weight="600">frame</text>
+
+  <!-- Stage 2 -->
+  <polygon points="264,90 460,90 472,102 472,206 276,206 264,194" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="278" y="110" class="mono" fill="#8F8E88" font-size="9.5" font-weight="600" letter-spacing="0.08em">02 // PLANNER</text>
+  <text x="278" y="130" fill="#F0EFEB" font-size="13" font-weight="700" letter-spacing="-0.01em">Streaming Line-by-Line</text>
+  <line x1="278" y1="140" x2="458" y2="140" stroke="#2E2D29" stroke-width="0.7"/>
+  <text x="278" y="157" fill="#DCDAD2" font-size="10.5" font-weight="500">Voice + frame → line_ms</text>
+  <text x="278" y="174" fill="#B0AFA9" font-size="10">Emits action 1 while</text>
+  <text x="278" y="191" fill="#B0AFA9" font-size="10">streaming action 2+</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="472" y1="148" x2="504" y2="148" stroke="#1C1C1A" stroke-width="1.1"/>
+  <polygon points="504,144 511,148 504,152" fill="#1C1C1A"/>
+  <text x="491" y="139" text-anchor="middle" class="mono" fill="#6A6963" font-size="9" font-weight="600">line</text>
+
+  <!-- Stage 3 -->
+  <polygon points="512,90 694,90 706,102 706,206 524,206 512,194" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="526" y="110" class="mono" fill="#8F8E88" font-size="9.5" font-weight="600" letter-spacing="0.08em">03 // SAFETY GATE</text>
+  <text x="526" y="130" fill="#1C1C1A" font-size="13" font-weight="700" letter-spacing="-0.01em">Confirm &amp; Kill Switch</text>
+  <line x1="526" y1="140" x2="692" y2="140" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="526" y="157" fill="#4A4944" font-size="10.5" font-weight="500">Risky action → confirm UI</text>
+  <text x="526" y="174" fill="#6A6963" font-size="10">Esc-Esc immediate abort</text>
+  <text x="526" y="191" fill="#6A6963" font-size="10">User override always wins</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="706" y1="148" x2="738" y2="148" stroke="#1C1C1A" stroke-width="1.1"/>
+  <polygon points="738,144 745,148 738,152" fill="#1C1C1A"/>
+  <text x="725" y="139" text-anchor="middle" class="mono" fill="#6A6963" font-size="9" font-weight="600">exec</text>
+
+  <!-- Stage 4 -->
+  <polygon points="746,90 920,90 932,102 932,206 758,206 746,194" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="760" y="110" class="mono" fill="#8F8E88" font-size="9.5" font-weight="600" letter-spacing="0.08em">04 // DISPATCH</text>
+  <text x="760" y="130" fill="#1C1C1A" font-size="13" font-weight="700" letter-spacing="-0.01em">macOS CGEvent / AX</text>
+  <line x1="760" y1="140" x2="918" y2="140" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="760" y="157" fill="#4A4944" font-size="10.5" font-weight="500">Click · Type · Scroll · Key</text>
+  <text x="760" y="174" fill="#6A6963" font-size="10">Target app settles</text>
+  <text x="760" y="191" fill="#6A6963" font-size="10">Post-action verification</text>
+
+  <!-- Feedback Loop Dashed -->
+  <polyline points="839,206 839,234 126,234 126,212" fill="none" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <polygon points="122,213 126,206 130,213" fill="#8F8E88"/>
+  <rect x="332" y="224" width="296" height="18" fill="#F0EFEB"/>
+  <text x="480" y="237" text-anchor="middle" class="mono" fill="#6A6963" font-size="9.5" font-weight="600">feedback loop: next frame verifies state change</text>
+
+  <!-- Lower Section: Six Per-Action Clocks -->
+  <text x="28" y="274" class="mono" fill="#4A4944" font-size="9.5" font-weight="700" letter-spacing="0.08em">SIX PER-ACTION CLOCKS (MEASURED PER EXECUTED STEP)</text>
+  <text x="932" y="274" text-anchor="end" class="mono" fill="#8F8E88" font-size="9.5" font-weight="500">line_ms = transport + inference (first-line emit)</text>
+  <line x1="28" y1="284" x2="932" y2="284" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Bracket for line_ms over Clocks 2 & 3 -->
+  <polyline points="180,306 180,296 476,296 476,306" fill="none" stroke="#1C1C1A" stroke-width="1"/>
+  <rect x="278" y="289" width="100" height="14" fill="#F0EFEB"/>
+  <text x="328" y="299" text-anchor="middle" class="mono" fill="#1C1C1A" font-size="9.5" font-weight="700">line_ms span</text>
+
+  <!-- Clock 1: observation -->
+  <rect x="28" y="314" width="144" height="106" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="28" y="314" width="144" height="3.5" fill="#4A4944"/>
+  <text x="38" y="334" class="mono" fill="#8F8E88" font-size="9.5" font-weight="700">CLOCK 01</text>
+  <text x="38" y="352" class="mono" fill="#1C1C1A" font-size="11.5" font-weight="700">observation</text>
+  <line x1="38" y1="362" x2="162" y2="362" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="38" y="378" fill="#4A4944" font-size="10">Screen diff &amp; capture</text>
+  <text x="38" y="394" fill="#6A6963" font-size="9.5">Local frame buffer</text>
+  <text x="38" y="409" class="mono" fill="#8F8E88" font-size="9">pre-request</text>
+
+  <!-- Clock 2: transport -->
+  <rect x="180" y="314" width="144" height="106" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="180" y="314" width="144" height="3.5" fill="#8F8E88"/>
+  <text x="190" y="334" class="mono" fill="#8F8E88" font-size="9.5" font-weight="700">CLOCK 02</text>
+  <text x="190" y="352" class="mono" fill="#1C1C1A" font-size="11.5" font-weight="700">transport</text>
+  <line x1="190" y1="362" x2="314" y2="362" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="190" y="378" fill="#4A4944" font-size="10">Payload upload</text>
+  <text x="190" y="394" fill="#6A6963" font-size="9.5">Stream connection</text>
+  <text x="190" y="409" class="mono" fill="#8F8E88" font-size="9">network RTT</text>
+
+  <!-- Clock 3: inference -->
+  <rect x="332" y="314" width="144" height="106" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1"/>
+  <rect x="332" y="314" width="144" height="3.5" fill="#1C1C1A"/>
+  <text x="342" y="334" class="mono" fill="#4A4944" font-size="9.5" font-weight="700">CLOCK 03</text>
+  <text x="342" y="352" class="mono" fill="#1C1C1A" font-size="11.5" font-weight="700">inference</text>
+  <line x1="342" y1="362" x2="466" y2="362" stroke="#C6C5BF" stroke-width="0.7"/>
+  <text x="342" y="378" fill="#1C1C1A" font-size="10" font-weight="600">VLM token stream</text>
+  <text x="342" y="394" fill="#4A4944" font-size="9.5">First-line emission</text>
+  <text x="342" y="409" class="mono" fill="#1C1C1A" font-size="9" font-weight="700">dominant cost</text>
+
+  <!-- Clock 4: dispatch -->
+  <rect x="484" y="314" width="144" height="106" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="484" y="314" width="144" height="3.5" fill="#1C1C1A"/>
+  <text x="494" y="334" class="mono" fill="#8F8E88" font-size="9.5" font-weight="700">CLOCK 04</text>
+  <text x="494" y="352" class="mono" fill="#1C1C1A" font-size="11.5" font-weight="700">dispatch</text>
+  <line x1="494" y1="362" x2="618" y2="362" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="494" y="378" fill="#4A4944" font-size="10">CGEvent / AX inject</text>
+  <text x="494" y="394" fill="#6A6963" font-size="9.5">OS input queue</text>
+  <text x="494" y="409" class="mono" fill="#8F8E88" font-size="9">sub-10 ms local</text>
+
+  <!-- Clock 5: app_response -->
+  <rect x="636" y="314" width="144" height="106" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="636" y="314" width="144" height="3.5" fill="#4A4944"/>
+  <text x="646" y="334" class="mono" fill="#8F8E88" font-size="9.5" font-weight="700">CLOCK 05</text>
+  <text x="646" y="352" class="mono" fill="#1C1C1A" font-size="11.5" font-weight="700">app_response</text>
+  <line x1="646" y1="362" x2="770" y2="362" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="646" y="378" fill="#4A4944" font-size="10">UI render &amp; layout</text>
+  <text x="646" y="394" fill="#6A6963" font-size="9.5">Target app settle</text>
+  <text x="646" y="409" class="mono" fill="#8F8E88" font-size="9">OS window event</text>
+
+  <!-- Clock 6: feedback -->
+  <rect x="788" y="314" width="144" height="106" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="788" y="314" width="144" height="3.5" fill="#8F8E88"/>
+  <text x="798" y="334" class="mono" fill="#8F8E88" font-size="9.5" font-weight="700">CLOCK 06</text>
+  <text x="798" y="352" class="mono" fill="#1C1C1A" font-size="11.5" font-weight="700">feedback</text>
+  <line x1="798" y1="362" x2="922" y2="362" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="798" y="378" fill="#4A4944" font-size="10">Post-action frame</text>
+  <text x="798" y="394" fill="#6A6963" font-size="9.5">State confirmation</text>
+  <text x="798" y="409" class="mono" fill="#8F8E88" font-size="9">loop closure</text>
+
+  <!-- Footer -->
+  <line x1="28" y1="442" x2="932" y2="442" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="28" y="460" fill="#8F8E88" font-size="9.5" font-weight="500" letter-spacing="0.08em">ARCHITECTURE DIAGRAM · WALIDBOULANOUAR/FREEFALL · SIX-CLOCK TELEMETRY &amp; SAFETY GATE</text>
+  <text x="932" y="460" text-anchor="end" fill="#B0AFA9" font-size="9.5" font-weight="500" letter-spacing="0.08em">MONO EDITORIAL</text>
+</svg>
