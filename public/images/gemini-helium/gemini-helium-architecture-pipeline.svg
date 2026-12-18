@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Gemini Helium Multimodal and Reasoning Pipeline</title>
+  <desc id="arch-desc">Four-stage architecture diagram showing multimodal inputs into a 1,048,576-token context window, implicit context caching with 95% discount, five thinking levels, and output plus multi-model pairing.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#111827"/>
+    </marker>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="500" fill="#ffffff"/>
+  <rect x="16" y="16" width="928" height="468" fill="none" stroke="#e5e7eb" stroke-width="1" rx="8"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-size="10" font-weight="700" fill="#6b7280" letter-spacing="1.2">ARCHITECTURE // UNIFIED 1,048,576-TOKEN CONTEXT</text>
+  <text x="32" y="64" font-size="18" font-weight="700" fill="#111827" letter-spacing="-0.3">Gemini Helium Multimodal &amp; Reasoning Pipeline</text>
+  <text x="32" y="82" font-size="11.5" font-weight="400" fill="#6b7280">Single 1M-token window · Implicit prefix caching · Adaptive thinking · Stateful multi-model handoff</text>
+  <line x1="32" y1="96" x2="928" y2="96" stroke="#e5e7eb" stroke-width="1"/>
+
+  <!-- Stage 1: Multimodal Inputs (x=32, w=214) -->
+  <rect x="32" y="114" width="214" height="312" rx="6" fill="#ffffff" stroke="#111827" stroke-width="1.2"/>
+  <text x="46" y="136" font-size="9.5" font-weight="700" fill="#6b7280" letter-spacing="0.9">01 · MULTIMODAL INPUTS</text>
+  <text x="46" y="154" font-size="13" font-weight="700" fill="#111827">1,048,576-Token Window</text>
+  <line x1="46" y1="166" x2="232" y2="166" stroke="#e5e7eb" stroke-width="1"/>
+
+  <rect x="46" y="178" width="186" height="40" rx="4" fill="#f9fafb" stroke="#e5e7eb" stroke-width="0.8"/>
+  <text x="56" y="195" font-size="11" font-weight="700" fill="#111827">Text &amp; Code</text>
+  <text x="56" y="210" font-size="9.5" fill="#6b7280">Full-repo &amp; long-doc ingestion</text>
+
+  <rect x="46" y="226" width="186" height="40" rx="4" fill="#f9fafb" stroke="#e5e7eb" stroke-width="0.8"/>
+  <text x="56" y="243" font-size="11" font-weight="700" fill="#111827">Image</text>
+  <text x="56" y="258" font-size="9.5" fill="#6b7280">High-res vision &amp; UI grounding</text>
+
+  <rect x="46" y="274" width="186" height="40" rx="4" fill="#f9fafb" stroke="#e5e7eb" stroke-width="0.8"/>
+  <text x="56" y="291" font-size="11" font-weight="700" fill="#111827">Audio</text>
+  <text x="56" y="306" font-size="9.5" fill="#6b7280">Native speech &amp; acoustic stream</text>
+
+  <rect x="46" y="322" width="186" height="44" rx="4" fill="#f9fafb" stroke="#d1d5db" stroke-width="0.8"/>
+  <text x="56" y="339" font-size="11" font-weight="700" fill="#111827">Video ("auto" 1 FPS)</text>
+  <text x="56" y="355" font-size="9.5" fill="#374151">Agentic: up to 88% token savings</text>
+
+  <rect x="46" y="374" width="186" height="40" rx="4" fill="#f9fafb" stroke="#d1d5db" stroke-width="0.8"/>
+  <text x="56" y="391" font-size="11" font-weight="700" fill="#111827">PDF (288 DPI)</text>
+  <text x="56" y="406" font-size="9.5" fill="#374151">page_image default fidelity</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="246" y1="270" x2="268" y2="270" stroke="#111827" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Implicit Context Caching (x=270, w=200) -->
+  <rect x="270" y="114" width="200" height="312" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="284" y="136" font-size="9.5" font-weight="700" fill="#6b7280" letter-spacing="0.9">02 · IMPLICIT CACHING</text>
+  <text x="284" y="154" font-size="13" font-weight="700" fill="#111827">Automatic Prefix Reuse</text>
+  <line x1="284" y1="166" x2="456" y2="166" stroke="#e5e7eb" stroke-width="1"/>
+
+  <rect x="284" y="178" width="172" height="68" rx="4" fill="#111827"/>
+  <text x="296" y="210" font-size="24" font-weight="800" fill="#ffffff">95%</text>
+  <text x="356" y="203" font-size="11" font-weight="700" fill="#ffffff">cache-hit</text>
+  <text x="356" y="218" font-size="11" font-weight="700" fill="#ffffff">discount</text>
+  <text x="296" y="235" font-size="9.5" fill="#d1d5db">Applied automatically on repeat</text>
+
+  <rect x="284" y="260" width="172" height="46" rx="4" fill="#f9fafb" stroke="#e5e7eb" stroke-width="0.8"/>
+  <text x="294" y="278" font-size="11" font-weight="700" fill="#111827">&gt;= 4,096 tokens</text>
+  <text x="294" y="294" font-size="9.5" fill="#6b7280">Minimum prefix threshold</text>
+
+  <rect x="284" y="316" width="172" height="46" rx="4" fill="#f9fafb" stroke="#e5e7eb" stroke-width="0.8"/>
+  <text x="294" y="334" font-size="11" font-weight="700" fill="#111827">No cachedContents</text>
+  <text x="294" y="350" font-size="9.5" fill="#6b7280">Zero explicit cache management</text>
+
+  <rect x="284" y="372" width="172" height="42" rx="4" fill="#f9fafb" stroke="#e5e7eb" stroke-width="0.8"/>
+  <text x="294" y="389" font-size="10.5" font-weight="700" fill="#111827">Shared Prefix</text>
+  <text x="294" y="404" font-size="9.5" fill="#6b7280">System + tools + repo context</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="470" y1="270" x2="492" y2="270" stroke="#111827" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: Five Thinking Levels (x=494, w=200) -->
+  <rect x="494" y="114" width="200" height="312" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="508" y="136" font-size="9.5" font-weight="700" fill="#6b7280" letter-spacing="0.9">03 · THINKING LEVELS</text>
+  <text x="508" y="154" font-size="13" font-weight="700" fill="#111827">Adaptive Reasoning</text>
+  <line x1="508" y1="166" x2="680" y2="166" stroke="#e5e7eb" stroke-width="1"/>
+
+  <rect x="508" y="178" width="172" height="36" rx="4" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="520" y="200" class="mono" font-size="11" font-weight="600" fill="#374151">minimal</text>
+  <text x="668" y="200" font-size="9.5" fill="#6b7280" text-anchor="end">Fastest</text>
+
+  <rect x="508" y="222" width="172" height="36" rx="4" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+  <text x="520" y="244" class="mono" font-size="11" font-weight="600" fill="#374151">low</text>
+  <text x="668" y="244" font-size="9.5" fill="#6b7280" text-anchor="end">Light</text>
+
+  <rect x="508" y="266" width="172" height="36" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+  <text x="520" y="288" class="mono" font-size="11" font-weight="600" fill="#111827">medium</text>
+  <text x="668" y="288" font-size="9.5" fill="#374151" text-anchor="end">Balanced</text>
+
+  <rect x="508" y="310" width="172" height="38" rx="4" fill="#111827"/>
+  <text x="520" y="333" class="mono" font-size="11.5" font-weight="700" fill="#ffffff">high</text>
+  <text x="668" y="333" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="end">DEFAULT</text>
+
+  <rect x="508" y="356" width="172" height="36" rx="4" fill="#374151"/>
+  <text x="520" y="378" class="mono" font-size="11" font-weight="600" fill="#ffffff">xhigh</text>
+  <text x="668" y="378" font-size="9.5" fill="#e5e7eb" text-anchor="end">Deepest</text>
+
+  <text x="508" y="411" font-size="9.5" fill="#6b7280">Set per request via thinking_level</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="694" y1="270" x2="716" y2="270" stroke="#111827" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: Output & Multi-Model Pairing (x=718, w=210) -->
+  <rect x="718" y="114" width="210" height="312" rx="6" fill="#ffffff" stroke="#111827" stroke-width="1.2"/>
+  <text x="732" y="136" font-size="9.5" font-weight="700" fill="#6b7280" letter-spacing="0.9">04 · OUTPUT &amp; PAIRING</text>
+  <text x="732" y="154" font-size="13" font-weight="700" fill="#111827">Generation &amp; Handoff</text>
+  <line x1="732" y1="166" x2="914" y2="166" stroke="#e5e7eb" stroke-width="1"/>
+
+  <rect x="732" y="178" width="182" height="92" rx="4" fill="#f9fafb" stroke="#e5e7eb" stroke-width="0.8"/>
+  <text x="744" y="196" font-size="10" font-weight="700" fill="#374151" letter-spacing="0.4">OUTPUT TOKEN LIMITS</text>
+  <text x="744" y="222" font-size="16" font-weight="800" fill="#111827">65,536</text>
+  <text x="808" y="222" font-size="10" fill="#6b7280">default max</text>
+  <text x="744" y="246" font-size="15" font-weight="800" fill="#111827">1M</text>
+  <text x="774" y="246" font-size="10" fill="#374151">via</text>
+  <text x="794" y="246" class="mono" font-size="9.5" font-weight="600" fill="#111827">background=true</text>
+  <text x="744" y="262" font-size="9" fill="#6b7280">Async long-horizon synthesis</text>
+
+  <rect x="732" y="282" width="182" height="132" rx="4" fill="#ffffff" stroke="#111827" stroke-width="1"/>
+  <text x="744" y="302" font-size="10.5" font-weight="700" fill="#111827">Multi-Model Pairing</text>
+  <text x="744" y="319" class="mono" font-size="9.5" fill="#374151">previous_interaction_id</text>
+  <line x1="744" y1="329" x2="902" y2="329" stroke="#e5e7eb" stroke-width="0.8"/>
+
+  <rect x="744" y="340" width="158" height="28" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="0.8"/>
+  <text x="754" y="358" class="mono" font-size="10.5" font-weight="600" fill="#111827">gemini-4-neon</text>
+
+  <rect x="744" y="376" width="158" height="28" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="0.8"/>
+  <text x="754" y="394" class="mono" font-size="10.5" font-weight="600" fill="#111827">gemini-4-carbon</text>
+
+  <!-- Footer -->
+  <line x1="32" y1="448" x2="928" y2="448" stroke="#e5e7eb" stroke-width="0.8"/>
+  <text x="32" y="468" font-size="9.5" font-weight="600" fill="#6b7280" letter-spacing="0.8">ARCHITECTURE PIPELINE · GEMINI HELIUM (1,048,576 CONTEXT) · GOOGLE DEEPMIND OFFICIAL SPECS</text>
+</svg>
