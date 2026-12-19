@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" font-family="Inter, 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title>nngroup.com 系統化學習生態系架構</title>
+  <!-- Background card -->
+  <rect x="0.5" y="0.5" width="959" height="389" rx="6" fill="#F8F8F6" stroke="#E2E2E2" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="36" font-size="16.5" font-weight="700" letter-spacing="-0.02em" fill="#111111">如何在 nngroup.com 系統化學習</text>
+  <text x="36" y="54" font-size="11" font-weight="400" fill="#666666">雙層學習生態系：開放存取研究圖書館搭配選修付費進階資源</text>
+  <text x="924" y="36" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="10" font-weight="600" letter-spacing="0.08em" fill="#666666">生態系架構</text>
+  <line x1="36" y1="68" x2="924" y2="68" stroke="#E2E2E2" stroke-width="0.9"/>
+
+  <!-- TOP TIER: FREE TIER — START HERE -->
+  <g transform="translate(36, 82)">
+    <rect x="0" y="0" width="888" height="104" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+    <!-- Tier badge -->
+    <rect x="0" y="0" width="194" height="22" rx="3" fill="#111111"/>
+    <text x="12" y="14.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="9" font-weight="700" letter-spacing="0.06em" fill="#FFFFFF">免費資源 — 從這裡開始</text>
+    <text x="874" y="14.5" text-anchor="end" font-size="9" font-weight="500" fill="#666666">開放存取 · 免註冊帳號 · 核心 UX 基礎知識</text>
+
+    <!-- 5 tiles: w=162, gap=12, total=858, start x=15 -->
+    <g transform="translate(15, 34)">
+      <rect x="0" y="0" width="162" height="58" rx="3" fill="#F8F8F6" stroke="#D4D4CE" stroke-width="0.8"/>
+      <text x="10" y="21" font-size="9.8" font-weight="700" fill="#111111">文章與影片資源庫</text>
+      <text x="10" y="36" font-size="9.2" fill="#666666">可搜尋的 UX 典藏檔案</text>
+      <text x="10" y="49" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="8.4" fill="#4A4944">/articles/</text>
+    </g>
+
+    <g transform="translate(189, 34)">
+      <rect x="0" y="0" width="162" height="58" rx="3" fill="#F8F8F6" stroke="#D4D4CE" stroke-width="0.8"/>
+      <text x="10" y="21" font-size="9.8" font-weight="700" fill="#111111">主題學習指南中心</text>
+      <text x="10" y="36" font-size="9.2" fill="#666666">AI、研究、UI、無障礙</text>
+      <text x="10" y="49" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="8.4" fill="#4A4944">/topic/study-guide/</text>
+    </g>
+
+    <g transform="translate(363, 34)">
+      <rect x="0" y="0" width="162" height="58" rx="3" fill="#F8F8F6" stroke="#D4D4CE" stroke-width="0.8"/>
+      <text x="10" y="21" font-size="9.8" font-weight="700" fill="#111111">免費研究報告</text>
+      <text x="10" y="36" font-size="9.2" fill="#666666">可下載的實務摘要</text>
+      <text x="10" y="49" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="8.4" fill="#4A4944">/reports/ (免費版)</text>
+    </g>
+
+    <g transform="translate(537, 34)">
+      <rect x="0" y="0" width="162" height="58" rx="3" fill="#F8F8F6" stroke="#D4D4CE" stroke-width="0.8"/>
+      <text x="10" y="21" font-size="9.8" font-weight="700" fill="#111111">UX Podcast 與 YouTube</text>
+      <text x="10" y="36" font-size="9.2" fill="#666666">簡短解說與專題演講</text>
+      <text x="10" y="49" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="8.4" fill="#4A4944">@NNgroup</text>
+    </g>
+
+    <g transform="translate(711, 34)">
+      <rect x="0" y="0" width="162" height="58" rx="3" fill="#F8F8F6" stroke="#D4D4CE" stroke-width="0.8"/>
+      <text x="10" y="21" font-size="9.8" font-weight="700" fill="#111111">每週電子報</text>
+      <text x="10" y="36" font-size="9.2" fill="#666666">研究精選直送信箱</text>
+      <text x="10" y="49" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="8.4" fill="#4A4944">nngroup.com/articles/</text>
+    </g>
+  </g>
+
+  <!-- Connector band between Free & Paid -->
+  <line x1="210" y1="186" x2="210" y2="210" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <polyline points="207,206 210,210 213,206" fill="none" stroke="#8F8E88" stroke-width="0.9"/>
+  <line x1="750" y1="186" x2="750" y2="210" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <polyline points="747,206 750,210 753,206" fill="none" stroke="#8F8E88" stroke-width="0.9"/>
+  <rect x="296" y="191" width="368" height="16" rx="8" fill="#EAEAE6" stroke="#D4D4CE" stroke-width="0.7"/>
+  <text x="480" y="202" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="8.2" font-weight="600" letter-spacing="0.05em" fill="#4A4944">選修進階深度 · 當你需要即時回饋或專業認證時再升級</text>
+
+  <!-- BOTTOM TIER: PAID TIER — OPTIONAL DEPTH -->
+  <g transform="translate(36, 212)">
+    <rect x="0" y="0" width="888" height="100" rx="4" fill="#F2F2EE" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="4 3"/>
+    <!-- Tier badge -->
+    <rect x="0" y="0" width="204" height="22" rx="3" fill="#4A4944"/>
+    <text x="12" y="14.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="9" font-weight="700" letter-spacing="0.06em" fill="#FFFFFF">付費資源 — 選修進階深度</text>
+    <text x="874" y="14.5" text-anchor="end" font-size="9" font-weight="500" fill="#666666">系統化培訓 · 認證考試 · 企業團隊授權</text>
+
+    <!-- 5 tiles -->
+    <g transform="translate(15, 32)">
+      <rect x="0" y="0" width="162" height="56" rx="3" fill="#FFFFFF" stroke="#D4D4CE" stroke-width="0.8"/>
+      <text x="10" y="20" font-size="9.8" font-weight="700" fill="#111111">線上直播課程</text>
+      <text x="10" y="34" font-size="9.2" fill="#666666">講師帶領同步專班</text>
+      <text x="10" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="8.4" fill="#666666">/courses/</text>
+    </g>
+
+    <g transform="translate(189, 32)">
+      <rect x="0" y="0" width="162" height="56" rx="3" fill="#FFFFFF" stroke="#D4D4CE" stroke-width="0.8"/>
+      <text x="10" y="20" font-size="9.8" font-weight="700" fill="#111111">自訂進度課程</text>
+      <text x="10" y="34" font-size="9.2" fill="#666666">隨選影音課程內容</text>
+      <text x="10" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK TC', monospace" font-size="8.4" fill="#666666">彈性安排學習時間</text>
+    </g>
+
+    <g transform="translate(363, 32)">
+      <rect x="0" y="0" width="162" height="56" rx="3" fill="#FFFFFF" stroke="#D4D4CE" stroke-width="0.8"/>
+      <text x="10" y="20" font-size="9.8" font-weight="700" fill="#111111">UX 專業認證</text>
+      <text x="10" y="34" font-size="9.2" fill="#666666">課程 + 監考認證考試</text>
+      <text x="10" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="8.4" fill="#666666">NN/g UXC 認證資格</text>
+    </g>
+
+    <g transform="translate(537, 32)">
+      <rect x="0" y="0" width="162" height="56" rx="3" fill="#FFFFFF" stroke="#D4D4CE" stroke-width="0.8"/>
+      <text x="10" y="20" font-size="9.8" font-weight="700" fill="#111111">NN/g 企業會員</text>
+      <text x="10" y="34" font-size="9.2" fill="#666666">全組織完整存取權限</text>
+      <text x="10" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="8.4" fill="#666666">適合大型企業團隊</text>
+    </g>
+
+    <g transform="translate(711, 32)">
+      <rect x="0" y="0" width="162" height="56" rx="3" fill="#FFFFFF" stroke="#D4D4CE" stroke-width="0.8"/>
+      <text x="10" y="20" font-size="9.8" font-weight="700" fill="#111111">付費報告與專書</text>
+      <text x="10" y="34" font-size="9.2" fill="#666666">深度實證研究報告</text>
+      <text x="10" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="8.4" fill="#666666">完整 UX 專題專著</text>
+    </g>
+  </g>
+
+  <!-- Recommended Progression Callout -->
+  <g transform="translate(36, 326)">
+    <!-- 4 steps across 888px: w=206, gap=21.3 -> 4*206 + 3*21.33 = 824 + 64 = 888 -->
+    <rect x="0" y="0" width="206" height="32" rx="3" fill="#111111"/>
+    <text x="103" y="20" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">步驟 1：UX 基礎入門</text>
+
+    <line x1="210" y1="16" x2="222" y2="16" stroke="#666666" stroke-width="1"/>
+    <polyline points="219,12.5 223.5,16 219,19.5" fill="none" stroke="#666666" stroke-width="1"/>
+
+    <rect x="227" y="0" width="206" height="32" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+    <text x="330" y="20" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111111">步驟 2：主題學習指南</text>
+
+    <line x1="437" y1="16" x2="449" y2="16" stroke="#666666" stroke-width="1"/>
+    <polyline points="446,12.5 450.5,16 446,19.5" fill="none" stroke="#666666" stroke-width="1"/>
+
+    <rect x="454" y="0" width="206" height="32" rx="3" fill="#FFFFFF" stroke="#666666" stroke-width="0.9"/>
+    <text x="557" y="20" text-anchor="middle" font-size="10.5" font-weight="700" fill="#333333">步驟 3：啟發式介面檢核</text>
+
+    <line x1="664" y1="16" x2="676" y2="16" stroke="#8F8E88" stroke-width="1" stroke-dasharray="2 2"/>
+    <polyline points="673,12.5 677.5,16 673,19.5" fill="none" stroke="#8F8E88" stroke-width="1"/>
+
+    <rect x="681" y="0" width="207" height="32" rx="3" fill="#F2F2EE" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="3 2"/>
+    <text x="784.5" y="20" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4A4944">步驟 4：選修專業認證</text>
+  </g>
+
+  <!-- Source footer -->
+  <text x="36" y="378" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="8.5" font-weight="500" letter-spacing="0.06em" fill="#666666">建議學習路徑 · 從免費資源起步，有需要再升級</text>
+  <text x="924" y="378" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="8.5" font-weight="500" letter-spacing="0.06em" fill="#666666">資料來源：NNGROUP.COM</text>
+</svg>

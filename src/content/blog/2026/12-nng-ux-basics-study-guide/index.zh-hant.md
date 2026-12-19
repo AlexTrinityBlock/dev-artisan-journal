@@ -50,7 +50,7 @@ cardImageAlt: "Nielsen Norman Group (NN/g) UX Basics Study Guide 專題封面，
 由 **Tim Neusesser** 撰寫、**2023-03-26** 發布並於 **2024-01-31** 更新的 [`UX Basics: Study Guide`](https://www.nngroup.com/articles/ux-basics-study-guide/)，是 NN/g 為初學者與跨職能協作者（工程師、產品經理、文案與分析師）打造的標準入門路線圖。除了 **67 筆精選免費項目**（**26 篇文章**與 **41 支影片**）外，這份指南也交叉連結了 **12 份進階 Study Guides**、**2 份免費報告**、**11 堂全天付費課程**與 **3 本經典書籍**。
 
 <figure class="mfig">
-  <img src="/images/nng-ux-basics/fig01-ux-basics-roadmap.svg" alt="NN/g UX Basics Study Guide 五階段學習路徑圖，涵蓋 67 筆免費項目：UX 導論（14）、UX 哲學（18）、UX 規劃與研究（18）、UI 設計（11）與 UX 職涯（6）" width="960" height="360" loading="lazy" />
+  <img src="/images/nng-ux-basics/fig01-ux-basics-roadmap.zh-hant.svg" alt="NN/g UX Basics Study Guide 五階段學習路徑圖，涵蓋 67 筆免費項目：UX 導論（14）、UX 哲學（18）、UX 規劃與研究（18）、UI 設計（11）與 UX 職涯（6）" width="960" height="360" loading="lazy" />
   <figcaption>圖 2 — NN/g <code>UX Basics: Study Guide</code> 的五階段課程架構（共 67 筆免費項目：26 篇文章 + 41 支影片）。圖表改繪自 <a href="https://www.nngroup.com/articles/ux-basics-study-guide/" target="_blank" rel="noopener noreferrer">UX Basics: Study Guide</a>。</figcaption>
 </figure>
 
@@ -132,7 +132,7 @@ cardImageAlt: "Nielsen Norman Group (NN/g) UX Basics Study Guide 專題封面，
 許多人誤以為 NN/g 把最好的內容都鎖在付費牆後面。實際上，`nngroup.com` 採用非常清楚的**雙層架構**：基礎知識、研究摘要與學習指南完全免費開放；結構化的講師授課、正式認證與深度垂直研究報告則為付費項目。
 
 <figure class="mfig">
-  <img src="/images/nng-ux-basics/fig02-nng-learning-ecosystem.svg" alt="NN/g 免費學習生態系與付費培訓研究體系比較圖" width="960" height="390" loading="lazy" />
+  <img src="/images/nng-ux-basics/fig02-nng-learning-ecosystem.zh-hant.svg" alt="NN/g 免費學習生態系與付費培訓研究體系比較圖" width="960" height="390" loading="lazy" />
   <figcaption>圖 7 — <code>nngroup.com</code> 如何區隔開放給所有實務者的資源（免費層）與結構化教學、認證及專題研究報告（付費層）。</figcaption>
 </figure>
 

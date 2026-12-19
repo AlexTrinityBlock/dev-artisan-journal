@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360">
+  <!-- Card Ground & Hairline Frame -->
+  <rect width="960" height="360" fill="#F0EFEB"/>
+  <path d="M 16 1 H 945 L 959 15 V 358 H 15 L 1 344 V 1 Z" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <path d="M 14 26 V 14 H 26 M 934 348 H 946 V 336" fill="none" stroke="#8F8E88" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="34" fill="#1C1C1A" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="15.5" font-weight="700" letter-spacing="-0.2">盲目核准會侵蝕判斷力；閘門式學習會複利累積</text>
+  <text x="32" y="54" fill="#6A6963" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="400">重複執行 AI 輔助任務時的定性心智模型軌跡</text>
+
+  <!-- Explicit Conceptual Model Disclaimer Pill -->
+  <g transform="translate(658, 22)">
+    <rect width="270" height="24" rx="3" fill="#FAF9F5" stroke="#B0AFA9" stroke-width="0.8"/>
+    <text x="135" y="15.5" text-anchor="middle" fill="#4A4944" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9" font-weight="700" letter-spacing="0.5">概念模型 — 非實證統計指標</text>
+  </g>
+
+  <line x1="32" y1="68" x2="928" y2="68" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Center Vertical Divider -->
+  <line x1="480" y1="82" x2="480" y2="318" stroke="#C6C5BF" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+  <!-- ================= LEFT PANEL: BLIND DELEGATION ================= -->
+  <g transform="translate(36, 84)">
+    <text x="0" y="14" fill="#6A6963" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">盲目委派</text>
+    <text x="416" y="14" text-anchor="end" fill="#8F8E88" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9" font-weight="600" letter-spacing="0.4">↓ 退化軌跡</text>
+
+    <!-- Plot Frame -->
+    <text x="0" y="34" fill="#8F8E88" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="9" font-weight="600">相對判斷力與所有權</text>
+    <g stroke="#DFDED8" stroke-width="0.7" stroke-dasharray="2 3">
+      <line x1="0" y1="46" x2="416" y2="46"/>
+      <line x1="0" y1="74" x2="416" y2="74"/>
+      <line x1="0" y1="102" x2="416" y2="102"/>
+      <line x1="0" y1="130" x2="416" y2="130"/>
+    </g>
+    <!-- Baseline X axis -->
+    <line x1="0" y1="130" x2="416" y2="130" stroke="#B0AFA9" stroke-width="0.9"/>
+    <text x="416" y="145" text-anchor="end" fill="#8F8E88" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="9">重複任務週期 →</text>
+
+    <!-- Subtle shaded area under descending curve -->
+    <polygon points="28,62 152,78 276,102 388,120 388,130 28,130" fill="#DCDAD2" opacity="0.5"/>
+
+    <!-- Descending Conceptual Curve -->
+    <path d="M 28 62 C 88 66, 114 73, 152 78 C 198 85, 232 95, 276 102 C 320 110, 352 116, 388 120" fill="none" stroke="#6A6963" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Drop stems -->
+    <g stroke="#A8A7A0" stroke-width="0.8" stroke-dasharray="2 2">
+      <line x1="28" y1="62" x2="28" y2="130"/>
+      <line x1="152" y1="78" x2="152" y2="130"/>
+      <line x1="276" y1="102" x2="276" y2="130"/>
+      <line x1="388" y1="120" x2="388" y2="130"/>
+    </g>
+
+    <!-- Data Nodes (ordinary hollow/solid records) -->
+    <circle cx="28" cy="62" r="3.4" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.3"/>
+    <circle cx="152" cy="78" r="3.4" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.3"/>
+    <circle cx="276" cy="102" r="3.4" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.3"/>
+    <circle cx="388" cy="120" r="3.8" fill="#6A6963" stroke="#6A6963" stroke-width="1"/>
+
+    <!-- Point labels -->
+    <text x="28" y="54" text-anchor="middle" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700">01</text>
+    <text x="152" y="70" text-anchor="middle" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700">02</text>
+    <text x="276" y="94" text-anchor="middle" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700">03</text>
+    <text x="388" y="112" text-anchor="middle" fill="#4A4944" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700">04</text>
+
+    <!-- 4 Stage Cards Rail -->
+    <g transform="translate(0, 162)">
+      <line x1="0" y1="0" x2="416" y2="0" stroke="#C6C5BF" stroke-width="0.9"/>
+
+      <rect x="0" y="10" width="97" height="58" rx="3" fill="#FAF9F5" stroke="#D8D7D1" stroke-width="0.8"/>
+      <text x="8" y="25" fill="#8F8E88" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700">01</text>
+      <text x="8" y="40" fill="#1C1C1A" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10" font-weight="700">盲目</text>
+      <text x="8" y="54" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="9.5">核准</text>
+
+      <rect x="106" y="10" width="97" height="58" rx="3" fill="#FAF9F5" stroke="#D8D7D1" stroke-width="0.8"/>
+      <text x="114" y="25" fill="#8F8E88" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700">02</text>
+      <text x="114" y="40" fill="#1C1C1A" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10" font-weight="700">隱藏的</text>
+      <text x="114" y="54" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="9.5">假設</text>
+
+      <rect x="212" y="10" width="97" height="58" rx="3" fill="#FAF9F5" stroke="#D8D7D1" stroke-width="0.8"/>
+      <text x="220" y="25" fill="#8F8E88" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700">03</text>
+      <text x="220" y="40" fill="#1C1C1A" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10" font-weight="700">意外與</text>
+      <text x="220" y="54" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="9.5">白費力氣</text>
+
+      <rect x="318" y="10" width="98" height="58" rx="3" fill="#E8E7E1" stroke="#B0AFA9" stroke-width="0.9"/>
+      <text x="326" y="25" fill="#4A4944" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700">04</text>
+      <text x="326" y="40" fill="#1C1C1A" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10" font-weight="700">技能退化與</text>
+      <text x="326" y="54" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="9.5">自滿心態</text>
+    </g>
+  </g>
+
+  <!-- ================= RIGHT PANEL: COMPREHENSION-GATED WORKFLOW ================= -->
+  <g transform="translate(508, 84)">
+    <text x="0" y="14" fill="#1C1C1A" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">理解閘門工作流</text>
+    <text x="416" y="14" text-anchor="end" fill="#1C1C1A" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9" font-weight="700" letter-spacing="0.4">↑ 複利累積</text>
+
+    <!-- Plot Frame -->
+    <text x="0" y="34" fill="#8F8E88" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="9" font-weight="600">相對判斷力與所有權</text>
+    <g stroke="#DFDED8" stroke-width="0.7" stroke-dasharray="2 3">
+      <line x1="0" y1="46" x2="416" y2="46"/>
+      <line x1="0" y1="74" x2="416" y2="74"/>
+      <line x1="0" y1="102" x2="416" y2="102"/>
+      <line x1="0" y1="130" x2="416" y2="130"/>
+    </g>
+    <!-- Baseline X axis -->
+    <line x1="0" y1="130" x2="416" y2="130" stroke="#4A4944" stroke-width="0.9"/>
+    <text x="416" y="145" text-anchor="end" fill="#6A6963" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="9">重複任務週期 →</text>
+
+    <!-- Ghost baseline of Blind Delegation for comparison -->
+    <path d="M 28 62 C 88 66, 114 73, 152 78 C 198 85, 232 95, 276 102 C 320 110, 352 116, 388 120" fill="none" stroke="#C6C5BF" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="378" y="109" text-anchor="end" fill="#8F8E88" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="8.5">盲目委派基準</text>
+
+    <!-- Subtle shaded band between curve and baseline -->
+    <polygon points="28,108 152,92 276,68 388,46 388,120 276,102 152,78 28,62" fill="#D8D7D1" opacity="0.28"/>
+
+    <!-- Ascending Conceptual Curve (Primary Ink) -->
+    <path d="M 28 108 C 76 105, 112 99, 152 92 C 202 83, 238 76, 276 68 C 322 59, 354 51, 388 46" fill="none" stroke="#1C1C1A" stroke-width="2.1" stroke-linecap="round"/>
+
+    <!-- Drop stems -->
+    <g stroke="#B0AFA9" stroke-width="0.8" stroke-dasharray="2 2">
+      <line x1="28" y1="108" x2="28" y2="130"/>
+      <line x1="152" y1="92" x2="152" y2="130"/>
+      <line x1="276" y1="68" x2="276" y2="130"/>
+      <line x1="388" y1="46" x2="388" y2="130"/>
+    </g>
+
+    <!-- Data Nodes (ONE Hero Dot with Halo Ring at 04) -->
+    <circle cx="28" cy="108" r="3.4" fill="#FAF9F5" stroke="#1C1C1A" stroke-width="1.3"/>
+    <circle cx="152" cy="92" r="3.4" fill="#FAF9F5" stroke="#1C1C1A" stroke-width="1.3"/>
+    <circle cx="276" cy="68" r="3.4" fill="#FAF9F5" stroke="#1C1C1A" stroke-width="1.3"/>
+    <!-- Single Hero Dot -->
+    <circle cx="388" cy="46" r="8.2" fill="none" stroke="#1C1C1A" stroke-width="1"/>
+    <circle cx="388" cy="46" r="4.6" fill="#1C1C1A"/>
+
+    <!-- Point labels -->
+    <text x="28" y="100" text-anchor="middle" fill="#1C1C1A" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700">01</text>
+    <text x="152" y="84" text-anchor="middle" fill="#1C1C1A" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700">02</text>
+    <text x="276" y="60" text-anchor="middle" fill="#1C1C1A" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700">03</text>
+    <text x="370" y="42" text-anchor="end" fill="#1C1C1A" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700">04 · 峰值</text>
+
+    <!-- 4 Stage Cards Rail -->
+    <g transform="translate(0, 162)">
+      <line x1="0" y1="0" x2="416" y2="0" stroke="#1C1C1A" stroke-width="1.2"/>
+
+      <rect x="0" y="10" width="97" height="58" rx="3" fill="#FAF9F5" stroke="#B0AFA9" stroke-width="0.8"/>
+      <text x="8" y="25" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700">01</text>
+      <text x="8" y="40" fill="#1C1C1A" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10" font-weight="700">提問與</text>
+      <text x="8" y="54" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="9.5">學習</text>
+
+      <rect x="106" y="10" width="97" height="58" rx="3" fill="#FAF9F5" stroke="#B0AFA9" stroke-width="0.8"/>
+      <text x="114" y="25" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700">02</text>
+      <text x="114" y="40" fill="#1C1C1A" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10" font-weight="700">明確的</text>
+      <text x="114" y="54" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="9.5">心智模型</text>
+
+      <rect x="212" y="10" width="97" height="58" rx="3" fill="#FAF9F5" stroke="#B0AFA9" stroke-width="0.8"/>
+      <text x="220" y="25" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700">03</text>
+      <text x="220" y="40" fill="#1C1C1A" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10" font-weight="700">及早抓出</text>
+      <text x="220" y="54" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="9.5">缺陷</text>
+
+      <rect x="318" y="10" width="98" height="58" rx="3" fill="#1C1C1A"/>
+      <text x="326" y="25" fill="#B0AFA9" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700">04</text>
+      <text x="326" y="40" fill="#F0EFEB" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10" font-weight="700">複利累積的</text>
+      <text x="326" y="54" fill="#DCDAD2" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="9.5">所有權</text>
+    </g>
+  </g>
+
+  <!-- Footer Source Line -->
+  <line x1="32" y1="328" x2="928" y2="328" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="32" y="344" fill="#8F8E88" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9" font-weight="500" letter-spacing="0.6">概念模型 — 非實證統計指標 · KNOW-YOUR-ARTIFACT · 單色編輯室對照圖</text>
+</svg>

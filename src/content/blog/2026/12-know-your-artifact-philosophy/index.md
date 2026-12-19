@@ -9,7 +9,7 @@ featured: true
 author: "Alex.Hsiao"
 readTime: "7 min read"
 cardImage: "./cover.webp"
-cardImageAlt: "Editorial monochrome geometric cover representing a comprehension gate between rapid AI output and deliberate human understanding"
+cardImageAlt: "GitHub repository preview card for AlexTrinityBlock/know-your-artifact"
 ---
 
 # Why I Built know-your-artifact: Against Blind Acceptance and Skill Atrophy

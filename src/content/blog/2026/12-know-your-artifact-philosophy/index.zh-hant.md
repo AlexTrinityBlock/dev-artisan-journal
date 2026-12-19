@@ -9,7 +9,7 @@ featured: true
 author: "Alex.Hsiao"
 readTime: "7 分鐘閱讀"
 cardImage: "./cover.webp"
-cardImageAlt: "單色幾何編輯風格封面，象徵在高速 AI 產出與審慎人類理解之間建立一道理解關卡"
+cardImageAlt: "AlexTrinityBlock/know-your-artifact GitHub 儲存庫預覽圖"
 ---
 
 # 為什麼我打造了 know-your-artifact：對抗盲目接受與技能萎縮
@@ -45,7 +45,7 @@ cardImageAlt: "單色幾何編輯風格封面，象徵在高速 AI 產出與審�
 為了讓這套哲學化為可重複的實踐，同時不塞爆**上下文視窗**（LLM 一次能同時讀取與記住的文字上限），`know-your-artifact` 採用輕量的 **Agent Skill**（以 `SKILL.md` 為核心的可攜式指令套件），並以**漸進式揭露（Progressive Disclosure）**（只在任務真的需要時才載入對應細節指引）來組織。在它的 13 份領域指引中——**Coding（程式開發）**（7 份）、**Art & Visual（藝術與視覺）**（2 份）、**Writing（寫作）**（3 份）與 **Human Explanation（人類解釋）**（`explanation-to-human/guide.md`，1 份）——底層節奏始終如一：
 
 <figure class="fig">
-  <img src="/images/know-your-artifact-philosophy/fig01-comprehension-gate-loop.svg" alt="單色流程圖呈現理解關卡迴圈的五個階段：提出產出物、暫停關卡、以人類的語言教學、測驗理解、驗證通過後才繼續推進" width="960" height="360" loading="lazy" />
+  <img src="/images/know-your-artifact-philosophy/fig01-comprehension-gate-loop.zh-hant.svg" alt="單色流程圖呈現理解關卡迴圈的五個階段：提出產出物、暫停關卡、以人類的語言教學、測驗理解、驗證通過後才繼續推進" width="960" height="360" loading="lazy" />
   <figcaption>圖 1 — <code>know-your-artifact</code> 背後的理解關卡迴圈。工作流不再從提示詞直接跳到執行，而是先暫停、以人類自己的語言補上缺漏觀念並驗證理解，通過後才推進下一步。</figcaption>
 </figure>
 
@@ -56,7 +56,7 @@ cardImageAlt: "單色幾何編輯風格封面，象徵在高速 AI 產出與審�
 在單一任務上，直接接受所有輸出與經過一次理解關卡的差異很容易被忽略。但當任務累積到數十次之後，兩種習慣會分岔出截然不同的長期軌跡。
 
 <figure class="fig">
-  <img src="/images/know-your-artifact-philosophy/fig02-atrophy-vs-compounding.svg" alt="單色概念圖比較兩條長期軌跡：盲目委派導向技能萎縮與自滿，而理解把關的工藝則讓人類判斷力隨時間複利成長" width="960" height="360" loading="lazy" />
+  <img src="/images/know-your-artifact-philosophy/fig02-atrophy-vs-compounding.zh-hant.svg" alt="單色概念圖比較兩條長期軌跡：盲目委派導向技能萎縮與自滿，而理解把關的工藝則讓人類判斷力隨時間複利成長" width="960" height="360" loading="lazy" />
   <figcaption>圖 2 — 反覆進行 AI 協作任務後的兩種概念軌跡。盲目委派用判斷力的退化換取短期速度；理解把關的工藝則讓理解與駕馭能力隨時間複利累積。</figcaption>
 </figure>
 

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360">
+  <defs>
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-dash" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4A4944"/>
+    </marker>
+  </defs>
+
+  <!-- Card Ground & Hairline Frame -->
+  <rect width="960" height="360" fill="#F0EFEB"/>
+  <path d="M 16 1 H 945 L 959 15 V 358 H 15 L 1 344 V 1 Z" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <!-- Technical Corner Brackets -->
+  <path d="M 14 26 V 14 H 26 M 934 348 H 946 V 336" fill="none" stroke="#8F8E88" stroke-width="1"/>
+
+  <!-- Subtle Background Grid Furniture -->
+  <g stroke="#E3E2DB" stroke-width="0.6" stroke-dasharray="2 4">
+    <line x1="240" y1="78" x2="240" y2="322"/>
+    <line x1="480" y1="78" x2="480" y2="322"/>
+    <line x1="720" y1="78" x2="720" y2="322"/>
+  </g>
+
+  <!-- Header (Four-piece card anatomy) -->
+  <text x="32" y="34" fill="#1C1C1A" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="16.5" font-weight="700" letter-spacing="-0.2">理解閘門在工作繼續之前，先驗證人類是否真正理解</text>
+  <text x="32" y="54" fill="#6A6963" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="400">實線軌道 = 驗證通過後的核准路徑 · 虛線迴圈 = 教學、釐清與測驗循環，直到理解成立</text>
+  <line x1="32" y1="68" x2="928" y2="68" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- ================= TOP ROW: MAIN FLOW ================= -->
+
+  <!-- 01 Proposal -->
+  <g transform="translate(36, 98)">
+    <rect width="160" height="82" rx="4" fill="#FAF9F5" stroke="#B0AFA9" stroke-width="0.9"/>
+    <line x1="0" y1="0" x2="160" y2="0" stroke="#4A4944" stroke-width="2"/>
+    <text x="14" y="21" fill="#8F8E88" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8">步驟 01</text>
+    <text x="14" y="42" fill="#1C1C1A" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="14" font-weight="700">提案</text>
+    <text x="14" y="59" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10.5">LLM 草擬計畫、</text>
+    <text x="14" y="73" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10.5">差異或產出物</text>
+  </g>
+
+  <!-- Arrow 01 -> 02 -->
+  <line x1="196" y1="139" x2="246" y2="139" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrow-solid)"/>
+
+  <!-- 02 Understanding Gate (Single Dark Hero Node) -->
+  <g transform="translate(248, 92)">
+    <!-- Outer faint framing guide -->
+    <polygon points="10,-5 186,-5 199,8 199,89 189,99 13,99 0,86 0,5" fill="none" stroke="#8F8E88" stroke-width="0.7" stroke-dasharray="3 3"/>
+    <!-- Chamfered dark gate body -->
+    <polygon points="8,0 184,0 194,10 194,84 184,94 10,94 0,84 0,8" fill="#1C1C1A"/>
+    <circle cx="176" cy="18" r="3" fill="#F0EFEB"/>
+    <text x="16" y="22" fill="#B0AFA9" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8">閘門 02 · 暫停</text>
+    <text x="16" y="45" fill="#F0EFEB" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="14" font-weight="700">理解閘門</text>
+    <text x="16" y="65" fill="#DCDAD2" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10.5">人類是否真正理解</text>
+    <text x="16" y="80" fill="#DCDAD2" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10.5">接下來會改變什麼？</text>
+  </g>
+
+  <!-- Branch B (Verified / Yes): Solid straight path 02 -> 05 -->
+  <line x1="442" y1="139" x2="720" y2="139" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arrow-solid)"/>
+  <!-- Clean label badge on Branch B -->
+  <g transform="translate(506, 125)">
+    <rect width="146" height="28" rx="14" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1"/>
+    <circle cx="24" cy="14" r="3" fill="#1C1C1A"/>
+    <text x="80" y="18" text-anchor="middle" fill="#1C1C1A" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10" font-weight="700" letter-spacing="0.5">已驗證 · 是</text>
+  </g>
+
+  <!-- 05 Proceed Safely -->
+  <g transform="translate(722, 98)">
+    <rect width="202" height="82" rx="4" fill="#FAF9F5" stroke="#1C1C1A" stroke-width="1.2"/>
+    <line x1="0" y1="0" x2="202" y2="0" stroke="#1C1C1A" stroke-width="3"/>
+    <text x="14" y="21" fill="#4A4944" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8">步驟 05 · 結果</text>
+    <text x="14" y="42" fill="#1C1C1A" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="14" font-weight="700">安全繼續</text>
+    <text x="14" y="59" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10.5">在可問責的人類核准與</text>
+    <text x="14" y="73" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10.5">清晰權責下繼續推進</text>
+  </g>
+
+  <!-- ================= BOTTOM ROW: CLARIFICATION LOOP ================= -->
+
+  <!-- Branch A down arrow: Gate 02 (x=312) -> Step 03 (y=240) -->
+  <line x1="312" y1="186" x2="312" y2="238" stroke="#4A4944" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-dash)"/>
+  <g transform="translate(210, 200)">
+    <rect width="94" height="20" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.7"/>
+    <text x="47" y="13.5" text-anchor="middle" fill="#4A4944" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9" font-weight="600" letter-spacing="0.5">否 / 部分</text>
+  </g>
+
+  <!-- 03 Teach & Clarify -->
+  <g transform="translate(248, 240)">
+    <rect width="208" height="76" rx="4" fill="#FAF9F5" stroke="#8F8E88" stroke-width="0.9"/>
+    <line x1="0" y1="0" x2="208" y2="0" stroke="#8F8E88" stroke-width="2"/>
+    <text x="14" y="20" fill="#8F8E88" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8">步驟 03 · 分支 A</text>
+    <text x="14" y="39" fill="#1C1C1A" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="13.5" font-weight="700">教學與釐清</text>
+    <text x="14" y="55" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10">以平實語言完整解釋</text>
+    <text x="14" y="69" fill="#6A6963" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="9.5">+ 按需參考 references/ 指南</text>
+  </g>
+
+  <!-- Arrow 03 -> 04 -->
+  <line x1="456" y1="278" x2="500" y2="278" stroke="#4A4944" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-dash)"/>
+
+  <!-- 04 Quiz -->
+  <g transform="translate(502, 240)">
+    <rect width="206" height="76" rx="4" fill="#FAF9F5" stroke="#8F8E88" stroke-width="0.9"/>
+    <line x1="0" y1="0" x2="206" y2="0" stroke="#6A6963" stroke-width="2"/>
+    <text x="14" y="20" fill="#8F8E88" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8">步驟 04 · 檢核</text>
+    <text x="14" y="39" fill="#1C1C1A" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="13.5" font-weight="700">理解度測驗</text>
+    <text x="14" y="55" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10">提出中等深度的問題</text>
+    <text x="14" y="69" fill="#6A6963" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="9.5">揭露尚未察覺的盲點</text>
+  </g>
+
+  <!-- Return loop: top of 04 (x=605, y=240) -> up to y=210 -> left to x=394 -> up to Gate 02 (y=188) -->
+  <path d="M 605 240 V 210 H 394 V 188" fill="none" stroke="#4A4944" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-dash)"/>
+  <g transform="translate(454, 199)">
+    <rect width="110" height="20" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.7"/>
+    <text x="55" y="13.5" text-anchor="middle" fill="#4A4944" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9" font-weight="600" letter-spacing="0.5">重新檢核閘門</text>
+  </g>
+
+  <!-- Side Note on Left below Step 01 -->
+  <g transform="translate(36, 240)">
+    <line x1="0" y1="6" x2="0" y2="70" stroke="#C6C5BF" stroke-width="1.4"/>
+    <text x="12" y="19" fill="#6A6963" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9" font-weight="600" letter-spacing="0.7">核心不變量</text>
+    <text x="12" y="36" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10">沒有通過驗證回想前，</text>
+    <text x="12" y="51" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10">絕不靜默從草擬</text>
+    <text x="12" y="66" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10">直接跳到交付。</text>
+  </g>
+
+  <!-- Side Note on Right below Step 05 -->
+  <g transform="translate(742, 240)">
+    <line x1="0" y1="6" x2="0" y2="70" stroke="#1C1C1A" stroke-width="1.4"/>
+    <text x="12" y="19" fill="#1C1C1A" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9" font-weight="700" letter-spacing="0.7">最終結果</text>
+    <text x="12" y="36" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10">人類真正掌握心智模型，</text>
+    <text x="12" y="51" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10">而不只是形式上</text>
+    <text x="12" y="66" fill="#4A4944" font-family="Noto Sans CJK TC, Noto Sans TC, DejaVu Sans, sans-serif" font-size="10">核准差異內容。</text>
+  </g>
+
+  <!-- Footer Source Line -->
+  <line x1="32" y1="328" x2="928" y2="328" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="32" y="344" fill="#8F8E88" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9" font-weight="500" letter-spacing="0.7">理解閘門迴圈 · KNOW-YOUR-ARTIFACT · 編輯室工作流程圖</text>
+</svg>

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Inter, 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title>NN/g UX Basics：五階段學習指南路徑圖</title>
+  <!-- Background card -->
+  <rect x="0.5" y="0.5" width="959" height="359" rx="6" fill="#F8F8F6" stroke="#E2E2E2" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="37" font-size="16.5" font-weight="700" letter-spacing="-0.02em" fill="#111111">NN/g UX Basics：五階段學習指南路徑圖</text>
+  <text x="36" y="56" font-size="11" font-weight="400" fill="#666666">67 筆免費精選項目 · 循序漸進掌握核心 UX 基礎學科</text>
+
+  <!-- Right summary badge + legend -->
+  <text x="924" y="37" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="10" font-weight="600" letter-spacing="0.06em" fill="#666666">67 筆項目 · 26 篇文章 · 41 支影片</text>
+  <rect x="758" y="48" width="10" height="6" rx="1" fill="#111111"/>
+  <text x="773" y="55" font-size="9.5" font-weight="500" fill="#4A4944">文章 (26)</text>
+  <rect x="844" y="48" width="10" height="6" rx="1" fill="#9A9993"/>
+  <text x="859" y="55" font-size="9.5" font-weight="500" fill="#4A4944">影片 (41)</text>
+
+  <!-- Header hairline divider -->
+  <line x1="36" y1="70" x2="924" y2="70" stroke="#E2E2E2" stroke-width="0.9"/>
+
+  <!-- Stage Cards (5 cards, w=160, gap=22, x=36, 218, 400, 582, 764) -->
+  <!-- Stage 01: UX 導論 (14 items: 5 articles, 9 videos) -->
+  <g transform="translate(36, 88)">
+    <rect x="0" y="0" width="160" height="148" rx="4" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="0.9"/>
+    <rect x="0" y="0" width="160" height="3.5" rx="1.5" fill="#111111"/>
+    <text x="14" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="9" font-weight="700" letter-spacing="0.08em" fill="#666666">階段 01</text>
+    <text x="14" y="43" font-size="12.5" font-weight="700" fill="#111111">UX 導論</text>
+    <text x="14" y="84"><tspan font-size="28" font-weight="800" letter-spacing="-0.03em" fill="#111111">14</tspan><tspan dx="6" font-size="10.5" font-weight="500" fill="#666666">筆</tspan></text>
+    <line x1="14" y1="98" x2="146" y2="98" stroke="#EAEAE6" stroke-width="0.8"/>
+    <text x="14" y="114" font-size="9.5" font-weight="500" fill="#4A4944">5 篇文章 · 9 支影片</text>
+    <!-- Stacked bar (max 18 = 132px -> 7.333px/item) -->
+    <rect x="14" y="124" width="132" height="7" rx="1.5" fill="#EAEAE6"/>
+    <rect x="14" y="124" width="36.7" height="7" rx="1" fill="#111111"/>
+    <rect x="50.7" y="124" width="66" height="7" rx="1" fill="#9A9993"/>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="200" y1="162" x2="212" y2="162" stroke="#8F8E88" stroke-width="1"/>
+  <polyline points="209,158.5 213.5,162 209,165.5" fill="none" stroke="#8F8E88" stroke-width="1"/>
+
+  <!-- Stage 02: UX 哲學 (18 items: 0 articles, 18 UX Slogan videos) -->
+  <g transform="translate(218, 88)">
+    <rect x="0" y="0" width="160" height="148" rx="4" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="0.9"/>
+    <rect x="0" y="0" width="160" height="3.5" rx="1.5" fill="#3D3D3A"/>
+    <text x="14" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="9" font-weight="700" letter-spacing="0.08em" fill="#666666">階段 02</text>
+    <text x="14" y="43" font-size="12.5" font-weight="700" fill="#111111">UX 哲學</text>
+    <text x="14" y="84"><tspan font-size="28" font-weight="800" letter-spacing="-0.03em" fill="#111111">18</tspan><tspan dx="6" font-size="10.5" font-weight="500" fill="#666666">筆</tspan></text>
+    <line x1="14" y1="98" x2="146" y2="98" stroke="#EAEAE6" stroke-width="0.8"/>
+    <text x="14" y="114" font-size="9.5" font-weight="500" fill="#4A4944">18 支 UX 口號短片</text>
+    <rect x="14" y="124" width="132" height="7" rx="1.5" fill="#EAEAE6"/>
+    <rect x="14" y="124" width="132" height="7" rx="1.5" fill="#9A9993"/>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="382" y1="162" x2="394" y2="162" stroke="#8F8E88" stroke-width="1"/>
+  <polyline points="391,158.5 395.5,162 391,165.5" fill="none" stroke="#8F8E88" stroke-width="1"/>
+
+  <!-- Stage 03: UX 規劃與研究 (18 items: 11 articles, 7 videos) -->
+  <g transform="translate(400, 88)">
+    <rect x="0" y="0" width="160" height="148" rx="4" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="0.9"/>
+    <rect x="0" y="0" width="160" height="3.5" rx="1.5" fill="#6A6963"/>
+    <text x="14" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="9" font-weight="700" letter-spacing="0.08em" fill="#666666">階段 03</text>
+    <text x="14" y="43" font-size="12.5" font-weight="700" fill="#111111">UX 規劃與研究</text>
+    <text x="14" y="84"><tspan font-size="28" font-weight="800" letter-spacing="-0.03em" fill="#111111">18</tspan><tspan dx="6" font-size="10.5" font-weight="500" fill="#666666">筆</tspan></text>
+    <line x1="14" y1="98" x2="146" y2="98" stroke="#EAEAE6" stroke-width="0.8"/>
+    <text x="14" y="114" font-size="9.5" font-weight="500" fill="#4A4944">11 篇文章 · 7 支影片</text>
+    <rect x="14" y="124" width="132" height="7" rx="1.5" fill="#EAEAE6"/>
+    <rect x="14" y="124" width="80.7" height="7" rx="1" fill="#111111"/>
+    <rect x="94.7" y="124" width="51.3" height="7" rx="1" fill="#9A9993"/>
+  </g>
+
+  <!-- Connector 3 -> 4 -->
+  <line x1="564" y1="162" x2="576" y2="162" stroke="#8F8E88" stroke-width="1"/>
+  <polyline points="573,158.5 577.5,162 573,165.5" fill="none" stroke="#8F8E88" stroke-width="1"/>
+
+  <!-- Stage 04: UI 設計 (11 items: 6 articles, 5 videos) -->
+  <g transform="translate(582, 88)">
+    <rect x="0" y="0" width="160" height="148" rx="4" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="0.9"/>
+    <rect x="0" y="0" width="160" height="3.5" rx="1.5" fill="#9A9993"/>
+    <text x="14" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="9" font-weight="700" letter-spacing="0.08em" fill="#666666">階段 04</text>
+    <text x="14" y="43" font-size="12.5" font-weight="700" fill="#111111">UI 設計</text>
+    <text x="14" y="84"><tspan font-size="28" font-weight="800" letter-spacing="-0.03em" fill="#111111">11</tspan><tspan dx="6" font-size="10.5" font-weight="500" fill="#666666">筆</tspan></text>
+    <line x1="14" y1="98" x2="146" y2="98" stroke="#EAEAE6" stroke-width="0.8"/>
+    <text x="14" y="114" font-size="9.5" font-weight="500" fill="#4A4944">6 篇文章 · 5 支影片</text>
+    <rect x="14" y="124" width="132" height="7" rx="1.5" fill="#EAEAE6"/>
+    <rect x="14" y="124" width="44" height="7" rx="1" fill="#111111"/>
+    <rect x="58" y="124" width="36.7" height="7" rx="1" fill="#9A9993"/>
+  </g>
+
+  <!-- Connector 4 -> 5 -->
+  <line x1="746" y1="162" x2="758" y2="162" stroke="#8F8E88" stroke-width="1"/>
+  <polyline points="755,158.5 759.5,162 755,165.5" fill="none" stroke="#8F8E88" stroke-width="1"/>
+
+  <!-- Stage 05: UX 職涯 (6 items: 4 articles, 2 videos) -->
+  <g transform="translate(764, 88)">
+    <rect x="0" y="0" width="160" height="148" rx="4" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="0.9"/>
+    <rect x="0" y="0" width="160" height="3.5" rx="1.5" fill="#C8C7C1"/>
+    <text x="14" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK TC', monospace" font-size="9" font-weight="700" letter-spacing="0.08em" fill="#666666">階段 05</text>
+    <text x="14" y="43" font-size="12.5" font-weight="700" fill="#111111">UX 職涯</text>
+    <text x="14" y="84"><tspan font-size="28" font-weight="800" letter-spacing="-0.03em" fill="#111111">6</tspan><tspan dx="6" font-size="10.5" font-weight="500" fill="#666666">筆</tspan></text>
+    <line x1="14" y1="98" x2="146" y2="98" stroke="#EAEAE6" stroke-width="0.8"/>
+    <text x="14" y="114" font-size="9.5" font-weight="500" fill="#4A4944">4 篇文章 · 2 支影片</text>
+    <rect x="14" y="124" width="132" height="7" rx="1.5" fill="#EAEAE6"/>
+    <rect x="14" y="124" width="29.3" height="7" rx="1" fill="#111111"/>
+    <rect x="43.3" y="124" width="14.7" height="7" rx="1" fill="#9A9993"/>
+  </g>
+
+  <!-- Proportional 67-item distribution bar -->
+  <text x="36" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="8.5" font-weight="600" letter-spacing="0.06em" fill="#666666">67 筆課程項目比例分布</text>
+  <g transform="translate(36, 266)">
+    <!-- 888px total: 14=185.5, 18=238.6, 18=238.6, 11=145.8, 6=79.5 -->
+    <rect x="0" y="0" width="184" height="12" fill="#111111"/>
+    <rect x="185.5" y="0" width="237" height="12" fill="#3D3D3A"/>
+    <rect x="424" y="0" width="237" height="12" fill="#6A6963"/>
+    <rect x="662.5" y="0" width="144" height="12" fill="#9A9993"/>
+    <rect x="808" y="0" width="80" height="12" fill="#C8C7C1"/>
+    <!-- Labels under bar -->
+    <text x="92" y="26" text-anchor="middle" font-size="9" font-weight="600" fill="#111111">01 · 20.9% (14)</text>
+    <text x="304" y="26" text-anchor="middle" font-size="9" font-weight="600" fill="#3D3D3A">02 · 26.9% (18)</text>
+    <text x="542.5" y="26" text-anchor="middle" font-size="9" font-weight="600" fill="#6A6963">03 · 26.9% (18)</text>
+    <text x="734.5" y="26" text-anchor="middle" font-size="9" font-weight="600" fill="#666666">04 · 16.4% (11)</text>
+    <text x="848" y="26" text-anchor="middle" font-size="9" font-weight="600" fill="#666666">05 · 9.0% (6)</text>
+  </g>
+
+  <!-- Footer strip -->
+  <line x1="36" y1="312" x2="924" y2="312" stroke="#E2E2E2" stroke-width="0.9"/>
+  <text x="36" y="335" font-size="10.5" font-weight="600" fill="#333333">12 份延伸學習指南  ·  2 份免費報告  ·  11 堂付費課程  ·  3 本經典書籍</text>
+  <text x="924" y="335" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Noto Sans Mono CJK TC', 'Noto Sans CJK TC', monospace" font-size="8.5" font-weight="500" letter-spacing="0.06em" fill="#666666">資料來源：NNGROUP.COM / UX-BASICS-STUDY-GUIDE</text>
+</svg>
