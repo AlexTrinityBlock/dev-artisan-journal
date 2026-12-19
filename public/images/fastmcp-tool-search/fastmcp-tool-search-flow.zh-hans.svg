@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
+  <defs>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0F172A"/>
+    </marker>
+    <marker id="arrMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Card Ground -->
+  <rect x="0.5" y="0.5" width="959" height="419" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="36" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="16" font-weight="700" letter-spacing="-0.2" fill="#0F172A">Search Transform 将数百个工具收敛为两个合成原语</text>
+  <text x="32" y="57" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">list_tools() 转换管线 · 按需返回结构 · call_tool() 经由中间件代理执行</text>
+  <line x1="32" y1="74" x2="928" y2="74" stroke="#E2E8F0" stroke-width="0.9"/>
+  <line x1="32" y1="71" x2="32" y2="77" stroke="#CBD5E1" stroke-width="0.9"/>
+  <line x1="928" y1="71" x2="928" y2="77" stroke="#CBD5E1" stroke-width="0.9"/>
+
+  <!-- STAGE 1: 100s of Tools -->
+  <g transform="translate(32, 98)">
+    <rect x="0" y="0" width="198" height="224" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="16" y="22" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="9" font-weight="600" letter-spacing="0.8" fill="#64748B">01 · 服务器注册表</text>
+    <text x="16" y="42" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#0F172A">数百个工具</text>
+    <line x1="16" y1="53" x2="182" y2="53" stroke="#E2E8F0" stroke-width="0.8"/>
+
+    <!-- Tool Pills -->
+    <rect x="16" y="64" width="166" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+    <circle cx="26" cy="75" r="2" fill="#64748B"/>
+    <text x="34" y="79" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" fill="#0F172A">search_db</text>
+
+    <rect x="16" y="92" width="166" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+    <circle cx="26" cy="103" r="2" fill="#64748B"/>
+    <text x="34" y="107" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" fill="#0F172A">delete_rec</text>
+
+    <rect x="16" y="120" width="166" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+    <circle cx="26" cy="131" r="2" fill="#64748B"/>
+    <text x="34" y="135" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" fill="#0F172A">send_email</text>
+
+    <rect x="16" y="148" width="166" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+    <circle cx="26" cy="159" r="2" fill="#94A3B8"/>
+    <text x="34" y="163" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" fill="#475569">query_logs</text>
+
+    <rect x="16" y="176" width="166" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8" stroke-dasharray="3 2"/>
+    <text x="99" y="191" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="10" fill="#64748B">...（其余 N 个）</text>
+
+    <text x="16" y="213" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="9.5" fill="#64748B">全部暴露将耗尽上下文窗口</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="230" y1="210" x2="263" y2="210" stroke="#0F172A" stroke-width="1.2" marker-end="url(#arrDark)"/>
+
+  <!-- STAGE 2: Pipeline / Visibility Gate -->
+  <g transform="translate(266, 134)">
+    <rect x="0" y="0" width="126" height="152" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="63" y="24" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="9" font-weight="600" letter-spacing="0.8" fill="#64748B">02 · 闸门</text>
+    <text x="63" y="54" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Pipeline /</text>
+    <text x="63" y="72" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">可见性过滤</text>
+    <line x1="24" y1="88" x2="102" y2="88" stroke="#CBD5E1" stroke-width="0.9"/>
+    <!-- Filter bars graphic -->
+    <line x1="34" y1="100" x2="92" y2="100" stroke="#64748B" stroke-width="1.2"/>
+    <line x1="44" y1="107" x2="82" y2="107" stroke="#94A3B8" stroke-width="1.2"/>
+    <line x1="54" y1="114" x2="72" y2="114" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="63" y="130" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="9.5" fill="#64748B">标签与权限规则</text>
+    <text x="63" y="143" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="9.5" fill="#64748B">隐藏工具状态</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="392" y1="210" x2="425" y2="210" stroke="#0F172A" stroke-width="1.2" marker-end="url(#arrDark)"/>
+
+  <!-- STAGE 3: Search Transform (Hero) -->
+  <g transform="translate(428, 98)">
+    <rect x="0" y="0" width="246" height="224" rx="6" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.3"/>
+    <rect x="0" y="0" width="246" height="4" rx="2" fill="#0F172A"/>
+    <text x="18" y="24" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#0F172A">03 · 核心转换</text>
+    <text x="18" y="45" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">Search Transform</text>
+    <text x="18" y="63" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#64748B">list_tools() 仅暴露：</text>
+
+    <!-- Synthetic Primitive 1: search_tools -->
+    <rect x="18" y="76" width="210" height="48" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1"/>
+    <circle cx="32" cy="94" r="3" fill="#0F172A"/>
+    <text x="42" y="98" font-family="'DejaVu Sans Mono', monospace" font-size="12" font-weight="700" fill="#0F172A">search_tools</text>
+    <text x="42" y="114" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="10" fill="#64748B">返回匹配的工具结构</text>
+
+    <!-- Synthetic Primitive 2: call_tool -->
+    <rect x="18" y="134" width="210" height="48" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1"/>
+    <circle cx="32" cy="152" r="3" fill="#0F172A"/>
+    <text x="42" y="156" font-family="'DejaVu Sans Mono', monospace" font-size="12" font-weight="700" fill="#0F172A">call_tool</text>
+    <text x="42" y="172" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="10" fill="#64748B">代理转发工具调用</text>
+
+    <!-- Optional always_visible -->
+    <rect x="18" y="191" width="210" height="22" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3 2"/>
+    <text x="123" y="206" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="10" fill="#475569">+ always_visible（可选常驻）</text>
+  </g>
+
+  <!-- Arrows 3 <-> 4 -->
+  <line x1="674" y1="198" x2="721" y2="198" stroke="#0F172A" stroke-width="1.2" marker-end="url(#arrDark)"/>
+  <text x="699" y="190" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="9.5" font-weight="600" fill="#0F172A">返回结构</text>
+
+  <line x1="724" y1="256" x2="677" y2="256" stroke="#64748B" stroke-width="1.2" marker-end="url(#arrMuted)"/>
+  <text x="699" y="270" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="9.5" font-weight="600" fill="#64748B">代理调用</text>
+
+  <!-- STAGE 4: LLM Client -->
+  <g transform="translate(724, 98)">
+    <rect x="0" y="0" width="204" height="224" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="16" y="22" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="9" font-weight="600" letter-spacing="0.8" fill="#64748B">04 · 客户端循环</text>
+    <text x="16" y="42" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#0F172A">LLM Client</text>
+    <line x1="16" y1="53" x2="188" y2="53" stroke="#E2E8F0" stroke-width="0.8"/>
+
+    <!-- Step 1 -->
+    <rect x="16" y="76" width="172" height="48" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="26" y="96" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#0F172A">1. search_tools(...)</text>
+    <text x="26" y="113" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="9.8" fill="#64748B">按需探索工具定义</text>
+
+    <!-- Step 2 -->
+    <rect x="16" y="134" width="172" height="48" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="26" y="154" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#0F172A">2. call_tool(...)</text>
+    <text x="26" y="171" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="9.8" fill="#64748B">按名称代理执行工具</text>
+
+    <!-- Footer pill -->
+    <rect x="16" y="191" width="172" height="22" rx="3" fill="#0F172A"/>
+    <text x="102" y="206" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="9.8" font-weight="600" fill="#FFFFFF">极低的上下文开销</text>
+  </g>
+
+  <!-- Return Proxy Path -->
+  <path d="M 826 322 L 826 354 L 131 354 L 131 325" fill="none" stroke="#64748B" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#arrMuted)"/>
+  <rect x="292" y="343" width="376" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="480" y="358" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Inter', 'DejaVu Sans', sans-serif" font-size="10" font-weight="600" fill="#334155">call_tool() 经由转换层与中间件代理回原始工具</text>
+
+  <!-- Footer Source Line -->
+  <line x1="32" y1="382" x2="928" y2="382" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="32" y="401" font-family="'DejaVu Sans Mono', monospace" font-size="9" font-weight="500" letter-spacing="0.9" fill="#94A3B8">FLOW DIAGRAM · FASTMCP TOOL SEARCH TRANSFORM · SOURCE: PREFECTHQ/FASTMCP</text>
+  <text x="928" y="401" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.9" fill="#64748B">FIG. 01</text>
+</svg>
