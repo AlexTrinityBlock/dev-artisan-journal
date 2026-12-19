@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Dense 29.6B backbone with frozen vision, 4-bit QAD, and DFlash-2 drafting">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 7 4 L 0 7 Z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 7 4 L 0 7 Z" fill="#6A6963"/>
+    </marker>
+  </defs>
+  <rect width="960" height="400" fill="#F0EFEB"/>
+  <path d="M 16 16 L 930 16 L 944 30 L 944 384 L 30 384 L 16 370 Z" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <path d="M 16 34 L 16 16 L 34 16" fill="none" stroke="#1C1C1A" stroke-width="0.9"/>
+  <path d="M 926 384 L 944 384 L 944 366" fill="none" stroke="#1C1C1A" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="40" y="42" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" font-weight="600" fill="#8F8E88" letter-spacing="1.2">ARCHITECTURE // 01</text>
+  <text x="40" y="62" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A" letter-spacing="-0.2">Dense 29.6B backbone with frozen vision, 4-bit QAD, and DFlash-2 drafting</text>
+  <text x="40" y="79" font-family="Inter, DejaVu Sans, sans-serif" font-size="10.5" fill="#6A6963">End-to-end multimodal pipeline · Hybrid 3:1 Local/Global attention · Speculative decoding loop</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Box 1: Input (x=40..176, y=114..234) -->
+  <rect x="40" y="114" width="136" height="120" rx="2" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <rect x="40" y="114" width="136" height="24" fill="#E8E7E1"/>
+  <line x1="40" y1="138" x2="176" y2="138" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="50" y="130" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700" fill="#1C1C1A" letter-spacing="0.6">01 · INPUT</text>
+  <text x="50" y="160" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.6" font-weight="700" fill="#1C1C1A">Text + Image / Video</text>
+  <text x="50" y="180" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#4A4944">Dynamic tiling</text>
+  <text x="50" y="198" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#6A6963">Max 4,096 tok / img</text>
+  <!-- subtle frame glyph -->
+  <rect x="50" y="210" width="22" height="14" fill="none" stroke="#8F8E88" stroke-width="0.7"/>
+  <rect x="55" y="213" width="12" height="8" fill="#C6C5BF"/>
+  <line x1="80" y1="214" x2="130" y2="214" stroke="#B0AFA9" stroke-width="0.9"/>
+  <line x1="80" y1="219" x2="118" y2="219" stroke="#C6C5BF" stroke-width="0.9"/>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="176" y1="174" x2="202" y2="174" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr-ink)"/>
+
+  <!-- Box 2: Perception Encoder (x=204..356, y=114..234) -->
+  <rect x="204" y="114" width="152" height="120" rx="2" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1" stroke-dasharray="4 3"/>
+  <rect x="204" y="114" width="152" height="24" fill="#E8E7E1"/>
+  <line x1="204" y1="138" x2="356" y2="138" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="214" y="130" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700" fill="#1C1C1A" letter-spacing="0.6">02 · PERCEPTION</text>
+  <!-- Frozen badge in header bar -->
+  <rect x="307" y="119" width="42" height="14" rx="1" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.6"/>
+  <text x="328" y="129" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="7" font-weight="700" fill="#4A4944" text-anchor="middle">FROZEN</text>
+  <text x="214" y="160" font-family="Inter, DejaVu Sans, sans-serif" font-size="10.2" font-weight="700" fill="#1C1C1A">ViT-G/14 Encoder</text>
+  <text x="214" y="182" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#4A4944">~1.8B params</text>
+  <text x="214" y="200" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#6A6963">50 layers · patch 14</text>
+  <!-- patch grid glyph -->
+  <g transform="translate(214,210)">
+    <rect x="0" y="0" width="8" height="8" fill="#8F8E88"/><rect x="10" y="0" width="8" height="8" fill="#C6C5BF"/>
+    <rect x="20" y="0" width="8" height="8" fill="#B0AFA9"/><rect x="30" y="0" width="8" height="8" fill="#C6C5BF"/>
+    <rect x="40" y="0" width="8" height="8" fill="#6A6963"/><rect x="50" y="0" width="8" height="8" fill="#C6C5BF"/>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="356" y1="174" x2="382" y2="174" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr-ink)"/>
+
+  <!-- Box 3: Core LLM Backbone (x=384..776, y=114..234) -->
+  <rect x="384" y="114" width="392" height="120" rx="2" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
+  <rect x="384" y="114" width="392" height="24" fill="#1C1C1A"/>
+  <text x="398" y="130" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700" fill="#F0EFEB" letter-spacing="0.8">03 · CORE LLM BACKBONE</text>
+  <text x="398" y="156" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.6" font-weight="700" fill="#1C1C1A">Dense Causal Transformer · ~29.6B total · 52 layers · d = 6,656</text>
+  <text x="398" y="182" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.6" font-weight="600" fill="#4A4944">39 Local (SWA-2048) + 13 Global  [L, L, L, G]×13</text>
+  <rect x="398.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="405.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="412.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="419.0" y="191" width="5.4" height="15" rx="0.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.4"/><rect x="426.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="433.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="440.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="447.0" y="191" width="5.4" height="15" rx="0.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.4"/><rect x="454.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="461.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="468.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="475.0" y="191" width="5.4" height="15" rx="0.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.4"/><rect x="482.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="489.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="496.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="503.0" y="191" width="5.4" height="15" rx="0.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.4"/><rect x="510.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="517.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="524.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="531.0" y="191" width="5.4" height="15" rx="0.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.4"/><rect x="538.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="545.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="552.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="559.0" y="191" width="5.4" height="15" rx="0.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.4"/><rect x="566.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="573.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="580.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="587.0" y="191" width="5.4" height="15" rx="0.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.4"/><rect x="594.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="601.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="608.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="615.0" y="191" width="5.4" height="15" rx="0.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.4"/><rect x="622.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="629.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="636.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="643.0" y="191" width="5.4" height="15" rx="0.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.4"/><rect x="650.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="657.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="664.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="671.0" y="191" width="5.4" height="15" rx="0.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.4"/><rect x="678.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="685.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="692.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="699.0" y="191" width="5.4" height="15" rx="0.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.4"/><rect x="706.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="713.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="720.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="727.0" y="191" width="5.4" height="15" rx="0.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.4"/><rect x="734.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="741.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="748.0" y="191" width="5.4" height="15" rx="0.8" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/><rect x="755.0" y="191" width="5.4" height="15" rx="0.8" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.4"/>
+  <!-- Legend dots under strip -->
+  <line x1="398" y1="213" x2="762" y2="213" stroke="#DEDDD6" stroke-width="0.6"/>
+  <text x="398" y="226" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2" fill="#4A4944">GQA: 32Q / 2KV (16:1)</text>
+  <text x="530" y="226" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2" fill="#4A4944">SwiGLU FFN: 19,968</text>
+  <text x="646" y="226" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#1C1C1A">RoPE local only · 1M+ ctx</text>
+
+  <!-- Vertical flow from Core -> QAD Targets -->
+  <line x1="580" y1="234" x2="580" y2="258" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arr-ink)"/>
+
+  <!-- Box 4: QAD 4-bit Targets (x=384..776, y=260..340) -->
+  <rect x="384" y="260" width="392" height="80" rx="2" fill="#F0EFEB" stroke="#4A4944" stroke-width="1"/>
+  <text x="398" y="276" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#6A6963" letter-spacing="0.8">04 · QAD 4-BIT TARGETS</text>
+  <!-- Left sub-card: NVFP4 -->
+  <rect x="398" y="284" width="176" height="46" rx="1.5" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="410" y="302" font-family="Inter, DejaVu Sans, sans-serif" font-size="10.2" font-weight="700" fill="#1C1C1A">NVFP4 (Blackwell)</text>
+  <text x="410" y="319" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.6" font-weight="600" fill="#4A4944">~21.8 GiB · 1.3% drop</text>
+  <!-- Right sub-card: INT4w+INT8a -->
+  <rect x="586" y="284" width="176" height="46" rx="1.5" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.9"/>
+  <text x="598" y="300" font-family="Inter, DejaVu Sans, sans-serif" font-size="10.2" font-weight="700" fill="#1C1C1A">INT4w + INT8a</text>
+  <text x="598" y="314" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.3" fill="#4A4944">~22.1 GiB · 2.0% drop</text>
+  <text x="598" y="325" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="7.3" fill="#8F8E88">Apple · AMD · Intel · CPU</text>
+
+  <!-- Arrow 3 -> 5 (top path: hidden states) & 5 -> 3 (return verify loop) -->
+  <line x1="776" y1="158" x2="796" y2="158" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr-ink)"/>
+  <line x1="798" y1="202" x2="778" y2="202" stroke="#6A6963" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arr-muted)"/>
+
+  <!-- Box 5: DFlash-2 Drafter (x=798..920, y=114..340) -->
+  <rect x="798" y="114" width="122" height="226" rx="2" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.1"/>
+  <rect x="798" y="114" width="122" height="24" fill="#4A4944"/>
+  <text x="806" y="130" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="7.4" font-weight="700" fill="#F0EFEB" letter-spacing="0.4">05 · DFLASH-2 DRAFTER</text>
+  <rect x="808" y="147" width="44" height="14" rx="1" fill="#D8D7D1" stroke="#B0AFA9" stroke-width="0.6"/>
+  <text x="830" y="157" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="7.5" font-weight="700" fill="#1C1C1A" text-anchor="middle">W4A16</text>
+  <text x="808" y="179" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">~2.8B · 5 layers</text>
+  <text x="808" y="198" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.2" fill="#4A4944">Parallel verification</text>
+  <line x1="808" y1="214" x2="910" y2="214" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="808" y="236" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.4" font-weight="700" fill="#1C1C1A">8 tok/step  M5 Max</text>
+  <text x="808" y="256" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.4" font-weight="700" fill="#1C1C1A">16 tok/step GPU</text>
+  <!-- 5-layer stack glyph -->
+  <g transform="translate(808,274)">
+    <rect x="0" y="0" width="102" height="6" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.4"/>
+    <rect x="0" y="9" width="102" height="6" fill="#B0AFA9" stroke="#8F8E88" stroke-width="0.4"/>
+    <rect x="0" y="18" width="102" height="6" fill="#8F8E88" stroke="#6A6963" stroke-width="0.4"/>
+    <rect x="0" y="27" width="102" height="6" fill="#6A6963" stroke="#4A4944" stroke-width="0.4"/>
+    <rect x="0" y="36" width="102" height="6" fill="#1C1C1A"/>
+  </g>
+  <text x="859" y="331" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="6.8" font-weight="600" fill="#6A6963" text-anchor="middle">VERIFY &amp; ACCEPT LOOP</text>
+
+  <!-- Note box on lower left (x=40..356, y=260..340) -->
+  <rect x="40" y="260" width="316" height="80" rx="2" fill="none" stroke="#DEDDD6" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <text x="52" y="279" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="7.8" font-weight="700" fill="#6A6963" letter-spacing="0.8">MEMORY &amp; ATTENTION KEY</text>
+  <rect x="52" y="289" width="9" height="9" fill="#1C1C1A"/>
+  <text x="66" y="297" font-family="Inter, DejaVu Sans, sans-serif" font-size="8.2" fill="#4A4944">Global (13 layers, full context)</text>
+  <rect x="208" y="289" width="9" height="9" fill="#C6C5BF" stroke="#8F8E88" stroke-width="0.5"/>
+  <text x="222" y="297" font-family="Inter, DejaVu Sans, sans-serif" font-size="8.2" fill="#4A4944">Local (39 layers, SWA-2048)</text>
+  <text x="52" y="317" font-family="Inter, DejaVu Sans, sans-serif" font-size="8.4" fill="#6A6963">Perception encoder stays frozen in post-training;</text>
+  <text x="52" y="330" font-family="Inter, DejaVu Sans, sans-serif" font-size="8.4" fill="#6A6963">both 4-bit QAD targets keep near-BF16 accuracy &lt;23 GiB.</text>
+
+  <!-- Footer -->
+  <line x1="40" y1="358" x2="920" y2="358" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="40" y="374" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8" font-weight="500" fill="#8F8E88" letter-spacing="0.8">SOURCE · META AI RESEARCH — MUSE GLIMMER 1.5 TECHNICAL REPORT (2026)</text>
+  <text x="920" y="374" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8" font-weight="600" fill="#B0AFA9" text-anchor="end">FIG 01 / 03</text>
+</svg>
