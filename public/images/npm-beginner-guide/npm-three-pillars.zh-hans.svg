@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400">
+  <defs>
+    <marker id="arrDark" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L7,4 L1,7 Z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrMid" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L7,4 L1,7 Z" fill="#6A6963"/>
+    </marker>
+  </defs>
+  <rect width="960" height="400" fill="#F0EFEB"/>
+  <path d="M14,14 H930 L946,30 V386 H30 L14,370 Z" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Card Header -->
+  <text x="40" y="46" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#1C1C1A">npm 三大核心支柱共同连接到你的本地项目</text>
+  <text x="40" y="67" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5" fill="#8F8E88">官方网站 · CLI 命令行工具 · 公开包注册表 — 账号、命令与包如何同步到本地文件夹</text>
+  <line x1="40" y1="80" x2="920" y2="80" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Top 3 Pillars -->
+  <g>
+      <path d="M40,98 H292 L304,110 V210 H52 L40,198 Z" fill="#F7F6F3" stroke="#C6C5BF" stroke-width="0.9"/>
+      <rect x="56" y="112" width="26" height="18" fill="#4A4944"/>
+      <text x="69" y="125" text-anchor="middle" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">01</text>
+      <text x="90" y="125" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="700" fill="#4A4944">官方网站</text>
+      <text x="56" y="153" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="16" font-weight="800" fill="#1C1C1A">npmjs.com</text>
+      <line x1="56" y1="164" x2="288" y2="164" stroke="#DEDDD6" stroke-width="0.7"/>
+      <text x="56" y="182" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.2" fill="#4A4944">搜索包并阅读说明文档</text>
+      <text x="56" y="199" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.2" fill="#6A6963">注册账号、开启 2FA 与管理组织</text>
+    </g>
+<g>
+      <path d="M348,98 H600 L612,110 V210 H360 L348,198 Z" fill="#F7F6F3" stroke="#1C1C1A" stroke-width="1.2"/>
+      <rect x="364" y="112" width="26" height="18" fill="#1C1C1A"/>
+      <text x="377" y="125" text-anchor="middle" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">02</text>
+      <text x="398" y="125" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="700" fill="#4A4944">CLI 工具</text>
+      <text x="364" y="153" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="16" font-weight="800" fill="#1C1C1A">npm (终端)</text>
+      <line x1="364" y1="164" x2="596" y2="164" stroke="#DEDDD6" stroke-width="0.7"/>
+      <text x="364" y="182" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.2" fill="#4A4944">执行 init、install、run 与 test</text>
+      <text x="364" y="199" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.2" fill="#6A6963">发布包并审计依赖风险</text>
+    </g>
+<g>
+      <path d="M656,98 H908 L920,110 V210 H668 L656,198 Z" fill="#F7F6F3" stroke="#C6C5BF" stroke-width="0.9"/>
+      <rect x="672" y="112" width="26" height="18" fill="#6A6963"/>
+      <text x="685" y="125" text-anchor="middle" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">03</text>
+      <text x="706" y="125" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="700" fill="#4A4944">包注册表</text>
+      <text x="672" y="153" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="16" font-weight="800" fill="#1C1C1A">registry.npmjs.org</text>
+      <line x1="672" y1="164" x2="904" y2="164" stroke="#DEDDD6" stroke-width="0.7"/>
+      <text x="672" y="182" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.2" fill="#4A4944">存储不可变的包压缩包</text>
+      <text x="672" y="199" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.2" fill="#6A6963">提供版本 JSON 与 SHA-512 哈希</text>
+    </g>
+
+  <!-- Horizontal link between Website and CLI -->
+  <line x1="304" y1="154" x2="344" y2="154" stroke="#6A6963" stroke-width="0.9" stroke-dasharray="3 3" marker-end="url(#arrMid)"/>
+  <!-- Horizontal link between CLI and Registry -->
+  <line x1="612" y1="154" x2="652" y2="154" stroke="#1C1C1A" stroke-width="1.1" marker-start="url(#arrDark)" marker-end="url(#arrDark)"/>
+
+  <!-- Downward connectors from 3 pillars to Local Project Folder -->
+  <!-- Pillar 1 -> Local (dashed) -->
+  <path d="M172,210 V242 H310 V259" fill="none" stroke="#6A6963" stroke-width="0.9" stroke-dasharray="4 3" marker-end="url(#arrMid)"/>
+  <rect x="116" y="229" width="138" height="17" fill="#F0EFEB"/>
+  <text x="185" y="241" text-anchor="middle" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="9" font-weight="600" fill="#6A6963">HTTPS · 验证与设置</text>
+
+  <!-- Pillar 2 -> Local (solid strong) -->
+  <line x1="480" y1="212" x2="480" y2="259" stroke="#1C1C1A" stroke-width="1.4" marker-start="url(#arrDark)" marker-end="url(#arrDark)"/>
+  <rect x="408" y="228" width="144" height="17" fill="#F0EFEB"/>
+  <text x="480" y="240" text-anchor="middle" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#1C1C1A">本地读写同步</text>
+
+  <!-- Pillar 3 -> Local (solid hairline) -->
+  <path d="M788,210 V242 H650 V259" fill="none" stroke="#4A4944" stroke-width="1" marker-end="url(#arrMid)"/>
+  <rect x="698" y="229" width="150" height="17" fill="#F0EFEB"/>
+  <text x="773" y="241" text-anchor="middle" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="9" font-weight="600" fill="#4A4944">压缩包 / 版本 JSON</text>
+
+  <!-- Bottom Local Project Folder Container -->
+  <path d="M40,264 H906 L920,278 V356 H54 L40,342 Z" fill="#F7F6F3" stroke="#1C1C1A" stroke-width="1.1"/>
+  <rect x="56" y="253" width="248" height="20" fill="#1C1C1A"/>
+  <text x="68" y="267" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">本地项目文件夹</text>
+  <text x="294" y="267" text-anchor="end" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="9.5" fill="#B0AFA9">./my-project/</text>
+
+  <!-- 3 Files inside local project folder -->
+  <g>
+      <rect x="60" y="282" width="272" height="60" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9" />
+      <circle cx="74" cy="303" r="3" fill="#1C1C1A"/>
+      <text x="84" y="307" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="13" font-weight="700" fill="#1C1C1A">package.json</text>
+      <text x="84" y="325" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.8" fill="#6A6963">项目清单、脚本与版本范围</text>
+      <text x="320" y="305" text-anchor="end" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="8.2" font-weight="600" fill="#4A4944">纳入 GIT 版本控制</text>
+    </g>
+<g>
+      <rect x="344" y="282" width="272" height="60" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9" />
+      <circle cx="358" cy="303" r="3" fill="#1C1C1A"/>
+      <text x="368" y="307" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="13" font-weight="700" fill="#1C1C1A">package-lock.json</text>
+      <text x="368" y="325" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.8" fill="#6A6963">锁定精确安装的依赖树</text>
+      <text x="604" y="305" text-anchor="end" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="8.2" font-weight="600" fill="#4A4944">纳入 GIT 版本控制</text>
+    </g>
+<g>
+      <rect x="628" y="282" width="272" height="60" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="4 3"/>
+      <circle cx="642" cy="303" r="3" fill="#8F8E88"/>
+      <text x="652" y="307" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="13" font-weight="700" fill="#1C1C1A">node_modules/</text>
+      <text x="652" y="325" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="10.8" fill="#6A6963">实际下载安装的包代码</text>
+      <text x="888" y="305" text-anchor="end" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="8.2" font-weight="600" fill="#8F8E88">加入 .GITIGNORE</text>
+    </g>
+
+  <!-- Footer source line -->
+  <text x="40" y="376" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="9.2" font-weight="500" fill="#8F8E88">架构图解 · NPM 生态系统 · DOCS.NPMJS.COM</text>
+</svg>

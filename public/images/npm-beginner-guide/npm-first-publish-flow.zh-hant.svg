@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+  <defs>
+    <marker id="flowArr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L7,4 L1,7 Z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="flowArrDashed" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L7,4 L1,7 Z" fill="#6A6963"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#F0EFEB"/>
+  <path d="M14,14 H930 L946,30 V426 H30 L14,410 Z" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Card Header -->
+  <text x="40" y="46" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#1C1C1A">從零發布第一個 npm 套件的六步驟流程</text>
+  <text x="40" y="67" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11.5" fill="#8F8E88">本機互動發布流程（實線）· 免長效權杖的 CI/CD 信任發布替代方案（虛線）</text>
+  <line x1="40" y1="80" x2="920" y2="80" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Row 1 Cards (01 -> 02 -> 03) -->
+  <g>
+      <path d="M40,96 H294 L304,106 V184 H50 L40,174 Z" fill="#F7F6F3" stroke="#C6C5BF" stroke-width="0.9"/>
+      <rect x="54" y="109" width="26" height="19" fill="#1C1C1A"/>
+      <text x="67" y="122" text-anchor="middle" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10" font-weight="800" fill="#F0EFEB">01</text>
+      <text x="88" y="123" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">註冊並驗證信箱</text>
+      <rect x="54" y="136" width="236" height="21" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+      <text x="62" y="150" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10.2" font-weight="600" fill="#4A4944">npmjs.com/signup</text>
+      <text x="54" y="172" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.4" fill="#6A6963">建立帳號並完成 Email 驗證</text>
+    </g>
+  <g>
+      <path d="M348,96 H602 L612,106 V184 H358 L348,174 Z" fill="#F7F6F3" stroke="#C6C5BF" stroke-width="0.9"/>
+      <rect x="362" y="109" width="26" height="19" fill="#1C1C1A"/>
+      <text x="375" y="122" text-anchor="middle" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10" font-weight="800" fill="#F0EFEB">02</text>
+      <text x="396" y="123" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">啟用雙重驗證</text>
+      <rect x="362" y="136" width="236" height="21" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+      <text x="370" y="150" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10.2" font-weight="600" fill="#4A4944">WebAuthn / TOTP</text>
+      <text x="362" y="172" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.4" fill="#6A6963">妥善保存備援還原碼</text>
+    </g>
+  <g>
+      <path d="M656,96 H910 L920,106 V184 H666 L656,174 Z" fill="#F7F6F3" stroke="#C6C5BF" stroke-width="0.9"/>
+      <rect x="670" y="109" width="26" height="19" fill="#1C1C1A"/>
+      <text x="683" y="122" text-anchor="middle" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10" font-weight="800" fill="#F0EFEB">03</text>
+      <text x="704" y="123" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">初始化專案</text>
+      <rect x="670" y="136" width="236" height="21" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+      <text x="678" y="150" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10.2" font-weight="600" fill="#4A4944">npm init</text>
+      <text x="670" y="172" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.4" fill="#6A6963">建立 package.json 與進入檔</text>
+    </g>
+
+  <!-- Row 1 horizontal arrows -->
+  <line x1="304" y1="140" x2="342" y2="140" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#flowArr)"/>
+  <line x1="612" y1="140" x2="650" y2="140" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#flowArr)"/>
+
+  <!-- Z-step connector from 03 bottom-center back to 04 top-center -->
+  <path d="M788,184 V204 H172 V219" fill="none" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#flowArr)"/>
+  <circle cx="788" cy="184" r="2.2" fill="#1C1C1A"/>
+
+  <!-- Row 2 Cards (04 -> 05 -> 06) -->
+  <g>
+      <path d="M40,224 H294 L304,234 V312 H50 L40,302 Z" fill="#F7F6F3" stroke="#C6C5BF" stroke-width="0.9"/>
+      <rect x="54" y="237" width="26" height="19" fill="#1C1C1A"/>
+      <text x="67" y="250" text-anchor="middle" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10" font-weight="800" fill="#F0EFEB">04</text>
+      <text x="88" y="251" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">預覽與本機測試</text>
+      <rect x="54" y="264" width="236" height="21" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+      <text x="62" y="278" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10.2" font-weight="600" fill="#4A4944">npm pack --dry-run</text>
+      <text x="54" y="300" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.4" fill="#6A6963">檢查打包清單 · npm link 實測</text>
+    </g>
+  <g>
+      <path d="M348,224 H602 L612,234 V312 H358 L348,302 Z" fill="#F7F6F3" stroke="#C6C5BF" stroke-width="0.9"/>
+      <rect x="362" y="237" width="26" height="19" fill="#1C1C1A"/>
+      <text x="375" y="250" text-anchor="middle" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10" font-weight="800" fill="#F0EFEB">05</text>
+      <text x="396" y="251" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">登入取得憑證</text>
+      <rect x="362" y="264" width="236" height="21" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+      <text x="370" y="278" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10.2" font-weight="600" fill="#4A4944">npm login</text>
+      <text x="362" y="300" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.4" fill="#6A6963">瀏覽器驗證 2 小時暫時工作階段</text>
+    </g>
+  <g>
+      <path d="M656,224 H910 L920,234 V312 H666 L656,302 Z" fill="#F7F6F3" stroke="#1C1C1A" stroke-width="1.3"/>
+      <rect x="670" y="237" width="26" height="19" fill="#CB3837"/>
+      <text x="683" y="250" text-anchor="middle" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10" font-weight="800" fill="#F0EFEB">06</text>
+      <text x="704" y="251" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">正式發布上線</text>
+      <rect x="670" y="264" width="236" height="21" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+      <text x="678" y="278" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="10.2" font-weight="600" fill="#CB3837">npm publish --access public</text>
+      <text x="670" y="300" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.4" fill="#6A6963">上架至 registry.npmjs.org</text>
+    </g>
+
+  <!-- Row 2 horizontal arrows -->
+  <line x1="304" y1="268" x2="342" y2="268" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#flowArr)"/>
+  <line x1="612" y1="268" x2="650" y2="268" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#flowArr)"/>
+
+  <!-- Secondary dashed CI/CD Trusted Publishing (OIDC) lane -->
+  <path d="M40,344 H910 L920,354 V400 H50 L40,390 Z" fill="#F0EFEB" stroke="#6A6963" stroke-width="1" stroke-dasharray="5 4"/>
+  <rect x="56" y="361" width="54" height="22" fill="#6A6963"/>
+  <text x="83" y="376" text-anchor="middle" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">CI / CD</text>
+  <text x="124" y="367" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">信任發布（Trusted Publishing / OIDC）— 免 Token 替代方案</text>
+  <text x="124" y="385" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.5" fill="#6A6963">透過 GitHub Actions / GitLab CI 的短期 OIDC 身分驗證與來源證明自動發布，無須保存長效存取權杖。</text>
+
+  <!-- Dashed arrow up from OIDC lane into Step 06 -->
+  <line x1="788" y1="344" x2="788" y2="318" stroke="#6A6963" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#flowArrDashed)"/>
+  <rect x="740" y="321" width="96" height="15" fill="#F0EFEB"/>
+  <text x="788" y="332" text-anchor="middle" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="8.6" font-weight="600" fill="#6A6963">取代長效權杖</text>
+
+  <!-- Footer source line -->
+  <text x="40" y="418" font-family="Noto Sans Mono CJK TC, DejaVu Sans Mono, monospace" font-size="9" font-weight="500" fill="#8F8E88">發布工作流 · NPM 2FA 與 OIDC · DOCS.NPMJS.COM</text>
+</svg>
