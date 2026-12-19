@@ -7,7 +7,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "astro build && bun scripts/generate-llms-txt.mjs && pagefind --site dist",
+    "llms": "bun scripts/generate-llms-txt.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "record:snake": "bun scripts/record-jev-run.mjs",

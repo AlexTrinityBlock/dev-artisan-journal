@@ -43,6 +43,8 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Locale-less paths for the pages that actually exist in each language. */
   alternates?: Partial<Record<Lang, string>>;
+  /** Optional href to the current page's Markdown llms.txt twin. */
+  llmsHref?: string;
 }
 
 const {
@@ -59,6 +61,7 @@ const {
   articleMeta,
   jsonLd,
   alternates,
+  llmsHref,
 } = Astro.props;
 
 const t = useTranslations(lang);
@@ -91,6 +94,7 @@ const robotsContent = noindex
 const ogImageUrl = absolute(image);
 const resolvedImageAlt = imageAlt ?? title;
 const rssHref = absolute(localeHref(lang, '/rss.xml'));
+const rootLlmsHref = absolute(`${baseUrl}/llms.txt`);
 const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
@@ -107,6 +111,10 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/svg+xml" href={`${baseUrl}/favicon.svg`} />
   <link rel="alternate" type="application/rss+xml" title={`DEV ARTISAN // JOURNAL (${meta.label})`} href={rssHref} />
+  <link rel="describedby" type="text/plain" href={rootLlmsHref} title="llms.txt" />
+  {llmsHref && (
+    <link rel="alternate" type="text/markdown" href={absolute(llmsHref)} title="llms.txt (Markdown)" />
+  )}
 
   <!-- Canonical, hreflang alternates & OpenGraph -->
   <link rel="canonical" href={canonical} />

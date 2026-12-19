@@ -11,6 +11,8 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const currentYear = new Date().getFullYear();
 const homeHref = localeHref(lang, '/');
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const llmsHref = `${baseUrl}/llms.txt`;
 ---
 
 <footer class="site-footer">
@@ -37,6 +39,7 @@ const homeHref = localeHref(lang, '/');
           <li><a href={homeHref}>{t.footer.navHome}</a></li>
           <li><a href={localeHref(lang, '/articles')}>{t.footer.navArticles}</a></li>
           <li><a href={localeHref(lang, '/tags')}>{t.footer.navTopics}</a></li>
+          <li><a href={llmsHref}>llms.txt</a></li>
         </ul>
       </div>
 

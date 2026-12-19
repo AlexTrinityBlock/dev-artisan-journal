@@ -139,6 +139,7 @@ const jsonLd = [
   }}
   jsonLd={jsonLd}
   alternates={Object.fromEntries(available.map((code) => [code, `/blog/${slug}`]))}
+  llmsHref={`${postHref(lang, slug)}llms.txt`}
 >
   <div class="container post-container">
     {thumbSrc && <meta data-pagefind-meta="image[content]" content={thumbSrc} />}

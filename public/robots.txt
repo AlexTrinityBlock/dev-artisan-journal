@@ -14,4 +14,5 @@ Allow: /
 User-agent: GPTBot
 Allow: /
 
+# LLM & AI Agent Index: https://blog.alextrinitywolf.com/llms.txt
 Sitemap: https://blog.alextrinitywolf.com/sitemap.xml
