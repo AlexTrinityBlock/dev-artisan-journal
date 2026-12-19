@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="One GitHub repository feeding two installation channels: npx skills add and Claude Code /plugin">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1.5 1.5 L 8.5 5 L 1.5 8.5" fill="none" stroke="#1C1C1A" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1.5 1.5 L 8.5 5 L 1.5 8.5" fill="none" stroke="#4A4944" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+  </defs>
+
+  <!-- Outer paper frame -->
+  <rect x="0" y="0" width="960" height="440" fill="#F8F8F6"/>
+  <rect x="16" y="16" width="928" height="408" fill="none" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Subtle corner L-brackets (Lupi technical furniture) -->
+  <path d="M 16 28 L 16 16 L 28 16" fill="none" stroke="#1C1C1A" stroke-width="1"/>
+  <path d="M 932 16 L 944 16 L 944 28" fill="none" stroke="#1C1C1A" stroke-width="1"/>
+  <path d="M 16 412 L 16 424 L 28 424" fill="none" stroke="#1C1C1A" stroke-width="1"/>
+  <path d="M 932 424 L 944 424 L 944 412" fill="none" stroke="#1C1C1A" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="40" y="48" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">One repository feeds two installation channels without duplication</text>
+  <text x="40" y="67" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#65645E">Single source of truth · Dual manifest layout serving skills CLI and Claude Code plugin marketplace</text>
+  <line x1="40" y1="81" x2="920" y2="81" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- LEFT: Single GitHub Repository Card -->
+  <g transform="translate(40, 108)">
+    <rect x="0" y="0" width="250" height="270" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.3"/>
+    <!-- Dark header bar -->
+    <rect x="0" y="0" width="250" height="44" fill="#1C1C1A"/>
+    <text x="14" y="18" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.8" font-weight="600" letter-spacing="0.1em" fill="#B0AFA9">SOURCE // SINGLE REPO</text>
+    <text x="14" y="34" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#F0EFEB">AlexTrinityBlock/know-your-artifact</text>
+
+    <!-- File tree rows -->
+    <line x1="14" y1="68" x2="236" y2="68" stroke="#E8E7E1" stroke-width="0.7" stroke-dasharray="2 3"/>
+    <text x="14" y="61" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.8" font-weight="600" letter-spacing="0.08em" fill="#8F8E88">REPOSITORY ROOT</text>
+
+    <!-- Row 1: skills/SKILL.md -->
+    <circle cx="21" cy="89" r="3" fill="#1C1C1A"/>
+    <text x="32" y="92.5" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.9" font-weight="600" fill="#1C1C1A">skills/know-your-artifact/</text>
+    <text x="44" y="109" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.7" fill="#4A4944">├─ SKILL.md</text>
+    <text x="44" y="126" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.7" fill="#4A4944">└─ references/</text>
+    <text x="144" y="126" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.3" fill="#8F8E88">(13 guides)</text>
+
+    <line x1="14" y1="143" x2="236" y2="143" stroke="#E8E7E1" stroke-width="0.7"/>
+
+    <!-- Row 2: .claude-plugin/ -->
+    <circle cx="21" cy="164" r="3" fill="#65645E"/>
+    <text x="32" y="167.5" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.9" font-weight="600" fill="#1C1C1A">.claude-plugin/</text>
+    <text x="44" y="185" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.7" fill="#4A4944">├─ plugin.json</text>
+    <text x="44" y="202" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.7" fill="#4A4944">└─ marketplace.json</text>
+
+    <line x1="14" y1="219" x2="236" y2="219" stroke="#E8E7E1" stroke-width="0.7"/>
+
+    <!-- Row 3: package.json -->
+    <circle cx="21" cy="240" r="3" fill="none" stroke="#65645E" stroke-width="1.2"/>
+    <text x="32" y="243.5" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.9" font-weight="600" fill="#4A4944">package.json</text>
+    <text x="122" y="243.5" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.3" fill="#8F8E88">metadata &amp; dry-run</text>
+
+    <!-- Anchor dots on right edge -->
+    <circle cx="250" cy="100" r="3.2" fill="#1C1C1A"/>
+    <circle cx="250" cy="186" r="3.2" fill="#4A4944"/>
+  </g>
+
+  <!-- CONNECTOR PATHS (Repo -> Channel 1 & Channel 2) -->
+  <!-- Channel 1 path -->
+  <path d="M 293 208 C 324 208, 326 170, 358 170" fill="none" stroke="#1C1C1A" stroke-width="1.25" marker-end="url(#arrow-dark)"/>
+  <rect x="303" y="137" width="46" height="25" fill="#F8F8F6"/>
+  <text x="326" y="147" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.2" font-weight="700" fill="#1C1C1A">READS</text>
+  <text x="326" y="159" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8" fill="#65645E">SKILL.md</text>
+
+  <!-- Channel 2 path -->
+  <path d="M 293 294 C 324 294, 326 316, 358 316" fill="none" stroke="#4A4944" stroke-width="1.2" marker-end="url(#arrow-mid)"/>
+  <text x="326" y="286" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.2" font-weight="700" fill="#4A4944">READS</text>
+  <text x="326" y="331" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="7.8" fill="#65645E">source: "./"</text>
+
+  <!-- TOP RIGHT: Channel 1 (npx skills add) -->
+  <g transform="translate(362, 108)">
+    <rect x="0" y="0" width="366" height="122" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+    <rect x="0" y="0" width="4" height="122" fill="#1C1C1A"/>
+    <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.1em" fill="#1C1C1A">CHANNEL 01 // SKILLS CLI</text>
+    <text x="16" y="42" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">Cross-agent install via npx skills add</text>
+    <text x="16" y="59" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.2" fill="#65645E">Discovers skills/&lt;name&gt;/SKILL.md automatically</text>
+    <!-- Command pill boxes -->
+    <rect x="16" y="70" width="336" height="20" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="24" y="83.2" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.4" fill="#1C1C1A">$ npx skills add AlexTrinityBlock/know-your-artifact</text>
+    <rect x="16" y="95" width="336" height="20" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="24" y="108.2" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.4" fill="#4A4944">$ npx skills add ... -a claude-code</text>
+  </g>
+
+  <!-- BOTTOM RIGHT: Channel 2 (Claude Code /plugin) -->
+  <g transform="translate(362, 256)">
+    <rect x="0" y="0" width="366" height="122" fill="#FFFFFF" stroke="#65645E" stroke-width="1.1"/>
+    <rect x="0" y="0" width="4" height="122" fill="#65645E"/>
+    <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.1em" fill="#65645E">CHANNEL 02 // CLAUDE CODE PLUGIN</text>
+    <text x="16" y="42" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">Native marketplace via /plugin</text>
+    <text x="16" y="59" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.2" fill="#65645E">Resolves marketplace.json + plugin.json (source: "./")</text>
+    <!-- Command pill boxes -->
+    <rect x="16" y="70" width="336" height="20" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="24" y="83.2" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="7.9" fill="#1C1C1A">/plugin marketplace add AlexTrinityBlock/know-your-artifact</text>
+    <rect x="16" y="95" width="336" height="20" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="24" y="108.2" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="7.9" fill="#4A4944">/plugin install know-your-artifact@know-your-artifact</text>
+  </g>
+
+  <!-- Connectors to Destinations -->
+  <line x1="728" y1="169" x2="754" y2="169" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrow-dark)"/>
+  <line x1="728" y1="317" x2="754" y2="317" stroke="#4A4944" stroke-width="1.2" marker-end="url(#arrow-mid)"/>
+
+  <!-- FAR RIGHT: Destination 1 -->
+  <g transform="translate(758, 122)">
+    <rect x="0" y="0" width="162" height="94" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+    <text x="13" y="21" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" letter-spacing="0.08em" fill="#65645E">TARGET DIRECTORY</text>
+    <line x1="13" y1="30" x2="149" y2="30" stroke="#D8D7D1" stroke-width="0.7"/>
+    <text x="13" y="49" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.4" font-weight="600" fill="#1C1C1A">~/.agents/skills/</text>
+    <text x="13" y="65" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.4" font-weight="600" fill="#4A4944">.claude/skills/</text>
+    <text x="13" y="82" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.1" fill="#65645E">Portable across AI CLIs</text>
+  </g>
+
+  <!-- FAR RIGHT: Destination 2 -->
+  <g transform="translate(758, 270)">
+    <rect x="0" y="0" width="162" height="94" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+    <text x="13" y="21" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" letter-spacing="0.08em" fill="#65645E">PLUGIN REGISTRY</text>
+    <line x1="13" y1="30" x2="149" y2="30" stroke="#D8D7D1" stroke-width="0.7"/>
+    <text x="13" y="49" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.4" font-weight="600" fill="#1C1C1A">Claude Code</text>
+    <text x="13" y="65" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.4" font-weight="600" fill="#4A4944">installed plugins</text>
+    <text x="13" y="82" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.1" fill="#65645E">Versioned marketplace sync</text>
+  </g>
+
+  <!-- Vertical dashed guideline separating source vs distribution -->
+  <line x1="326" y1="98" x2="326" y2="132" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="326" y1="196" x2="326" y2="270" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="326" y1="342" x2="326" y2="386" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+
+  <!-- Footer source line -->
+  <line x1="40" y1="398" x2="920" y2="398" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="40" y="414" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="600" letter-spacing="0.08em" fill="#8F8E88">FIG 01 · DUAL-CHANNEL ARCHITECTURE · GITHUB.COM/ALEXTRINITYBLOCK/KNOW-YOUR-ARTIFACT</text>
+  <text x="920" y="414" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.8" fill="#8F8E88">SINGLE REPO → 2 CHANNELS</text>
+</svg>

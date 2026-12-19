@@ -167,6 +167,30 @@ const en: CVData = {
         },
       ],
     },
+    {
+      tag: 'PROJECT // 02 · OPEN SOURCE',
+      title: 'know-your-artifact',
+      subtitle: 'Require the LLM to teach and quiz you in your own language before work proceeds.',
+      description:
+        'Open-source Agent Skill & Claude Code Plugin (@alextrinityblock/know-your-artifact v0.1.0, MIT) using progressive disclosure across Coding (7 guides), Art & Visual (2 guides), Writing (3 guides), and Human Explanation (1 guide). Installable via npx skills add or /plugin marketplace add + /plugin install.',
+      stack: 'Agent Skills · Claude Code Plugin · Markdown · GitHub Actions · MIT',
+      articlePath: '/blog/2026/12-build-installable-agent-skill/',
+      articleLabel: 'READ SYSTEM DEEP-DIVE',
+      githubUrl: 'https://github.com/AlexTrinityBlock/know-your-artifact',
+      githubLabel: 'VIEW ON GITHUB',
+      previews: [
+        {
+          src: '/images/know-your-artifact/banner.avif',
+          alt: 'know-your-artifact official banner for the Agent Skill and Claude Code Plugin',
+          label: 'FIG 01 // KNOW-YOUR-ARTIFACT BANNER',
+        },
+        {
+          src: '/images/know-your-artifact/fig01-dual-channel-architecture.svg',
+          alt: 'Dual-channel installation and progressive disclosure architecture diagram for know-your-artifact',
+          label: 'FIG 02 // DUAL-CHANNEL ARCHITECTURE',
+        },
+      ],
+    },
   ],
   certs: [
     {
@@ -507,6 +531,30 @@ const zhHant: CVData = {
         },
       ],
     },
+    {
+      tag: 'PROJECT // 02 · OPEN SOURCE',
+      title: 'know-your-artifact',
+      subtitle: '在工作繼續推進前，要求 LLM 以你的語言進行講解與測驗。',
+      description:
+        '開源 Agent Skill 與 Claude Code Plugin（@alextrinityblock/know-your-artifact v0.1.0，MIT 授權），採用漸進式揭露（Progressive Disclosure）涵蓋程式設計（7 份指南）、藝術與視覺（2 份指南）、寫作（3 份指南）與人類解釋（1 份指南）。支援透過 npx skills add 或 /plugin marketplace add + /plugin install 安裝。',
+      stack: 'Agent Skills · Claude Code Plugin · Markdown · GitHub Actions · MIT',
+      articlePath: '/zh-hant/blog/2026/12-build-installable-agent-skill/',
+      articleLabel: '閱讀系統介紹文章',
+      githubUrl: 'https://github.com/AlexTrinityBlock/know-your-artifact',
+      githubLabel: '前往 GitHub 儲存庫',
+      previews: [
+        {
+          src: '/images/know-your-artifact/banner.avif',
+          alt: 'know-your-artifact Agent Skill 與 Claude Code Plugin 官方橫幅圖',
+          label: 'FIG 01 // KNOW-YOUR-ARTIFACT 橫幅圖',
+        },
+        {
+          src: '/images/know-your-artifact/fig01-dual-channel-architecture.svg',
+          alt: 'know-your-artifact 雙通道安裝與漸進式揭露架構圖',
+          label: 'FIG 02 // 雙通道架構圖',
+        },
+      ],
+    },
   ],
   certs: [
     {
@@ -844,6 +892,30 @@ const zhHans: CVData = {
           src: '/images/apsor-archive/fig02-chat.avif',
           alt: 'Apsor Archive 主对话界面，Vellum 精确引用原文段落',
           label: 'FIG 02 // 档案馆对话工作室',
+        },
+      ],
+    },
+    {
+      tag: 'PROJECT // 02 · OPEN SOURCE',
+      title: 'know-your-artifact',
+      subtitle: '在工作继续推进前，要求 LLM 用你的语言进行讲解与测验。',
+      description:
+        '开源 Agent Skill 与 Claude Code Plugin（@alextrinityblock/know-your-artifact v0.1.0，MIT 许可），采用渐进式披露（Progressive Disclosure）涵盖编程（7 份指南）、艺术与视觉（2 份指南）、写作（3 份指南）与人类解释（1 份指南）。支持通过 npx skills add 或 /plugin marketplace add + /plugin install 安装。',
+      stack: 'Agent Skills · Claude Code Plugin · Markdown · GitHub Actions · MIT',
+      articlePath: '/zh-hans/blog/2026/12-build-installable-agent-skill/',
+      articleLabel: '阅读系统介绍文章',
+      githubUrl: 'https://github.com/AlexTrinityBlock/know-your-artifact',
+      githubLabel: '前往 GitHub 仓库',
+      previews: [
+        {
+          src: '/images/know-your-artifact/banner.avif',
+          alt: 'know-your-artifact Agent Skill 与 Claude Code Plugin 官方横幅图',
+          label: 'FIG 01 // KNOW-YOUR-ARTIFACT 横幅图',
+        },
+        {
+          src: '/images/know-your-artifact/fig01-dual-channel-architecture.svg',
+          alt: 'know-your-artifact 双通道安装与渐进式披露架构图',
+          label: 'FIG 02 // 双通道架构图',
         },
       ],
     },

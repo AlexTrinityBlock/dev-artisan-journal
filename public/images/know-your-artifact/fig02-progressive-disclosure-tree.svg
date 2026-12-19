@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="Progressive disclosure tree from SKILL.md to references/INDEX.md to 4 domain branches with 13 guides total">
+  <defs>
+    <marker id="arr-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1.5 1.5 L 8.5 5 L 1.5 8.5" fill="none" stroke="#1C1C1A" stroke-width="1.4" stroke-linecap="square"/>
+    </marker>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1.5 1.5 L 8.5 5 L 1.5 8.5" fill="none" stroke="#65645E" stroke-width="1.2" stroke-linecap="square"/>
+    </marker>
+  </defs>
+
+  <!-- Outer paper frame -->
+  <rect x="0" y="0" width="960" height="460" fill="#F8F8F6"/>
+  <rect x="16" y="16" width="928" height="428" fill="none" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Subtle corner L-brackets -->
+  <path d="M 16 28 L 16 16 L 28 16" fill="none" stroke="#1C1C1A" stroke-width="1"/>
+  <path d="M 932 16 L 944 16 L 944 28" fill="none" stroke="#1C1C1A" stroke-width="1"/>
+  <path d="M 16 432 L 16 444 L 28 444" fill="none" stroke="#1C1C1A" stroke-width="1"/>
+  <path d="M 932 444 L 944 444 L 944 432" fill="none" stroke="#1C1C1A" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="40" y="48" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">Progressive disclosure keeps SKILL.md tiny and loads only matching guides</text>
+  <text x="40" y="67" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#65645E">3-tier context loading · Always-on gate → lightweight router → 4 domain branches (13 reference guides total)</text>
+  <line x1="40" y1="81" x2="920" y2="81" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Subtle vertical tier bands behind columns -->
+  <text x="128" y="102" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="600" letter-spacing="0.1em" fill="#8F8E88">TIER 01 · ALWAYS LOADED</text>
+  <text x="348" y="102" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="600" letter-spacing="0.1em" fill="#8F8E88">TIER 02 · ON DEMAND</text>
+  <text x="688" y="102" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="600" letter-spacing="0.1em" fill="#8F8E88">TIER 03 · SELECTIVE DOMAIN GUIDES (13 FILES)</text>
+
+  <line x1="234" y1="110" x2="234" y2="404" stroke="#E4E3DC" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="454" y1="110" x2="454" y2="404" stroke="#E4E3DC" stroke-width="0.7" stroke-dasharray="2 3"/>
+
+  <!-- TIER 1: SKILL.md -->
+  <g transform="translate(40, 198)">
+    <rect x="0" y="0" width="176" height="120" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.2"/>
+    <text x="16" y="24" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.8" font-weight="600" letter-spacing="0.1em" fill="#B0AFA9">ENTRY GATE</text>
+    <text x="16" y="46" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#F0EFEB">SKILL.md</text>
+    <line x1="16" y1="58" x2="160" y2="58" stroke="#3A3934" stroke-width="0.8"/>
+    <text x="16" y="76" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.2" fill="#DCDAD2">YAML name + description</text>
+    <text x="16" y="92" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.2" fill="#DCDAD2">Core workflow rules</text>
+    <text x="16" y="108" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" fill="#8F8E88">Loaded on skill trigger</text>
+  </g>
+
+  <!-- Arrow Tier 1 -> Tier 2 -->
+  <line x1="216" y1="258" x2="258" y2="258" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-d)"/>
+  <text x="237" y="248" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="7.8" fill="#65645E">ROUTES</text>
+
+  <!-- TIER 2: references/INDEX.md -->
+  <g transform="translate(262, 198)">
+    <rect x="0" y="0" width="174" height="120" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+    <rect x="0" y="0" width="174" height="4" fill="#1C1C1A"/>
+    <text x="16" y="25" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.8" font-weight="600" letter-spacing="0.1em" fill="#65645E">LIGHTWEIGHT ROUTER</text>
+    <text x="16" y="45" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">references/INDEX.md</text>
+    <line x1="16" y1="58" x2="158" y2="58" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="16" y="76" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.2" fill="#4A4944">Task-to-domain index</text>
+    <text x="16" y="92" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.2" fill="#4A4944">Maps artifact type → file</text>
+    <text x="16" y="108" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" fill="#8F8E88">Read only what applies</text>
+    <!-- Right hub dot -->
+    <circle cx="174" cy="60" r="3.4" fill="#1C1C1A"/>
+  </g>
+
+  <!-- Curved / orthogonal connectors from INDEX.md (436, 258) to 4 Domain Branches -->
+  <!-- 1. coding/ center y=166 -->
+  <path d="M 439 258 C 468 258, 466 166, 496 166" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr-d)"/>
+  <!-- 2. art/ center y=254 -->
+  <path d="M 439 258 L 496 254" fill="none" stroke="#4A4944" stroke-width="1.1" marker-end="url(#arr-m)"/>
+  <!-- 3. writing/ center y=322 -->
+  <path d="M 439 258 C 468 258, 466 322, 496 322" fill="none" stroke="#65645E" stroke-width="1.1" marker-end="url(#arr-m)"/>
+  <!-- 4. explanation-to-human/ center y=384 -->
+  <path d="M 439 258 C 468 258, 466 384, 496 384" fill="none" stroke="#8F8E88" stroke-width="1.05" marker-end="url(#arr-m)"/>
+
+  <!-- BRANCH 1: coding/ (7 guides) -->
+  <g transform="translate(500, 118)">
+    <rect x="0" y="0" width="420" height="96" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+    <rect x="0" y="0" width="5" height="96" fill="#1C1C1A"/>
+    <text x="18" y="22" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">coding/</text>
+    <rect x="342" y="10" width="66" height="17" fill="#1C1C1A"/>
+    <text x="375" y="21.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#F0EFEB">7 GUIDES</text>
+    <line x1="18" y1="31" x2="408" y2="31" stroke="#E8E7E1" stroke-width="0.7"/>
+    <!-- Row 1 of pills -->
+    <rect x="18" y="40" width="84" height="20" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="60" y="53" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#1C1C1A">api-design</text>
+    <rect x="108" y="40" width="132" height="20" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="174" y="53" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#1C1C1A">cicd-and-deployment</text>
+    <rect x="246" y="40" width="70" height="20" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="281" y="53" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#1C1C1A">database</text>
+    <rect x="322" y="40" width="86" height="20" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="365" y="53" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#1C1C1A">design-patterns</text>
+    <!-- Row 2 of pills -->
+    <rect x="18" y="66" width="72" height="20" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="54" y="79" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#1C1C1A">security</text>
+    <rect x="96" y="66" width="144" height="20" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="168" y="79" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#1C1C1A">tech-stack-selection</text>
+    <rect x="246" y="66" width="108" height="20" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="300" y="79" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#1C1C1A">testing-and-qa</text>
+  </g>
+
+  <!-- BRANCH 2: art/ (2 guides) -->
+  <g transform="translate(500, 226)">
+    <rect x="0" y="0" width="420" height="56" fill="#FFFFFF" stroke="#4A4944" stroke-width="1"/>
+    <rect x="0" y="0" width="5" height="56" fill="#4A4944"/>
+    <text x="18" y="21" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.2" font-weight="700" fill="#1C1C1A">art/</text>
+    <rect x="342" y="9" width="66" height="17" fill="#4A4944"/>
+    <text x="375" y="20.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#F0EFEB">2 GUIDES</text>
+    <rect x="18" y="29" width="102" height="19" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="69" y="41.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#1C1C1A">accessibility</text>
+    <rect x="128" y="29" width="76" height="19" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="166" y="41.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#1C1C1A">web-ui</text>
+  </g>
+
+  <!-- BRANCH 3: writing/ (3 guides) -->
+  <g transform="translate(500, 294)">
+    <rect x="0" y="0" width="420" height="56" fill="#FFFFFF" stroke="#65645E" stroke-width="1"/>
+    <rect x="0" y="0" width="5" height="56" fill="#65645E"/>
+    <text x="18" y="21" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.2" font-weight="700" fill="#1C1C1A">writing/</text>
+    <rect x="342" y="9" width="66" height="17" fill="#65645E"/>
+    <text x="375" y="20.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#F0EFEB">3 GUIDES</text>
+    <rect x="18" y="29" width="144" height="19" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="90" y="41.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#1C1C1A">academic-and-research</text>
+    <rect x="170" y="29" width="122" height="19" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="231" y="41.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#1C1C1A">copy-and-content</text>
+    <rect x="300" y="29" width="108" height="19" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="354" y="41.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#1C1C1A">technical-docs</text>
+  </g>
+
+  <!-- BRANCH 4: explanation-to-human/ (1 guide) -->
+  <g transform="translate(500, 362)">
+    <rect x="0" y="0" width="420" height="44" fill="#FFFFFF" stroke="#8F8E88" stroke-width="1"/>
+    <rect x="0" y="0" width="5" height="44" fill="#8F8E88"/>
+    <text x="18" y="26" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1C1C1A">explanation-to-human/</text>
+    <rect x="188" y="13" width="76" height="19" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="226" y="25.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#1C1C1A">guide.md</text>
+    <rect x="342" y="13.5" width="66" height="17" fill="#8F8E88"/>
+    <text x="375" y="25" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#FFFFFF">1 GUIDE</text>
+  </g>
+
+  <!-- Left-bottom mini distribution bar (7 + 2 + 3 + 1 = 13) -->
+  <g transform="translate(40, 354)">
+    <text x="0" y="10" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.2" font-weight="600" letter-spacing="0.08em" fill="#8F8E88">GUIDE COUNT (N=13)</text>
+    <!-- total width 176px -> proportional blocks -->
+    <rect x="0" y="17" width="95" height="8" fill="#1C1C1A"/>
+    <rect x="97" y="17" width="26" height="8" fill="#4A4944"/>
+    <rect x="125" y="17" width="38" height="8" fill="#65645E"/>
+    <rect x="165" y="17" width="11" height="8" fill="#8F8E88"/>
+    <text x="0" y="37" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8" fill="#65645E">coding 7 · art 2 · writing 3 · human 1</text>
+  </g>
+
+  <!-- Footer source line -->
+  <line x1="40" y1="418" x2="920" y2="418" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="40" y="434" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="600" letter-spacing="0.08em" fill="#8F8E88">FIG 02 · PROGRESSIVE DISCLOSURE TREE · SKILLS/KNOW-YOUR-ARTIFACT/REFERENCES/</text>
+  <text x="920" y="434" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="8.8" fill="#8F8E88">4 DOMAINS · 13 GUIDES</text>
+</svg>
