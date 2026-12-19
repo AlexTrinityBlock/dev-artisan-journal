@@ -186,7 +186,7 @@ Antigravity exposes the same core patterns across both the desktop **Integrated 
 
 Multi-agent workflows feel effortless until you hit a rate or budget ceiling. Apply these official tips to stretch your quota further:
 
-- **Use `Gemini 4 Hydrogen` for execution-heavy steps:** Let a faster, lower-cost model handle routine edits, file searches, and formatting while reserving heavier models for planning and tough debugging.
+- **Use `Gemini Helium` for execution-heavy steps:** Let a faster, lower-cost model handle routine edits, file searches, and formatting while reserving heavier models for planning and tough debugging.
 - **Start `/swarm` small (2–3 helpers):** Add only the workers whose scopes are genuinely independent; remember that idle helpers cost nothing, so avoid broadcasting unnecessary wake-up messages.
 - **Pick lighter models for `/run-workflow` fan-outs:** When a Python script runs the same narrow check across dozens of files, a lightweight model delivers consistent results at a fraction of the quota.
 - **Trim context with `/compact`:** When a long chat accumulates old diffs and tool logs, run `/compact` to summarize history and prevent context bloat.
