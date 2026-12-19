@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="mx-title mx-desc">
+  <title id="mx-title">Antigravity Agent Pattern Positioning Matrix</title>
+  <desc id="mx-desc">2D monochrome chart plotting Single thread, Subagents, Orchestrator, /boost, /run-workflow, /swarm, and /teamwork by breadth/parallelism on the horizontal axis and depth/coordination complexity on the vertical axis.</desc>
+  <defs>
+    <style>
+      .t-font { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .t-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .h-title { font-size: 16.5px; font-weight: 700; fill: #1C1C1A; letter-spacing: -0.02em; }
+      .h-sub { font-size: 11px; font-weight: 400; fill: #6A6963; }
+      .h-tag { font-size: 9px; font-weight: 600; fill: #8F8E88; letter-spacing: 0.12em; }
+      .q-lbl { font-size: 8.2px; font-weight: 600; fill: #A8A7A0; letter-spacing: 0.1em; }
+      .ax-title { font-size: 9.2px; font-weight: 700; fill: #1C1C1A; letter-spacing: 0.08em; }
+      .ax-tick { font-size: 8.8px; font-weight: 500; fill: #8F8E88; }
+      .n-cmd { font-size: 12px; font-weight: 800; fill: #1C1C1A; }
+      .n-sub { font-size: 9.4px; font-weight: 400; fill: #55554F; }
+      .n-tag { font-size: 7.4px; font-weight: 700; letter-spacing: 0.07em; }
+      .lbl-src { font-size: 8.8px; font-weight: 500; fill: #8F8E88; letter-spacing: 0.08em; }
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect x="0" y="0" width="960" height="420" fill="#F0EFEB"/>
+  <!-- Outer chamfered frame -->
+  <polygon points="14,14 934,14 946,26 946,406 26,406 14,394" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <path d="M 22 22 L 34 22 M 22 22 L 22 34" fill="none" stroke="#B0AFA9" stroke-width="0.7"/>
+  <path d="M 938 398 L 926 398 M 938 398 L 938 386" fill="none" stroke="#B0AFA9" stroke-width="0.7"/>
+
+  <!-- Header -->
+  <text x="36" y="44" class="t-font h-title">Breadth vs. depth separates all seven Antigravity patterns</text>
+  <text x="924" y="42" text-anchor="end" class="t-mono h-tag">POSITIONING // 02</text>
+  <text x="36" y="61" class="t-font h-sub">Horizontal axis maps parallelism across files; vertical axis maps coordination depth · dot weight encodes overhead tier</text>
+  <line x1="36" y1="74" x2="924" y2="74" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Plot Grid Background (x: 112..896, y: 96..328) -->
+  <!-- Subtle horizontal grid rails -->
+  <g stroke="#E3E2DB" stroke-width="0.7">
+    <line x1="112" y1="96" x2="896" y2="96"/>
+    <line x1="112" y1="154" x2="896" y2="154"/>
+    <line x1="112" y1="270" x2="896" y2="270"/>
+  </g>
+  <!-- Subtle vertical grid rails -->
+  <g stroke="#E3E2DB" stroke-width="0.7">
+    <line x1="308" y1="96" x2="308" y2="328"/>
+    <line x1="700" y1="96" x2="700" y2="328"/>
+    <line x1="896" y1="96" x2="896" y2="328"/>
+  </g>
+
+  <!-- Quadrant dividing dashed axes -->
+  <line x1="504" y1="96" x2="504" y2="328" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <line x1="112" y1="212" x2="896" y2="212" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+  <!-- Quadrant watermark labels -->
+  <text x="124" y="112" class="t-mono q-lbl">DEEP FOCUS · ONE PROBLEM</text>
+  <text x="884" y="112" text-anchor="end" class="t-mono q-lbl">MULTI-AGENT · COORDINATION</text>
+  <text x="124" y="318" class="t-mono q-lbl">FAST · LOW OVERHEAD</text>
+  <text x="884" y="318" text-anchor="end" class="t-mono q-lbl">WIDE · SCRIPTED PARALLELISM</text>
+
+  <!-- Main axes -->
+  <line x1="112" y1="328" x2="896" y2="328" stroke="#1C1C1A" stroke-width="1.0"/>
+  <line x1="112" y1="96" x2="112" y2="328" stroke="#1C1C1A" stroke-width="1.0"/>
+
+  <!-- Axis ticks -->
+  <text x="103" y="100" text-anchor="end" class="t-mono ax-tick">HIGH</text>
+  <text x="103" y="215" text-anchor="end" class="t-mono ax-tick">MID</text>
+  <text x="103" y="331" text-anchor="end" class="t-mono ax-tick">LOW</text>
+  <text x="112" y="344" text-anchor="start" class="t-mono ax-tick">NARROW (1 FILE)</text>
+  <text x="504" y="352" text-anchor="middle" class="t-mono ax-title">BREADTH / PARALLELISM  →</text>
+  <text x="896" y="344" text-anchor="end" class="t-mono ax-tick">WIDE (MANY SLICES)</text>
+  <text x="48" y="212" text-anchor="middle" class="t-mono ax-title" transform="rotate(-90 48 212)">DEPTH / COORDINATION  →</text>
+
+  <!-- Faint progression curve linking main escalation path -->
+  <path d="M 164 268 Q 250 232, 360 194 T 660 182 T 842 128" fill="none" stroke="#D3D2CA" stroke-width="0.9" stroke-dasharray="2 3"/>
+
+  <!-- 1. Single thread (164, 268) -->
+  <circle cx="164" cy="268" r="5" fill="#F0EFEB" stroke="#4A4944" stroke-width="1.6"/>
+  <line x1="170" y1="268" x2="180" y2="268" stroke="#C6C5BF" stroke-width="0.7"/>
+  <text x="184" y="262" class="t-font n-cmd">Single thread</text>
+  <text x="184" y="275" class="t-font n-sub">1 chat · 1 model · /effort</text>
+  <rect x="184" y="280" width="76" height="13" rx="1.5" fill="#DEDDD6"/>
+  <text x="222" y="289.2" text-anchor="middle" class="t-mono n-tag" fill="#4A4944">LOWEST QUOTA</text>
+
+  <!-- 2. Subagents (342, 266) -->
+  <circle cx="342" cy="266" r="5.5" fill="#8F8E88"/>
+  <line x1="348" y1="266" x2="358" y2="266" stroke="#C6C5BF" stroke-width="0.7"/>
+  <text x="362" y="260" class="t-font n-cmd">Subagents</text>
+  <text x="362" y="273" class="t-font n-sub">1 isolated side task</text>
+  <rect x="362" y="278" width="78" height="13" rx="1.5" fill="#DEDDD6"/>
+  <text x="401" y="287.2" text-anchor="middle" class="t-mono n-tag" fill="#4A4944">CLEAN CONTEXT</text>
+
+  <!-- 3. Orchestrator (360, 194) -->
+  <circle cx="360" cy="194" r="6.8" fill="#4A4944"/>
+  <line x1="353" y1="194" x2="342" y2="194" stroke="#B0AFA9" stroke-width="0.7"/>
+  <text x="338" y="188" text-anchor="end" class="t-font n-cmd">Orchestrator</text>
+  <text x="338" y="201" text-anchor="end" class="t-font n-sub">Planner + executor loop</text>
+  <rect x="274" y="206" width="64" height="13" rx="1.5" fill="#D8D7D1"/>
+  <text x="306" y="215.2" text-anchor="middle" class="t-mono n-tag" fill="#1C1C1A">2 MODELS</text>
+
+  <!-- 4. /boost (212, 134) -->
+  <circle cx="212" cy="134" r="7.5" fill="#1C1C1A"/>
+  <circle cx="212" cy="134" r="11" fill="none" stroke="#8F8E88" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <line x1="224" y1="134" x2="234" y2="134" stroke="#B0AFA9" stroke-width="0.7"/>
+  <text x="238" y="128" class="t-mono n-cmd">/boost</text>
+  <text x="238" y="141" class="t-font n-sub">1 tangled bug · challenge &amp; re-test</text>
+  <rect x="238" y="146" width="68" height="13" rx="1.5" fill="#4A4944"/>
+  <text x="272" y="155.2" text-anchor="middle" class="t-mono n-tag" fill="#F0EFEB">PAID PLANS</text>
+
+  <!-- 5. /run-workflow (606, 250) -->
+  <circle cx="606" cy="250" r="7" fill="#6A6963"/>
+  <line x1="614" y1="250" x2="625" y2="250" stroke="#B0AFA9" stroke-width="0.7"/>
+  <text x="629" y="244" class="t-mono n-cmd">/run-workflow</text>
+  <text x="629" y="257" class="t-font n-sub">Python script · no shared board</text>
+  <rect x="629" y="262" width="84" height="13" rx="1.5" fill="#C6C5BF"/>
+  <text x="671" y="271.2" text-anchor="middle" class="t-mono n-tag" fill="#1C1C1A">BATCH / STAGED</text>
+
+  <!-- 6. /swarm (660, 182) -->
+  <circle cx="660" cy="182" r="8" fill="#1C1C1A"/>
+  <line x1="669" y1="182" x2="680" y2="182" stroke="#8F8E88" stroke-width="0.8"/>
+  <text x="684" y="176" class="t-mono n-cmd">/swarm</text>
+  <text x="684" y="189" class="t-font n-sub">Shared task board · @verifier</text>
+  <rect x="684" y="194" width="86" height="13" rx="1.5" fill="#1C1C1A"/>
+  <text x="727" y="203.2" text-anchor="middle" class="t-mono n-tag" fill="#F0EFEB">PARALLEL PEERS</text>
+
+  <!-- 7. /teamwork (842, 128) -->
+  <circle cx="842" cy="128" r="8.8" fill="#1C1C1A"/>
+  <circle cx="842" cy="128" r="13.5" fill="none" stroke="#1C1C1A" stroke-width="0.9"/>
+  <line x1="827" y1="128" x2="816" y2="128" stroke="#8F8E88" stroke-width="0.8"/>
+  <text x="812" y="122" text-anchor="end" class="t-mono n-cmd">/teamwork</text>
+  <text x="812" y="135" text-anchor="end" class="t-font n-sub">Multi-day milestones</text>
+  <rect x="728" y="140" width="84" height="13" rx="1.5" fill="#1C1C1A"/>
+  <text x="770" y="149.2" text-anchor="middle" class="t-mono n-tag" fill="#F0EFEB">HIGHEST SCOPE</text>
+
+  <!-- Footer divider & source row -->
+  <line x1="36" y1="368" x2="924" y2="368" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="36" y="388" class="t-mono lbl-src">POSITIONING MATRIX · GOOGLE ANTIGRAVITY AGENT PATTERNS · MONO-EDITORIAL</text>
+  <!-- Legend on right -->
+  <g transform="translate(650,384)">
+    <circle cx="0" cy="0" r="3.5" fill="#F0EFEB" stroke="#4A4944" stroke-width="1.2"/>
+    <text x="8" y="3" class="t-mono lbl-src" style="font-size:7.6px">SINGLE</text>
+    <circle cx="62" cy="0" r="4.5" fill="#6A6963"/>
+    <text x="71" y="3" class="t-mono lbl-src" style="font-size:7.6px">HYBRID / SCRIPT</text>
+    <circle cx="176" cy="0" r="5" fill="#1C1C1A"/>
+    <circle cx="176" cy="0" r="7.5" fill="none" stroke="#1C1C1A" stroke-width="0.7"/>
+    <text x="188" y="3" class="t-mono lbl-src" style="font-size:7.6px">MULTI-AGENT</text>
+  </g>
+</svg>
