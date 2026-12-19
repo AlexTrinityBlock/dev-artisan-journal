@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
+  <style>text { font-family: Inter, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif; }</style>
+  <rect width="960" height="460" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="459" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+  <!-- Corner chamfer ticks -->
+  <path d="M24,24 L32,24 M24,24 L24,32 M936,24 L928,24 M936,24 L936,32 M24,436 L32,436 M24,436 L24,428 M936,436 L928,436 M936,436 L936,428" fill="none" stroke="#C6C5BF" stroke-width="0.9"/>
+  <!-- Header -->
+  <text x="36" y="46" font-size="16.5" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">Mistral 5 Flash 与 Nano 在六项核心基准全面超越 Mistral Large 4</text>
+  <text x="36" y="65" font-size="11.5" font-weight="400" fill="#8F8E88">百分比分数（0–90% 零起点刻度）· 条柱越深代表 Mistral 5 核心比较层级</text>
+  <line x1="36" y1="78" x2="924" y2="78" stroke="#DEDDD6" stroke-width="0.8"/>
+  <!-- Legend -->
+  <rect x="36" y="89" width="12" height="7" rx="2" fill="#1C1C1A"/>
+  <text x="54" y="96" font-size="9.5" font-weight="700" fill="#1C1C1A">Mistral 5 Flash (422B/24B)</text>
+  <rect x="250" y="89" width="12" height="7" rx="2" fill="#6A6963"/>
+  <text x="268" y="96" font-size="9.5" font-weight="600" fill="#6A6963">Mistral 5 Nano (95B/7B)</text>
+  <rect x="444" y="89" width="12" height="7" rx="2" fill="#A8A7A0"/>
+  <text x="462" y="96" font-size="9.5" font-weight="600" fill="#6A6963">DeepSeek V4.1 Flash 1214</text>
+  <rect x="650" y="89" width="12" height="7" rx="2" fill="#D3D2CA"/>
+  <text x="668" y="96" font-size="9.5" font-weight="600" fill="#6A6963">Mistral Large 4</text>
+
+  <!-- Grid & Rows -->
+  <line x1="204.0" y1="112" x2="204.0" y2="388" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="204.0" y="402" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8F8E88">0%</text>
+  <line x1="320.0" y1="112" x2="320.0" y2="388" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="320.0" y="402" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8F8E88">15%</text>
+  <line x1="436.0" y1="112" x2="436.0" y2="388" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="436.0" y="402" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8F8E88">30%</text>
+  <line x1="552.0" y1="112" x2="552.0" y2="388" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="552.0" y="402" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8F8E88">45%</text>
+  <line x1="668.0" y1="112" x2="668.0" y2="388" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="668.0" y="402" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8F8E88">60%</text>
+  <line x1="784.0" y1="112" x2="784.0" y2="388" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="784.0" y="402" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8F8E88">75%</text>
+  <line x1="900.0" y1="112" x2="900.0" y2="388" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="900.0" y="402" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8F8E88">90%</text>
+
+  <text x="190" y="139" text-anchor="end" font-size="11" font-weight="600" fill="#1C1C1A">Hard Agentic（301 题）</text>
+  <rect x="204" y="119.0" width="557.6" height="7.5" rx="2" fill="#1C1C1A"/>
+  <text x="767.6" y="125.7" font-size="8.5" font-weight="800" fill="#1C1C1A">72.1%</text>
+  <rect x="204" y="128.5" width="515.8" height="7.5" rx="2" fill="#6A6963"/>
+  <text x="725.8" y="135.2" font-size="8.5" font-weight="600" fill="#6A6963">66.7%</text>
+  <rect x="204" y="138.0" width="458.6" height="7.5" rx="2" fill="#A8A7A0"/>
+  <text x="668.6" y="144.7" font-size="8.5" font-weight="600" fill="#6A6963">59.3%</text>
+  <rect x="204" y="147.5" width="213.4" height="7.5" rx="2" fill="#D3D2CA"/>
+  <text x="423.4" y="154.2" font-size="8.5" font-weight="600" fill="#6A6963">27.6%</text>
+  <line x1="36" y1="159" x2="924" y2="159" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <text x="190" y="185" text-anchor="end" font-size="11" font-weight="600" fill="#1C1C1A">AutomationBench-AA</text>
+  <rect x="204" y="165.0" width="552.2" height="7.5" rx="2" fill="#1C1C1A"/>
+  <text x="762.2" y="171.7" font-size="8.5" font-weight="800" fill="#1C1C1A">71.4%</text>
+  <rect x="204" y="174.5" width="542.9" height="7.5" rx="2" fill="#6A6963"/>
+  <text x="752.9" y="181.2" font-size="8.5" font-weight="600" fill="#6A6963">70.2%</text>
+  <rect x="204" y="184.0" width="567.6" height="7.5" rx="2" fill="#A8A7A0"/>
+  <text x="777.6" y="190.7" font-size="8.5" font-weight="600" fill="#6A6963">73.4%</text>
+  <rect x="204" y="193.5" width="447.0" height="7.5" rx="2" fill="#D3D2CA"/>
+  <text x="657.0" y="200.2" font-size="8.5" font-weight="600" fill="#6A6963">57.8%</text>
+  <line x1="36" y1="205" x2="924" y2="205" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <text x="190" y="231" text-anchor="end" font-size="11" font-weight="600" fill="#1C1C1A">AA-Briefcase v1.1</text>
+  <rect x="204" y="211.0" width="454.7" height="7.5" rx="2" fill="#1C1C1A"/>
+  <text x="664.7" y="217.7" font-size="8.5" font-weight="800" fill="#1C1C1A">58.8%</text>
+  <rect x="204" y="220.5" width="422.2" height="7.5" rx="2" fill="#6A6963"/>
+  <text x="632.2" y="227.2" font-size="8.5" font-weight="600" fill="#6A6963">54.6%</text>
+  <rect x="204" y="230.0" width="439.3" height="7.5" rx="2" fill="#A8A7A0"/>
+  <text x="649.3" y="236.7" font-size="8.5" font-weight="600" fill="#6A6963">56.8%</text>
+  <rect x="204" y="239.5" width="327.1" height="7.5" rx="2" fill="#D3D2CA"/>
+  <text x="537.1" y="246.2" font-size="8.5" font-weight="600" fill="#6A6963">42.3%</text>
+  <line x1="36" y1="251" x2="924" y2="251" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <text x="190" y="277" text-anchor="end" font-size="11" font-weight="600" fill="#1C1C1A">Frontend（100 题）</text>
+  <rect x="204" y="257.0" width="576.9" height="7.5" rx="2" fill="#1C1C1A"/>
+  <text x="786.9" y="263.7" font-size="8.5" font-weight="800" fill="#1C1C1A">74.6%</text>
+  <rect x="204" y="266.5" width="532.1" height="7.5" rx="2" fill="#6A6963"/>
+  <text x="742.1" y="273.2" font-size="8.5" font-weight="600" fill="#6A6963">68.8%</text>
+  <rect x="204" y="276.0" width="593.1" height="7.5" rx="2" fill="#A8A7A0"/>
+  <text x="803.1" y="282.7" font-size="8.5" font-weight="600" fill="#6A6963">76.7%</text>
+  <rect x="204" y="285.5" width="490.3" height="7.5" rx="2" fill="#D3D2CA"/>
+  <text x="700.3" y="292.2" font-size="8.5" font-weight="600" fill="#6A6963">63.4%</text>
+  <line x1="36" y1="297" x2="924" y2="297" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <text x="190" y="323" text-anchor="end" font-size="11" font-weight="600" fill="#1C1C1A">Agentic CAD-QA</text>
+  <rect x="204" y="303.0" width="525.1" height="7.5" rx="2" fill="#1C1C1A"/>
+  <text x="735.1" y="309.7" font-size="8.5" font-weight="800" fill="#1C1C1A">67.9%</text>
+  <rect x="204" y="312.5" width="510.4" height="7.5" rx="2" fill="#6A6963"/>
+  <text x="720.4" y="319.2" font-size="8.5" font-weight="600" fill="#6A6963">66.0%</text>
+  <rect x="204" y="322.0" width="482.6" height="7.5" rx="2" fill="#A8A7A0"/>
+  <text x="692.6" y="328.7" font-size="8.5" font-weight="600" fill="#6A6963">62.4%</text>
+  <rect x="204" y="331.5" width="449.3" height="7.5" rx="2" fill="#D3D2CA"/>
+  <text x="659.3" y="338.2" font-size="8.5" font-weight="600" fill="#6A6963">58.1%</text>
+  <line x1="36" y1="343" x2="924" y2="343" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <text x="190" y="369" text-anchor="end" font-size="11" font-weight="600" fill="#1C1C1A">AA Cyber Index v1*</text>
+  <rect x="204" y="349.0" width="502.7" height="7.5" rx="2" fill="#1C1C1A"/>
+  <text x="712.7" y="355.7" font-size="8.5" font-weight="800" fill="#1C1C1A">65.0%</text>
+  <rect x="204" y="358.5" width="498.0" height="7.5" rx="2" fill="#6A6963"/>
+  <text x="708.0" y="365.2" font-size="8.5" font-weight="600" fill="#6A6963">64.4%</text>
+  <rect x="204" y="368.0" width="439.3" height="7.5" rx="2" fill="#A8A7A0"/>
+  <text x="649.3" y="374.7" font-size="8.5" font-weight="600" fill="#6A6963">56.8%</text>
+  <rect x="204" y="377.5" width="394.4" height="7.5" rx="2" fill="#D3D2CA"/>
+  <text x="604.4" y="384.2" font-size="8.5" font-weight="600" fill="#6A6963">51.0%</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="422" x2="924" y2="422" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="36" y="440" font-size="9" font-weight="500" letter-spacing="0.06em" fill="#8F8E88">数据来源：MISTRAL AI（2026 年 12 月）· *DEEPSEEK V4.1 FLASH 的 CYBER INDEX V1 分数来自 1017 版本</text>
+</svg>

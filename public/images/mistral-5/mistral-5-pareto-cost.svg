@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <style>text { font-family: Inter, Helvetica Neue, DejaVu Sans, sans-serif; }</style>
+  <rect width="960" height="440" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="439" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+  <!-- Corner chamfer ticks -->
+  <path d="M24,24 L32,24 M24,24 L24,32 M936,24 L928,24 M936,24 L936,32 M24,416 L32,416 M24,416 L24,408 M936,416 L928,416 M936,416 L936,408" fill="none" stroke="#C6C5BF" stroke-width="0.9"/>
+  <!-- Header -->
+  <text x="36" y="46" font-size="16.5" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">Mistral 5 Flash &amp; Nano redefine the open-weight cost frontier</text>
+  <text x="36" y="65" font-size="11.5" font-weight="400" fill="#8F8E88">AA Intelligence Index v5.0.2 vs. total evaluation cost (USD, log scale) · Solid line = Pareto frontier</text>
+  <line x1="36" y1="78" x2="924" y2="78" stroke="#DEDDD6" stroke-width="0.8"/>
+  <!-- Legend -->
+  <g transform="translate(36, 91)">
+    <circle cx="5" cy="-3" r="4.5" fill="#1C1C1A"/>
+    <circle cx="5" cy="-3" r="7.5" fill="none" stroke="#1C1C1A" stroke-width="0.8" stroke-dasharray="1.5 1.5"/>
+    <text x="17" y="0.5" font-size="9.5" font-weight="700" fill="#1C1C1A">Mistral 5 (max)</text>
+    <line x1="126" y1="-3" x2="148" y2="-3" stroke="#1C1C1A" stroke-width="1.4"/>
+    <circle cx="137" cy="-3" r="3" fill="#1C1C1A"/>
+    <text x="155" y="0.5" font-size="9.5" font-weight="600" fill="#4A4944">Pareto frontier</text>
+    <circle cx="258" cy="-3" r="3.4" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2"/>
+    <text x="268" y="0.5" font-size="9.5" font-weight="500" fill="#8F8E88">Other open-weight models</text>
+  </g>
+  <!-- Grid & Axes -->
+  <line x1="76" y1="368.0" x2="910" y2="368.0" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="66" y="371.5" text-anchor="end" font-size="9.5" font-weight="600" fill="#8F8E88">15</text>
+  <line x1="76" y1="330.3" x2="910" y2="330.3" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="66" y="333.8" text-anchor="end" font-size="9.5" font-weight="600" fill="#8F8E88">20</text>
+  <line x1="76" y1="292.6" x2="910" y2="292.6" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="66" y="296.1" text-anchor="end" font-size="9.5" font-weight="600" fill="#8F8E88">25</text>
+  <line x1="76" y1="254.9" x2="910" y2="254.9" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="66" y="258.4" text-anchor="end" font-size="9.5" font-weight="600" fill="#8F8E88">30</text>
+  <line x1="76" y1="217.1" x2="910" y2="217.1" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="66" y="220.6" text-anchor="end" font-size="9.5" font-weight="600" fill="#8F8E88">35</text>
+  <line x1="76" y1="179.4" x2="910" y2="179.4" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="66" y="182.9" text-anchor="end" font-size="9.5" font-weight="600" fill="#8F8E88">40</text>
+  <line x1="76" y1="141.7" x2="910" y2="141.7" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="66" y="145.2" text-anchor="end" font-size="9.5" font-weight="600" fill="#8F8E88">45</text>
+  <line x1="76" y1="104.0" x2="910" y2="104.0" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="66" y="107.5" text-anchor="end" font-size="9.5" font-weight="600" fill="#8F8E88">50</text>
+  <line x1="103.9" y1="104" x2="103.9" y2="368" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="103.9" y1="368" x2="103.9" y2="373" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="103.9" y="385" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8F8E88">$200</text>
+  <line x1="211.3" y1="104" x2="211.3" y2="368" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="211.3" y1="368" x2="211.3" y2="373" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="211.3" y="385" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8F8E88">$300</text>
+  <line x1="346.5" y1="104" x2="346.5" y2="368" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="346.5" y1="368" x2="346.5" y2="373" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="346.5" y="385" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8F8E88">$500</text>
+  <line x1="530.0" y1="104" x2="530.0" y2="368" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="530.0" y1="368" x2="530.0" y2="373" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="530.0" y="385" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8F8E88">$1,000</text>
+  <line x1="713.6" y1="104" x2="713.6" y2="368" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="713.6" y1="368" x2="713.6" y2="373" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="713.6" y="385" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8F8E88">$2,000</text>
+  <line x1="897.1" y1="104" x2="897.1" y2="368" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="897.1" y1="368" x2="897.1" y2="373" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="897.1" y="385" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8F8E88">$4,000</text>
+
+  <text x="493.0" y="403" text-anchor="middle" font-size="10" font-weight="600" fill="#6A6963">Total Evaluation Cost (USD, log scale)</text>
+  <text x="30" y="236.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6A6963" transform="rotate(-90 30 236.0)">AA Index</text>
+  <!-- Data -->
+  <circle cx="861.5" cy="166.8" r="3.4" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2"/>
+  <text x="849.5" y="168.8" text-anchor="end" font-size="9.5" font-weight="500" fill="#6A6963">GLM-5.4 (max)</text>
+  <text x="849.5" y="179.8" text-anchor="end" font-size="8.5" font-weight="600" fill="#8F8E88">$3,497 · 41.7</text>
+  <circle cx="622.3" cy="194.4" r="3.4" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2"/>
+  <text x="632.3" y="198.4" text-anchor="start" font-size="9.5" font-weight="500" fill="#6A6963">Amazon Ergo</text>
+  <circle cx="535.5" cy="220.4" r="3.4" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2"/>
+  <text x="545.5" y="224.4" text-anchor="start" font-size="9.5" font-weight="500" fill="#6A6963">Tencent Hy4</text>
+  <circle cx="357.4" cy="236.8" r="3.4" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2"/>
+  <text x="357.4" y="252.8" text-anchor="middle" font-size="9.5" font-weight="500" fill="#6A6963">DeepSeek V4.1 Flash 1017</text>
+  <circle cx="468.6" cy="249.7" r="3.4" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2"/>
+  <text x="478.6" y="253.7" text-anchor="start" font-size="9.5" font-weight="500" fill="#6A6963">Inkling 2 Small</text>
+  <circle cx="611.1" cy="284.1" r="3.4" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2"/>
+  <text x="621.1" y="288.1" text-anchor="start" font-size="9.5" font-weight="500" fill="#6A6963">Mistral Large 4 (high)</text>
+  <circle cx="256.6" cy="294.8" r="3.4" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2"/>
+  <text x="266.6" y="298.8" text-anchor="start" font-size="9.5" font-weight="500" fill="#6A6963">Qwen4 35B A3B</text>
+  <circle cx="163.0" cy="347.9" r="3.4" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2"/>
+  <text x="173.0" y="351.9" text-anchor="start" font-size="9.5" font-weight="500" fill="#6A6963">Beam 1.0</text>
+  <path d="M130.0,254.9 L230.0,212.6 L389.0,176.4 L404.7,174.6 L834.1,130.0" fill="none" stroke="#1C1C1A" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="130.0" cy="254.9" r="4" fill="#1C1C1A"/>
+  <text x="128.0" y="232.9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1C1C1A">MiMo-V2.6-Pro</text>
+  <text x="128.0" y="243.9" text-anchor="middle" font-size="8.5" font-weight="600" fill="#6A6963">$221 · 30.0</text>
+  <line x1="230.0" y1="203.6" x2="220.0" y2="192.6" stroke="#1C1C1A" stroke-width="0.7" opacity="0.65"/>
+  <circle cx="230.0" cy="212.6" r="8.5" fill="none" stroke="#1C1C1A" stroke-width="1.0" stroke-dasharray="2 2"/>
+  <circle cx="230.0" cy="212.6" r="4.8" fill="#1C1C1A"/>
+  <rect x="157.0" y="166.6" width="126" height="26" rx="3" fill="#F0EFEB" fill-opacity="0.94" stroke="#DEDDD6" stroke-width="0.6"/>
+  <text x="220.0" y="178.6" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1C1C1A">Mistral 5 Nano (max)</text>
+  <text x="220.0" y="189.6" text-anchor="middle" font-size="9" font-weight="700" fill="#4A4944">$322 · 35.6</text>
+  <line x1="389.0" y1="167.4" x2="363.0" y2="158.4" stroke="#1C1C1A" stroke-width="0.7" opacity="0.65"/>
+  <circle cx="389.0" cy="176.4" r="8.5" fill="none" stroke="#1C1C1A" stroke-width="1.0" stroke-dasharray="2 2"/>
+  <circle cx="389.0" cy="176.4" r="4.8" fill="#1C1C1A"/>
+  <rect x="245.0" y="132.4" width="132" height="26" rx="3" fill="#F0EFEB" fill-opacity="0.94" stroke="#DEDDD6" stroke-width="0.6"/>
+  <text x="373.0" y="144.4" text-anchor="end" font-size="10.2" font-weight="800" fill="#1C1C1A">Mistral 5 Flash (max)</text>
+  <text x="373.0" y="155.4" text-anchor="end" font-size="9" font-weight="700" fill="#4A4944">$587 · 40.4</text>
+  <circle cx="404.7" cy="174.6" r="4" fill="#1C1C1A"/>
+  <text x="420.7" y="150.6" text-anchor="start" font-size="9.5" font-weight="700" fill="#1C1C1A">DeepSeek V4.1 Flash 1214</text>
+  <text x="420.7" y="161.6" text-anchor="start" font-size="8.5" font-weight="600" fill="#6A6963">$623 · 40.6</text>
+  <circle cx="834.1" cy="130.0" r="4" fill="#1C1C1A"/>
+  <text x="824.1" y="111.0" text-anchor="end" font-size="9.5" font-weight="700" fill="#1C1C1A">Kimi K3.1 Pro</text>
+  <text x="824.1" y="122.0" text-anchor="end" font-size="8.5" font-weight="600" fill="#6A6963">$3,153 · 46.6</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="406" x2="924" y2="406" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="36" y="424" font-size="9" font-weight="500" letter-spacing="0.06em" fill="#8F8E88">SOURCE: MISTRAL AI / ARTIFICIAL ANALYSIS · AA INTELLIGENCE INDEX V5.0.2 (DEC 2026) · OPEN-WEIGHT MODELS</text>
+</svg>
