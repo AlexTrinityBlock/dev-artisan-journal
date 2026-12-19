@@ -84,7 +84,7 @@ Adhara2-0.3B 的定位非常清楚：它是**研究預覽版（research preview�
 
 Adhara2-0.3B 並不允許使用者的每句輸入直接改寫骨幹權重，而是在對話輸入與永久權重更新之間設置了**六道防線**。
 
-<figure class="mfig-figure"><img src="/images/adhara2-0-3b/adhara2-architecture-pipeline.svg" alt="Adhara2-0.3B 持續學習管線的單色編輯風格架構圖，涵蓋寫入閘門、證據帳本、多租戶狀態池、Titans 快權重與 SwiGLUMicroExpert 以及受守護離線睡眠鞏固" width="960" height="520" loading="lazy" /><figcaption class="mfig-caption">FIG 03 // Adhara2-0.3B 端到端持續學習管線：將線上寫入閘門、租戶隔離的 Titans 快權重與零初始化 SwiGLUMicroExpert 神經新生，與具備原子回滾的離線睡眠鞏固完全解耦。來源：依據 <a href="https://github.com/umr-xiaomai/Adhara2" target="_blank" rel="noopener noreferrer">umr-xiaomai/Adhara2</a> 架構整理。</figcaption></figure>
+<figure class="mfig-figure"><img src="/images/adhara2-0-3b/adhara2-architecture-pipeline.zh-hant.svg" alt="Adhara2-0.3B 持續學習管線的單色編輯風格架構圖，涵蓋寫入閘門、證據帳本、多租戶狀態池、Titans 快權重與 SwiGLUMicroExpert 以及受守護離線睡眠鞏固" width="960" height="520" loading="lazy" /><figcaption class="mfig-caption">FIG 03 // Adhara2-0.3B 端到端持續學習管線：將線上寫入閘門、租戶隔離的 Titans 快權重與零初始化 SwiGLUMicroExpert 神經新生，與具備原子回滾的離線睡眠鞏固完全解耦。來源：依據 <a href="https://github.com/umr-xiaomai/Adhara2" target="_blank" rel="noopener noreferrer">umr-xiaomai/Adhara2</a> 架構整理。</figcaption></figure>
 
 ### 3.1 寫入準入閘門（Write Admission Gate）與沙箱隔離
 每筆對話或事件在接觸長期狀態前，都必須通過 **Write Admission Gate**。當 **`trust_score < 0.25`** 時，該輸入會被導入**沙箱隔離區（sandbox quarantine）**，防止低信任雜訊或提示詞注入汙染快權重與證據儲存。
@@ -125,7 +125,7 @@ Adhara2-0.3B 並不允許使用者的每句輸入直接改寫骨幹權重，而�
 | **Stage 2：持續召回訓練** | `+13,500` 步（累計約 `3.11B` tokens） | 混合一般語料與 **`1,686` 段召回事件（recall episodes）**；`last_recall_loss = 1.3591`，第 `46550` 步達最佳 **`val_loss = 1.5370`**。 |
 | **Stage 3：SimPO 偏好對齊** | `459` 組偏好對、**`2 epochs`** | 無參考模型 SimPO 微調；獎勵邊際由 **`-1.0240 → +5.3744`**，**訓練勝率 `100.0%`**。 |
 
-<figure class="mfig-figure"><img src="/images/adhara2-0-3b/adhara2-benchmarks-chart.svg" alt="靜態編輯圖表，彙整 Adhara2-0.3B 在 eval_recall.json 的反事實召回準確率、exp4 五隨機種子受守護 SimPO 穩定性，以及 EXP5 千輪持續學習關鍵指標" width="960" height="470" loading="lazy" /><figcaption class="mfig-caption">FIG 04 // Adhara2-0.3B 官方儲存庫驗證數據。左：反事實召回準確率（36 組）顯示目前增益由歷史上下文驅動，修正題型仍具挑戰；右：exp4 五隨機種子受守護 SimPO 穩定性與 EXP5 千輪持續成長結果。來源：<a href="https://github.com/umr-xiaomai/Adhara2" target="_blank" rel="noopener noreferrer">umr-xiaomai/Adhara2</a>。</figcaption></figure>
+<figure class="mfig-figure"><img src="/images/adhara2-0-3b/adhara2-benchmarks-chart.zh-hant.svg" alt="靜態編輯圖表，彙整 Adhara2-0.3B 在 eval_recall.json 的反事實召回準確率、exp4 五隨機種子受守護 SimPO 穩定性，以及 EXP5 千輪持續學習關鍵指標" width="960" height="470" loading="lazy" /><figcaption class="mfig-caption">FIG 04 // Adhara2-0.3B 官方儲存庫驗證數據。左：反事實召回準確率（36 組）顯示目前增益由歷史上下文驅動，修正題型仍具挑戰；右：exp4 五隨機種子受守護 SimPO 穩定性與 EXP5 千輪持續成長結果。來源：<a href="https://github.com/umr-xiaomai/Adhara2" target="_blank" rel="noopener noreferrer">umr-xiaomai/Adhara2</a>。</figcaption></figure>
 
 ### 4.1 基準 1：反事實召回（`eval_recall.json`，36 組 / 72 案例）
 

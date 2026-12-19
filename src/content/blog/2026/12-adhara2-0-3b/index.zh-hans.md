@@ -84,7 +84,7 @@ Adhara2-0.3B 的定位非常清晰：它是**研究预览版（research preview�
 
 Adhara2-0.3B 不允许用户的每句输入直接改写骨干权重，而是在对话输入与永久权重更新之间设置了**六道防线**。
 
-<figure class="mfig-figure"><img src="/images/adhara2-0-3b/adhara2-architecture-pipeline.svg" alt="Adhara2-0.3B 持续学习管线的单色编辑风格架构图，涵盖写入闸门、证据账本、多租户状态池、Titans 快权重与 SwiGLUMicroExpert 以及受守护离线睡眠巩固" width="960" height="520" loading="lazy" /><figcaption class="mfig-caption">FIG 03 // Adhara2-0.3B 端到端持续学习管线：将在线写入闸门、租户隔离的 Titans 快权重与零初始化 SwiGLUMicroExpert 神经新生，与具备原子回滚的离线睡眠巩固完全解耦。来源：依据 <a href="https://github.com/umr-xiaomai/Adhara2" target="_blank" rel="noopener noreferrer">umr-xiaomai/Adhara2</a> 架构整理。</figcaption></figure>
+<figure class="mfig-figure"><img src="/images/adhara2-0-3b/adhara2-architecture-pipeline.zh-hans.svg" alt="Adhara2-0.3B 持续学习管线的单色编辑风格架构图，涵盖写入闸门、证据账本、多租户状态池、Titans 快权重与 SwiGLUMicroExpert 以及受守护离线睡眠巩固" width="960" height="520" loading="lazy" /><figcaption class="mfig-caption">FIG 03 // Adhara2-0.3B 端到端持续学习管线：将在线写入闸门、租户隔离的 Titans 快权重与零初始化 SwiGLUMicroExpert 神经新生，与具备原子回滚的离线睡眠巩固完全解耦。来源：依据 <a href="https://github.com/umr-xiaomai/Adhara2" target="_blank" rel="noopener noreferrer">umr-xiaomai/Adhara2</a> 架构整理。</figcaption></figure>
 
 ### 3.1 写入准入闸门（Write Admission Gate）与沙箱隔离
 每笔对话或事件在接触长期状态前，都必须通过 **Write Admission Gate**。当 **`trust_score < 0.25`** 时，该输入会被导入**沙箱隔离区（sandbox quarantine）**，防止低信任噪声或提示词注入污染快权重与证据存储。
@@ -125,7 +125,7 @@ Adhara2-0.3B 不允许用户的每句输入直接改写骨干权重，而是在�
 | **Stage 2：持续召回训练** | `+13,500` 步（累计约 `3.11B` tokens） | 混合一般语料与 **`1,686` 段召回事件（recall episodes）**；`last_recall_loss = 1.3591`，第 `46550` 步达最佳 **`val_loss = 1.5370`**。 |
 | **Stage 3：SimPO 偏好对齐** | `459` 组偏好对、**`2 epochs`** | 无参考模型 SimPO 微调；奖励边际由 **`-1.0240 → +5.3744`**，**训练胜率 `100.0%`**。 |
 
-<figure class="mfig-figure"><img src="/images/adhara2-0-3b/adhara2-benchmarks-chart.svg" alt="静态编辑图表，汇总 Adhara2-0.3B 在 eval_recall.json 的反事实召回准确率、exp4 五随机种子受守护 SimPO 稳定性，以及 EXP5 千轮持续学习关键指标" width="960" height="470" loading="lazy" /><figcaption class="mfig-caption">FIG 04 // Adhara2-0.3B 官方仓库验证数据。左：反事实召回准确率（36 组）显示目前增益由历史上下文驱动，修正题型仍具挑战；右：exp4 五随机种子受守护 SimPO 稳定性与 EXP5 千轮持续成长结果。来源：<a href="https://github.com/umr-xiaomai/Adhara2" target="_blank" rel="noopener noreferrer">umr-xiaomai/Adhara2</a>。</figcaption></figure>
+<figure class="mfig-figure"><img src="/images/adhara2-0-3b/adhara2-benchmarks-chart.zh-hans.svg" alt="静态编辑图表，汇总 Adhara2-0.3B 在 eval_recall.json 的反事实召回准确率、exp4 五随机种子受守护 SimPO 稳定性，以及 EXP5 千轮持续学习关键指标" width="960" height="470" loading="lazy" /><figcaption class="mfig-caption">FIG 04 // Adhara2-0.3B 官方仓库验证数据。左：反事实召回准确率（36 组）显示目前增益由历史上下文驱动，修正题型仍具挑战；右：exp4 五随机种子受守护 SimPO 稳定性与 EXP5 千轮持续成长结果。来源：<a href="https://github.com/umr-xiaomai/Adhara2" target="_blank" rel="noopener noreferrer">umr-xiaomai/Adhara2</a>。</figcaption></figure>
 
 ### 4.1 基准 1：反事实召回（`eval_recall.json`，36 组 / 72 案例）
 

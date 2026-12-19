@@ -8,7 +8,7 @@ cardImageAlt: "Editorial cover for Apache Ossie (incubating) deep dive showing t
 tags: ["Apache Ossie", "Semantic Layer", "Semantic Model", "Open Semantic Interchange", "OSSIE_SQL_2026", "SQL", "YAML", "JSON", "Data Modeling", "Data Catalog", "Data Governance", "BI", "AI Agents", "Hub-and-Spoke", "Measures in SQL", "dbt", "Snowflake", "Databricks", "BigQuery", "Power BI", "Apache Incubator", "Open Source", "Ontology"]
 author: "Alex.Hsiao"
 featured: true
-readTime: "12 min read"
+readTime: "15 min read"
 ---
 
 # Apache Ossie (incubating): Inside the Open Semantic Interchange Standard for BI, Data Platforms, and AI Agents
@@ -199,7 +199,121 @@ The core repository is not just prose Markdown. It ships four practical engineer
 
 ---
 
-## 4. `apache/ossie-converters`: The 35-Project Hub-and-Spoke Ecosystem
+## 4. Concrete Ossie SQL Fields & Expression Schema
+
+For engineers building converters, linters, or code generators against `core-spec/spec.md` and `core-spec/ossie-schema.json` (`0.3.0.dev0`), every SQL-bearing or SQL-referencing field in a flat Ossie document is cataloged below.
+
+### SQL-Bearing & SQL-Referencing Field Paths
+
+| Field Path | Type & Requirement | SQL / Schema Contract |
+| :--- | :--- | :--- |
+| **`datasets[].source`** | `string \| object` (Required) | Either a consumer-specific string (table reference or query) or a structured object `{ kind: "table", identifier: string[] }` with outermost-first name parts. Consumers MUST reject unsupported `kind` values. |
+| **`datasets[].primary_key`** | `string[]` (Optional) | Unique list of **declared dataset field names** (not raw source columns). Unquoted names resolve case-insensitively, so `[email, EMAIL]` is invalid. |
+| **`datasets[].unique_keys`** | `string[][]` (Optional) | Array of simple or composite unique keys referencing declared field names. Duplicate definitions trigger a validation warning. |
+| **`datasets[].fields[].name`** | `string` (Required) | Unique field identifier within the dataset. Shares a single namespace with `datasets[].metrics[].name`—collisions are forbidden. |
+| **`datasets[].fields[].expression.sql`** | `string` (Conditional*) | Primary, portable **`OSSIE_SQL_2026`** scalar SQL expression (no aggregations, no measure columns). Identifiers resolve to columns of `datasets[].source`. |
+| **`datasets[].fields[].expression.nonportable_dialects`** | `{ dialect, expression }[]` (Conditional*) | Opaque vendor-specific expression variants for round-trip preservation. Each item requires both `dialect` (non-empty string) and `expression` (non-empty string). *\*At least one of `sql` or `nonportable_dialects` MUST be present.* |
+| **`datasets[].fields[].datatype`** | `enum` (Optional) | One of 10 logical types: `String`, `Integer`, `Decimal`, `Float`, `Boolean`, `Date`, `Time`, `DateTime`, `DateTimeTz`, `Opaque`. |
+| **`datasets[].fields[].dimension.is_time`** | `boolean` (Optional) | Temporal-role flag independent of `datatype`. Defaults to `true` for `Date`/`Time`/`DateTime`/`DateTimeTz` and `false` otherwise; explicit values always win. |
+| **`datasets[].metrics[].expression.sql`** | `string` (Conditional*) | Dataset-scoped portable `OSSIE_SQL_2026` aggregate or derived-measure expression. Supports optional sibling `nonportable_dialects`. |
+| **`metrics[].expression.sql`** | `string` (Conditional*) | Model-root portable `OSSIE_SQL_2026` expression spanning datasets via relationships. Supports optional sibling `nonportable_dialects`. |
+| **`relationships[].from` / `to` / `from_columns` / `to_columns` / `cardinality`** | `string` / `string[]` / `enum` | `from` and `to` name datasets; `from_columns` and `to_columns` reference **declared field names** (matching order and length). `cardinality` is `ManyToOne` (default), `OneToMany`, or `OneToOne`. |
+| **`nonportable_extensions[]`** | `{ vendor_name, data }[]` (Optional) | Available at root, dataset, relationship, field, and metric levels. `vendor_name` is a non-empty string; `data` is a JSON-representable object (no dates, timestamps, or non-finite floats). |
+| **`extended_metadata`** | `object` (Optional) | Non-semantic UI hints that MUST NOT alter query results: `group_labels`, `hidden` (fields & metrics), `desired_direction` (metrics only), `default_aggregation`, and `default_time_granularity` (fields only). |
+
+### Verified Multi-Dialect `expression` & Structured `source` Example
+
+The snippet below mirrors the exact `TableSource` and `Expression` definitions from `core-spec/ossie-schema.json`, pairing portable `sql` with opaque `nonportable_dialects` (`dialect` + `expression`):
+
+```yaml
+datasets:
+  - name: orders
+    source:
+      kind: table
+      identifier: [sales, public, orders]
+    primary_key: [order_id]
+    fields:
+      - name: order_id
+        expression:
+          sql: order_id
+      - name: order_month
+        expression:
+          sql: DATE_TRUNC('month', order_date)
+          nonportable_dialects:
+            - dialect: SNOWFLAKE
+              expression: DATE_TRUNC('month', order_date)
+            - dialect: BIGQUERY
+              expression: DATE_TRUNC(order_date, MONTH)
+        datatype: Date
+        dimension:
+          is_time: true
+      - name: email_normalized
+        expression:
+          sql: LOWER(email)
+          nonportable_dialects:
+            - dialect: SNOWFLAKE
+              expression: LOWER(email)::VARCHAR
+            - dialect: BIGQUERY
+              expression: SAFE_CAST(LOWER(email) AS STRING)
+    metrics:
+      - name: total_revenue
+        expression:
+          sql: SUM(amount)
+          nonportable_dialects:
+            - dialect: BIGQUERY
+              expression: SAFE_CAST(SUM(amount) AS NUMERIC)
+        datatype: Decimal
+```
+
+In JSON, a `TableSource` paired with a `nonportable_dialects` metric expression validates identically against `ossie-schema.json`:
+
+```json
+{
+  "name": "revenue_per_customer",
+  "expression": {
+    "sql": "SUM(orders.sales) / COUNT(DISTINCT orders.customer_id)",
+    "nonportable_dialects": [
+      {
+        "dialect": "BIGQUERY",
+        "expression": "SAFE_DIVIDE(SUM(orders.sales), COUNT(DISTINCT orders.customer_id))"
+      }
+    ]
+  },
+  "datatype": "Decimal"
+}
+```
+
+### Field-Scoping SQL Resolution Rules
+
+| Expression Location | Allowed Unqualified Refs | Allowed Qualified Refs | Measure Evaluation (`AGG`) | Disallowed Forms |
+| :--- | :--- | :--- | :--- | :--- |
+| **`datasets[].fields[].expression.sql`** | Source columns of the same dataset's `source` (non-measure columns only). | None for other fields or datasets. | Forbidden—fields are never measures. | Aggregations, references to other fields, or source measure columns. |
+| **`datasets[].metrics[].expression.sql`** | Declared fields of the same dataset (takes precedence even if a source column shares the name). | `source.column` (non-measure column of the dataset's `source`; `source` is case-insensitive). | `AGG(source.measure)` only when `source` is a measure relation (no `FILTER`). | Other datasets' fields, bare `source` measure references, or `SUM(source.measure)`. |
+| **Root `metrics[].expression.sql`** | **None**—every field reference must be qualified. | `dataset.field` for any dataset declared in the model. | `AGG(dataset.metric)` for dataset-scoped metrics only (no `FILTER`). | Unqualified field names, `source.column`, bare `dataset.metric`, or `AGG` of a field/root metric. |
+
+### `OSSIE_SQL_2026` Syntax & Function Quick Reference
+
+Based on **American National Standards Institute (`ANSI`) SQL:2003 Core** (**International Organization for Standardization / International Electrotechnical Commission, `ISO/IEC` 9075-2:2003**) plus **SQL:2003 feature T612** (`FILTER (WHERE ...)`) and **SQL:2023 feature T054** (`GREATEST`/`LEAST`), `core-spec/expression_language.md` ships an **Another Tool for Language Recognition (`ANTLR 4`)** reference grammar and mandates the following portable subset:
+
+| Category | Supported Syntax & Functions (`REQUIRED` unless noted) | Key Portability Rules & Constraints |
+| :--- | :--- | :--- |
+| **Identifiers & Quoting** | Max **128 chars**; double-quote `"` escaping | Unquoted identifiers are case-insensitive (normalized to uppercase); quoted `"id"` matches exact case. Function names are case-insensitive. |
+| **Operators** | `+`, `-`, `*`, `/` (true division), `%`, `=`, `<>`, `!=`, `<`, `>`, `<=`, `>=`, `AND`, `OR`, `NOT`, `BETWEEN`, `IN` / `NOT IN`, `LIKE` / `ILIKE`, `IS NULL` / `IS NOT NULL`, `IS DISTINCT FROM` / `IS NOT DISTINCT FROM` | `IN` / `NOT IN` accepts literal value lists only (no subqueries). Standard SQL operator precedence applies. |
+| **Core Aggregates** | `SUM`, `COUNT`, `COUNT(*)`, `COUNT(DISTINCT expr)`, `AVG`, `MIN`, `MAX` | `SUM`/`COUNT` support `DISTINCT`. Every aggregate except `AGG` MUST support `FILTER (WHERE <predicate>)` (SQL:2003 T612). |
+| **Statistical & Percentiles** | `STDDEV` / `STDDEV_SAMP`, `STDDEV_POP`, `VARIANCE` / `VAR_SAMP`, `VAR_POP`, `MEDIAN`, `PERCENTILE_CONT(p) WITHIN GROUP (ORDER BY ...)`, `PERCENTILE_DISC(p) WITHIN GROUP (ORDER BY ...)` | *Recommended:* `APPROX_COUNT_DISTINCT(expr)`, `APPROX_PERCENTILE(expr, p)`. |
+| **Reserved Measure Functions** | `AGG(dataset.metric)`, `AGG(source.measure)` | `AGG` takes no `FILTER` clause and is forbidden outside metrics. `METRIC(...)` is **reserved** for Layer 2 queries and MUST NOT be called in `OSSIE_SQL_2026` expressions. |
+| **Date / Time** | `CURRENT_DATE`, `CURRENT_TIMESTAMP`, `CURRENT_TIME`, `YEAR`, `QUARTER`, `MONTH`, `DAY`, `DAYOFYEAR`, `HOUR`, `MINUTE`, `SECOND`, `EXTRACT`, `DATE_PART`, `DATE_TRUNC(part, expr)`, `DATEADD(part, n, expr)`, `DATEDIFF(part, start, end)`, typed literals (`DATE`, `TIME`, `TIMESTAMP_NTZ`), `TO_DATE(str)`, `TO_TIMESTAMP(str)` | `DATEDIFF` counts calendar boundary crossings with unquoted `part`; `DATE_TRUNC` takes quoted `'part'`. `DAYOFWEEK` uses ISO 8601 (`1` = Monday, `7` = Sunday). *Experimental:* 2-arg `TO_DATE`/`TO_TIMESTAMP` and `TO_CHAR`. |
+| **Strings & RegEx** | `CONCAT`, `\|\|`, `LENGTH`, `LOWER`, `UPPER`, `TRIM`, `LTRIM`, `RTRIM`, `LEFT`, `RIGHT`, `SUBSTRING`, `REPLACE`, `SPLIT_PART`, `POSITION`, `CHARINDEX`, `CONTAINS`, `STARTSWITH`, `ENDSWITH`, `LIKE`, `ILIKE`, `REGEXP_LIKE` | **Regular Expression (`RegEx`)** *recommended:* `REGEXP_EXTRACT`, `REGEXP_REPLACE`, `REGEXP_COUNT`. Wildcards for `LIKE`: `%` and `_`. |
+| **Math & Comparison** | `ABS`, `ROUND(x, d)`, `FLOOR`, `CEIL`/`CEILING`, `TRUNC`/`TRUNCATE`, `MOD`, `SIGN`, `POWER`, `SQRT`, `EXP`, `LN`, `LOG`, `LOG10`, `GREATEST`, `LEAST` | `ROUND` breaks ties half away from zero. `GREATEST`/`LEAST` follow SQL:2023 T054 (return `NULL` if any argument is `NULL`). *Recommended:* `SIN`, `COS`, `TAN`, `ASIN`, `ACOS`, `ATAN`, `ATAN2`, `RADIANS`, `DEGREES`, `PI`. |
+| **Conditional & NULL Handling** | `CASE WHEN`, `IF`, `IFF`, `NULLIF`, `COALESCE`, `IFNULL`, `NVL`, `NVL2`, `ZEROIFNULL`, `NULLIFZERO`, `TRUE`/`FALSE` | Prefer `IS [NOT] DISTINCT FROM` for null-safe equality; `=` returns `NULL` when either operand is `NULL`. |
+| **Window Functions** | `OVER ([PARTITION BY ...] [ORDER BY ... [ASC\|DESC] [NULLS {FIRST\|LAST}]] [frame])`, `ROW_NUMBER`, `RANK`, `DENSE_RANK`, `NTILE`, `PERCENT_RANK`, `CUME_DIST`, `LAG`, `LEAD`, `FIRST_VALUE`, `LAST_VALUE`, `NTH_VALUE`, plus all standard aggregates | Omitted `NULLS` placement defaults to `NULL` as largest (`ASC` → `NULLS LAST`; `DESC` → `NULLS FIRST`). Supports `ROWS` and `RANGE` frames. |
+| **Type Casting** | `CAST(expr AS target_type)` (*Recommended:* `TRY_CAST`) | Target types: `VARCHAR`/`STRING`, `INTEGER`/`INT`/`BIGINT`, `DECIMAL`/`NUMERIC`, `FLOAT`/`DOUBLE`, `BOOLEAN`, `DATE`, `TIMESTAMP`, `TIMESTAMP_NTZ`, `TIME`. |
+
+**Explicitly Excluded from `OSSIE_SQL_2026` Expressions:** `SELECT` / `FROM` / `JOIN`, `GROUP BY`, standalone `WHERE` clauses (use `FILTER (WHERE ...)` on aggregates instead), subqueries, **Common Table Expressions (`CTEs`)**, set operators (`UNION` / `INTERSECT` / `EXCEPT`), **Data Definition Language (`DDL`)** statements, **Data Manipulation Language (`DML`)** statements, `AGG(...)` outside metrics, and any call to `METRIC(...)`.
+
+---
+
+## 5. `apache/ossie-converters`: The 35-Project Hub-and-Spoke Ecosystem
 
 Specification quality only matters if real platforms can exchange models without silent data loss. The companion repository **`apache/ossie-converters`** acts as the integration hub, organizing **35 registered converter projects** around the central Ossie schema.
 
@@ -256,7 +370,7 @@ Each converter run is evaluated using **Grading Tiers (`A`, `B`, `C`)** and five
 
 ---
 
-## 5. Governance, Working Groups, and Ecosystem Reality Check
+## 6. Governance, Working Groups, and Ecosystem Reality Check
 
 As an **ASF Incubator** project, Apache Ossie operates under "The Apache Way": working groups exist for **open technical discussion**, while formal binding decisions happen on the public `dev@` mailing list. The `ossie.apache.org/community/` schedule lists four active domain working groups alongside the monthly community call:
 
@@ -285,4 +399,4 @@ Before adopting Apache Ossie in production pipelines, keep three grounded caveat
 
 Apache Ossie (incubating) solves one of data engineering's oldest coordination failures without demanding a rip-and-replace platform migration. By combining a **flat, strict Layer 1 Core Spec (`OSSIE_SQL_2026`)**, a **measure-theoretic Layer 2 query model grounded in *Measures in SQL***, a **clean separation between portable semantics and `nonportable_extensions`**, and an **automated 35-converter `interop/` harness**, it gives BI teams, data architects, and AI-agent builders a realistic path away from semantic drift.
 
-<p class="mfig-source-note"><strong>Complete Canonical References:</strong> <a href="https://ossie.apache.org/" target="_blank" rel="noopener noreferrer">ossie.apache.org</a> · <a href="https://ossie.apache.org/ecosystem/" target="_blank" rel="noopener noreferrer">Ecosystem</a> · <a href="https://ossie.apache.org/community/" target="_blank" rel="noopener noreferrer">Community &amp; Working Groups</a> · <a href="https://ossie.apache.org/updates/" target="_blank" rel="noopener noreferrer">Updates</a> · <a href="https://github.com/apache/ossie" target="_blank" rel="noopener noreferrer">apache/ossie</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/spec.md" target="_blank" rel="noopener noreferrer">core-spec/spec.md</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/spec_layers.md" target="_blank" rel="noopener noreferrer">core-spec/spec_layers.md</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/expression_language.md" target="_blank" rel="noopener noreferrer">core-spec/expression_language.md</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/relational_semantics.md" target="_blank" rel="noopener noreferrer">core-spec/relational_semantics.md</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/wide_table_semantics.md" target="_blank" rel="noopener noreferrer">core-spec/wide_table_semantics.md</a> · <a href="https://github.com/apache/ossie/blob/main/ontology/ontology.md" target="_blank" rel="noopener noreferrer">ontology/ontology.md</a> · <a href="https://github.com/apache/ossie-converters" target="_blank" rel="noopener noreferrer">apache/ossie-converters</a> · <a href="https://github.com/apache/ossie-converters/blob/main/interop/README.md" target="_blank" rel="noopener noreferrer">interop/README.md</a> · <a href="https://arxiv.org/abs/2406.00251" target="_blank" rel="noopener noreferrer">Measures in SQL (arXiv:2406.00251)</a></p>
+<p class="mfig-source-note"><strong>Complete Canonical References:</strong> <a href="https://ossie.apache.org/" target="_blank" rel="noopener noreferrer">ossie.apache.org</a> · <a href="https://ossie.apache.org/ecosystem/" target="_blank" rel="noopener noreferrer">Ecosystem</a> · <a href="https://ossie.apache.org/community/" target="_blank" rel="noopener noreferrer">Community &amp; Working Groups</a> · <a href="https://ossie.apache.org/updates/" target="_blank" rel="noopener noreferrer">Updates</a> · <a href="https://github.com/apache/ossie" target="_blank" rel="noopener noreferrer">apache/ossie</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/spec.md" target="_blank" rel="noopener noreferrer">core-spec/spec.md</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/ossie-schema.json" target="_blank" rel="noopener noreferrer">core-spec/ossie-schema.json</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/spec_layers.md" target="_blank" rel="noopener noreferrer">core-spec/spec_layers.md</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/expression_language.md" target="_blank" rel="noopener noreferrer">core-spec/expression_language.md</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/relational_semantics.md" target="_blank" rel="noopener noreferrer">core-spec/relational_semantics.md</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/wide_table_semantics.md" target="_blank" rel="noopener noreferrer">core-spec/wide_table_semantics.md</a> · <a href="https://github.com/apache/ossie/blob/main/ontology/ontology.md" target="_blank" rel="noopener noreferrer">ontology/ontology.md</a> · <a href="https://github.com/apache/ossie-converters" target="_blank" rel="noopener noreferrer">apache/ossie-converters</a> · <a href="https://github.com/apache/ossie-converters/blob/main/interop/README.md" target="_blank" rel="noopener noreferrer">interop/README.md</a> · <a href="https://arxiv.org/abs/2406.00251" target="_blank" rel="noopener noreferrer">Measures in SQL (arXiv:2406.00251)</a></p>

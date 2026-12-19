@@ -8,7 +8,7 @@ cardImageAlt: "Apache Ossie (incubating) 深度解析专题封面，呈现开放
 tags: ["Apache Ossie", "Semantic Layer", "Semantic Model", "Open Semantic Interchange", "OSSIE_SQL_2026", "SQL", "YAML", "JSON", "Data Modeling", "Data Catalog", "Data Governance", "BI", "AI Agents", "Hub-and-Spoke", "Measures in SQL", "dbt", "Snowflake", "Databricks", "BigQuery", "Power BI", "Apache Incubator", "Open Source", "Ontology"]
 author: "Alex.Hsiao"
 featured: true
-readTime: "阅读约 12 分钟"
+readTime: "阅读约 15 分钟"
 ---
 
 # Apache Ossie (incubating) 深度解析：打通 BI、数据平台与 AI 智能体的开放语义交换标准
@@ -42,7 +42,7 @@ Apache Ossie 并未把物理存储定义、查询执行规则、BI 消费接口�
 
 <figure class="mfig-figure"><img src="/images/apache-ossie/ossie-layers-official.avif" alt="Apache Ossie 官方分层规范图，说明核心模型定义、查询接口与本体论之间的关系" width="671" height="260" loading="lazy" /><figcaption class="mfig-caption">FIG 02 // 来自 Apache Ossie 规范文档的官方分层架构图，呈现查询接口与本体论如何建立在核心模型定义之上。来源：<a href="https://github.com/apache/ossie/blob/main/core-spec/spec_layers.md" target="_blank" rel="noopener noreferrer">core-spec/spec_layers.md</a>。</figcaption></figure>
 
-<figure class="mfig-figure"><img src="/images/apache-ossie/ossie-four-layers-arch.svg" alt="单色编辑风格架构图，拆解 Apache Ossie 四层规范：模型定义、关系查询接口、宽表查询接口与本体论" width="960" height="500" loading="lazy" /><figcaption class="mfig-caption">FIG 03 // Apache Ossie 四层规范架构细部拆解：从底层数据集定义（<code>OSSIE_SQL_2026</code>），向上延伸至关系与宽表查询接口，最终衔接与物理表结构脱钩的本体论 IRI。</figcaption></figure>
+<figure class="mfig-figure"><img src="/images/apache-ossie/ossie-four-layers-arch.zh-hans.svg" alt="单色编辑风格架构图，拆解 Apache Ossie 四层规范：模型定义、关系查询接口、宽表查询接口与本体论" width="960" height="500" loading="lazy" /><figcaption class="mfig-caption">FIG 03 // Apache Ossie 四层规范架构细部拆解：从底层数据集定义（<code>OSSIE_SQL_2026</code>），向上延伸至关系与宽表查询接口，最终衔接与物理表结构脱钩的本体论 IRI。</figcaption></figure>
 
 | 层级 | 规范文件与状态 | 核心职责 |
 | :--- | :--- | :--- |
@@ -199,11 +199,125 @@ nonportable_extensions:
 
 ---
 
-## 4. `apache/ossie-converters`：35 个项目组成的枢纽辐射生态
+## 4. Ossie 协议具体 SQL 字段与表达式结构
+
+对于要针对 `core-spec/spec.md` 与 `core-spec/ossie-schema.json`（`0.3.0.dev0`）实现转换器、验证器或代码生成器的工程师而言，以下完整整理扁平化 Ossie 文档中所有承载或引用 SQL 的具体字段路径。
+
+### 承载与引用 SQL 的字段路径表
+
+| 字段路径 | 类型与必填性 | SQL／Schema 规范契约 |
+| :--- | :--- | :--- |
+| **`datasets[].source`** | `string \| object`（必填） | 可为依赖消费端语义的字符串（数据表名称或查询），或结构化对象 `{ kind: "table", identifier: string[] }`（名称由外而内排序）。消费端必须拒绝不支持的 `kind`。 |
+| **`datasets[].primary_key`** | `string[]`（选填） | **已声明数据集字段名**（非原始来源列）的唯一列表。未加引号名称不区分大小写，因此 `[email, EMAIL]` 属无效定义。 |
+| **`datasets[].unique_keys`** | `string[][]`（选填） | 由简单或复合唯一键组成的数组，每个元素均引用已声明字段名。重复定义会触发验证警告。 |
+| **`datasets[].fields[].name`** | `string`（必填） | 数据集内的唯一字段标识符，与 `datasets[].metrics[].name` 共用同一命名空间，禁止同名冲突。 |
+| **`datasets[].fields[].expression.sql`** | `string`（条件必填*） | 主要且可移植的 **`OSSIE_SQL_2026`** 标量 SQL 表达式（禁止聚合与度量列）。标识符解析至 `datasets[].source` 的列。 |
+| **`datasets[].fields[].expression.nonportable_dialects`** | `{ dialect, expression }[]`（条件必填*） | 供转换往返保留的不透明供应商方言变体。每个条目都必须同时包含 `dialect`（非空字符串）与 `expression`（非空字符串）。*\*`sql` 与 `nonportable_dialects` 至少需择一填写。* |
+| **`datasets[].fields[].datatype`** | `enum`（选填） | 10 种逻辑类型之一：`String`、`Integer`、`Decimal`、`Float`、`Boolean`、`Date`、`Time`、`DateTime`、`DateTimeTz`、`Opaque`。 |
+| **`datasets[].fields[].dimension.is_time`** | `boolean`（选填） | 独立于 `datatype` 的时间维度角色标志。`Date`/`Time`/`DateTime`/`DateTimeTz` 默认为 `true`，其余默认为 `false`；显式设置始终优先。 |
+| **`datasets[].metrics[].expression.sql`** | `string`（条件必填*） | 数据集作用域的可移植 `OSSIE_SQL_2026` 聚合或衍生度量表达式，可选填同层的 `nonportable_dialects`。 |
+| **`metrics[].expression.sql`** | `string`（条件必填*） | 模型根层级的可移植 `OSSIE_SQL_2026` 跨数据表指标表达式，可选填同层的 `nonportable_dialects`。 |
+| **`relationships[].from` / `to` / `from_columns` / `to_columns` / `cardinality`** | `string` / `string[]` / `enum` | `from` 与 `to` 指定数据集名称；`from_columns` 与 `to_columns` 引用 **已声明字段名**（顺序与长度须一致）。`cardinality` 可为 `ManyToOne`（默认）、`OneToMany` 或 `OneToOne`。 |
+| **`nonportable_extensions[]`** | `{ vendor_name, data }[]`（选填） | 可出现于根层级、数据集、关联、字段与指标层级。`vendor_name` 为非空字符串；`data` 为可表示为 JSON 的对象（不得包含日期、时间戳或非有限浮点数）。 |
+| **`extended_metadata`** | `object`（选填） | 不得改变查询结果的非语义 UI 提示：`group_labels`、`hidden`（字段与指标共用）、`desired_direction`（仅指标）、`default_aggregation` 与 `default_time_granularity`（仅字段）。 |
+
+### 经官方 Schema 验证的多方言 `expression` 与结构化 `source` 示例
+
+以下 YAML 片段精确对应 `core-spec/ossie-schema.json` 中的 `TableSource` 与 `Expression` 定义，展示可移植 `sql` 与不透明 `nonportable_dialects`（`dialect` + `expression`）的并列写法：
+
+```yaml
+datasets:
+  - name: orders
+    source:
+      kind: table
+      identifier: [sales, public, orders]
+    primary_key: [order_id]
+    fields:
+      - name: order_id
+        expression:
+          sql: order_id
+      - name: order_month
+        expression:
+          sql: DATE_TRUNC('month', order_date)
+          nonportable_dialects:
+            - dialect: SNOWFLAKE
+              expression: DATE_TRUNC('month', order_date)
+            - dialect: BIGQUERY
+              expression: DATE_TRUNC(order_date, MONTH)
+        datatype: Date
+        dimension:
+          is_time: true
+      - name: email_normalized
+        expression:
+          sql: LOWER(email)
+          nonportable_dialects:
+            - dialect: SNOWFLAKE
+              expression: LOWER(email)::VARCHAR
+            - dialect: BIGQUERY
+              expression: SAFE_CAST(LOWER(email) AS STRING)
+    metrics:
+      - name: total_revenue
+        expression:
+          sql: SUM(amount)
+          nonportable_dialects:
+            - dialect: BIGQUERY
+              expression: SAFE_CAST(SUM(amount) AS NUMERIC)
+        datatype: Decimal
+```
+
+在 JSON 格式中，搭配 `nonportable_dialects` 的指标表达式同样完全通过 `ossie-schema.json` 验证：
+
+```json
+{
+  "name": "revenue_per_customer",
+  "expression": {
+    "sql": "SUM(orders.sales) / COUNT(DISTINCT orders.customer_id)",
+    "nonportable_dialects": [
+      {
+        "dialect": "BIGQUERY",
+        "expression": "SAFE_DIVIDE(SUM(orders.sales), COUNT(DISTINCT orders.customer_id))"
+      }
+    ]
+  },
+  "datatype": "Decimal"
+}
+```
+
+### 字段作用域 SQL 解析规则
+
+| 表达式位置 | 允许的未限定引用 | 允许的限定引用 | 度量求值（`AGG`） | 禁止写法 |
+| :--- | :--- | :--- | :--- | :--- |
+| **`datasets[].fields[].expression.sql`** | 所属数据集 `source` 的源列（仅限非度量列）。 | 不允许引用其他字段或数据集。 | 禁止——字段本身绝非度量。 | 聚合函数、引用其他字段或引用源度量列。 |
+| **`datasets[].metrics[].expression.sql`** | 同一数据集内已声明的字段（即使源列同名仍优先指向字段）。 | `source.column`（该数据集 `source` 的非度量列；`source` 不区分大小写）。 | 仅当 `source` 为度量关系时可使用 `AGG(source.measure)`（禁止 `FILTER`）。 | 其他数据集字段、裸写源度量或 `SUM(source.measure)`。 |
+| **根层级 `metrics[].expression.sql`** | **无**——所有字段引用都必须限定名称。 | `dataset.field`（模型内任意已声明数据集的字段）。 | 仅限 `AGG(dataset.metric)` 引用数据集作用域指标（禁止 `FILTER`）。 | 未限定字段名、`source.column`、裸写 `dataset.metric` 或对字段／根指标调用 `AGG`。 |
+
+### `OSSIE_SQL_2026` 语法与函数速查表
+
+奠基于 **美国国家标准学会（American National Standards Institute, `ANSI`）SQL:2003 Core**（**国际标准化组织／国际电工委员会，`ISO/IEC` 9075-2:2003**）加上 **SQL:2003 功能 T612**（`FILTER (WHERE ...)`）与 **SQL:2023 功能 T054**（`GREATEST`/`LEAST`），`core-spec/expression_language.md` 同时提供 **ANTLR 4（Another Tool for Language Recognition）** 参考文法，并规范以下可移植子集：
+
+| 类别 | 支持语法与函数（未标注者均为 `REQUIRED`） | 关键可移植性规则与限制 |
+| :--- | :--- | :--- |
+| **标识符与引号** | 上限 **128 字符**；双引号 `"` 转义 | 未加引号标识符不区分大小写（规范化为大写）；加双引号的 `"id"` 按精确大小写匹配。函数名不区分大小写。 |
+| **运算符** | `+`、`-`、`*`、`/`（真除法）、`%`、`=`、`<>`、`!=`、`<`、`>`、`<=`、`>=`、`AND`、`OR`、`NOT`、`BETWEEN`、`IN` / `NOT IN`、`LIKE` / `ILIKE`、`IS NULL` / `IS NOT NULL`、`IS DISTINCT FROM` / `IS NOT DISTINCT FROM` | `IN` / `NOT IN` 仅支持字面量列表（禁止子查询）。遵循标准 SQL 运算符优先级。 |
+| **核心聚合函数** | `SUM`、`COUNT`、`COUNT(*)`、`COUNT(DISTINCT expr)`、`AVG`、`MIN`、`MAX` | `SUM`/`COUNT` 支持 `DISTINCT`。除 `AGG` 外所有聚合都必须支持 `FILTER (WHERE <predicate>)`（SQL:2003 T612）。 |
+| **统计与百分位数** | `STDDEV` / `STDDEV_SAMP`、`STDDEV_POP`、`VARIANCE` / `VAR_SAMP`、`VAR_POP`、`MEDIAN`、`PERCENTILE_CONT(p) WITHIN GROUP (ORDER BY ...)`、`PERCENTILE_DISC(p) WITHIN GROUP (ORDER BY ...)` | *建议支持：* `APPROX_COUNT_DISTINCT(expr)`、`APPROX_PERCENTILE(expr, p)`。 |
+| **保留度量函数** | `AGG(dataset.metric)`、`AGG(source.measure)` | `AGG` 不接受 `FILTER` 子句且禁止在指标外调用。`METRIC(...)` 为 Layer 2 **保留名称**，禁止在 `OSSIE_SQL_2026` 表达式中调用。 |
+| **日期／时间** | `CURRENT_DATE`、`CURRENT_TIMESTAMP`、`CURRENT_TIME`、`YEAR`、`QUARTER`、`MONTH`、`DAY`、`DAYOFYEAR`、`HOUR`、`MINUTE`、`SECOND`、`EXTRACT`、`DATE_PART`、`DATE_TRUNC(part, expr)`、`DATEADD(part, n, expr)`、`DATEDIFF(part, start, end)`、类型字面量（`DATE`、`TIME`、`TIMESTAMP_NTZ`）、`TO_DATE(str)`、`TO_TIMESTAMP(str)` | `DATEDIFF` 计算边界跨越且 `part` 不加引号；`DATE_TRUNC` 的 `'part'` 须加引号。`DAYOFWEEK` 采 ISO 8601（`1` = 星期一、`7` = 星期日）。*实验性：* 双参数 `TO_DATE`/`TO_TIMESTAMP` 与 `TO_CHAR`。 |
+| **字符串与正则表达式** | `CONCAT`、`\|\|`、`LENGTH`、`LOWER`、`UPPER`、`TRIM`、`LTRIM`、`RTRIM`、`LEFT`、`RIGHT`、`SUBSTRING`、`REPLACE`、`SPLIT_PART`、`POSITION`、`CHARINDEX`、`CONTAINS`、`STARTSWITH`、`ENDSWITH`、`LIKE`、`ILIKE`、`REGEXP_LIKE` | **正则表达式（Regular Expression, `RegEx`）** *建议支持：* `REGEXP_EXTRACT`、`REGEXP_REPLACE`、`REGEXP_COUNT`。`LIKE` 通配符为 `%` 与 `_`。 |
+| **数学与比较** | `ABS`、`ROUND(x, d)`、`FLOOR`、`CEIL`/`CEILING`、`TRUNC`/`TRUNCATE`、`MOD`、`SIGN`、`POWER`、`SQRT`、`EXP`、`LN`、`LOG`、`LOG10`、`GREATEST`、`LEAST` | `ROUND` 采远离零四舍五入。`GREATEST`/`LEAST` 遵循 SQL:2023 T054（任一参数为 `NULL` 即返回 `NULL`）。*建议支持：* `SIN`、`COS`、`TAN`、`ASIN`、`ACOS`、`ATAN`、`ATAN2`、`RADIANS`、`DEGREES`、`PI`。 |
+| **条件与 NULL 处理** | `CASE WHEN`、`IF`、`IFF`、`NULLIF`、`COALESCE`、`IFNULL`、`NVL`、`NVL2`、`ZEROIFNULL`、`NULLIFZERO`、`TRUE`/`FALSE` | 进行空值安全比较请使用 `IS [NOT] DISTINCT FROM`；一般 `=` 在任一操作数为 `NULL` 时返回 `NULL`。 |
+| **窗口函数** | `OVER ([PARTITION BY ...] [ORDER BY ... [ASC\|DESC] [NULLS {FIRST\|LAST}]] [frame])`、`ROW_NUMBER`、`RANK`、`DENSE_RANK`、`NTILE`、`PERCENT_RANK`、`CUME_DIST`、`LAG`、`LEAD`、`FIRST_VALUE`、`LAST_VALUE`、`NTH_VALUE` 及所有标准聚合 | 省略 `NULLS` 位置时默认 `NULL` 为最大值（`ASC` → `NULLS LAST`；`DESC` → `NULLS FIRST`）。支持 `ROWS` 与 `RANGE` 窗口帧。 |
+| **类型转换** | `CAST(expr AS target_type)`（*建议支持：* `TRY_CAST`） | 支持目标类型：`VARCHAR`/`STRING`、`INTEGER`/`INT`/`BIGINT`、`DECIMAL`/`NUMERIC`、`FLOAT`/`DOUBLE`、`BOOLEAN`、`DATE`、`TIMESTAMP`、`TIMESTAMP_NTZ`、`TIME`。 |
+
+**明确排除于 `OSSIE_SQL_2026` 表达式之外的语法：** `SELECT` / `FROM` / `JOIN`、`GROUP BY`、独立 `WHERE` 子句（聚合条件筛选请改用 `FILTER (WHERE ...)`）、子查询、**通用表表达式（Common Table Expressions, `CTEs`）**、集合运算符（`UNION` / `INTERSECT` / `EXCEPT`）、**数据定义语言（Data Definition Language, `DDL`）** 语句、**数据操作语言（Data Manipulation Language, `DML`）** 语句、指标外部调用 `AGG(...)`，以及任何调用 `METRIC(...)` 的写法。
+
+---
+
+## 5. `apache/ossie-converters`：35 个项目组成的枢纽辐射生态
 
 规范再好，若真实平台无法无损交换模型，也只是一纸空谈。伴随仓库 **`apache/ossie-converters`** 正是整合枢纽，围绕核心 Ossie Schema 组织了 **35 个已注册的转换器项目**。
 
-<figure class="mfig-figure"><img src="/images/apache-ossie/ossie-hub-spoke-converters.svg" alt="枢纽辐射架构图，中央为 Apache Ossie Core Spec，外围环绕 35 个横跨云端数仓、BI 平台、语义层、目录与本体论标准的转换器" width="960" height="480" loading="lazy" /><figcaption class="mfig-caption">FIG 04 // <code>apache/ossie-converters</code> 的枢纽辐射拓扑：35 个注册项目在各家原生领域特定语言（Domain-Specific Language, DSL）与 Apache Ossie YAML/JSON 之间互转，取代昂贵的 $N \times (N - 1)$ 两两桥接。</figcaption></figure>
+<figure class="mfig-figure"><img src="/images/apache-ossie/ossie-hub-spoke-converters.zh-hans.svg" alt="枢纽辐射架构图，中央为 Apache Ossie Core Spec，外围环绕 35 个横跨云端数仓、BI 平台、语义层、目录与本体论标准的转换器" width="960" height="480" loading="lazy" /><figcaption class="mfig-caption">FIG 04 // <code>apache/ossie-converters</code> 的枢纽辐射拓扑：35 个注册项目在各家原生领域特定语言（Domain-Specific Language, DSL）与 Apache Ossie YAML/JSON 之间互转，取代昂贵的 $N \times (N - 1)$ 两两桥接。</figcaption></figure>
 
 <figure class="mfig-figure"><img src="/images/apache-ossie/ossie-converters-repo.avif" alt="apache/ossie-converters GitHub 仓库截图，展示注册转换器项目与 interop 测试架构" width="1200" height="750" loading="lazy" /><figcaption class="mfig-caption">FIG 05 // <code>apache/ossie-converters</code> 仓库集中管理社区转换器与自动化 <code>interop/</code> 评级套件。来源：<a href="https://github.com/apache/ossie-converters" target="_blank" rel="noopener noreferrer">github.com/apache/ossie-converters</a>。</figcaption></figure>
 
@@ -256,7 +370,7 @@ uv run python -m interop
 
 ---
 
-## 5. 治理模式、工作组与生态现状
+## 6. 治理模式、工作组与生态现状
 
 身为 **ASF 孵化器** 项目，Apache Ossie 遵循“Apache 之道（The Apache Way）”：工作组专注于 **公开技术讨论**，正式决策则一律在公开的 `dev@` 邮件列表上完成。根据 `ossie.apache.org/community/`，除了每月社区会议外，目前共有四个活跃领域工作组：
 
@@ -285,4 +399,4 @@ uv run python -m interop
 
 Apache Ossie (incubating) 在不强迫企业“推倒重来”的前提下，直指数据工程最古老的协作痛点。通过 **扁平且严格的 Layer 1 核心规范（`OSSIE_SQL_2026`）**、**奠基于 *Measures in SQL* 的 Layer 2 查询模型**、**清晰区分可移植语义与 `nonportable_extensions` 的设计**，以及 **涵盖 35 个转换器的自动化 `interop/` 评级工具**，它为 BI 团队、数据架构师与 AI 智能体开发者提供了一条真正可行、告别语义漂移的开放道路。
 
-<p class="mfig-source-note"><strong>完整官方参考链接：</strong> <a href="https://ossie.apache.org/" target="_blank" rel="noopener noreferrer">ossie.apache.org</a> · <a href="https://ossie.apache.org/ecosystem/" target="_blank" rel="noopener noreferrer">Ecosystem</a> · <a href="https://ossie.apache.org/community/" target="_blank" rel="noopener noreferrer">Community &amp; Working Groups</a> · <a href="https://ossie.apache.org/updates/" target="_blank" rel="noopener noreferrer">Updates</a> · <a href="https://github.com/apache/ossie" target="_blank" rel="noopener noreferrer">apache/ossie</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/spec.md" target="_blank" rel="noopener noreferrer">core-spec/spec.md</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/spec_layers.md" target="_blank" rel="noopener noreferrer">core-spec/spec_layers.md</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/expression_language.md" target="_blank" rel="noopener noreferrer">core-spec/expression_language.md</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/relational_semantics.md" target="_blank" rel="noopener noreferrer">core-spec/relational_semantics.md</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/wide_table_semantics.md" target="_blank" rel="noopener noreferrer">core-spec/wide_table_semantics.md</a> · <a href="https://github.com/apache/ossie/blob/main/ontology/ontology.md" target="_blank" rel="noopener noreferrer">ontology/ontology.md</a> · <a href="https://github.com/apache/ossie-converters" target="_blank" rel="noopener noreferrer">apache/ossie-converters</a> · <a href="https://github.com/apache/ossie-converters/blob/main/interop/README.md" target="_blank" rel="noopener noreferrer">interop/README.md</a> · <a href="https://arxiv.org/abs/2406.00251" target="_blank" rel="noopener noreferrer">Measures in SQL (arXiv:2406.00251)</a></p>
+<p class="mfig-source-note"><strong>完整官方参考链接：</strong> <a href="https://ossie.apache.org/" target="_blank" rel="noopener noreferrer">ossie.apache.org</a> · <a href="https://ossie.apache.org/ecosystem/" target="_blank" rel="noopener noreferrer">Ecosystem</a> · <a href="https://ossie.apache.org/community/" target="_blank" rel="noopener noreferrer">Community &amp; Working Groups</a> · <a href="https://ossie.apache.org/updates/" target="_blank" rel="noopener noreferrer">Updates</a> · <a href="https://github.com/apache/ossie" target="_blank" rel="noopener noreferrer">apache/ossie</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/spec.md" target="_blank" rel="noopener noreferrer">core-spec/spec.md</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/ossie-schema.json" target="_blank" rel="noopener noreferrer">core-spec/ossie-schema.json</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/spec_layers.md" target="_blank" rel="noopener noreferrer">core-spec/spec_layers.md</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/expression_language.md" target="_blank" rel="noopener noreferrer">core-spec/expression_language.md</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/relational_semantics.md" target="_blank" rel="noopener noreferrer">core-spec/relational_semantics.md</a> · <a href="https://github.com/apache/ossie/blob/main/core-spec/wide_table_semantics.md" target="_blank" rel="noopener noreferrer">core-spec/wide_table_semantics.md</a> · <a href="https://github.com/apache/ossie/blob/main/ontology/ontology.md" target="_blank" rel="noopener noreferrer">ontology/ontology.md</a> · <a href="https://github.com/apache/ossie-converters" target="_blank" rel="noopener noreferrer">apache/ossie-converters</a> · <a href="https://github.com/apache/ossie-converters/blob/main/interop/README.md" target="_blank" rel="noopener noreferrer">interop/README.md</a> · <a href="https://arxiv.org/abs/2406.00251" target="_blank" rel="noopener noreferrer">Measures in SQL (arXiv:2406.00251)</a></p>

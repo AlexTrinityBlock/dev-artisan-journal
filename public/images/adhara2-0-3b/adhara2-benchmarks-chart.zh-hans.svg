@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470">
+  <!-- Ground -->
+  <rect width="960" height="470" fill="#F0EFEB"/>
+  <!-- Outer Card Frame -->
+  <rect x="16" y="16" width="928" height="438" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <path d="M 16 28 L 16 16 L 28 16 M 932 16 L 944 16 L 944 28 M 944 442 L 944 454 L 932 454 M 28 454 L 16 454 L 16 442" fill="none" stroke="#1C1C1A" stroke-width="1.0"/>
+
+  <!-- Header -->
+  <text x="40" y="48" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#1C1C1A" letter-spacing="-0.01em">对话历史驱动反事实回忆；微专家稳定受保护睡眠整合</text>
+  <text x="40" y="67" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#6A6963" letter-spacing="0.04em">经验证仓库评测  ·  左：eval_recall.json（36 组）  ·  右：exp4 受保护 SimPO（5 种子）与 exp5</text>
+
+  <!-- Divider with ticks -->
+  <line x1="40" y1="80" x2="920" y2="80" stroke="#DEDDD6" stroke-width="0.8"/>
+  <path d="M 40 77 V 80 M 260 77 V 80 M 480 77 V 80 M 700 77 V 80 M 920 77 V 80" stroke="#B0AFA9" stroke-width="0.7"/>
+
+  <!-- Center Vertical Divider -->
+  <line x1="480" y1="96" x2="480" y2="416" stroke="#DEDDD6" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+  <!-- ==================== LEFT PANEL: COUNTERFACTUAL RECALL ==================== -->
+  <text x="40" y="106" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" font-weight="700" fill="#8F8E88" letter-spacing="0.08em">A // 反事实回忆准确率（36 组）</text>
+
+  <!-- Gridlines (x=152 is 0%, x=412 is 100%, width=260px -> 2.6px per %) -->
+  <line x1="152" y1="126" x2="152" y2="254" stroke="#C6C5BF" stroke-width="0.8"/>
+  <line x1="217" y1="126" x2="217" y2="254" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="282" y1="126" x2="282" y2="254" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="347" y1="126" x2="347" y2="254" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="412" y1="126" x2="412" y2="254" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+
+  <!-- Axis ticks labels -->
+  <text x="152" y="268" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#8F8E88">0%</text>
+  <text x="217" y="268" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#8F8E88">25%</text>
+  <text x="282" y="268" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#8F8E88">50%</text>
+  <text x="347" y="268" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#8F8E88">75%</text>
+  <text x="412" y="268" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#8F8E88">100%</text>
+
+  <!-- Bar 1: baseline 50.0% (w=130) -->
+  <text x="142" y="146" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">baseline</text>
+  <rect x="152" y="133" width="130" height="18" rx="9" fill="#B0AFA9"/>
+  <text x="290" y="146" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" fill="#6A6963">50.0%</text>
+
+  <!-- Bar 2: memory_only 50.0% (w=130) -->
+  <text x="142" y="177" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">memory_only</text>
+  <rect x="152" y="164" width="130" height="18" rx="9" fill="#8F8E88"/>
+  <text x="290" y="177" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" fill="#6A6963">50.0%</text>
+
+  <!-- Bar 3: history_only 79.2% (w=205.9) HERO -->
+  <text x="142" y="208" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">history_only</text>
+  <rect x="152" y="195" width="206" height="18" rx="9" fill="#1C1C1A"/>
+  <text x="366" y="208" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" fill="#1C1C1A">79.2%</text>
+
+  <!-- Bar 4: both 79.2% (w=205.9) -->
+  <text x="142" y="239" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#1C1C1A">both</text>
+  <rect x="152" y="226" width="206" height="18" rx="9" fill="#4A4944"/>
+  <text x="366" y="239" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" fill="#1C1C1A">79.2%</text>
+
+  <!-- Sub-section: history_only breakdown -->
+  <line x1="40" y1="286" x2="458" y2="286" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="40" y="306" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" font-weight="700" fill="#8F8E88" letter-spacing="0.08em">history_only 子类别拆解</text>
+
+  <!-- Scale guide for lollipop: x=152 (0%) to x=412 (100%) -->
+  <line x1="152" y1="322" x2="412" y2="322" stroke="#DEDDD6" stroke-width="0.6"/>
+  <line x1="152" y1="352" x2="412" y2="352" stroke="#DEDDD6" stroke-width="0.6"/>
+  <line x1="152" y1="382" x2="412" y2="382" stroke="#DEDDD6" stroke-width="0.6"/>
+
+  <!-- direct 87.5% (152 + 227.5 = 379.5) -->
+  <text x="142" y="326" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">direct</text>
+  <line x1="152" y1="322" x2="380" y2="322" stroke="#1C1C1A" stroke-width="1.3"/>
+  <circle cx="380" cy="322" r="4.5" fill="#1C1C1A"/>
+  <text x="392" y="326" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" fill="#1C1C1A">87.5%</text>
+
+  <!-- distractor 87.5% -->
+  <text x="142" y="356" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">distractor</text>
+  <line x1="152" y1="352" x2="380" y2="352" stroke="#1C1C1A" stroke-width="1.3"/>
+  <circle cx="380" cy="352" r="4.5" fill="#1C1C1A"/>
+  <text x="392" y="356" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" fill="#1C1C1A">87.5%</text>
+
+  <!-- correction 62.5% (152 + 162.5 = 314.5) -->
+  <text x="142" y="386" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">correction</text>
+  <line x1="152" y1="382" x2="315" y2="382" stroke="#6A6963" stroke-width="1.2"/>
+  <circle cx="315" cy="382" r="4.5" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
+  <text x="328" y="386" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" fill="#4A4944">62.5%</text>
+
+  <text x="40" y="410" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" fill="#6A6963">注：correction 修正组难度高于 direct / distractor（较 baseline +29.2 个百分点）。</text>
+
+  <!-- ==================== RIGHT PANEL: EXP4 & EXP5 ==================== -->
+  <text x="502" y="106" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" font-weight="700" fill="#8F8E88" letter-spacing="0.08em">B // 受保护 SimPO 稳定性（exp4，5 种子）</text>
+
+  <!-- Table column headers -->
+  <text x="502" y="132" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#8F8E88" letter-spacing="0.06em">配置组别</text>
+  <text x="668" y="132" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#8F8E88" letter-spacing="0.06em">通过数</text>
+  <text x="744" y="132" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#8F8E88" letter-spacing="0.06em">探针偏移（nats）</text>
+  <line x1="502" y1="140" x2="920" y2="140" stroke="#C6C5BF" stroke-width="0.8"/>
+
+  <!-- Row 1: FB-Aggressive-12st | 0/5 | 6.50 nats -->
+  <text x="502" y="168" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">FB-Aggressive-12st</text>
+  <!-- 0/5 hollow dots -->
+  <circle cx="640" cy="164" r="3.8" fill="none" stroke="#8F8E88" stroke-width="1.0"/>
+  <circle cx="651" cy="164" r="3.8" fill="none" stroke="#8F8E88" stroke-width="1.0"/>
+  <circle cx="662" cy="164" r="3.8" fill="none" stroke="#8F8E88" stroke-width="1.0"/>
+  <circle cx="673" cy="164" r="3.8" fill="none" stroke="#8F8E88" stroke-width="1.0"/>
+  <circle cx="684" cy="164" r="3.8" fill="none" stroke="#8F8E88" stroke-width="1.0"/>
+  <text x="698" y="168" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" fill="#8F8E88">0/5</text>
+  <!-- Broken-scale overflow bar indicator for 6.50 -->
+  <rect x="744" y="157" width="84" height="14" rx="2" fill="#B0AFA9"/>
+  <line x1="796" y1="154" x2="790" y2="174" stroke="#F0EFEB" stroke-width="2.0"/>
+  <line x1="802" y1="154" x2="796" y2="174" stroke="#F0EFEB" stroke-width="2.0"/>
+  <text x="836" y="168" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" fill="#1C1C1A">6.50</text>
+  <line x1="502" y1="184" x2="920" y2="184" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+
+  <!-- Row 2: FB-Gentle-8st | 3/5 | 0.041 nats -->
+  <text x="502" y="210" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#4A4944">FB-Gentle-8st</text>
+  <circle cx="640" cy="206" r="3.8" fill="#4A4944"/>
+  <circle cx="651" cy="206" r="3.8" fill="#4A4944"/>
+  <circle cx="662" cy="206" r="3.8" fill="#4A4944"/>
+  <circle cx="673" cy="206" r="3.8" fill="none" stroke="#8F8E88" stroke-width="1.0"/>
+  <circle cx="684" cy="206" r="3.8" fill="none" stroke="#8F8E88" stroke-width="1.0"/>
+  <text x="698" y="210" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" fill="#4A4944">3/5</text>
+  <!-- 0.041 relative to 0.05 guard threshold (~70px = 0.05) -->
+  <rect x="744" y="199" width="57" height="14" rx="2" fill="#8F8E88"/>
+  <line x1="814" y1="196" x2="814" y2="298" stroke="#1C1C1A" stroke-width="0.8" stroke-dasharray="2 2"/>
+  <text x="836" y="210" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" fill="#4A4944">0.041</text>
+  <line x1="502" y1="226" x2="920" y2="226" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+
+  <!-- Row 3: ME-Gentle-8st | 5/5 | +0.0005 nats -->
+  <text x="502" y="252" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#1C1C1A">ME-Gentle-8st</text>
+  <circle cx="640" cy="248" r="3.8" fill="#1C1C1A"/>
+  <circle cx="651" cy="248" r="3.8" fill="#1C1C1A"/>
+  <circle cx="662" cy="248" r="3.8" fill="#1C1C1A"/>
+  <circle cx="673" cy="248" r="3.8" fill="#1C1C1A"/>
+  <circle cx="684" cy="248" r="3.8" fill="#1C1C1A"/>
+  <text x="698" y="252" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" fill="#1C1C1A">5/5</text>
+  <rect x="744" y="241" width="3" height="14" rx="1" fill="#1C1C1A"/>
+  <text x="836" y="252" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" fill="#1C1C1A">+0.0005</text>
+  <line x1="502" y1="268" x2="920" y2="268" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+
+  <!-- Row 4: ME-MultiStep-24st | 5/5 | -0.0007 nats | 97.5% train WR -->
+  <text x="502" y="294" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">ME-MultiStep-24st</text>
+  <circle cx="640" cy="290" r="3.8" fill="#1C1C1A"/>
+  <circle cx="651" cy="290" r="3.8" fill="#1C1C1A"/>
+  <circle cx="662" cy="290" r="3.8" fill="#1C1C1A"/>
+  <circle cx="673" cy="290" r="3.8" fill="#1C1C1A"/>
+  <circle cx="684" cy="290" r="3.8" fill="#1C1C1A"/>
+  <text x="698" y="294" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" fill="#1C1C1A">5/5</text>
+  <rect x="744" y="283" width="3" height="14" rx="1" fill="#1C1C1A"/>
+  <text x="836" y="294" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" fill="#1C1C1A">−0.0007</text>
+
+  <!-- Guard threshold callout & 97.5% note -->
+  <text x="814" y="192" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="7.5" font-weight="700" fill="#1C1C1A">0.05 阈值</text>
+  <text x="502" y="313" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#6A6963">ME-MultiStep-24st 达成 97.5% 训练胜率，且探针偏移为负值。</text>
+
+  <!-- EXP5 Long-Horizon Highlight Card -->
+  <rect x="502" y="328" width="418" height="84" rx="5" fill="#E9E8E2" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="518" y="347" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#4A4944" letter-spacing="0.06em">exp5 // 5 个领域 · 1,000 轮对话 · 50 次睡眠</text>
+  <line x1="518" y1="355" x2="904" y2="355" stroke="#C6C5BF" stroke-width="0.7"/>
+
+  <!-- KPI 1 -->
+  <text x="518" y="382" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="800" fill="#1C1C1A">48/50</text>
+  <text x="518" y="398" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#6A6963">次睡眠通过</text>
+
+  <!-- KPI 2 -->
+  <line x1="632" y1="364" x2="632" y2="402" stroke="#C6C5BF" stroke-width="0.7"/>
+  <text x="646" y="382" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="800" fill="#1C1C1A">0.0</text>
+  <text x="646" y="398" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#6A6963">旧领域遗忘胜率</text>
+
+  <!-- KPI 3 -->
+  <line x1="776" y1="364" x2="776" y2="402" stroke="#C6C5BF" stroke-width="0.7"/>
+  <text x="790" y="382" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="800" fill="#1C1C1A">0.0055</text>
+  <text x="790" y="398" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#6A6963">慢权重探针偏移（nats）</text>
+
+  <!-- Footer Source Row -->
+  <line x1="40" y1="430" x2="920" y2="430" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="40" y="445" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="500" fill="#8F8E88" letter-spacing="0.05em">基准摘要  ·  Adhara2-0.3B  ·  来源：eval_recall.json、exp4 与 exp5（github.com/UMR-XiaoMai/Adhara2）</text>
+  <text x="920" y="445" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#8F8E88" letter-spacing="0.06em">图 02</text>
+</svg>

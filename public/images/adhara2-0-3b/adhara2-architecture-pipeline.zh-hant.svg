@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520">
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 7 4 L 1 6.5" fill="none" stroke="#1C1C1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrMuted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 7 4 L 1 6.5" fill="none" stroke="#6A6963" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Ground -->
+  <rect width="960" height="520" fill="#F0EFEB"/>
+  <!-- Outer Card Frame (0.8px hairline) -->
+  <rect x="16" y="16" width="928" height="488" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <!-- Subtle corner L-brackets -->
+  <path d="M 16 28 L 16 16 L 28 16 M 932 16 L 944 16 L 944 28 M 944 492 L 944 504 L 932 504 M 28 504 L 16 504 L 16 492" fill="none" stroke="#1C1C1A" stroke-width="1.0"/>
+
+  <!-- Header -->
+  <text x="40" y="48" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#1C1C1A" letter-spacing="-0.01em">Adhara2-0.3B 將即時快權重與受保護的慢整合分離</text>
+  <text x="40" y="67" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#6A6963" letter-spacing="0.04em">持續學習管線  ·  寫入閘門  ·  Titans 記憶  ·  微專家  ·  離線睡眠  ·  多租戶狀態池</text>
+
+  <!-- Divider with millimeter ticks -->
+  <line x1="40" y1="80" x2="920" y2="80" stroke="#DEDDD6" stroke-width="0.8"/>
+  <path d="M 40 77 V 80 M 150 77 V 80 M 260 77 V 80 M 370 77 V 80 M 480 77 V 80 M 590 77 V 80 M 700 77 V 80 M 810 77 V 80 M 920 77 V 80" stroke="#B0AFA9" stroke-width="0.7"/>
+
+  <!-- SECTION 01: ONLINE INGEST & ISOLATION -->
+  <text x="40" y="102" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" font-weight="700" fill="#8F8E88" letter-spacing="0.08em">01 // 線上寫入、准入控制與租戶隔離</text>
+
+  <!-- Box 1: User Input -->
+  <rect x="40" y="112" width="146" height="76" rx="4" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="54" y="130" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#8F8E88" letter-spacing="0.08em">輸入</text>
+  <text x="54" y="148" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">對話輪次 / 事件</text>
+  <text x="54" y="165" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#6A6963">對話、回饋，</text>
+  <text x="54" y="178" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#6A6963">或領域訊號</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="186" y1="150" x2="218" y2="150" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Box 2: Write Admission Gate -->
+  <rect x="220" y="112" width="208" height="76" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.0"/>
+  <rect x="220" y="112" width="4" height="76" rx="1" fill="#1C1C1A"/>
+  <text x="236" y="130" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#6A6963" letter-spacing="0.08em">閘門</text>
+  <text x="236" y="148" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">寫入准入閘門</text>
+  <text x="236" y="165" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#4A4944">trust_score ≥ 0.25 → 放行</text>
+  <text x="236" y="178" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#6A6963">trust_score &lt; 0.25 → 沙盒</text>
+
+  <!-- Sandbox dashed branch -->
+  <line x1="324" y1="188" x2="324" y2="203" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="2.5 2.5" marker-end="url(#arrMuted)"/>
+  <rect x="242" y="205" width="164" height="22" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.8" stroke-dasharray="3 2.5"/>
+  <text x="324" y="219" text-anchor="middle" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#6A6963" letter-spacing="0.06em">沙盒 · 已隔離</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="428" y1="150" x2="460" y2="150" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Box 3: Evidence Ledger -->
+  <rect x="462" y="112" width="206" height="76" rx="4" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="476" y="130" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#8F8E88" letter-spacing="0.08em">帳本</text>
+  <text x="476" y="148" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">證據帳本</text>
+  <text x="476" y="165" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#4A4944">strict / auto 驗證模式</text>
+  <text x="476" y="178" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#6A6963">每個儲存庫最多 512 筆</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="668" y1="150" x2="700" y2="150" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Box 4: Multi-Tenant Pool -->
+  <rect x="702" y="112" width="218" height="76" rx="4" fill="#FFFFFF" stroke="#4A4944" stroke-width="0.9"/>
+  <text x="716" y="130" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#8F8E88" letter-spacing="0.08em">多租戶狀態池</text>
+  <text x="716" y="148" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">單一使用者狀態池</text>
+  <text x="716" y="165" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#4A4944">VRAM 插槽 ↔ RAM LRU 快取</text>
+  <text x="716" y="178" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#6A6963">↔ 磁碟 users/&lt;hash&gt;.pt</text>
+
+  <!-- Connectors Row 1 -> Row 2 -->
+  <!-- Evidence Ledger to Core -->
+  <path d="M 565 188 L 565 216 L 502 216 L 502 248" fill="none" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arr)"/>
+  <text x="558" y="207" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#6A6963">已驗證上下文</text>
+
+  <!-- Multi-Tenant Pool to Micro-Experts (state swap) -->
+  <line x1="811" y1="188" x2="811" y2="248" stroke="#6A6963" stroke-width="1.0" stroke-dasharray="3 2.5" marker-start="url(#arrMuted)" marker-end="url(#arrMuted)"/>
+  <text x="819" y="221" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#6A6963">切換使用者狀態</text>
+
+  <!-- SECTION 02: LIVE NEURAL CORE -->
+  <text x="40" y="242" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" font-weight="700" fill="#8F8E88" letter-spacing="0.08em">02 // 即時神經核心與稀疏適應</text>
+
+  <!-- Main Core Box: AdharaNeuralBrain -->
+  <rect x="40" y="250" width="548" height="114" rx="5" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="56" y="272" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">AdharaNeuralBrain</text>
+  <text x="572" y="272" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#4A4944">363.37M 線上參數</text>
+
+  <!-- Core Specs -->
+  <text x="56" y="295" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#4A4944">20 層 Transformer 架構</text>
+  <text x="56" y="311" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#6A6963">15 層 Local-4K + 5 層全域 YaRN</text>
+  <text x="56" y="327" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#6A6963">GQA 16:4  ·  ByteBPE 32K</text>
+  <text x="56" y="343" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#6A6963">16 維潛在 AdaLN 條件調節</text>
+
+  <!-- Sub-chamber A: Slow Backbone -->
+  <rect x="274" y="282" width="144" height="68" rx="4" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.9"/>
+  <text x="288" y="300" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#6A6963" letter-spacing="0.06em">慢權重骨幹</text>
+  <text x="288" y="322" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="800" fill="#1C1C1A">342.40M</text>
+  <text x="288" y="338" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" fill="#6A6963">僅於睡眠期更新</text>
+
+  <!-- Sub-chamber B: Titans Fast Weights (Hero dark chamber) -->
+  <rect x="430" y="282" width="144" height="68" rx="4" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="444" y="300" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#B0AFA9" letter-spacing="0.06em">Titans 快權重</text>
+  <text x="444" y="322" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="800" fill="#F0EFEB">20.97M</text>
+  <text x="444" y="338" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" fill="#C6C5BF">線上即時適應</text>
+
+  <!-- Arrow Core <-> Micro-Experts -->
+  <line x1="588" y1="307" x2="624" y2="307" stroke="#1C1C1A" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="606" y="299" text-anchor="middle" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="7.5" font-weight="600" fill="#6A6963">Top-2</text>
+
+  <!-- Routed SwiGLUMicroExpert Box -->
+  <rect x="626" y="250" width="294" height="114" rx="5" fill="#FFFFFF" stroke="#4A4944" stroke-width="1.0"/>
+  <text x="642" y="272" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#8F8E88" letter-spacing="0.08em">動態路由轉接器</text>
+  <text x="642" y="292" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">SwiGLUMicroExpert</text>
+
+  <!-- 3 micro-expert mini slot pills -->
+  <rect x="642" y="304" width="80" height="22" rx="3" fill="#1C1C1A"/>
+  <text x="682" y="318" text-anchor="middle" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#F0EFEB">E₁ 啟用</text>
+  <rect x="730" y="304" width="80" height="22" rx="3" fill="#4A4944"/>
+  <text x="770" y="318" text-anchor="middle" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#F0EFEB">E₂ 啟用</text>
+  <rect x="818" y="304" width="86" height="22" rx="3" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.8" stroke-dasharray="2.5 2"/>
+  <text x="861" y="318" text-anchor="middle" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#6A6963">Eₙ 零初始化</text>
+
+  <text x="642" y="346" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" fill="#6A6963">零初始化誕生  ·  Top-2 餘弦路由</text>
+
+  <!-- Connectors Row 2 -> Row 3 -->
+  <line x1="220" y1="364" x2="220" y2="394" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arr)"/>
+  <text x="228" y="383" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#6A6963">快照與回放緩衝區</text>
+
+  <line x1="774" y1="394" x2="774" y2="364" stroke="#1C1C1A" stroke-width="1.1" stroke-dasharray="3 2.5" marker-end="url(#arr)"/>
+  <text x="782" y="383" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#1C1C1A">通過驗證後升級</text>
+
+  <!-- SECTION 03: OFFLINE GUARDED SLEEP CONSOLIDATION -->
+  <rect x="40" y="396" width="880" height="74" rx="5" fill="#E9E8E2" stroke="#4A4944" stroke-width="0.9" stroke-dasharray="4 3"/>
+  <text x="56" y="414" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="700" fill="#4A4944" letter-spacing="0.08em">03 // 離線受保護睡眠整合</text>
+
+  <!-- Step 1 -->
+  <rect x="56" y="425" width="184" height="33" rx="3" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="148" y="445" text-anchor="middle" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#1C1C1A">1. CPU 快照備份</text>
+  <line x1="240" y1="441.5" x2="262" y2="441.5" stroke="#1C1C1A" stroke-width="1.0" marker-end="url(#arr)"/>
+
+  <!-- Step 2 -->
+  <rect x="264" y="425" width="196" height="33" rx="3" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="362" y="445" text-anchor="middle" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#1C1C1A">2. 回放 + SimPO</text>
+  <line x1="460" y1="441.5" x2="482" y2="441.5" stroke="#1C1C1A" stroke-width="1.0" marker-end="url(#arr)"/>
+
+  <!-- Step 3 -->
+  <rect x="484" y="425" width="204" height="33" rx="3" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="586" y="445" text-anchor="middle" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#1C1C1A">3. 64 道雙語探針</text>
+  <line x1="688" y1="441.5" x2="710" y2="441.5" stroke="#1C1C1A" stroke-width="1.0" marker-end="url(#arr)"/>
+
+  <!-- Step 4: Atomic Gate -->
+  <rect x="712" y="425" width="192" height="33" rx="3" fill="#1C1C1A"/>
+  <text x="808" y="445" text-anchor="middle" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#F0EFEB">4. Δ &gt; 0.05 nats 則回滾</text>
+
+  <!-- Footer Source Row -->
+  <line x1="40" y1="482" x2="920" y2="482" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="40" y="496" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="500" fill="#8F8E88" letter-spacing="0.05em">架構管線  ·  Adhara2-0.3B (HoiLai-Ltd)  ·  來源：github.com/UMR-XiaoMai/Adhara2</text>
+  <text x="920" y="496" text-anchor="end" font-family="Inter, 'Noto Sans TC', 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" fill="#8F8E88" letter-spacing="0.06em">圖 01</text>
+</svg>
