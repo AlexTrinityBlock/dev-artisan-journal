@@ -170,9 +170,9 @@ const en: CVData = {
     {
       tag: 'PROJECT // 02 · OPEN SOURCE',
       title: 'know-your-artifact',
-      subtitle: 'Require the LLM to teach and quiz you in your own language before work proceeds.',
+      subtitle: 'Strictly requires the LLM to ensure you understand what you are creating before allowing work to proceed.',
       description:
-        'Open-source Agent Skill & Claude Code Plugin (@alextrinityblock/know-your-artifact v0.1.0, MIT) using progressive disclosure across Coding (7 guides), Art & Visual (2 guides), Writing (3 guides), and Human Explanation (1 guide). Installable via npx skills add or /plugin marketplace add + /plugin install.',
+        'Proceeding without understanding is irresponsible and can cause accidents and wasted resources. This open-source Agent Skill & Claude Code Plugin (@alextrinityblock/know-your-artifact v0.1.0, MIT) requires the LLM to teach whatever you do not understand in your own language—preventing long-term atrophy and complacency. Built with progressive disclosure across Coding (7), Art & Visual (2), Writing (3), and Human Explanation (1) guides; installable via npx skills add or /plugin marketplace add + /plugin install.',
       stack: 'Agent Skills · Claude Code Plugin · Markdown · GitHub Actions · MIT',
       articlePath: '/blog/2026/12-build-installable-agent-skill/',
       articleLabel: 'READ SYSTEM DEEP-DIVE',
@@ -534,9 +534,9 @@ const zhHant: CVData = {
     {
       tag: 'PROJECT // 02 · OPEN SOURCE',
       title: 'know-your-artifact',
-      subtitle: '在工作繼續推進前，要求 LLM 以你的語言進行講解與測驗。',
+      subtitle: '嚴格要求 LLM 在允許工作繼續推進前，確保人類真正理解自己正在創造的東西。',
       description:
-        '開源 Agent Skill 與 Claude Code Plugin（@alextrinityblock/know-your-artifact v0.1.0，MIT 授權），採用漸進式揭露（Progressive Disclosure）涵蓋程式設計（7 份指南）、藝術與視覺（2 份指南）、寫作（3 份指南）與人類解釋（1 份指南）。支援透過 npx skills add 或 /plugin marketplace add + /plugin install 安裝。',
+        '在缺乏理解的情況下繼續推進是不負責任的，可能導致事故與資源浪費。這個開源 Agent Skill 與 Claude Code Plugin（@alextrinityblock/know-your-artifact v0.1.0，MIT 授權）要求 LLM 以你的語言教會你任何不理解的概念，防止長期的能力退化與自滿懈怠。採用漸進式揭露（Progressive Disclosure）涵蓋程式設計（7 份）、藝術與視覺（2 份）、寫作（3 份）與人類解釋（1 份）指南；支援透過 npx skills add 或 /plugin marketplace add + /plugin install 安裝。',
       stack: 'Agent Skills · Claude Code Plugin · Markdown · GitHub Actions · MIT',
       articlePath: '/zh-hant/blog/2026/12-build-installable-agent-skill/',
       articleLabel: '閱讀系統介紹文章',
@@ -898,9 +898,9 @@ const zhHans: CVData = {
     {
       tag: 'PROJECT // 02 · OPEN SOURCE',
       title: 'know-your-artifact',
-      subtitle: '在工作继续推进前，要求 LLM 用你的语言进行讲解与测验。',
+      subtitle: '严格要求 LLM 在允许工作继续推进前，确保人类真正理解自己正在创造的东西。',
       description:
-        '开源 Agent Skill 与 Claude Code Plugin（@alextrinityblock/know-your-artifact v0.1.0，MIT 许可），采用渐进式披露（Progressive Disclosure）涵盖编程（7 份指南）、艺术与视觉（2 份指南）、写作（3 份指南）与人类解释（1 份指南）。支持通过 npx skills add 或 /plugin marketplace add + /plugin install 安装。',
+        '在缺乏理解的情况下继续推进是不负责任的，可能导致事故与资源浪费。这个开源 Agent Skill 与 Claude Code Plugin（@alextrinityblock/know-your-artifact v0.1.0，MIT 许可）要求 LLM 用你的语言教会你任何不理解的概念，防止长期的能力退化与自满懈怠。采用渐进式披露（Progressive Disclosure）涵盖编程（7 份）、艺术与视觉（2 份）、写作（3 份）与人类解释（1 份）指南；支持通过 npx skills add 或 /plugin marketplace add + /plugin install 安装。',
       stack: 'Agent Skills · Claude Code Plugin · Markdown · GitHub Actions · MIT',
       articlePath: '/zh-hans/blog/2026/12-build-installable-agent-skill/',
       articleLabel: '阅读系统介绍文章',
