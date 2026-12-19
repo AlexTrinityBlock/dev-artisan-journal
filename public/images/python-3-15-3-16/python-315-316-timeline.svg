@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="960" height="340" viewBox="0 0 960 340" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="340" rx="18" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="339" rx="17.5" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Card Header -->
+  <text x="28" y="38" fill="#1C1C1A" font-family="DejaVu Sans, Inter, sans-serif" font-size="16" font-weight="700">Python 3.15 is in active maintenance while 3.16 climbs through alpha</text>
+  <text x="28" y="57" fill="#8F8E88" font-family="DejaVu Sans, Inter, sans-serif" font-size="11.5">Dual-track release schedule · Solid dot = released · Hollow dot = planned · May 2025 – Oct 2028</text>
+  <line x1="28" y1="70" x2="932" y2="70" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- EOL column -->
+  <rect x="842" y="88" width="90" height="196" rx="6" fill="#E9E8E3" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="887" y="106" text-anchor="middle" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600">SECURITY EOL</text>
+  <line x1="852" y1="114" x2="922" y2="114" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <!-- Vertical month grid -->
+  
+    <line x1="176.0" y1="92" x2="176.0" y2="278" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="176.0" y="294" text-anchor="middle" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600">2025-05</text>
+    <line x1="270.8" y1="92" x2="270.8" y2="278" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="270.8" y="294" text-anchor="middle" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600">2025-11</text>
+    <line x1="365.7" y1="92" x2="365.7" y2="278" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="365.7" y="294" text-anchor="middle" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600">2026-05</text>
+    <line x1="460.5" y1="92" x2="460.5" y2="278" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="460.5" y="294" text-anchor="middle" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600">2026-11</text>
+    <line x1="555.3" y1="92" x2="555.3" y2="278" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="555.3" y="294" text-anchor="middle" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600">2027-05</text>
+    <line x1="650.1" y1="92" x2="650.1" y2="278" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="650.1" y="294" text-anchor="middle" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600">2027-11</text>
+    <line x1="745.0" y1="92" x2="745.0" y2="278" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="745.0" y="294" text-anchor="middle" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600">2028-05</text>
+    <line x1="824.0" y1="92" x2="824.0" y2="278" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="824.0" y="294" text-anchor="middle" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600">2028-10</text>
+
+  <!-- Today vertical marker -->
+  <line x1="485.7" y1="96" x2="485.7" y2="278" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <rect x="419.7" y="77" width="132" height="18" rx="9" fill="#1C1C1A"/>
+  <text x="485.7" y="89.5" text-anchor="middle" fill="#F0EFEB" font-family="DejaVu Sans Mono, monospace" font-size="9.3" font-weight="700">TODAY · 2026-12-19</text>
+
+  <!-- Track 1: Python 3.15 -->
+  <text x="28" y="148" fill="#1C1C1A" font-family="DejaVu Sans, Inter, sans-serif" font-size="13.5" font-weight="700">Python 3.15</text>
+  <text x="28" y="166" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="10">PEP 790 · Stable</text>
+
+  <line x1="179.1" y1="152" x2="479.9" y2="152" stroke="#1C1C1A" stroke-width="2"/>
+  <line x1="479.9" y1="152" x2="824" y2="152" stroke="#6A6963" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+  <!-- 3.15 Dev start -->
+  <circle cx="179.1" cy="152" r="4.2" fill="#1C1C1A"/>
+  <text x="179.1" y="136" text-anchor="start" fill="#1C1C1A" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600">Dev start</text>
+  <text x="179.1" y="174" text-anchor="start" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9.2">2025-05-07</text>
+
+  <!-- 3.15 Beta 1 (shifted slightly left so huge gap before 3.15.0) -->
+  <circle cx="368.8" cy="152" r="4.2" fill="#1C1C1A"/>
+  <text x="366.8" y="136" text-anchor="end" fill="#1C1C1A" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600">Beta 1</text>
+  <text x="366.8" y="174" text-anchor="end" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9.2">2026-05-07</text>
+
+  <!-- 3.15.0 (Hero dot with halo, centered neatly above) -->
+  <circle cx="448.8" cy="152" r="9.5" fill="none" stroke="#1C1C1A" stroke-width="1"/>
+  <circle cx="448.8" cy="152" r="5.5" fill="#1C1C1A"/>
+  <line x1="448.8" y1="142" x2="448.8" y2="133" stroke="#4A4944" stroke-width="0.8"/>
+  <text x="448.8" y="117" text-anchor="middle" fill="#1C1C1A" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700">3.15.0</text>
+  <text x="448.8" y="129" text-anchor="middle" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9">2026-10-09</text>
+
+  <!-- 3.15.3 current stable (placed RIGHT of today line with elbow leader — wide open space!) -->
+  <circle cx="479.9" cy="152" r="4.8" fill="#1C1C1A"/>
+  <polyline points="479.9,157 479.9,173 493.7,173" fill="none" stroke="#4A4944" stroke-width="0.8"/>
+  <text x="497.7" y="176" text-anchor="start" fill="#1C1C1A" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700">3.15.3 (current)</text>
+  <text x="497.7" y="188" text-anchor="start" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9">2026-12-08</text>
+
+  <!-- 3.15.4 est (above track, right of today line) -->
+  <circle cx="508.4" cy="152" r="4.4" fill="#F0EFEB" stroke="#4A4944" stroke-width="1.5"/>
+  <line x1="508.4" y1="147" x2="522.4" y2="130" stroke="#6A6963" stroke-width="0.8"/>
+  <text x="524.4" y="120" text-anchor="start" fill="#4A4944" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600">3.15.4 (est.)</text>
+  <text x="524.4" y="132" text-anchor="start" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9">2027-02-02</text>
+
+  <!-- EOL 3.15 -->
+  <text x="887" y="156" text-anchor="middle" fill="#1C1C1A" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700">Oct 2031</text>
+
+  <!-- Row divider -->
+  <line x1="28" y1="199" x2="824" y2="199" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+
+  <!-- Track 2: Python 3.16 -->
+  <text x="28" y="232" fill="#1C1C1A" font-family="DejaVu Sans, Inter, sans-serif" font-size="13.5" font-weight="700">Python 3.16</text>
+  <text x="28" y="250" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="10">PEP 826 · Alpha</text>
+
+  <line x1="368.8" y1="236" x2="483.6" y2="236" stroke="#4A4944" stroke-width="2"/>
+  <line x1="483.6" y1="236" x2="824" y2="236" stroke="#6A6963" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+  <!-- 3.16 Dev start (date left-aligned away from 3.16.0a3) -->
+  <circle cx="368.8" cy="236" r="4.2" fill="#4A4944"/>
+  <text x="366.8" y="222" text-anchor="end" fill="#4A4944" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600">Dev start</text>
+  <text x="366.8" y="258" text-anchor="end" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9.2">2026-05-07</text>
+
+  <!-- 3.16.0a3 current alpha (cleanly centered-left below dot, huge clearance from 2026-05-07) -->
+  <circle cx="483.6" cy="236" r="4.8" fill="#1C1C1A"/>
+  <line x1="483.6" y1="241" x2="479.6" y2="254" stroke="#4A4944" stroke-width="0.8"/>
+  <text x="477.6" y="262" text-anchor="end" fill="#1C1C1A" font-family="DejaVu Sans Mono, monospace" font-size="9.4" font-weight="700">3.16.0a3 (current)</text>
+  <text x="477.6" y="274" text-anchor="end" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9">2026-12-15</text>
+
+  <!-- Beta 1 2027-05-04 -->
+  <circle cx="556.9" cy="236" r="4.4" fill="#F0EFEB" stroke="#4A4944" stroke-width="1.5"/>
+  <text x="556.9" y="222" text-anchor="middle" fill="#4A4944" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600">Beta 1</text>
+  <text x="556.9" y="258" text-anchor="middle" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9.2">2027-05-04</text>
+
+  <!-- 3.16.0 Final 2027-10-05 -->
+  <circle cx="636.4" cy="236" r="5.2" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.6"/>
+  <text x="636.4" y="222" text-anchor="middle" fill="#1C1C1A" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700">3.16.0 Final</text>
+  <text x="636.4" y="258" text-anchor="middle" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9.2">2027-10-05</text>
+
+  <!-- EOL 3.16 -->
+  <text x="887" y="240" text-anchor="middle" fill="#4A4944" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="700">Oct 2032</text>
+
+  <!-- Footer source -->
+  <line x1="28" y1="308" x2="932" y2="308" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="28" y="325" fill="#8F8E88" font-family="DejaVu Sans Mono, monospace" font-size="9.2">ROADMAP · PEP 790 (3.15) &amp; PEP 826 (3.16) · PYTHON.ORG RELEASE SCHEDULES · AS OF 2026-12-19</text>
+</svg>

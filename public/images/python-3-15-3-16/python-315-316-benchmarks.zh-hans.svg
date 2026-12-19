@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="960" height="400" viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="400" rx="18" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="399" rx="17.5" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Card Header -->
+  <text x="28" y="38" fill="#1C1C1A" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="16" font-weight="700">JIT 与尾调用最高加速 +30%，3.16.0a3 的 uuid7 更达 29.64×</text>
+  <text x="28" y="57" fill="#8F8E88" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif" font-size="11.5">拆分为百分比增幅（上）与倍率加速（下），避免比例失真 · 均为官方文档数据</text>
+  <line x1="28" y1="70" x2="932" y2="70" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- PANEL A HEADER -->
+  <text x="28" y="92" fill="#6A6963" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700">PANEL A · 百分比性能增幅 (%)</text>
+  
+    <line x1="262.0" y1="98" x2="262.0" y2="208" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="262.0" y="220" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="8.8">+0%</text>
+    <line x1="416.3" y1="98" x2="416.3" y2="208" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="416.3" y="220" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="8.8">+10%</text>
+    <line x1="570.6" y1="98" x2="570.6" y2="208" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="570.6" y="220" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="8.8">+20%</text>
+    <line x1="724.9" y1="98" x2="724.9" y2="208" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="724.9" y="220" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="8.8">+30%</text>
+  <line x1="262" y1="98" x2="262" y2="208" stroke="#4A4944" stroke-width="0.9"/>
+
+  <!-- PANEL A BARS -->
+  
+    <text x="248" y="114" text-anchor="end" fill="#4A4944" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10.2" font-weight="500">3.15 JIT (x86-64 Linux)</text>
+    <rect x="262" y="104" width="108.0" height="12" rx="2" fill="#4A4944"/>
+    <rect x="370.0" y="104" width="15.4" height="12" rx="2" fill="#B0AFA9"/>
+    <text x="393.4" y="114" fill="#1C1C1A" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10" font-weight="700">+7–8%</text>
+    <text x="248" y="136" text-anchor="end" fill="#4A4944" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10.2" font-weight="500">3.15 JIT (AArch64 macOS)</text>
+    <rect x="262" y="126" width="169.7" height="12" rx="2" fill="#4A4944"/>
+    <rect x="431.7" y="126" width="15.4" height="12" rx="2" fill="#B0AFA9"/>
+    <text x="455.1" y="136" fill="#1C1C1A" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10" font-weight="700">+11–12%</text>
+    <text x="248" y="158" text-anchor="end" fill="#4A4944" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10.2" font-weight="500">3.15 Win64 tail-call</text>
+    <rect x="262" y="148" width="231.4" height="12" rx="2" fill="#4A4944"/>
+    <rect x="493.4" y="148" width="77.1" height="12" rx="2" fill="#B0AFA9"/>
+    <text x="578.6" y="158" fill="#1C1C1A" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10" font-weight="700">+15–20%</text>
+    <text x="248" y="180" text-anchor="end" fill="#1C1C1A" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10.2" font-weight="700">3.16a3 ast.parse()</text>
+    <rect x="262" y="170" width="246.9" height="12" rx="2" fill="#1C1C1A"/>
+    
+    <text x="516.9" y="180" fill="#1C1C1A" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10" font-weight="700">~+16% (−52% 内存)</text>
+    <text x="248" y="202" text-anchor="end" fill="#1C1C1A" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10.2" font-weight="700">3.16a3 async_generators</text>
+    <rect x="262" y="192" width="462.9" height="12" rx="2" fill="#1C1C1A"/>
+    
+    <text x="732.9" y="202" fill="#1C1C1A" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10" font-weight="700">~+30%</text>
+
+  <!-- Panel Divider -->
+  <line x1="28" y1="226" x2="932" y2="226" stroke="#DEDDD6" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+  <!-- PANEL B HEADER -->
+  <text x="28" y="242" fill="#6A6963" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700">PANEL B · 倍率加速 (×)</text>
+  
+    <line x1="262.0" y1="246" x2="262.0" y2="354" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="262.0" y="366" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="8.8">0×</text>
+    <line x1="346.4" y1="246" x2="346.4" y2="354" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="346.4" y="366" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="8.8">5×</text>
+    <line x1="430.8" y1="246" x2="430.8" y2="354" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="430.8" y="366" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="8.8">10×</text>
+    <line x1="515.1" y1="246" x2="515.1" y2="354" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="515.1" y="366" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="8.8">15×</text>
+    <line x1="599.5" y1="246" x2="599.5" y2="354" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="599.5" y="366" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="8.8">20×</text>
+    <line x1="683.9" y1="246" x2="683.9" y2="354" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="683.9" y="366" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="8.8">25×</text>
+    <line x1="768.3" y1="246" x2="768.3" y2="354" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="768.3" y="366" text-anchor="middle" fill="#8F8E88" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="8.8">30×</text>
+  <line x1="262" y1="246" x2="262" y2="354" stroke="#4A4944" stroke-width="0.9"/>
+
+  <!-- PANEL B BARS -->
+  
+    <text x="248" y="260" text-anchor="end" fill="#4A4944" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10.2" font-weight="500">3.15 csv.Sniffer.sniff()</text>
+    <rect x="262" y="250" width="27.0" height="12" rx="2" fill="#4A4944"/>
+    
+    <text x="297.0" y="260" fill="#1C1C1A" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10" font-weight="700">1.6×</text>
+    <text x="248" y="282" text-anchor="end" fill="#4A4944" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10.2" font-weight="500">3.15 base64 encode / decode</text>
+    <rect x="262" y="272" width="33.8" height="12" rx="2" fill="#4A4944"/>
+    <rect x="295.8" y="272" width="16.9" height="12" rx="2" fill="#B0AFA9"/>
+    <text x="320.6" y="282" fill="#1C1C1A" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10" font-weight="700">2× 编码 / 3× 解码</text>
+    <text x="248" y="304" text-anchor="end" fill="#1C1C1A" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10.2" font-weight="700">3.16a3 uuid.UUID(str)</text>
+    <rect x="262" y="294" width="114.1" height="12" rx="2" fill="#1C1C1A"/>
+    
+    <text x="384.1" y="304" fill="#1C1C1A" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10" font-weight="700">6.76×</text>
+    <text x="248" y="326" text-anchor="end" fill="#1C1C1A" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10.2" font-weight="700">3.16a3 uuid.uuid4()</text>
+    <rect x="262" y="316" width="253.3" height="12" rx="2" fill="#1C1C1A"/>
+    
+    <text x="523.3" y="326" fill="#1C1C1A" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10" font-weight="700">15.01×</text>
+    <text x="248" y="348" text-anchor="end" fill="#1C1C1A" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10.2" font-weight="700">3.16a3 uuid.uuid7()</text>
+    <rect x="262" y="338" width="500.2" height="12" rx="2" fill="#1C1C1A"/>
+    
+    <text x="770.2" y="348" fill="#1C1C1A" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="10" font-weight="700">29.64×</text>
+
+  <!-- Footer source -->
+  <line x1="28" y1="366" x2="932" y2="366" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="28" y="383" fill="#8F8E88" font-family="Noto Sans Mono CJK SC, DejaVu Sans Mono, monospace" font-size="9.2">HORIZONTAL BAR CHART · PYTHON 3.15 &amp; 3.16.0a3 官方 WHAT'S NEW 基准测试 · PYTHON.ORG</text>
+</svg>

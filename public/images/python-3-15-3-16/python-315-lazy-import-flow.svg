@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="960" height="360" viewBox="0 0 960 360" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="360" rx="18" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="359" rx="17.5" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Card Header -->
+  <text x="28" y="38" fill="#1C1C1A" font-family="DejaVu Sans, Inter, sans-serif" font-size="16" font-weight="700">PEP 810 defers disk I/O and module execution until first attribute access</text>
+  <text x="28" y="57" fill="#8F8E88" font-family="DejaVu Sans, Inter, sans-serif" font-size="11.5">Execution lifecycle comparison · Eager import vs explicit lazy import syntax in Python 3.15</text>
+  <line x1="28" y1="70" x2="932" y2="70" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Row 1: Eager -->
+  
+    <!-- Row header -->
+    <text x="28" y="132" fill="#4A4944" font-family="DejaVu Sans, Inter, sans-serif" font-size="13" font-weight="700">TRADITIONAL EAGER</text>
+    <rect x="28" y="144" width="154" height="22" rx="4" fill="#E9E8E3" stroke="#B0AFA9" stroke-width="0.8"/>
+    <text x="105" y="159" text-anchor="middle" fill="#4A4944" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600">Startup cost: PAID</text>
+      <polygon points="200,98 356,98 366,108 366,180 210,180 200,170" fill="#E9E8E3" stroke="#B0AFA9" stroke-width="0.9"/>
+      <text x="214" y="120" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="600">01 · SYNTAX</text>
+      <text x="214" y="144" fill="#1C1C1A" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="700">import json</text>
+      <text x="214" y="164" fill="#4A4944" font-family="DejaVu Sans, Inter, sans-serif" font-size="10.5">Statement executes inline</text>
+        <line x1="368" y1="139" x2="384" y2="139" stroke="#6A6963" stroke-width="1.2"/>
+        <polygon points="380,135.5 386,139 380,142.5" fill="#6A6963"/>
+      <polygon points="388,98 544,98 554,108 554,180 398,180 388,170" fill="#E9E8E3" stroke="#B0AFA9" stroke-width="0.9"/>
+      <text x="402" y="120" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="600">02 · DISK I/O</text>
+      <text x="402" y="144" fill="#1C1C1A" font-family="DejaVu Sans, Inter, sans-serif" font-size="13.5" font-weight="700">Read &amp; compile</text>
+      <text x="402" y="164" fill="#4A4944" font-family="DejaVu Sans, Inter, sans-serif" font-size="10.5">Immediate file lookup</text>
+        <line x1="556" y1="139" x2="572" y2="139" stroke="#6A6963" stroke-width="1.2"/>
+        <polygon points="568,135.5 574,139 568,142.5" fill="#6A6963"/>
+      <polygon points="576,98 732,98 742,108 742,180 586,180 576,170" fill="#E9E8E3" stroke="#B0AFA9" stroke-width="0.9"/>
+      <text x="590" y="120" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="600">03 · EXECUTE</text>
+      <text x="590" y="144" fill="#1C1C1A" font-family="DejaVu Sans, Inter, sans-serif" font-size="13.5" font-weight="700">Run module body</text>
+      <text x="590" y="164" fill="#4A4944" font-family="DejaVu Sans, Inter, sans-serif" font-size="10.5">Top-level code runs now</text>
+        <line x1="744" y1="139" x2="760" y2="139" stroke="#6A6963" stroke-width="1.2"/>
+        <polygon points="756,135.5 762,139 756,142.5" fill="#6A6963"/>
+      <polygon points="764,98 920,98 930,108 930,180 774,180 764,170" fill="#E9E8E3" stroke="#B0AFA9" stroke-width="0.9"/>
+      <text x="778" y="120" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="600">04 · IMPACT</text>
+      <text x="778" y="144" fill="#1C1C1A" font-family="DejaVu Sans, Inter, sans-serif" font-size="13.5" font-weight="700">Cost always paid</text>
+      <text x="778" y="164" fill="#4A4944" font-family="DejaVu Sans, Inter, sans-serif" font-size="10.5">Even if never referenced</text>
+
+  <!-- Divider -->
+  <line x1="28" y1="202" x2="932" y2="202" stroke="#DEDDD6" stroke-width="0.8" stroke-dasharray="4 4"/>
+
+  <!-- Row 2: Lazy -->
+  
+    <!-- Row header -->
+    <text x="28" y="258" fill="#1C1C1A" font-family="DejaVu Sans, Inter, sans-serif" font-size="13" font-weight="700">PEP 810 LAZY</text>
+    <rect x="28" y="270" width="154" height="22" rx="4" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.8"/>
+    <text x="105" y="285" text-anchor="middle" fill="#F0EFEB" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600">Startup cost: DEFERRED</text>
+      <polygon points="200,224 356,224 366,234 366,306 210,306 200,296" fill="#E9E8E3" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="214" y="246" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="600">01 · SYNTAX</text>
+      <text x="214" y="270" fill="#1C1C1A" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="700">lazy import json</text>
+      <text x="214" y="290" fill="#4A4944" font-family="DejaVu Sans, Inter, sans-serif" font-size="10.5">Explicit opt-in keyword</text>
+        <line x1="368" y1="265" x2="384" y2="265" stroke="#1C1C1A" stroke-width="1.2"/>
+        <polygon points="380,261.5 386,265 380,268.5" fill="#1C1C1A"/>
+      <polygon points="388,224 544,224 554,234 554,306 398,306 388,296" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="402" y="246" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="600">02 · PROXY</text>
+      <text x="402" y="270" fill="#1C1C1A" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="700">LazyImportType</text>
+      <text x="402" y="290" fill="#4A4944" font-family="DejaVu Sans, Inter, sans-serif" font-size="10.5">Instant placeholder object</text>
+        <line x1="556" y1="265" x2="572" y2="265" stroke="#1C1C1A" stroke-width="1.2"/>
+        <polygon points="568,261.5 574,265 568,268.5" fill="#1C1C1A"/>
+      <polygon points="576,224 732,224 742,234 742,306 586,306 576,296" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="590" y="246" fill="#C6C5BF" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="600">03 · STARTUP</text>
+      <text x="590" y="270" fill="#F0EFEB" font-family="DejaVu Sans, Inter, sans-serif" font-size="13.5" font-weight="700">Skips disk I/O</text>
+      <text x="590" y="290" fill="#DCDAD2" font-family="DejaVu Sans, Inter, sans-serif" font-size="10.5">Fast CLI &amp; cold starts</text>
+        <line x1="744" y1="265" x2="760" y2="265" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <polygon points="756,261.5 762,265 756,268.5" fill="#1C1C1A"/>
+      <polygon points="764,224 920,224 930,234 930,306 774,306 764,296" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="778" y="246" fill="#6A6963" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="600">04 · ON ACCESS</text>
+      <text x="778" y="270" fill="#1C1C1A" font-family="DejaVu Sans, Inter, sans-serif" font-size="13.5" font-weight="700">Reify on first use</text>
+      <text x="778" y="290" fill="#4A4944" font-family="DejaVu Sans, Inter, sans-serif" font-size="10.5">Dual-site error traceback</text>
+
+  <!-- Footer source -->
+  <line x1="28" y1="326" x2="932" y2="326" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="28" y="343" fill="#8F8E88" font-family="DejaVu Sans Mono, monospace" font-size="9.2">FLOW DIAGRAM · PEP 810 EXPLICIT LAZY IMPORTS · PYTHON 3.15 DOCUMENTATION</text>
+</svg>
