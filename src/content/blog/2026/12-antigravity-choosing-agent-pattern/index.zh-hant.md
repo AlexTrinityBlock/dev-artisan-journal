@@ -14,7 +14,7 @@ cardImageAlt: "Google Antigravity 代理模式選擇指南文章封面，呈現 
 
 使用 **Google Antigravity** 這類**人工智慧（Artificial Intelligence，簡稱 `AI`）**開發環境時，選對模型只是成功的一半；另一半是選對**代理執行模式（Agent Pattern）**——也就是決定**大型語言模型（Large Language Model，簡稱 `LLM`）**如何規劃、讀檔、分派子任務與自我驗證。拿重型多代理工作流去改一個錯字，只會浪費**配額（Quota，即方案可用額度）**與等待時間；反之，把跨模組重構塞進單一對話，則很容易引發**上下文膨脹（Context Bloat，指累積的工具輸出與歷史訊息擠佔關鍵指令，導致召回與推理品質下降）**。
 
-<p class="mfig-source-note"><strong>原始資料來源：</strong> <a href="https://antigravity.google/docs/learn/choosing-an-agent-pattern/" target="_blank" rel="noopener noreferrer">Choosing an agent pattern | Google Antigravity Docs</a> · 繁體中文入口網址：<a href="https://antigravity.google/docs/learn/choosing-an-agent-pattern/?hl=zh-TW" target="_blank" rel="noopener noreferrer">?hl=zh-TW</a> <em>（註：目前 <code>?hl=zh-TW</code> 所回傳的靜態 <strong>超文字標記語言（HyperText Markup Language，簡稱 <code>HTML</code>）</strong>內容與英文頁面相同）</em>。</p>
+<p class="mfig-source-note"><strong>原始資料來源：</strong> <a href="https://antigravity.google/docs/learn/choosing-an-agent-pattern/" target="_blank" rel="noopener noreferrer">Choosing an agent pattern | Google Antigravity Docs</a>。</p>
 
 本文完整整理 Google Antigravity 的五大核心代理模式——**Single Thread（單一對話串）**、**Orchestrator（雙模型編排器）**、**`/boost`**、**`/swarm`** 與 **`/run-workflow`**——以及兩項相鄰模式（透過 `invoke_subagent` 呼叫的**自訂子代理**與 **`/teamwork`**）。所有規則與參數皆嚴格依據官方文件，不虛構基準測試或未經驗證的規格。
 

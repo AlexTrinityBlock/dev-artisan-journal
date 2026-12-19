@@ -14,7 +14,7 @@ cardImageAlt: "Google Antigravity Swarm（/swarm）深度解析文章封面，�
 
 當開發任務變得寬廣——橫跨多個彼此獨立的檔案、套件或平行調查軌道時——硬讓單一對話執行緒依序處理，不僅耗時，也會迅速塞爆上下文視窗（Context Window）。**Google Antigravity Swarm（`/swarm`）** 將你當前的對話轉換為**協調者（Coordinator）**，調度一支具名 **人工智慧（Artificial Intelligence，簡稱 `AI`）** 代理團隊，在同一個公開的共享留言板上平行協作。
 
-<p class="mfig-source-note"><strong>原始資料來源：</strong> <a href="https://antigravity.google/docs/swarm/" target="_blank" rel="noopener noreferrer">Swarm (/swarm) | Google Antigravity Docs</a> · 繁體中文入口網址：<a href="https://antigravity.google/docs/swarm/?hl=zh-TW" target="_blank" rel="noopener noreferrer">antigravity.google/docs/swarm/?hl=zh-TW</a>（註：目前 <code>?hl=zh-TW</code> 所回傳的靜態 <strong>超文字標記語言（HyperText Markup Language，簡稱 <code>HTML</code>）</strong> 內容與英文頁面相同）。另請參閱姊妹篇：<a href="/zh-hant/blog/2026/12-antigravity-choosing-agent-pattern/">Google Antigravity 代理協作模式選擇指南</a>。</p>
+<p class="mfig-source-note"><strong>原始資料來源：</strong> <a href="https://antigravity.google/docs/swarm/" target="_blank" rel="noopener noreferrer">Swarm (/swarm) | Google Antigravity Docs</a>。另請參閱姊妹篇：<a href="/zh-hant/blog/2026/12-antigravity-choosing-agent-pattern/">Google Antigravity 代理協作模式選擇指南</a>。</p>
 
 Swarm 目前處於 **預覽版（Preview）** 階段——代表功能已開放實際評估但仍持續演進；而且由於**每位工作者都是一個獨立運作的代理，Swarm 消耗使用配額（Quota）的速度會遠快於單一對話**。目前**所有方案**皆可在 **Google Antigravity App**、**Antigravity 命令列介面（Command-Line Interface，簡稱 `CLI`）** 以及 **Remote Agents（遠端代理）** 中使用（商務與企業帳戶則視組織管理員設定而定）。
 
