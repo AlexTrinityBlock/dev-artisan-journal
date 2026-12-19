@@ -1,184 +1,383 @@
 ---
-title: "Pydantic Monty 与 Code Mode：免重型容器解决 MCP 大数据瓶颈与架构演进"
-description: "深度解析 Pydantic Monty——以 Rust 从头打造的极简安全 Python 解释器——如何以微秒级启动与 KB 级状态快照，让 Code Mode 彻底解决 MCP 传统 JSON Tool Calling 的大数据 Context 膨胀难题。"
-pubDate: 2026-12-13T07:42:54+01:00
-category: "AI Infrastructure"
-tags: ["Pydantic Monty", "Code Mode", "MCP", "AI Agents", "Rust", "Sandboxing", "LLM", "Context Window"]
-keywords: ["Pydantic Monty 教程", "Code Mode MCP 架构", "Rust Python 沙盒", "LLM 代码执行沙盒", "MCP 大数据处理瓶颈", "Context Window Token 膨胀", "Programmatic Tool Calling", "JSON Tool Calling 与 Code Mode 对比", "Monty 快照恢复 Snapshot Resume", "微秒级 Python 沙盒", "Docker Pyodide Monty 延迟对比", "Pydantic AI CodeMode", "Rust 字节码虚拟机", "AI Agent 安全沙盒隔离", "V8 Isolate 与 Monty", "FFI 外部函数调用", "MCP 架构演进", "Ruff 解析器 Ty 类型检查"]
-featured: false
+title: "Pydantic Monty 与 Code Mode 深度解析：亚毫秒级 Rust Python 沙盒与 1-Tool（run_code）智能体设计"
+description: "深入剖析 Pydantic Monty（v1.7.0 / v1.8.0-beta.4）——以 Rust 编写的 Python 3.15 子集解释器——涵盖子进程工作池（monty-pool）、CBOR 暂停／恢复快照、Astral ty 静态类型检查、安全边界与资源限制、官方启动延迟基准测试，以及 Pydantic AI 的 1-tool（run_code）Code Mode 架构。"
+pubDate: 2026-12-19T19:00:00+01:00
+category: "AI"
+tags: ["Pydantic Monty", "Code Mode", "AI Agents", "Python Sandbox", "Rust", "MCP", "Pydantic AI", "Agent Sandboxes", "WebAssembly", "Static Type Checking", "Security", "Benchmarks"]
+keywords: ["Pydantic Monty", "pydantic-monty", "Code Mode", "CodeModeToolset", "run_code", "1-tool agent", "AI 智能体沙盒", "Python 3.15 子集", "Rust Python 解释器", "Samuel Colvin", "Logfire Agent Sandboxes", "monty-pool", "FunctionSnapshot", "CBOR 快照", "Astral ty", "type_check_stubs", "cap-std", "MCP 工具调用", "Programmatic tool calling", "smolagents", "Pyodide 替代方案", "WASI wasmtime", "Docker 沙盒延迟", "LLM 代码执行", "亚毫秒级沙盒", "MontyTypingError", "gRPC 工作池", "PyO3", "Code Mode MCP", "LLM Python 沙盒"]
+featured: true
 author: "Alex.Hsiao"
-readTime: "13 分钟阅读"
-cardImage: ./cover.webp
-cardImageAlt: "Pydantic Monty 微秒级 Rust Python 沙盒与 Code Mode MCP 大数据过滤架构专题封面"
+readTime: "20 分钟阅读"
+cardImage: "./cover.webp"
+cardImageAlt: "Pydantic Monty 与 Code Mode 编辑封面图，呈现 Rust 亚毫秒级 Python 沙盒与 1-tool 智能体设计架构"
 ---
 
-# Pydantic Monty 与 Code Mode：免重型容器解决 MCP 大数据瓶颈与架构演进
+# Pydantic Monty 与 Code Mode 深度解析：亚毫秒级 Rust Python 沙盒与 1-Tool（run_code）智能体设计
 
-在生产环境开发 AI Agent 的前几年，想让大语言模型（LLM）访问外部系统，标准做法几乎清一色是 **JSON Tool Calling**：模型挑选一个工具名称、填入 JSON 参数、等待服务器执行并返回结果，接着再决定下一步。当 Agent 只需要查一次天气或建一条日程时，这种循环运作得很好；但只要任务碰上真实世界的工程数据——例如 500 行数据库查询结果、数 MB 的网页 HTML 定价表，或需要串联十个依赖 API 的流程——传统 Tool Calling 就会撞上“多轮往返延迟”与 **Context Window（上下文窗口）Token 膨胀**的双重高墙。
+当 AI 智能体（Agent）从单轮工具调用迈向多步骤推理、数据过滤与并行编排时，传统的 JSON 工具调用模式会撞上两道高墙：**上下文窗口膨胀**（每一笔中间数据都要来回穿梭于大语言模型 **LLM** 之间）与**延迟与隔离的两难**（直接执行 `exec()` 极不安全，而容器与微虚拟机往往带来数百至数千毫秒的启动开销）。由 **Samuel Colvin** 打造、以 **MIT 许可**开源的 **Pydantic Monty**（`pydantic/monty`），直接从运行时层级解决问题——它是一个**以 Rust 编写的精简 Python 3.15 子集解释器**，具备 **0.8 ms** 的热池签出（checkout）延迟，以及仅 **1.2 ms** 的“新沙盒创建＋10 道 **REPL**（Read-Eval-Print Loop）命令”总耗时。搭配 Pydantic AI 的 **Code Mode**（`CodeMode` / `CodeModeToolset`），整组智能体工具可收敛成单一的 **`run_code`** 工具，让模型直接编写简洁的 Python 程序，取代数十轮 JSON 工具往返。
 
-为了突破这道瓶颈，业界逐步收敛出 **Code Mode**（又称 *Programmatic Tool Calling*，程序化工具调用）：不再让模型一轮一轮发送 JSON 工具调用，而是直接让 LLM 写出一段 Python 脚本，在沙盒内完成循环、条件判断、异步并发调用与数据过滤，最后只把精炼后的结果返回给模型。然而，过去最大的工程难题一直是：**要在哪里安全执行 AI 生成的代码，才不会每跑一步就付出 200 毫秒到 2,800 毫秒的容器或 WebAssembly 冷启动代价？** 由 Pydantic 团队开源的 **[Pydantic Monty](https://github.com/pydantic/monty)** 正是为此而生——它是一个以 Rust 从头编写的极简安全 Python 解释器，启动只需**微秒（µs）级**，执行状态快照只有**几 KB**，让 Code Mode 真正具备高频生产环境的实用性。
+<p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://pydantic.dev/docs/monty/get-started/" target="_blank" rel="noopener noreferrer">Get started — Pydantic Monty</a> · <a href="https://github.com/pydantic/monty" target="_blank" rel="noopener noreferrer">pydantic/monty (GitHub)</a> · <a href="https://pydantic.dev/docs/monty/reference/alternatives/" target="_blank" rel="noopener noreferrer">Alternatives — Pydantic Monty</a> · <a href="https://pydantic.dev/docs/monty/concepts/security/architecture/" target="_blank" rel="noopener noreferrer">Security — Pydantic Monty</a> · <a href="https://pydantic.dev/docs/monty/concepts/resource-limits/" target="_blank" rel="noopener noreferrer">Resource limits — Pydantic Monty</a> · <a href="https://pydantic.dev/docs/monty/concepts/snapshots/" target="_blank" rel="noopener noreferrer">Snapshots — Pydantic Monty</a> · <a href="https://pydantic.dev/docs/monty/concepts/type-checking/" target="_blank" rel="noopener noreferrer">Type checking — Pydantic Monty</a> · <a href="https://pydantic.dev/docs/monty/concepts/host-functions/" target="_blank" rel="noopener noreferrer">Host functions — Pydantic Monty</a> · <a href="https://pydantic.dev/docs/monty/limitations/" target="_blank" rel="noopener noreferrer">Limitations — Pydantic Monty</a> · <a href="https://pydantic.dev/docs/ai/harness/code-mode/" target="_blank" rel="noopener noreferrer">Code Mode — Pydantic AI Harness</a> · <a href="https://pydantic.dev/logfire/agent-sandboxes" target="_blank" rel="noopener noreferrer">Agent Sandboxes — Pydantic Logfire</a> · <a href="https://github.com/pydantic/monty/blob/main/scripts/startup_performance.py" target="_blank" rel="noopener noreferrer">scripts/startup_performance.py (GitHub)</a> · <a href="https://blog.cloudflare.com/code-mode/" target="_blank" rel="noopener noreferrer">Code Mode: the better way to use MCP (Cloudflare Blog)</a> · <a href="https://www.anthropic.com/research/code-execution-with-mcp" target="_blank" rel="noopener noreferrer">Code execution with MCP (Anthropic Engineering)</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling" target="_blank" rel="noopener noreferrer">Programmatic tool calling (Claude Docs)</a></p>
 
-<p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://pydantic.dev/articles/pydantic-monty" target="_blank" rel="noopener noreferrer">Pydantic Monty: you probably don't need a full sandbox</a> · <a href="https://github.com/pydantic/monty" target="_blank" rel="noopener noreferrer">pydantic/monty</a> · <a href="https://pydantic.dev/docs/ai/harness/code-mode/" target="_blank" rel="noopener noreferrer">Pydantic AI Code Mode</a></p>
+## 版本快照与项目生态
+
+截至 **2026 年 12 月 19 日**，OSS Monty 既是可嵌入本地应用的开源执行引擎，也是 Pydantic Logfire 托管服务 **Agent Sandboxes**（目前于**美国 US** 与**欧盟 EU** 开放 beta）的底层核心。
+
+| 属性 | 已验证规格（截至 2026-12-19） |
+| :--- | :--- |
+| **项目／仓库** | **Monty**（OSS Monty）— [`pydantic/monty`](https://github.com/pydantic/monty) |
+| **作者与许可** | Samuel Colvin · **MIT License** |
+| **托管对应服务** | **Agent Sandboxes**（Pydantic Logfire，US & EU beta） |
+| **最新稳定版** | **`v1.7.0`**（发布于 `2026-11-24`） |
+| **最新预览版** | **`v1.8.0-beta.4`**（发布于 `2026-12-18`） |
+| **GitHub 数据** | **9,360** stars · **547** forks · **297** open issues |
+| **Rust 工具链** | Rust Edition 2024（`rust-version = "1.98"`） |
+| **`crates.io` 下载量** | **398,649** 次下载 |
+| **目标语言** | **Python 3.15 子集**（已实现功能遵循精确的 CPython 3.15 语义） |
+| **官方绑定** | Python（`uv add pydantic-monty`，约 4.5 MB）· JS/TS（`npm install @pydantic/monty`）· Rust（`cargo add monty` / `monty-pool`） |
+| **社区绑定** | `gomonty`（Go）· `dart_monty`（Dart） |
+
+不同于把 CPython 封装进 Docker，或将完整 CPython 编译至 WebAssembly（WASM，如 Pyodide），Monty 专为**智能体生成的短小 Python 片段**而设计，提供确定性隔离、极速重置与明确的宿主边界。
+
+---
+
+## 为何需要 Code Mode 与“1-Tool（`run_code`）”智能体设计
+
+业界三篇关键技术文章共同指出了从庞大 JSON 工具清单转向“让 LLM 直接写代码编排”的趋势：
+
+- Cloudflare 的 [*Code Mode: the better way to use MCP*](https://blog.cloudflare.com/code-mode/) 指出，大语言模型对阅读与编写实际代码（TypeScript/Python）的训练熟练度，远高于调用大量自定义的 JSON 工具 Schema。
+- Anthropic 的 [*Code execution with MCP*](https://www.anthropic.com/research/code-execution-with-mcp) 与 [*Programmatic tool calling*](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) 展示了把循环、过滤与中间聚合搬进沙盒执行，能避免大量中间数据塞爆模型上下文窗口。
+- Hugging Face 的 **`smolagents`** 则在 Python 生态中推广了以代码作为行动载体（code-as-action）的智能体范式。
+
+Pydantic AI 通过 **`CodeMode` / `CodeModeToolset`**（随 `pydantic-ai-harness[codemode]` 提供）将这个模式带入生产环境。`CodeModeToolset` 不必把数十个工具定义全部摊平给模型、也不用为了每次查询与筛选支付一轮 LLM 推理，而是把符合条件的工具包装在**单一的 `run_code` 工具**背后。在单一回合内，模型即可编写具备标准循环、条件判断、**`asyncio.gather`** 与本地过滤的 Python 程序。以官方 `examples/sql_playground` 场景为例：抓取 50 条以上的推文并进行情绪分析完全在沙盒内完成——**中间数据行绝不会涌入 LLM 上下文窗口**，只有最终汇总结果会返回给模型。
 
 <figure class="mfig">
-  <img src="/images/pydantic-monty-code-mode/fig01-monty-official.avif" alt="Pydantic Monty 官方控制力与能力光谱图，展示 Monty 位于 JSON Tool Calling 与完整电脑控制之间" loading="lazy" />
-  <figcaption>图 1 — Pydantic 官方发布的控制力与能力光谱（Continuum）：Monty 精准定位于 JSON Tool Calling 右侧，在不交出系统控制权的前提下，为 Agent 解锁循环、条件逻辑与本地数据转换能力。来源：<a href="https://pydantic.dev/articles/pydantic-monty" target="_blank" rel="noopener noreferrer">pydantic.dev/articles/pydantic-monty</a>。</figcaption>
+  <img src="/images/pydantic-monty-code-mode/fig01-code-mode-vs-tool-calling.zh-hans.svg" alt="单色架构图，对比传统多轮 JSON 工具调用与 Code Mode 通过单一 run_code 工具在 Pydantic Monty 内执行的流程差异" loading="lazy" />
+  <figcaption><strong>图 1 — Code Mode 与传统工具调用对比。</strong>传统工具调用会让每份中间数据往返 LLM 上下文窗口，增加延迟与 token 成本；Code Mode 将工具收敛至单一 <code>run_code</code> 工具，让 LLM 在 Monty 沙盒内执行循环、条件判断、<code>asyncio.gather</code> 与数据过滤，只返回精炼结果。</figcaption>
 </figure>
 
----
+### 传统工具调用 vs. Code Mode
 
-## 1. 核心观念白话导读与术语速查表
-
-在深入 Rust 字节码虚拟机与 Model Context Protocol（MCP）管线之前，先用一般工程师熟悉的语言厘清几个关键技术名词：
-
-- **MCP（Model Context Protocol，模型上下文协议）：** 由 Anthropic 推广的开放标准，让 AI 模型能通过统一的 Client-Server 接口发现并调用外部工具、数据库与 API，底层通常采用 **JSON-RPC**（以 JSON 格式编码的轻量级远程过程调用协议）进行通信。
-- **Context Window 与 Token Bloat（上下文窗口与 Token 膨胀）：** Context Window 是 LLM 的“工作内存”，系统提示词、工具定义、对话记录与工具返回值都会消耗其中的 Token。当大量冗长的 JSON Schema 或未经筛选的原始 API 响应灌入窗口时，就会发生 **Token 膨胀**，导致账单暴增、首字延迟（TTFT）变慢，甚至出现“信息淹没在中间（Lost in the Middle）”的推理退化。
-- **AST（抽象语法树）与 Bytecode VM（字节码虚拟机）：** 执行 Python 程序时，解释器会先将源码解析为语法结构树（**AST**），再编译成精简指令（**Bytecode**）交由虚拟机（**VM**）执行。Monty 直接采用 [Ruff](https://github.com/astral-sh/ruff) 的 Rust Python 解析器构建 AST，并运行自研的 Rust 字节码 VM，完全不依赖 CPython。
-- **GIL（Global Interpreter Lock，全局解释器锁）：** CPython 用来保证同一时间只有一个线程执行 Python 字节码的互斥锁。由于 CPython 深度绑定操作系统状态、全局模块与 GIL，我们无法在同一个 CPython 进程内靠 `exec()` 安全隔离不受信任的 AI 代码——恶意或出错的脚本可能篡改全局变量、耗尽内存或访问 `os`/`sys`。
-- **Wasm / Pyodide：** **WebAssembly（Wasm）** 是一种可移植二进制沙盒指令格式，而 **Pyodide** 则是将整套 CPython 与科学计算包编译成 Wasm。虽然隔离性强，但因为必须在 Wasm 内启动完整 CPython 环境，基准测试中冷启动往往需要约 2,800 毫秒。
-- **V8 Isolate：** Chrome 与 Cloudflare Workers 所采用的轻量级 JS/Wasm 隔离执行环境。Cloudflare 的 Code Mode MCP 服务器便是通过 Dynamic Worker Loaders（V8 Isolates）来安全执行 TypeScript/JavaScript；而 Monty 则把同等级的嵌入式轻量隔离体验带进了 **Python** 生态系。
-- **FFI（外部函数接口）与 External Functions：** 让一种语言的执行环境（Monty 的 Rust VM）安全调用另一种语言函数（宿主端的 Python、Rust 或 Node.js）的桥梁。在 Monty 中，AI 代码完全没有操作系统访问权，*唯一*与外界交互的方式就是通过开发者明确注册的外部函数。
-- **Snapshot / Resume（快照与恢复）：** 在程序执行到一半时暂停，将整个调用栈、变量与指令指针序列化成极小的字节数组（**Snapshot**），存入数据库或发送到另一台机器，之后再反序列化从中断的那一行继续执行（**Resume**）。
-
-### 关键术语速查表
-
-| 术语 | 白话解释 | 在 Code Mode 中的核心角色 |
+| 比较维度 | 传统工具调用（JSON） | Code Mode（`run_code` + Monty） |
 | :--- | :--- | :--- |
-| **MCP / JSON-RPC** | 通过 JSON 消息连接 LLM 与外部工具的标准协议 | 传统 MCP 将每个端点暴露为独立工具，导致 Schema 过多与多轮往返开销 |
-| **Token Bloat** | 过多工具定义或庞大原始数据塞爆 LLM 工作内存 | 推高推理成本、拉长延迟并降低模型准确率 |
-| **AST / Bytecode VM** | 将代码解析为语法树并在虚拟机中执行编译后的指令 | 让 Monty 能在解释器层级严格强制内存、递归与执行时间上限 |
-| **GIL** | CPython 绑定共享状态的进程级执行锁 | 解释为何不能直接用宿主 Python 的 `exec()` 跑 AI 代码 |
-| **Wasm / Pyodide** | 编译至 WebAssembly 执行的完整 CPython | 隔离性高，但约 2.8 秒的启动延迟对每轮 Agent 脚本来说太重 |
-| **V8 Isolate** | 边缘计算与无服务器常用的轻量级 JS/Wasm 沙盒 | 适合 JS Code Mode；Monty 为 Python 提供同等速度的原生解法 |
-| **FFI / 外部函数** | 沙盒向宿主端请求能力的受控回调边界 | 彻底隐藏文件系统、网络与机密密钥，只开放审计过的函数接口 |
-| **Snapshot / Resume** | 将 VM 执行中状态冻结为字节并于日后接续执行 | 支持持久化工作流、异步等待与人工审批（Human-in-the-loop） |
+| **暴露给 LLM 的工具数量** | 所有工具 Schema（常见 10–100+ 个） | **1 个工具**（`run_code`）加上选择性直出的工具 |
+| **多步骤控制流程** | 每一步至少 1 次 LLM 往返 | 原生 Python `for`、`if`、推导式、`asyncio.gather` |
+| **中间数据流向** | 序列化后塞进 LLM 上下文窗口 | 留在沙盒内存内本地筛选，只返回摘要结果 |
+| **Token 成本与延迟** | 随中间数据量线性膨胀 | 批量查询与聚合大幅降低成本（如 50+ 条推文） |
+| **并行处理** | 依赖模型自行发出多个并行工具调用 | 在单一回合内明确使用 `asyncio.gather(...)` |
+| **选择性治理** | 依赖各工具单独 Schema 与 hook | 通过 `CodeMode(tools=...)`、`model_facing=True`、`requires_approval=True` 弹性控制 |
+
+### 选择性包装与执行后端比较
+
+`CodeMode` 并不需要一次性全面切换：你可以通过 **`CodeMode(tools=...)`** 选择性包装工具、用 **`model_facing=True`** 让特定工具仍直接暴露给模型，并以 **`requires_approval=True`** 为敏感操作加上人工审批闸门（与 Monty 的暂停／恢复快照完美搭配）。
+
+| Code Mode 后端 | 执行环境 | 隔离机制与限制 | 适用场景 |
+| :--- | :--- | :--- | :--- |
+| **OSS Monty** | 本地 Rust Python 3.15 子集解释器 | 语言层沙盒＋子进程工作池（`~0.8 ms` 空闲签出） | 需要极速、严格隔离且无 C 扩展依赖的生产环境智能体 |
+| **IPython Code Mode** | 本地完整 CPython 内核 | 默认几乎无沙盒隔离，需外部额外防护 | 信任环境的本地原型开发，需要 `numpy`、`pandas` 等 PyPI 包 |
+| **Logfire Agent Sandboxes** | 托管远端 Monty（US & EU beta） | **50 ms** 处理时间上限 · **20 MiB** 内存 · **1,000** 次宿主调用 · **7 天**保存 session ID | 不想自管本地工作池的 Serverless／无状态后端 |
 
 ---
 
-## 2. 架构演进：从 JSON Tool Calling 到 Code Mode MCP
+## Rust Workspace 与解释器架构剖析
 
-要理解 Pydantic 为什么要打造 Monty，可以先回顾 2023 至 2026 年间 Agent 工具调用架构的三个演进阶段：
+Monty **不是** CPython 的外壳包装，而是**从零打造的自定义 Rust 解释器**，内置专属的**堆内存区域（heap arena）**、**引用计数垃圾回收（refcounting GC）**与**字节码虚拟机（bytecode VM）**——在客体（guest）执行循环内达成**零 CPython 启动成本**、**零 C 扩展**与**零 FFI（外部函数接口）**。
 
-1. **第一阶段 — 顺序 JSON Tool Calling（2023–2024）：** 开发者把每个能力（`get_user`、`list_orders`、`get_invoice`）写成 JSON Schema 放进 System Prompt。若要串联三个端点，模型就得跟服务器来回三次；更糟的是，每一次工具返回的完整 JSON 都会被塞进对话记录，在下一轮重新计算 Token。
-2. **第二阶段 — 标准化 MCP 服务器（2024–2025）：** MCP 统一了 IDE、桌面端与云端 Agent 发现与调用工具的接口。但当企业把 GitHub、Jira、Slack 与云端基建 API 全接上 MCP 后，规模瓶颈随之浮现：光是在对话开始前加载上百个工具的 JSON 定义，就会吃掉数万个 Token。
-3. **第三阶段 — Code Mode 与程序化工具调用（2025–2026）：** Anthropic（*Code Execution with MCP* / *Programmatic Tool Calling*）、Cloudflare（*Code Mode* MCP）与 HuggingFace（`smolagents`）先后验证了一个关键事实：**LLM 在预训练阶段看过数十亿行真实的 Python 与 TypeScript 代码。** 让模型直接写 `for` 循环、`if` 过滤条件或 `asyncio.gather()` 并发调用，远比让它一轮一轮拼接 JSON-RPC 更自然、更少出错。对 Agent 而言，上百个工具被浓缩成单一 `run_code`（或 `search` + `execute`）接口。
+### Workspace Crates 组成
 
-在第三阶段中，唯一缺席的拼图就是**专为 Python 打造的轻量沙盒**——过去团队往往只能在“不安全的 `exec()`”、“笨重的本机 Docker 容器”或“需要跨网络调用的云端沙盒”之间做痛苦妥协。
+整个仓库切分为清晰的 Rust crate 模块：
 
----
+| Crate | 职责 |
+| :--- | :--- |
+| **`monty`** | 核心解释器、字节码 VM、heap arena、引用计数 GC（设置 `unsafe_code = "deny"`） |
+| **`monty-types`** | 跨宿主边界共用的 Python 值与类型表达 |
+| **`monty-alloc`** | 内存追踪与分配上限强制执行 |
+| **`monty-fs`** | 基于 **`cap-std`**（`cap-std = "4.0"`）与 `path_security.rs` 的能力导向文件系统 |
+| **`monty-runtime`** | 执行编排与运行时集成 |
+| **`monty-proto`** | 工作进程通信的线协议定义 |
+| **`monty-pool`** | 通过 **HTTP/2 上 gRPC** 通信的子进程工作池 |
+| **`monty-wasm-runtime`** | 浏览器／WebAssembly 运行时目标 |
+| **`monty-python`** | 基于 **PyO3** 的 Python 绑定（`pydantic-monty`，约 4.5 MB wheel） |
+| **`monty-js`** | JavaScript / TypeScript 绑定（`@pydantic/monty`） |
+| **`monty-type-checking`** 与 **`monty-typeshed`** | 内置 **Astral `ty`** 静态类型检查器与修补版 typeshed（`sys.platform == 'monty'`） |
 
-## 3. 为什么传统沙盒不适合高频 Agent 循环？
+核心依赖包含 **`ruff_python_parser`**、**`ruff_python_ast`**、**`ty_python_semantic`**、**`ty_python_core`**、**`salsa`**、**`cap-std = "4.0"`**、**`rustls = "0.23"`**、**`tokio`**、**`logfire`** 与 **`opentelemetry`**。
 
-当 Agent 在推理循环中需要高频执行短小的 AI 生成脚本时，沙盒的启动延迟与运维复杂度会直接决定系统能否落地。
+### 子进程工作池生命周期
 
-传统沙盒采取的是**“由全到无（反向锁定）”**的思路：先启动一个完整的 Linux 容器或微虚拟机（拥有完整文件系统、网络栈、操作系统调用与完整 CPython），再靠 `seccomp`、AppArmor、网络命名空间与只读挂载逐一封锁危险操作。正如 Cursor 工程团队在探讨 Agent 沙盒时指出的，要在 Linux、macOS 与 Windows 上维持一致且无漏洞的封锁边界，维护成本极高且极易遗漏。
+为了隔离崩溃、OOM（内存耗尽）与不可恢复的资源限制违规，Monty 通过 **`monty-pool`** 管理独立的子进程工作池并以 gRPC/HTTP/2 通信：
 
-**Pydantic Monty 则反其道而行（“由左向右，默认零权限”）：**
-
-- **默认完全隔离：** 在 Monty 沙盒内，文件系统、环境变量与网络**根本不存在**。没有 `os.system`、没有 `socket`，也没有任何环境密钥可被窃取。
-- **通过外部函数明确授权：** 宿主端只将允许调用的函数、输入参数与虚拟挂载点注入沙盒。
-- **零外部依赖嵌入：** Monty 只是一个约 4.5 MB 的包（Python 版 `pydantic-monty`、JS/TS 版 `@pydantic/monty`、Rust 版 `monty`），在 CPython 中运行仅增加约 5 MB 内存——不需要 Docker Daemon、不需要 Sidecar 容器，也不需要第三方云端 API Key。
+- **内存基准：** 每个 worker 基础占用约 **~2 MB**，再加上配置的 `max_memory` 上限。
+- **签出与往返延迟：** 空闲往返 **0.8 ms**、连续热执行 **0.04 ms**、创建全新工作池约 **~4.5–5 ms**。
+- **自动回收：** 默认每完成 **1,000 次 checkout** 后自动回收重建 worker，以限制长期碎片化与残留状态。
 
 <figure class="mfig">
-  <img src="/images/pydantic-monty-code-mode/fig02-monty-vs-containers-zh-hans.svg" alt="Pydantic Monty 与 Docker、云端沙盒、Pyodide 在启动延迟、内存占用与状态快照大小之对比图" loading="lazy" />
-  <figcaption>图 2 — 主流 Python 沙盒执行环境的延迟与架构对比。Monty 将 Rust 字节码虚拟机直接嵌入宿主进程，彻底消除容器启动与 Wasm 初始化开销。</figcaption>
+  <img src="/images/pydantic-monty-code-mode/fig02-suspend-resume-architecture.zh-hans.svg" alt="单色架构图，呈现 Monty 子进程工作池、宿主边界与 CBOR 暂停恢复快照循环" loading="lazy" />
+  <figcaption><strong>图 2 — Monty 工作池与暂停／恢复架构。</strong>宿主通过 gRPC/HTTP/2 与隔离的 <code>monty-pool</code> 子进程 worker（基础内存约 ~2 MB）通信。当客体代码触及宿主函数、未解析名称或异步 future 时，Monty 会产生具类型的快照，可立即恢复或序列化为轻量 CBOR 供人工审批闸门、跨主机迁移或 session 分叉。</figcaption>
 </figure>
-
-### 执行环境对比：Monty vs. 传统替代方案
-
-| 比较维度 | Pydantic Monty (OSS) | Docker 容器 | 云端沙盒服务 (E2B / Modal) | Pyodide (Wasm CPython) |
-| :--- | :--- | :--- | :--- | :--- |
-| **冷启动延迟** | **~4.5 µs**（0.004 ms；含 `ty` 类型检查约 4.8 ms；池化 `<1 ms`） | ~195 ms | ~1,000 ms – 1,500 ms+ | ~2,800 ms |
-| **安全模型** | **能力白名单**（默认无 OS / 文件 / 网络） | 操作系统隔离（需手动封锁 Syscall 与网络） | 远端微虚拟机 / 容器隔离 | Wasm 线性内存沙盒 |
-| **状态快照大小** | **个位数 KB**（VM 状态直接序列化） | 原生不支持执行中可携快照 | 数 GB（完整 VM 内存快照） | 庞大的 Wasm 堆序列化 |
-| **部署与运维** | `uv add pydantic-monty`（约 4.5 MB） | 需维护 Docker Daemon 与镜像 | 需外部云端账号与跨网调用 | 浏览器 / Node Wasm 包 |
-| **第三方 C 扩展库** | 不支持（通过宿主端转接函数与 Dataclass） | 支持（完整 `pip` 生态） | 支持（完整 `pip` 生态） | 部分支持（需 Wasm 编译版） |
-| **最适合场景** | **Code Mode 编排、数据过滤、高频 Agent** | 需执行任意 `pip` 与完整编译的开发任务 | 长时间运行且需完整 Linux Shell 的 Coding Agent | 浏览器前端交互式 Notebook |
-
-*注：以上延迟数据整理自 Pydantic 官方公开基准测试（`pydantic.dev/articles/pydantic-monty` 与 `github.com/pydantic/monty`）。*
 
 ---
 
-## 4. 深入 Monty 核心：Rust VM、`ty` 类型检查与快照恢复机制
+## 快照（`dump()`）、暂停／恢复与宿主边界
 
-Monty **不是**把 CPython 拔掉内置函数的阉割版，也不是编译成 Wasm 的 Python，而是一个以 Rust 从零打造的 Python 3.15 目标解释器，具备四大技术支柱：
+由于 Monty 完整掌握整个 VM 栈与 heap arena，它能在**表达式执行到一半时暂停**，将状态序列化为紧凑的二进制负载，并在稍后甚至另一台主机上恢复执行。
 
-1. **Ruff 解析器 + 自研 Rust 字节码 VM：** Monty 使用 Ruff 经过大量实战验证的 Rust Python 解析器，将 AI 生成的代码编译为专属字节码，并在 VM 内部强制执行内存上限、递归深度与执行超时保护。
-2. **内置 Astral `ty` 静态类型检查：** 在执行任何一行指令前，Monty 可先用内置的极速 Rust 类型检查器 [`ty`](https://docs.astral.sh/ty/)，对照宿主端提供的类型存根（`type_check=True`，基准测试总耗时约 4.8 ms）。若 LLM 幻觉写错参数名称或把 `str` 传给预期 `int` 的函数，在真正调用外部 API 前就会被精准拦截并回报给模型修正。
-3. **外部函数回调（暂停并分派）：** 当沙盒内的脚本调用注册的外部函数（例如 `get_temp(lat, lng)` 或 `query_db(sql)`）时，Monty VM 会暂停执行，通过 FFI 边界将参数交给宿主应用程序，等待同步或异步结果后再把返回值送回 VM。整个过程中，沙盒**完全看不到**数据库密码、HTTP Client 或任何机密凭证。
-4. **KB 级状态快照与恢复（Snapshot / Resume）：** 由于整个 VM 调用栈与内存都由 Rust 掌控，Monty 能将执行到一半的状态序列化为仅几 KB 的字节（`dump` / `load`）。当外部函数需要等待人工审批（Human-in-the-loop）或长耗时的异步工作流时，服务器只需把这几 KB 存入 Redis 或 Postgres 并释放内存，数小时后仍可在另一台 Worker 机器上从原处无缝接续执行。
+### 二进制快照格式与种类
 
-```python
-import pydantic_monty
+由 `dump()` 生成的每个快照均以魔数标头 **`MONTY\0`** 开头，接着是格式**版本号**（`19`，向下兼容读取 `18`）与 **CBOR**（Concise Binary Object Representation）负载——大小通常仅有**几 KB**（相较于动辄数百 MB 的虚拟机内存镜像或实验性的容器 CRIU — Checkpoint/Restore In Userspace — 检查点）。
 
-code = "print(f'{get_greeting(tone=\"friendly\")} {place}')"
-type_stubs = """
-def get_greeting(tone: str) -> str: ...
-place: str
-"""
+Monty 区分两种持久化格式：
+- **Session dump**（`load_session()`）：在 REPL 回合之间保存存活的 session。
+- **Mid-feed snapshot**（`load_snapshot()`）：捕获在宿主边界暂停的执行中状态。
 
-m = pydantic_monty.Monty(
-    code,
-    inputs=["place"],
-    external_functions=["get_greeting"],
-    type_check=True,
-    type_check_stubs=type_stubs,
-)
+四种具类型的快照状态代表执行进度：
+- **`FunctionSnapshot`** — 客体代码调用外部宿主函数（可检视 `function_name`、`args`、`kwargs`）。
+- **`NameLookupSnapshot`** — 客体代码引用未解析的全局变量名称，交由宿主延迟解析。
+- **`FutureSnapshot` / `AsyncFutureSnapshot`** — 客体代码 await 一个或多个尚未完成的宿主异步 future。
+- **`MontyComplete`** — 执行顺利结束，结果位于 `result.output`。
 
-def get_greeting(tone: str) -> str:
-    return "Hello" if tone == "friendly" else "Greetings"
+> **安全性提醒：** Monty **不会对快照进行身份验证或完整性验证**。若你需要将 `dump()` 负载跨信任边界存储或传输（例如消息队列、对象存储或客户端设备），调用端**必须**先以 **MAC**（消息鉴别码）或数字签名验证完整性，再调用 `load_session()` 或 `load_snapshot()`。
 
-m.run(inputs={"place": "World"}, external_functions={"get_greeting": get_greeting})
+### 宿主边界设计
+
+所有超出纯计算的交互都必须经过明确声明的宿主边界：
+- **`external_lookup`**：将可调用的宿主函数或值注入客体作用域（直接执行或走暂停／恢复流程）。
+- **`external_modules`**：提供虚拟可导入模块（可选附 `.pyi` stub 供静态类型检查）。
+- **`ClassInstance` / `ClassType`**：暴露宿主支持的对象，可细部控制 **`eager_attrs`**、**`lazy_attrs`**、**`allowed_methods`** 与可选的 **`init=True`**。
+- **`cap-std` 文件系统挂载**：挂载点位于 **VM 外部**，以能力句柄（capability handles）而非原始操作系统路径强制管控，防范路径遍历、符号链接逃逸与 TOCTOU（Time-of-Check to Time-of-Use）竞态条件。
+
+---
+
+## 快速上手与官方 Python 示例
+
+使用 `uv` 安装约 4.5 MB 的 Python 绑定（JS/TS 为 `npm install @pydantic/monty`，Rust 为 `cargo add monty` / `monty-pool`）：
+
+```bash
+uv add pydantic-monty
 ```
 
+### 1. 快速上手：巧克力棒热量计算
+
+在工作池 session 内执行模型编写的 Python 代码，传入输入参数与白名单 `nutrition` 宿主函数：
+
+```python
+from pydantic_monty import Monty
+
+code = """
+kcal = nutrition('chocolate bar')['kcal']
+hours = kcal * 4184 / (bulb_watts * 3600)
+print(f'a chocolate bar powers a {bulb_watts} W bulb for {hours:.1f} hours')
+"""
+
+with Monty() as pool:
+    with pool.checkout() as session:
+        session.feed_run(
+            code,
+            inputs={"bulb_watts": 10},
+            external_lookup={"nutrition": lambda food: {"kcal": 230}},
+        )
+#> a chocolate bar powers a 10 W bulb for 26.7 hours.
+```
+
+### 2. 暂停与恢复：`FunctionSnapshot`（`greet('Ada')`）
+
+使用 `feed_start()` 在表达式中途暂停，检查调用参数（可视需求持久化或执行审批），再带入宿主返回值恢复执行：
+
+```python
+from pydantic_monty import FunctionSnapshot, Monty, MontyComplete
+
+with Monty() as pool:
+    with pool.checkout() as session:
+        snapshot = session.feed_start('greet(name) + "!"', inputs={"name": "Ada"})
+
+        assert isinstance(snapshot, FunctionSnapshot)
+        print(snapshot.function_name, snapshot.args)
+        #> greet ('Ada',)
+
+        result = snapshot.resume({"return_value": "hello Ada"})
+        assert isinstance(result, MontyComplete)
+        print(result.output)
+        #> hello Ada!
+```
+
+### 3. 搭配宿主 Stub 启用静态类型检查（`get_temperature('London')`）
+
+Monty 内置 **Astral 的 `ty`** 类型检查器（`monty-type-checking` + `monty-typeshed`，修补为 `sys.platform == 'monty'`）。此功能**默认关闭**；通过 `type_check=True` 开启后，可用 **`type_check_stubs`**（或 `ExternalModule(..., stubs=...)`）声明宿主函数签名。启用 `prewarm_type_checker` 每个 worker 约增加 **~6 MiB** 内存。由于仅执行静态检查，动态 `eval()` 与 `exec()` 不会被检查。
+
+```python
+from pydantic_monty import Monty
+
+# 1. Provide type stubs so the static type checker knows about the host function
+stubs = """
+def get_temperature(city: str) -> float: ...
+"""
+
+# 2. Define the actual Python implementation on the host
+def get_temperature(city: str) -> float:
+    return 21.5
+
+with Monty() as pool:
+    # Enable type checking and pass the stubs to the session checkout
+    with pool.checkout(type_check=True, type_check_stubs=stubs) as session:
+        result = session.feed_run(
+            "f'{get_temperature(\"London\")} degrees'",
+            external_lookup={"get_temperature": get_temperature},
+        )
+        print(result)  #> 21.5 degrees
+```
+
+若 LLM 传入错误类型（例如将 `int` 传给预期的 `str`），Monty 会在执行前抛出 `MontyTypingError`，让智能体能即时自我修正。
+
 ---
 
-## 5. Code Mode + Monty 如何解决 MCP 大数据 Context 难题
+## Python 3.15 子集支持范围与已知差异
 
-将 **Code Mode** 与 **Monty** 结合，最大的实战价值就是彻底解决**大数据导致的 Context Window 耗尽问题**。
+Monty 对已实现的功能严格遵循 **CPython 3.15 语义**，同时刻意将语言表面积维持精简与可预期。
 
-我们可以从两个具体场景看出差异：
+| 分类 | 功能／模块 |
+| :--- | :--- |
+| **支持语法与核心特性** | `def`、`async def`、闭包、`lambda`、生成器（generators）、类与多重继承、`@dataclass`、`match`（**PEP 634**）、f-strings（含 `=`）、`asyncio` |
+| **解析期直接拒绝（`NotImplementedError`）** | 异步生成器、`try*` / `except*` 异常组、**PEP 695** `type` 别名、`async with`、`async for` |
+| **内置标准库** | `json`、`math`、`re`（由 `fancy-regex` 驱动）、`itertools`、`hashlib`、`tomllib`、`os` / `pathlib`（受限范围）、`io`、`random`、`statistics`、`pydantic` 等 |
+| **刻意移除（安全考量）** | `socket`、`subprocess`、`multiprocessing`、`threading`、`ctypes` |
+| **尚未实现** | `enum`、`contextlib`、`struct`、`inspect`、`logging`、`traceback`、`uuid`、`urllib` |
 
-### 场景 A：多步骤依赖并发（天气查询 Agent 基准测试）
+### 主要语义差异
 
-在 Pydantic 官方的天气 Agent 基准测试中（使用 Claude Sonnet 4.5 比较伦敦与巴黎的天气，串联 `get_lat_lng`、`get_temp` 与 `get_weather_description` 三个工具）：
+- **`assert`**：输出 **pytest 风格**的详细断言失败信息。
+- **Eager 与 Lazy 内置函数**：`enumerate`、`zip` 与 `reversed` 为 **eager**（立即求值），而 `map` 与 `filter` 为 **lazy**（惰性求值）。
+- **`re.finditer`**：返回 **`list`** 而非流式迭代器（底层为 Rust `fancy-regex`）。
+- **动态属性 hook**：不支持 `__getattr__` 系列方法。
 
-- **传统 JSON Tool Calling：** 因为后续工具依赖前一步的输出，模型必须进行 **4 到 7 轮顺序往返**。总计耗时 **12.2 秒**、消耗 **4.1k 输入 Token**、480 输出 Token、成本 **\$0.019**。
-- **Code Mode + Monty：** 模型直接写出**一段**包含 `asyncio.gather()` 的 Python 脚本，先并发查询两座城市的坐标，再并发查询气温，最后并发获取天气描述并组装返回字典。总计只需 **2 次 LLM 调用**、耗时 **9.1 秒**、输入降为 **3.3k Token**、输出 493 Token、成本 **\$0.017**。
+---
 
-### 场景 B：在数据进入 LLM 之前先完成数 MB 级过滤
+## 安全模型与资源限制
 
-天气示例的返回数据很小，省下的 Token 还不算惊人；但换成实务中常见的“用 Playwright + BeautifulSoup 爬取 AI 厂商定价网页”、“从 Postgres 捞取 500 条客服工单”或“扫描 10,000 行 Kubernetes 日志”时，差距就会呈指数级放大：
+Monty 是具备**零隐式权限（zero ambient authority）**的**语言层沙盒**——除非宿主明确授权，客体代码无法打开 socket、创建子进程或触碰宿主文件系统。**系统时间（wall clock）**与**操作系统熵源（OS entropy）**则是可配置的例外。
 
-- **没有 Code Mode 时：** 每次工具调用的原始输出都会直接塞进对话历史。光是一份完整 HTML 网页或 500 条 JSON 数组，就能瞬间灌入 **50,000+ Token**，不仅后续每一轮都要重复付费，还会让模型在噪声中迷失重点。
-- **采用 Code Mode + Monty 后：** 宿主端只暴露 `open_page()` 与 `beautiful_soup()`（返回轻量的 `Tag` dataclass 接口而非原始 CPython 对象）或 `fetch_logs()`。LLM 写出的 Python 脚本会在 Monty 沙盒内完成循环遍历、CSS 选择器提取、字段清洗与聚合计算，最后**只把符合条件的 5 条精炼结果**（仅数百字节）返回进 Context Window。
+### `checkout(limits=...)` 限制参数
+
+| 参数名称 | 默认值／用途 |
+| :--- | :--- |
+| `max_memory` | 限制客体 heap arena 分配上限（叠加于 ~2 MB worker 基准之上） |
+| `max_feed_duration_secs` | 单次 `feed_*` 调用的实际执行时间上限 |
+| `max_turn_duration_secs` | 整个回合（含所有 resume）的总执行时间上限 |
+| `max_recursion_depth` | **`1000`** — 防止客体函数栈耗尽 |
+| `max_suspensions` | **`1000`** — 限制宿主边界往返次数（触发不可捕获的 `RuntimeError`） |
+| `max_total_sleep_secs` | 限制累计 `asyncio.sleep` 时间 |
+| `gc_interval` | **`100,000`** — 触发循环 GC 的分配次数阈值 |
+
+**其他内部硬性上限：** 字符串／流 **`10 MiB`** · 内存内文件 **`50 MB`** · 熵源 **`1 MiB`** · 异步参数 **`256 MiB`** · import-stubs **`64 MiB`**。
+
+### Monty 的保证 vs. 不保证事项
+
+| Monty **保证** | Monty **不保证** |
+| :--- | :--- |
+| 零隐式文件系统、网络、子进程或 `ctypes` 权限 | **进程内（in-process）Rust crate / CLI** 使用不具 OS 层崩溃／OOM 隔离（请用 `monty-pool`） |
+| 确定性地强制执行内存、递归深度、执行时间与暂停次数上限 | **WASM 构建**的内存隔离强度弱于子进程 worker |
+| 核心 `monty` crate 强制 `unsafe_code = "deny"`，且 `cap-std` 挂载位于 VM 外 | **宿主回调函数**以**完整宿主权限**执行——务必验证所有来自客体的参数 |
+| 通过 `path_security.rs` 实施能力范围路径管控 | **快照未经身份验证**——加载不可信字节前须验证 MAC／签名 |
+| 不可捕获的限制错误（如触及 `max_suspensions`）可阻断恶意 `try/except` 循环 | 触发不可捕获限制错误的 session **必须丢弃**，不可重复使用 |
+
+---
+
+## 官方启动延迟基准测试
+
+Pydantic 的官方基准测试脚本（[`scripts/startup_performance.py`](https://github.com/pydantic/monty/blob/main/scripts/startup_performance.py)）同时测量获取新沙盒的延迟，以及执行 **10 道连续 REPL 命令**（模拟典型智能体会话）的耗时。
 
 <figure class="mfig">
-  <img src="/images/pydantic-monty-code-mode/fig03-large-data-flow-zh-hans.svg" alt="数据流向对比图：传统 MCP JSON Tool Calling 将庞大数据灌入 LLM Context Window，而 Code Mode + Monty 在沙盒内完成过滤与聚合" loading="lazy" />
-  <figcaption>图 3 — Code Mode + Monty 消除大数据 Token 膨胀的数据流向对比：庞大的 API 响应、HTML 树与多轮循环全数留在宿主与沙盒边界内消化，只有最终精炼摘要进入 LLM 上下文。</figcaption>
+  <img src="/images/pydantic-monty-code-mode/startup-latency-official.svg" alt="Pydantic 官方启动延迟图表，比较 OSS Monty、Agent Sandboxes、WASI wasmtime、Docker、Sandboxing service 与 Pyodide 的新沙盒加上 10 道 REPL 命令总耗时" loading="lazy" />
+  <figcaption><strong>图 3 — 官方启动延迟基准测试。</strong>获取新沙盒并执行 10 道 REPL 命令的总时间（来源：Pydantic <code>docs/img/startup-latency.svg</code>，由 <code>scripts/startup_performance.py</code> 生成）。</figcaption>
 </figure>
 
-### 架构能力对比：传统 Tool Calling vs. Code Mode (Monty)
+### 延迟比较总表
 
-| 评估维度 | 传统 JSON Tool Calling | Code Mode + Monty |
-| :--- | :--- | :--- |
-| **控制流程（循环 / `if` / 错误处理）** | 由 LLM 通过多轮网络往返控制 | 在单一回合内于 Python 确定性执行 |
-| **并发执行能力** | 仅限模型单轮同时发出多个独立工具调用 | 可通过 `asyncio.gather()` 编排跨阶段依赖并发 |
-| **大数据负载（HTML / 日志 / 报表）** | 原始数据直接灌入 Context Window，Token 成本暴增 | 于沙盒内就地过滤与聚合，仅返回精炼结论 |
-| **工具定义开销** | 每轮请求都需携带数十个 JSON Schema | 仅需单一 `run_code` 工具搭配精简 Python 类型存根 |
-| **执行前类型防呆** | 调用当下才做 JSON 参数验证 | 执行前即以 `ty` 对整段脚本进行静态类型检查 |
-| **跨时段暂停与恢复** | 依赖重放冗长的对话历史 | 直接将 VM 状态序列化为几 KB 快照（`dump` / `load`） |
+| 沙盒／执行环境 | 新沙盒创建／签出 | 智能体执行（10 道 REPL 命令） | 合计总耗时 |
+| :--- | ---: | ---: | ---: |
+| **OSS Monty**（本地工作池） | **0.8 ms** | **0.4 ms** | **1.2 ms** |
+| **Agent Sandboxes**（Logfire 远端） | 24 ms | 125 ms | **150 ms** |
+| **WASI / wasmtime**（本地） | 16 ms | 180 ms | **200 ms** |
+| **Docker**（本地容器） | 195 ms | 700 ms | **900 ms** |
+| **Sandboxing service**（远端微虚拟机） | 1,500 ms | 400 ms | **1,900 ms** |
+| **Pyodide**（本地 WASM CPython） | 2,700 ms | —（官方合并图表四舍五入为 2,700 ms） | **2,700 ms** |
+
+*基准测试方法注脚：* 使用 `scripts/startup_performance.py` 于 **2026-09-03** 在 **Apple M3 Max（96 GB RAM）**、**macOS 26.5.2** 上测量。OSS Monty 数值为从预先创建的本地工作池 checkout 之延迟（创建全新工作池约 `~4.5–5 ms`）；Agent Sandboxes 数值为通过网络从预热远端池 checkout 之延迟。
+
+<figure class="mfig">
+  <img src="/images/pydantic-monty-code-mode/fig03-sandbox-latency-benchmarks.zh-hans.svg" alt="双尺度单色延迟拆解图，比较 OSS Monty 亚毫秒级操作与 WASI、Docker、Sandboxing service 及 Pyodide" loading="lazy" />
+  <figcaption><strong>图 4 — 双尺度沙盒延迟拆解。</strong>由于 OSS Monty 仅需 <strong>1.2 ms</strong>（较本地 Docker 快 750 倍、较 Pyodide 快 2,250 倍），双尺度视图可清晰区分亚毫秒级工作池操作（连续热执行 0.04 ms、10 道 REPL 0.4 ms、空闲签出 0.8 ms、新建工作池 ~4.5–5 ms）与数百毫秒至数秒的替代方案。</figcaption>
+</figure>
 
 ---
 
-## 6. 限制与实务选型建议
+## 替代方案质化功能比较
 
-Monty 刻意保持极简设计，在引入生产环境前，工程团队应清楚掌握它的适用边界：
+依据 Pydantic 官方 [`docs/alternatives.md`](https://pydantic.dev/docs/monty/reference/alternatives/) 比较矩阵，下表整理各方案在语言完整度、安全性、执行位置、成本、配置难度、文件挂载与快照能力的差异：
 
-- **不直接支持任意 `pip` 包：** Monty 实现的是专为 Agent 优化的 Python 3.15 子集（支持函数、`async`/`await`、闭包、推导式、f-string、类型标注，以及 `sys`、`typing`、`asyncio`、`pathlib` 等核心模块，`re`、`datetime`、`json` 亦陆续完善中），但不支持直接在 VM 内加载 NumPy、Pandas 或 C 扩展库。若业务需要复杂数据科学运算，正确做法是在**宿主端通过外部函数提供接口**（例如将 DuckDB、Polars 或 BeautifulSoup 封装成干净的类型函数与 Dataclass），让沙盒负责调度而非直接运行底层库。
-- **语法覆盖度持续演进：** 用户自定义 `class`、`match` 语句与上下文管理器（`with`）仍在持续补齐中；不过通过宿主端返回 `dataclass`，沙盒内的代码已经能流畅读取属性与调用对象方法。
-- **何时仍应选用完整容器：** 如果你要打造的是像 Claude Code 或 Cursor 这类需要真实 Linux 文件系统、`bash`、`git` 编译器与任意 `pip install` 的交互式开发 Agent，Docker 容器或云端微虚拟机（Modal、E2B、Daytona）依然是不可替代的选择。
+| 技术／沙盒 | 语言完整度 | 安全模型 | 执行环境 | 新沙盒＋10 REPL | 开源／许可 | 配置复杂度 | 文件挂载支持 | 快照支持 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **OSS Monty**（Pydantic） | 部分（严格 Python 3.15 子集） | 严格（白名单宿主函数） | 本地 | **~1.2 ms**（`0.8 ms` 签出；`~5 ms` 新池） | 免费／开源（MIT） | 容易 | 容易（通过 `cap-std` 宿主绑定） | 解释器层级（**KB 等级**，CBOR） |
+| **Agent Sandboxes**（Pydantic Logfire） | 部分（严格 Python 3.15 子集） | 严格 | 远端（US & EU beta） | **~150 ms**（`24 ms` 签出） | 非免费（托管） | 容易 | Volumes | 解释器层级（**KB 等级**，7 天 ID） |
+| **Docker** | 完整（CPython） | 良好（容器隔离） | 本地 | ~900 ms（`195 ms` 新建） | 免费／开源 | 中等 | 容易 | CRIU 镜像（实验性） |
+| **Pyodide** | 完整（WASM 版 CPython） | 较弱（运行时边界较广） | 本地 | ~2,700 ms | 免费／开源 | 中等 | 无 | 无 |
+| **starlark-rust** | 非常有限（类 Python 方言） | 良好 | 本地 | ~1.3 ms | 免费／开源 | 容易 | 不支持 | 无 |
+| **WASI / wasmtime** | 部分（视客体运行时而定） | 接近完整／严格 | 本地 | ~200 ms（`16 ms` 新建） | 免费／开源 | 中等 | 容易 | 无 |
+| **Sandboxing service**（如微虚拟机） | 完整 | 严格 | 远端 | ~1,900 ms（`1,500 ms` 新建） | 非免费 | 中等 | 困难 | VM 内存镜像（**数百 MB**） |
+| **YOLO Python**（直接 `exec`/`eval`） | 完整 | 无隔离 | 本地 | ~0.1 ms / 30 ms | 免费／开源 | 容易 | 容易／危险 | 无 |
 
-**总结来说：** 绝大多数企业自动化与数据处理型 Agent 并不需要一整套 Linux 内核——它们真正需要的只是循环、条件判断、异步并发与安全的本地数据过滤。**Pydantic Monty** 用微秒级启动的 Rust 字节码虚拟机取代笨重容器，让 Code Mode 真正成为每个 Python 团队都能轻松引入的标准组件。
+---
 
-<p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES &amp; REFERENCES</span> <a href="https://pydantic.dev/articles/pydantic-monty" target="_blank" rel="noopener noreferrer">Pydantic Monty: you probably don't need a full sandbox</a> · <a href="https://github.com/pydantic/monty" target="_blank" rel="noopener noreferrer">pydantic/monty</a> · <a href="https://pydantic.dev/docs/ai/harness/code-mode/" target="_blank" rel="noopener noreferrer">Pydantic AI Code Mode</a> · <a href="https://www.anthropic.com/engineering/code-execution-with-mcp" target="_blank" rel="noopener noreferrer">Code execution with MCP: Building more efficient agents (Anthropic)</a> · <a href="https://blog.cloudflare.com/code-mode-mcp/" target="_blank" rel="noopener noreferrer">Code Mode: give agents an entire API in 1,000 tokens (Cloudflare)</a></p>
+## 在浏览器运行 Monty（WASM 演示）
+
+由于 Monty 没有任何 C 扩展，可通过 **`monty-wasm-runtime`** 与 **`@pydantic/monty`** 干净地编译为 WebAssembly，直接在用户浏览器端运行，无需下载数十 MB 的 CPython WASM 运行环境。Pydantic 官方提供了致敬 **xkcd 353（“Antigravity”）** 的浏览器交互示例，实证 Monty 能在纯前端流畅执行 Python。
+
+<figure class="mfig">
+  <img src="/images/pydantic-monty-code-mode/antigravity-wasm-demo.avif" alt="Pydantic Monty 官方浏览器 WebAssembly 演示截图，致敬 xkcd 353 Antigravity" loading="lazy" />
+  <figcaption><strong>图 5 — 官方浏览器 WASM 演示（xkcd 353 Antigravity）。</strong>通过 <code>monty-wasm-runtime</code> 编译为 WebAssembly 的 Monty 直接在浏览器内执行 Python，无需下载 CPython（来源：<code>pydantic/monty</code> <code>examples/antigravity/antigravity-screenshot.png</code>）。</figcaption>
+</figure>
+
+---
+
+## 术语速查表（Glossary）
+
+| 术语／缩写 | 说明 |
+| :--- | :--- |
+| **API** | Application Programming Interface（应用程序接口），定义服务或宿主函数的调用契约。 |
+| **AST** | Abstract Syntax Tree（抽象语法树），代码经解析器（如 `ruff_python_parser`）生成的结构化树状表示。 |
+| **cap-std** | Rust 的能力导向标准库，通过句柄在客体 VM 外部强制限制文件系统访问范围。 |
+| **CBOR** | Concise Binary Object Representation（RFC 8949），Monty `dump()` 所使用的紧凑二进制序列化格式。 |
+| **CLI** | Command-Line Interface（命令行界面），直接通过终端执行的程序。 |
+| **CPython** | 以 C 编写的官方标准 Python 实现（有别于 Monty 的 Rust 解释器）。 |
+| **CRIU** | Checkpoint/Restore In Userspace，Linux 上实验性的容器进程快照与还原机制。 |
+| **FFI** | Foreign Function Interface（外部函数接口），跨语言调用原生 C/系统函数的机制（Monty 客体执行循环内无 FFI）。 |
+| **FOSS** | Free and Open-Source Software（自由与开源软件），指以 MIT 等开源许可发布的软件。 |
+| **GC** | Garbage Collection（垃圾回收），自动释放内存；Monty 结合引用计数与周期性循环 GC（`gc_interval`）。 |
+| **gRPC** | 高性能远程过程调用（RPC, Remote Procedure Call）框架，`monty-pool` 用来通过 HTTP/2 与子进程 worker 通信。 |
+| **HTTP/2** | 支持多路复用的二进制 HTTP 协议，承载 `monty-pool` 的 gRPC 流量。 |
+| **I/O (IO)** | 输入／输出操作（文件、网络、流），在 Monty 内默认全面禁止，仅能经宿主授权执行。 |
+| **JSON** | JavaScript Object Notation，传统 LLM 工具调用 Schema 最常使用的文本数据格式。 |
+| **LLM** | Large Language Model（大语言模型），负责生成工具调用或 `run_code` Python 脚本的推理模型。 |
+| **MAC** | Message Authentication Code（消息鉴别码），用于验证未经 Monty 验证之快照完整性的密码学标签。 |
+| **MCP** | Model Context Protocol，标准化智能体如何发现与调用外部工具的开放协议。 |
+| **OOM** | Out of Memory（内存耗尽），可通过 `max_memory` 与子进程 worker 隔离降低影响范围。 |
+| **OS** | Operating System（操作系统），管理进程、内存、熵源与文件系统边界的宿主内核。 |
+| **OSS** | Open-Source Software（开源软件），此处指以 MIT 许可发布的 `pydantic/monty`。 |
+| **PEP 634** | 引入结构化模式匹配（`match` / `case`）的 Python 增强提案，Monty 已支持。 |
+| **PEP 695** | 引入 `type` 别名语法的 Python 增强提案，目前于 Monty 解析期拒绝。 |
+| **PyO3** | Rust 与 Python 的绑定框架，用来构建 `pydantic-monty`（`monty-python`）包。 |
+| **PyPI** | Python Package Index，托管第三方 Python 包（如 `numpy`、`pandas`）的官方仓库。 |
+| **REPL** | Read-Eval-Print Loop，具备状态保留的多回合交互式执行会话。 |
+| **SDK** | Software Development Kit（软件开发套件），指各语言绑定或客户端库（如 `pydantic-monty`、`@pydantic/monty`）。 |
+| **TOCTOU** | Time-of-Check to Time-of-Use 竞态条件漏洞，通过 `cap-std` 能力句柄而非路径字符串来缓解。 |
+| **VM** | Virtual Machine（虚拟机），指 Monty 自定义的 Rust 字节码执行引擎（或替代方案中的远端微虚拟机）。 |
+| **WASI** | WebAssembly System Interface，在浏览器外执行 WASM 的标准能力接口（如 `wasmtime`）。 |
+| **WASM** | WebAssembly，可移植二进制指令格式，用于 `monty-wasm-runtime` 浏览器端执行。 |
+
+---
+
+## 核心重点总结
+
+1. **当隔离性、启动速度与严格宿主边界比完整 PyPI 生态更重要时，优先选择 Monty。** 如果你的智能体主要是编排具类型的宿主工具、过滤 JSON、汇总数据并执行 `asyncio.gather`，Monty 能以 **1.2 ms** 总耗时、**零 CPython 启动**与 **KB 等级 CBOR 快照**完成任务。
+2. **渐进式导入 Code Mode。** 先用 `CodeModeToolset`（`pydantic-ai-harness[codemode]`）将高对话量的查询工具收敛在 `run_code` 背后，敏感工具保留 `model_facing=True` 或加上 `requires_approval=True`，并开启 `type_check=True` 与 stub，让 LLM 在执行前就拦截签名错误。
+3. **严守沙盒边界。** 生产环境一律使用子进程工作池（`monty-pool`），在每个宿主回调内验证传入参数，为持久化存储的 `dump()` 字节加上 MAC／签名验证，并在触发不可捕获限制错误时直接丢弃该 session。
+
+<p class="mfig-source-note"><span class="mfig-source-label">REFERENCES &amp; VERIFIED LINKS</span> <a href="https://pydantic.dev/docs/monty/get-started/" target="_blank" rel="noopener noreferrer">Get started — Pydantic Monty</a> · <a href="https://github.com/pydantic/monty" target="_blank" rel="noopener noreferrer">pydantic/monty (GitHub)</a> · <a href="https://pydantic.dev/docs/monty/reference/alternatives/" target="_blank" rel="noopener noreferrer">Alternatives — Pydantic Monty</a> · <a href="https://pydantic.dev/docs/monty/concepts/security/architecture/" target="_blank" rel="noopener noreferrer">Security — Pydantic Monty</a> · <a href="https://pydantic.dev/docs/monty/concepts/resource-limits/" target="_blank" rel="noopener noreferrer">Resource limits — Pydantic Monty</a> · <a href="https://pydantic.dev/docs/monty/concepts/snapshots/" target="_blank" rel="noopener noreferrer">Snapshots — Pydantic Monty</a> · <a href="https://pydantic.dev/docs/monty/concepts/type-checking/" target="_blank" rel="noopener noreferrer">Type checking — Pydantic Monty</a> · <a href="https://pydantic.dev/docs/monty/concepts/host-functions/" target="_blank" rel="noopener noreferrer">Host functions — Pydantic Monty</a> · <a href="https://pydantic.dev/docs/monty/limitations/" target="_blank" rel="noopener noreferrer">Limitations — Pydantic Monty</a> · <a href="https://pydantic.dev/docs/ai/harness/code-mode/" target="_blank" rel="noopener noreferrer">Code Mode — Pydantic AI Harness</a> · <a href="https://pydantic.dev/logfire/agent-sandboxes" target="_blank" rel="noopener noreferrer">Agent Sandboxes — Pydantic Logfire</a> · <a href="https://github.com/pydantic/monty/blob/main/scripts/startup_performance.py" target="_blank" rel="noopener noreferrer">scripts/startup_performance.py (GitHub)</a> · <a href="https://blog.cloudflare.com/code-mode/" target="_blank" rel="noopener noreferrer">Code Mode: the better way to use MCP (Cloudflare Blog)</a> · <a href="https://www.anthropic.com/research/code-execution-with-mcp" target="_blank" rel="noopener noreferrer">Code execution with MCP (Anthropic Engineering)</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling" target="_blank" rel="noopener noreferrer">Programmatic tool calling (Claude Docs)</a></p>

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="t1">
+<title id="t1">Code Mode collapses multi-turn tool loops into one sandboxed call</title>
+<defs>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1C1C1A"/>
+  </marker>
+  <marker id="arr-mid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#6A6963"/>
+  </marker>
+</defs>
+<rect width="960" height="440" fill="#FFFFFF"/>
+<rect x="0.5" y="0.5" width="959" height="439" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+<!-- Header -->
+<text x="32" y="38" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="18" font-weight="700" fill="#1C1C1A" letter-spacing="-0.3">Code Mode collapses multi-turn tool loops into one sandboxed call</text>
+<text x="32" y="59" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="12" fill="#6A6963">Traditional JSON tool calling round-trips every intermediate payload through the LLM context window</text>
+<line x1="32" y1="74" x2="928" y2="74" stroke="#DEDDD6" stroke-width="0.9"/>
+
+<!-- Left Panel: Traditional Tool Calling -->
+<rect x="32" y="92" width="434" height="296" fill="#F7F7F5" stroke="#DEDDD6" stroke-width="0.9"/>
+<text x="52" y="116" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#6A6963" letter-spacing="0.8">PANEL A // TRADITIONAL MULTI-TURN TOOL CALLING</text>
+<text x="52" y="138" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">N model round-trips · Context bloat</text>
+
+<!-- LLM Box (Left) -->
+<rect x="52" y="162" width="96" height="132" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+<text x="100" y="218" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#1C1C1A">LLM</text>
+<text x="100" y="240" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" fill="#8F8E88">Context</text>
+<!-- Context fill bar showing bloat -->
+<rect x="66" y="252" width="68" height="24" fill="#E4E3DC" stroke="#B0AFA9" stroke-width="0.8"/>
+<rect x="66" y="252" width="58" height="24" fill="#6A6963"/>
+<text x="100" y="268" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">JSON ++</text>
+
+<!-- Tool 1, 2, N -->
+<rect x="304" y="162" width="142" height="36" fill="#FFFFFF" stroke="#8F8E88" stroke-width="0.9"/>
+<text x="316" y="178" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">Tool 1</text>
+<text x="316" y="191" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9" fill="#6A6963">list_issues()</text>
+
+<rect x="304" y="210" width="142" height="36" fill="#FFFFFF" stroke="#8F8E88" stroke-width="0.9"/>
+<text x="316" y="226" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">Tool 2</text>
+<text x="316" y="239" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9" fill="#6A6963">get_issue()</text>
+
+<rect x="304" y="258" width="142" height="36" fill="#FFFFFF" stroke="#8F8E88" stroke-width="0.9"/>
+<text x="316" y="274" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1C1C1A">Tool N</text>
+<text x="316" y="287" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9" fill="#6A6963">fetch_logs()</text>
+
+<!-- Back-and-forth Arrows -->
+<line x1="150" y1="174" x2="298" y2="174" stroke="#6A6963" stroke-width="0.9" marker-end="url(#arr-mid)"/>
+<line x1="302" y1="186" x2="154" y2="186" stroke="#1C1C1A" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arr-dark)"/>
+<text x="226" y="169" text-anchor="middle" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="9" fill="#6A6963">Turn 1</text>
+
+<line x1="150" y1="222" x2="298" y2="222" stroke="#6A6963" stroke-width="0.9" marker-end="url(#arr-mid)"/>
+<line x1="302" y1="234" x2="154" y2="234" stroke="#1C1C1A" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arr-dark)"/>
+<text x="226" y="217" text-anchor="middle" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="9" fill="#6A6963">Turn 2</text>
+
+<line x1="150" y1="270" x2="298" y2="270" stroke="#6A6963" stroke-width="0.9" marker-end="url(#arr-mid)"/>
+<line x1="302" y1="282" x2="154" y2="282" stroke="#1C1C1A" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arr-dark)"/>
+<text x="226" y="265" text-anchor="middle" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="9" fill="#6A6963">Turn N</text>
+
+<text x="249" y="314" text-anchor="middle" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="10" font-style="italic" fill="#6A6963">Large raw JSON payloads flood context</text>
+
+<!-- Left Summary Stats -->
+<line x1="52" y1="328" x2="446" y2="328" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="52" y="348" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.5" font-weight="600" fill="#8F8E88" letter-spacing="0.8">MODEL CALLS</text>
+<text x="52" y="368" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#4A4944">N + 1 turns</text>
+<line x1="210" y1="336" x2="210" y2="374" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="228" y="348" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.5" font-weight="600" fill="#8F8E88" letter-spacing="0.8">INTERMEDIATE DATA</text>
+<text x="228" y="368" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#4A4944">All raw JSON in context</text>
+
+<!-- Right Panel: Code Mode -->
+<rect x="494" y="92" width="434" height="296" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+<rect x="494" y="92" width="434" height="4" fill="#1C1C1A"/>
+<text x="514" y="116" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A" letter-spacing="0.8">PANEL B // CODE MODE (1 TOOL: run_code)</text>
+<text x="514" y="138" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">1 sandbox call · Compact final answer</text>
+
+<!-- LLM Box (Right) -->
+<rect x="514" y="162" width="96" height="132" fill="#F7F7F5" stroke="#1C1C1A" stroke-width="1.2"/>
+<text x="562" y="218" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#1C1C1A">LLM</text>
+<text x="562" y="240" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" fill="#8F8E88">Context</text>
+<!-- Small clean context fill -->
+<rect x="528" y="252" width="68" height="24" fill="#E4E3DC" stroke="#B0AFA9" stroke-width="0.8"/>
+<rect x="528" y="252" width="14" height="24" fill="#1C1C1A"/>
+<text x="568" y="268" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="8" font-weight="700" fill="#4A4944">LOW</text>
+
+<!-- Single Arrows between LLM and Sandbox -->
+<line x1="612" y1="204" x2="704" y2="204" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+<text x="658" y="195" text-anchor="middle" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1C1C1A">1 Python snippet</text>
+
+<line x1="708" y1="252" x2="616" y2="252" stroke="#1C1C1A" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#arr-dark)"/>
+<text x="662" y="270" text-anchor="middle" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1C1C1A">Compact result</text>
+
+<!-- Monty Sandbox Box -->
+<rect x="710" y="156" width="198" height="146" fill="#1C1C1A"/>
+<text x="724" y="177" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#F0EFEB">run_code(python)</text>
+<line x1="724" y1="186" x2="894" y2="186" stroke="#3A3934" stroke-width="0.8"/>
+<g font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" fill="#DCDAD2">
+  <text x="724" y="206">ids = list_issues()</text>
+  <text x="724" y="222">rows = await gather(</text>
+  <text x="724" y="238">  *[get(i) for i in ids])</text>
+  <text x="724" y="254" fill="#FFFFFF" font-weight="700">return summarize(rows)</text>
+</g>
+<line x1="724" y1="266" x2="894" y2="266" stroke="#3A3934" stroke-width="0.8"/>
+<text x="724" y="284" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="9.5" fill="#B0AFA9">Monty Rust Sandbox</text>
+
+<!-- Sandbox bullet note -->
+<text x="711" y="316" text-anchor="middle" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="10" font-style="italic" fill="#6A6963">Loops run locally  ·  Filter before return</text>
+
+<!-- Right Summary Stats -->
+<line x1="514" y1="328" x2="908" y2="328" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="514" y="348" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.5" font-weight="600" fill="#8F8E88" letter-spacing="0.8">MODEL CALLS</text>
+<text x="514" y="368" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#1C1C1A">1–2 turns</text>
+<line x1="672" y1="336" x2="672" y2="374" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="690" y="348" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.5" font-weight="600" fill="#8F8E88" letter-spacing="0.8">CONTEXT PAYLOAD</text>
+<text x="690" y="368" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#1C1C1A">Summary output only</text>
+
+<!-- Footer Source -->
+<text x="32" y="416" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="500" fill="#8F8E88" letter-spacing="0.8">FIG 01 · ARCHITECTURE COMPARISON · TRADITIONAL TOOL CALLING VS. CODE MODE (PYDANTIC MONTY)</text>
+</svg>

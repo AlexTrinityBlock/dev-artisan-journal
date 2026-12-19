@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="t2">
+<title id="t2">Monty isolates execution behind a suspend / resume snapshot loop</title>
+<defs>
+  <marker id="a2d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1C1C1A"/>
+  </marker>
+  <marker id="a2m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#6A6963"/>
+  </marker>
+</defs>
+<rect width="960" height="460" fill="#FFFFFF"/>
+<rect x="0.5" y="0.5" width="959" height="459" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+<!-- Header -->
+<text x="32" y="38" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="18" font-weight="700" fill="#1C1C1A" letter-spacing="-0.3">Monty isolates execution behind a suspend / resume snapshot loop</text>
+<text x="32" y="59" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="12" fill="#6A6963">Zero ambient authority inside Rust VM · Host mediates every external call, name lookup, and filesystem mount</text>
+<line x1="32" y1="74" x2="928" y2="74" stroke="#DEDDD6" stroke-width="0.9"/>
+
+<!-- LEFT: HOST PROCESS -->
+<rect x="32" y="96" width="332" height="312" fill="#F7F7F5" stroke="#1C1C1A" stroke-width="1.2"/>
+<rect x="32" y="96" width="332" height="4" fill="#1C1C1A"/>
+<text x="52" y="120" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A" letter-spacing="0.8">HOST PROCESS (PYTHON / JS / RUST)</text>
+<text x="52" y="140" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="11" fill="#6A6963">Holds credentials, network clients, &amp; cap-std mounts</text>
+
+<!-- Pre-check Box -->
+<rect x="52" y="158" width="292" height="50" fill="#FFFFFF" stroke="#8F8E88" stroke-width="0.9"/>
+<text x="68" y="179" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">Astral ty</text>
+<text x="68" y="196" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="10.5" fill="#6A6963">Static pre-check</text>
+<rect x="266" y="170" width="62" height="24" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="297" y="186" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9" font-weight="700" fill="#4A4944">TYPE OK</text>
+
+<!-- Authority Gate -->
+<rect x="52" y="232" width="292" height="86" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+<text x="68" y="256" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">Policy &amp; Auth Gate</text>
+<text x="68" y="275" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="10.5" fill="#6A6963">Allowlist · Audit · Rate limit</text>
+<line x1="68" y1="286" x2="328" y2="286" stroke="#DEDDD6" stroke-width="0.7"/>
+<text x="68" y="304" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" fill="#4A4944">3. Host runs callback with explicit authority</text>
+
+<!-- Output pill -->
+<rect x="52" y="340" width="292" height="46" fill="#1C1C1A"/>
+<text x="198" y="368" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#F0EFEB">5. MontyComplete(output)</text>
+
+<!-- CENTER: PROTOCOL BOUNDARY -->
+<line x1="480" y1="96" x2="480" y2="408" stroke="#C6C5BF" stroke-width="1" stroke-dasharray="4,4"/>
+<rect x="388" y="106" width="184" height="22" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="480" y="121" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#6A6963">MONTY\0 + CBOR Snapshot Protocol</text>
+
+<!-- Protocol Arrows -->
+<!-- 1. feed_start -->
+<line x1="364" y1="182" x2="592" y2="182" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#a2d)"/>
+<rect x="404" y="160" width="152" height="18" fill="#FFFFFF"/>
+<text x="480" y="173" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">1. feed_start(code)</text>
+
+<!-- 2. Suspend Snapshot (Right -> Left) -->
+<line x1="596" y1="248" x2="368" y2="248" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#a2d)"/>
+<rect x="404" y="226" width="152" height="18" fill="#FFFFFF"/>
+<text x="480" y="239" text-anchor="middle" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#1C1C1A">2. Suspend Snapshot</text>
+
+<!-- 4. resume (Left -> Right) -->
+<line x1="364" y1="302" x2="592" y2="302" stroke="#6A6963" stroke-width="1.3" marker-end="url(#a2m)"/>
+<rect x="394" y="280" width="172" height="18" fill="#FFFFFF"/>
+<text x="480" y="293" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9" font-weight="700" fill="#4A4944">4. resume(return_value | exception)</text>
+
+<!-- 5. MontyComplete (Right -> Left) -->
+<line x1="596" y1="363" x2="368" y2="363" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#a2d)"/>
+
+<!-- RIGHT: MONTY SUBPROCESS WORKER -->
+<rect x="596" y="96" width="332" height="312" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+<rect x="596" y="96" width="332" height="4" fill="#4A4944"/>
+<text x="616" y="120" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#6A6963" letter-spacing="0.8">SUBPROCESS POOL</text>
+<text x="616" y="142" font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">monty Worker (~2 MB)</text>
+
+<!-- unsafe_code = deny badge aligned on eyebrow row -->
+<rect x="776" y="106" width="132" height="20" fill="#1C1C1A"/>
+<text x="842" y="119.5" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#F0EFEB">unsafe_code = &quot;deny&quot;</text>
+
+<!-- Snapshot Types inside Worker -->
+<rect x="616" y="160" width="292" height="106" fill="#F7F7F5" stroke="#DEDDD6" stroke-width="0.9"/>
+<text x="632" y="180" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#4A4944" letter-spacing="0.6">SNAPSHOT STATES (SERIALIZABLE)</text>
+
+<rect x="632" y="192" width="260" height="20" fill="#FFFFFF" stroke="#B0AFA9" stroke-width="0.7"/>
+<text x="642" y="206" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">FunctionSnapshot</text>
+
+<rect x="632" y="216" width="260" height="20" fill="#FFFFFF" stroke="#B0AFA9" stroke-width="0.7"/>
+<text x="642" y="230" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">NameLookupSnapshot</text>
+
+<rect x="632" y="240" width="260" height="20" fill="#FFFFFF" stroke="#B0AFA9" stroke-width="0.7"/>
+<text x="642" y="254" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">FutureSnapshot</text>
+
+<!-- VM Isolation Boundaries -->
+<rect x="616" y="282" width="292" height="104" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.9" stroke-dasharray="3,2"/>
+<text x="632" y="303" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A" letter-spacing="0.6">SANDBOXED BYTECODE VM</text>
+<g font-family="'Inter', 'DejaVu Sans', system-ui, sans-serif" font-size="11" fill="#4A4944">
+  <circle cx="636" cy="322" r="2.2" fill="#1C1C1A"/>
+  <text x="646" y="326">No OS syscalls or raw sockets</text>
+  <circle cx="636" cy="344" r="2.2" fill="#1C1C1A"/>
+  <text x="646" y="348">Strict memory / time / depth limits</text>
+  <circle cx="636" cy="366" r="2.2" fill="#1C1C1A"/>
+  <text x="646" y="370">cap-std FS enforced outside VM</text>
+</g>
+
+<!-- Footer Source -->
+<text x="32" y="436" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="500" fill="#8F8E88" letter-spacing="0.8">FIG 02 · RUNTIME ARCHITECTURE · MONTY WORKER POOL &amp; SUSPEND/RESUME PROTOCOL (v1.7.0)</text>
+</svg>
