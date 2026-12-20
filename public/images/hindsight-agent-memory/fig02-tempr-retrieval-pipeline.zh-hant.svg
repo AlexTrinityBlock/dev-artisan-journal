@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arr2m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+  
+  <rect width="960" height="460" fill="#F0EFEB"/>
+  <polygon points="16,16 928,16 944,32 944,444 32,444 16,428"
+           fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <!-- Corner hairline ticks -->
+  <polyline points="16,32 16,16 32,16" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polyline points="928,444 944,444 944,428" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <!-- Header -->
+  <text x="36" y="42" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#8F8E88" letter-spacing="1.2">FIG 02 // TEMPR 檢索與重排管線</text>
+  <text x="36" y="65" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="16.5" font-weight="700" fill="#1C1C1A" letter-spacing="-0.2">四路並行搜尋經 RRF 融合後，再由專用神經重排與乘性加權收斂</text>
+  <text x="36" y="84" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="400" fill="#6A6963">TEMPR 同時結合向量語意、關鍵字、圖譜遍歷與時間過濾，克服單一索引盲點並嚴格控管 Token 預算。</text>
+  <line x1="36" y1="96" x2="924" y2="96" stroke="#DEDDD6" stroke-width="0.9"/>
+  <!-- Footer ruler &amp; source -->
+  <line x1="36" y1="418" x2="924" y2="418" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="36" y="434" font-family="DejaVu Sans Mono, monospace" font-size="8.8" font-weight="600" fill="#8F8E88" letter-spacing="0.8">TEMPR 引擎 · RRF k=60 · CROSS-ENCODER / HS-DECIDE-1-FLASH · MAX_TOKENS=4096</text>
+  <text x="924" y="434" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.8" font-weight="500" fill="#B0AFA9" letter-spacing="0.8">MONO EDITORIAL · HINDSIGHT</text>
+
+
+  <!-- Query node -->
+  <g transform="translate(36, 193)">
+    <polygon points="0,0 72,0 82,10 82,76 10,76 0,66" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.3"/>
+    <circle cx="41" cy="18" r="3.5" fill="#1C1C1A"/>
+    <text x="41" y="36" text-anchor="middle" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10.5" font-weight="800" fill="#1C1C1A">查詢輸入</text>
+    <text x="41" y="51" text-anchor="middle" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="8" fill="#6A6963">使用者提問 +</text>
+    <text x="41" y="63" text-anchor="middle" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="8" fill="#6A6963">時間線索解析</text>
+  </g>
+
+  <!-- Section header over parallel strategies -->
+  <text x="148" y="122" font-family="DejaVu Sans Mono, monospace" font-size="8.8" font-weight="700" fill="#6A6963" letter-spacing="0.9">四路並行召回 (PARALLEL RECALL)</text>
+
+  
+    <g>
+      <rect x="148" y="132" width="188" height="42" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.9"/>
+      <text x="160" y="150" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10" font-weight="700" fill="#F0EFEB">語意向量 (SEMANTIC)</text>
+      <text x="160" y="165" font-family="DejaVu Sans Mono, monospace" font-size="8.4" fill="#F0EFEB" fill-opacity="0.82">pgvector HNSW 餘弦檢索</text>
+      <!-- In arrow from query -->
+      <path d="M 118,231 L 133,231 L 133,153 L 146,153" fill="none" stroke="#6A6963" stroke-width="0.9" marker-end="url(#arr2m)"/>
+      <!-- Out arrow to Stage 1 RRF -->
+      <path d="M 336,153 L 355,153 L 355,231 L 372,231" fill="none" stroke="#1C1C1A" stroke-width="1" marker-end="url(#arr2)"/>
+    </g>
+    <g>
+      <rect x="148" y="184" width="188" height="42" fill="#4A4944" stroke="#1C1C1A" stroke-width="0.9"/>
+      <text x="160" y="202" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10" font-weight="700" fill="#F0EFEB">全文檢索 (BM25 / FTS)</text>
+      <text x="160" y="217" font-family="DejaVu Sans Mono, monospace" font-size="8.4" fill="#F0EFEB" fill-opacity="0.82">精準關鍵字與實體代號</text>
+      <!-- In arrow from query -->
+      <path d="M 118,231 L 133,231 L 133,205 L 146,205" fill="none" stroke="#6A6963" stroke-width="0.9" marker-end="url(#arr2m)"/>
+      <!-- Out arrow to Stage 1 RRF -->
+      <path d="M 336,205 L 355,205 L 355,231 L 372,231" fill="none" stroke="#1C1C1A" stroke-width="1" marker-end="url(#arr2)"/>
+    </g>
+    <g>
+      <rect x="148" y="236" width="188" height="42" fill="#DEDDD6" stroke="#1C1C1A" stroke-width="0.9"/>
+      <text x="160" y="254" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10" font-weight="700" fill="#1C1C1A">圖譜遍歷 (GRAPH)</text>
+      <text x="160" y="269" font-family="DejaVu Sans Mono, monospace" font-size="8.4" fill="#1C1C1A" fill-opacity="0.82">entity + semantic + causal</text>
+      <!-- In arrow from query -->
+      <path d="M 118,231 L 133,231 L 133,257 L 146,257" fill="none" stroke="#6A6963" stroke-width="0.9" marker-end="url(#arr2m)"/>
+      <!-- Out arrow to Stage 1 RRF -->
+      <path d="M 336,257 L 355,257 L 355,231 L 372,231" fill="none" stroke="#1C1C1A" stroke-width="1" marker-end="url(#arr2)"/>
+    </g>
+    <g>
+      <rect x="148" y="288" width="188" height="42" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.9"/>
+      <text x="160" y="306" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="10" font-weight="700" fill="#1C1C1A">時間區間 (TEMPORAL)</text>
+      <text x="160" y="321" font-family="DejaVu Sans Mono, monospace" font-size="8.4" fill="#1C1C1A" fill-opacity="0.82">hs-date-1 專用時間模型</text>
+      <!-- In arrow from query -->
+      <path d="M 118,231 L 133,231 L 133,309 L 146,309" fill="none" stroke="#6A6963" stroke-width="0.9" marker-end="url(#arr2m)"/>
+      <!-- Out arrow to Stage 1 RRF -->
+      <path d="M 336,309 L 355,309 L 355,231 L 372,231" fill="none" stroke="#1C1C1A" stroke-width="1" marker-end="url(#arr2)"/>
+    </g>
+  
+    <g>
+      <polygon points="374,156 488,156 498,166 498,306 384,306 374,296"
+               fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="386" y="177" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700" fill="#4A4944" letter-spacing="0.8">STAGE 01</text>
+      <text x="386" y="200" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="800" fill="#1C1C1A">RRF 排名融合</text>
+      <line x1="386" y1="212" x2="484" y2="212" stroke="#4A4944" stroke-width="0.7" stroke-dasharray="2 2"/>
+      <text x="386" y="232" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">k = 60</text>
+      <text x="386" y="256" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9" fill="#4A4944">無需分數校正</text>
+      <text x="386" y="271" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9" fill="#4A4944">跨四路公平合併</text>
+      <line x1="498" y1="231" x2="512" y2="231" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr2)"/>
+    </g>
+    <g>
+      <polygon points="514,156 628,156 638,166 638,306 524,306 514,296"
+               fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="526" y="177" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700" fill="#C6C5BF" letter-spacing="0.8">STAGE 02</text>
+      <text x="526" y="200" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="800" fill="#F0EFEB">交叉編碼重排</text>
+      <line x1="526" y1="212" x2="624" y2="212" stroke="#C6C5BF" stroke-width="0.7" stroke-dasharray="2 2"/>
+      <text x="526" y="232" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">top 300 → rerank</text>
+      <text x="526" y="256" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9" fill="#C6C5BF">hs-decide-1-flash</text>
+      <text x="526" y="271" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9" fill="#C6C5BF">或本地 Cross-Encoder</text>
+      <line x1="638" y1="231" x2="652" y2="231" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr2)"/>
+    </g>
+    <g>
+      <polygon points="654,156 768,156 778,166 778,306 664,306 654,296"
+               fill="#DEDDD6" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="666" y="177" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700" fill="#4A4944" letter-spacing="0.8">STAGE 03</text>
+      <text x="666" y="200" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="800" fill="#1C1C1A">乘性權重調整</text>
+      <line x1="666" y1="212" x2="764" y2="212" stroke="#4A4944" stroke-width="0.7" stroke-dasharray="2 2"/>
+      <text x="666" y="232" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">+27% / −23%</text>
+      <text x="666" y="256" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9" fill="#4A4944">時效性、proof_count</text>
+      <text x="666" y="271" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9" fill="#4A4944">與過期衝突懲罰</text>
+      <line x1="778" y1="231" x2="792" y2="231" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr2)"/>
+    </g>
+    <g>
+      <polygon points="794,156 908,156 918,166 918,306 804,306 794,296"
+               fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.1"/>
+      <text x="806" y="177" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700" fill="#4A4944" letter-spacing="0.8">STAGE 04</text>
+      <text x="806" y="200" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11.5" font-weight="800" fill="#1C1C1A">Token 預算截斷</text>
+      <line x1="806" y1="212" x2="904" y2="212" stroke="#4A4944" stroke-width="0.7" stroke-dasharray="2 2"/>
+      <text x="806" y="232" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">max_tokens = 4096</text>
+      <text x="806" y="256" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9" fill="#4A4944">貪婪封裝去重</text>
+      <text x="806" y="271" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9" fill="#4A4944">直接注入 Agent</text>
+      
+    </g>
+
+  <!-- Bottom Funnel Compression Strip -->
+  <rect x="36" y="352" width="888" height="52" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="50" y="370" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700" fill="#6A6963" letter-spacing="0.9">候選記憶壓縮漏斗 (CANDIDATE FUNNEL)</text>
+
+  <!-- Bar steps showing compression -->
+  <rect x="148" y="378" width="188" height="16" fill="#1C1C1A"/>
+  <text x="242" y="389.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#F0EFEB">~1,200 筆 (4×300)</text>
+
+  <rect x="374" y="378" width="124" height="16" fill="#4A4944"/>
+  <text x="436" y="389.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#F0EFEB">300 筆融合</text>
+
+  <rect x="514" y="378" width="124" height="16" fill="#6A6963"/>
+  <text x="576" y="389.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#F0EFEB">約 60 筆精排</text>
+
+  <rect x="654" y="378" width="124" height="16" fill="#8F8E88"/>
+  <text x="716" y="389.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#1C1C1A">加權重排</text>
+
+  <rect x="794" y="378" width="110" height="16" fill="#1C1C1A"/>
+  <text x="849" y="389.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#F0EFEB">≤ 4,096 tok</text>
+</svg>
