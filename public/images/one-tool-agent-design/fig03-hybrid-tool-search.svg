@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="Hybrid vector + BM25 search with RRF (k=60) finds tools on demand">
+  <defs>
+    <style>
+      .sans { font-family: 'Inter', 'DejaVu Sans', sans-serif; }
+      .mono { font-family: 'DejaVu Sans Mono', monospace; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1.2 L7,4 L1,6.8" fill="none" stroke="#1C1C1A" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1.2 L7,4 L1,6.8" fill="none" stroke="#8F8E88" stroke-width="1.1" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="459" rx="18" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+  <!-- Corner L-brackets (hairline editorial framing) -->
+  <path d="M26,34 L26,24 L36,24 M924,24 L934,24 L934,34 M26,426 L26,436 L36,436 M924,436 L934,436 L934,426" fill="none" stroke="#C6C5BF" stroke-width="0.8"/>
+  <!-- Four-piece card anatomy: Headline -->
+  <text x="40" y="54" class="sans" font-size="18.5" font-weight="700" fill="#1C1C1A" letter-spacing="-0.02em">Hybrid vector + BM25 search with RRF (k=60) finds tools on demand</text>
+  <text x="40" y="75" class="sans" font-size="11.5" font-weight="400" fill="#8F8E88">Built-in fp16 cache + lazy MCP embeddings · degrades cleanly to lexical BM25 when offline</text>
+  <!-- Hairline divider with micro scale ticks -->
+  <line x1="40" y1="88" x2="920" y2="88" stroke="#DEDDD6" stroke-width="0.8"/>
+  <line x1="40" y1="88" x2="40" y2="93" stroke="#C6C5BF" stroke-width="0.7"/><line x1="120" y1="88" x2="120" y2="93" stroke="#C6C5BF" stroke-width="0.7"/><line x1="200" y1="88" x2="200" y2="93" stroke="#C6C5BF" stroke-width="0.7"/><line x1="280" y1="88" x2="280" y2="93" stroke="#C6C5BF" stroke-width="0.7"/><line x1="360" y1="88" x2="360" y2="93" stroke="#C6C5BF" stroke-width="0.7"/><line x1="440" y1="88" x2="440" y2="93" stroke="#C6C5BF" stroke-width="0.7"/><line x1="520" y1="88" x2="520" y2="93" stroke="#C6C5BF" stroke-width="0.7"/><line x1="600" y1="88" x2="600" y2="93" stroke="#C6C5BF" stroke-width="0.7"/><line x1="680" y1="88" x2="680" y2="93" stroke="#C6C5BF" stroke-width="0.7"/><line x1="760" y1="88" x2="760" y2="93" stroke="#C6C5BF" stroke-width="0.7"/><line x1="840" y1="88" x2="840" y2="93" stroke="#C6C5BF" stroke-width="0.7"/><line x1="920" y1="88" x2="920" y2="93" stroke="#C6C5BF" stroke-width="0.7"/>
+  
+  <!-- Query header chip -->
+  <rect x="40" y="106" width="880" height="32" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="54" y="126" class="mono" font-size="9.5" font-weight="700" fill="#1C1C1A">index_text =</text>
+  <text x="142" y="126" class="mono" font-size="9.5" fill="#4A4944">tool_id  +  purpose  +  description  +  flattened param (name: description)</text>
+  <text x="906" y="126" class="mono" font-size="8.5" fill="#8F8E88" text-anchor="end">keyed by (model, dim, sha256)</text>
+
+  <!-- Col 1: Dynamic Tool Pools -->
+  <text x="40" y="166" class="mono" font-size="9" font-weight="700" fill="#8F8E88" letter-spacing="0.08em">01 // TOOL POOLS</text>
+  <rect x="40" y="176" width="204" height="84" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="52" y="199" class="sans" font-size="12.5" font-weight="700" fill="#1C1C1A">Built-in Index (28)</text>
+  <text x="52" y="218" class="mono" font-size="8.5" fill="#6A6963">in-memory fp16 cache · cap 1,024</text>
+  <text x="52" y="236" class="mono" font-size="8" fill="#8F8E88">read_file · search_knowledge · ...</text>
+
+  <rect x="40" y="274" width="204" height="84" fill="#E8E7E1" stroke="#4A4944" stroke-width="0.9"/>
+  <text x="52" y="297" class="sans" font-size="12.5" font-weight="700" fill="#1C1C1A">MCP Tool Pool</text>
+  <text x="52" y="316" class="mono" font-size="8.3" fill="#6A6963">mcp.&lt;srv&gt;.&lt;tool&gt; · DB lazy embed</text>
+  <text x="52" y="334" class="mono" font-size="8" fill="#8F8E88">owner-only RLS · auto re-embed</text>
+
+  <text x="40" y="382" class="mono" font-size="8.3" fill="#8F8E88">Unavailable &amp; NOT_INDEXED withheld</text>
+
+  <!-- Arrows Col1 -> Col2 -->
+  <line x1="244" y1="218" x2="274" y2="218" stroke="#1C1C1A" stroke-width="1" marker-end="url(#arr-dark)"/>
+  <line x1="244" y1="316" x2="274" y2="316" stroke="#1C1C1A" stroke-width="1" marker-end="url(#arr-dark)"/>
+  <line x1="258" y1="218" x2="258" y2="316" stroke="#C6C5BF" stroke-width="0.8"/>
+
+  <!-- Col 2: Hybrid Retrieval -->
+  <text x="278" y="166" class="mono" font-size="9" font-weight="700" fill="#8F8E88" letter-spacing="0.08em">02 // HYBRID RETRIEVAL</text>
+  <rect x="278" y="176" width="204" height="84" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="292" y="200" class="sans" font-size="13" font-weight="700" fill="#1C1C1A">Vector Dot Product</text>
+  <text x="292" y="220" class="sans" font-size="10.5" fill="#6A6963">semantic intent order</text>
+  <!-- Mini cosine dots -->
+  <line x1="292" y1="242" x2="466" y2="242" stroke="#DEDDD6" stroke-width="0.7"/>
+  <circle cx="304" cy="234" r="2.3" fill="#6A6963"/><circle cx="328" cy="230" r="3.8" fill="#1C1C1A"/><circle cx="352" cy="237" r="2.3" fill="#6A6963"/><circle cx="376" cy="232" r="2.3" fill="#6A6963"/><circle cx="400" cy="239" r="2.3" fill="#6A6963"/><circle cx="424" cy="235" r="2.3" fill="#6A6963"/><circle cx="448" cy="241" r="2.3" fill="#6A6963"/>
+
+  <rect x="278" y="274" width="204" height="84" fill="#F0EFEB" stroke="#4A4944" stroke-width="0.9"/>
+  <text x="292" y="298" class="sans" font-size="13" font-weight="700" fill="#1C1C1A">BM25 + CJK n-gram</text>
+  <text x="292" y="318" class="sans" font-size="10.5" fill="#6A6963">exact id / keyword match</text>
+  <text x="292" y="338" class="mono" font-size="8.2" fill="#8F8E88">candidate_bm25_with_fallback()</text>
+
+  <!-- Fallback dashed line -->
+  <path d="M380,358 L380,382 L818,382 L818,360" fill="none" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="3 2.5" marker-end="url(#arr-muted)"/>
+  <rect x="520" y="373" width="180" height="16" fill="#F0EFEB"/>
+  <text x="610" y="384" class="mono" font-size="8.3" fill="#8F8E88" text-anchor="middle">Fallback: lexical BM25-only</text>
+
+  <!-- Arrows Col2 -> Col3 -->
+  <line x1="482" y1="218" x2="512" y2="255" stroke="#1C1C1A" stroke-width="1" marker-end="url(#arr-dark)"/>
+  <line x1="482" y1="316" x2="512" y2="282" stroke="#1C1C1A" stroke-width="1" marker-end="url(#arr-dark)"/>
+
+  <!-- Col 3: RRF Fusion -->
+  <text x="516" y="166" class="mono" font-size="9" font-weight="700" fill="#8F8E88" letter-spacing="0.08em">03 // RANK FUSION</text>
+  <rect x="516" y="176" width="174" height="182" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="530" y="200" class="sans" font-size="15" font-weight="800" fill="#1C1C1A">RRF (k = 60)</text>
+  <text x="530" y="218" class="mono" font-size="8.7" fill="#4A4944">Σ 1 / (60 + rank)</text>
+  <line x1="530" y1="227" x2="676" y2="227" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="530" y="244" class="mono" font-size="8.5" font-weight="600" fill="#6A6963">#1</text>
+      <rect x="550" y="236" width="124" height="9" rx="2" fill="none" stroke="#DEDDD6" stroke-width="0.6"/>
+      <rect x="550" y="236" width="122" height="9" rx="2" fill="#1C1C1A"/><text x="530" y="264" class="mono" font-size="8.5" font-weight="600" fill="#6A6963">#2</text>
+      <rect x="550" y="256" width="124" height="9" rx="2" fill="none" stroke="#DEDDD6" stroke-width="0.6"/>
+      <rect x="550" y="256" width="98" height="9" rx="2" fill="#4A4944"/><text x="530" y="284" class="mono" font-size="8.5" font-weight="600" fill="#6A6963">#3</text>
+      <rect x="550" y="276" width="124" height="9" rx="2" fill="none" stroke="#DEDDD6" stroke-width="0.6"/>
+      <rect x="550" y="276" width="80" height="9" rx="2" fill="#6A6963"/><text x="530" y="304" class="mono" font-size="8.5" font-weight="600" fill="#6A6963">#4</text>
+      <rect x="550" y="296" width="124" height="9" rx="2" fill="none" stroke="#DEDDD6" stroke-width="0.6"/>
+      <rect x="550" y="296" width="62" height="9" rx="2" fill="#8F8E88"/><text x="530" y="324" class="mono" font-size="8.5" font-weight="600" fill="#6A6963">#5</text>
+      <rect x="550" y="316" width="124" height="9" rx="2" fill="none" stroke="#DEDDD6" stroke-width="0.6"/>
+      <rect x="550" y="316" width="46" height="9" rx="2" fill="#B0AFA9"/>
+  <text x="530" y="346" class="mono" font-size="8" fill="#8F8E88">tie-break: vector → catalog</text>
+
+  <!-- Arrow Col3 -> Col4 -->
+  <line x1="690" y1="267" x2="718" y2="267" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr-dark)"/>
+
+  <!-- Col 4: Stub Output -->
+  <text x="722" y="166" class="mono" font-size="9" font-weight="700" fill="#8F8E88" letter-spacing="0.08em">04 // STUB OUTPUT</text>
+  <rect x="722" y="176" width="198" height="182" fill="#1C1C1A"/>
+  <text x="736" y="200" class="sans" font-size="14" font-weight="700" fill="#F0EFEB">Top {id, purpose}</text>
+  <text x="736" y="218" class="sans" font-size="9.5" fill="#B0AFA9">MCP purpose clipped to 60 chars</text>
+  <line x1="736" y1="228" x2="906" y2="228" stroke="#3A3935" stroke-width="0.8"/>
+  <text x="736" y="248" class="mono" font-size="8.5" fill="#F0EFEB">[</text>
+  <text x="744" y="264" class="mono" font-size="8.2" fill="#DCDAD2">{"id": "read_file",</text>
+  <text x="744" y="278" class="mono" font-size="8.2" fill="#B0AFA9"> "purpose": "..."},</text>
+  <text x="744" y="294" class="mono" font-size="8.2" fill="#DCDAD2">{"id": "mcp.gh.issues",</text>
+  <text x="744" y="308" class="mono" font-size="8.2" fill="#B0AFA9"> "source": "mcp"}</text>
+  <text x="736" y="324" class="mono" font-size="8.5" fill="#F0EFEB">]</text>
+  <text x="736" y="346" class="mono" font-size="8.8" font-weight="700" fill="#F0EFEB">→ pass IDs to get_tools()</text>
+  
+  <!-- Footer ruler & source line -->
+  <line x1="40" y1="418" x2="920" y2="418" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="40" y="435" class="mono" font-size="9.5" font-weight="500" fill="#8F8E88" letter-spacing="0.08em">PIPELINE · HYBRID TOOL SEARCH · RRF (K=60) · APSOR ARCHIVE</text>
+  <text x="920" y="435" class="mono" font-size="9.5" font-weight="600" fill="#6A6963" text-anchor="end" letter-spacing="0.06em">ARCHIVE-TOOLS-V44</text>
+</svg>
