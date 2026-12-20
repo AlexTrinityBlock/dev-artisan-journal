@@ -32,7 +32,10 @@ export async function getPosts(lang: Lang): Promise<BlogPost[]> {
   const posts = await getCollection('blog');
   return posts
     .filter((post) => entryLang(post.id) === lang)
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+    .sort((a, b) => {
+      const diff = b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+      return diff !== 0 ? diff : entrySlug(a.id).localeCompare(entrySlug(b.id));
+    });
 }
 
 /** Sibling translation of the same article, when one exists. */

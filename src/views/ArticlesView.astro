@@ -95,6 +95,7 @@ const topTags = Object.entries(tagCounts)
                 data-page-size="10"
                 data-total-pages={String(Math.ceil(allPosts.length / 10))}
                 data-page-base={localeHref(lang, '/articles/page/')}
+                data-build-id={String(Date.now())}
               ></div>
 
               {allPosts.length > 10 && (
@@ -729,6 +730,7 @@ const topTags = Object.entries(tagCounts)
     const PAGE_SIZE = Number(sentinelEl?.getAttribute('data-page-size') || '10');
     const totalPages = Math.max(1, Number(sentinelEl?.getAttribute('data-total-pages') || '1'));
     const pageBase = sentinelEl?.getAttribute('data-page-base') || '/articles/page/';
+    const buildId = sentinelEl?.getAttribute('data-build-id') || '';
     const loadMoreLabel = paginationEl?.getAttribute('data-load-more-label') || 'Load more';
 
     let loadedPages = 1;
@@ -738,6 +740,11 @@ const topTags = Object.entries(tagCounts)
 
     const loadedPageSet = new Set([1]);
     const inFlightPages = new Map();
+    const seenHrefs = new Set(
+      postItems
+        .map((el) => el.querySelector('[data-href]')?.getAttribute('data-href'))
+        .filter(Boolean)
+    );
 
     function fetchPageNodes(pageNum) {
       if (loadedPageSet.has(pageNum)) {
@@ -747,7 +754,9 @@ const topTags = Object.entries(tagCounts)
         return inFlightPages.get(pageNum);
       }
 
-      const url = `${pageBase}${pageNum}/`;
+      const url = buildId
+        ? `${pageBase}${pageNum}/?v=${encodeURIComponent(buildId)}`
+        : `${pageBase}${pageNum}/`;
       const promise = fetch(url)
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -770,6 +779,11 @@ const topTags = Object.entries(tagCounts)
       if (loadedPageSet.has(pageNum) || !postsContainer) return;
       const fragment = document.createDocumentFragment();
       nodes.forEach((node) => {
+        const href = node.querySelector('[data-href]')?.getAttribute('data-href');
+        if (href) {
+          if (seenHrefs.has(href)) return;
+          seenHrefs.add(href);
+        }
         const cat = node.getAttribute('data-category');
         const visible = activeCategory === 'all' || cat === activeCategory;
         node.style.display = visible ? 'flex' : 'none';
