@@ -26,6 +26,9 @@ export interface PortfolioItem {
   stack: string;
   articlePath: string;
   articleLabel: string;
+  secondaryArticlePath?: string;
+  secondaryArticleTag?: string;
+  secondaryArticleLabel?: string;
   githubUrl: string;
   githubLabel: string;
   previews: PortfolioPreview[];
@@ -176,6 +179,9 @@ const en: CVData = {
       stack: 'Agent Skills · Claude Code Plugin · Markdown · GitHub Actions · MIT',
       articlePath: '/blog/2026/12-build-installable-agent-skill/',
       articleLabel: 'READ SYSTEM DEEP-DIVE',
+      secondaryArticlePath: '/blog/2026/12-know-your-artifact-philosophy/',
+      secondaryArticleTag: 'PHILOSOPHY //',
+      secondaryArticleLabel: 'READ DESIGN PHILOSOPHY',
       githubUrl: 'https://github.com/AlexTrinityBlock/know-your-artifact',
       githubLabel: 'VIEW ON GITHUB',
       previews: [
@@ -540,6 +546,9 @@ const zhHant: CVData = {
       stack: 'Agent Skills · Claude Code Plugin · Markdown · GitHub Actions · MIT',
       articlePath: '/zh-hant/blog/2026/12-build-installable-agent-skill/',
       articleLabel: '閱讀系統介紹文章',
+      secondaryArticlePath: '/zh-hant/blog/2026/12-know-your-artifact-philosophy/',
+      secondaryArticleTag: 'PHILOSOPHY //',
+      secondaryArticleLabel: '閱讀設計哲學',
       githubUrl: 'https://github.com/AlexTrinityBlock/know-your-artifact',
       githubLabel: '前往 GitHub 儲存庫',
       previews: [
@@ -904,6 +913,9 @@ const zhHans: CVData = {
       stack: 'Agent Skills · Claude Code Plugin · Markdown · GitHub Actions · MIT',
       articlePath: '/zh-hans/blog/2026/12-build-installable-agent-skill/',
       articleLabel: '阅读系统介绍文章',
+      secondaryArticlePath: '/zh-hans/blog/2026/12-know-your-artifact-philosophy/',
+      secondaryArticleTag: 'PHILOSOPHY //',
+      secondaryArticleLabel: '阅读设计哲学',
       githubUrl: 'https://github.com/AlexTrinityBlock/know-your-artifact',
       githubLabel: '前往 GitHub 仓库',
       previews: [
