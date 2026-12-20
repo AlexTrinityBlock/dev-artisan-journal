@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540">
+  <style>
+    text { font-family: Inter, "Noto Sans TC", "Noto Sans SC", "Microsoft JhengHei", system-ui, sans-serif; }
+  </style>
+
+  <!-- Background Paper -->
+  <rect width="1200" height="540" fill="#F0EFEB"/>
+
+  <!-- Outer Editorial Corner Registration Marks -->
+  <path d="M24 38 V24 H38 M1162 24 H1176 V38 M24 502 V516 H38 M1162 516 H1176 V502" fill="none" stroke="#C6C5BF" stroke-width="0.8"/>
+
+  <!-- Header -->
+  <text x="48" y="46" font-size="19" font-weight="700" fill="#1C1C1A" letter-spacing="-0.02em">One omni-model powers reasoning, simulation, and executable action</text>
+  <text x="48" y="65" font-size="11.5" font-weight="400" fill="#6A6963">Beginner mental model · 3 NVIDIA DLI course notebooks mapped onto a single Cosmos 3 backbone</text>
+  <line x1="48" y1="78" x2="1152" y2="78" stroke="#DEDDD6" stroke-width="0.9"/>
+  <!-- Hairline ruler ticks along header divider -->
+  <path d="M48 78 V82 M220 78 V81 M600 78 V82 M980 78 V81 M1152 78 V82" stroke="#C6C5BF" stroke-width="0.8"/>
+
+  <!-- Top Unified Band: Cosmos 3 Backbone -->
+  <rect x="48" y="96" width="1104" height="68" fill="#1C1C1A"/>
+  <!-- Subtle inner corner notches -->
+  <path d="M56 104 H64 M56 104 V112 M1144 104 H1136 M1144 104 V112 M56 156 H64 M56 156 V148 M1144 156 H1136 M1144 156 V148" fill="none" stroke="#4A4944" stroke-width="0.8"/>
+  <text x="76" y="121" font-size="9.5" font-weight="600" fill="#B0AFA9" letter-spacing="0.14em">UNIFIED BACKBONE · SINGLE CHECKPOINT</text>
+  <text x="76" y="146" font-size="18.5" font-weight="700" fill="#F0EFEB" letter-spacing="-0.015em">Cosmos 3 — One Omni-Model (Mixture-of-Transformers)</text>
+
+  <!-- Right-side compact tag inside top band -->
+  <rect x="896" y="116" width="230" height="28" fill="none" stroke="#4A4944" stroke-width="0.9"/>
+  <text x="1011" y="134" font-size="10" font-weight="600" fill="#DEDDD6" letter-spacing="0.12em" text-anchor="middle">REASON · GENERATE · ACT</text>
+
+  <!-- Hairline Connector Bus from Unified Band to 3 Columns -->
+  <line x1="600" y1="164" x2="600" y2="184" stroke="#1C1C1A" stroke-width="1.1"/>
+  <line x1="220" y1="184" x2="980" y2="184" stroke="#1C1C1A" stroke-width="1.1"/>
+  <circle cx="600" cy="184" r="3" fill="#1C1C1A"/>
+
+  <!-- Downward Stems + Crisp Arrows -->
+  <line x1="220" y1="184" x2="220" y2="201" stroke="#1C1C1A" stroke-width="1.1"/>
+  <polygon points="220,206 215.5,198 224.5,198" fill="#1C1C1A"/>
+
+  <line x1="600" y1="184" x2="600" y2="201" stroke="#4A4944" stroke-width="1.1"/>
+  <polygon points="600,206 595.5,198 604.5,198" fill="#4A4944"/>
+
+  <line x1="980" y1="184" x2="980" y2="201" stroke="#6A6963" stroke-width="1.1"/>
+  <polygon points="980,206 975.5,198 984.5,198" fill="#6A6963"/>
+
+  <!-- COLUMN 1: 01 / REASON -->
+  <g transform="translate(48,208)">
+    <rect width="344" height="232" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.9"/>
+    <rect width="344" height="4" fill="#1C1C1A"/>
+    <!-- Header row -->
+    <text x="20" y="30" font-size="14" font-weight="800" fill="#1C1C1A" letter-spacing="0.02em">01 / REASON</text>
+    <text x="324" y="29" font-size="9.5" font-weight="500" fill="#6A6963" text-anchor="end">01_world_reasoning.ipynb</text>
+    <line x1="20" y1="42" x2="324" y2="42" stroke="#DEDDD6" stroke-width="0.8"/>
+
+    <!-- Metaphor pill bar -->
+    <rect x="20" y="54" width="304" height="28" fill="#F7F6F3" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="32" y="72" font-size="11.5" font-weight="600" fill="#1C1C1A">Metaphor: "Eyes + Brain"</text>
+
+    <!-- Runtime spec -->
+    <text x="20" y="102" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="0.1em">RUNTIME</text>
+    <text x="20" y="118" font-size="11" font-weight="500" fill="#4A4944">NIM OpenAI-compatible API · Nano (8B)</text>
+
+    <line x1="20" y1="130" x2="324" y2="130" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+
+    <!-- Outputs -->
+    <text x="20" y="148" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="0.1em">KEY OUTPUTS</text>
+
+    <rect x="20" y="160" width="4" height="4" fill="#1C1C1A"/>
+    <text x="32" y="166" font-size="11.5" font-weight="400" fill="#1C1C1A">Detailed video caption</text>
+
+    <rect x="20" y="179" width="4" height="4" fill="#1C1C1A"/>
+    <text x="32" y="185" font-size="11.5" font-weight="400" fill="#1C1C1A">&lt;think&gt; next action &amp; subtask plan</text>
+
+    <rect x="20" y="198" width="4" height="4" fill="#1C1C1A"/>
+    <text x="32" y="204" font-size="11.5" font-weight="400" fill="#1C1C1A">Physical common sense reasoning</text>
+
+    <rect x="20" y="217" width="4" height="4" fill="#1C1C1A"/>
+    <text x="32" y="223" font-size="11.5" font-weight="400" fill="#1C1C1A">JSON bbox_2d detection (YOLO-like)</text>
+  </g>
+
+  <!-- COLUMN 2: 02 / GENERATE -->
+  <g transform="translate(428,208)">
+    <rect width="344" height="232" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.9"/>
+    <rect width="344" height="4" fill="#4A4944"/>
+    <!-- Header row -->
+    <text x="20" y="30" font-size="14" font-weight="800" fill="#1C1C1A" letter-spacing="0.02em">02 / GENERATE</text>
+    <text x="324" y="29" font-size="9.5" font-weight="500" fill="#6A6963" text-anchor="end">02_world_generation.ipynb</text>
+    <line x1="20" y1="42" x2="324" y2="42" stroke="#DEDDD6" stroke-width="0.8"/>
+
+    <!-- Metaphor bar -->
+    <rect x="20" y="54" width="304" height="28" fill="#F7F6F3" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="32" y="72" font-size="11.5" font-weight="600" fill="#1C1C1A">Metaphor: "Imagination / Simulator"</text>
+
+    <!-- Runtime spec -->
+    <text x="20" y="102" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="0.1em">RUNTIME</text>
+    <text x="20" y="118" font-size="11" font-weight="500" fill="#4A4944">2× H100 NVL (93.6 GiB each)</text>
+
+    <line x1="20" y1="130" x2="324" y2="130" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+
+    <!-- Outputs -->
+    <text x="20" y="148" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="0.1em">KEY OUTPUTS</text>
+
+    <rect x="20" y="160" width="4" height="4" fill="#4A4944"/>
+    <text x="32" y="166" font-size="11.5" font-weight="400" fill="#1C1C1A">T2V 720p 7s kitchen robot</text>
+
+    <rect x="20" y="179" width="4" height="4" fill="#4A4944"/>
+    <text x="32" y="185" font-size="11.5" font-weight="400" fill="#1C1C1A">I2V cliff landslide continuation</text>
+
+    <rect x="20" y="198" width="4" height="4" fill="#4A4944"/>
+    <text x="32" y="204" font-size="11.5" font-weight="400" fill="#1C1C1A">Canny edge-to-video transfer</text>
+  </g>
+
+  <!-- COLUMN 3: 03 / ACT -->
+  <g transform="translate(808,208)">
+    <rect width="344" height="232" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.9"/>
+    <rect width="344" height="4" fill="#6A6963"/>
+    <!-- Header row -->
+    <text x="20" y="30" font-size="14" font-weight="800" fill="#1C1C1A" letter-spacing="0.02em">03 / ACT</text>
+    <text x="324" y="29" font-size="9.5" font-weight="500" fill="#6A6963" text-anchor="end">03_action_generation.ipynb</text>
+    <line x1="20" y1="42" x2="324" y2="42" stroke="#DEDDD6" stroke-width="0.8"/>
+
+    <!-- Metaphor bar -->
+    <rect x="20" y="54" width="304" height="28" fill="#F7F6F3" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="32" y="72" font-size="11.5" font-weight="600" fill="#1C1C1A">Metaphor: "Steering + Muscles"</text>
+
+    <!-- Runtime spec -->
+    <text x="20" y="102" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="0.1em">RUNTIME</text>
+    <text x="20" y="118" font-size="11" font-weight="500" fill="#4A4944">domain: av · 10 FPS</text>
+
+    <line x1="20" y1="130" x2="324" y2="130" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+
+    <!-- Outputs -->
+    <text x="20" y="148" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="0.1em">KEY OUTPUTS</text>
+
+    <rect x="20" y="160" width="4" height="4" fill="#6A6963"/>
+    <text x="32" y="166" font-size="11.5" font-weight="400" fill="#1C1C1A">Inverse dynamics [60, 9]</text>
+
+    <rect x="20" y="179" width="4" height="4" fill="#6A6963"/>
+    <text x="32" y="185" font-size="11.5" font-weight="400" fill="#1C1C1A">(61, 4, 4) camera pose matrices</text>
+
+    <rect x="20" y="198" width="4" height="4" fill="#6A6963"/>
+    <text x="32" y="204" font-size="11.5" font-weight="400" fill="#1C1C1A">Language-conditioned right-turn policy</text>
+
+    <rect x="20" y="217" width="4" height="4" fill="#6A6963"/>
+    <text x="32" y="223" font-size="11.5" font-weight="400" fill="#1C1C1A">Policy rollout video</text>
+  </g>
+
+  <!-- Subtle Horizontal Flow Links between Columns (bottom cue) -->
+  <line x1="392" y1="324" x2="424" y2="324" stroke="#C6C5BF" stroke-width="1" stroke-dasharray="2 2"/>
+  <polygon points="428,324 421,320.5 421,327.5" fill="#8F8E88"/>
+  <line x1="772" y1="324" x2="804" y2="324" stroke="#C6C5BF" stroke-width="1" stroke-dasharray="2 2"/>
+  <polygon points="808,324 801,320.5 801,327.5" fill="#8F8E88"/>
+
+  <!-- Bottom Takeaway Bar -->
+  <rect x="48" y="458" width="1104" height="36" fill="#F7F6F3" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="600" y="481" font-size="12" font-weight="700" fill="#1C1C1A" text-anchor="middle" letter-spacing="0.01em">Understand the scene   →   Imagine what happens next   →   Output executable motion</text>
+
+  <!-- Footer Source Line -->
+  <text x="48" y="518" font-size="9.5" font-weight="500" fill="#8F8E88" letter-spacing="0.08em">CONCEPT ARCHITECTURE · NVIDIA DLI COSMOS 3 COURSE · 3 HANDS-ON NOTEBOOKS</text>
+  <text x="1152" y="518" font-size="9.5" font-weight="500" fill="#8F8E88" letter-spacing="0.08em" text-anchor="end">FIG. 01 · MONO-EDITORIAL</text>
+</svg>
