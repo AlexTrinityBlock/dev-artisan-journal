@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+  <rect width="960" height="460" rx="16" fill="#F0EFEB"/>
+  <!-- Subtle outer dual-chamfer hairline -->
+  <polygon points="18,16 930,16 942,28 942,444 30,444 18,432" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
+  <!-- Corner calibration ticks -->
+  <polyline points="18,34 18,16 36,16" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polyline points="924,444 942,444 942,426" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+
+  <!-- Card Header (Four-Piece Anatomy) -->
+  <text x="38" y="47" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="16.5" font-weight="700" fill="#1C1C1A" letter-spacing="-0.2">Taxonomy v1 將粗分類細化為 53 葉節點，並以 ppv@π₀ 門檻控管因果複審排程</text>
+  <text x="38" y="66" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="11" font-weight="400" fill="#8F8E88">上方：SCALE AI V0（41）→ AUTOFA V1（53，+13 / −1） · 下方：PPV@Π₀ 複審門檻與幾何平均權重預設</text>
+  <line x1="38" y1="78" x2="922" y2="78" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Diagram Content -->
+  
+  <!-- Section A: Taxonomy Evolution -->
+  <text x="38" y="101" font-family="DejaVu Sans Mono, Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#6A6963" letter-spacing="0.8">A · 分類學演化（最早未恢復失敗歸因原則）</text>
+
+  <!-- v0 Box -->
+  <rect x="38" y="114" width="196" height="122" rx="4" fill="#F6F5F1" stroke="#B0AFA9" stroke-width="0.9"/>
+  <text x="54" y="138" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">taxonomy_v0.json</text>
+  <text x="54" y="153" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9" fill="#8F8E88">Scale AI 附錄 B 原版</text>
+  <line x1="54" y1="164" x2="218" y2="164" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="54" y="196" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="23" font-weight="800" fill="#4A4944">41 葉節點</text>
+  <text x="54" y="219" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="8.8" fill="#6A6963">10 元件 · 粗粒度 OBS / OWN-RSN</text>
+
+  <!-- Evolution Arrow -->
+  <line x1="234" y1="175" x2="270" y2="175" stroke="#1C1C1A" stroke-width="1.3"/>
+  <polygon points="273,175 265,170.5 265,179.5" fill="#1C1C1A"/>
+  <text x="253" y="166" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700" fill="#1C1C1A">+13</text>
+  <text x="253" y="190" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#8F8E88">−1</text>
+
+  <!-- v1 Box -->
+  <rect x="276" y="114" width="646" height="122" rx="4" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="276" y="114" width="5" height="122" fill="#1C1C1A"/>
+  <text x="294" y="138" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#1C1C1A">taxonomy_v1.json</text>
+  <text x="430" y="138" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9.2" fill="#6A6963">AutoFA（+13 新增，−1 OWN-RSN）</text>
+  <text x="908" y="139" text-anchor="end" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="16" font-weight="800" fill="#1C1C1A">53 葉節點</text>
+  <line x1="294" y1="149" x2="908" y2="149" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <!-- Group 1: +5 Visual Observation -->
+  <text x="294" y="166" font-family="DejaVu Sans Mono, Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="8.2" font-weight="700" fill="#4A4944" letter-spacing="0.4">+5 視覺觀察 (OBS-*)</text>
+  
+      <rect x="294" y="172" width="62" height="19" rx="2.5" fill="#D8D7D1" stroke="#1C1C1A" stroke-width="0.6"/>
+      <text x="325" y="185.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#1C1C1A">OBS-STR</text>
+      <rect x="362" y="172" width="62" height="19" rx="2.5" fill="#D8D7D1" stroke="#1C1C1A" stroke-width="0.6"/>
+      <text x="393" y="185.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#1C1C1A">OBS-OBJ</text>
+      <rect x="430" y="172" width="62" height="19" rx="2.5" fill="#D8D7D1" stroke="#1C1C1A" stroke-width="0.6"/>
+      <text x="461" y="185.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#1C1C1A">OBS-VAL</text>
+      <rect x="498" y="172" width="62" height="19" rx="2.5" fill="#D8D7D1" stroke="#1C1C1A" stroke-width="0.6"/>
+      <text x="529" y="185.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#1C1C1A">OBS-TXT</text>
+      <rect x="566" y="172" width="62" height="19" rx="2.5" fill="#D8D7D1" stroke="#1C1C1A" stroke-width="0.6"/>
+      <text x="597" y="185.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#1C1C1A">OBS-LNK</text>
+
+  <!-- Group 3: +2 Grader Fault (right side of row 1) -->
+  <text x="688" y="166" font-family="DejaVu Sans Mono, Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="8.2" font-weight="700" fill="#1C1C1A" letter-spacing="0.4">+2 評分器錯誤 (GRD-*)</text>
+  
+      <rect x="688" y="172" width="74" height="19" rx="2.5" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.6"/>
+      <text x="725" y="185.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#F0EFEB">GRD-REF</text>
+      <rect x="770" y="172" width="74" height="19" rx="2.5" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.6"/>
+      <text x="807" y="185.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#F0EFEB">GRD-EQV</text>
+
+  <!-- Group 2: +6 Reasoning -->
+  <text x="294" y="206" font-family="DejaVu Sans Mono, Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="8.2" font-weight="700" fill="#4A4944" letter-spacing="0.4">+6 推理錯誤 (取代 OWN-RSN)</text>
+  
+      <rect x="294" y="212" width="92" height="18" rx="2.5" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="0.6"/>
+      <text x="340" y="224.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#1C1C1A">RSN-CMS</text>
+      <rect x="393" y="212" width="92" height="18" rx="2.5" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="0.6"/>
+      <text x="439" y="224.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#1C1C1A">RSN-SOB</text>
+      <rect x="492" y="212" width="92" height="18" rx="2.5" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="0.6"/>
+      <text x="538" y="224.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#1C1C1A">RSN-UAI</text>
+      <rect x="591" y="212" width="92" height="18" rx="2.5" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="0.6"/>
+      <text x="637" y="224.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#1C1C1A">RSN-INF</text>
+      <rect x="690" y="212" width="92" height="18" rx="2.5" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="0.6"/>
+      <text x="736" y="224.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#1C1C1A">RSN-STM</text>
+      <rect x="789" y="212" width="92" height="18" rx="2.5" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="0.6"/>
+      <text x="835" y="224.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#1C1C1A">RSN-OTH</text>
+
+  <!-- Horizontal Divider between Top & Bottom -->
+  <line x1="38" y1="254" x2="922" y2="254" stroke="#DEDDD6" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+  <!-- Section B: ppv@pi0 Review Scheduling Gate (left, x=38..552) -->
+  <text x="38" y="275" font-family="DejaVu Sans Mono, Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#6A6963" letter-spacing="0.8">B · 偵測器複審排程門檻（基準失敗率 π₀ = 0.30）</text>
+
+  <!-- Continuous axis bar 0.0 -> 1.0 -->
+  <rect x="38" y="294" width="204" height="24" fill="#D8D7D1" stroke="#B0AFA9" stroke-width="0.7"/>
+  <rect x="242" y="294" width="153" height="24" fill="#B0AFA9" stroke="#6A6963" stroke-width="0.7"/>
+  <rect x="395" y="294" width="153" height="24" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.7"/>
+
+  <!-- Scale ticks -->
+  <g font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="700" fill="#4A4944">
+    <text x="38" y="332">0.00</text>
+    <text x="242" y="332" text-anchor="middle">0.40</text>
+    <text x="395" y="332" text-anchor="middle">0.70</text>
+    <text x="548" y="332" text-anchor="end">1.00</text>
+  </g>
+  <line x1="242" y1="288" x2="242" y2="322" stroke="#1C1C1A" stroke-width="1" stroke-dasharray="2 2"/>
+  <line x1="395" y1="288" x2="395" y2="322" stroke="#1C1C1A" stroke-width="1" stroke-dasharray="2 2"/>
+
+  <!-- Bar inner labels -->
+  <text x="140" y="310" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">&lt; 0.40</text>
+  <text x="318.5" y="310" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">0.40 – 0.70</text>
+  <text x="471.5" y="310" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">≥ 0.70</text>
+
+  <!-- 3 Action cards beneath axis -->
+  <rect x="38" y="344" width="162" height="54" rx="3" fill="#F6F5F1" stroke="#B0AFA9" stroke-width="0.8"/>
+  <text x="48" y="365" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9.8" font-weight="700" fill="#1C1C1A">暫緩並優先修復</text>
+  <text x="48" y="384" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="8.6" fill="#6A6963">ppv@π₀ &lt; 0.40 · 先提升精確率</text>
+
+  <rect x="212" y="344" width="162" height="54" rx="3" fill="#F6F5F1" stroke="#6A6963" stroke-width="0.8"/>
+  <text x="222" y="365" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9.8" font-weight="700" fill="#1C1C1A">診斷抽樣（最多 3 筆）</text>
+  <text x="222" y="384" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="8.6" fill="#6A6963">0.40–0.70 · 診斷或修復</text>
+
+  <rect x="386" y="344" width="162" height="54" rx="3" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.8"/>
+  <text x="396" y="365" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9.8" font-weight="700" fill="#F0EFEB">標準因果複審</text>
+  <text x="396" y="384" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="8.6" fill="#D8D7D1">≥ 0.70 · 排程獨立評判複審</text>
+
+  <!-- Vertical separator between B & C -->
+  <line x1="576" y1="266" x2="576" y2="402" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Section C: Geometric Mean Weight Presets (right, x=600..922) -->
+  <text x="600" y="275" font-family="DejaVu Sans Mono, Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#6A6963" letter-spacing="0.8">C · 幾何平均排序權重預設</text>
+
+  <!-- Legend -->
+  <g transform="translate(600, 294)" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#4A4944">
+    <rect x="0" y="0" width="9" height="9" fill="#1C1C1A"/>
+    <text x="14" y="8">ppv@π₀</text>
+    <rect x="86" y="0" width="9" height="9" fill="#6A6963"/>
+    <text x="100" y="8">task_recall</text>
+    <rect x="196" y="0" width="9" height="9" fill="#B0AFA9"/>
+    <text x="210" y="8">behavior_purity</text>
+  </g>
+
+  <!-- Stacked bar 1: Recall preset [20, 50, 30] -> total width 322 -->
+  <text x="600" y="328" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9.8" font-weight="700" fill="#1C1C1A">Recall 召回（預設）</text>
+  <text x="922" y="328" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#4A4944">[20, 50, 30]</text>
+  <rect x="600" y="335" width="64.4" height="22" fill="#1C1C1A"/>
+  <rect x="664.4" y="335" width="161" height="22" fill="#6A6963"/>
+  <rect x="825.4" y="335" width="96.6" height="22" fill="#B0AFA9"/>
+  <text x="632.2" y="350" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#F0EFEB">20</text>
+  <text x="744.9" y="350" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#F0EFEB">50</text>
+  <text x="873.7" y="350" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#1C1C1A">30</text>
+
+  <!-- Stacked bar 2: Precision preset [50, 20, 30] -->
+  <text x="600" y="376" font-family="Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9.8" font-weight="700" fill="#1C1C1A">Precision 精確</text>
+  <text x="922" y="376" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#4A4944">[50, 20, 30]</text>
+  <rect x="600" y="383" width="161" height="22" fill="#1C1C1A"/>
+  <rect x="761" y="383" width="64.4" height="22" fill="#6A6963"/>
+  <rect x="825.4" y="383" width="96.6" height="22" fill="#B0AFA9"/>
+  <text x="680.5" y="398" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#F0EFEB">50</text>
+  <text x="793.2" y="398" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#F0EFEB">20</text>
+  <text x="873.7" y="398" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#1C1C1A">30</text>
+  
+
+  <!-- Card Footer / Source Line -->
+  <line x1="38" y1="416" x2="922" y2="416" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="38" y="434" font-family="DejaVu Sans Mono, Noto Sans CJK TC, DejaVu Sans, sans-serif" font-size="9" font-weight="500" fill="#8F8E88" letter-spacing="0.7">分類學與評分規範 · ARXIV:2607.28802 · NVIDIA/AUTOFA TAXONOMY_V1.JSON 與 DEFAULTS.TOML</text>
+  <text x="922" y="434" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#B0AFA9" letter-spacing="0.6">ALEX-TRINITY · MONO</text>
+</svg>
