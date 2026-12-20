@@ -1128,17 +1128,18 @@ const mapLabel = data.dispatch.mapLabel;
     font-weight: 700;
   }
 
-  /* ── Completed Training & Courses Grid ─────────────────────── */
+  /* ── Completed Training & Courses (1 Row · 1 Column) ──────── */
   .training-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 16px;
   }
 
   .training-card {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    display: grid;
+    grid-template-columns: minmax(240px, 320px) 1fr;
+    gap: 24px;
+    align-items: center;
     padding: 20px;
     background: var(--mono-paper);
     border: 0.7px solid var(--mono-grid);
@@ -1146,11 +1147,8 @@ const mapLabel = data.dispatch.mapLabel;
   }
 
   .training-card--featured {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(280px, 380px) 1fr;
-    gap: 24px;
-    align-items: center;
+    grid-column: auto;
+    grid-template-columns: minmax(260px, 360px) 1fr;
   }
 
   .training-thumb-link {
@@ -1268,11 +1266,13 @@ const mapLabel = data.dispatch.mapLabel;
       grid-template-columns: 1fr;
     }
 
+    .training-card,
     .training-card--featured {
       grid-column: auto;
       display: flex;
       flex-direction: column;
       align-items: stretch;
+      gap: 16px;
     }
   }
 
