@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="Vast.ai WebRTC Remote Streaming and NAT Port Mapping Topology">
+  <defs>
+    <style>
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrow-mid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#4A4944"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#6E6E68"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas background & outer hairline frame -->
+  <rect x="0" y="0" width="1200" height="480" fill="#FAFAFA"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="478.5" fill="none" stroke="#D4D4CF" stroke-width="0.9"/>
+
+  <!-- Subtle corner registration brackets -->
+  <path d="M14,26 L14,14 L26,14" fill="none" stroke="#B0AFA9" stroke-width="0.8"/>
+  <path d="M1174,14 L1186,14 L1186,26" fill="none" stroke="#B0AFA9" stroke-width="0.8"/>
+  <path d="M14,454 L14,466 L26,466" fill="none" stroke="#B0AFA9" stroke-width="0.8"/>
+  <path d="M1174,466 L1186,466 L1186,454" fill="none" stroke="#B0AFA9" stroke-width="0.8"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="mono" font-size="9.5" font-weight="600" letter-spacing="1.4" fill="#6E6E68">TOPOLOGY // REMOTE STREAMING &amp; NAT PORT MAPPING</text>
+  <text x="1164" y="38" class="mono" font-size="9.5" font-weight="500" letter-spacing="1.1" fill="#8F8E88" text-anchor="end">VAST.AI · ISAAC SIM 6.0.1</text>
+  <text x="36" y="63" class="sans" font-size="19" font-weight="700" letter-spacing="-0.35" fill="#1C1C1A">Three mapped ports bridge local WebRTC client to headless RTX 5090 container</text>
+
+  <!-- Header hairline divider with column tick marks -->
+  <line x1="36" y1="78" x2="1164" y2="78" stroke="#D4D4CF" stroke-width="0.8"/>
+  <line x1="36" y1="75" x2="36" y2="81" stroke="#8F8E88" stroke-width="0.9"/>
+  <line x1="366" y1="75" x2="366" y2="81" stroke="#8F8E88" stroke-width="0.9"/>
+  <line x1="798" y1="75" x2="798" y2="81" stroke="#8F8E88" stroke-width="0.9"/>
+  <line x1="1164" y1="75" x2="1164" y2="81" stroke="#8F8E88" stroke-width="0.9"/>
+
+  <!-- ==================== COLUMN 1: LOCAL WORKSTATION ==================== -->
+  <rect x="36" y="98" width="278" height="320" fill="#FFFFFF" stroke="#D4D4CF" stroke-width="0.9"/>
+  <path d="M36,108 L36,98 L46,98" fill="none" stroke="#1C1C1A" stroke-width="1.1"/>
+  <path d="M304,98 L314,98 L314,108" fill="none" stroke="#1C1C1A" stroke-width="1.1"/>
+  <path d="M36,408 L36,418 L46,418" fill="none" stroke="#1C1C1A" stroke-width="1.1"/>
+  <path d="M304,418 L314,418 L314,408" fill="none" stroke="#1C1C1A" stroke-width="1.1"/>
+
+  <text x="54" y="121" class="mono" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#6E6E68">01 // LOCAL WORKSTATION</text>
+  <text x="54" y="138" class="sans" font-size="11" font-weight="400" fill="#8F8E88">Operator machine &amp; client endpoints</text>
+  <line x1="54" y1="148" x2="296" y2="148" stroke="#E4E3DC" stroke-width="0.7"/>
+
+  <!-- Box A: SSH Terminal -->
+  <rect x="54" y="162" width="242" height="86" fill="#FAFAFA" stroke="#1C1C1A" stroke-width="1.0"/>
+  <circle cx="69" cy="182" r="3" fill="#6E6E68"/>
+  <text x="79" y="186" class="sans" font-size="13" font-weight="700" fill="#1C1C1A">SSH Terminal</text>
+  <text x="66" y="206" class="sans" font-size="10.5" fill="#6E6E68">Remote shell &amp; Kit startup control</text>
+  <rect x="66" y="216" width="218" height="22" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="76" y="231" class="mono" font-size="10" font-weight="600" fill="#1C1C1A">$ ./runheadless.sh</text>
+
+  <!-- Box B: WebRTC Streaming Client -->
+  <rect x="54" y="270" width="242" height="128" fill="#FAFAFA" stroke="#1C1C1A" stroke-width="1.2"/>
+  <circle cx="69" cy="291" r="3.2" fill="#1C1C1A"/>
+  <text x="79" y="295" class="sans" font-size="13" font-weight="700" fill="#1C1C1A">Isaac Sim WebRTC</text>
+  <text x="66" y="314" class="sans" font-size="11.5" font-weight="600" fill="#4A4944">Streaming Client 2.0.0</text>
+  <line x1="66" y1="326" x2="284" y2="326" stroke="#E4E3DC" stroke-width="0.7"/>
+
+  <!-- OS support pills -->
+  <rect x="66" y="337" width="66" height="21" rx="2" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="99" y="351" class="mono" font-size="9.2" font-weight="600" fill="#4A4944" text-anchor="middle">Windows</text>
+  <rect x="139" y="337" width="54" height="21" rx="2" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="166" y="351" class="mono" font-size="9.2" font-weight="600" fill="#4A4944" text-anchor="middle">Linux</text>
+  <rect x="200" y="337" width="58" height="21" rx="2" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="229" y="351" class="mono" font-size="9.2" font-weight="600" fill="#4A4944" text-anchor="middle">macOS</text>
+
+  <text x="66" y="381" class="sans" font-size="9.8" fill="#8F8E88">Connects via host IP + mapped ports</text>
+
+  <!-- ==================== COLUMN 2: VAST.AI HOST NAT MAPPING ==================== -->
+  <rect x="366" y="98" width="380" height="320" fill="#F4F3EF" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="4 3"/>
+
+  <text x="384" y="121" class="mono" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#6E6E68">02 // VAST.AI HOST NAT MAPPING</text>
+  <rect x="384" y="130" width="212" height="22" rx="2" fill="#1C1C1A"/>
+  <text x="490" y="145" class="mono" font-size="10.2" font-weight="700" fill="#FAFAFA" text-anchor="middle">Public IP: 192.234.50.233</text>
+
+  <!-- Vertical subtle guide inside NAT column -->
+  <line x1="556" y1="164" x2="556" y2="380" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+
+  <!-- Instance Port Range note -->
+  <rect x="424" y="386" width="264" height="21" rx="2" fill="#FFFFFF" stroke="#D4D4CF" stroke-width="0.7"/>
+  <text x="556" y="400" class="mono" font-size="9.2" font-weight="600" fill="#6E6E68" text-anchor="middle">Instance Port Range: 2909–2962</text>
+
+  <!-- ==================== COLUMN 3: DOCKER CONTAINER ==================== -->
+  <rect x="798" y="98" width="366" height="320" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+  <path d="M798,108 L798,98 L808,98" fill="none" stroke="#1C1C1A" stroke-width="1.4"/>
+  <path d="M1154,98 L1164,98 L1164,108" fill="none" stroke="#1C1C1A" stroke-width="1.4"/>
+  <path d="M798,408 L798,418 L808,418" fill="none" stroke="#1C1C1A" stroke-width="1.4"/>
+  <path d="M1154,418 L1164,418 L1164,408" fill="none" stroke="#1C1C1A" stroke-width="1.4"/>
+
+  <text x="816" y="121" class="mono" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#6E6E68">03 // DOCKER CONTAINER</text>
+  <text x="816" y="142" class="mono" font-size="11.8" font-weight="700" fill="#1C1C1A">nvcr.io/nvidia/isaac-sim:6.0.1</text>
+
+  <!-- Top meta bar -->
+  <rect x="816" y="154" width="330" height="29" rx="2" fill="#F0EFEB" stroke="#D4D4CF" stroke-width="0.8"/>
+  <text x="981" y="172" class="mono" font-size="9.1" font-weight="600" fill="#1C1C1A" text-anchor="middle">RTX 5090 (32 GB · NVENC) · 100 GB Disk · CUDA ≥ 12.4</text>
+
+  <!-- Environment pills -->
+  <text x="816" y="206" class="mono" font-size="8.6" font-weight="600" letter-spacing="1.1" fill="#8F8E88">ENVIRONMENT &amp; LAUNCH CONFIG</text>
+  <rect x="816" y="216" width="150" height="26" rx="2" fill="#FAFAFA" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="891" y="233" class="mono" font-size="9.8" font-weight="600" fill="#1C1C1A" text-anchor="middle">ACCEPT_EULA=Y</text>
+
+  <rect x="974" y="216" width="172" height="26" rx="2" fill="#FAFAFA" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="1060" y="233" class="mono" font-size="9.8" font-weight="600" fill="#1C1C1A" text-anchor="middle">PRIVACY_CONSENT=Y</text>
+
+  <rect x="816" y="250" width="330" height="26" rx="2" fill="#FAFAFA" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="981" y="267" class="mono" font-size="9.8" font-weight="600" fill="#1C1C1A" text-anchor="middle">On-start: tail -f /dev/null</text>
+
+  <text x="816" y="294" class="sans" font-size="9.8" fill="#8F8E88">Keeps container idle for SSH attach &amp; manual launch</text>
+
+  <!-- Live Viewport Stats Box (inverted editorial dark block) -->
+  <rect x="816" y="310" width="330" height="90" rx="2" fill="#1C1C1A"/>
+  <circle cx="834" cy="329" r="3" fill="#F0EFEB"/>
+  <text x="844" y="332" class="mono" font-size="8.6" font-weight="600" letter-spacing="1.1" fill="#B0AFA9">LIVE VIEWPORT STATS</text>
+  <text x="832" y="354" class="sans" font-size="13.5" font-weight="700" fill="#F0EFEB">RTX - Real-Time 2.0</text>
+  <line x1="832" y1="366" x2="1130" y2="366" stroke="#2E2D29" stroke-width="0.9"/>
+  <text x="832" y="387" class="mono" font-size="11.5" font-weight="700" fill="#F0EFEB">1280×720</text>
+  <text x="981" y="387" class="mono" font-size="11.5" font-weight="700" fill="#F0EFEB" text-anchor="middle">59.99 FPS</text>
+  <text x="1130" y="387" class="mono" font-size="11.5" font-weight="600" fill="#B0AFA9" text-anchor="end">16.67 ms</text>
+
+  <!-- ==================== PORT MAPPING FLOW ARROWS (ON TOP) ==================== -->
+  <!-- Flow 1: SSH Control (:2909 -> 22/tcp) -->
+  <line x1="296" y1="205" x2="795" y2="205" stroke="#6E6E68" stroke-width="1.0" marker-end="url(#arrow-muted)"/>
+  <circle cx="296" cy="205" r="3" fill="#6E6E68"/>
+  <text x="556" y="185" class="mono" font-size="8.8" font-weight="700" letter-spacing="1.1" fill="#6E6E68" text-anchor="middle">SSH CONTROL</text>
+  <rect x="438" y="192" width="236" height="26" rx="13" fill="#FFFFFF" stroke="#6E6E68" stroke-width="1.0"/>
+  <text x="556" y="209" class="mono" font-size="10.8" font-weight="700" fill="#1C1C1A" text-anchor="middle">:2909 → 22/tcp</text>
+
+  <!-- Flow 2: WebRTC Signaling (:2962 -> 49100/tcp) -->
+  <line x1="296" y1="298" x2="795" y2="298" stroke="#4A4944" stroke-width="1.1" marker-end="url(#arrow-mid)"/>
+  <circle cx="296" cy="298" r="3" fill="#4A4944"/>
+  <text x="556" y="278" class="mono" font-size="8.8" font-weight="700" letter-spacing="1.1" fill="#4A4944" text-anchor="middle">WEBRTC SIGNALING</text>
+  <rect x="438" y="285" width="236" height="26" rx="13" fill="#FFFFFF" stroke="#4A4944" stroke-width="1.1"/>
+  <text x="556" y="302" class="mono" font-size="10.8" font-weight="700" fill="#1C1C1A" text-anchor="middle">:2962 → 49100/tcp</text>
+
+  <!-- Flow 3: WebRTC Media Stream (:2957 -> 47998/udp) — Hero Stream -->
+  <line x1="798" y1="358" x2="299" y2="358" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow-dark)"/>
+  <circle cx="798" cy="358" r="3.4" fill="#1C1C1A"/>
+  <text x="556" y="338" class="mono" font-size="8.8" font-weight="700" letter-spacing="1.1" fill="#1C1C1A" text-anchor="middle">WEBRTC MEDIA STREAM</text>
+  <rect x="438" y="345" width="236" height="26" rx="13" fill="#1C1C1A"/>
+  <text x="556" y="362" class="mono" font-size="10.8" font-weight="700" fill="#FAFAFA" text-anchor="middle">:2957 → 47998/udp</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="436" x2="1164" y2="436" stroke="#D4D4CF" stroke-width="0.7"/>
+  <text x="36" y="456" class="mono" font-size="9" font-weight="500" letter-spacing="0.8" fill="#8F8E88">TOPOLOGY DIAGRAM · VAST.AI NAT FORWARDING · ISAAC SIM 6.0.1 · WEBRTC CLIENT 2.0.0</text>
+  <text x="1164" y="456" class="mono" font-size="9" font-weight="500" letter-spacing="0.8" fill="#8F8E88" text-anchor="end">SOLID = ACTIVE CHANNEL · DASHED = HOST NAT BOUNDARY</text>
+</svg>
