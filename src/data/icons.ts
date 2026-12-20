@@ -69,6 +69,51 @@ export function skillIcon(name: string): string {
   return 'code';
 }
 
+const SKILL_BRAND_ICONS: [string, string][] = [
+  ['vLLM', '/images/tech/vllm.avif'],
+  ['LangGraph', '/images/tech/langgraph.svg'],
+  ['HAMi', '/images/tech/hami.svg'],
+  ['GPU Operator', '/images/tech/nvidia.svg'],
+  ['PyTorch', '/images/tech/pytorch.svg'],
+  ['TensorFlow', '/images/tech/tensorflow.svg'],
+  ['Spring Boot', '/images/tech/springboot.svg'],
+  ['Java', '/images/tech/java.svg'],
+  ['FastAPI', '/images/tech/fastapi.svg'],
+  ['Python', '/images/tech/python.svg'],
+  ['Node.js', '/images/tech/nodejs.svg'],
+  ['RabbitMQ', '/images/tech/rabbitmq.svg'],
+  ['Django', '/images/tech/django.svg'],
+  ['Flask', '/images/tech/flask.svg'],
+  ['PHP', '/images/tech/php.svg'],
+  ['Laravel', '/images/tech/laravel.svg'],
+  ['Kubernetes', '/images/tech/kubernetes.svg'],
+  ['AWS', '/images/tech/aws.svg'],
+  ['Google Cloud', '/images/tech/gcp.svg'],
+  ['Terraform', '/images/tech/terraform.svg'],
+  ['Docker', '/images/tech/docker.svg'],
+  ['Podman', '/images/tech/podman.svg'],
+  ['PostgreSQL', '/images/tech/postgresql.svg'],
+  ['SQL Server', '/images/tech/sqlserver.svg'],
+  ['MongoDB', '/images/tech/mongodb.svg'],
+  ['MySQL', '/images/tech/mysql.svg'],
+  ['Longhorn', '/images/tech/longhorn.svg'],
+  ['MinIO', '/images/tech/minio.svg'],
+  ['SeaweedFS', '/images/tech/seaweedfs.avif'],
+  ['RustFS', '/images/tech/rustfs.avif'],
+  ['Redis', '/images/tech/redis.svg'],
+];
+
+// Return every matching brand icon for a skill label (e.g., "FastAPI / Python" -> [fastapi, python]).
+export function skillBrandIcons(name: string): string[] {
+  const hits: string[] = [];
+  for (const [needle, path] of SKILL_BRAND_ICONS) {
+    if (name.includes(needle) && !hits.includes(path)) {
+      hits.push(path);
+    }
+  }
+  return hits;
+}
+
 const ENTRY_ICONS: Record<string, string> = {
   'NODE // CURRENT': 'sparkles',
   'NODE // TECHNICAL TRAINING': 'presentation',
@@ -81,4 +126,18 @@ const ENTRY_ICONS: Record<string, string> = {
 
 export function entryIcon(tag: string): string {
   return ENTRY_ICONS[tag] ?? 'code';
+}
+
+const ENTRY_ORG_LOGOS: Record<string, string> = {
+  'NODE // CURRENT': '/images/orgs/tsti.avif',
+  'NODE // TECHNICAL TRAINING': '/images/orgs/gtalent.avif',
+  'NODE // ACADEMIC ADVISORY': '/images/orgs/ncyu.avif',
+  'NODE // NATIONAL CYBER SECURITY': '/images/orgs/nics.avif',
+  'NODE // CLOUD ARCHITECTURE': '/images/orgs/acer-aeb.svg',
+  'NODE // RESEARCH & THESIS': '/images/orgs/ncyu.avif',
+  'NODE // EARLY CAREER': '/images/orgs/ticrown.svg',
+};
+
+export function entryOrgLogo(tag: string): string | undefined {
+  return ENTRY_ORG_LOGOS[tag];
 }

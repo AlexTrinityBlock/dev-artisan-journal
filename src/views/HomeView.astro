@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { getCV } from '../data/cv';
-import { entryIcon, skillIcon } from '../data/icons';
+import { entryIcon, entryOrgLogo, skillBrandIcons, skillIcon } from '../data/icons';
 import { langMeta, type Lang } from '../i18n/config';
 import { useTranslations } from '../i18n/ui';
 import { localeHref } from '../i18n/utils';
@@ -277,6 +277,76 @@ const mapLabel = data.dispatch.mapLabel;
       </div>
     </section>
 
+    <!-- ════════ COMPLETED TRAINING & COURSES ════════ -->
+    <section class="section-block">
+      <div class="section-head">
+        <span class="head-tag">{data.sections.training.tag}</span>
+        <h2 class="head-title head-title-icon">
+          <Icon name="graduation-cap" class="head-icon" size={22} />
+          <span>{data.sections.training.title}</span>
+        </h2>
+        {data.sections.training.desc && <p class="head-desc">{data.sections.training.desc}</p>}
+      </div>
+
+      <div class="training-grid">
+        {data.training.map((item, idx) => {
+          const href = item.external ? item.url : `${baseUrl}${item.url}`;
+          const isFeatured = data.training.length % 2 === 1 && idx === 0;
+          return (
+            <article class={`training-card${isFeatured ? ' training-card--featured' : ''}`}>
+              <a
+                href={href}
+                {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                class="training-thumb-link"
+                title={item.title}
+              >
+                <img
+                  src={`${baseUrl}${item.image}`}
+                  alt={item.title}
+                  loading="lazy"
+                  class="training-thumb-img"
+                />
+              </a>
+
+              <div class="training-card-body">
+                <div class="training-meta-row">
+                  <span class="card-tag">{item.tag}</span>
+                  <span class="training-date">{item.date}</span>
+                </div>
+
+                <div class="training-issuer">{item.issuer}</div>
+
+                <h3 class="training-title">
+                  <a
+                    href={href}
+                    {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    class="training-title-link"
+                  >
+                    {item.title}
+                  </a>
+                </h3>
+
+                <p class="training-desc">{item.description}</p>
+
+                <div class="training-footer-rail">
+                  <span class="training-meta-note">{item.meta}</span>
+                  <a
+                    href={href}
+                    {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    class="mono-btn-chamfer training-action-btn"
+                  >
+                    <span class="chamfer-inner">
+                      <span class="btn-label">{item.urlLabel}{item.external ? ' [↗]' : ''}</span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
     <!-- ════════ TECHNICAL SKILLS MATRIX ════════ -->
     <section class="section-block">
       <div class="section-head">
@@ -299,15 +369,28 @@ const mapLabel = data.dispatch.mapLabel;
                   <h3 class="group-title">{group.title}</h3>
                 </div>
                 <div class="group-skills-stack">
-                  {group.skills.map((skill) => (
-                    <div class="skill-row">
-                      <span class="skill-name">
-                        <Icon name={skillIcon(skill.name)} class="skill-icon" size={13} />
-                        {skill.name}
-                      </span>
-                      <span class="skill-level">{skill.level}</span>
-                    </div>
-                  ))}
+                  {group.skills.map((skill) => {
+                    const brands = skillBrandIcons(skill.name);
+                    return (
+                      <div class="skill-row">
+                        <span class="skill-name">
+                          {brands.length > 0
+                            ? brands.map((src) => (
+                                <img
+                                  class="skill-brand-icon"
+                                  src={`${baseUrl}${src}`}
+                                  alt=""
+                                  aria-hidden="true"
+                                  loading="lazy"
+                                />
+                              ))
+                            : <Icon name={skillIcon(skill.name)} class="skill-icon" size={13} />}
+                          {skill.name}
+                        </span>
+                        <span class="skill-level">{skill.level}</span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -348,7 +431,14 @@ const mapLabel = data.dispatch.mapLabel;
                   {entry.tag}
                 </span>
                 <span class="entry-period">{entry.period}</span>
-                <span class="entry-company">{entry.company}</span>
+                <div class="entry-company-row">
+                  {entryOrgLogo(entry.tag) && (
+                    <span class="entry-org-thumb">
+                      <img src={`${baseUrl}${entryOrgLogo(entry.tag)}`} alt={entry.company} loading="lazy" />
+                    </span>
+                  )}
+                  <span class="entry-company">{entry.company}</span>
+                </div>
                 <span class="entry-location">{entry.location}</span>
                 <span class="entry-role">
                   <span class="chamfer-inner">{entry.role}</span>
@@ -1038,6 +1128,154 @@ const mapLabel = data.dispatch.mapLabel;
     font-weight: 700;
   }
 
+  /* ── Completed Training & Courses Grid ─────────────────────── */
+  .training-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .training-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    background: var(--mono-paper);
+    border: 0.7px solid var(--mono-grid);
+    min-width: 0;
+  }
+
+  .training-card--featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(280px, 380px) 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .training-thumb-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .training-thumb-link:hover {
+    opacity: 0.92;
+  }
+
+  .training-thumb-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    background: #fff;
+    border: 0.7px solid var(--mono-grid);
+    padding: 6px;
+  }
+
+  .training-card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    min-width: 0;
+  }
+
+  .training-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .training-meta-row .card-tag {
+    margin-bottom: 0;
+    font-size: 9.5px;
+  }
+
+  .training-date {
+    font-family: var(--mono-font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--mono-muted);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .training-issuer {
+    font-family: var(--mono-font-mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--mono-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .training-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--mono-ink);
+    line-height: 1.32;
+    margin: 0 0 10px 0;
+    letter-spacing: -0.015em;
+  }
+
+  .training-title-link {
+    color: var(--mono-ink);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .training-title-link:hover {
+    color: var(--mono-l2);
+  }
+
+  .training-desc {
+    font-size: 13.5px;
+    line-height: 1.68;
+    color: var(--mono-l2);
+    margin: 0 0 16px 0;
+    flex-grow: 1;
+  }
+
+  .training-footer-rail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 0.7px dashed var(--mono-grid);
+    flex-wrap: wrap;
+  }
+
+  .training-meta-note {
+    font-family: var(--mono-font-mono);
+    font-size: 9.5px;
+    color: var(--mono-muted);
+    line-height: 1.35;
+  }
+
+  .training-action-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .training-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .training-card--featured {
+      grid-column: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
   /* ── Skills Category List (2-Column Split: Skills Left / Synopsis Right) ── */
   .skills-category-list {
     display: flex;
@@ -1101,9 +1339,18 @@ const mapLabel = data.dispatch.mapLabel;
   .skill-name {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 5px;
     font-weight: 600;
     color: var(--mono-ink);
+  }
+
+  .skill-brand-icon {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    flex-shrink: 0;
+    display: inline-block;
+    opacity: 0.85;
   }
 
   .skill-level {
@@ -1186,12 +1433,39 @@ const mapLabel = data.dispatch.mapLabel;
     letter-spacing: 0.04em;
   }
 
+  .entry-company-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .entry-org-thumb {
+    width: 44px;
+    height: 30px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 0.7px solid var(--mono-grid);
+    padding: 3px;
+  }
+
+  .entry-org-thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
   .entry-company {
     font-size: 13px;
     font-weight: 700;
     color: var(--mono-l2);
     line-height: 1.35;
-    margin-bottom: 4px;
   }
 
   .entry-location {

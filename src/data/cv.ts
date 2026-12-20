@@ -45,6 +45,19 @@ export interface Certification {
   meta: string;
 }
 
+export interface TrainingItem {
+  tag: string;
+  title: string;
+  issuer: string;
+  date: string;
+  image: string;
+  description: string;
+  url: string;
+  urlLabel: string;
+  external?: boolean;
+  meta: string;
+}
+
 export interface SkillGroup {
   tag: string;
   title: string;
@@ -77,12 +90,14 @@ export interface CVData {
   sections: {
     portfolio: SectionHead;
     certs: SectionHead;
+    training: SectionHead;
     skills: SectionHead;
     timeline: SectionHead;
     dispatch: SectionHead;
   };
   portfolio: PortfolioItem[];
   certs: Certification[];
+  training: TrainingItem[];
   skillGroups: SkillGroup[];
   timeline: TimelineEntry[];
   dispatch: {
@@ -132,16 +147,21 @@ const en: CVData = {
       tag: '// 01 · VERIFIED CREDENTIALS',
       title: 'Five Verified Certifications, Training Course Passed & IEEE Peer-Reviewed Publication',
     },
+    training: {
+      tag: '// 02 · COMPLETED TRAINING & COURSES',
+      title: 'Completed Training & Specialized Courses',
+      desc: 'Self-paced labs and hands-on courses covering Physical AI world models, LLM fine-tuning, AI agents, and MCP.',
+    },
     skills: {
-      tag: '// 02 · PRODUCTION TECHNICAL TAXONOMY',
+      tag: '// 03 · PRODUCTION TECHNICAL TAXONOMY',
       title: 'End-to-End Technology Stack & Infrastructure Tools',
     },
     timeline: {
-      tag: '// 03 · CAREER CHRONICLE',
+      tag: '// 04 · CAREER CHRONICLE',
       title: 'Professional Experience & Research Trajectory',
     },
     dispatch: {
-      tag: '// 04 · DISPATCH & CONTACT',
+      tag: '// 05 · DISPATCH & CONTACT',
       title: 'Direct Communication Channel & Availability',
     },
   },
@@ -277,6 +297,99 @@ const en: CVData = {
       meta: 'IEEE Xplore Doc: 10210155 · Master Thesis',
     },
   ],
+  training: [
+    {
+      tag: 'TRAINING // 01 · PHYSICAL AI',
+      title: 'From Perception to Prediction: Developing Physical AI with Cosmos 3',
+      issuer: 'NVIDIA DEEP LEARNING INSTITUTE',
+      date: '2026-12',
+      image: '/images/nvidia-cosmos3-course/17-course-completed.avif',
+      description:
+        'Self-paced DLI cloud lab on 2× NVIDIA H100 NVL GPUs covering the Cosmos 3 omni-model architecture (Edge/Nano/Super), Reasoner prompting, world augmentation pipelines, step distillation, and unified action representation.',
+      url: '/blog/2026/12-nvidia-cosmos3-course-experience/',
+      urlLabel: 'Read Course Notes',
+      external: false,
+      meta: 'NVIDIA DLI · 100% Completed (02:00)',
+    },
+    {
+      tag: 'TRAINING // 02 · LLM COURSE',
+      title: 'The LLM Course – Unit 3: Fine-tuning Language Models',
+      issuer: 'HUGGING FACE',
+      date: '2026-04-12',
+      image: '/images/training/hf-llm-unit3.avif',
+      description:
+        'Certificate of Achievement for completing Unit 3 covering dataset preprocessing, Trainer API workflows, and fine-tuning pre-trained language models with Transformers.',
+      url: 'https://huggingface.co/learn/llm-course',
+      urlLabel: 'Course Page',
+      external: true,
+      meta: 'Hugging Face · Certificate of Achievement',
+    },
+    {
+      tag: 'TRAINING // 03 · LLM COURSE',
+      title: 'The LLM Course – Unit 1: Fundamentals of LLMs',
+      issuer: 'HUGGING FACE',
+      date: '2026-04-11',
+      image: '/images/training/hf-llm-unit1.avif',
+      description:
+        'Certificate of Achievement for completing Unit 1 covering Transformer architectures, tokenization, attention mechanisms, and inference pipelines.',
+      url: 'https://huggingface.co/learn/llm-course',
+      urlLabel: 'Course Page',
+      external: true,
+      meta: 'Hugging Face · Certificate of Achievement',
+    },
+    {
+      tag: 'TRAINING // 04 · AI AGENTS',
+      title: 'Hugging Face Agents Course – Certificate of Excellence',
+      issuer: 'HUGGING FACE',
+      date: '2026-04-04',
+      image: '/images/training/hf-agents-excellence.avif',
+      description:
+        'Full course completion award demonstrating hands-on design, tool calling, orchestration, and evaluation of autonomous AI agents.',
+      url: 'https://huggingface.co/learn/agents-course',
+      urlLabel: 'Course Page',
+      external: true,
+      meta: 'Hugging Face · Certificate of Excellence',
+    },
+    {
+      tag: 'TRAINING // 05 · AI AGENTS',
+      title: 'Hugging Face Agents Course – Unit 1: Fundamentals of Agents',
+      issuer: 'HUGGING FACE',
+      date: '2026-03-29',
+      image: '/images/training/hf-agents-unit1.avif',
+      description:
+        'Certificate of Achievement for completing Unit 1 on agent loops, Thought-Action-Observation patterns, system prompting, and tool integration.',
+      url: 'https://huggingface.co/learn/agents-course',
+      urlLabel: 'Course Page',
+      external: true,
+      meta: 'Hugging Face · Certificate of Achievement',
+    },
+    {
+      tag: 'TRAINING // 06 · MCP',
+      title: 'The MCP Course – Unit 3: MCP for Production Automation',
+      issuer: 'HUGGING FACE',
+      date: '2026-03-28',
+      image: '/images/training/hf-mcp-unit3.avif',
+      description:
+        'Certificate of Achievement for completing Unit 3 focused on applying the Model Context Protocol to automated production workflows and tool integrations.',
+      url: 'https://huggingface.co/learn/mcp-course',
+      urlLabel: 'Course Page',
+      external: true,
+      meta: 'Hugging Face · Certificate of Achievement',
+    },
+    {
+      tag: 'TRAINING // 07 · MCP',
+      title: 'The MCP Course – Unit 1: Fundamentals of MCP',
+      issuer: 'HUGGING FACE',
+      date: '2026-03-15',
+      image: '/images/training/hf-mcp-unit1.avif',
+      description:
+        'Certificate of Achievement for completing Unit 1 covering Model Context Protocol architecture, servers, clients, tools, resources, and prompts.',
+      url: 'https://huggingface.co/learn/mcp-course',
+      urlLabel: 'Course Page',
+      external: true,
+      meta: 'Hugging Face · Certificate of Achievement',
+    },
+  ],
   skillGroups: [
     {
       tag: 'SYSTEM // ML & INFERENCE',
@@ -348,15 +461,15 @@ const en: CVData = {
       location: 'Zhongshan Dist., Taipei',
       role: 'Full-Stack GenAI Engineer',
       bullets: [
-        'Built an enterprise property-leasing management system for a real-estate leasing client — 13 functional modules and 21 sidebar pages — owning system design, application development, and infrastructure end to end: hybrid AI Agent, document search, tool calling, <strong>RAG</strong> with hybrid vector + BM25 (PGroonga) retrieval across 8 business entity types, S3-compatible file management, GIS coordinates, agent-based SQL querying, and automated Agent evaluation. Enforced data access through dual-layer guardrails (Row-Level Security + read-only DB account).',
+        'Built an enterprise AI Agent-assisted commercial asset analytics platform for a commercial-asset client — 13 functional modules and 21 sidebar pages — owning system design, application development, and infrastructure end to end: hybrid AI Agent, document search, tool calling, <strong>RAG</strong> with hybrid vector + BM25 (PGroonga) retrieval across 8 business entity types, S3-compatible file management, GIS coordinates, agent-based SQL querying, and automated Agent evaluation. Enforced data access through dual-layer guardrails (Row-Level Security + read-only DB account).',
         'Built an internal material automation system that reads purchase orders and quotations and converts them into SAP material master data, assisting 113 users to streamline their workflow: median extraction time 41 seconds versus 15 minutes by hand (~22× faster; 4 of 22 batches routed to manual review).',
         'Extended a 120B model’s usable context from ~30K to 1M tokens on a single H100 by offloading the KV cache to CPU RAM (140 GB) with FP8 KV-cache quantization and Multi-Token Prediction speculative decoding.',
         'Deployed local LLMs on the company’s <strong>RTX PRO 6000</strong> GPUs with Multi-Token Prediction, serving inference via vLLM and llama.cpp in parallel on the same Kubernetes cluster across multiple GPUs.',
         'Delivered container hardening and security scanning for a financial-sector client’s AI platform: 6 hardened SUSE Linux Enterprise 16.1 images (all non-root) with zero vulnerabilities across Trivy, SUSE OVAL and OSV-Scanner, plus zero failures against the PCI-DSS v4.0.1 configuration baseline.',
         'Leading pre-bid architecture design for a financial-sector AI Agent platform: designing the deployment architecture for AI Agent services on Kubernetes, integrating external APIs and a SQL Agent, with Azure OpenAI as the model backend.',
-        'Deployed containerized GPU clusters with NVIDIA GPU Operator and <strong>HAMi</strong> vGPU slicing to serve the property-leasing system’s AI workloads, maximizing compute density across shared GPUs.',
-        'Built <strong>WAF (CrowdSec)</strong> and <strong>Vault (OpenBao)</strong> for the property-leasing system, establishing reliable and secure containerized infrastructure.',
-        'Designed the property-leasing system’s dual messaging layer: RabbitMQ for long-running AI extraction jobs and Valkey Stream for inter-Agent communication and chat state, with task cancellation handled directly by the backend API.',
+        'Deployed containerized GPU clusters with NVIDIA GPU Operator and <strong>HAMi</strong> vGPU slicing to serve the AI Agent-assisted commercial asset analytics platform’s AI workloads, maximizing compute density across shared GPUs.',
+        'Built <strong>WAF (CrowdSec)</strong> and <strong>Vault (OpenBao)</strong> for the AI Agent-assisted commercial asset analytics platform, establishing reliable and secure containerized infrastructure.',
+        'Designed the AI Agent-assisted commercial asset analytics platform’s dual messaging layer: RabbitMQ for long-running AI extraction jobs and Valkey Stream for inter-Agent communication and chat state, with task cancellation handled directly by the backend API.',
         'Contributed to an LLM-based business card automation system.',
         'Built a Spring Boot contract-work marketing site with the work group — including its latest-articles section — and shipped an MCP server that lets AI clients create and update articles under admin-issued API keys, with time-limited pre-signed image uploads to S3-compatible RustFS.',
       ],
@@ -499,16 +612,21 @@ const zhHant: CVData = {
       tag: '// 01 · VERIFIED CREDENTIALS',
       title: '五項已驗證認證、訓練課程通過與 IEEE 同儕審查論文',
     },
+    training: {
+      tag: '// 02 · COMPLETED TRAINING & COURSES',
+      title: '受過的訓練與進修課程',
+      desc: '涵蓋具身智慧世界模型、LLM 微調、AI 代理與 MCP 的實作課程與結業紀錄。',
+    },
     skills: {
-      tag: '// 02 · PRODUCTION TECHNICAL TAXONOMY',
+      tag: '// 03 · PRODUCTION TECHNICAL TAXONOMY',
       title: '端到端技術棧與基礎設施工具',
     },
     timeline: {
-      tag: '// 03 · CAREER CHRONICLE',
+      tag: '// 04 · CAREER CHRONICLE',
       title: '工作經歷與研究軌跡',
     },
     dispatch: {
-      tag: '// 04 · DISPATCH & CONTACT',
+      tag: '// 05 · DISPATCH & CONTACT',
       title: '直接聯絡管道與合作狀態',
     },
   },
@@ -644,6 +762,99 @@ const zhHant: CVData = {
       meta: 'IEEE Xplore 文獻 10210155 · 碩士論文',
     },
   ],
+  training: [
+    {
+      tag: 'TRAINING // 01 · PHYSICAL AI',
+      title: 'From Perception to Prediction: Developing Physical AI with Cosmos 3',
+      issuer: 'NVIDIA DEEP LEARNING INSTITUTE',
+      date: '2026-12',
+      image: '/images/nvidia-cosmos3-course/17-course-completed.avif',
+      description:
+        'NVIDIA DLI 雲端實作課程（雙 H100 NVL 環境），涵蓋 Cosmos 3 全模態架構（Edge/Nano/Super）、Reasoner 提示工程、世界資料增強管線、步數蒸餾與統一動作表徵。',
+      url: '/zh-hant/blog/2026/12-nvidia-cosmos3-course-experience/',
+      urlLabel: '閱讀課程筆記',
+      external: false,
+      meta: 'NVIDIA DLI · 100% 完課（02:00）',
+    },
+    {
+      tag: 'TRAINING // 02 · LLM COURSE',
+      title: 'The LLM Course – Unit 3: Fine-tuning Language Models',
+      issuer: 'HUGGING FACE',
+      date: '2026-04-12',
+      image: '/images/training/hf-llm-unit3.avif',
+      description:
+        '完成 Hugging Face LLM 課程第三單元成就證書，涵蓋資料集前處理、Trainer API 工作流，以及使用 Transformers 微調預訓練語言模型。',
+      url: 'https://huggingface.co/learn/llm-course',
+      urlLabel: '課程頁面',
+      external: true,
+      meta: 'Hugging Face · 成就證書',
+    },
+    {
+      tag: 'TRAINING // 03 · LLM COURSE',
+      title: 'The LLM Course – Unit 1: Fundamentals of LLMs',
+      issuer: 'HUGGING FACE',
+      date: '2026-04-11',
+      image: '/images/training/hf-llm-unit1.avif',
+      description:
+        '完成 Hugging Face LLM 課程第一單元成就證書，涵蓋 Transformer 架構、分詞器（Tokenization）、注意力機制與推論管線。',
+      url: 'https://huggingface.co/learn/llm-course',
+      urlLabel: '課程頁面',
+      external: true,
+      meta: 'Hugging Face · 成就證書',
+    },
+    {
+      tag: 'TRAINING // 04 · AI AGENTS',
+      title: 'Hugging Face Agents Course – Certificate of Excellence',
+      issuer: 'HUGGING FACE',
+      date: '2026-04-04',
+      image: '/images/training/hf-agents-excellence.avif',
+      description:
+        '完成 Hugging Face Agents 全套課程並獲頒卓越證書，涵蓋自主式 AI 代理設計、工具呼叫（Tool Calling）、多代理編排與評測實務。',
+      url: 'https://huggingface.co/learn/agents-course',
+      urlLabel: '課程頁面',
+      external: true,
+      meta: 'Hugging Face · 卓越證書',
+    },
+    {
+      tag: 'TRAINING // 05 · AI AGENTS',
+      title: 'Hugging Face Agents Course – Unit 1: Fundamentals of Agents',
+      issuer: 'HUGGING FACE',
+      date: '2026-03-29',
+      image: '/images/training/hf-agents-unit1.avif',
+      description:
+        '完成 Hugging Face Agents 課程第一單元成就證書，涵蓋代理迴圈、Thought-Action-Observation 模式、系統提示詞與工具整合。',
+      url: 'https://huggingface.co/learn/agents-course',
+      urlLabel: '課程頁面',
+      external: true,
+      meta: 'Hugging Face · 成就證書',
+    },
+    {
+      tag: 'TRAINING // 06 · MCP',
+      title: 'The MCP Course – Unit 3: MCP for Production Automation',
+      issuer: 'HUGGING FACE',
+      date: '2026-03-28',
+      image: '/images/training/hf-mcp-unit3.avif',
+      description:
+        '完成 Hugging Face MCP 課程第三單元成就證書，聚焦將 Model Context Protocol 應用於生產環境自動化流程與工具整合。',
+      url: 'https://huggingface.co/learn/mcp-course',
+      urlLabel: '課程頁面',
+      external: true,
+      meta: 'Hugging Face · 成就證書',
+    },
+    {
+      tag: 'TRAINING // 07 · MCP',
+      title: 'The MCP Course – Unit 1: Fundamentals of MCP',
+      issuer: 'HUGGING FACE',
+      date: '2026-03-15',
+      image: '/images/training/hf-mcp-unit1.avif',
+      description:
+        '完成 Hugging Face MCP 課程第一單元成就證書，涵蓋 Model Context Protocol 架構、伺服器、用戶端、Tools、Resources 與 Prompts。',
+      url: 'https://huggingface.co/learn/mcp-course',
+      urlLabel: '課程頁面',
+      external: true,
+      meta: 'Hugging Face · 成就證書',
+    },
+  ],
   skillGroups: [
     {
       tag: 'SYSTEM // ML & INFERENCE',
@@ -715,15 +926,15 @@ const zhHant: CVData = {
       location: '台北市中山區',
       role: '全端 GenAI 工程師',
       bullets: [
-        '為房地產租賃業客戶建置企業級房地產租賃管理系統，含 13 個功能模組與 21 個側邊欄頁面，從系統設計、應用開發到基礎設施建置全程負責：混合 AI Agent、文件搜尋、工具呼叫、橫跨 8 類業務實體的向量與 BM25（PGroonga）混合檢索 <strong>RAG</strong>、S3 相容檔案管理、GIS 地理座標、Agent 式 SQL 查詢，以及 Agent 自動評測；並以雙層防護（Row-Level Security 與唯讀資料庫帳號）管制資料存取。',
+        '為企業客戶建置 AI Agent 輔助商務資產分析平台，含 13 個功能模組與 21 個側邊欄頁面，從系統設計、應用開發到基礎設施建置全程負責：混合 AI Agent、文件搜尋、工具呼叫、橫跨 8 類業務實體的向量與 BM25（PGroonga）混合檢索 <strong>RAG</strong>、S3 相容檔案管理、GIS 地理座標、Agent 式 SQL 查詢，以及 Agent 自動評測；並以雙層防護（Row-Level Security 與唯讀資料庫帳號）管制資料存取。',
         '建置公司內部的物料自動化系統，自動判讀採購單與報價單並轉換為 SAP 物料主檔資料，輔助 113 位使用者優化工作流程：AI 提取中位數 41 秒，人工約需 15 分鐘（約 22 倍速；22 筆批次中 4 筆轉人工複核）。',
         '在單張 H100 上把 120B 模型的可用上下文從約 30K 提升到 1M tokens：將 KV Cache 卸載至 CPU RAM（140 GB），搭配 FP8 KV Cache 量化與 Multi-Token Prediction 投機解碼。',
         '在公司的 <strong>RTX PRO 6000</strong> GPU 上部署本地 LLM 並支援 Multi-Token Prediction，於同一個 Kubernetes 叢集上以多卡平行執行 vLLM 與 llama.cpp 提供推論服務。',
         '為金融業客戶的 AI 平台交付容器加固與安全掃描：6 個 SUSE Linux Enterprise 16.1 加固映像（全部非 root），Trivy、SUSE OVAL 與 OSV-Scanner 掃描 0 漏洞，PCI-DSS v4.0.1 設定基準檢查 0 項失敗。',
         '為金融業客戶進行 AI Agent 平台的前期架構設計：規劃 AI Agent 服務在 Kubernetes 上的部署架構，整合外部 API 與 SQL Agent，並以 Azure OpenAI 作為模型後端。',
-        '以 NVIDIA GPU Operator 與 <strong>HAMi</strong> vGPU 切分部署容器化 GPU 叢集，承載該房地產租賃管理系統的 AI 工作負載，在共享 GPU 上最大化運算密度。',
-        '為該房地產租賃管理系統建置 <strong>WAF（CrowdSec）</strong>與 <strong>Vault（OpenBao）</strong>，打造可靠且安全的容器化基礎設施。',
-        '設計該房地產租賃管理系統的雙訊息架構：以 RabbitMQ 處理長時間的 AI 文件提取任務，以 Valkey Stream 處理 Agent 之間的溝通與對話狀態，任務取消由後端 API 直接處理。',
+        '以 NVIDIA GPU Operator 與 <strong>HAMi</strong> vGPU 切分部署容器化 GPU 叢集，承載該 AI Agent 輔助商務資產分析平台的 AI 工作負載，在共享 GPU 上最大化運算密度。',
+        '為該 AI Agent 輔助商務資產分析平台建置 <strong>WAF（CrowdSec）</strong>與 <strong>Vault（OpenBao）</strong>，打造可靠且安全的容器化基礎設施。',
+        '設計該 AI Agent 輔助商務資產分析平台的雙訊息架構：以 RabbitMQ 處理長時間的 AI 文件提取任務，以 Valkey Stream 處理 Agent 之間的溝通與對話狀態，任務取消由後端 API 直接處理。',
         '參與基於 LLM 的名片自動化系統建置。',
         '與工作小組共同建置以 Spring Boot 打造的接案宣傳網站（含最新文章專區），並提供 MCP 伺服器讓 AI 用戶端以管理員核發的 API 金鑰新增與更新文章：圖片透過限時預簽 URL 上傳至 S3 相容的 RustFS。',
       ],
@@ -866,16 +1077,21 @@ const zhHans: CVData = {
       tag: '// 01 · VERIFIED CREDENTIALS',
       title: '五项已验证认证、培训课程通过与 IEEE 同行评审论文',
     },
+    training: {
+      tag: '// 02 · COMPLETED TRAINING & COURSES',
+      title: '受过的训练与进修课程',
+      desc: '涵盖具身智能世界模型、LLM 微调、AI 代理与 MCP 的实作课程与结业记录。',
+    },
     skills: {
-      tag: '// 02 · PRODUCTION TECHNICAL TAXONOMY',
+      tag: '// 03 · PRODUCTION TECHNICAL TAXONOMY',
       title: '端到端技术栈与基础设施工具',
     },
     timeline: {
-      tag: '// 03 · CAREER CHRONICLE',
+      tag: '// 04 · CAREER CHRONICLE',
       title: '工作经历与研究轨迹',
     },
     dispatch: {
-      tag: '// 04 · DISPATCH & CONTACT',
+      tag: '// 05 · DISPATCH & CONTACT',
       title: '直接联系渠道与合作状态',
     },
   },
@@ -1011,6 +1227,99 @@ const zhHans: CVData = {
       meta: 'IEEE Xplore 文献 10210155 · 硕士论文',
     },
   ],
+  training: [
+    {
+      tag: 'TRAINING // 01 · PHYSICAL AI',
+      title: 'From Perception to Prediction: Developing Physical AI with Cosmos 3',
+      issuer: 'NVIDIA DEEP LEARNING INSTITUTE',
+      date: '2026-12',
+      image: '/images/nvidia-cosmos3-course/17-course-completed.avif',
+      description:
+        'NVIDIA DLI 云端实作课程（双 H100 NVL 环境），涵盖 Cosmos 3 全模态架构（Edge/Nano/Super）、Reasoner 提示工程、世界数据增强管线、步数蒸馏与统一动作表征。',
+      url: '/zh-hans/blog/2026/12-nvidia-cosmos3-course-experience/',
+      urlLabel: '阅读课程笔记',
+      external: false,
+      meta: 'NVIDIA DLI · 100% 完课（02:00）',
+    },
+    {
+      tag: 'TRAINING // 02 · LLM COURSE',
+      title: 'The LLM Course – Unit 3: Fine-tuning Language Models',
+      issuer: 'HUGGING FACE',
+      date: '2026-04-12',
+      image: '/images/training/hf-llm-unit3.avif',
+      description:
+        '完成 Hugging Face LLM 课程第三单元成就证书，涵盖数据集预处理、Trainer API 工作流，以及使用 Transformers 微调预训练语言模型。',
+      url: 'https://huggingface.co/learn/llm-course',
+      urlLabel: '课程页面',
+      external: true,
+      meta: 'Hugging Face · 成就证书',
+    },
+    {
+      tag: 'TRAINING // 03 · LLM COURSE',
+      title: 'The LLM Course – Unit 1: Fundamentals of LLMs',
+      issuer: 'HUGGING FACE',
+      date: '2026-04-11',
+      image: '/images/training/hf-llm-unit1.avif',
+      description:
+        '完成 Hugging Face LLM 课程第一单元成就证书，涵盖 Transformer 架构、分词器（Tokenization）、注意力机制与推理管线。',
+      url: 'https://huggingface.co/learn/llm-course',
+      urlLabel: '课程页面',
+      external: true,
+      meta: 'Hugging Face · 成就证书',
+    },
+    {
+      tag: 'TRAINING // 04 · AI AGENTS',
+      title: 'Hugging Face Agents Course – Certificate of Excellence',
+      issuer: 'HUGGING FACE',
+      date: '2026-04-04',
+      image: '/images/training/hf-agents-excellence.avif',
+      description:
+        '完成 Hugging Face Agents 全套课程并获颁卓越证书，涵盖自主式 AI 代理设计、工具调用（Tool Calling）、多代理编排与评测实务。',
+      url: 'https://huggingface.co/learn/agents-course',
+      urlLabel: '课程页面',
+      external: true,
+      meta: 'Hugging Face · 卓越证书',
+    },
+    {
+      tag: 'TRAINING // 05 · AI AGENTS',
+      title: 'Hugging Face Agents Course – Unit 1: Fundamentals of Agents',
+      issuer: 'HUGGING FACE',
+      date: '2026-03-29',
+      image: '/images/training/hf-agents-unit1.avif',
+      description:
+        '完成 Hugging Face Agents 课程第一单元成就证书，涵盖代理循环、Thought-Action-Observation 模式、系统提示词与工具集成。',
+      url: 'https://huggingface.co/learn/agents-course',
+      urlLabel: '课程页面',
+      external: true,
+      meta: 'Hugging Face · 成就证书',
+    },
+    {
+      tag: 'TRAINING // 06 · MCP',
+      title: 'The MCP Course – Unit 3: MCP for Production Automation',
+      issuer: 'HUGGING FACE',
+      date: '2026-03-28',
+      image: '/images/training/hf-mcp-unit3.avif',
+      description:
+        '完成 Hugging Face MCP 课程第三单元成就证书，聚焦将 Model Context Protocol 应用于生产环境自动化流程与工具集成。',
+      url: 'https://huggingface.co/learn/mcp-course',
+      urlLabel: '课程页面',
+      external: true,
+      meta: 'Hugging Face · 成就证书',
+    },
+    {
+      tag: 'TRAINING // 07 · MCP',
+      title: 'The MCP Course – Unit 1: Fundamentals of MCP',
+      issuer: 'HUGGING FACE',
+      date: '2026-03-15',
+      image: '/images/training/hf-mcp-unit1.avif',
+      description:
+        '完成 Hugging Face MCP 课程第一单元成就证书，涵盖 Model Context Protocol 架构、服务器、客户端、Tools、Resources 与 Prompts。',
+      url: 'https://huggingface.co/learn/mcp-course',
+      urlLabel: '课程页面',
+      external: true,
+      meta: 'Hugging Face · 成就证书',
+    },
+  ],
   skillGroups: [
     {
       tag: 'SYSTEM // ML & INFERENCE',
@@ -1082,15 +1391,15 @@ const zhHans: CVData = {
       location: '台北市中山区',
       role: '全栈 GenAI 工程师',
       bullets: [
-        '为房地产租赁业客户构建企业级房地产租赁管理系统，含 13 个功能模块与 21 个侧边栏页面，从系统设计、应用开发到基础设施建设全程负责：混合 AI Agent、文档搜索、工具调用、横跨 8 类业务实体的向量与 BM25（PGroonga）混合检索 <strong>RAG</strong>、S3 兼容文件管理、GIS 地理坐标、Agent 式 SQL 查询，以及 Agent 自动评测；并以双层防护（Row-Level Security 与只读数据库账号）管控数据访问。',
+        '为企业客户构建 AI Agent 辅助商务资产分析平台，含 13 个功能模块与 21 个侧边栏页面，从系统设计、应用开发到基础设施建设全程负责：混合 AI Agent、文档搜索、工具调用、横跨 8 类业务实体的向量与 BM25（PGroonga）混合检索 <strong>RAG</strong>、S3 兼容文件管理、GIS 地理坐标、Agent 式 SQL 查询，以及 Agent 自动评测；并以双层防护（Row-Level Security 与只读数据库账号）管控数据访问。',
         '构建公司内部的物料自动化系统，自动判读采购单与报价单并转换为 SAP 物料主档数据，辅助 113 位使用者优化工作流程：AI 提取中位数 41 秒，人工约需 15 分钟（约 22 倍速；22 笔批次中 4 笔转人工复核）。',
         '在单张 H100 上把 120B 模型的可用上下文从约 30K 提升到 1M tokens：将 KV Cache 卸载至 CPU RAM（140 GB），搭配 FP8 KV Cache 量化与 Multi-Token Prediction 投机解码。',
         '在公司的 <strong>RTX PRO 6000</strong> GPU 上部署本地 LLM 并支持 Multi-Token Prediction，于同一个 Kubernetes 集群上以多卡并行运行 vLLM 与 llama.cpp 提供推理服务。',
         '为金融业客户的 AI 平台交付容器加固与安全扫描：6 个 SUSE Linux Enterprise 16.1 加固镜像（全部非 root），Trivy、SUSE OVAL 与 OSV-Scanner 扫描 0 漏洞，PCI-DSS v4.0.1 配置基线检查 0 项失败。',
         '为金融业客户进行 AI Agent 平台的前期架构设计：规划 AI Agent 服务在 Kubernetes 上的部署架构，整合外部 API 与 SQL Agent，并以 Azure OpenAI 作为模型后端。',
-        '以 NVIDIA GPU Operator 与 <strong>HAMi</strong> vGPU 切分部署容器化 GPU 集群，承载该房地产租赁管理系统的 AI 工作负载，在共享 GPU 上最大化计算密度。',
-        '为该房地产租赁管理系统搭建 <strong>WAF（CrowdSec）</strong>与 <strong>Vault（OpenBao）</strong>，打造可靠且安全的容器化基础设施。',
-        '设计该房地产租赁管理系统的双消息架构：以 RabbitMQ 处理长时间的 AI 文档提取任务，以 Valkey Stream 处理 Agent 之间的通信与对话状态，任务取消由后端 API 直接处理。',
+        '以 NVIDIA GPU Operator 与 <strong>HAMi</strong> vGPU 切分部署容器化 GPU 集群，承载该 AI Agent 辅助商务资产分析平台的 AI 工作负载，在共享 GPU 上最大化计算密度。',
+        '为该 AI Agent 辅助商务资产分析平台搭建 <strong>WAF（CrowdSec）</strong>与 <strong>Vault（OpenBao）</strong>，打造可靠且安全的容器化基础设施。',
+        '设计该 AI Agent 辅助商务资产分析平台的双消息架构：以 RabbitMQ 处理长时间的 AI 文档提取任务，以 Valkey Stream 处理 Agent 之间的通信与对话状态，任务取消由后端 API 直接处理。',
         '参与基于 LLM 的名片自动化系统搭建。',
         '与工作小组共同搭建以 Spring Boot 打造的接案宣传网站（含最新文章专区），并提供 MCP 服务器让 AI 客户端以管理员签发的 API 密钥新增与更新文章：图片通过限时预签名 URL 上传至 S3 兼容的 RustFS。',
       ],

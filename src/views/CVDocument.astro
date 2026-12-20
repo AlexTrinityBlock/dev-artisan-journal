@@ -2,7 +2,7 @@
 import '../styles/tokens.css';
 import { getCV } from '../data/cv';
 import type { Lang } from '../i18n/config';
-import { ICONS, entryIcon, skillIcon } from '../data/icons';
+import { ICONS, entryIcon, entryOrgLogo, skillBrandIcons, skillIcon } from '../data/icons';
 
 interface Props {
   lang: Lang;
@@ -21,6 +21,7 @@ const copy = {
     portfolio: 'Selected Portfolio',
     skills: 'Technical Skills',
     certs: 'Certifications & Publications',
+    training: 'Training & Courses',
     education: 'Education',
     stack: 'STACK',
     verify: 'verify',
@@ -41,6 +42,7 @@ const copy = {
     portfolio: '精選作品集',
     skills: '技術能力',
     certs: '認證與論文',
+    training: '受過的訓練與進修課程',
     education: '學歷',
     stack: '技術棧',
     verify: '驗證',
@@ -60,6 +62,7 @@ const copy = {
     portfolio: '精选作品集',
     skills: '技术能力',
     certs: '认证与论文',
+    training: '受过的训练与进修课程',
     education: '学历',
     stack: '技术栈',
     verify: '验证',
@@ -495,6 +498,38 @@ const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${base
         color: var(--mono-muted);
       }
 
+      .company-row {
+        display: flex;
+        align-items: center;
+        gap: 1.8mm;
+        margin-top: 0.9mm;
+      }
+
+      .company-row .company {
+        margin-top: 0;
+      }
+
+      .org-thumb {
+        width: 9.5mm;
+        height: 6.5mm;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        border: 0.5px solid var(--mono-grid);
+        padding: 0.5mm;
+      }
+
+      .org-thumb img {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
+
       .company {
         margin-top: 0.8mm;
         font-size: 8.3pt;
@@ -601,6 +636,15 @@ const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${base
         color: var(--mono-muted);
       }
 
+      .skill-brand-icon {
+        width: 2.9mm;
+        height: 2.9mm;
+        object-fit: contain;
+        flex: none;
+        display: inline-block;
+        opacity: 0.88;
+      }
+
       .sep {
         color: var(--mono-faint);
         margin: 0 1.3mm;
@@ -637,7 +681,8 @@ const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${base
         font-size: 6.4pt;
         letter-spacing: 0.04em;
         color: var(--mono-l3);
-        white-space: nowrap;
+        white-space: normal;
+        text-align: right;
       }
 
       .portfolio-links a {
@@ -674,7 +719,7 @@ const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${base
         display: block;
         width: 100%;
         aspect-ratio: 16 / 10;
-        object-fit: cover;
+        object-fit: contain;
         border: 0.7px solid var(--mono-grid);
         background: #ffffff;
       }
@@ -757,6 +802,92 @@ const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${base
         border-bottom: 0.5px solid var(--mono-faint);
       }
 
+      /* ── Training & Courses ──────────────────────────────────── */
+      .trainings {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3.5mm 4.5mm;
+      }
+
+      .training-item {
+        display: flex;
+        flex-direction: column;
+        gap: 2mm;
+        padding: 2.2mm;
+        border: 0.7px solid var(--mono-grid);
+        background: rgba(255, 255, 255, 0.55);
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .training-item--featured {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 72mm 1fr;
+        gap: 4mm;
+        align-items: center;
+      }
+
+      .training-thumb {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        padding: 1.5mm;
+        object-fit: contain;
+        border-bottom: 0.7px solid var(--mono-grid);
+        background: #ffffff;
+      }
+
+      .training-item--featured .training-thumb {
+        height: 42mm;
+        aspect-ratio: auto;
+        border-bottom: none;
+        border: 0.7px solid var(--mono-grid);
+      }
+
+      .training-body {
+        min-width: 0;
+      }
+
+      .training-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 2mm;
+        font-family: var(--mono);
+        font-size: 5.8pt;
+        letter-spacing: 0.04em;
+        color: var(--mono-muted);
+        margin-bottom: 0.7mm;
+      }
+
+      .training-item b {
+        display: block;
+        font-size: 8.1pt;
+        font-weight: 700;
+        line-height: 1.32;
+      }
+
+      .training-meta {
+        display: block;
+        margin-top: 0.7mm;
+        font-family: var(--mono);
+        font-size: 5.9pt;
+        letter-spacing: 0.01em;
+        color: var(--mono-muted);
+      }
+
+      .training-desc {
+        margin-top: 1mm;
+        font-size: 7.5pt;
+        line-height: 1.4;
+        color: var(--mono-l2);
+      }
+
+      .training-item a {
+        color: var(--mono-l3);
+        border-bottom: 0.5px solid var(--mono-faint);
+      }
+
       @media screen and (max-width: 720px) {
         .cv-doc {
           padding: 20px 16px;
@@ -764,14 +895,26 @@ const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${base
 
         .contact,
         .certs,
+        .trainings,
         .portfolio-previews,
         .job,
         .row {
           grid-template-columns: 1fr;
         }
 
-        .cert:last-child:nth-child(odd) {
+        .cert:last-child:nth-child(odd),
+        .training-item--featured {
           grid-column: auto;
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .training-item--featured .training-thumb {
+          height: auto;
+          aspect-ratio: 16 / 10;
+          border: none;
+          border-bottom: 0.7px solid var(--mono-grid);
         }
       }
     </style>
@@ -823,7 +966,14 @@ const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${base
                 <svg class="job-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[entryIcon(job.tag)]} />
                 {job.period}
               </div>
-              <div class="company">{job.company}</div>
+              <div class="company-row">
+                {entryOrgLogo(job.tag) && (
+                  <span class="org-thumb">
+                    <img src={`${baseUrl}${entryOrgLogo(job.tag)}`} alt={job.company} loading="eager" />
+                  </span>
+                )}
+                <div class="company">{job.company}</div>
+              </div>
               <div class="title">{job.role}</div>
               <div class="place">{job.location}</div>
             </div>
@@ -848,15 +998,30 @@ const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${base
           <dl class="row">
             <dt>{group.title}</dt>
             <dd>
-              {group.skills.map((skill, i) => (
-                <>
-                  <span class="skill">
-                    <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[skillIcon(skill.name)]} />
-                    {skill.name}
-                  </span>
-                  {i < group.skills.length - 1 && <span class="sep">·</span>}
-                </>
-              ))}
+              {group.skills.map((skill, i) => {
+                const brands = skillBrandIcons(skill.name);
+                return (
+                  <>
+                    <span class="skill">
+                      {brands.length > 0
+                        ? brands.map((src) => (
+                            <img
+                              class="skill-brand-icon"
+                              src={`${baseUrl}${src}`}
+                              alt=""
+                              aria-hidden="true"
+                              loading="eager"
+                            />
+                          ))
+                        : (
+                          <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[skillIcon(skill.name)]} />
+                        )}
+                      {skill.name}
+                    </span>
+                    {i < group.skills.length - 1 && <span class="sep">·</span>}
+                  </>
+                );
+              })}
             </dd>
           </dl>
         ))}
@@ -873,7 +1038,10 @@ const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${base
               <div class="portfolio-head">
                 <div class="portfolio-title">{item.title}</div>
                 <div class="portfolio-links">
-                  <a href={item.githubUrl}>GitHub</a> · <a href={`${baseUrl}${item.articlePath}`}>{item.articleLabel}</a>
+                  <a href={item.githubUrl}>GitHub</a> · <a href={`https://${site}${baseUrl}${item.articlePath}`}>{item.articleLabel}</a>
+                  {item.secondaryArticlePath && item.secondaryArticleLabel && (
+                    <> · <a href={`https://${site}${baseUrl}${item.secondaryArticlePath}`}>{item.secondaryArticleLabel}</a></>
+                  )}
                 </div>
               </div>
               <p class="portfolio-sub">{item.subtitle}</p>
@@ -917,6 +1085,40 @@ const langHref = (locale: Lang) => (locale === 'en' ? `${baseUrl}/cv/` : `${base
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS['graduation-cap']} />
+          {copy.training}
+        </h2>
+        <div class="trainings">
+          {data.training.map((item, idx) => {
+            const href = item.external ? item.url : `https://${site}${baseUrl}${item.url}`;
+            const isFeatured = data.training.length % 2 === 1 && idx === 0;
+            return (
+              <div class={`training-item${isFeatured ? ' training-item--featured' : ''}`}>
+                <img
+                  class="training-thumb"
+                  src={`${baseUrl}${item.image}`}
+                  alt={item.title}
+                  loading="eager"
+                />
+                <div class="training-body">
+                  <div class="training-head">
+                    <span>{item.tag}</span>
+                    <span>{item.date}</span>
+                  </div>
+                  <b>{item.title}</b>
+                  <span class="training-meta">
+                    {item.issuer} · {item.meta} · <a href={href}>{item.urlLabel}</a>
+                  </span>
+                  <p class="training-desc">{item.description}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
