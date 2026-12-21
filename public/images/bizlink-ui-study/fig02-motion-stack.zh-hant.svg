@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Noto Sans TC', Inter, sans-serif">
+  <rect x="0" y="0" width="960" height="460" fill="#F0EFEB"/>
+  <rect x="24" y="24" width="912" height="412" fill="none" stroke="#DEDDD6" stroke-width="0.7"/>
+  <path d="M24 38 V24 H38 M922 24 H936 V38 M936 422 V436 H922 M38 436 H24 V422" fill="none" stroke="#1C1C1A" stroke-width="1"/>
+  <!-- Header -->
+  <text x="42" y="48" font-size="9" font-weight="600" fill="#8F8E88" letter-spacing="1.2">FIG 02 // 三層動態與微互動架構</text>
+  <text x="42" y="70" font-size="16.5" font-weight="700" fill="#1C1C1A">三層動態架構將捲動編舞與介面微互動明確分層</text>
+  <text x="42" y="87" font-size="10.5" fill="#8F8E88">實測 bizlinktech.com 載入的動態函式庫與 CSS 過渡效果 · 依觸發條件與生命週期分為三層</text>
+  <line x1="42" y1="100" x2="918" y2="100" stroke="#DEDDD6" stroke-width="0.7"/>
+  <!-- LAYER 1 -->
+  <g>
+    <rect x="42" y="118" width="166" height="72" fill="#1C1C1A"/>
+    <text x="56" y="138" font-size="8" font-weight="600" fill="#B0AFA9" letter-spacing="1.1">LAYER 01</text>
+    <text x="56" y="157" font-size="13" font-weight="700" fill="#F0EFEB">捲動觸發層</text>
+    <text x="56" y="176" font-size="8" fill="#8F8E88">觸發：捲動 / 視口進入</text>
+
+    <rect x="220" y="118" width="168" height="72" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="234" y="138" font-size="10.5" font-weight="700" fill="#1C1C1A">GSAP + ScrollTrigger</text>
+    <text x="234" y="156" font-size="8.5" fill="#6A6963">時間軸與捲動進度綁定</text>
+    <text x="234" y="175" font-size="8" font-weight="600" fill="#8F8E88">start: "top 80%" · scrub</text>
+
+    <rect x="396" y="118" width="168" height="72" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="410" y="138" font-size="10.5" font-weight="700" fill="#1C1C1A">SplitType 0.3.4</text>
+    <text x="410" y="156" font-size="8.5" fill="#6A6963">[letters-slide-up] 上滑進場</text>
+    <text x="410" y="175" font-size="8" font-weight="600" fill="#8F8E88">1s power4.out · stagger 0.4</text>
+
+    <rect x="572" y="118" width="168" height="72" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="586" y="138" font-size="10.5" font-weight="700" fill="#1C1C1A">逐詞捲動顯影</text>
+    <text x="586" y="156" font-size="8.5" fill="#6A6963">[scrub-each-word] 0.3 → 1</text>
+    <text x="586" y="175" font-size="8" font-weight="600" fill="#8F8E88">expo.out · top 90%→40%</text>
+
+    <rect x="748" y="118" width="170" height="72" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="762" y="138" font-size="10.5" font-weight="700" fill="#1C1C1A">Webflow IX2</text>
+    <text x="762" y="156" font-size="8.5" fill="#6A6963">[data-w-id] 區塊浮現</text>
+    <text x="762" y="175" font-size="8" font-weight="600" fill="#8F8E88">初始 y: 100px · opacity: 0</text>
+  </g>
+  <line x1="125" y1="190" x2="125" y2="204" stroke="#8F8E88" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <line x1="568" y1="190" x2="568" y2="204" stroke="#C6C5BF" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <!-- LAYER 2 -->
+  <g>
+    <rect x="42" y="204" width="166" height="72" fill="#4A4944"/>
+    <text x="56" y="224" font-size="8" font-weight="600" fill="#D8D7D1" letter-spacing="1.1">LAYER 02</text>
+    <text x="56" y="243" font-size="13" font-weight="700" fill="#F0EFEB">常駐環境層</text>
+    <text x="56" y="262" font-size="8" fill="#C6C5BF">觸發：自動播放 / 循環</text>
+
+    <rect x="220" y="204" width="168" height="72" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="234" y="224" font-size="10.5" font-weight="700" fill="#1C1C1A">Splide.js 4.1.4</text>
+    <text x="234" y="242" font-size="8.5" fill="#6A6963">合作夥伴標誌無限跑馬燈</text>
+    <text x="234" y="261" font-size="8" font-weight="600" fill="#8F8E88">autoScroll speed: 0.8</text>
+
+    <rect x="396" y="204" width="168" height="72" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="410" y="224" font-size="10.5" font-weight="700" fill="#1C1C1A">Vimeo Player 2.30.1</text>
+    <text x="410" y="242" font-size="8.5" fill="#6A6963">首屏背景影片 iframe</text>
+    <text x="410" y="261" font-size="8" font-weight="600" fill="#8F8E88">曲面 SVG &lt;clipPath&gt; 遮罩</text>
+
+    <rect x="572" y="204" width="168" height="72" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="586" y="224" font-size="10.5" font-weight="700" fill="#1C1C1A">Lottie 向量地圖</text>
+    <text x="586" y="242" font-size="8.5" fill="#6A6963">全球 22 國連線動畫</text>
+    <text x="586" y="261" font-size="8" font-weight="600" fill="#8F8E88">BizLink - Lottie.json</text>
+
+    <rect x="748" y="204" width="170" height="72" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="762" y="224" font-size="10.5" font-weight="700" fill="#1C1C1A">Finsweet NumberCount</text>
+    <text x="762" y="242" font-size="8.5" fill="#6A6963">數據指標跳動計數器</text>
+    <text x="762" y="261" font-size="8" font-weight="600" fill="#8F8E88">attributes v1.2.1</text>
+  </g>
+  <line x1="125" y1="276" x2="125" y2="290" stroke="#8F8E88" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <line x1="568" y1="276" x2="568" y2="290" stroke="#C6C5BF" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <!-- LAYER 3 -->
+  <g>
+    <rect x="42" y="290" width="166" height="72" fill="#D8D7D1" stroke="#B0AFA9" stroke-width="0.8"/>
+    <text x="56" y="310" font-size="8" font-weight="600" fill="#6A6963" letter-spacing="1.1">LAYER 03</text>
+    <text x="56" y="329" font-size="13" font-weight="700" fill="#1C1C1A">互動微回饋層</text>
+    <text x="56" y="348" font-size="8" fill="#6A6963">觸發：指標懸停 / DOM 變動</text>
+
+    <rect x="220" y="290" width="168" height="72" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="234" y="310" font-size="10.5" font-weight="700" fill="#1C1C1A">Swiper 4.4.6</text>
+    <text x="234" y="328" font-size="8.5" fill="#6A6963">產業輪播與 4×2 產品滑塊</text>
+    <text x="234" y="347" font-size="8" font-weight="600" fill="#8F8E88">#121F82 線性進度條導覽</text>
+
+    <rect x="396" y="290" width="168" height="72" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="410" y="310" font-size="10.5" font-weight="700" fill="#1C1C1A">雙箭頭交換按鈕</text>
+    <text x="410" y="328" font-size="8.5" fill="#6A6963">.primary-button 懸停動效</text>
+    <text x="410" y="347" font-size="8" font-weight="600" fill="#8F8E88">translate ±150% · 0.4s ease</text>
+
+    <rect x="572" y="290" width="168" height="72" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="586" y="310" font-size="10.5" font-weight="700" fill="#1C1C1A">卡片縮放與箭頭位移</text>
+    <text x="586" y="328" font-size="8.5" fill="#6A6963">產業 / 產品 / 新聞卡片</text>
+    <text x="586" y="347" font-size="8" font-weight="600" fill="#8F8E88">scale(1.1) + 箭頭 +0.5rem</text>
+
+    <rect x="748" y="290" width="170" height="72" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="762" y="310" font-size="10.5" font-weight="700" fill="#1C1C1A">MutationObserver</text>
+    <text x="762" y="328" font-size="8.5" fill="#6A6963">監聽 .w--open 選單狀態</text>
+    <text x="762" y="347" font-size="8" font-weight="600" fill="#8F8E88">backdrop-filter: blur(5px)</text>
+  </g>
+  <!-- Audit Finding Footnote -->
+  <rect x="42" y="376" width="876" height="28" fill="#E6E5DF" stroke="#8F8E88" stroke-width="0.7" stroke-dasharray="3 2"/>
+  <rect x="54" y="386" width="8" height="8" fill="#1C1C1A"/>
+  <text x="70" y="393" font-size="8.8" font-weight="700" fill="#1C1C1A">實測稽核：</text>
+  <text x="128" y="393" font-size="8.8" fill="#4A4944">首頁重複載入 GSAP 3.15.0（Webflow CDN）與 GSAP 3.11.3（cdnjs）及 ScrollTrigger · STYLE 9 覆寫 blur(20px) → blur(5px)。</text>
+  <!-- Footer -->
+  <line x1="42" y1="414" x2="918" y2="414" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="42" y="431" font-size="8" font-weight="500" fill="#8F8E88" letter-spacing="0.6">資料來源：BIZLINKTECH.COM 腳本與 CSS 實測 · 2026 年 12 月</text>
+  <text x="918" y="431" font-size="8" font-weight="500" fill="#8F8E88" letter-spacing="0.8" text-anchor="end">DEV ARTISAN // MONO EDITORIAL</text>
+</svg>
