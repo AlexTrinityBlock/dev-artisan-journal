@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+  <defs>
+    <marker id="arrDark" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrMuted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <!-- Base paper ground + precision hairline chamfer frame -->
+  <rect width="960" height="460" fill="#F0EFEB"/>
+  <polygon points="16,16 930,16 944,30 944,444 30,444 16,430" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="32" y="34" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#8F8E88" letter-spacing="1.2">FIG. 01 // MULTIPART/RELATED · CID 綁定構造</text>
+  <text x="32" y="56" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="16.5" font-weight="700" fill="#1C1C1A">每張圖片配置獨立 CID，消除 Gmail 首次開啟的快取競態破圖</text>
+  <text x="32" y="74" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="11" fill="#6A6963">HTML 引用不加尖括號（src=&quot;cid:...&quot;） · MIME 標頭必須加尖括號（Content-ID: &lt;...&gt;）</text>
+  <line x1="32" y1="86" x2="928" y2="86" stroke="#DEDDD6" stroke-width="0.8"/>
+  <!-- Small hairline scale ticks on divider -->
+  <line x1="252" y1="82" x2="252" y2="90" stroke="#C6C5BF" stroke-width="0.8"/>
+  <line x1="538" y1="82" x2="538" y2="90" stroke="#C6C5BF" stroke-width="0.8"/>
+  <line x1="744" y1="82" x2="744" y2="90" stroke="#C6C5BF" stroke-width="0.8"/>
+
+  <!-- ========================================================= -->
+  <!-- LANE A: SHARED CID (TOP)                                  -->
+  <!-- ========================================================= -->
+  <g>
+    <!-- Subtle lane spine -->
+    <rect x="32" y="100" width="3" height="138" fill="#8F8E88"/>
+    <text x="44" y="113" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="12" font-weight="700" fill="#4A4944">A. 共用單一 CID（Shared CID）— 首次開啟易競態破圖</text>
+    <!-- Badge -->
+    <rect x="854" y="100" width="74" height="18" fill="#DEDDD6" stroke="#8F8E88" stroke-width="0.7"/>
+    <text x="891" y="112.5" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="700" fill="#1C1C1A">競態風險</text>
+
+    <!-- Column headers -->
+    <text x="44" y="131" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="600" fill="#8F8E88">HTML 內文（text/html）</text>
+    <text x="292" y="131" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="600" fill="#8F8E88">MIME 內嵌部件（共用 1 份）</text>
+    <text x="556" y="131" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="600" fill="#8F8E88">Gmail Proxy / 快取去重</text>
+    <text x="768" y="131" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="600" fill="#8F8E88">首次開啟結果</text>
+
+    <!-- 3 HTML <img> pills pointing to same cid:avatar -->
+    <g font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="10.2" fill="#1C1C1A">
+      <rect x="44" y="140" width="204" height="25" fill="#FAF9F5" stroke="#B0AFA9" stroke-width="0.8"/>
+      <text x="146" y="156" text-anchor="middle">&lt;img src=&quot;cid:avatar&quot;&gt;</text>
+
+      <rect x="44" y="172" width="204" height="25" fill="#FAF9F5" stroke="#B0AFA9" stroke-width="0.8"/>
+      <text x="146" y="188" text-anchor="middle">&lt;img src=&quot;cid:avatar&quot;&gt;</text>
+
+      <rect x="44" y="204" width="204" height="25" fill="#FAF9F5" stroke="#B0AFA9" stroke-width="0.8"/>
+      <text x="146" y="220" text-anchor="middle">&lt;img src=&quot;cid:avatar&quot;&gt;</text>
+    </g>
+
+    <!-- Converging dashed arrows to 1 shared MIME part -->
+    <path d="M248,152.5 C268,152.5 270,184.5 290,184.5" fill="none" stroke="#6A6963" stroke-width="1" stroke-dasharray="3 2.5" marker-end="url(#arrMuted)"/>
+    <line x1="248" y1="184.5" x2="290" y2="184.5" stroke="#6A6963" stroke-width="1" stroke-dasharray="3 2.5" marker-end="url(#arrMuted)"/>
+    <path d="M248,216.5 C268,216.5 270,184.5 290,184.5" fill="none" stroke="#6A6963" stroke-width="1" stroke-dasharray="3 2.5" marker-end="url(#arrMuted)"/>
+
+    <!-- 1 Shared MIME part box -->
+    <rect x="292" y="150" width="212" height="69" fill="#E8E7E1" stroke="#6A6963" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="398" y="176" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#1C1C1A">Content-ID: &lt;avatar&gt;</text>
+    <line x1="316" y1="186" x2="480" y2="186" stroke="#C6C5BF" stroke-width="0.7"/>
+    <text x="398" y="204" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="9.5" fill="#6A6963">image/jpeg · 原始 4 KB</text>
+
+    <!-- Arrow to Proxy / Dedup -->
+    <line x1="504" y1="184.5" x2="554" y2="184.5" stroke="#6A6963" stroke-width="1.1" stroke-dasharray="3 2.5" marker-end="url(#arrMuted)"/>
+
+    <!-- Proxy / Dedup Collision Box -->
+    <rect x="556" y="148" width="174" height="73" fill="#FAF9F5" stroke="#4A4944" stroke-width="0.9" stroke-dasharray="3 2"/>
+    <rect x="642" y="155" width="79" height="15" fill="#1C1C1A"/>
+    <text x="681.5" y="165.5" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8" font-weight="700" fill="#F0EFEB">鍵值衝突</text>
+    <text x="568" y="185" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9.4" font-weight="700" fill="#1C1C1A">Cache Key: &lt;avatar&gt;</text>
+    <text x="568" y="205" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="9.5" fill="#6A6963">3 筆並行請求鍵值衝突</text>
+
+    <!-- Arrow to Result -->
+    <line x1="730" y1="184.5" x2="766" y2="184.5" stroke="#6A6963" stroke-width="1.1" marker-end="url(#arrMuted)"/>
+
+    <!-- First Open Result (Broken slots) -->
+    <rect x="768" y="140" width="160" height="89" fill="#FAF9F5" stroke="#8F8E88" stroke-width="0.9"/>
+    <!-- 3 mini image slots: slot 1 OK-ish outline, slot 2 & 3 broken X -->
+    <g transform="translate(784,151)">
+      <rect x="0" y="0" width="34" height="28" fill="#1C1C1A"/>
+      <circle cx="17" cy="14" r="5" fill="#F0EFEB"/>
+      <rect x="46" y="0" width="34" height="28" fill="#E8E7E1" stroke="#4A4944" stroke-width="1" stroke-dasharray="3 2"/>
+      <line x1="57" y1="8" x2="69" y2="20" stroke="#1C1C1A" stroke-width="1.5"/>
+      <line x1="69" y1="8" x2="57" y2="20" stroke="#1C1C1A" stroke-width="1.5"/>
+      <rect x="92" y="0" width="34" height="28" fill="#E8E7E1" stroke="#4A4944" stroke-width="1" stroke-dasharray="3 2"/>
+      <line x1="103" y1="8" x2="115" y2="20" stroke="#1C1C1A" stroke-width="1.5"/>
+      <line x1="115" y1="8" x2="103" y2="20" stroke="#1C1C1A" stroke-width="1.5"/>
+    </g>
+    <text x="848" y="200" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="10" font-weight="700" fill="#1C1C1A">首次開啟：顯示破圖</text>
+    <text x="848" y="217" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="9" fill="#6A6963">重新整理：命中快取</text>
+  </g>
+
+  <!-- Center Horizontal Divider -->
+  <line x1="32" y1="252" x2="928" y2="252" stroke="#C6C5BF" stroke-width="0.7" stroke-dasharray="4 4"/>
+
+  <!-- ========================================================= -->
+  <!-- LANE B: UNIQUE CID PER <img> (BOTTOM)                     -->
+  <!-- ========================================================= -->
+  <g>
+    <!-- Solid ink lane spine -->
+    <rect x="32" y="266" width="3" height="146" fill="#1C1C1A"/>
+    <text x="44" y="279" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">B. 每張 &lt;img&gt; 獨立 CID — 首次開啟穩定顯示</text>
+    <!-- Badge -->
+    <rect x="854" y="266" width="74" height="18" fill="#1C1C1A"/>
+    <text x="891" y="278.5" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="700" fill="#F0EFEB">穩定顯示</text>
+
+    <!-- Column headers -->
+    <text x="44" y="297" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="600" fill="#8F8E88">HTML 內文（text/html）</text>
+    <text x="292" y="297" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="600" fill="#8F8E88">MIME 內嵌部件（獨立 3 份）</text>
+    <text x="556" y="297" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="600" fill="#8F8E88">Gmail Proxy / 快取去重</text>
+    <text x="768" y="297" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="600" fill="#8F8E88">首次開啟結果</text>
+
+    <!-- 3 Unique HTML <img> pills -->
+    <g font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="10" fill="#1C1C1A">
+      <rect x="44" y="306" width="204" height="25" fill="#FAF9F5" stroke="#1C1C1A" stroke-width="0.9"/>
+      <text x="146" y="322" text-anchor="middle">&lt;img src=&quot;cid:avatar-1&quot;&gt;</text>
+
+      <rect x="44" y="338" width="204" height="25" fill="#FAF9F5" stroke="#1C1C1A" stroke-width="0.9"/>
+      <text x="146" y="354" text-anchor="middle">&lt;img src=&quot;cid:avatar-2&quot;&gt;</text>
+
+      <rect x="44" y="370" width="204" height="25" fill="#FAF9F5" stroke="#1C1C1A" stroke-width="0.9"/>
+      <text x="146" y="386" text-anchor="middle">&lt;img src=&quot;cid:avatar-3&quot;&gt;</text>
+    </g>
+
+    <!-- Parallel crisp arrows 1 -> 1 -->
+    <line x1="248" y1="318.5" x2="290" y2="318.5" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrDark)"/>
+    <line x1="248" y1="350.5" x2="290" y2="350.5" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrDark)"/>
+    <line x1="248" y1="382.5" x2="290" y2="382.5" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrDark)"/>
+
+    <!-- 3 Unique MIME part boxes -->
+    <g font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#1C1C1A">
+      <rect x="292" y="306" width="212" height="25" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.9"/>
+      <text x="398" y="322" text-anchor="middle">Content-ID: &lt;avatar-1&gt;</text>
+
+      <rect x="292" y="338" width="212" height="25" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.9"/>
+      <text x="398" y="354" text-anchor="middle">Content-ID: &lt;avatar-2&gt;</text>
+
+      <rect x="292" y="370" width="212" height="25" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.9"/>
+      <text x="398" y="386" text-anchor="middle">Content-ID: &lt;avatar-3&gt;</text>
+    </g>
+    <!-- Payload annotation underneath -->
+    <text x="398" y="411" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="9" font-weight="600" fill="#4A4944">4 KB × 3 ≈ 12 KB 原始（約 16 KB Base64）</text>
+
+    <!-- Parallel crisp arrows to Proxy -->
+    <line x1="504" y1="318.5" x2="554" y2="318.5" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrDark)"/>
+    <line x1="504" y1="350.5" x2="554" y2="350.5" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrDark)"/>
+    <line x1="504" y1="382.5" x2="554" y2="382.5" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrDark)"/>
+
+    <!-- 3 Unique Cache Keys -->
+    <g font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9.8" fill="#1C1C1A">
+      <rect x="556" y="306" width="174" height="25" fill="#FAF9F5" stroke="#4A4944" stroke-width="0.9"/>
+      <circle cx="570" cy="318.5" r="3" fill="#1C1C1A"/>
+      <text x="582" y="322">key: avatar-1</text>
+
+      <rect x="556" y="338" width="174" height="25" fill="#FAF9F5" stroke="#4A4944" stroke-width="0.9"/>
+      <circle cx="570" cy="350.5" r="3" fill="#4A4944"/>
+      <text x="582" y="354">key: avatar-2</text>
+
+      <rect x="556" y="370" width="174" height="25" fill="#FAF9F5" stroke="#4A4944" stroke-width="0.9"/>
+      <circle cx="570" cy="382.5" r="3" fill="#6A6963"/>
+      <text x="582" y="386">key: avatar-3</text>
+    </g>
+    <text x="643" y="411" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="9" font-weight="600" fill="#4A4944">無共用快取鍵衝突</text>
+
+    <!-- Parallel crisp arrows to Result -->
+    <line x1="730" y1="318.5" x2="766" y2="318.5" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrDark)"/>
+    <line x1="730" y1="350.5" x2="766" y2="350.5" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrDark)"/>
+    <line x1="730" y1="382.5" x2="766" y2="382.5" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrDark)"/>
+
+    <!-- First Open Result (All 3 intact) -->
+    <rect x="768" y="306" width="160" height="89" fill="#FAF9F5" stroke="#1C1C1A" stroke-width="1.1"/>
+    <g transform="translate(784,317)">
+      <rect x="0" y="0" width="34" height="28" fill="#1C1C1A"/>
+      <polygon points="9,22 17,8 25,22" fill="#FAF6EE"/>
+      <rect x="46" y="0" width="34" height="28" fill="#4A4944"/>
+      <circle cx="63" cy="14" r="6" fill="#FAF6EE"/>
+      <rect x="92" y="0" width="34" height="28" fill="#6A6963"/>
+      <rect x="103" y="8" width="12" height="12" transform="rotate(45 109 14)" fill="#FAF6EE"/>
+    </g>
+    <text x="848" y="366" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="10.2" font-weight="700" fill="#1C1C1A">首次開啟：3 / 3 正常</text>
+    <text x="848" y="383" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="9" fill="#6A6963">免重整即穩定載入</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="32" y1="422" x2="928" y2="422" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="32" y="436" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="8.2" font-weight="500" fill="#8F8E88" letter-spacing="0.9">MIME CID 構造對比 · RFC 2392 / RFC 2387 · MONO-EDITORIAL</text>
+  <text x="928" y="436" text-anchor="end" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="500" fill="#6A6963">~16 KB Base64 ≈ +33% 編碼體積</text>
+</svg>

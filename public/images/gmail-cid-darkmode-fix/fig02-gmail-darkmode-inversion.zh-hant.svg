@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+  <defs>
+    <marker id="arrDark2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrMuted2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+
+  <!-- Base paper ground + precision chamfer frame -->
+  <rect width="960" height="460" fill="#F0EFEB"/>
+  <polygon points="16,16 930,16 944,30 944,444 30,444 16,430" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="32" y="34" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#8F8E88" letter-spacing="1.2">FIG. 02 // GMAIL 深色模式 · 圖片背景色調對比</text>
+  <text x="32" y="56" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="16.5" font-weight="700" fill="#1C1C1A">羊皮紙近白 JPEG 背景，降低 Gmail 深色模式的負片反轉衝突</text>
+  <text x="32" y="74" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="11" fill="#6A6963">實測緩解方案（非官方保證） · 不透明 JPEG 背景對比與為何避免裸 Base64 data: URI</text>
+  <line x1="32" y1="86" x2="928" y2="86" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- ========================================================= -->
+  <!-- LEFT PANEL: PURE WHITE #FFFFFF -> INVERTED NEGATIVE       -->
+  <!-- ========================================================= -->
+  <g>
+    <rect x="32" y="100" width="436" height="252" fill="#E8E7E1" stroke="#B0AFA9" stroke-width="0.8"/>
+    <rect x="32" y="100" width="436" height="3" fill="#8F8E88"/>
+
+    <!-- Panel header -->
+    <rect x="48" y="114" width="66" height="18" fill="#D8D7D1" stroke="#8F8E88" stroke-width="0.7"/>
+    <text x="81" y="126.5" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="700" fill="#1C1C1A">反轉風險</text>
+    <text x="124" y="127" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">純白背景 JPEG（#FFFFFF）</text>
+
+    <!-- Original pure white JPEG card -->
+    <g transform="translate(48,148)">
+    <rect x="0" y="0" width="150" height="140" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.9"/>
+    <!-- Minimal monogram mark -->
+    <rect x="16" y="16" width="38" height="38" fill="#1C1C1A"/>
+    <circle cx="35" cy="35" r="10" fill="#FFFFFF"/>
+    <polygon points="35,28 41,39 29,39" fill="#1C1C1A"/>
+    <!-- Editorial lines -->
+    <rect x="64" y="22" width="66" height="6" fill="#1C1C1A"/>
+    <rect x="64" y="36" width="46" height="4.5" fill="#8F8E88"/>
+    <line x1="16" y1="68" x2="134" y2="68" stroke="#DEDDD6" stroke-width="0.8"/>
+    <!-- Mini waveform / editorial graphic -->
+    <polyline points="16,102 36,92 54,98 74,84 94,95 114,88 134,100" fill="none" stroke="#1C1C1A" stroke-width="1.5"/>
+    <circle cx="74" cy="84" r="3" fill="#1C1C1A"/>
+    <rect x="16" y="114" width="90" height="4" fill="#8F8E88"/>
+    <rect x="16" y="123" width="58" height="4" fill="#DEDDD6"/>
+  </g>
+    <text x="123" y="306" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="9.5" font-weight="600" fill="#4A4944">淺色模式・原始圖稿</text>
+
+    <!-- Arrow -->
+    <text x="249" y="205" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="600" fill="#6A6963">深色模式</text>
+    <line x1="210" y1="218" x2="286" y2="218" stroke="#6A6963" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arrMuted2)"/>
+    <text x="249" y="234" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="700" fill="#4A4944">強制反轉</text>
+
+    <!-- Inverted negative dark-mode card -->
+    <rect x="294" y="142" width="160" height="152" fill="#141412" stroke="#3A3933" stroke-width="0.8"/>
+    <text x="374" y="152" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="6.8" fill="#6A6963" letter-spacing="0.8">INVERTED NEGATIVE</text>
+    <g transform="translate(299,156)">
+    <rect x="0" y="0" width="150" height="132" fill="#0E0E0D" stroke="#3A3933" stroke-width="0.9"/>
+    <!-- Minimal monogram mark -->
+    <rect x="16" y="16" width="38" height="38" fill="#F2F2EE"/>
+    <circle cx="35" cy="35" r="10" fill="#0E0E0D"/>
+    <polygon points="35,28 41,39 29,39" fill="#F2F2EE"/>
+    <!-- Editorial lines -->
+    <rect x="64" y="22" width="66" height="6" fill="#F2F2EE"/>
+    <rect x="64" y="36" width="46" height="4.5" fill="#7A7972"/>
+    <line x1="16" y1="68" x2="134" y2="68" stroke="#3A3933" stroke-width="0.8"/>
+    <!-- Mini waveform / editorial graphic -->
+    <polyline points="16,102 36,92 54,98 74,84 94,95 114,88 134,100" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <circle cx="74" cy="84" r="3" fill="#F2F2EE"/>
+    <rect x="16" y="114" width="90" height="4" fill="#7A7972"/>
+    <rect x="16" y="123" width="58" height="4" fill="#3A3933"/>
+  </g>
+    <text x="374" y="306" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="9.5" font-weight="700" fill="#1C1C1A">負片翻轉・刺眼失真</text>
+
+    <!-- Bottom observation -->
+    <line x1="48" y1="320" x2="452" y2="320" stroke="#C6C5BF" stroke-width="0.6" stroke-dasharray="2 3"/>
+    <text x="48" y="338" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="9.6" fill="#4A4944">純白底在強制色彩反轉下易變成黑底反白負片，線條對比失真。</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- RIGHT PANEL: PARCHMENT #FAF6EE -> WARM TONE RETAINED      -->
+  <!-- ========================================================= -->
+  <g>
+    <rect x="492" y="100" width="436" height="252" fill="#FAF9F5" stroke="#1C1C1A" stroke-width="1"/>
+    <rect x="492" y="100" width="436" height="3" fill="#1C1C1A"/>
+
+    <!-- Panel header -->
+    <rect x="508" y="114" width="76" height="18" fill="#1C1C1A"/>
+    <text x="546" y="126.5" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="700" fill="#FAF6EE">緩解方案</text>
+    <text x="594" y="127" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">羊皮紙色 JPEG（#FAF6EE / #F7F4EE）</text>
+
+    <!-- Original parchment JPEG card -->
+    <g transform="translate(508,148)">
+    <rect x="0" y="0" width="150" height="140" fill="#FAF6EE" stroke="#D8D4C8" stroke-width="0.9"/>
+    <!-- Minimal monogram mark -->
+    <rect x="16" y="16" width="38" height="38" fill="#1C1C1A"/>
+    <circle cx="35" cy="35" r="10" fill="#FAF6EE"/>
+    <polygon points="35,28 41,39 29,39" fill="#1C1C1A"/>
+    <!-- Editorial lines -->
+    <rect x="64" y="22" width="66" height="6" fill="#1C1C1A"/>
+    <rect x="64" y="36" width="46" height="4.5" fill="#8F8E88"/>
+    <line x1="16" y1="68" x2="134" y2="68" stroke="#D8D4C8" stroke-width="0.8"/>
+    <!-- Mini waveform / editorial graphic -->
+    <polyline points="16,102 36,92 54,98 74,84 94,95 114,88 134,100" fill="none" stroke="#1C1C1A" stroke-width="1.5"/>
+    <circle cx="74" cy="84" r="3" fill="#1C1C1A"/>
+    <rect x="16" y="114" width="90" height="4" fill="#8F8E88"/>
+    <rect x="16" y="123" width="58" height="4" fill="#D8D4C8"/>
+  </g>
+    <text x="583" y="306" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="9.5" font-weight="600" fill="#4A4944">淺色模式・原始圖稿</text>
+
+    <!-- Arrow -->
+    <text x="709" y="205" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="600" fill="#4A4944">深色模式</text>
+    <line x1="670" y1="218" x2="746" y2="218" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrDark2)"/>
+    <text x="709" y="234" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="8.5" font-weight="700" fill="#1C1C1A">保留紙感</text>
+
+    <!-- Dark Gmail chrome framing warm parchment card calmly inside -->
+    <rect x="754" y="142" width="160" height="152" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.8"/>
+    <text x="834" y="152" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="6.8" fill="#B0AFA9" letter-spacing="0.8">GMAIL DARK CHROME</text>
+    <g transform="translate(759,156)">
+    <rect x="0" y="0" width="150" height="132" fill="#FAF6EE" stroke="#D8D4C8" stroke-width="0.9"/>
+    <!-- Minimal monogram mark -->
+    <rect x="16" y="16" width="38" height="38" fill="#1C1C1A"/>
+    <circle cx="35" cy="35" r="10" fill="#FAF6EE"/>
+    <polygon points="35,28 41,39 29,39" fill="#1C1C1A"/>
+    <!-- Editorial lines -->
+    <rect x="64" y="22" width="66" height="6" fill="#1C1C1A"/>
+    <rect x="64" y="36" width="46" height="4.5" fill="#8F8E88"/>
+    <line x1="16" y1="68" x2="134" y2="68" stroke="#D8D4C8" stroke-width="0.8"/>
+    <!-- Mini waveform / editorial graphic -->
+    <polyline points="16,102 36,92 54,98 74,84 94,95 114,88 134,100" fill="none" stroke="#1C1C1A" stroke-width="1.5"/>
+    <circle cx="74" cy="84" r="3" fill="#1C1C1A"/>
+    <rect x="16" y="114" width="90" height="4" fill="#8F8E88"/>
+    <rect x="16" y="123" width="58" height="4" fill="#D8D4C8"/>
+  </g>
+    <text x="834" y="306" text-anchor="middle" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="9.5" font-weight="700" fill="#1C1C1A">溫潤紙感・維持原對比</text>
+
+    <!-- Bottom observation -->
+    <line x1="508" y1="320" x2="912" y2="320" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+    <text x="508" y="338" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="9.6" fill="#4A4944">屬實測緩解方案（非官方保證），仍需依各版 Gmail App 驗證。</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- BOTTOM STRIP: OPAQUE JPEG VS BARE DATA: URI               -->
+  <!-- ========================================================= -->
+  <g>
+    <rect x="32" y="366" width="436" height="44" fill="#FAF9F5" stroke="#DEDDD6" stroke-width="0.8"/>
+    <circle cx="48" cy="388" r="3.5" fill="#1C1C1A"/>
+    <text x="60" y="384" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="10" font-weight="700" fill="#1C1C1A">不透明 JPEG ＋ cid:</text>
+    <text x="60" y="400" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="9.3" fill="#6A6963">無透明通道滲色問題，經 Gmail Proxy 代理與 MIME 內嵌穩定呈現。</text>
+
+    <rect x="492" y="366" width="436" height="44" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="0.8" stroke-dasharray="3 2"/>
+    <line x1="505" y1="384" x2="513" y2="392" stroke="#1C1C1A" stroke-width="1.4"/>
+    <line x1="513" y1="384" x2="505" y2="392" stroke="#1C1C1A" stroke-width="1.4"/>
+    <text x="522" y="384" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="10" font-weight="700" fill="#1C1C1A">為何不使用裸 data: URI？</text>
+    <text x="522" y="400" font-family="Noto Sans CJK TC, Noto Sans TC, PingFang TC, sans-serif" font-size="9.3" fill="#6A6963">Gmail 會因安全策略與長度限制直接剝離或阻擋 data:image/*;base64,...。</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="32" y1="422" x2="928" y2="422" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="32" y="436" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="8.2" font-weight="500" fill="#8F8E88" letter-spacing="0.9">GMAIL 深色模式行為觀察 · 不透明 JPEG VS DATA URI · MONO-EDITORIAL</text>
+  <text x="928" y="436" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="8.2" font-weight="600" fill="#6A6963" letter-spacing="0.8">實測緩解方案 · 非官方保證</text>
+</svg>
