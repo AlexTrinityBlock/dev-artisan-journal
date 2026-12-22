@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="Knolo 確定性本地優先知識堆疊：從 V5 知識映像檔到可選 KITE 契約檢查">
+  <defs>
+    <marker id="arrow-x" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0.5,1 L7,4 L0.5,7" fill="none" stroke="#1C1C1A" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+    <marker id="arrow-x-muted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0.5,1 L7,4 L0.5,7" fill="none" stroke="#6A6963" stroke-width="1.1" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+
+  <!-- Ground -->
+  <rect x="0" y="0" width="960" height="460" rx="16" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="459" rx="15.5" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="40" font-size="16.5" font-weight="700" letter-spacing="-0.01em" fill="#1C1C1A">六層確定性架構將可驗證知識與宿主 LLM 徹底隔離</text>
+  <text x="32" y="60" font-size="11.5" font-weight="400" fill="#6A6963">本地優先管線：實線框 = 核心執行層 · 虛線框 = 可選驗證層 · 每一組根雜湊皆採失敗即封閉（fail-closed）</text>
+  <line x1="32" y1="76" x2="928" y2="76" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Row 1 Group Label -->
+  <text x="32" y="102" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#8F8E88">ROW A · 容器、唯讀掛載與型別化證據</text>
+
+  <!-- Box 01: V5 Knowledge Image -->
+  <g transform="translate(32, 114)">
+    <rect x="0" y="0" width="268" height="106" rx="4" fill="#F7F6F3" stroke="#1C1C1A" stroke-width="1.2"/>
+    <rect x="0" y="0" width="268" height="4" rx="1" fill="#1C1C1A"/>
+    <text x="14" y="24" class="mono" font-size="9" font-weight="700" letter-spacing="0.06em" fill="#8F8E88">01 · 容器層</text>
+    <circle cx="250" cy="20" r="3" fill="#1C1C1A"/>
+    <text x="14" y="46" font-size="14" font-weight="700" fill="#1C1C1A">V5 知識映像檔</text>
+    <text x="14" y="65" font-size="11" fill="#4A4944">內容定址 .knolo 單檔容器</text>
+    <text x="14" y="81" font-size="11" fill="#4A4944">無需向量資料庫 · 相容 V4 詞彙包</text>
+    <line x1="14" y1="90" x2="254" y2="90" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="14" y="101" class="mono" font-size="8.5" font-weight="600" fill="#6A6963">釘選：SHA-256 stateRoot</text>
+  </g>
+
+  <!-- Arrow 01 -> 02 -->
+  <line x1="300" y1="167" x2="342" y2="167" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrow-x)"/>
+  <text x="322" y="159" text-anchor="middle" font-size="8" fill="#8F8E88">驗證</text>
+
+  <!-- Box 02: @knolo/mcp -->
+  <g transform="translate(346, 114)">
+    <rect x="0" y="0" width="268" height="106" rx="4" fill="#F7F6F3" stroke="#4A4944" stroke-width="1"/>
+    <rect x="0" y="0" width="268" height="4" rx="1" fill="#4A4944"/>
+    <text x="14" y="24" class="mono" font-size="9" font-weight="700" letter-spacing="0.06em" fill="#8F8E88">02 · 傳輸層 (0.2.6)</text>
+    <circle cx="250" cy="20" r="3" fill="#4A4944"/>
+    <text x="14" y="46" font-size="14" font-weight="700" fill="#1C1C1A">唯讀 stdio MCP 掛載</text>
+    <text x="14" y="65" font-size="11" fill="#4A4944">knolo_search · get · verify · status</text>
+    <text x="14" y="81" font-size="11" fill="#4A4944">固定 agentId · 先寫入稽核紀錄再回傳</text>
+    <line x1="14" y1="90" x2="254" y2="90" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="14" y="101" class="mono" font-size="8.5" font-weight="600" fill="#6A6963">收據：qr_ + plan/resultRoot</text>
+  </g>
+
+  <!-- Arrow 02 -> 03 -->
+  <line x1="614" y1="167" x2="656" y2="167" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrow-x)"/>
+  <text x="636" y="159" text-anchor="middle" font-size="8" fill="#8F8E88">掛載</text>
+
+  <!-- Box 03: KAR (V6) -->
+  <g transform="translate(660, 114)">
+    <rect x="0" y="0" width="268" height="106" rx="4" fill="#F7F6F3" stroke="#6A6963" stroke-width="1"/>
+    <rect x="0" y="0" width="268" height="4" rx="1" fill="#6A6963"/>
+    <text x="14" y="24" class="mono" font-size="9" font-weight="700" letter-spacing="0.06em" fill="#8F8E88">03 · 保證層 (V6)</text>
+    <circle cx="250" cy="20" r="3" fill="#6A6963"/>
+    <text x="14" y="46" font-size="14" font-weight="700" fill="#1C1C1A">KAR · 最小證據集合</text>
+    <text x="14" y="65" font-size="11" fill="#4A4944">於 CEG 檢索最小充分型別化證據</text>
+    <text x="14" y="81" font-size="11" fill="#4A4944">支援 · 反駁 · 限定 · 時效 · 權威性</text>
+    <line x1="14" y1="90" x2="254" y2="90" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="14" y="101" class="mono" font-size="8.5" font-weight="600" fill="#6A6963">狀態：SATISFIED / UNSATISFIED</text>
+  </g>
+
+  <!-- Transition connector between Row A and Row B (left margin route -> +X entry into Box 04) -->
+  <path d="M794,220 L794,234 L14,234 L14,317 L28,317" fill="none" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <line x1="20" y1="317" x2="29" y2="317" stroke="#6A6963" stroke-width="1" marker-end="url(#arrow-x-muted)"/>
+  <text x="480" y="230" text-anchor="middle" font-size="8.5" font-weight="600" letter-spacing="0.06em" fill="#8F8E88">已驗證根雜湊傳遞至側車記錄與有界檢索迴圈</text>
+
+  <!-- Row 2 Group Label -->
+  <text x="32" y="253" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#8F8E88">ROW B · 證明信封、推理檢索與可選契約檢查</text>
+
+  <!-- Box 04: Composition (6.1.0) -->
+  <g transform="translate(32, 264)">
+    <rect x="0" y="0" width="268" height="106" rx="4" fill="#F7F6F3" stroke="#6A6963" stroke-width="1"/>
+    <rect x="0" y="0" width="268" height="4" rx="1" fill="#6A6963"/>
+    <text x="14" y="24" class="mono" font-size="9" font-weight="700" letter-spacing="0.06em" fill="#8F8E88">04 · 證明層 (6.1.0)</text>
+    <circle cx="250" cy="20" r="3" fill="#6A6963"/>
+    <text x="14" y="46" font-size="14" font-weight="700" fill="#1C1C1A">Composition 組合側車</text>
+    <text x="14" y="65" font-size="11" fill="#4A4944">Ed25519 信封：mount / cited / used</text>
+    <text x="14" y="81" font-size="11" fill="#4A4944">明確 deny 永遠優先於上層規則</text>
+    <line x1="14" y1="90" x2="254" y2="90" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="14" y="101" class="mono" font-size="8.5" font-weight="600" fill="#6A6963">根雜湊：compositionRoot / excerptRoot</text>
+  </g>
+
+  <!-- Arrow 04 -> 05 -->
+  <line x1="300" y1="317" x2="342" y2="317" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrow-x)"/>
+  <text x="322" y="309" text-anchor="middle" font-size="8" fill="#8F8E88">引用</text>
+
+  <!-- Box 05: Knolo Cortex (6.2.0) -->
+  <g transform="translate(346, 264)">
+    <rect x="0" y="0" width="268" height="106" rx="4" fill="#F7F6F3" stroke="#1C1C1A" stroke-width="1.2"/>
+    <rect x="0" y="0" width="268" height="4" rx="1" fill="#1C1C1A"/>
+    <text x="14" y="24" class="mono" font-size="9" font-weight="700" letter-spacing="0.06em" fill="#8F8E88">05 · 檢索迴圈 (6.2.0)</text>
+    <circle cx="250" cy="20" r="3" fill="#1C1C1A"/>
+    <text x="14" y="46" font-size="14" font-weight="700" fill="#1C1C1A">Knolo Cortex</text>
+    <text x="14" y="65" font-size="11" fill="#4A4944">有界多輪檢索（預設 4 輪／上限 8 輪）</text>
+    <text x="14" y="81" font-size="11" fill="#4A4944">500 字元節錄上限 · 5 種查詢模式</text>
+    <line x1="14" y1="90" x2="254" y2="90" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="14" y="101" class="mono" font-size="8.5" font-weight="600" fill="#6A6963">重播：trace / answer / evidenceRoot</text>
+  </g>
+
+  <!-- Arrow 05 -> 06 (dashed optional) -->
+  <line x1="614" y1="317" x2="656" y2="317" stroke="#6A6963" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arrow-x-muted)"/>
+  <text x="636" y="309" text-anchor="middle" font-size="8" fill="#8F8E88">可選</text>
+
+  <!-- Box 06: KITE (optional) -->
+  <g transform="translate(660, 264)">
+    <rect x="0" y="0" width="268" height="106" rx="4" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="14" y="24" class="mono" font-size="9" font-weight="700" letter-spacing="0.06em" fill="#8F8E88">06 · 可選契約驗證</text>
+    <circle cx="250" cy="20" r="3" fill="none" stroke="#8F8E88" stroke-width="1.2"/>
+    <text x="14" y="46" font-size="14" font-weight="700" fill="#4A4944">KITE 有限契約檢查</text>
+    <text x="14" y="65" font-size="11" fill="#6A6963">檢查未決義務與反事實變體</text>
+    <text x="14" y="81" font-size="11" fill="#6A6963">≤5,000 節點 · ≤2,048 種變體</text>
+    <line x1="14" y1="90" x2="254" y2="90" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="14" y="101" class="mono" font-size="8.5" font-weight="600" fill="#8F8E88">快照：knolo-kite-world-1</text>
+  </g>
+
+  <!-- Guarantee Ribbon -->
+  <rect x="32" y="388" width="896" height="28" rx="3" fill="#E6E5DF" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="480" y="406" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.04em" fill="#1C1C1A">核心邊界：收據僅證明檢索完整性 ≠ 證明主張為真 · KNOLO 本身不呼叫 LLM 或執行 Agent</text>
+
+  <!-- Footer Source -->
+  <line x1="32" y1="428" x2="928" y2="428" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="32" y="444" font-size="9.5" font-weight="500" letter-spacing="0.06em" fill="#8F8E88">架構堆疊 · KNOLO 6.2.X 線 (@KNOLO/CORE 6.2.7, @KNOLO/MCP 0.2.6) · 資料來源：HIVEFORENSICS-AI/KNOLO-CORE</text>
+</svg>

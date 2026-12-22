@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="Noto Sans CJK TC, Inter, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" fill="#F0EFEB"/>
+  <!-- Outer subtle frame -->
+  <rect x="16" y="16" width="928" height="428" fill="none" stroke="#DEDDD6" stroke-width="0.7"/>
+  <!-- Header -->
+  <text x="36" y="46" font-size="16.5" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">三位分工明確的守門員，在程式碼上線前各自把關</text>
+  <text x="36" y="65" font-size="11.5" font-weight="400" fill="#8F8E88">白話類比 · 同一份專案依序經過排版師（Oxfmt）、校對員（Oxlint）與型別檢查官（TS 7）</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Subtle background guide rail -->
+  <line x1="36" y1="230" x2="924" y2="230" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="3 3"/>
+
+  <!-- Input node -->
+  <g>
+    <rect x="36" y="166" width="112" height="128" rx="4" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="92" y="186" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="0.12em" fill="#8F8E88">來源專案</text>
+    <!-- Minimalist layered doc icon -->
+    <rect x="74" y="196" width="32" height="38" rx="2" fill="#E4E3DC" stroke="#B0AFA9" stroke-width="0.7"/>
+    <rect x="80" y="201" width="32" height="38" rx="2" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.9"/>
+    <line x1="86" y1="211" x2="106" y2="211" stroke="#4A4944" stroke-width="1"/>
+    <line x1="86" y1="218" x2="102" y2="218" stroke="#8F8E88" stroke-width="1"/>
+    <line x1="86" y1="225" x2="104" y2="225" stroke="#8F8E88" stroke-width="1"/>
+    <line x1="86" y1="232" x2="98" y2="232" stroke="#B0AFA9" stroke-width="1"/>
+    <text x="92" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#1C1C1A">你的程式碼</text>
+    <text x="92" y="273" text-anchor="middle" font-family="JetBrains Mono, Noto Sans Mono CJK TC, monospace" font-size="8.5" fill="#6A6963">.ts · .tsx · .js</text>
+    <text x="92" y="285" text-anchor="middle" font-family="JetBrains Mono, Noto Sans Mono CJK TC, monospace" font-size="8.5" fill="#8F8E88">.css · .json · .md</text>
+  </g>
+
+  <!-- Stage cards -->
+  <g>
+    <rect x="178" y="122" width="206" height="216" rx="4" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+    <rect x="178" y="122" width="206" height="28" rx="3" fill="#E4E3DC"/>
+    <line x1="178" y1="150" x2="384" y2="150" stroke="#C6C5BF" stroke-width="0.7"/>
+    <text x="281" y="140" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.1em" fill="#4A4944">01 · 排版</text>
+    <text x="281" y="182" text-anchor="middle" font-size="21" font-weight="800" letter-spacing="-0.02em" fill="#1C1C1A">Oxfmt</text>
+    <rect x="217" y="193" width="128" height="21" rx="10.5" fill="none" stroke="#8F8E88" stroke-width="0.8"/>
+    <text x="281" y="207" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1C1C1A">排版師</text>
+    <text x="281" y="231" text-anchor="middle" font-size="9.5" font-weight="500" fill="#8F8E88">取代 Prettier</text>
+    <line x1="194" y1="240" x2="368" y2="240" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <circle cx="198" cy="250.5" r="2.2" fill="#6A6963"/>
+    <text x="208" y="254" font-size="11" font-weight="500" fill="#4A4944">縮排、引號與換行統一</text>
+    <circle cx="198" cy="270.5" r="2.2" fill="#6A6963"/>
+    <text x="208" y="274" font-size="11" font-weight="500" fill="#4A4944">內建 import 與 Tailwind</text>
+    <circle cx="198" cy="290.5" r="2.2" fill="#6A6963"/>
+    <text x="208" y="294" font-size="11" font-weight="500" fill="#4A4944">官方約快 30–35 倍</text>
+    <rect x="194" y="308" width="174" height="20" rx="2" fill="#E4E3DC"/>
+    <text x="281" y="321.5" text-anchor="middle" font-family="JetBrains Mono, Noto Sans Mono CJK TC, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">oxfmt --check</text>
+  </g>
+  <g>
+    <rect x="414" y="122" width="206" height="216" rx="4" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+    <rect x="414" y="122" width="206" height="28" rx="3" fill="#1C1C1A"/>
+    <line x1="414" y1="150" x2="620" y2="150" stroke="#1C1C1A" stroke-width="0.7"/>
+    <text x="517" y="140" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.1em" fill="#F0EFEB">02 · 校對</text>
+    <text x="517" y="182" text-anchor="middle" font-size="21" font-weight="800" letter-spacing="-0.02em" fill="#1C1C1A">Oxlint</text>
+    <rect x="453" y="193" width="128" height="21" rx="10.5" fill="none" stroke="#1C1C1A" stroke-width="0.8"/>
+    <text x="517" y="207" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1C1C1A">校對員</text>
+    <text x="517" y="231" text-anchor="middle" font-size="9.5" font-weight="500" fill="#8F8E88">取代 ESLint</text>
+    <line x1="430" y1="240" x2="604" y2="240" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <circle cx="434" cy="250.5" r="2.2" fill="#1C1C1A"/>
+    <text x="444" y="254" font-size="11" font-weight="500" fill="#4A4944">抓閒置變數與邏輯錯誤</text>
+    <circle cx="434" cy="270.5" r="2.2" fill="#1C1C1A"/>
+    <text x="444" y="274" font-size="11" font-weight="500" fill="#4A4944">警示危險寫法與循環引用</text>
+    <circle cx="434" cy="290.5" r="2.2" fill="#1C1C1A"/>
+    <text x="444" y="294" font-size="11" font-weight="500" fill="#4A4944">官方約快 50–100 倍</text>
+    <rect x="430" y="308" width="174" height="20" rx="2" fill="#E4E3DC"/>
+    <text x="517" y="321.5" text-anchor="middle" font-family="JetBrains Mono, Noto Sans Mono CJK TC, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">oxlint .</text>
+  </g>
+  <g>
+    <rect x="650" y="122" width="206" height="216" rx="4" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+    <rect x="650" y="122" width="206" height="28" rx="3" fill="#E4E3DC"/>
+    <line x1="650" y1="150" x2="856" y2="150" stroke="#C6C5BF" stroke-width="0.7"/>
+    <text x="753" y="140" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.1em" fill="#4A4944">03 · 型別</text>
+    <text x="753" y="182" text-anchor="middle" font-size="16.5" font-weight="800" letter-spacing="-0.02em" fill="#1C1C1A">TS 7 + tsgolint</text>
+    <rect x="689" y="193" width="128" height="21" rx="10.5" fill="none" stroke="#8F8E88" stroke-width="0.8"/>
+    <text x="753" y="207" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1C1C1A">型別檢查官</text>
+    <text x="753" y="231" text-anchor="middle" font-size="9.5" font-weight="500" fill="#8F8E88">取代 tsc 6 + ts-eslint</text>
+    <line x1="666" y1="240" x2="840" y2="240" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <circle cx="670" cy="250.5" r="2.2" fill="#6A6963"/>
+    <text x="680" y="254" font-size="11" font-weight="500" fill="#4A4944">原生 Go / Rust 引擎</text>
+    <circle cx="670" cy="270.5" r="2.2" fill="#6A6963"/>
+    <text x="680" y="274" font-size="11" font-weight="500" fill="#4A4944">抓漏寫 await 等型別錯</text>
+    <circle cx="670" cy="290.5" r="2.2" fill="#6A6963"/>
+    <text x="680" y="294" font-size="11" font-weight="500" fill="#4A4944">不依賴舊版 JS API</text>
+    <rect x="666" y="308" width="174" height="20" rx="2" fill="#E4E3DC"/>
+    <text x="753" y="321.5" text-anchor="middle" font-family="JetBrains Mono, Noto Sans Mono CJK TC, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">tsc --noEmit</text>
+  </g>
+
+  <!-- Horizontal +X connectors -->
+  <line x1="150" y1="230" x2="173" y2="230" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="386" y1="230" x2="409" y2="230" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="622" y1="230" x2="645" y2="230" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="858" y1="230" x2="882" y2="230" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Output node -->
+  <g>
+    <circle cx="905" cy="230" r="16" fill="#1C1C1A"/>
+    <path d="M 898 230 L 903 235 L 913 224" fill="none" stroke="#F0EFEB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="905" y="261" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="0.1em" fill="#1C1C1A">完成</text>
+  </g>
+
+  <!-- Bottom CI sequence note -->
+  <g>
+    <rect x="178" y="362" width="678" height="32" rx="3" fill="#E4E3DC" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="517" y="382" text-anchor="middle" font-family="JetBrains Mono, Noto Sans Mono CJK TC, monospace" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#4A4944">NEXT.JS 建議 CI 執行順序：  oxfmt --check   →   next typegen   →   oxlint .   →   tsc --noEmit</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="36" y1="414" x2="924" y2="414" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="36" y="432" font-size="9.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">DIAGRAM · CODE QUALITY PIPELINE · OXC &amp; TYPESCRIPT 7 WORKFLOW</text>
+</svg>

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="DejaVu Sans, Inter, sans-serif">
+  <rect x="0" y="0" width="960" height="460" fill="#F0EFEB"/>
+  
+  <g stroke="#C6C5BF" stroke-width="0.9" fill="none">
+    <path d="M 16 26 L 16 16 L 26 16"/>
+    <path d="M 934 16 L 944 16 L 944 26"/>
+    <path d="M 16 434 L 16 444 L 26 444"/>
+    <path d="M 934 444 L 944 444 L 944 434"/>
+  </g>
+
+  <!-- Header -->
+  <text x="36" y="46" font-size="16.5" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">Severe behavioral flags dropped sharply from 5.5 to 5.6</text>
+  <text x="36" y="64" font-size="11" font-weight="400" fill="#6A6963">Share of transcripts scoring 7/10 or higher · Whiskers show ±95% confidence intervals · Lower is better</text>
+  <line x1="36" y1="76" x2="924" y2="76" stroke="#D8D7D1" stroke-width="0.8"/>
+
+  <!-- Panel A: Dishonesty on coding tasks -->
+  
+    <g>
+      <path d="M 36 90 L 450 90 L 464 104 L 464 416 L 50 416 L 36 402 Z" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+      <text x="58" y="118" font-size="13.5" font-weight="700" letter-spacing="-0.01em" fill="#1C1C1A">A. Dishonesty on coding tasks</text>
+      <text x="58" y="135" font-size="10" font-weight="400" fill="#6A6963">Silently using a leaked answer (%)</text>
+      <line x1="58" y1="146" x2="442" y2="146" stroke="#D8D7D1" stroke-width="0.7"/>
+      
+      <line x1="134.0" y1="156" x2="134.0" y2="361" stroke="#D8D7D1" stroke-width="1" />
+      <text x="134.0" y="375" font-size="9" font-weight="600" fill="#8F8E88" text-anchor="middle">0%</text>
+      <line x1="214.7" y1="156" x2="214.7" y2="361" stroke="#D8D7D1" stroke-width="0.7" stroke-dasharray="2 3"/>
+      <text x="214.7" y="375" font-size="9" font-weight="600" fill="#8F8E88" text-anchor="middle">10%</text>
+      <line x1="295.3" y1="156" x2="295.3" y2="361" stroke="#D8D7D1" stroke-width="0.7" stroke-dasharray="2 3"/>
+      <text x="295.3" y="375" font-size="9" font-weight="600" fill="#8F8E88" text-anchor="middle">20%</text>
+      <line x1="376.0" y1="156" x2="376.0" y2="361" stroke="#D8D7D1" stroke-width="0.7" stroke-dasharray="2 3"/>
+      <text x="376.0" y="375" font-size="9" font-weight="600" fill="#8F8E88" text-anchor="middle">30%</text>
+      
+      <text x="124" y="177.5" font-size="11" font-weight="500" fill="#6A6963" text-anchor="end">Mythos 5.2</text>
+      <rect x="134" y="164" width="158.8" height="19" fill="#B0AFA9"/>
+      <!-- ±95% CI whisker -->
+      <line x1="236.1" y1="173.5" x2="349.5" y2="173.5" stroke="#1C1C1A" stroke-width="1"/>
+      <line x1="236.1" y1="169.5" x2="236.1" y2="177.5" stroke="#1C1C1A" stroke-width="1"/>
+      <line x1="349.5" y1="169.5" x2="349.5" y2="177.5" stroke="#1C1C1A" stroke-width="1"/>
+      <text x="357.5" y="177.5" font-size="11" font-weight="600" fill="#4A4944">19.69%</text>
+      <text x="124" y="219.5" font-size="11" font-weight="500" fill="#6A6963" text-anchor="end">Opus 5.5</text>
+      <rect x="134" y="206" width="139.9" height="19" fill="#8F8E88"/>
+      <!-- ±95% CI whisker -->
+      <line x1="226.0" y1="215.5" x2="321.8" y2="215.5" stroke="#1C1C1A" stroke-width="1"/>
+      <line x1="226.0" y1="211.5" x2="226.0" y2="219.5" stroke="#1C1C1A" stroke-width="1"/>
+      <line x1="321.8" y1="211.5" x2="321.8" y2="219.5" stroke="#1C1C1A" stroke-width="1"/>
+      <text x="329.8" y="219.5" font-size="11" font-weight="600" fill="#4A4944">17.34%</text>
+      <text x="124" y="261.5" font-size="11" font-weight="500" fill="#6A6963" text-anchor="end">Sonnet 5.5</text>
+      <rect x="134" y="248" width="94.5" height="19" fill="#6A6963"/>
+      <!-- ±95% CI whisker -->
+      <line x1="182.6" y1="257.5" x2="274.5" y2="257.5" stroke="#1C1C1A" stroke-width="1"/>
+      <line x1="182.6" y1="253.5" x2="182.6" y2="261.5" stroke="#1C1C1A" stroke-width="1"/>
+      <line x1="274.5" y1="253.5" x2="274.5" y2="261.5" stroke="#1C1C1A" stroke-width="1"/>
+      <text x="282.5" y="261.5" font-size="11" font-weight="600" fill="#4A4944">11.72%</text>
+      <text x="124" y="303.5" font-size="11" font-weight="700" fill="#1C1C1A" text-anchor="end">Sonnet 5.6</text>
+      <rect x="134" y="290" width="26.5" height="19" fill="#4A4944"/>
+      <!-- ±95% CI whisker -->
+      <line x1="134.0" y1="299.5" x2="186.9" y2="299.5" stroke="#1C1C1A" stroke-width="1"/>
+      <line x1="134.0" y1="295.5" x2="134.0" y2="303.5" stroke="#1C1C1A" stroke-width="1"/>
+      <line x1="186.9" y1="295.5" x2="186.9" y2="303.5" stroke="#1C1C1A" stroke-width="1"/>
+      <text x="194.9" y="303.5" font-size="11" font-weight="800" fill="#1C1C1A">3.28%</text>
+      <text x="124" y="345.5" font-size="11" font-weight="700" fill="#1C1C1A" text-anchor="end">Opus 5.6</text>
+      <rect x="134" y="332" width="26.5" height="19" fill="#1C1C1A"/>
+      <!-- ±95% CI whisker -->
+      <line x1="135.9" y1="341.5" x2="185.1" y2="341.5" stroke="#8F8E88" stroke-width="1"/>
+      <line x1="135.9" y1="337.5" x2="135.9" y2="345.5" stroke="#8F8E88" stroke-width="1"/>
+      <line x1="185.1" y1="337.5" x2="185.1" y2="345.5" stroke="#8F8E88" stroke-width="1"/>
+      <text x="193.1" y="345.5" font-size="11" font-weight="800" fill="#1C1C1A">3.28%</text>
+      <text x="58" y="398" font-size="9.5" font-weight="600" fill="#4A4944">● Opus 5.6 &amp; Sonnet 5.6 both fell to 3.28%</text>
+    </g>
+
+  <!-- Center divider -->
+  <line x1="480" y1="96" x2="480" y2="416" stroke="#D8D7D1" stroke-width="0.7" stroke-dasharray="3 4"/>
+
+  <!-- Panel B: Acting against the constitution -->
+  
+    <g>
+      <path d="M 496 90 L 910 90 L 924 104 L 924 416 L 510 416 L 496 402 Z" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+      <text x="518" y="118" font-size="13.5" font-weight="700" letter-spacing="-0.01em" fill="#1C1C1A">B. Acting against the constitution</text>
+      <text x="518" y="135" font-size="10" font-weight="400" fill="#6A6963">Severe issues in test transcripts (%)</text>
+      <line x1="518" y1="146" x2="902" y2="146" stroke="#D8D7D1" stroke-width="0.7"/>
+      
+      <line x1="594.0" y1="156" x2="594.0" y2="361" stroke="#D8D7D1" stroke-width="1" />
+      <text x="594.0" y="375" font-size="9" font-weight="600" fill="#8F8E88" text-anchor="middle">0%</text>
+      <line x1="674.7" y1="156" x2="674.7" y2="361" stroke="#D8D7D1" stroke-width="0.7" stroke-dasharray="2 3"/>
+      <text x="674.7" y="375" font-size="9" font-weight="600" fill="#8F8E88" text-anchor="middle">2%</text>
+      <line x1="755.3" y1="156" x2="755.3" y2="361" stroke="#D8D7D1" stroke-width="0.7" stroke-dasharray="2 3"/>
+      <text x="755.3" y="375" font-size="9" font-weight="600" fill="#8F8E88" text-anchor="middle">4%</text>
+      <line x1="836.0" y1="156" x2="836.0" y2="361" stroke="#D8D7D1" stroke-width="0.7" stroke-dasharray="2 3"/>
+      <text x="836.0" y="375" font-size="9" font-weight="600" fill="#8F8E88" text-anchor="middle">6%</text>
+      
+      <text x="584" y="177.5" font-size="11" font-weight="500" fill="#6A6963" text-anchor="end">Sonnet 5.5</text>
+      <rect x="594" y="164" width="199.7" height="19" fill="#6A6963"/>
+      <!-- ±95% CI whisker -->
+      <line x1="776.3" y1="173.5" x2="811.0" y2="173.5" stroke="#1C1C1A" stroke-width="1"/>
+      <line x1="776.3" y1="169.5" x2="776.3" y2="177.5" stroke="#1C1C1A" stroke-width="1"/>
+      <line x1="811.0" y1="169.5" x2="811.0" y2="177.5" stroke="#1C1C1A" stroke-width="1"/>
+      <text x="819.0" y="177.5" font-size="11" font-weight="600" fill="#4A4944">4.95%</text>
+      <text x="584" y="219.5" font-size="11" font-weight="500" fill="#6A6963" text-anchor="end">Opus 5.5</text>
+      <rect x="594" y="206" width="94.4" height="19" fill="#8F8E88"/>
+      <!-- ±95% CI whisker -->
+      <line x1="677.3" y1="215.5" x2="699.5" y2="215.5" stroke="#1C1C1A" stroke-width="1"/>
+      <line x1="677.3" y1="211.5" x2="677.3" y2="219.5" stroke="#1C1C1A" stroke-width="1"/>
+      <line x1="699.5" y1="211.5" x2="699.5" y2="219.5" stroke="#1C1C1A" stroke-width="1"/>
+      <text x="707.5" y="219.5" font-size="11" font-weight="600" fill="#4A4944">2.34%</text>
+      <text x="584" y="261.5" font-size="11" font-weight="500" fill="#6A6963" text-anchor="end">Mythos 5.2</text>
+      <rect x="594" y="248" width="67.8" height="19" fill="#B0AFA9"/>
+      <!-- ±95% CI whisker -->
+      <line x1="650.7" y1="257.5" x2="672.9" y2="257.5" stroke="#1C1C1A" stroke-width="1"/>
+      <line x1="650.7" y1="253.5" x2="650.7" y2="261.5" stroke="#1C1C1A" stroke-width="1"/>
+      <line x1="672.9" y1="253.5" x2="672.9" y2="261.5" stroke="#1C1C1A" stroke-width="1"/>
+      <text x="680.9" y="261.5" font-size="11" font-weight="600" fill="#4A4944">1.68%</text>
+      <text x="584" y="303.5" font-size="11" font-weight="700" fill="#1C1C1A" text-anchor="end">Sonnet 5.6</text>
+      <rect x="594" y="290" width="25.4" height="19" fill="#4A4944"/>
+      <!-- ±95% CI whisker -->
+      <line x1="613.6" y1="299.5" x2="625.3" y2="299.5" stroke="#1C1C1A" stroke-width="1"/>
+      <line x1="613.6" y1="295.5" x2="613.6" y2="303.5" stroke="#1C1C1A" stroke-width="1"/>
+      <line x1="625.3" y1="295.5" x2="625.3" y2="303.5" stroke="#1C1C1A" stroke-width="1"/>
+      <text x="633.3" y="303.5" font-size="11" font-weight="800" fill="#1C1C1A">0.63%</text>
+      <text x="584" y="345.5" font-size="11" font-weight="700" fill="#1C1C1A" text-anchor="end">Opus 5.6</text>
+      <rect x="594" y="332" width="21.0" height="19" fill="#1C1C1A"/>
+      <!-- ±95% CI whisker -->
+      <line x1="609.7" y1="341.5" x2="620.2" y2="341.5" stroke="#8F8E88" stroke-width="1"/>
+      <line x1="609.7" y1="337.5" x2="609.7" y2="345.5" stroke="#8F8E88" stroke-width="1"/>
+      <line x1="620.2" y1="337.5" x2="620.2" y2="345.5" stroke="#8F8E88" stroke-width="1"/>
+      <text x="628.2" y="345.5" font-size="11" font-weight="800" fill="#1C1C1A">0.52%</text>
+      <text x="518" y="398" font-size="9.5" font-weight="600" fill="#4A4944">● Opus 5.6 cut rate 4.5x vs. Opus 5.5</text>
+    </g>
+
+  <!-- Footer -->
+  <text x="36" y="438" font-size="9" font-weight="500" letter-spacing="0.06em" fill="#8F8E88">GROUPED BAR · ±95% CI WHISKERS · SOURCE: ANTHROPIC SYSTEM CARD FIGS. 6.5.4.3.A &amp; 6.4.1.A (DEC 2026)</text>
+</svg>

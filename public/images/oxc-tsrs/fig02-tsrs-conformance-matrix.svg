@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="tsrs v7.1.0 matches tsgo across 15,854 checker variants with zero diffs">
+  <rect x="0" y="0" width="960" height="460" fill="#F0EFEB"/>
+  <rect x="24" y="20" width="912" height="420" rx="2" fill="none" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Header -->
+  <text x="40" y="42" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#8F8E88">FIG 02 // CONFORMANCE SCORECARD</text>
+  <text x="40" y="65" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">tsrs v7.1.0 matches tsgo across 15,854 checker variants with zero diffs</text>
+  <text x="40" y="83" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">Upstream pin: TypeScript 7.1.2 (715a8bf8d11b) · Horizontal capsule bars show pass rate per test suite</text>
+  <line x1="40" y1="98" x2="920" y2="98" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Table headers -->
+  <text x="58" y="121" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">SUITE / VERIFICATION TARGET</text>
+  <text x="720" y="121" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">RESULT</text>
+  
+  <line x1="338" y1="126" x2="338" y2="385" stroke="#DEDDD6" stroke-width="0.6"/>
+  <text x="338" y="121" text-anchor="start" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" font-weight="500" fill="#8F8E88">0%</text>
+  <line x1="518" y1="126" x2="518" y2="385" stroke="#DEDDD6" stroke-width="0.6"/>
+  <text x="518" y="121" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" font-weight="500" fill="#8F8E88">50%</text>
+  <line x1="608" y1="126" x2="608" y2="385" stroke="#DEDDD6" stroke-width="0.6"/>
+  <text x="608" y="121" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" font-weight="500" fill="#8F8E88">75%</text>
+  <line x1="698" y1="126" x2="698" y2="385" stroke="#DEDDD6" stroke-width="0.6"/>
+  <text x="698" y="121" text-anchor="end" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" font-weight="500" fill="#8F8E88">100%</text>
+  <line x1="40" y1="128" x2="920" y2="128" stroke="#C6C5BF" stroke-width="0.7"/>
+
+  <!-- Rows -->
+  
+  <circle cx="46" cy="147" r="3.4" fill="#1C1C1A"/><circle cx="46" cy="147" r="6.4" fill="none" stroke="#1C1C1A" stroke-width="0.8"/>
+  <text x="58" y="150" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Checker variants (Go &amp; fast)</text>
+  <text x="58" y="163" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="#8F8E88">error, .types, .symbols, .js &amp; map baselines</text>
+  <!-- Background track -->
+  <rect x="338" y="143" width="360" height="10" rx="5" fill="#E3E2DB"/>
+  <!-- Filled capsule bar -->
+  <rect x="338" y="143" width="360" height="10" rx="5" fill="#1C1C1A"/>
+  <!-- Numeric callout -->
+  <text x="720" y="151" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="800" fill="#1C1C1A">15,854</text>
+  <text x="720" y="164" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="#6A6963">0 unexpected diffs · 0 crashes</text>
+  <line x1="40" y1="171" x2="920" y2="171" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <circle cx="46" cy="189" r="2.2" fill="#3A3935"/>
+  <text x="58" y="192" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">Node API SDK (--api)</text>
+  <text x="58" y="205" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="#8F8E88">TypeScript API client compatibility suite</text>
+  <!-- Background track -->
+  <rect x="338" y="185" width="360" height="10" rx="5" fill="#E3E2DB"/>
+  <!-- Filled capsule bar -->
+  <rect x="338" y="185" width="360" height="10" rx="5" fill="#3A3935"/>
+  <!-- Numeric callout -->
+  <text x="720" y="193" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="800" fill="#1C1C1A">1,254 / 1,254</text>
+  <text x="720" y="206" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="#6A6963">100.0%</text>
+  <line x1="40" y1="213" x2="920" y2="213" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <circle cx="46" cy="231" r="2.2" fill="#3A3935"/>
+  <text x="58" y="234" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">tsrs-lint (tsgolint rules)</text>
+  <text x="58" y="247" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="#8F8E88">Pinned rule parity for Oxlint 1.92+</text>
+  <!-- Background track -->
+  <rect x="338" y="227" width="360" height="10" rx="5" fill="#E3E2DB"/>
+  <!-- Filled capsule bar -->
+  <rect x="338" y="227" width="360" height="10" rx="5" fill="#3A3935"/>
+  <!-- Numeric callout -->
+  <text x="720" y="235" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="800" fill="#1C1C1A">62 / 62</text>
+  <text x="720" y="248" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="#6A6963">100.0%</text>
+  <line x1="40" y1="255" x2="920" y2="255" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <circle cx="46" cy="273" r="2.2" fill="#5A5953"/>
+  <text x="58" y="276" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">tsbuild (--build references)</text>
+  <text x="58" y="289" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="#8F8E88">Project-reference incremental build baselines</text>
+  <!-- Background track -->
+  <rect x="338" y="269" width="360" height="10" rx="5" fill="#E3E2DB"/>
+  <!-- Filled capsule bar -->
+  <rect x="338" y="269" width="356" height="10" rx="5" fill="#5A5953"/>
+  <!-- Numeric callout -->
+  <text x="720" y="277" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="800" fill="#1C1C1A">297 / 300</text>
+  <text x="720" y="290" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="#6A6963">99.0%</text>
+  <line x1="40" y1="297" x2="920" y2="297" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <circle cx="46" cy="315" r="2.2" fill="#7A7972"/>
+  <text x="58" y="318" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">tsc scenario baselines</text>
+  <text x="58" y="331" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="#8F8E88">End-to-end compiler scenario suite</text>
+  <!-- Background track -->
+  <rect x="338" y="311" width="360" height="10" rx="5" fill="#E3E2DB"/>
+  <!-- Filled capsule bar -->
+  <rect x="338" y="311" width="337" height="10" rx="5" fill="#7A7972"/>
+  <!-- Numeric callout -->
+  <text x="720" y="319" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="800" fill="#1C1C1A">342 / 365</text>
+  <text x="720" y="332" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="#6A6963">93.7%</text>
+  <line x1="40" y1="339" x2="920" y2="339" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <circle cx="46" cy="357" r="2.2" fill="#7A7972"/>
+  <text x="58" y="360" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">Fourslash LSP groups</text>
+  <text x="58" y="373" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="#8F8E88">Go subprocess runner (--lsp -stdio)</text>
+  <!-- Background track -->
+  <rect x="338" y="353" width="360" height="10" rx="5" fill="#E3E2DB"/>
+  <!-- Filled capsule bar -->
+  <rect x="338" y="353" width="328" height="10" rx="5" fill="#7A7972"/>
+  <!-- Numeric callout -->
+  <text x="720" y="361" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="800" fill="#1C1C1A">4,243 / 4,651</text>
+  <text x="720" y="374" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="#6A6963">91.2% · 0 fail (408 skip)</text>
+  
+
+  <!-- Known gaps note bar -->
+  <rect x="40" y="388" width="880" height="22" rx="2" fill="#E6E5DF"/>
+  <text x="50" y="402" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#1C1C1A">KNOWN GAPS:</text>
+  <text x="122" y="402" font-family="Inter, Noto Sans TC, Noto Sans SC, system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="#4A4944">--init unsupported · --locale ignored (EN only) · Windows --watch unsupported · @tsrs/wasm single-threaded</text>
+
+  <!-- Footer -->
+  <line x1="40" y1="418" x2="920" y2="418" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="40" y="432" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="500" letter-spacing="0.8" fill="#8F8E88">CONFORMANCE MATRIX · SOURCE: OXC-PROJECT/TSRS (DOCS/COMPATIBILITY.MD, RELEASES/TAG/V7.1.0)</text>
+</svg>
