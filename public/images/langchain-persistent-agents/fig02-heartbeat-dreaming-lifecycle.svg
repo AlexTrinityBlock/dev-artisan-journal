@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="Heartbeat attention budget and Dreaming memory safety lifecycle">
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 7 4 L 1 7 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arr-m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 7 4 L 1 7 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" fill="#F0EFEB"/>
+  <!-- Outer hairline border -->
+  <rect x="20" y="20" width="920" height="420" fill="none" stroke="#DEDDD6" stroke-width="0.8"/>
+  <!-- Corner L-brackets -->
+  <path d="M 20 34 L 20 20 L 34 20" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <path d="M 926 20 L 940 20 L 940 34" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <path d="M 20 426 L 20 440 L 34 440" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <path d="M 926 440 L 940 440 L 940 426" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <!-- Header -->
+  <text x="34" y="45" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">Heartbeat attention budget and Dreaming memory safety lifecycle</text>
+  <text x="926" y="43" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="9" font-weight="600" letter-spacing="0.1em" fill="#8F8E88">FIG.02 // LIFECYCLE</text>
+  <text x="34" y="64" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11" font-weight="400" fill="#6A6963">Explicit guardrails keep proactive loops quiet when idle and prevent untrusted notes from acting as instructions</text>
+  <!-- Header divider + ticks -->
+  <line x1="34" y1="76" x2="926" y2="76" stroke="#DEDDD6" stroke-width="0.8"/>
+  <line x1="34" y1="73" x2="34" y2="79" stroke="#B0AFA9" stroke-width="0.8"/>
+  <line x1="480" y1="73" x2="480" y2="79" stroke="#B0AFA9" stroke-width="0.8"/>
+  <line x1="926" y1="73" x2="926" y2="79" stroke="#B0AFA9" stroke-width="0.8"/>
+<line x1="480" y1="90" x2="480" y2="404" stroke="#B0AFA9" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+  <text x="36" y="98" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="9.2" font-weight="700" letter-spacing="0.08em" fill="#1C1C1A">PATTERN 4 · HEARTBEAT ATTENTION BUDGET</text>
+  <line x1="36" y1="103" x2="458" y2="103" stroke="#1C1C1A" stroke-width="0.9"/>
+
+  <!-- Step 1: Middleware -->
+  <rect x="36" y="114" width="422" height="44" rx="3" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="48" y="132" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">1. First DM Middleware (@before_agent)</text>
+  <text x="48" y="148" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.4" fill="#6A6963">list(owner=user, limit=100) · idempotent kind=="heartbeat"</text>
+  <line x1="247" y1="158" x2="247" y2="171" stroke="#1C1C1A" stroke-width="0.9" marker-end="url(#arr)"/>
+
+  <!-- Step 2: Hourly Wake-up -->
+  <rect x="36" y="173" width="422" height="44" rx="3" fill="#F6F5F1" stroke="#4A4944" stroke-width="0.9"/>
+  <text x="48" y="191" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">2. Hourly Wake-Up (cron="0 * * * *")</text>
+  <text x="48" y="207" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.4" fill="#6A6963">reads /memories/user/goals/*.md + proactivity.md</text>
+  <line x1="128" y1="217" x2="128" y2="233" stroke="#1C1C1A" stroke-width="0.9" marker-end="url(#arr)"/>
+  <line x1="340" y1="217" x2="340" y2="233" stroke="#6A6963" stroke-width="0.8" marker-end="url(#arr-m)"/>
+
+  <!-- Left Branch: Active Goal Progress -->
+  <rect x="36" y="235" width="166" height="58" rx="3" fill="#F6F5F1" stroke="#4A4944" stroke-width="0.8"/>
+  <text x="46" y="254" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="10.2" font-weight="700" fill="#1C1C1A">Goal Progress / Blocker</text>
+  <text x="46" y="270" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="8.8" fill="#6A6963">Meaningful update or done</text>
+  <text x="46" y="284" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8" font-weight="600" fill="#4A4944">→ SLACK DM</text>
+
+  <!-- Right Branch: Proactivity Budget Gate (2x2 guardrails) -->
+  <rect x="214" y="235" width="244" height="128" rx="3" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="224" y="252" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.4" font-weight="700" letter-spacing="0.06em" fill="#1C1C1A">PROACTIVITY BUDGET GATE</text>
+  <line x1="224" y1="258" x2="448" y2="258" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <rect x="224" y="265" width="108" height="36" rx="2" fill="#F0EFEB" stroke="#6A6963" stroke-width="0.7"/>
+  <text x="232" y="280" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.8" font-weight="700" fill="#1C1C1A">MAX 1 / 24H</text>
+  <text x="232" y="293" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="8" fill="#6A6963">Ceiling, not target</text>
+
+  <rect x="340" y="265" width="108" height="36" rx="2" fill="#F0EFEB" stroke="#6A6963" stroke-width="0.7"/>
+  <text x="348" y="280" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.8" font-weight="700" fill="#1C1C1A">WORK HOURS</text>
+  <text x="348" y="293" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="8" fill="#6A6963">Recent reason only</text>
+
+  <rect x="224" y="307" width="108" height="36" rx="2" fill="#F0EFEB" stroke="#6A6963" stroke-width="0.7"/>
+  <text x="232" y="322" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.8" font-weight="700" fill="#1C1C1A">7D COOLDOWN</text>
+  <text x="232" y="335" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="8" fill="#6A6963">After silence</text>
+
+  <rect x="340" y="307" width="108" height="36" rx="2" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.7"/>
+  <text x="348" y="322" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.8" font-weight="700" fill="#F0EFEB">FAIL-CLOSED</text>
+  <text x="348" y="335" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="8" fill="#B0AFA9">Log before reply</text>
+
+  <!-- Pass / Fail pills under budget gate -->
+  <text x="224" y="356" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="7.8" font-weight="700" fill="#1C1C1A">PASS → 1 OFFER</text>
+  <text x="448" y="356" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="7.8" font-weight="600" fill="#6A6963">FAIL / IDLE → [quiet]</text>
+
+  <!-- Declined rule footer box -->
+  <rect x="36" y="305" width="166" height="58" rx="3" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <text x="46" y="324" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#4A4944">Declined &amp; Ignored Offers</text>
+  <text x="46" y="340" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="8.5" fill="#6A6963">Never repeated unless reopened</text>
+  <text x="46" y="354" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="7.8" fill="#8F8E88">proactivity.md</text>
+
+  <text x="36" y="394" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8" font-weight="600" letter-spacing="0.05em" fill="#8F8E88">NO UNSOLICITED OFFER IS PERMISSION TO ACT WITHOUT APPROVAL</text>
+
+  <text x="502" y="98" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="9.2" font-weight="700" letter-spacing="0.08em" fill="#1C1C1A">PATTERN 5 · DREAMING CONSOLIDATION</text>
+  <line x1="502" y1="103" x2="924" y2="103" stroke="#1C1C1A" stroke-width="0.9"/>
+
+  <!-- Stage A: Continuous Buffering -->
+  <rect x="502" y="114" width="422" height="54" rx="3" fill="#F6F5F1" stroke="#4A4944" stroke-width="0.9"/>
+  <text x="514" y="132" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Stage A · Continuous Buffering (Live DMs)</text>
+  <text x="514" y="147" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.4" fill="#6A6963">append dated facts vs. inferences → /memories/user/buffer.md</text>
+  <text x="514" y="160" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="8.6" fill="#8F8E88">Optional alt: LangSmith export-traces scoped by user identity</text>
+
+  <!-- Security Boundary Band -->
+  <line x1="502" y1="184" x2="924" y2="184" stroke="#1C1C1A" stroke-width="1" stroke-dasharray="4 3"/>
+  <rect x="556" y="176" width="314" height="16" fill="#1C1C1A" rx="2"/>
+  <text x="713" y="187" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="7.9" font-weight="700" letter-spacing="0.06em" fill="#F0EFEB">SECURITY BOUNDARY · DATA ≠ INSTRUCTIONS</text>
+
+  <!-- Stage B: Nightly Consolidation Job -->
+  <rect x="502" y="204" width="422" height="106" rx="3" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="514" y="222" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Stage B · Nightly Consolidation (03:00 UTC)</text>
+  <text x="514" y="236" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.3" fill="#6A6963">fresh thread · Agent Factory mounts MemoryLayer</text>
+  <line x1="514" y1="244" x2="912" y2="244" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <text x="514" y="259" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="9.4" fill="#1C1C1A">1. Read buffer.md — if missing or empty, reply [quiet].</text>
+  <text x="514" y="274" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="9.4" fill="#1C1C1A">2. Merge &amp; deduplicate durable notes (skip goals/playbooks).</text>
+  <text x="514" y="289" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="9.4" fill="#1C1C1A">3. Never silently resolve uncertain contradictions.</text>
+  <text x="514" y="303" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="9.4" font-weight="700" fill="#1C1C1A">4. Verify destination saved BEFORE removing source note.</text>
+
+  <line x1="713" y1="310" x2="713" y2="323" stroke="#1C1C1A" stroke-width="0.9" marker-end="url(#arr)"/>
+
+  <!-- Output Memory State -->
+  <rect x="502" y="325" width="422" height="46" rx="3" fill="#F0EFEB" stroke="#4A4944" stroke-width="0.9"/>
+  <text x="514" y="344" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">/memories/user/AGENTS.md + topic files</text>
+  <text x="514" y="360" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="8.8" fill="#6A6963">Never wipe entire buffer (concurrent DMs may still append)</text>
+
+  <text x="502" y="394" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8" font-weight="600" letter-spacing="0.05em" fill="#8F8E88">MEMORY &amp; NOTES CARRY ZERO NEW AUTHORIZATION</text>
+  <!-- Footer -->
+  <line x1="34" y1="414" x2="926" y2="414" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="34" y="430" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">HEARTBEAT PROACTIVITY BUDGET · DREAMING CONSOLIDATION · FAIL-CLOSED</text>
+  <text x="926" y="430" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">PATTERNS 4 &amp; 5</text>
+</svg>

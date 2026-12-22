@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="End-to-end mobile workflow with explicit platform and regional guardrails">
+  <rect x="0" y="0" width="960" height="460" fill="#F0EFEB"/>
+  <rect x="12" y="12" width="936" height="436" rx="10" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <path d="M22 34 V22 H34 M926 22 H938 V34 M22 426 V438 H34 M926 438 H938 V426" fill="none" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="36" y="45" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="16.5" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">End-to-end mobile workflow with explicit platform and regional guardrails</text>
+  <text x="36" y="64" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="11" font-weight="400" fill="#6A6963">Four-stage execution loop from mission control to plugins, paired with documented OS, account, and feature limits</text>
+  <line x1="36" y1="77" x2="924" y2="77" stroke="#DEDDD6" stroke-width="0.8"/>
+  <g stroke="#C6C5BF" stroke-width="0.7">
+    <line x1="184" y1="74" x2="184" y2="80"/>
+    <line x1="332" y1="74" x2="332" y2="80"/>
+    <line x1="480" y1="73" x2="480" y2="81"/>
+    <line x1="628" y1="74" x2="628" y2="80"/>
+    <line x1="776" y1="74" x2="776" y2="80"/>
+  </g>
+  <rect x="36" y="98" width="204" height="170" rx="5" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <line x1="40" y1="98" x2="236" y2="98" stroke="#4A4944" stroke-width="1.8"/>
+  <text x="50" y="118" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.2" font-weight="700" letter-spacing="0.08em" fill="#8F8E88">STAGE 01</text>
+  <text x="50" y="137" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="11.6" font-weight="700" fill="#1C1C1A">Mission Control</text>
+  <line x1="50" y1="147" x2="226" y2="147" stroke="#DEDDD6" stroke-width="0.7"/>
+  <circle cx="52" cy="163" r="2.0" fill="#6A6963"/>
+  <text x="61" y="166" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.9" fill="#4A4944">Status / Project dashboard</text>
+  <circle cx="52" cy="185" r="2.0" fill="#6A6963"/>
+  <text x="61" y="188" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.9" fill="#4A4944">Needs you &amp; Archived filters</text>
+  <circle cx="52" cy="207" r="2.0" fill="#6A6963"/>
+  <text x="61" y="210" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.9" fill="#4A4944">@ mentions · / skills · Voice</text>
+  <circle cx="52" cy="229" r="2.0" fill="#6A6963"/>
+  <text x="61" y="232" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.9" fill="#4A4944">Action-scoped Allow / Deny</text>
+  <line x1="240" y1="184" x2="259" y2="184" stroke="#1C1C1A" stroke-width="1.2"/>
+  <path d="M257 180.5 L263 184 L257 187.5" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+
+  <rect x="264" y="98" width="204" height="170" rx="5" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <line x1="268" y1="98" x2="464" y2="98" stroke="#4A4944" stroke-width="1.8"/>
+  <text x="278" y="118" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.2" font-weight="700" letter-spacing="0.08em" fill="#8F8E88">STAGE 02</text>
+  <text x="278" y="137" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="11.6" font-weight="700" fill="#1C1C1A">Diff &amp; Artifacts</text>
+  <line x1="278" y1="147" x2="454" y2="147" stroke="#DEDDD6" stroke-width="0.7"/>
+  <circle cx="280" cy="163" r="2.0" fill="#6A6963"/>
+  <text x="289" y="166" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.9" fill="#4A4944">Review Changes unified diff</text>
+  <circle cx="280" cy="185" r="2.0" fill="#6A6963"/>
+  <text x="289" y="188" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.9" fill="#4A4944">Sandboxed .html / .svg view</text>
+  <circle cx="280" cy="207" r="2.0" fill="#6A6963"/>
+  <text x="289" y="210" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.9" fill="#4A4944">Native PDF, video &amp; LaTeX</text>
+  <circle cx="280" cy="229" r="2.0" fill="#6A6963"/>
+  <text x="289" y="232" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.9" fill="#4A4944">Markdown artifact comments</text>
+  <line x1="468" y1="184" x2="487" y2="184" stroke="#1C1C1A" stroke-width="1.2"/>
+  <path d="M485 180.5 L491 184 L485 187.5" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+
+  <rect x="492" y="98" width="204" height="170" rx="5" fill="#E7E6E0" stroke="#1C1C1A" stroke-width="1.0"/>
+  <line x1="496" y1="98" x2="692" y2="98" stroke="#1C1C1A" stroke-width="2.4"/>
+  <text x="506" y="118" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.2" font-weight="700" letter-spacing="0.08em" fill="#8F8E88">STAGE 03</text>
+  <text x="506" y="137" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="11.6" font-weight="700" fill="#1C1C1A">Live Browser</text>
+  <line x1="506" y1="147" x2="682" y2="147" stroke="#DEDDD6" stroke-width="0.7"/>
+  <circle cx="508" cy="163" r="2.0" fill="#1C1C1A"/>
+  <text x="517" y="166" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.9" fill="#4A4944">Watch live frame streaming</text>
+  <circle cx="508" cy="185" r="2.0" fill="#1C1C1A"/>
+  <text x="517" y="188" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.9" fill="#4A4944">Take control / Hand back</text>
+  <circle cx="508" cy="207" r="2.0" fill="#1C1C1A"/>
+  <text x="517" y="210" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.9" fill="#4A4944">Interactive tap &amp; sign-in</text>
+  <circle cx="508" cy="229" r="2.0" fill="#1C1C1A"/>
+  <text x="517" y="232" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.9" fill="#4A4944">localhost:&lt;port&gt; preview</text>
+  <line x1="696" y1="184" x2="715" y2="184" stroke="#1C1C1A" stroke-width="1.2"/>
+  <path d="M713 180.5 L719 184 L713 187.5" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+
+  <rect x="720" y="98" width="204" height="170" rx="5" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <line x1="724" y1="98" x2="920" y2="98" stroke="#4A4944" stroke-width="1.8"/>
+  <text x="734" y="118" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.2" font-weight="700" letter-spacing="0.08em" fill="#8F8E88">STAGE 04</text>
+  <text x="734" y="137" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="11.6" font-weight="700" fill="#1C1C1A">Plugins &amp; Swarm</text>
+  <line x1="734" y1="147" x2="910" y2="147" stroke="#DEDDD6" stroke-width="0.7"/>
+  <circle cx="736" cy="163" r="2.0" fill="#6A6963"/>
+  <text x="745" y="166" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.9" fill="#4A4944">Workspace, GitHub, Linear</text>
+  <circle cx="736" cy="185" r="2.0" fill="#6A6963"/>
+  <text x="745" y="188" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.9" fill="#4A4944">Cloud: Antigravity Apps*</text>
+  <circle cx="736" cy="207" r="2.0" fill="#6A6963"/>
+  <text x="745" y="210" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.9" fill="#4A4944">Custom Tabs / ASWebAuth</text>
+  <circle cx="736" cy="229" r="2.0" fill="#6A6963"/>
+  <text x="745" y="232" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.9" fill="#4A4944">Subagent pill &amp; Swarm sheet</text>
+
+
+  <!-- Return feedback rail -->
+  <path d="M822 268 V284 H138 V273" fill="none" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <path d="M134.5 275 L138 269 L141.5 275" fill="none" stroke="#8F8E88" stroke-width="0.9"/>
+  <rect x="270" y="275" width="420" height="17" rx="3" fill="#F0EFEB"/>
+  <text x="480" y="287" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.0" font-weight="600" letter-spacing="0.04em" fill="#6A6963">NEEDS YOU / FINISHED RUNS PUSH LOOP (REDACTED ON LOCK SCREEN)</text>
+
+  <!-- Constraints Header Label -->
+  <rect x="36" y="306" width="280" height="92" rx="5" fill="#E7E6E0" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="50" y="325" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.2" font-weight="700" letter-spacing="0.08em" fill="#1C1C1A">LIMIT // OS &amp; HARDWARE</text>
+  <line x1="50" y1="333" x2="302" y2="333" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="50" y="348" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.7" font-weight="400" fill="#4A4944">Android 14 (API 34)+ · iOS / iPadOS 26+</text>
+  <text x="50" y="366" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.7" font-weight="600" fill="#1C1C1A">No Android Wi-Fi tablet support</text>
+  <text x="50" y="384" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.7" font-weight="400" fill="#4A4944">Foldables: 600dp+ · iPhone Duo 7.6&quot;</text>
+
+  <rect x="340" y="306" width="280" height="92" rx="5" fill="#E7E6E0" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="354" y="325" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.2" font-weight="700" letter-spacing="0.08em" fill="#1C1C1A">LIMIT // ACCOUNTS &amp; REGIONS</text>
+  <line x1="354" y1="333" x2="606" y2="333" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="354" y="348" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.7" font-weight="400" fill="#4A4944">Free / Plus / Pro / Ultra · Team / PAYG</text>
+  <text x="354" y="366" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.7" font-weight="600" fill="#1C1C1A">No Gemini Enterprise sign-in</text>
+  <text x="354" y="384" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.7" font-weight="400" fill="#4A4944">Excluded: EEA · UK · Switzerland</text>
+
+  <rect x="644" y="306" width="280" height="92" rx="5" fill="#E7E6E0" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="658" y="325" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.2" font-weight="700" letter-spacing="0.08em" fill="#1C1C1A">LIMIT // MOBILE FEATURE GAPS</text>
+  <line x1="658" y1="333" x2="910" y2="333" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="658" y="348" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.7" font-weight="400" fill="#4A4944">No file tree, terminal, Git UI, Live Voice</text>
+  <text x="658" y="366" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.7" font-weight="400" fill="#4A4944">No inline diff line comments (desktop)</text>
+  <text x="658" y="384" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.7" font-weight="400" fill="#4A4944">No WebSocket / SSE in localhost preview</text>
+  <line x1="36" y1="414" x2="924" y2="414" stroke="#DEDDD6" stroke-width="0.8"/>
+  <g stroke="#C6C5BF" stroke-width="0.6">
+    <line x1="258" y1="411" x2="258" y2="414"/>
+    <line x1="480" y1="410" x2="480" y2="414"/>
+    <line x1="702" y1="411" x2="702" y2="414"/>
+  </g>
+  <text x="42" y="431" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.6" font-weight="500" letter-spacing="0.06em" fill="#8F8E88">*PRO / ULTRA PERSONAL ACCOUNTS · SOURCE: ANTIGRAVITY.GOOGLE/DOCS/MOBILE/WORKFLOWS &amp; FAQ</text>
+  <text x="918" y="431" text-anchor="end" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.6" font-weight="500" letter-spacing="0.06em" fill="#8F8E88">FIG 02 · WORKFLOW &amp; LIMITS</text>
+</svg>

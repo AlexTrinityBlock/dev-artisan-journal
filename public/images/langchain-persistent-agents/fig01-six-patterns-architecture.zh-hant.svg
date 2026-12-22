@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="六大常駐型 Agent 模式在同一套 LangSmith 執行層組合運作">
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 7 4 L 1 7 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arr-m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 7 4 L 1 7 z" fill="#6A6963"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" fill="#F0EFEB"/>
+  <!-- Outer hairline border -->
+  <rect x="20" y="20" width="920" height="420" fill="none" stroke="#DEDDD6" stroke-width="0.8"/>
+  <!-- Corner L-brackets -->
+  <path d="M 20 34 L 20 20 L 34 20" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <path d="M 926 20 L 940 20 L 940 34" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <path d="M 20 426 L 20 440 L 34 440" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <path d="M 926 440 L 940 440 L 940 426" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <!-- Header -->
+  <text x="34" y="45" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">六大常駐型 Agent 模式在同一套 LangSmith 執行層組合運作</text>
+  <text x="926" y="43" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="9" font-weight="600" letter-spacing="0.1em" fill="#8F8E88">FIG.01 // 系統架構</text>
+  <text x="34" y="64" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11" font-weight="400" fill="#6A6963">觸發器與排程串聯共用技能部署與個人記憶層，分流至 Slack 主執行緒、心跳排程與非同步蜂群</text>
+  <!-- Header divider + ticks -->
+  <line x1="34" y1="76" x2="926" y2="76" stroke="#DEDDD6" stroke-width="0.8"/>
+  <line x1="34" y1="73" x2="34" y2="79" stroke="#B0AFA9" stroke-width="0.8"/>
+  <line x1="480" y1="73" x2="480" y2="79" stroke="#B0AFA9" stroke-width="0.8"/>
+  <line x1="926" y1="73" x2="926" y2="79" stroke="#B0AFA9" stroke-width="0.8"/>
+
+  <text x="36" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="9" font-weight="700" letter-spacing="0.09em" fill="#4A4944">01 · 觸發器與排程</text>
+  <line x1="36" y1="101" x2="274" y2="101" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="320" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="9" font-weight="700" letter-spacing="0.09em" fill="#4A4944">02 · 技能與記憶層</text>
+  <line x1="320" y1="101" x2="616" y2="101" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="662" y="96" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="9" font-weight="700" letter-spacing="0.09em" fill="#4A4944">03 · 執行平面</text>
+  <line x1="662" y1="101" x2="924" y2="101" stroke="#1C1C1A" stroke-width="0.9"/>
+  <rect x="36" y="112" width="238" height="46" rx="3" fill="#F6F5F1" stroke="#4A4944" stroke-width="0.9"/>
+    <rect x="45" y="120" width="24" height="14" rx="2" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.7"/>
+  <text x="57" y="130" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8" font-weight="700" fill="#F0EFEB">P1</text>
+    <text x="76" y="131" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">Slack 頻道監看</text>
+    <text x="45" y="149" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.6" fill="#6A6963">trigger_mode="all" · 逐則評估</text>
+  <rect x="36" y="167" width="238" height="46" rx="3" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="0.8"/>
+    <rect x="45" y="175" width="24" height="14" rx="2" fill="#F0EFEB" stroke="#6A6963" stroke-width="0.7"/>
+  <text x="57" y="185" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8" font-weight="700" fill="#1C1C1A">P1</text>
+    <text x="76" y="186" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">一次性追蹤排程</text>
+    <text x="45" y="204" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.6" fill="#6A6963">in_minutes · owner: agent | user</text>
+  <rect x="36" y="222" width="238" height="46" rx="3" fill="#F6F5F1" stroke="#4A4944" stroke-width="0.9"/>
+    <rect x="45" y="230" width="24" height="14" rx="2" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.7"/>
+  <text x="57" y="240" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8" font-weight="700" fill="#F0EFEB">P3</text>
+    <text x="76" y="241" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">週期性劇本任務</text>
+    <text x="45" y="259" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.6" fill="#6A6963">cron="30 7 * * 1-5" · 使用者擁有</text>
+  <rect x="36" y="277" width="238" height="46" rx="3" fill="#F6F5F1" stroke="#4A4944" stroke-width="0.9"/>
+    <rect x="45" y="285" width="24" height="14" rx="2" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.7"/>
+  <text x="57" y="295" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8" font-weight="700" fill="#F0EFEB">P4</text>
+    <text x="76" y="296" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">每小時心跳排程</text>
+    <text x="45" y="314" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.6" fill="#6A6963">cron="0 * * * *" · @before_agent</text>
+  <rect x="36" y="332" width="238" height="46" rx="3" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="0.8"/>
+    <rect x="45" y="340" width="24" height="14" rx="2" fill="#F0EFEB" stroke="#6A6963" stroke-width="0.7"/>
+  <text x="57" y="350" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8" font-weight="700" fill="#1C1C1A">P5</text>
+    <text x="76" y="351" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11" font-weight="700" fill="#1C1C1A">夜間夢境整合</text>
+    <text x="45" y="369" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.6" fill="#6A6963">cron="0 3 * * *" · 獨立新執行緒</text>
+
+  <!-- Shared Deployment Card -->
+  <rect x="320" y="112" width="296" height="66" rx="3" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1"/>
+  <rect x="330" y="121" width="24" height="14" rx="2" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.7"/>
+  <text x="342" y="131" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8" font-weight="700" fill="#F0EFEB">P3</text>
+  <text x="361" y="132" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">共用部署技能庫</text>
+  <text x="330" y="149" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="9" fill="#4A4944">skills/&lt;name&gt;/SKILL.md</text>
+  <text x="330" y="166" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="9.5" fill="#6A6963">單一流程定義，更新部署後下次執行即全員生效。</text>
+
+  <!-- Isolation boundary -->
+  <line x1="320" y1="191" x2="616" y2="191" stroke="#B0AFA9" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <rect x="388" y="183" width="160" height="15" fill="#F0EFEB"/>
+  <text x="468" y="194" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="7.8" font-weight="600" letter-spacing="0.06em" fill="#8F8E88">使用者隔離 · 僅一對一私訊掛載</text>
+
+  <!-- User Memory Layer -->
+  <rect x="320" y="206" width="296" height="172" rx="3" fill="#F6F5F1" stroke="#4A4944" stroke-width="0.9"/>
+  <text x="332" y="224" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">個人記憶層（User Memory）</text>
+  <text x="332" y="239" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.4" fill="#6A6963">排程無 Slack 事件，須透過 Agent Factory 掛載</text>
+  <line x1="332" y1="247" x2="604" y2="247" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <!-- 4 memory rows -->
+  <rect x="332" y="256" width="24" height="14" rx="2" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.7"/>
+  <text x="344" y="266" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8" font-weight="700" fill="#F0EFEB">P2</text>
+  <text x="363" y="267" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="9" font-weight="600" fill="#1C1C1A">goals/&lt;slug&gt;.md</text>
+  <text x="518" y="267" text-anchor="start" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="8.8" fill="#6A6963">狀態與完成條件</text>
+  <line x1="332" y1="277" x2="604" y2="277" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 2"/>
+
+  <rect x="332" y="286" width="24" height="14" rx="2" fill="#F0EFEB" stroke="#6A6963" stroke-width="0.7"/>
+  <text x="344" y="296" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8" font-weight="700" fill="#1C1C1A">P3</text>
+  <text x="363" y="297" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="9" font-weight="600" fill="#1C1C1A">playbooks/&lt;name&gt;.md</text>
+  <text x="518" y="297" text-anchor="start" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="8.8" fill="#6A6963">個人偏好與時區</text>
+  <line x1="332" y1="307" x2="604" y2="307" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 2"/>
+
+  <rect x="332" y="316" width="24" height="14" rx="2" fill="#F0EFEB" stroke="#6A6963" stroke-width="0.7"/>
+  <text x="344" y="326" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8" font-weight="700" fill="#1C1C1A">P4</text>
+  <text x="363" y="327" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="9" font-weight="600" fill="#1C1C1A">proactivity.md</text>
+  <text x="518" y="327" text-anchor="start" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="8.8" fill="#6A6963">24h/1次 · 7天冷卻</text>
+  <line x1="332" y1="337" x2="604" y2="337" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 2"/>
+
+  <rect x="332" y="346" width="24" height="14" rx="2" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.7"/>
+  <text x="344" y="356" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8" font-weight="700" fill="#F0EFEB">P5</text>
+  <text x="363" y="357" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="9" font-weight="600" fill="#1C1C1A">buffer.md → AGENTS.md</text>
+  <text x="518" y="357" text-anchor="start" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="8.8" fill="#6A6963">夜間去重合併</text>
+
+  <!-- Slack Main Thread -->
+  <rect x="662" y="112" width="262" height="72" rx="3" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1"/>
+  <circle cx="675" cy="126" r="3" fill="#1C1C1A"/>
+  <text x="685" y="130" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Slack 主執行緒</text>
+  <text x="674" y="146" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.4" fill="#4A4944">主控 Agent · 非阻塞對話迴圈</text>
+  <text x="674" y="161" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="9.4" fill="#6A6963">有價值才發言，其餘回覆 [quiet]。</text>
+  <text x="674" y="175" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="9.4" fill="#6A6963">背景任務執行期間仍可持續對話。</text>
+
+  <!-- Heartbeat / Scheduled Run -->
+  <rect x="662" y="196" width="262" height="68" rx="3" fill="#F6F5F1" stroke="#4A4944" stroke-width="0.9"/>
+  <circle cx="675" cy="210" r="3" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="685" y="214" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">排程 / 心跳執行</text>
+  <text x="674" y="229" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.4" fill="#4A4944">new_thread=false（心跳）| true（劇本）</text>
+  <text x="674" y="244" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="9.4" fill="#6A6963">推進活躍目標與例行劇本工作。</text>
+  <text x="674" y="257" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="9.4" fill="#6A6963">嚴格遵守 fail-closed 注意力預算。</text>
+
+  <!-- Async Swarm -->
+  <rect x="662" y="276" width="262" height="102" rx="3" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+  <rect x="672" y="285" width="24" height="14" rx="2" fill="#F0EFEB" stroke="#6A6963" stroke-width="0.7"/>
+  <text x="684" y="295" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8" font-weight="700" fill="#1C1C1A">P6</text>
+  <text x="703" y="296" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">非同步 Agent 蜂群</text>
+  <text x="672" y="311" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.4" fill="#B0AFA9">start_async_task · 獨立上下文</text>
+  <line x1="672" y1="319" x2="914" y2="319" stroke="#3E3D38" stroke-width="0.7"/>
+
+  <!-- 2x2 subagent chips -->
+  <rect x="672" y="326" width="117" height="20" rx="2" fill="#2A2925" stroke="#55554F" stroke-width="0.7"/>
+  <text x="680" y="339" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.2" font-weight="600" fill="#F0EFEB">clone</text>
+  <text x="783" y="339" text-anchor="end" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="7.6" fill="#B0AFA9">fork 快照</text>
+
+  <rect x="797" y="326" width="117" height="20" rx="2" fill="#2A2925" stroke="#55554F" stroke-width="0.7"/>
+  <text x="805" y="339" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.2" font-weight="600" fill="#F0EFEB">researcher</text>
+  <text x="908" y="339" text-anchor="end" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="7.6" fill="#B0AFA9">蒐證引述</text>
+
+  <rect x="672" y="351" width="117" height="20" rx="2" fill="#2A2925" stroke="#55554F" stroke-width="0.7"/>
+  <text x="680" y="364" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.2" font-weight="600" fill="#F0EFEB">reviewer</text>
+  <text x="783" y="364" text-anchor="end" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="7.6" fill="#B0AFA9">獨立審查</text>
+
+  <rect x="797" y="351" width="117" height="20" rx="2" fill="#2A2925" stroke="#55554F" stroke-width="0.7"/>
+  <text x="805" y="364" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.2" font-weight="600" fill="#F0EFEB">general</text>
+  <text x="908" y="364" text-anchor="end" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="7.6" fill="#B0AFA9">內建通用</text>
+
+  <!-- Watch mode + Check-in -> Slack Main Thread via top bus -->
+  <path d="M 274 128 L 296 128 L 296 105 L 640 105 L 640 126 L 660 126" fill="none" stroke="#1C1C1A" stroke-width="0.9" marker-end="url(#arr)"/>
+  <path d="M 274 188 L 288 188 L 288 128" fill="none" stroke="#6A6963" stroke-width="0.8"/>
+
+  <!-- Recurring Cron -> Shared Skills -->
+  <path d="M 274 245 L 304 245 L 304 145 L 318 145" fill="none" stroke="#1C1C1A" stroke-width="0.9" marker-end="url(#arr)"/>
+
+  <!-- Hourly Heartbeat -> User Memory -->
+  <path d="M 274 300 L 318 300" fill="none" stroke="#1C1C1A" stroke-width="0.9" marker-end="url(#arr)"/>
+
+  <!-- Nightly Dreaming -> User Memory -->
+  <path d="M 274 355 L 318 355" fill="none" stroke="#6A6963" stroke-width="0.9" stroke-dasharray="3 2" marker-end="url(#arr-m)"/>
+
+  <!-- Shared Skills -> Slack Main Thread -->
+  <path d="M 616 145 L 660 145" fill="none" stroke="#6A6963" stroke-width="0.8" stroke-dasharray="3 2" marker-end="url(#arr-m)"/>
+
+  <!-- User Memory -> Scheduled / Heartbeat Run -->
+  <path d="M 616 230 L 660 230" fill="none" stroke="#1C1C1A" stroke-width="0.9" marker-end="url(#arr)"/>
+
+  <!-- Slack Main Thread -> Async Swarm (vertical connector on right rail) -->
+  <path d="M 924 148 L 933 148 L 933 326 L 926 326" fill="none" stroke="#1C1C1A" stroke-width="0.9" marker-end="url(#arr)"/>
+  <!-- Legend strip -->
+  <line x1="36" y1="398" x2="54" y2="398" stroke="#1C1C1A" stroke-width="0.9" marker-end="url(#arr)"/>
+  <line x1="62" y1="398" x2="80" y2="398" stroke="#6A6963" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <text x="88" y="401" font-family="'Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="9" fill="#6A6963">實線箭頭：主要執行觸發 / 呼叫流 · 虛線箭頭：讀取技能 / 記憶層與背景整合</text>
+  <!-- Footer -->
+  <line x1="34" y1="414" x2="926" y2="414" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="34" y="430" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">LANGSMITH MANAGED AGENTS · 系統架構圖 · 六大模式</text>
+  <text x="926" y="430" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Inter', monospace" font-size="8.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">來源：LANGCHAIN BLOG</text>
+</svg>

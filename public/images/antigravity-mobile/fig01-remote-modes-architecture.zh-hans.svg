@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="两种执行模式区隔云端沙盒与配对的本地工作站">
+  <rect x="0" y="0" width="960" height="460" fill="#F0EFEB"/>
+  <rect x="12" y="12" width="936" height="436" rx="10" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <path d="M22 34 V22 H34 M926 22 H938 V34 M22 426 V438 H34 M926 438 H938 V426" fill="none" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="36" y="45" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="16.5" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">两种执行模式区隔云端沙盒与配对的本地工作站</text>
+  <text x="36" y="64" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="11" font-weight="400" fill="#6A6963">比较 Remote Agents（Google 托管云端）与 Remote Control（加密 WebRTC 连接本地主机）的架构</text>
+  <line x1="36" y1="77" x2="924" y2="77" stroke="#DEDDD6" stroke-width="0.8"/>
+  <g stroke="#C6C5BF" stroke-width="0.7">
+    <line x1="184" y1="74" x2="184" y2="80"/>
+    <line x1="332" y1="74" x2="332" y2="80"/>
+    <line x1="480" y1="73" x2="480" y2="81"/>
+    <line x1="628" y1="74" x2="628" y2="80"/>
+    <line x1="776" y1="74" x2="776" y2="80"/>
+  </g>
+  <!-- Left Column: Antigravity Mobile -->
+  <rect x="36" y="96" width="194" height="302" rx="6" fill="#E7E6E0" stroke="#C6C5BF" stroke-width="0.8"/>
+  <line x1="41" y1="96" x2="225" y2="96" stroke="#1C1C1A" stroke-width="2.2"/>
+  <text x="50" y="117" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.4" font-weight="700" letter-spacing="0.08em" fill="#6A6963">CLIENT // 移动端</text>
+  <text x="50" y="137" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Antigravity Mobile</text>
+  <text x="50" y="153" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.5" fill="#4A4944">Android 14+ · iOS / iPadOS 26+</text>
+  <line x1="50" y1="166" x2="216" y2="166" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <rect x="50" y="178" width="166" height="58" rx="4" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="60" y="195" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.4" font-weight="700" fill="#1C1C1A">统一设备切换器</text>
+  <text x="60" y="211" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.0" fill="#4A4944">All devices · Remote · PCs</text>
+  <text x="60" y="225" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.4" fill="#6A6963">按账号记住当前查看环境</text>
+
+  <rect x="50" y="246" width="166" height="58" rx="4" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="60" y="263" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.4" font-weight="700" fill="#1C1C1A">隐私推送通知通道</text>
+  <text x="60" y="279" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.4" fill="#4A4944">Needs you · Finished runs</text>
+  <text x="60" y="293" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.4" fill="#6A6963">锁屏自动遮蔽敏感内容</text>
+
+  <rect x="50" y="314" width="166" height="68" rx="4" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="60" y="331" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.4" font-weight="700" fill="#1C1C1A">自适应设备布局</text>
+  <text x="60" y="347" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.4" fill="#4A4944">手机：单手操作布局</text>
+  <text x="60" y="361" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.4" fill="#4A4944">Android 折叠屏 (600dp+) 双栏</text>
+  <text x="60" y="374" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.0" fill="#6A6963">iPhone Duo (7.6&quot;) 与 iPad Pro</text>
+
+  <!-- Connectors Mode A -->
+  <line x1="230" y1="166" x2="253" y2="166" stroke="#4A4944" stroke-width="1.1" stroke-dasharray="3 2"/>
+  <path d="M252 162.5 L258 166 L252 169.5" fill="none" stroke="#4A4944" stroke-width="1.1"/>
+  <line x1="438" y1="166" x2="461" y2="166" stroke="#4A4944" stroke-width="1.1"/>
+  <path d="M460 162.5 L466 166 L460 169.5" fill="none" stroke="#4A4944" stroke-width="1.1"/>
+
+  <!-- Transport Box Mode A -->
+  <rect x="258" y="106" width="180" height="120" rx="5" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <text x="348" y="127" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.0" font-weight="700" letter-spacing="0.06em" fill="#6A6963">CLOUD TRANSPORT</text>
+  <text x="348" y="147" text-anchor="middle" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="10.4" font-weight="700" fill="#1C1C1A">HTTPS + OAuth</text>
+  <line x1="274" y1="158" x2="422" y2="158" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="348" y="176" text-anchor="middle" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.8" fill="#4A4944">系统安全浏览器 OAuth 授权</text>
+  <text x="348" y="192" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="7.8" fill="#6A6963">Custom Tabs / ASWebAuth</text>
+  <text x="348" y="209" text-anchor="middle" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.4" fill="#6A6963">无需保持笔记本开机在线</text>
+
+  <!-- Mode A: Remote Agents -->
+  <rect x="466" y="96" width="458" height="140" rx="6" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <line x1="471" y1="96" x2="919" y2="96" stroke="#4A4944" stroke-width="2.0"/>
+  <rect x="480" y="108" width="150" height="20" rx="3" fill="#4A4944"/>
+  <text x="555" y="121.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.2" font-weight="700" letter-spacing="0.06em" fill="#F0EFEB">MODE A · REMOTE AGENTS</text>
+  <text x="642" y="122" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Google 托管云端沙盒</text>
+  <text x="910" y="121" text-anchor="end" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.8" font-weight="500" fill="#6A6963">独立隔离环境</text>
+
+  <rect x="480" y="138" width="210" height="40" rx="3" fill="#E7E6E0" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="492" y="155" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.2" font-weight="700" fill="#1C1C1A">项目与仓库范围</text>
+  <text x="492" y="170" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.4" fill="#4A4944">空白项目或 GitHub OAuth（仅个人）</text>
+
+  <rect x="700" y="138" width="210" height="40" rx="3" fill="#E7E6E0" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="712" y="155" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.2" font-weight="700" fill="#1C1C1A">后台持续执行</text>
+  <text x="712" y="170" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.4" fill="#4A4944">离线续跑 · Connect &amp; Retry 授权</text>
+
+  <rect x="480" y="185" width="210" height="40" rx="3" fill="#E7E6E0" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="492" y="202" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.2" font-weight="700" fill="#1C1C1A">附件大小限制</text>
+  <text x="492" y="217" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.4" fill="#4A4944">10 档/轮 · 8 MiB/档 · 总计 80 MiB</text>
+
+  <rect x="700" y="185" width="210" height="40" rx="3" fill="#E7E6E0" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="712" y="202" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.2" font-weight="700" fill="#1C1C1A">默认权限与限制</text>
+  <text x="712" y="217" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.4" fill="#4A4944">默认 Turbo · Workspace 无 GitHub</text>
+
+  <!-- Connectors Mode B -->
+  <line x1="230" y1="326" x2="253" y2="326" stroke="#1C1C1A" stroke-width="1.1"/>
+  <path d="M252 322.5 L258 326 L252 329.5" fill="none" stroke="#1C1C1A" stroke-width="1.1"/>
+  <line x1="438" y1="326" x2="461" y2="326" stroke="#1C1C1A" stroke-width="1.1"/>
+  <path d="M460 322.5 L466 326 L460 329.5" fill="none" stroke="#1C1C1A" stroke-width="1.1"/>
+
+  <!-- Transport Box Mode B -->
+  <rect x="258" y="254" width="180" height="144" rx="5" fill="#E7E6E0" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="348" y="274" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.0" font-weight="700" letter-spacing="0.06em" fill="#1C1C1A">配对与验证关卡</text>
+  <text x="348" y="294" text-anchor="middle" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="10.4" font-weight="700" fill="#1C1C1A">加密 WebRTC 传输</text>
+  <line x1="274" y1="305" x2="422" y2="305" stroke="#C6C5BF" stroke-width="0.7"/>
+  <text x="348" y="323" text-anchor="middle" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.8" font-weight="600" fill="#1C1C1A">QR 扫码或即时交接链接配对</text>
+  <text x="348" y="339" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="7.8" fill="#4A4944">App Links / Universal Links</text>
+  <line x1="274" y1="350" x2="422" y2="350" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <text x="348" y="367" text-anchor="middle" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.6" font-weight="600" fill="#1C1C1A">生物识别／锁屏验证</text>
+  <text x="348" y="383" text-anchor="middle" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.2" fill="#4A4944">默认开启（Face ID / Touch ID）</text>
+
+  <!-- Mode B: Remote Control -->
+  <rect x="466" y="254" width="458" height="144" rx="6" fill="#E7E6E0" stroke="#1C1C1A" stroke-width="0.9"/>
+  <line x1="471" y1="254" x2="919" y2="254" stroke="#1C1C1A" stroke-width="2.4"/>
+  <rect x="480" y="266" width="150" height="20" rx="3" fill="#1C1C1A"/>
+  <text x="555" y="279.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.2" font-weight="700" letter-spacing="0.06em" fill="#F0EFEB">MODE B · REMOTE CONTROL</text>
+  <text x="642" y="280" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">已配对的本地主机</text>
+  <text x="910" y="279" text-anchor="end" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.0" font-weight="600" fill="#4A4944">DIRECT / RELAYED</text>
+
+  <rect x="480" y="296" width="210" height="42" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.7"/>
+  <text x="492" y="313" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.2" font-weight="700" fill="#1C1C1A">桌面 App 与 Googlebook</text>
+  <text x="492" y="328" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.3" fill="#4A4944">App 2.11.0+（企业 2.40+）· GB 2026.11.30+</text>
+
+  <rect x="700" y="296" width="210" height="42" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.7"/>
+  <text x="712" y="313" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.2" font-weight="700" fill="#1C1C1A">Antigravity CLI (agy)</text>
+  <text x="712" y="328" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.3" fill="#4A4944">CLI 1.1.18+（企业 1.5.28+）· /remote-control</text>
+
+  <rect x="480" y="345" width="210" height="42" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.7"/>
+  <text x="492" y="362" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.2" font-weight="700" fill="#1C1C1A">本地工作区访问</text>
+  <text x="492" y="377" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.3" fill="#4A4944">隔离 Git worktrees · Clone from GitHub…</text>
+
+  <rect x="700" y="345" width="210" height="42" rx="3" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.7"/>
+  <text x="712" y="362" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.2" font-weight="700" fill="#1C1C1A">上限与待命队列</text>
+  <text x="712" y="377" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="8.3" fill="#4A4944">20 MiB/档 · &gt;2 台活跃主机转为 Available</text>
+
+  <!-- Hairline divider between Mode A and Mode B -->
+  <line x1="258" y1="245" x2="924" y2="245" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <circle cx="258" cy="166" r="2.2" fill="#4A4944"/>
+  <circle cx="258" cy="326" r="2.6" fill="#1C1C1A"/>
+  <line x1="36" y1="414" x2="924" y2="414" stroke="#DEDDD6" stroke-width="0.8"/>
+  <g stroke="#C6C5BF" stroke-width="0.6">
+    <line x1="258" y1="411" x2="258" y2="414"/>
+    <line x1="480" y1="410" x2="480" y2="414"/>
+    <line x1="702" y1="411" x2="702" y2="414"/>
+  </g>
+  <text x="42" y="431" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.6" font-weight="500" letter-spacing="0.06em" fill="#8F8E88">来源：ANTIGRAVITY.GOOGLE/DOCS/REMOTE-AGENTS &amp; REMOTE-CONTROL · 2026-12</text>
+  <text x="918" y="431" text-anchor="end" font-family="'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'Noto Sans Mono CJK SC', monospace" font-size="8.6" font-weight="500" letter-spacing="0.06em" fill="#8F8E88">FIG 01 · 双模式架构</text>
+</svg>
