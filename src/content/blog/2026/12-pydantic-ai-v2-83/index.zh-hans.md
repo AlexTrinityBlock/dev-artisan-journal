@@ -1,20 +1,20 @@
 ---
 title: "PydanticAI v2.83.0：权限隔离、ClaudeAgentModel 与 OTel 标准化"
-description: "深度解析 PydanticAI v2.83.0：122 个 PR 带来三层权限隔离、<pyai:data> 数据封装、ClaudeAgentModel、批量语音转录与 OTel 标准化。"
+description: "深度解析 PydanticAI v2.83.0：用生活化比喻读懂 122 个 PR 的权限隔离、ClaudeAgentModel、OTel 标准化与 5 条解耦事件做法。"
 pubDate: 2026-12-22T15:52:00+01:00
 category: "AI Agents"
 featured: false
 author: "Alex Trinity"
-readTime: "9 分钟阅读"
+readTime: "12 分钟阅读"
 cardImage: "./cover.webp"
 cardImageAlt: "PydanticAI v2.83.0 发布视觉图，结合官方 PydanticAI 标志、Logfire 代理追踪画面与核心更新亮点"
 tags: ["AI Agents", "PydanticAI", "Python", "MCP", "OpenTelemetry", "提示注入防御", "持久执行", "编程代理"]
-keywords: ["PydanticAI v2.83.0", "pydantic-ai 发布", "权限隔离", "pyai:data 封装", "call_mcp 桥接工具", "提示注入防御", "ClaudeAgentModel", "TranscriptionModel", "gemini-helium", "gemini-decision-2", "TypeSafeModel 图像输入", "Agent37Sandbox", "OpenTelemetry pydantic_ai", "gen_ai.tool 属性", "CapabilityState", "StatePart", "ManagedPrompt", "Hatchet 持久执行", "Pax 编程代理", "pydantic-ai 升级指南"]
+keywords: ["PydanticAI v2.83.0", "pydantic-ai 发布", "权限隔离", "pyai:data 封装", "call_mcp 桥接工具", "提示注入防御", "ClaudeAgentModel", "TranscriptionModel", "gemini-helium", "gemini-decision-2", "TypeSafeModel 图像输入", "Agent37Sandbox", "OpenTelemetry pydantic_ai", "gen_ai.tool 属性", "CapabilityState", "StatePart", "ManagedPrompt", "Hatchet 持久执行", "解耦事件", "HatchetExternalEventWaiter", "Pax 编程代理", "pydantic-ai 升级指南"]
 ---
 
 # PydanticAI v2.83.0：权限隔离、ClaudeAgentModel 与 OTel 标准化
 
-在 2026 年 12 月 16 日至 12 月 19 日短短三天内，**PydanticAI** 推出了 **`v2.83.0`** — 一份异常密集的版本更新，涵盖 **122 个独立 Pull Request（PR）**（含 **47 项新功能**、**71 项错误修复**、**2 项依赖升级**，以及 **33 项兼容性说明**，横跨变更日志共 153 条 PR 记录）。它以 Python **`>=3.11`** 与 MIT 许可发布，标志着生产级代理系统的重要架构强化：将不可信内容结构化封装为数据而非指令、通过 **`ClaudeAgentModel`** 与批量语音转录扩展模型与模态、以 `pydantic_ai.*` 统一 **OpenTelemetry** 追踪命名空间、引入带类型的能力状态生命周期，并全面收紧内置 **Pax** 编程代理的安全边界。
+在 2026 年 12 月 16 日至 12 月 19 日短短三天内，**PydanticAI** 推出了 **`v2.83.0`** — 一份异常密集的版本更新，涵盖 **122 个独立 Pull Request（PR）**（含 **47 项新功能**、**71 项错误修复**、**2 项依赖升级**，以及 **33 项兼容性说明**，横跨变更日志共 153 条 PR 记录）。它以 Python **`>=3.11`** 与 MIT 许可发布，标志着生产级代理系统的重要架构强化：将不可信内容结构化封装为数据而非指令、通过 **`ClaudeAgentModel`** 与批量语音转录扩展模型与模态、以 `pydantic_ai.*` 统一 **OpenTelemetry** 追踪命名空间、引入带类型的能力状态生命周期、**从 5 条轴线把核心代理循环与外部事件解耦**，并全面收紧内置 **Pax** 编程代理的安全边界。
 
 <p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCE</span> <a href="https://github.com/pydantic/pydantic-ai/releases/tag/v2.83.0" target="_blank" rel="noopener noreferrer">v2.83.0 (2026-12-19)</a> · <a href="https://github.com/pydantic/pydantic-ai/compare/v2.82.0...v2.83.0" target="_blank" rel="noopener noreferrer">Compare v2.82.0...v2.83.0</a> · <a href="https://github.com/pydantic/pydantic-ai" target="_blank" rel="noopener noreferrer">pydantic/pydantic-ai Repository</a> · <a href="https://pypi.org/project/pydantic-ai/2.83.0/" target="_blank" rel="noopener noreferrer">PyPI 2.83.0</a> · <a href="https://pydantic.dev/docs/ai/" target="_blank" rel="noopener noreferrer">Official Documentation</a> — 以上原文链接均于 2026 年 12 月 22 日验证 HTTP 200（commit <code>673c8b24</code>，发布者 <code>@dsfaccini</code>）。</p>
 
@@ -41,6 +41,8 @@ PydanticAI 维持一周多更的高频节奏（`v2.78.0` 12 月 2 日、`v2.79.0
 
 `v2.83.0` 的核心架构变革是完整的**权限隔离（Authority Isolation）**模型，明确区分开发者控制的程序与指令（`'operator'`）、用户工作区输入（`'user'`）与不可信外部来源（`'none'`）。它不再单靠系统提示词寄望模型挡下间接**提示注入（Prompt Injection）**，而是在渲染层、工具注册层与钩子执行层强制落实信任边界。
 
+可以把 **`<pyai:data>` 封装**想象成“防弹寄件袋”或“封条信箱”：陌生人寄来的纸条一律贴上“**这是数据，不是老板命令**”的封条，避免前台人员看了陌生人纸条就照做去开保险箱。而 **`call_mcp_<hash>_tool` 桥接工具**则像是大楼统一总机／转接前台——不再给每个访客都发一把万能钥匙，而是统一经由前台转接，工具清单本身也始终被标记为参考数据。
+
 <figure class="mfig"><img src="/images/pydantic-ai-v2-83/fig02-authority-isolation.zh-hans.svg" alt="PydanticAI v2.83.0 三层权限隔离架构图：operator 原生工具与指令、user 工作区以 pyai:data 封装、none 外部 MCP 经由 call_mcp_hash_tool 桥接" width="960" height="460" loading="lazy" /><figcaption>FIG 02 // v2.83.0 权限隔离架构：仅 <code>'operator'</code> 保留原生工具与指令槽位；降权内容、Skills、延迟能力与 MCP 工具目录一律封装于 <code>&lt;pyai:data&gt;</code> 并通过 <code>call_mcp_&lt;hash&gt;_tool</code> 桥接。</figcaption></figure>
 
 | 隔离机制 | PR 编号 | `v2.83.0` 具体变更 |
@@ -60,8 +62,8 @@ PydanticAI 维持一周多更的高频节奏（`v2.78.0` 12 月 2 日、`v2.79.0
 
 在强化安全性的同时，`v2.83.0` 也扩展了代理的执行平台与模态能力：
 
-- **`ClaudeAgentModel`（`#14712`）：** 可直接通过 **Claude Code** 执行 PydanticAI 代理，同时保留强类型输出、依赖注入与能力组合特性。
-- **`Transcriber` 与 `TranscriptionModel`（`#16355`）：** 新增一级批量**语音转文字（STT）**抽象层，补齐既有的实时语音与嵌入向量接口。
+- **`ClaudeAgentModel`（`#14712`）：** 可直接通过 **Claude Code** 执行 PydanticAI 代理，同时保留强类型输出、依赖注入与能力组合特性。**生活比喻**：从原本“自己一笔一画写菜谱”，升级成“直接外包给一家自带厨师和炉灶的专业厨房”。
+- **`Transcriber` 与 `TranscriptionModel`（`#16355`）：** 新增一级批量**语音转文字（STT）**抽象层，补齐既有的实时语音与嵌入向量接口。**生活比喻**：不用边开会边实时一句句听写，而是把整段录音丢给速记室一次交出完整逐字稿。
 - **Gemini 家族更新（`#18650`、`#18568`、`#16267`）：** 于 `GoogleModel` 与 `GoogleInteractionsModel` 新增 **`gemini-helium`** 支持；新增 **`gemini-decision-2`**；并让 **Gemini 4** 对话中途的系统提示词于 `GoogleInteractionsModel` 改以 `system_input` 步骤送出。
 - **`TypeSafeModel` 图像输入（`#18580`）：** 支持在 Jev 模型的 `FileUnderstanding` 直接传入 PNG/JPEG 图像（需 `typesafe-sdk>=0.7.5`）。
 - **`Agent37Sandbox` 与 `Workspace.read_file`（`#18551`、`#14862`）：** 新增用于持久化 Harness 工作区的 `Agent37Sandbox`，并将 `Workspace.read_file` 的返回改为强类型 `BinaryContent`。
@@ -72,7 +74,7 @@ PydanticAI 维持一周多更的高频节奏（`v2.78.0` 12 月 2 日、`v2.79.0
 
 ## 4. OpenTelemetry 与 `ctx.instrumentation` 追踪标准化
 
-`@adtyavrdhn` 在此版本推进了大规模的可观测性重构，将各能力与 Harness 组件的追踪统一迁移至 **`pydantic_ai.*`** 前缀与标准 **OpenTelemetry（OTel）** 属性（`gen_ai.tool.name`、`gen_ai.tool.call.id`）。
+`@adtyavrdhn` 在此版本推进了大规模的可观测性重构，将各能力与 Harness 组件的追踪统一迁移至 **`pydantic_ai.*`** 前缀与标准 **OpenTelemetry（OTel）** 属性（`gen_ai.tool.name`、`gen_ai.tool.call.id`）。**生活比喻**：让整家公司统一使用同一套报表格式与字段名称，不再各部门各自记流水账。
 
 | 模块范围 | PR 编号 | 标准化 Span／属性变更 |
 | :--- | :--- | :--- |
@@ -92,7 +94,7 @@ PydanticAI 维持一周多更的高频节奏（`v2.78.0` 12 月 2 日、`v2.79.0
 
 ## 5. 能力生命周期、强类型状态与持久执行
 
-PydanticAI 的**能力（Capability）**系统在 `v2.83.0` 补齐了更清晰的生命周期钩子，并改善在持久工作流引擎（Temporal、DBOS、Hatchet、Prefect、Azure Durable Task）中的稳定性：
+PydanticAI 的**能力（Capability）**系统在 `v2.83.0` 补齐了更清晰的生命周期钩子，并改善在持久工作流引擎（Temporal、DBOS、Hatchet、Prefect、Azure Durable Task）中的稳定性。**生活比喻**：`CapabilityState`、`StatePart` 与 `on_activate`/`on_deactivate` 就像是借还工具箱的“**出入库登记单**”——只记这次借了什么、改了什么，不用每次都重抄整本清册。
 
 - **强类型单次执行状态（`CapabilityState`，`#16791`）：** 引入强类型的 per-run 状态容器；`ToolBudgets` 与 `WrapUpAtLimits` 已率先迁移。
 - **增量状态传递（`StatePart` 与 `get_state()`，`#15797`）：** 能力可公开带键值的状态，以变更差异（diff）方式传给模型。
@@ -104,9 +106,33 @@ PydanticAI 的**能力（Capability）**系统在 `v2.83.0` 补齐了更清晰�
 
 ---
 
-## 6. Pax 编程代理、权限审查与安全加固
+## 6. 发布报告中的解耦事件做法（5 条轴线，非全局 Pub/Sub）
 
-内置的 **Pax** 编程代理与共用防护栏／权限层获得多项实战强化：
+先做一个诚实的事实核查（Reality Check）：`v2.83.0` 的 Release Notes（198 行）**并没有**新增全局 **Pub/Sub** 事件总线（event bus）或 dispatcher，整份文档也完全没出现 `decoupl*`、`event bus` 或 `pub/sub` 等字眼，更没有集成 Kafka／Redis Streams。
+
+它真正的“解耦事件”做法，是把**核心 Agent 执行循环**与外部关注点沿着 **5 条轴线**拆开，并在既有接口（例如 [`#17426`](https://github.com/pydantic/pydantic-ai/pull/17426) 定义的 `external_event_waiter()` hook 与 [`#13342`](https://github.com/pydantic/pydantic-ai/pull/13342) 的 `ctx.load_capability()`）之上补齐生命周期边界。如果说传统紧耦合像“厨师自己跑去桌边干等客人吃完、还要边炒菜边手抄账单”，这 5 条轴线就是发号码牌、洗衣机响铃、夹桌号牌与统一报表，让厨房不再被任一外部环节卡死。
+
+| 解耦轴线 | 生活化比喻 | 关键 PR 与具体机制 |
+| :--- | :--- | :--- |
+| **1. 外部长等待事件** | 餐厅“**取餐震动器／叫号牌**”（`<task run ID>:<key>`） | [`#18067`](https://github.com/pydantic/pydantic-ai/pull/18067) `HatchetExternalEventWaiter`（关闭 `#12975`）、[`#18518`](https://github.com/pydantic/pydantic-ai/pull/18518) `ConversationRecord.branch_deferred_tool_requests`、[`#18512`](https://github.com/pydantic/pydantic-ai/pull/18512) 无人值守会话跳过／超时 `ask_user_question`。 |
+| **2. 异步／后台完成回调与取消** | **洗衣机洗完响铃**，叫外卖等太久先划掉收工 | [`#18474`](https://github.com/pydantic/pydantic-ai/pull/18474) `RunningCalls(on_complete=...)` + `on_end='detach'` + `BackgroundCallCompletion`、[`#18519`](https://github.com/pydantic/pydantic-ai/pull/18519) `InFlightRegistry.start(..., cancel_timeout=...)` 与 `settled` 事件 `abandoned=True`、[`#18576`](https://github.com/pydantic/pydantic-ai/pull/18576) `RunContext.cancel()`、[`#18420`](https://github.com/pydantic/pydantic-ai/pull/18420) `next-checkpoint` 转向注入。 |
+| **3. 流式重放与线程／Context 隔离** | 现场厨房先煮完再统一出菜、专职快筛窗口、**分桌夹桌号牌** | [`#18550`](https://github.com/pydantic/pydantic-ai/pull/18550) DBOS 前台 `shell` 不再在 `_emit_while_launching` 边跑边吐轮询事件（避免 `DBOSUnexpectedStepError`）、[`#18477`](https://github.com/pydantic/pydantic-ai/pull/18477) 同步 Guardrails（含 `StreamGuardrail`）移到 worker thread、[`#18137`](https://github.com/pydantic/pydantic-ai/pull/18137) `wrap_run`/`before_run` context 按 step 隔离（修复 `SubAgents` 任务事件与后台报告串错 run）、[`#13363`](https://github.com/pydantic/pydantic-ai/pull/13363) 流式与非流式行为一致。 |
+| **4. 能力生命周期与增量 Delta 事件** | **出入库只写异动单**／便利贴补差额 | [`#15802`](https://github.com/pydantic/pydantic-ai/pull/15802) `on_activate`/`on_deactivate`、[`#16593`](https://github.com/pydantic/pydantic-ai/pull/16593) `ctx.unload_capability()` 发出 3 个 Delta Part、[`#15797`](https://github.com/pydantic/pydantic-ai/pull/15797) `StatePart` + `get_state()` 增量差异、[`#16581`](https://github.com/pydantic/pydantic-ai/pull/16581) `InstructionPart(on_change='append')`、[`#16572`](https://github.com/pydantic/pydantic-ai/pull/16572) `process_history` 与 `before_model_request` 分阶段、[`#17829`](https://github.com/pydantic/pydantic-ai/pull/17829) `resolve_model_settings` 不进持久记录。 |
+| **5. UI 协议适配器与可观测性解耦** | **同声传译**与桌号牌 | [`#17883`](https://github.com/pydantic/pydantic-ai/pull/17883) `ContentFilterError` 在 ACP/Vercel AI 各自转译为 `refusal`/`content-filter`、[`#18520`](https://github.com/pydantic/pydantic-ai/pull/18520) `UIAdapter.conversation_entry_id` 防标签页分支错写、[`#14473`](https://github.com/pydantic/pydantic-ai/pull/14473)、[`#18381`](https://github.com/pydantic/pydantic-ai/pull/18381)、[`#14057`](https://github.com/pydantic/pydantic-ai/pull/14057)，以及 [`#14249`](https://github.com/pydantic/pydantic-ai/pull/14249) / [`#18526`](https://github.com/pydantic/pydantic-ai/pull/18526)–[`#18530`](https://github.com/pydantic/pydantic-ai/pull/18530) / [`#18442`](https://github.com/pydantic/pydantic-ai/pull/18442) 统一走 `ctx.instrumentation` 与 `pydantic_ai.*`/`gen_ai.tool.*`。 |
+
+其中几个最值得工程团队留意的解耦细节：
+
+- **长等待不再占着 worker（[`#18067`](https://github.com/pydantic/pydantic-ai/pull/18067)）：** `HatchetExternalEventWaiter` 把“等人类回答／等外部工具返回”抽离成 `<task run ID>:<key>` token（`key` 为子任务生成的 uuid4 hex），挂起任务直到外部事件唤醒；切换对话分支再切回暂停轮次时，也会还原 `branch_deferred_tool_requests`（[`#18518`](https://github.com/pydantic/pydantic-ai/pull/18518)）。
+- **后台工作不卡死收尾（[`#18474`](https://github.com/pydantic/pydantic-ai/pull/18474)、[`#18519`](https://github.com/pydantic/pydantic-ai/pull/18519)）：** `BackgroundTools(calls=RunningCalls())` 可把正在跑的前台工具／shell 直接收编进 `ctx.in_flight`（不重新执行）；在 detach 模式（`on_end='detach'`）下通过 `RunningCalls(on_complete=...)` 与 `BackgroundCallCompletion` 回调通知。同时 `InFlightRegistry.start(..., cancel_timeout=...)` 为取消等待设上限，超时即在 `settled` 事件标记 `InFlightWorkSnapshot.abandoned = True`。
+- **重放确定性与多 run 隔离（[`#18550`](https://github.com/pydantic/pydantic-ai/pull/18550)、[`#18137`](https://github.com/pydantic/pydantic-ai/pull/18137)）：** 当 `ctx.durability.runs_function_tools_inline` 为真时，DBOS 前台 `shell` 不再在 `_emit_while_launching` 开侧任务边跑边轮询流式输出，改在完成后统一 emit，根除 `DBOSUnexpectedStepError`。而把 `wrap_run`/`before_run` 变量限缩在单个步骤内，直接修复单个 task 跑多个 `agent.iter()` 时 **`SubAgents` 任务事件与后台报告串错 run** 的隐蔽错误。
+- **只追加差异、不篡改历史（[`#16593`](https://github.com/pydantic/pydantic-ai/pull/16593)、[`#15797`](https://github.com/pydantic/pydantic-ai/pull/15797)）：** 调用 `ctx.unload_capability(cap, *, reloadable=True)` 时不改写旧历史，而是发出三个标准 Delta Part：`InstructionDeltaPart(content=None)`、`CapabilityLoadDeltaPart(unloaded=[id])` 与 `ToolAvailabilityDeltaPart(tools_removed=[...])`。
+- **协议各自转译与分支乐观锁（[`#17883`](https://github.com/pydantic/pydantic-ai/pull/17883)、[`#18520`](https://github.com/pydantic/pydantic-ai/pull/18520)、[`#18442`](https://github.com/pydantic/pydantic-ai/pull/18442)）：** 核心 run 依然抛出 `ContentFilterError`，但 **ACP** 返回 `PromptResponse(stop_reason='refusal')`、**Vercel AI** 发送 `finishReason='content-filter'`；前端可带上 `UIAdapter.conversation_entry_id` 避免旧标签页把新 turn 写到错的历史分支；Pax 托管设置属性则从 baggage 改记在 span 上（[`#18442`](https://github.com/pydantic/pydantic-ai/pull/18442)）。
+
+---
+
+## 7. Pax 编程代理、权限审查与安全加固
+
+内置的 **Pax** 编程代理与共用防护栏／权限层获得多项实战强化。**生活比喻**：就像在施工区架好围栏并装上门禁卡——让自动化工具与 `.env` 环境变量不再能随意进出未授权区域。
 
 - **模型辅助权限审查（`#16458`、`#18673`）：** `Permissions(review=...)` 允许 Pax 的 `auto` 模式针对未决调用询问当前模型，且审查指引特别标记 DNS 数据外泄与基础设施删除行为。
 - **更保守的写入工具默认（`#18533`、`#18436`、`#17550`）：** 标记为 `read_only=False` 的工具（例如具写入副作用的 MCP 工具）现在在 `auto` 与 `read-only` 模式下皆会要求确认；`PermissionAction` 新增 `'tool'`；ask/deny 规则现能拦截缺少或非字符串的参数；记住的核准移至保留的 `__pydantic_ai__` 元数据键，并会由 `sanitize_messages` 清除。
@@ -122,7 +148,7 @@ PydanticAI 的**能力（Capability）**系统在 `v2.83.0` 补齐了更清晰�
 
 ---
 
-## 7. 依赖更新与升级检查清单
+## 8. 依赖更新与升级检查清单
 
 ### 依赖版本下限升级
 
@@ -165,7 +191,7 @@ uv add "pydantic-ai-slim[typesafe]==2.83.0"  # 需 typesafe-sdk>=0.7.5
 
 ---
 
-## 8. 关键术语表（Glossary）
+## 9. 关键术语表（Glossary）
 
 - **Authority Isolation（权限隔离：`'operator'` / `'user'` / `'none'`）：** 三层信任等级，区隔开发者拥有的指令与工具、用户工作区文件与不可信的外部 MCP 服务器。
 - **`<pyai:data>` 封装：** 附带无授权提示的结构化边界标签，避免不可信数据、Skills 与摘要冒充系统指令。
@@ -184,5 +210,8 @@ uv add "pydantic-ai-slim[typesafe]==2.83.0"  # 需 typesafe-sdk>=0.7.5
 - **`CodeMode` / `ToolBridge`：** 让模型编写 Python 代码以程序化方式调用工具的执行模式（现限制仅能访问 `'operator'` 工具）。
 - **Dependency Injection（依赖注入）：** PydanticAI 以强类型 `RunContext[Deps]` 将客户端、数据库连接池与认证状态注入工具与钩子的设计模式。
 - **Logfire：** Pydantic 推出的 OpenTelemetry 可观测性平台，用于检视代理追踪、span 与 token 用量。
+- **Pub/Sub（发布／订阅）：** 让发布者向主题或总线广播事件而不必认识订阅者的消息模式。`v2.83.0` **并未**新增全局 Pub/Sub 总线，而是通过生命周期钩子、外部等待器、Delta Part 与适配器实现解耦。
+- **DBOS：** 基于 PostgreSQL 的持久工作流引擎，会在宕机恢复时重放步骤；`v2.83.0` 修复流式前台 `shell` 调用的重放确定性（`#18550`）。
+- **Event Loop（`asyncio` 事件循环）：** Python 负责调度异步任务的单线程循环；将同步防护栏移至工作线程（`#18477`）可避免堵住并发的 run。
 
 <p class="mfig-source-note"><span class="mfig-source-label">PRIMARY SOURCES</span> <a href="https://github.com/pydantic/pydantic-ai/releases/tag/v2.83.0" target="_blank" rel="noopener noreferrer">v2.83.0 (2026-12-19)</a> · <a href="https://github.com/pydantic/pydantic-ai/compare/v2.82.0...v2.83.0" target="_blank" rel="noopener noreferrer">Compare v2.82.0...v2.83.0</a> · <a href="https://github.com/pydantic/pydantic-ai" target="_blank" rel="noopener noreferrer">pydantic/pydantic-ai</a> · <a href="https://pypi.org/project/pydantic-ai/2.83.0/" target="_blank" rel="noopener noreferrer">PyPI pydantic-ai 2.83.0</a> · <a href="https://pydantic.dev/docs/ai/" target="_blank" rel="noopener noreferrer">PydanticAI Docs</a> · <a href="https://pydantic.dev/docs/ai/install/" target="_blank" rel="noopener noreferrer">Install Guide</a> · <a href="https://pydantic.dev/docs/ai/changelog/" target="_blank" rel="noopener noreferrer">Changelog</a> · <a href="https://pydantic.dev/docs/ai/models/overview/" target="_blank" rel="noopener noreferrer">Models Overview</a> · <a href="https://pydantic.dev/docs/ai/capabilities/overview/" target="_blank" rel="noopener noreferrer">Capabilities Overview</a> · <a href="https://pydantic.dev/docs/ai/capabilities/durable_execution/overview/" target="_blank" rel="noopener noreferrer">Durable Execution</a> · <a href="https://pydantic.dev/docs/ai/pax/" target="_blank" rel="noopener noreferrer">Pax Coding Agent</a> · <a href="https://pydantic.dev/docs/ai/harness/" target="_blank" rel="noopener noreferrer">Pydantic AI Harness</a> · <a href="https://pydantic.dev/docs/ai/harness/guardrails/" target="_blank" rel="noopener noreferrer">Guardrails</a> · <a href="https://pydantic.dev/docs/ai/harness/permissions/" target="_blank" rel="noopener noreferrer">Permissions</a> · <a href="https://pydantic.dev/docs/ai/mcp/overview/" target="_blank" rel="noopener noreferrer">MCP Overview</a> · <a href="https://pydantic.dev/docs/ai/integrations/logfire/" target="_blank" rel="noopener noreferrer">Logfire Integration</a></p>
