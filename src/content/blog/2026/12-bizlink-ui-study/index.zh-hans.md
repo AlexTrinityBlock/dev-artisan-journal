@@ -1,13 +1,13 @@
 ---
 title: "经典科技企业首页 UI 研究：拆解 BizLink 的布局节奏、色彩系统与动效设计"
-description: "以 1440px 桌面视口实测拆解 BizLink 首页 10 段布局节奏、深蓝渐变色彩系统、流体字号公式、动效技术栈与前端维护观察。"
+description: "以 1440px 桌面视口实测拆解 BizLink 首页 10 段布局节奏、深蓝渐变色彩系统、流体字号公式、动效栈，并内置 6 组可交互 Live 动效模仿组件与前端观察。"
 pubDate: 2026-12-21T17:00:00+01:00
 category: "Design"
 tags: ["UI 设计", "网页设计", "设计系统", "排版字体", "色彩理论", "动效设计", "Webflow", "案例研究", "前端审计"]
 keywords: ["BizLink UI 研究", "企业官网首页设计", "B2B 科技网站拆解", "布局节奏", "色彩系统", "钴蓝渐变 UI", "SVG clipPath 分隔线", "渐变文字 CSS", "流体字号 calc", "GSAP ScrollTrigger", "SplitType 文字动画", "Splide 自动滚动跑马灯", "Swiper 进度条分页", "Webflow IX2 审计", "MutationObserver 毛玻璃滤镜", "双箭头按钮悬停", "Lottie 网页动画", "AVIF 图片压缩", "企业设计系统", "前端工程观察", "响应式布局设计", "品牌视觉层级"]
 author: "Alex Trinity"
 featured: false
-readTime: "8 分钟阅读"
+readTime: "9 分钟阅读"
 cardImage: "./cover.webp"
 cardImageAlt: "BizLink 首页 UI 拆解专题封面，呈现经典钴蓝分段节奏与阶梯几何切割布局"
 ---
@@ -213,6 +213,13 @@ BizLink 采用 **Fluid Typography**（流体字号：通过 `calc(rem + vw)` 公
 - **卡片悬停反馈：** `.industry-card`、`.product-card` 与 `.article-card` 图片放大至 `scale(1.1)`、箭头微推 `translateX(0.5rem)`，产品与文章标题同步转为 `#0077CB` 并加上下划线。
 - **导航栏毛玻璃遮罩：** 使用 **MutationObserver**（监听 DOM 类名或属性变化的浏览器 API）检测 Webflow 菜单加上 `.w--open` 时，以 `0.3s ease` 淡入 **Backdrop Filter**（`backdrop-filter: blur(5px)`，毛玻璃模糊滤镜）；手机版手风琴展开过渡则为 `max-height 0.4s ease, opacity 0.3s ease`，箭头旋转 `90deg`。
 - **连续跑马灯（`#hero-splide`）：** 配置 `perPage: 4`、`gap: '3rem'`、`autoScroll: { autoStart: true, speed: 0.8 }`。
+
+### Live 互动动效实验室（6 组实测组件模仿）
+
+下方可直接操作与重播 6 个按实测参数还原的 BizLink 动效组件：包含标题逐词上滑进场、滚动透明度绑定、双箭头按钮悬停、卡片缩放反馈、导航栏毛玻璃遮罩与连续跑马灯控制。
+
+<section class="bzl-lab" data-lang="zh-hans" aria-label="BizLink 动效解剖沙盒"><noscript>请启用 JavaScript 以交互操作 6 个 BizLink 实时动效模拟组件。</noscript></section>
+<script src="/js/bizlink-motion-demo.js" defer></script>
 
 ---
 

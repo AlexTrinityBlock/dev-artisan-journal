@@ -1,13 +1,13 @@
 ---
 title: "Classic Enterprise Homepage UI Study: Dissecting BizLink's Band Cadence, Color System, and Motion Design"
-description: "A 1440px desktop UI teardown of BizLink's homepage covering its 10-band rhythm, cobalt color tokens, fluid typography, motion stack, and real-world audit notes."
+description: "A 1440px desktop UI teardown of BizLink's homepage covering its 10-band rhythm, cobalt color tokens, fluid typography, motion stack, an interactive 6-component motion sandbox, and audit notes."
 pubDate: 2026-12-21T17:00:00+01:00
 category: "Design"
 tags: ["UI Design", "Web Design", "Design Systems", "Typography", "Color Theory", "Motion Design", "Webflow", "Case Study", "Frontend Audit"]
 keywords: ["BizLink UI study", "enterprise homepage design", "B2B tech website teardown", "UI band cadence", "color token system", "cobalt gradient UI", "SVG clipPath divider", "gradient text CSS", "fluid typography calc", "GSAP ScrollTrigger", "SplitType text reveal", "Splide auto-scroll marquee", "Swiper progressbar pagination", "Webflow IX2 audit", "MutationObserver backdrop filter", "dual-arrow button hover", "Lottie web animation", "AVIF web images", "corporate design system", "frontend engineering audit", "Tailwind CSS inspiration", "responsive web layout"]
 author: "Alex Trinity"
 featured: false
-readTime: "8 min read"
+readTime: "9 min read"
 cardImage: "./cover.webp"
 cardImageAlt: "Editorial cover featuring the BizLink homepage UI teardown with its signature cobalt blue band rhythm and stepped geometric layout"
 ---
@@ -213,6 +213,13 @@ Good enterprise motion behaves like well-oiled hardware: brisk, predictable, and
 - **Card Hover Feedback:** `.industry-card`, `.product-card`, and `.article-card` scale thumbnails to `transform: scale(1.1)`, nudge the arrow `translateX(0.5rem)`, and flip product/article titles to `#0077CB` with underline.
 - **Navbar Blur Overlay:** A **MutationObserver** (a browser JavaScript API that watches DOM attribute/class changes) monitors Webflow's `.w--open` dropdown class and fades in a **Backdrop Filter** (`backdrop-filter: blur(5px)`, a frosted-glass CSS effect blurring page content behind an overlay) over `0.3s ease`. Mobile accordion submenus transition `max-height 0.4s ease, opacity 0.3s ease` while rotating their arrow `90deg`.
 - **Continuous Marquee (`#hero-splide`):** `perPage: 4`, `gap: '3rem'`, `autoScroll: { autoStart: true, speed: 0.8 }`.
+
+### Live Motion Sandbox (6 Simulated Components)
+
+Try the six audited motion patterns directly below—replay the word slide-up, scrub the scroll opacity timeline, hover or trigger the dual-arrow CTA and card zoom, toggle the navbar blur overlay, and control the continuous partner marquee.
+
+<section class="bzl-lab" data-lang="en" aria-label="BizLink Motion Anatomy Sandbox"><noscript>Enable JavaScript to interact with the 6 live BizLink motion simulations.</noscript></section>
+<script src="/js/bizlink-motion-demo.js" defer></script>
 
 ---
 

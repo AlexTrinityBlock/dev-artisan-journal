@@ -1,13 +1,13 @@
 ---
 title: "經典科技企業首頁 UI 研究：拆解 BizLink 的版面節奏、色彩系統與動效設計"
-description: "以 1440px 桌機視窗實測拆解 BizLink 首頁 10 段版面節奏、深藍漸層色彩系統、流體字級公式、動效技術堆疊與前端維護觀察。"
+description: "以 1440px 桌機視窗實測拆解 BizLink 首頁 10 段版面節奏、深藍漸層色彩系統、流體字級公式、動效堆疊，並內建 6 組可互動 Live 動效模仿組件與前端觀察。"
 pubDate: 2026-12-21T17:00:00+01:00
 category: "Design"
 tags: ["UI 設計", "網頁設計", "設計系統", "排版字體", "色彩理論", "動效設計", "Webflow", "案例研究", "前端稽核"]
 keywords: ["BizLink UI 研究", "企業官網首頁設計", "B2B 科技網站拆解", "版面節奏", "色彩系統", "鈷藍漸層 UI", "SVG clipPath 分隔線", "漸層文字 CSS", "流體字級 calc", "GSAP ScrollTrigger", "SplitType 文字動畫", "Splide 自動捲動跑馬燈", "Swiper 進度條分頁", "Webflow IX2 稽核", "MutationObserver 毛玻璃濾鏡", "雙箭頭按鈕懸停", "Lottie 網頁動畫", "AVIF 圖片壓縮", "企業設計系統", "前端工程觀察", "響應式版面設計", "品牌視覺階層"]
 author: "Alex Trinity"
 featured: false
-readTime: "8 分鐘閱讀"
+readTime: "9 分鐘閱讀"
 cardImage: "./cover.webp"
 cardImageAlt: "BizLink 首頁 UI 拆解專題封面，呈現經典鈷藍分段節奏與階梯幾何切割版面"
 ---
@@ -213,6 +213,13 @@ BizLink 採用 **Fluid Typography**（流體字級：透過 `calc(rem + vw)` 公
 - **卡片懸停回饋：** `.industry-card`、`.product-card` 與 `.article-card` 圖片放大至 `scale(1.1)`、箭頭微推 `translateX(0.5rem)`，產品與文章標題同步轉為 `#0077CB` 並加上底線。
 - **導覽列毛玻璃遮罩：** 使用 **MutationObserver**（監聽 DOM 類別或屬性變化的瀏覽器 API）偵測 Webflow 選單加上 `.w--open` 時，以 `0.3s ease` 淡入 **Backdrop Filter**（`backdrop-filter: blur(5px)`，毛玻璃模糊濾鏡）；手機版手風琴展開過渡則為 `max-height 0.4s ease, opacity 0.3s ease`，箭頭旋轉 `90deg`。
 - **連續跑馬燈（`#hero-splide`）：** 設定 `perPage: 4`、`gap: '3rem'`、`autoScroll: { autoStart: true, speed: 0.8 }`。
+
+### Live 互動動效實驗室（6 組實測組件模仿）
+
+下方可直接操作與重播 6 個依實測參數還原的 BizLink 動效組件：包含標題逐詞上滑進場、捲動透明度綁定、雙箭頭按鈕懸停、卡片縮放回饋、導覽列毛玻璃遮罩與連續跑馬燈控制。
+
+<section class="bzl-lab" data-lang="zh-hant" aria-label="BizLink 動效解剖沙盒"><noscript>請啟用 JavaScript 以互動操作 6 個 BizLink 即時動效模擬組件。</noscript></section>
+<script src="/js/bizlink-motion-demo.js" defer></script>
 
 ---
 
