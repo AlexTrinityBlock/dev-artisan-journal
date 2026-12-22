@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="DeskDive v0.4.2 Four-Layer Architecture">
+<defs>
+<marker id="arr" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M1.5 1.5 L6.5 4 L1.5 6.5" fill="none" stroke="#171717" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect width="960" height="460" fill="#ffffff"/>
+<rect x="12" y="12" width="936" height="436" fill="none" stroke="#e5e5e5" stroke-width="1"/>
+<path d="M12 24 V12 H24 M936 12 H948 V24 M948 436 V448 H936 M24 448 H12 V436" fill="none" stroke="#111111" stroke-width="1.2"/>
+<text x="36" y="34" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#737373">ARCH // 01</text>
+<text x="36" y="54" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="16.5" font-weight="700" fill="#111111">DeskDive v0.4.2 Four-Layer Architecture</text>
+<rect x="798" y="21" width="126" height="17" fill="none" stroke="#d4d4d4" stroke-width="0.8"/>
+<text x="861" y="32.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" font-weight="600" letter-spacing="0.9" fill="#111111">v0.4.2 · RUST 2024</text>
+<text x="924" y="54" text-anchor="end" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="10.2" fill="#555555">Decoupled native Rust core · single binary (~10–14 MiB fat-LTO) · zero Electron or required CUDA</text>
+<line x1="36" y1="66" x2="924" y2="66" stroke="#d4d4d4" stroke-width="0.8"/>
+<text x="36" y="81" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="600" letter-spacing="0.9" fill="#555555">L1 · ENTRY POINTS</text>
+<rect x="36" y="86" width="168" height="57" fill="#fafafa" stroke="#d4d4d4" stroke-width="0.9"/>
+<line x1="46" y1="86" x2="74" y2="86" stroke="#111111" stroke-width="1.8"/>
+<text x="46" y="106" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#111111">deskdive ui</text>
+<text x="46" y="123" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="9.2" fill="#555555">4-view TUI · 3-step wizard</text>
+<text x="46" y="136" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="8.8" fill="#737373">8 locales · ASCII fallback</text>
+<rect x="216" y="86" width="168" height="57" fill="#fafafa" stroke="#d4d4d4" stroke-width="0.9"/>
+<line x1="226" y1="86" x2="254" y2="86" stroke="#111111" stroke-width="1.8"/>
+<text x="226" y="106" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#111111">19 CLI cmds</text>
+<text x="226" y="123" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="9.2" fill="#555555">--json on every command</text>
+<text x="226" y="136" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="8.8" fill="#737373">doctor · bench · migrate</text>
+<rect x="396" y="86" width="168" height="57" fill="#fafafa" stroke="#d4d4d4" stroke-width="0.9"/>
+<line x1="406" y1="86" x2="434" y2="86" stroke="#111111" stroke-width="1.8"/>
+<text x="406" y="106" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#111111">deskdive mcp</text>
+<text x="406" y="123" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="9.2" fill="#555555">JSON-RPC stdio server</text>
+<text x="406" y="136" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="8.8" fill="#737373">6 desktop &amp; overlay tools</text>
+<rect x="576" y="86" width="168" height="57" fill="#fafafa" stroke="#d4d4d4" stroke-width="0.9"/>
+<line x1="586" y1="86" x2="614" y2="86" stroke="#111111" stroke-width="1.8"/>
+<text x="586" y="106" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#111111">5 ACP uplinks</text>
+<text x="586" y="123" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="9.2" fill="#555555">codex · claude · qwen</text>
+<text x="586" y="136" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="8.8" fill="#737373">gemini · qodercli on PATH</text>
+<rect x="756" y="86" width="168" height="57" fill="#fafafa" stroke="#d4d4d4" stroke-width="0.9"/>
+<line x1="766" y1="86" x2="794" y2="86" stroke="#111111" stroke-width="1.8"/>
+<text x="766" y="106" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#111111">HUD / Tray</text>
+<text x="766" y="123" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="9.2" fill="#555555">Pill · Companion · Tray</text>
+<text x="766" y="136" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="8.8" fill="#737373">Click-through &amp; excluded</text>
+<line x1="120" y1="143" x2="120" y2="169" stroke="#b0b0b0" stroke-width="0.9" stroke-dasharray="2.5 2.5" marker-end="url(#arr)"/>
+<line x1="300" y1="143" x2="300" y2="169" stroke="#b0b0b0" stroke-width="0.9" stroke-dasharray="2.5 2.5" marker-end="url(#arr)"/>
+<line x1="480" y1="143" x2="480" y2="169" stroke="#b0b0b0" stroke-width="0.9" stroke-dasharray="2.5 2.5" marker-end="url(#arr)"/>
+<line x1="660" y1="143" x2="660" y2="169" stroke="#b0b0b0" stroke-width="0.9" stroke-dasharray="2.5 2.5" marker-end="url(#arr)"/>
+<line x1="840" y1="143" x2="840" y2="169" stroke="#b0b0b0" stroke-width="0.9" stroke-dasharray="2.5 2.5" marker-end="url(#arr)"/>
+<rect x="272" y="149" width="416" height="16" fill="#ffffff" stroke="#e5e5e5" stroke-width="0.7"/>
+<text x="480" y="160.2" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" font-weight="500" fill="#555555">IPC v2 · 0700 Unix Socket (macOS/Linux) · Current-SID Named Pipe (Windows)</text>
+<text x="36" y="182" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="600" letter-spacing="0.9" fill="#111111">L2 · RESIDENT DAEMON &amp; SAFETY GATE</text>
+<rect x="36" y="188" width="888" height="52" fill="#f5f5f5" stroke="#111111" stroke-width="1.1"/>
+<rect x="36" y="188" width="5" height="52" fill="#111111"/>
+<text x="129.3" y="211" text-anchor="middle" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="10.4" font-weight="700" fill="#111111">Single-Writer Lock</text>
+<text x="129.3" y="228" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" fill="#555555">DesktopClaim · runtime.lock</text>
+<line x1="217.6" y1="196" x2="217.6" y2="232" stroke="#d4d4d4" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+<text x="305.9" y="211" text-anchor="middle" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="10.4" font-weight="700" fill="#111111">IPC v2 Auth</text>
+<text x="305.9" y="228" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" fill="#555555">rmp-serde · local-only</text>
+<line x1="394.2" y1="196" x2="394.2" y2="232" stroke="#d4d4d4" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+<text x="482.5" y="211" text-anchor="middle" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="10.4" font-weight="700" fill="#111111">Double-Escape Stop</text>
+<text x="482.5" y="228" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" fill="#555555">10.74 ms emergency halt</text>
+<line x1="570.8" y1="196" x2="570.8" y2="232" stroke="#d4d4d4" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+<text x="659.0999999999999" y="211" text-anchor="middle" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="10.4" font-weight="700" fill="#111111">Calm 300 ms Guard</text>
+<text x="659.0999999999999" y="228" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" fill="#555555">3 px pointer drift cancels</text>
+<line x1="747.4" y1="196" x2="747.4" y2="232" stroke="#d4d4d4" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+<text x="835.6999999999999" y="211" text-anchor="middle" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="10.4" font-weight="700" fill="#111111">Local Confirm Gate</text>
+<text x="835.6999999999999" y="228" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" fill="#555555">MCP / synthetic blocked</text>
+<line x1="120" y1="240" x2="120" y2="266" stroke="#b0b0b0" stroke-width="0.9" stroke-dasharray="2.5 2.5" marker-end="url(#arr)"/>
+<line x1="300" y1="240" x2="300" y2="266" stroke="#b0b0b0" stroke-width="0.9" stroke-dasharray="2.5 2.5" marker-end="url(#arr)"/>
+<line x1="480" y1="240" x2="480" y2="266" stroke="#b0b0b0" stroke-width="0.9" stroke-dasharray="2.5 2.5" marker-end="url(#arr)"/>
+<line x1="660" y1="240" x2="660" y2="266" stroke="#b0b0b0" stroke-width="0.9" stroke-dasharray="2.5 2.5" marker-end="url(#arr)"/>
+<line x1="840" y1="240" x2="840" y2="266" stroke="#b0b0b0" stroke-width="0.9" stroke-dasharray="2.5 2.5" marker-end="url(#arr)"/>
+<rect x="275" y="246" width="410" height="16" fill="#ffffff" stroke="#e5e5e5" stroke-width="0.7"/>
+<text x="480" y="257.2" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" font-weight="500" fill="#555555">[routing] in deskdive.toml · version = 1 · credentials in env / 0600 file</text>
+<text x="36" y="279" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="600" letter-spacing="0.9" fill="#555555">L3 · FIVE-ROLE INFERENCE ROUTER</text>
+<rect x="36" y="285" width="168" height="57" fill="#fafafa" stroke="#d4d4d4" stroke-width="0.9"/>
+<line x1="36" y1="285" x2="74" y2="285" stroke="#111111" stroke-width="1.6"/>
+<text x="46" y="306" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#111111">Speech</text>
+<rect x="144" y="295" width="52" height="14" fill="#eeeeee"/>
+<text x="170" y="304.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.4" font-weight="600" fill="#555555">OPTIONAL</text>
+<text x="46" y="322" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="9.1" fill="#555555">default: disabled</text>
+<text x="46" y="335" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="8.7" fill="#737373">or realtime passthrough</text>
+<rect x="216" y="285" width="168" height="57" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<line x1="216" y1="285" x2="384" y2="285" stroke="#111111" stroke-width="2.4"/>
+<text x="226" y="306" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#111111">Brain</text>
+<rect x="320" y="295" width="56" height="14" fill="#111111"/>
+<text x="348" y="304.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.4" font-weight="600" fill="#ffffff">REQUIRED</text>
+<text x="226" y="322" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="9.1" fill="#555555">standalone deskdive run</text>
+<text x="226" y="335" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="8.7" fill="#737373">not req. for MCP callers</text>
+<rect x="396" y="285" width="168" height="57" fill="#fafafa" stroke="#d4d4d4" stroke-width="0.9"/>
+<line x1="396" y1="285" x2="434" y2="285" stroke="#111111" stroke-width="1.6"/>
+<text x="406" y="306" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#111111">Decide</text>
+<rect x="504" y="295" width="52" height="14" fill="#eeeeee"/>
+<text x="530" y="304.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.4" font-weight="600" fill="#555555">DEFAULT</text>
+<text x="406" y="322" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="9.1" fill="#555555">default: local rules</text>
+<text x="406" y="335" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="8.7" fill="#737373">opt. d1 · E2B · VLX</text>
+<rect x="576" y="285" width="168" height="57" fill="#fafafa" stroke="#d4d4d4" stroke-width="0.9"/>
+<line x1="576" y1="285" x2="614" y2="285" stroke="#111111" stroke-width="1.6"/>
+<text x="586" y="306" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#111111">Motor</text>
+<rect x="684" y="295" width="52" height="14" fill="#eeeeee"/>
+<text x="710" y="304.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.4" font-weight="600" fill="#555555">DEFAULT</text>
+<text x="586" y="322" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="9.1" fill="#555555">default: direct coords</text>
+<text x="586" y="335" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="8.7" fill="#737373">opt. Dexter-1-0.8B</text>
+<rect x="756" y="285" width="168" height="57" fill="#fafafa" stroke="#d4d4d4" stroke-width="0.9"/>
+<line x1="756" y1="285" x2="794" y2="285" stroke="#111111" stroke-width="1.6"/>
+<text x="766" y="306" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#111111">Verify</text>
+<rect x="864" y="295" width="52" height="14" fill="#eeeeee"/>
+<text x="890" y="304.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.4" font-weight="600" fill="#555555">DEFAULT</text>
+<text x="766" y="322" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="9.1" fill="#555555">default: os predicates</text>
+<text x="766" y="335" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="8.7" fill="#737373">opt. VLX-Decide-2B</text>
+<line x1="120" y1="342" x2="120" y2="368" stroke="#b0b0b0" stroke-width="0.9" stroke-dasharray="2.5 2.5" marker-end="url(#arr)"/>
+<line x1="300" y1="342" x2="300" y2="368" stroke="#b0b0b0" stroke-width="0.9" stroke-dasharray="2.5 2.5" marker-end="url(#arr)"/>
+<line x1="480" y1="342" x2="480" y2="368" stroke="#b0b0b0" stroke-width="0.9" stroke-dasharray="2.5 2.5" marker-end="url(#arr)"/>
+<line x1="660" y1="342" x2="660" y2="368" stroke="#b0b0b0" stroke-width="0.9" stroke-dasharray="2.5 2.5" marker-end="url(#arr)"/>
+<line x1="840" y1="342" x2="840" y2="368" stroke="#b0b0b0" stroke-width="0.9" stroke-dasharray="2.5 2.5" marker-end="url(#arr)"/>
+<rect x="285" y="348" width="390" height="16" fill="#ffffff" stroke="#e5e5e5" stroke-width="0.7"/>
+<text x="480" y="359.2" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" font-weight="500" fill="#555555">Unified driver.rs contract · OS-native screen capture &amp; input actuation</text>
+<text x="36" y="381" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="600" letter-spacing="0.9" fill="#555555">L4 · FOUR UNIFIED DESKTOP BACKENDS</text>
+<rect x="36" y="387" width="213" height="38" fill="#fafafa" stroke="#d4d4d4" stroke-width="0.9" />
+<line x1="46" y1="387" x2="72" y2="387" stroke="#111111" stroke-width="1.6"/>
+<text x="46" y="404" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="10.4" font-weight="700" fill="#111111">Linux X11</text>
+<rect x="203" y="394" width="38" height="13" fill="#111111"/>
+<text x="222" y="403.2" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.1" font-weight="600" fill="#ffffff">FULL</text>
+<text x="46" y="417" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" fill="#555555">MIT-SHM · XTest · XI2 · XKB</text>
+<rect x="261" y="387" width="213" height="38" fill="#fafafa" stroke="#737373" stroke-width="0.9" stroke-dasharray="4 2.5"/>
+<line x1="271" y1="387" x2="297" y2="387" stroke="#737373" stroke-width="1.6"/>
+<text x="271" y="404" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="10.4" font-weight="700" fill="#111111">Linux Wayland</text>
+<rect x="394" y="394" width="72" height="13" fill="#efefef"/>
+<text x="430" y="403.2" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.1" font-weight="600" fill="#555555">CAPTURE-ONLY</text>
+<text x="271" y="417" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" fill="#555555">KWin · Sway · GNOME · Hyprland</text>
+<rect x="486" y="387" width="213" height="38" fill="#fafafa" stroke="#d4d4d4" stroke-width="0.9" />
+<line x1="496" y1="387" x2="522" y2="387" stroke="#111111" stroke-width="1.6"/>
+<text x="496" y="404" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="10.4" font-weight="700" fill="#111111">macOS</text>
+<rect x="653" y="394" width="38" height="13" fill="#111111"/>
+<text x="672" y="403.2" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.1" font-weight="600" fill="#ffffff">FULL</text>
+<text x="496" y="417" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" fill="#555555">SCKit · CGEvent · AX · IME</text>
+<rect x="711" y="387" width="213" height="38" fill="#fafafa" stroke="#d4d4d4" stroke-width="0.9" />
+<line x1="721" y1="387" x2="747" y2="387" stroke="#111111" stroke-width="1.6"/>
+<text x="721" y="404" font-family="'Inter', 'Noto Sans CJK TC', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif" font-size="10.4" font-weight="700" fill="#111111">Windows 10/11</text>
+<rect x="878" y="394" width="38" height="13" fill="#111111"/>
+<text x="897" y="403.2" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.1" font-weight="600" fill="#ffffff">FULL</text>
+<text x="721" y="417" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" fill="#555555">Win32 · DPI · TaskbarCreated</text>
+<line x1="36" y1="432" x2="924" y2="432" stroke="#efefef" stroke-width="0.7"/>
+<text x="36" y="443" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.6" font-weight="500" letter-spacing="0.8" fill="#737373">SOURCE: LYMVISTA/DESKDIVE V0.4.2 · DOCS/ARCHITECTURE.MD · MIT OR APACHE-2.0</text>
+<text x="924" y="443" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.6" font-weight="600" fill="#737373">01 / 02</text>
+</svg>
