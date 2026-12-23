@@ -1,5 +1,5 @@
 ---
-title: "所有程式碼都是垃圾（除了我的）：拆解 Lauren Tan 的 7 層確定性代理工程"
+title: "拆解 Lauren Tan 的 7 層確定性代理工程"
 description: "深度解析 SpaceXSI 工程師 Lauren Tan（@poteto）在 AI Engineer Code Summit 2026 的演講與 7 層確定性工程清單：月均 11,000 個 PR、0.5% 回滾率的真實數據與但書、效能取捨、Dune 兩道硬牆、砍掉 98% 註解與 70% Token 驗證轉向。"
 pubDate: 2026-12-23
 category: "AI Engineering"

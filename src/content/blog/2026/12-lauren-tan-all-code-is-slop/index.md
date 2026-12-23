@@ -1,5 +1,5 @@
 ---
-title: "All Code Is Slop (Except Mine): Lauren Tan's 7 Layers of Deterministic Agent Engineering"
+title: "Lauren Tan's 7 Layers of Deterministic Agent Engineering"
 description: "An evidence-based teardown of Lauren Tan's AI Engineer Code Summit 2026 talk and 7-layer checklist: how SpaceXSI's Grok Bot team reached ~11,000 PRs/month with a ~0.5% revert rate, honest performance trade-offs, Dune's hard walls, banning 98% of comments, and shifting 70% of tokens to verification."
 pubDate: 2026-12-23
 category: "AI Engineering"
