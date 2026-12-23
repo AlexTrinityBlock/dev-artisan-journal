@@ -311,13 +311,13 @@ Save the code below as `constellation.html` and open it directly in any modern b
 
 ```html
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>星座圖</title>
+<title>Constellation Diagram</title>
 <style>
-/* 顏色：改這裡就能換配色 */
+/* Colors: edit these custom properties to re-theme */
 :root {
   --bg: linear-gradient(160deg in oklab, #EEFBF6 0%, #fff 100%);
   --edge: #6FD6B4; --rel: #33C09B; --node: #068667; --accent: #006750; --halo: #6FD6B4; --path: #068667;
@@ -334,7 +334,7 @@ body { display: grid; place-items: center; overflow: hidden; background: #EEFBF6
 .stage { width: min(92vw, 210vh); }
 .kg { display: block; width: 100%; height: auto; overflow: visible; filter: var(--glow); }
 
-/* 連線與空心節點 */
+/* Edges and hollow nodes */
 .kg-e { fill: none; stroke: var(--edge); stroke-opacity: var(--edge-o); stroke-width: 1; }
 .kg-e--rel { stroke: var(--rel); stroke-width: 1.25; opacity: var(--rel-o); }
 .kg-n { fill: none; stroke: var(--node); stroke-opacity: var(--node-o); stroke-width: 1.5; }
@@ -343,19 +343,19 @@ body { display: grid; place-items: center; overflow: hidden; background: #EEFBF6
 .kg-n--acc { stroke: var(--accent); stroke-opacity: 1; }
 .kg-halo { stroke: var(--halo); stroke-opacity: var(--halo-o); stroke-width: 1; }
 
-/* 滑鼠移入時亮起的路徑，平常以虛線空白隱藏 */
+/* Hover highlight path, hidden at rest with a dashed gap */
 .kg-qe, .kg-qn { fill: none; stroke-dasharray: 1.25; stroke-dashoffset: 1.25; }
 .kg-qe { stroke: var(--path); stroke-width: 2; }
 .kg-qn { stroke: var(--accent); stroke-width: 2.5; }
 .stage:hover :is(.kg-qe, .kg-qn) { stroke-dashoffset: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* 開場：由主節點往外逐筆畫出。--d 是延遲、--t 是畫線時間（毫秒） */
+  /* Intro: draw outward from anchor nodes (--d = delay, --t = duration in ms) */
   .kg { animation: kg-fade 400ms var(--ease) backwards; }
   .kg-n { animation: kg-draw 360ms var(--ease) calc(120ms + var(--d) * 1ms) backwards; }
   .kg-halo { animation-duration: 480ms; animation-delay: calc(300ms + var(--d) * 1ms); }
   .kg-e { animation: kg-draw calc(var(--t) * 1ms) var(--ease) calc(240ms + var(--d) * 1ms) backwards; }
-  /* 滑鼠移入：節點、連線依序亮起，每步 170 毫秒 */
+  /* Hover: nodes and edges light up in sequence every 170ms */
   .kg-qe, .kg-qn { transition: stroke-dashoffset 160ms var(--ease-in); }
   .stage:hover .kg-qn { transition: stroke-dashoffset 200ms var(--ease) calc(var(--i) * 170ms); }
   .stage:hover .kg-qe { transition: stroke-dashoffset 200ms var(--ease-in) calc(90ms + var(--i) * 170ms); }
@@ -427,12 +427,12 @@ body { display: grid; place-items: center; overflow: hidden; background: #EEFBF6
 </svg>
 </div>
 <div class="bar">
-  <button type="button" id="replay">重播</button>
-  <button type="button" id="tone">深色</button>
+  <button type="button" id="replay">Replay</button>
+  <button type="button" id="tone">Dark</button>
 </div>
 <script>
   document.getElementById('replay').onclick = function () { var s = document.querySelector('.kg'); s.replaceWith(s.cloneNode(true)); };
-  document.getElementById('tone').onclick = function () { this.textContent = document.documentElement.classList.toggle('dark') ? '淺色' : '深色'; };
+  document.getElementById('tone').onclick = function () { this.textContent = document.documentElement.classList.toggle('dark') ? 'Light' : 'Dark'; };
 </script>
 </body>
 </html>
