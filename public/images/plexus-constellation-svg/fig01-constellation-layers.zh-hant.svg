@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <!-- Ground -->
+  <rect width="960" height="440" fill="#F0EFEB"/>
+  <!-- Outer subtle frame -->
+  <rect x="14" y="14" width="932" height="412" fill="none" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Header -->
+  <text x="28" y="37" font-family="Noto Sans CJK TC, Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A">三層 SVG 結構同時支撐靜態星圖與懸停路徑重播</text>
+  <text x="28" y="55" font-family="Noto Sans CJK TC, Inter, DejaVu Sans, sans-serif" font-size="11" font-weight="400" fill="#6A6963">pathLength=1 正規化描邊 · 進場延遲 0–936ms · 懸停級聯間距 170ms</text>
+  <line x1="28" y1="65" x2="932" y2="65" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- TOP BAND: 3 Layer Panels (y=78..244, h=166, w=292, gap=14) -->
+  <!-- Panel 1: Layer 01 Base Edges -->
+  <g transform="translate(28,78)">
+    <rect width="292" height="166" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="14" y="19" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">LAYER 01</text>
+    <text x="14" y="36" font-family="Noto Sans CJK TC, Inter, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">基礎連線層</text>
+    <text x="14" y="50" font-family="Noto Sans CJK TC, Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#6A6963">三級線寬，1–1.25px 細線結構</text>
+    <line x1="14" y1="58" x2="278" y2="58" stroke="#E5E5E0" stroke-width="0.6"/>
+    <!-- Mini edge diagram -->
+    <g transform="translate(14,66)">
+      <!-- faint mesh .kg-e -->
+      <line x1="18" y1="16" x2="94" y2="52" stroke="#C6C5BF" stroke-width="1"/>
+      <line x1="94" y1="52" x2="188" y2="18" stroke="#C6C5BF" stroke-width="1"/>
+      <line x1="18" y1="16" x2="118" y2="12" stroke="#C6C5BF" stroke-width="1"/>
+      <line x1="188" y1="18" x2="246" y2="50" stroke="#C6C5BF" stroke-width="1"/>
+      <line x1="42" y1="56" x2="146" y2="54" stroke="#C6C5BF" stroke-width="1"/>
+      <!-- field kg-e fld -->
+      <line x1="42" y1="56" x2="118" y2="12" stroke="#6A6963" stroke-width="1.15"/>
+      <line x1="118" y1="12" x2="212" y2="46" stroke="#6A6963" stroke-width="1.15"/>
+      <line x1="94" y1="52" x2="212" y2="46" stroke="#6A6963" stroke-width="1.15"/>
+      <!-- relation kg-e rel -->
+      <line x1="18" y1="16" x2="146" y2="54" stroke="#1C1C1A" stroke-width="1.25" stroke-dasharray="4 3"/>
+      <line x1="146" y1="54" x2="246" y2="16" stroke="#1C1C1A" stroke-width="1.25" stroke-dasharray="4 3"/>
+      <!-- subtle anchor ticks -->
+      <circle cx="18" cy="16" r="2" fill="#8F8E88"/>
+      <circle cx="118" cy="12" r="2" fill="#4A4944"/>
+      <circle cx="42" cy="56" r="2" fill="#6A6963"/>
+      <circle cx="94" cy="52" r="2" fill="#8F8E88"/>
+      <circle cx="146" cy="54" r="2.2" fill="#1C1C1A"/>
+      <circle cx="188" cy="18" r="2" fill="#8F8E88"/>
+      <circle cx="212" cy="46" r="2" fill="#4A4944"/>
+      <circle cx="246" cy="16" r="2" fill="#1C1C1A"/>
+      <circle cx="246" cy="50" r="2" fill="#C6C5BF"/>
+    </g>
+    <!-- Legend rows -->
+    <line x1="14" y1="133" x2="278" y2="133" stroke="#E5E5E0" stroke-width="0.6"/>
+    <line x1="14" y1="145" x2="30" y2="145" stroke="#C6C5BF" stroke-width="1.2"/>
+    <text x="36" y="148" font-family="DejaVu Sans Mono, monospace" font-size="7.6" fill="#6A6963">.kg-e  1.0px 網格線</text>
+    <line x1="148" y1="145" x2="164" y2="145" stroke="#6A6963" stroke-width="1.3"/>
+    <text x="170" y="148" font-family="DejaVu Sans Mono, monospace" font-size="7.6" fill="#4A4944">.kg-e--fld  1.0px 領域線</text>
+    <line x1="14" y1="157" x2="30" y2="157" stroke="#1C1C1A" stroke-width="1.4" stroke-dasharray="3 2"/>
+    <text x="36" y="160" font-family="DejaVu Sans Mono, monospace" font-size="7.6" fill="#1C1C1A">.kg-e--rel  1.25px 關聯線</text>
+  </g>
+
+  <!-- Panel 2: Layer 02 Hollow Nodes & Halo -->
+  <g transform="translate(334,78)">
+    <rect width="292" height="166" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="14" y="19" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">LAYER 02</text>
+    <text x="14" y="36" font-family="Noto Sans CJK TC, Inter, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">空心節點與光環</text>
+    <text x="14" y="50" font-family="Noto Sans CJK TC, Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#6A6963">連線依圓半徑裁切（fill: none）</text>
+    <line x1="14" y1="58" x2="278" y2="58" stroke="#E5E5E0" stroke-width="0.6"/>
+    <!-- Lines mathematically trimmed to stop at each circle outer radius (fill: none) -->
+    <line x1="22" y1="98" x2="47" y2="98" stroke="#DEDDD6" stroke-width="0.9" stroke-dasharray="2 3"/>
+    <line x1="77" y1="98" x2="146" y2="98" stroke="#DEDDD6" stroke-width="0.9" stroke-dasharray="2 3"/>
+    <line x1="158" y1="98" x2="228.5" y2="98" stroke="#DEDDD6" stroke-width="0.9" stroke-dasharray="2 3"/>
+    <line x1="235.5" y1="98" x2="270" y2="98" stroke="#DEDDD6" stroke-width="0.9" stroke-dasharray="2 3"/>
+    <!-- Halo + n1 -->
+    <circle cx="62" cy="98" r="15" fill="none" stroke="#8F8E88" stroke-width="1" stroke-dasharray="3 2.5"/>
+    <circle cx="62" cy="98" r="9" fill="none" stroke="#1C1C1A" stroke-width="2"/>
+    <circle cx="62" cy="98" r="2.1" fill="#1C1C1A"/>
+    <!-- n2 -->
+    <circle cx="152" cy="98" r="6" fill="none" stroke="#4A4944" stroke-width="1.75"/>
+    <!-- n3 -->
+    <circle cx="232" cy="98" r="3.5" fill="none" stroke="#6A6963" stroke-width="1.5"/>
+    <!-- Dimension callouts -->
+    <line x1="62" y1="80" x2="62" y2="71" stroke="#8F8E88" stroke-width="0.7"/>
+    <text x="62" y="68" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="7.8" fill="#6A6963">.kg-halo  r=15</text>
+    <text x="62" y="131" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="600" fill="#1C1C1A">.kg-n1  r=9</text>
+    <text x="152" y="131" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="600" fill="#4A4944">.kg-n2  r=6</text>
+    <text x="232" y="131" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="600" fill="#6A6963">.kg-n3  r=3.5</text>
+    <!-- Footer note -->
+    <line x1="14" y1="140" x2="278" y2="140" stroke="#E5E5E0" stroke-width="0.6"/>
+    <text x="146" y="156" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="7.4" fill="#8F8E88">fill: none · stroke: n3 1.5 / n2 1.75 / n1 2 / halo 1px</text>
+  </g>
+
+  <!-- Panel 3: Layer 03 Hover Query Path -->
+  <g transform="translate(640,78)">
+    <rect width="292" height="166" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="14" y="19" font-family="DejaVu Sans Mono, monospace" font-size="8.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">LAYER 03</text>
+    <text x="14" y="36" font-family="Noto Sans CJK TC, Inter, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">懸停查詢路徑</text>
+    <text x="14" y="50" font-family="Noto Sans CJK TC, Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#6A6963">互動時依序重繪高亮路徑</text>
+    <line x1="14" y1="58" x2="278" y2="58" stroke="#E5E5E0" stroke-width="0.6"/>
+    <!-- Ghost edges -->
+    <g transform="translate(14,66)">
+      <line x1="26" y1="48" x2="86" y2="18" stroke="#DEDDD6" stroke-width="0.9"/>
+      <line x1="86" y1="18" x2="152" y2="52" stroke="#DEDDD6" stroke-width="0.9"/>
+      <line x1="152" y1="52" x2="226" y2="16" stroke="#DEDDD6" stroke-width="0.9"/>
+      <line x1="26" y1="16" x2="86" y2="18" stroke="#E5E5E0" stroke-width="0.8"/>
+      <line x1="152" y1="52" x2="236" y2="56" stroke="#E5E5E0" stroke-width="0.8"/>
+      <!-- Active query route .kg-qe -->
+      <path d="M26,48 L92,42 L152,18 L226,38" fill="none" stroke="#1C1C1A" stroke-width="2" stroke-dasharray="5 3" stroke-linecap="round"/>
+      <!-- Query nodes .kg-qn -->
+      <circle cx="26" cy="48" r="6" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+      <text x="26" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="7.5" font-weight="600" fill="#1C1C1A">i=0</text>
+      <circle cx="92" cy="42" r="6" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="2"/>
+      <text x="92" y="29" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="7.5" font-weight="600" fill="#1C1C1A">i=1</text>
+      <circle cx="152" cy="18" r="6" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="2"/>
+      <text x="152" y="9" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="7.5" font-weight="600" fill="#1C1C1A">i=2</text>
+      <circle cx="226" cy="38" r="8.5" fill="none" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="2 2"/>
+      <circle cx="226" cy="38" r="5.5" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+      <text x="226" y="24" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="7.5" font-weight="600" fill="#1C1C1A">i=3</text>
+    </g>
+    <line x1="14" y1="133" x2="278" y2="133" stroke="#E5E5E0" stroke-width="0.6"/>
+    <text x="146" y="146" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="7.8" fill="#1C1C1A">stroke-dasharray: 1.25 · 偏移 1.25 → 0</text>
+    <text x="146" y="158" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="7.6" fill="#8F8E88">.kg-qe 路徑  ·  .kg-qn 節點  (i = 0..3)</text>
+  </g>
+
+  <!-- Arrow connectors from top band to waterfall -->
+  <path d="M174,244 L174,256 L480,256" fill="none" stroke="#C6C5BF" stroke-width="0.8"/>
+  <path d="M480,244 L480,260" fill="none" stroke="#C6C5BF" stroke-width="0.8"/>
+  <path d="M786,244 L786,256 L480,256" fill="none" stroke="#C6C5BF" stroke-width="0.8"/>
+
+  <!-- BOTTOM BAND: Timing Waterfall (y=260..404, h=144) -->
+  <g transform="translate(0,0)">
+    <rect x="28" y="260" width="904" height="146" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="42" y="276" font-family="DejaVu Sans Mono, monospace" font-size="8.8" font-weight="700" letter-spacing="0.9" fill="#1C1C1A">進場與懸停動畫時間軸（WATERFALL）</text>
+    <text x="918" y="276" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.2" fill="#8F8E88">pathLength=&quot;1&quot; · 進場起始於 240ms + --d</text>
+    <line x1="42" y1="292" x2="918" y2="292" stroke="#DEDDD6" stroke-width="0.8"/>
+    
+    <line x1="284" y1="292" x2="284" y2="394" stroke="#DEDDD6" stroke-width="0.9" stroke-dasharray="none"/>
+    <text x="284" y="287" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#8F8E88">0ms</text>
+    <line x1="393.4" y1="292" x2="393.4" y2="394" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+    <text x="393.4" y="287" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#8F8E88">240ms</text>
+    <line x1="466.4" y1="292" x2="466.4" y2="394" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+    <text x="466.4" y="287" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#8F8E88">400ms</text>
+    <line x1="557.5" y1="292" x2="557.5" y2="394" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+    <text x="557.5" y="287" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#8F8E88">600ms</text>
+    <line x1="648.7" y1="292" x2="648.7" y2="394" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+    <text x="648.7" y="287" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#8F8E88">800ms</text>
+    <line x1="739.9" y1="292" x2="739.9" y2="394" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+    <text x="739.9" y="287" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#8F8E88">1000ms</text>
+    <line x1="831.1" y1="292" x2="831.1" y2="394" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+    <text x="831.1" y="287" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#8F8E88">1200ms</text>
+    <line x1="890.3" y1="292" x2="890.3" y2="394" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+    <text x="890.3" y="287" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#8F8E88">1330ms</text>
+
+    <!-- Group label: Intro -->
+    <text x="42" y="306" font-family="DejaVu Sans Mono, monospace" font-size="7.6" font-weight="700" letter-spacing="0.6" fill="#8F8E88">進場繪製</text>
+
+    <!-- Row 1: .kg-e (240+29=269..509ms) -->
+    <text x="108" y="307" font-family="DejaVu Sans Mono, monospace" font-size="7.8" fill="#6A6963">.kg-e  (--d:29, --t:240)</text>
+    <rect x="406.6" y="299" width="109.4" height="8" rx="1.5" fill="#B0AFA9"/>
+    <text x="521" y="306" font-family="DejaVu Sans Mono, monospace" font-size="7.3" fill="#6A6963">269–509ms</text>
+
+    <!-- Row 2: field edges (240+288=528..897ms) -->
+    <text x="108" y="322" font-family="DejaVu Sans Mono, monospace" font-size="7.8" fill="#4A4944">.kg-e--fld  (--d:288, --t:369)</text>
+    <rect x="524.7" y="314" width="168.2" height="8" rx="1.5" fill="#8F8E88"/>
+    <text x="697.9" y="321" font-family="DejaVu Sans Mono, monospace" font-size="7.3" fill="#4A4944">528–897ms</text>
+
+    <!-- Row 3: relation edges (240+850=1090..1330ms) -->
+    <text x="108" y="337" font-family="DejaVu Sans Mono, monospace" font-size="7.8" fill="#1C1C1A">.kg-e--rel  (--d:850, --t:240)</text>
+    <rect x="780.9" y="329" width="109.4" height="8" rx="1.5" fill="#4A4944"/>
+    <text x="775.9" y="336" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="7.3" fill="#4A4944">1090–1330ms</text>
+
+    <!-- Subtle divider between intro & hover -->
+    <line x1="42" y1="344" x2="918" y2="344" stroke="#E5E5E0" stroke-width="0.7" stroke-dasharray="2 3"/>
+
+    <!-- Group label: Hover cascade -->
+    <text x="42" y="358" font-family="DejaVu Sans Mono, monospace" font-size="7.6" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">懸停級聯</text>
+
+    <!-- Hover i=0 (0..260ms) -->
+    <text x="148" y="358" font-family="DejaVu Sans Mono, monospace" font-size="7.8" fill="#1C1C1A">--i: 0  (+0ms)</text>
+    <rect x="284" y="351" width="118.5" height="6.5" rx="1.5" fill="#1C1C1A"/>
+
+    <!-- Hover i=1 (170..430ms) -->
+    <text x="148" y="370" font-family="DejaVu Sans Mono, monospace" font-size="7.8" fill="#1C1C1A">--i: 1  (+170ms)</text>
+    <rect x="361.5" y="363" width="118.5" height="6.5" rx="1.5" fill="#1C1C1A" fill-opacity="0.82"/>
+
+    <!-- Hover i=2 (340..600ms) -->
+    <text x="148" y="382" font-family="DejaVu Sans Mono, monospace" font-size="7.8" fill="#1C1C1A">--i: 2  (+340ms)</text>
+    <rect x="439" y="375" width="118.5" height="6.5" rx="1.5" fill="#1C1C1A" fill-opacity="0.66"/>
+
+    <!-- Hover i=3 (510..770ms) -->
+    <text x="148" y="394" font-family="DejaVu Sans Mono, monospace" font-size="7.8" fill="#1C1C1A">--i: 3  (+510ms)</text>
+    <rect x="516.5" y="387" width="118.5" height="6.5" rx="1.5" fill="#1C1C1A" fill-opacity="0.50"/>
+    <!-- Step bracket annotation -->
+    <text x="644.1" y="376" font-family="DejaVu Sans Mono, monospace" font-size="7.8" font-weight="600" fill="#6A6963">Δ = --i × 170ms</text>
+  </g>
+
+  <!-- Source line -->
+  <text x="28" y="420" font-family="DejaVu Sans Mono, monospace" font-size="8.6" font-weight="500" letter-spacing="0.8" fill="#8F8E88">SVG 結構圖 · 星圖三層架構與動畫時序 · DEV ARTISAN // JOURNAL</text>
+</svg>
