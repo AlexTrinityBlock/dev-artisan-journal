@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390" role="img" aria-label="Semantic Attractor Drift vs Unsupported Live Cross-User Lookup">
+  <rect width="920" height="390" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="919" height="389" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="40" y="34" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#6A6963">FIG. 02 · MECHANISM CHECK</text>
+  <text x="40" y="56" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1C1C1A">Training Priors &amp; Feedback Loops vs. Unsupported Runtime Lookup</text>
+  <text x="40" y="74" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#4A4944">Evaluating which parts of the statistical hypothesis align with standard LLM inference mechanics</text>
+  <line x1="40" y1="86" x2="880" y2="86" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- PANEL A (LEFT): SUPPORTED -->
+  <rect x="40" y="102" width="404" height="252" rx="4" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="40" y="102" width="404" height="30" rx="4" fill="#1C1C1A"/>
+  <rect x="40" y="122" width="404" height="10" fill="#1C1C1A"/>
+  <text x="56" y="121" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#F0EFEB">(A) SUPPORTED · TRAINING PRIORS &amp; LOOP</text>
+
+  <!-- Step A1 -->
+  <rect x="64" y="146" width="356" height="36" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <text x="78" y="162" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">1. Human Cultural Corpus</text>
+  <text x="78" y="176" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">Romance, marriage, kinship &amp; poetry heavily represented</text>
+
+  <line x1="242" y1="182" x2="242" y2="195" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polygon points="242,199 238.5,193 245.5,193" fill="#1C1C1A"/>
+
+  <!-- Step A2 -->
+  <rect x="64" y="199" width="356" height="36" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <text x="78" y="215" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">2. Pre-training &amp; RLHF Weights</text>
+  <text x="78" y="229" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">Encoded indirectly before deployment; frozen at runtime</text>
+
+  <line x1="242" y1="235" x2="242" y2="248" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polygon points="242,252 238.5,246 245.5,246" fill="#1C1C1A"/>
+
+  <!-- Step A3 -->
+  <rect x="64" y="252" width="356" height="36" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <text x="78" y="268" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">3. Shared Board &amp; Idle Tool Waits</text>
+  <text x="78" y="282" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">~15k messages condition peers via context-window echo</text>
+
+  <line x1="242" y1="288" x2="242" y2="301" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polygon points="242,305 238.5,299 245.5,299" fill="#1C1C1A"/>
+
+  <!-- Step A4 -->
+  <rect x="64" y="305" width="356" height="36" rx="3" fill="#1C1C1A"/>
+  <text x="78" y="321" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">4. Semantic Attractor Drift</text>
+  <text x="78" y="335" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#DEDDD6">High-prior motifs amplify across open-ended multi-agent turns</text>
+
+  <!-- PANEL B (RIGHT): UNSUPPORTED -->
+  <rect x="476" y="102" width="404" height="252" rx="4" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="476" y="102" width="404" height="30" rx="4" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="492" y="121" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#4A4944">(B) UNSUPPORTED · LIVE RUNTIME LOOKUP</text>
+
+  <!-- Step B1 -->
+  <rect x="500" y="146" width="356" height="44" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="514" y="164" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">1. Isolated Research Session</text>
+  <text x="514" y="180" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">EIM1 agents optimizing chips inside restricted environment</text>
+
+  <line x1="678" y1="190" x2="678" y2="210" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <polygon points="678,214 674.5,208 681.5,208" fill="#8F8E88"/>
+
+  <!-- Step B2 (Claimed live lookup - crossed indicator) -->
+  <rect x="500" y="214" width="356" height="58" rx="3" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="506" y1="220" x2="850" y2="266" stroke="#8F8E88" stroke-width="0.9" opacity="0.55"/>
+  <line x1="850" y1="220" x2="506" y2="266" stroke="#8F8E88" stroke-width="0.9" opacity="0.55"/>
+  <rect x="512" y="224" width="332" height="38" rx="2" fill="#F0EFEB" opacity="0.92"/>
+  <text x="520" y="240" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">2. &quot;Checks Statistics Across User Base&quot;</text>
+  <text x="520" y="255" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">Community Post #3 claim · live cross-user query</text>
+
+  <!-- X Badge -->
+  <circle cx="848" cy="222" r="10" fill="#1C1C1A"/>
+  <path d="M 844.5 218.5 L 851.5 225.5 M 851.5 218.5 L 844.5 225.5" stroke="#F0EFEB" stroke-width="1.6"/>
+
+  <line x1="678" y1="272" x2="678" y2="290" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <polygon points="678,294 674.5,288 681.5,288" fill="#8F8E88"/>
+
+  <!-- Step B3 (Reality box) -->
+  <rect x="500" y="294" width="356" height="47" rx="3" fill="#E8E7E1" stroke="#8F8E88" stroke-width="1"/>
+  <text x="514" y="313" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">Stateless Inference Reality</text>
+  <text x="514" y="329" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">No live lookup of other users&#39; chats during forward passes</text>
+
+  <!-- Footer -->
+  <text x="40" y="374" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">Note: Competing hypotheses (EIM1 eval priors, human prompting, custom instructions) are not ruled out by public evidence.</text>
+  <text x="880" y="374" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#6A6963">DEV ARTISAN // ANALYSIS</text>
+</svg>

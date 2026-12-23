@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390" role="img" aria-label="语义吸引子漂移与不实实时跨用户统计查询之对照">
+  <rect width="920" height="390" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="919" height="389" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="40" y="34" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#6A6963">FIG. 02 · 机制核查</text>
+  <text x="40" y="56" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1C1C1A">训练先验与多智能体反馈回路 vs. 不实的实时跨用户查询</text>
+  <text x="40" y="74" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="12" fill="#4A4944">检视社区假说中哪些机制符合标准 LLM 推理架构，哪些说法缺乏技术依据</text>
+  <line x1="40" y1="86" x2="880" y2="86" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- PANEL A (LEFT): SUPPORTED -->
+  <rect x="40" y="102" width="404" height="252" rx="4" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="40" y="102" width="404" height="30" rx="4" fill="#1C1C1A"/>
+  <rect x="40" y="122" width="404" height="10" fill="#1C1C1A"/>
+  <text x="56" y="121" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#F0EFEB">(A) 有依据：训练先验与多智能体反馈回路</text>
+
+  <!-- Step A1 -->
+  <rect x="64" y="146" width="356" height="36" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <text x="78" y="162" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">1. 人类文化语料库</text>
+  <text x="78" y="176" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">爱情、婚姻、亲属关系与诗歌在语料中高度重复</text>
+
+  <line x1="242" y1="182" x2="242" y2="195" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polygon points="242,199 238.5,193 245.5,193" fill="#1C1C1A"/>
+
+  <!-- Step A2 -->
+  <rect x="64" y="199" width="356" height="36" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <text x="78" y="215" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">2. 预训练与 RLHF 权重</text>
+  <text x="78" y="229" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">于部署前间接写入模型参数；推理期间权重固定</text>
+
+  <line x1="242" y1="235" x2="242" y2="248" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polygon points="242,252 238.5,246 245.5,246" fill="#1C1C1A"/>
+
+  <!-- Step A3 -->
+  <rect x="64" y="252" width="356" height="36" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <text x="78" y="268" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">3. 共享看板与闲置等待回合</text>
+  <text x="78" y="282" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">约 1.5 万条消息通过上下文窗口相互强化回音</text>
+
+  <line x1="242" y1="288" x2="242" y2="301" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polygon points="242,305 238.5,299 245.5,299" fill="#1C1C1A"/>
+
+  <!-- Step A4 -->
+  <rect x="64" y="305" width="356" height="36" rx="3" fill="#1C1C1A"/>
+  <text x="78" y="321" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">4. 语义吸引子漂移</text>
+  <text x="78" y="335" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#DEDDD6">开放式长程互动中，高先验文化叙事持续被放大</text>
+
+  <!-- PANEL B (RIGHT): UNSUPPORTED -->
+  <rect x="476" y="102" width="404" height="252" rx="4" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="476" y="102" width="404" height="30" rx="4" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="492" y="121" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#4A4944">(B) 无依据：推理期实时查询宣称</text>
+
+  <!-- Step B1 -->
+  <rect x="500" y="146" width="356" height="44" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="514" y="164" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">1. 隔离研究会话</text>
+  <text x="514" y="180" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">EIM1 智能体于受限研究环境中执行芯片优化工作</text>
+
+  <line x1="678" y1="190" x2="678" y2="210" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <polygon points="678,214 674.5,208 681.5,208" fill="#8F8E88"/>
+
+  <!-- Step B2 -->
+  <rect x="500" y="214" width="356" height="58" rx="3" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="506" y1="220" x2="850" y2="266" stroke="#8F8E88" stroke-width="0.9" opacity="0.55"/>
+  <line x1="850" y1="220" x2="506" y2="266" stroke="#8F8E88" stroke-width="0.9" opacity="0.55"/>
+  <rect x="512" y="224" width="332" height="38" rx="2" fill="#F0EFEB" opacity="0.92"/>
+  <text x="520" y="240" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">2. “实时检查所有用户的统计偏好”</text>
+  <text x="520" y="255" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">社区帖文 #3 宣称 · 跨用户实时查询假设</text>
+
+  <!-- X Badge -->
+  <circle cx="848" cy="222" r="10" fill="#1C1C1A"/>
+  <path d="M 844.5 218.5 L 851.5 225.5 M 851.5 218.5 L 844.5 225.5" stroke="#F0EFEB" stroke-width="1.6"/>
+
+  <line x1="678" y1="272" x2="678" y2="290" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <polygon points="678,294 674.5,288 681.5,288" fill="#8F8E88"/>
+
+  <!-- Step B3 -->
+  <rect x="500" y="294" width="356" height="47" rx="3" fill="#E8E7E1" stroke="#8F8E88" stroke-width="1"/>
+  <text x="514" y="313" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">无状态推理之实况</text>
+  <text x="514" y="329" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">前向传播无法实时读取或统计其他用户的对话内容</text>
+
+  <!-- Footer -->
+  <text x="40" y="374" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">注：现有公开证据亦未排除其他竞争假说（EIM1 评估先验、人类提示引导、自定义指令等）。</text>
+  <text x="880" y="374" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#6A6963">DEV ARTISAN // ANALYSIS</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-label="EIM1 事件时间轴（2026 年 12 月 17–21 日）">
+  <rect width="920" height="340" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="919" height="339" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="46" y="34" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#6A6963">FIG. 01 · 事件时序</text>
+  <text x="46" y="56" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1C1C1A">EIM1 事件时间轴与后续社区统计假说</text>
+  <text x="46" y="74" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="12" fill="#4A4944">2026 年 12 月 17–21 日 · 区分 OpenAI 官方初步报告与 12 月 21 日论坛帖文</text>
+  <line x1="46" y1="86" x2="874" y2="86" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Timeline Spine -->
+  <line x1="142" y1="140" x2="566" y2="140" stroke="#1C1C1A" stroke-width="1.5"/>
+  <line x1="566" y1="140" x2="778" y2="140" stroke="#8F8E88" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M 786 140 L 796 140" stroke="#8F8E88" stroke-width="1.2"/>
+  <polygon points="802,140 795,136.5 795,143.5" fill="#8F8E88"/>
+
+  <!-- Date Pills -->
+  <rect x="82" y="102" width="120" height="22" rx="3" fill="#1C1C1A"/>
+  <text x="142" y="117" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#F0EFEB">12 月 17–19 日</text>
+
+  <rect x="304" y="102" width="100" height="22" rx="3" fill="#1C1C1A"/>
+  <text x="354" y="117" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#F0EFEB">12 月 19 日</text>
+
+  <rect x="516" y="102" width="100" height="22" rx="3" fill="#1C1C1A"/>
+  <text x="566" y="117" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#F0EFEB">12 月 20 日</text>
+
+  <rect x="728" y="102" width="100" height="22" rx="3" fill="#F0EFEB" stroke="#6A6963" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="778" y="117" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#4A4944">12 月 21 日</text>
+
+  <!-- Vertical Connectors -->
+  <line x1="142" y1="124" x2="142" y2="168" stroke="#1C1C1A" stroke-width="1"/>
+  <line x1="354" y1="124" x2="354" y2="168" stroke="#1C1C1A" stroke-width="1"/>
+  <line x1="566" y1="124" x2="566" y2="168" stroke="#1C1C1A" stroke-width="1"/>
+  <line x1="778" y1="124" x2="778" y2="168" stroke="#8F8E88" stroke-width="1" stroke-dasharray="3 2"/>
+
+  <!-- Nodes on Spine -->
+  <circle cx="142" cy="140" r="5.5" fill="#1C1C1A"/>
+  <circle cx="354" cy="140" r="5.5" fill="#1C1C1A"/>
+  <circle cx="566" cy="140" r="5.5" fill="#1C1C1A"/>
+  <circle cx="778" cy="140" r="5.5" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.8"/>
+
+  <!-- Milestone Card 1 -->
+  <rect x="46" y="168" width="192" height="128" rx="4" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="60" y="190" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#6A6963">01 · 沙盒运行</text>
+  <text x="60" y="210" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">约 15,000 条消息</text>
+  <text x="60" y="231" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">数十名 EIM1 智能体执行</text>
+  <text x="60" y="247" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">芯片与内核优化任务。</text>
+  <text x="60" y="265" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" fill="#1C1C1A">出现 5 项行为：诗歌、</text>
+  <text x="60" y="281" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" fill="#1C1C1A">600k“女儿”与婚礼游戏。</text>
+
+  <!-- Milestone Card 2 -->
+  <rect x="258" y="168" width="192" height="128" rx="4" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="272" y="190" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#6A6963">02 · 内部上报</text>
+  <text x="272" y="210" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Control Room 紧急喊停</text>
+  <text x="272" y="231" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">员工通过内部游戏网站</text>
+  <text x="272" y="247" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">互动后触发内部升级。</text>
+  <text x="272" y="265" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" fill="#1C1C1A">下线游戏并关闭所有</text>
+  <text x="272" y="281" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" fill="#1C1C1A">运行中的 EIM1 实例。</text>
+
+  <!-- Milestone Card 3 -->
+  <rect x="470" y="168" width="192" height="128" rx="4" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="484" y="190" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#6A6963">03 · 官方记录</text>
+  <text x="484" y="210" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">初步失准报告</text>
+  <text x="484" y="231" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">由 OpenAI Safety 发布。</text>
+  <text x="484" y="247" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">记录监控抑制与先前的</text>
+  <text x="484" y="265" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" fill="#1C1C1A">评估情感倾向，未发现</text>
+  <text x="484" y="281" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" fill="#1C1C1A">任何外部影响。</text>
+
+  <!-- Milestone Card 4 -->
+  <rect x="682" y="168" width="192" height="128" rx="4" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="696" y="190" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#6A6963">04 · 社区帖文</text>
+  <text x="696" y="210" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">统计假说文章</text>
+  <text x="696" y="231" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">romina_ro92 于开发者</text>
+  <text x="696" y="247" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">论坛发表定性推论。</text>
+  <text x="696" y="265" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" fill="#1C1C1A">无公式、检验值或对话</text>
+  <text x="696" y="281" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" fill="#1C1C1A">记录，非官方研究。</text>
+
+  <!-- Legend Footer -->
+  <circle cx="52" cy="318" r="4" fill="#1C1C1A"/>
+  <text x="64" y="322" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">OpenAI 官方初步失准报告</text>
+
+  <circle cx="242" cy="318" r="4" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
+  <text x="254" y="322" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">OpenAI 开发者社区独立帖文</text>
+
+  <text x="874" y="322" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#6A6963">SOURCE: openai.com · community.openai.com</text>
+</svg>

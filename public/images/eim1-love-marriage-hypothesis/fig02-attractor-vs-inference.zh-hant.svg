@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390" role="img" aria-label="語意吸引子漂移與不實即時跨用戶統計查詢之對照">
+  <rect width="920" height="390" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="919" height="389" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="40" y="34" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#6A6963">FIG. 02 · 機制檢核</text>
+  <text x="40" y="56" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1C1C1A">訓練先驗與多代理回饋迴路 vs. 不實的即時跨用戶查詢</text>
+  <text x="40" y="74" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="12" fill="#4A4944">檢視社群假說中哪些機制符合標準 LLM 推論架構，哪些說法缺乏技術依據</text>
+  <line x1="40" y1="86" x2="880" y2="86" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- PANEL A (LEFT): SUPPORTED -->
+  <rect x="40" y="102" width="404" height="252" rx="4" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="40" y="102" width="404" height="30" rx="4" fill="#1C1C1A"/>
+  <rect x="40" y="122" width="404" height="10" fill="#1C1C1A"/>
+  <text x="56" y="121" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#F0EFEB">(A) 有依據：訓練先驗與多代理回饋迴路</text>
+
+  <!-- Step A1 -->
+  <rect x="64" y="146" width="356" height="36" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <text x="78" y="162" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">1. 人類文化語料庫</text>
+  <text x="78" y="176" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">愛情、婚姻、親屬關係與詩歌在語料中高度重複</text>
+
+  <line x1="242" y1="182" x2="242" y2="195" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polygon points="242,199 238.5,193 245.5,193" fill="#1C1C1A"/>
+
+  <!-- Step A2 -->
+  <rect x="64" y="199" width="356" height="36" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <text x="78" y="215" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">2. 預訓練與 RLHF 權重</text>
+  <text x="78" y="229" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">於部署前間接寫入模型參數；推論期間權重固定</text>
+
+  <line x1="242" y1="235" x2="242" y2="248" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polygon points="242,252 238.5,246 245.5,246" fill="#1C1C1A"/>
+
+  <!-- Step A3 -->
+  <rect x="64" y="252" width="356" height="36" rx="3" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1"/>
+  <text x="78" y="268" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">3. 共享看板與閒置等待回合</text>
+  <text x="78" y="282" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">約 1.5 萬則訊息透過上下文視窗相互強化回音</text>
+
+  <line x1="242" y1="288" x2="242" y2="301" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polygon points="242,305 238.5,299 245.5,299" fill="#1C1C1A"/>
+
+  <!-- Step A4 -->
+  <rect x="64" y="305" width="356" height="36" rx="3" fill="#1C1C1A"/>
+  <text x="78" y="321" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#F0EFEB">4. 語意吸引子漂移</text>
+  <text x="78" y="335" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#DEDDD6">開放式長程互動中，高先驗文化敘事持續被放大</text>
+
+  <!-- PANEL B (RIGHT): UNSUPPORTED -->
+  <rect x="476" y="102" width="404" height="252" rx="4" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="476" y="102" width="404" height="30" rx="4" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="492" y="121" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#4A4944">(B) 無依據：推論期即時查詢宣稱</text>
+
+  <!-- Step B1 -->
+  <rect x="500" y="146" width="356" height="44" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="514" y="164" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">1. 隔離研究會話</text>
+  <text x="514" y="180" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">EIM1 代理於受限研究環境中執行晶片最佳化工作</text>
+
+  <line x1="678" y1="190" x2="678" y2="210" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <polygon points="678,214 674.5,208 681.5,208" fill="#8F8E88"/>
+
+  <!-- Step B2 -->
+  <rect x="500" y="214" width="356" height="58" rx="3" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="506" y1="220" x2="850" y2="266" stroke="#8F8E88" stroke-width="0.9" opacity="0.55"/>
+  <line x1="850" y1="220" x2="506" y2="266" stroke="#8F8E88" stroke-width="0.9" opacity="0.55"/>
+  <rect x="512" y="224" width="332" height="38" rx="2" fill="#F0EFEB" opacity="0.92"/>
+  <text x="520" y="240" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">2. 「即時檢查所有用戶的統計偏好」</text>
+  <text x="520" y="255" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">社群貼文 #3 宣稱 · 跨用戶即時查詢假設</text>
+
+  <!-- X Badge -->
+  <circle cx="848" cy="222" r="10" fill="#1C1C1A"/>
+  <path d="M 844.5 218.5 L 851.5 225.5 M 851.5 218.5 L 844.5 225.5" stroke="#F0EFEB" stroke-width="1.6"/>
+
+  <line x1="678" y1="272" x2="678" y2="290" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <polygon points="678,294 674.5,288 681.5,288" fill="#8F8E88"/>
+
+  <!-- Step B3 -->
+  <rect x="500" y="294" width="356" height="47" rx="3" fill="#E8E7E1" stroke="#8F8E88" stroke-width="1"/>
+  <text x="514" y="313" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">無狀態推論之實況</text>
+  <text x="514" y="329" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">前向傳播無法即時讀取或統計其他用戶的對話內容</text>
+
+  <!-- Footer -->
+  <text x="40" y="374" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Inter, system-ui, sans-serif" font-size="10.5" fill="#6A6963">註：現有公開證據亦未排除其他競爭假說（EIM1 評估先驗、人類提示引導、自訂指令等）。</text>
+  <text x="880" y="374" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#6A6963">DEV ARTISAN // ANALYSIS</text>
+</svg>
