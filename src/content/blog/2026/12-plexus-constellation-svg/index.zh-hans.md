@@ -1,15 +1,15 @@
 ---
 title: "Plexus 星座连线背景 vs 节点链接图：拆解纯 CSS + SVG 互动星座动画"
-description: "一次理清装饰性 Plexus（节点连线）／Constellation（星座连线）背景与数据驱动节点链接图（Node-link Diagram）的差异，并逐行拆解零依赖纯 CSS + SVG 星座动画的 pathLength、oklab 渐变、交错延迟与无障碍动态设计。"
+description: "一次理清装饰性 Plexus（节点连线）／Constellation（星座连线）背景与数据驱动节点链接图（Node-link Diagram）的差异，并以本站 Mono 编辑纸墨配色（#F0EFEB / #1C1C1A，tokens.css）逐行拆解零依赖纯 CSS + SVG 星座动画的 pathLength、oklab 渐变、交错延迟与无障碍动态设计。"
 pubDate: 2026-12-23T08:30:00+01:00
 category: "Design"
 tags: ["SVG 动画", "CSS 设计", "动态设计", "网页设计", "无障碍设计", "色彩理论", "数据可视化"]
-keywords: ["Plexus 背景", "Constellation 星座连线", "Network Mesh 网络网格", "节点链接图差异", "Node-link Diagram", "Network Graph 网络图", "SVG pathLength 1", "stroke-dasharray 1.25", "stroke-dashoffset 动画", "CSS 自定义属性交错延迟", "oklab 线性渐变", "prefers-reduced-motion SVG", "纯 CSS hover 路径亮起", "drop-shadow 光晕", "replaceWith cloneNode 重播", "animation-fill-mode backwards", "aria-hidden 装饰性 SVG", "focus-visible 键盘焦点", "cubic-bezier 缓动曲线", "零依赖 SVG 动画示例"]
+keywords: ["Plexus 背景", "Constellation 星座连线", "Network Mesh 网络网格", "节点链接图差异", "Node-link Diagram", "Network Graph 网络图", "SVG pathLength 1", "stroke-dasharray 1.25", "stroke-dashoffset 动画", "CSS 自定义属性交错延迟", "oklab 线性渐变", "prefers-reduced-motion SVG", "纯 CSS hover 路径亮起", "drop-shadow 光晕", "replaceWith cloneNode 重播", "animation-fill-mode backwards", "aria-hidden 装饰性 SVG", "focus-visible 键盘焦点", "cubic-bezier 缓动曲线", "design tokens 设计令牌", "单色纸墨配色 Paper & Ink"]
 author: "Alex Trinity"
 featured: false
 readTime: "9 分钟阅读"
 cardImage: "./cover.webp"
-cardImageAlt: "编辑封面图，呈现发光翠绿 Plexus 星座连线 SVG 网格、分层空心节点与 hover 高亮查询路径"
+cardImageAlt: "编辑封面图，呈现单色纸墨配色（#F0EFEB / #1C1C1A）Plexus 星座连线 SVG 网格、分层空心节点与 hover 高亮查询路径"
 ---
 
 # Plexus 星座连线背景 vs 节点链接图：拆解纯 CSS + SVG 互动星座动画
@@ -27,7 +27,7 @@ cardImageAlt: "编辑封面图，呈现发光翠绿 Plexus 星座连线 SVG 网�
 
 ## 直接体验实时星座动画
 
-将鼠标移入（或轻触）下方画布，观察高亮查询路径如何由左至右依次点亮。点击按钮即可重播开场逐笔画线动画，或切换浅色／深色翠绿 `oklab` 主题。
+将鼠标移入（或轻触）下方画布，观察高亮查询路径如何由左至右依次点亮。点击按钮即可重播开场逐笔画线动画，或切换浅色纸感（`#F0EFEB`）／深色墨黑（`#1C1C1A`）单色编辑 `oklab` 主题。
 
 <section class="plx-lab" data-lang="zh-hans" aria-label="互动式 Plexus 星座连线 SVG 实验室"><noscript>请开启 JavaScript 以操作实时 SVG 星座连线动画。</noscript></section>
 <script src="/js/plexus-constellation-demo.js" defer></script>
@@ -100,34 +100,50 @@ CSS 再用 `calc()` 把无单位数字转成毫秒：
 
 ---
 
-## 4. 感知色彩与主题变量（`oklab` 渐变）
+## 4. 感知色彩与主题变量（纸墨配色 `oklab` 渐变）
 
-浅色薄荷与深色翠绿两套主题之间，只需切换 `:root` 上的 `.dark` 类即可完成所有颜色、透明度与光晕替换：
+在本站浅色**纸感（Paper，`#F0EFEB`）**与深色**墨黑（Ink，`#1C1C1A`）**两套主题之间，只需切换 `:root` 上的 `.dark` 类即可完成所有颜色、透明度与光晕替换，所有色值均直接对应 `src/styles/tokens.css` 的 Mono 编辑设计令牌：
 
 ```css
 :root {
-  --bg: linear-gradient(160deg in oklab, #EEFBF6 0%, #fff 100%);
-  --edge: #6FD6B4; --rel: #33C09B; --node: #068667; --accent: #006750;
-  --halo: #6FD6B4; --path: #068667;
+  --bg: linear-gradient(160deg in oklab, #F0EFEB 0%, #E8E7E1 100%);
+  --edge: #C6C5BF; --rel: #8F8E88; --node: #4A4944; --accent: #1C1C1A;
+  --halo: #B0AFA9; --path: #1C1C1A;
   --edge-o: 1; --rel-o: 1; --node-o: 1; --halo-o: 1;
-  --glow: none; --ui: #006750;
+  --glow: none; --ui: #65645E;
   --ease: cubic-bezier(.2,.8,.2,1);
   --ease-in: cubic-bezier(.4,0,1,1);
 }
 :root.dark {
-  --bg: linear-gradient(120deg in oklab, #075A48 0%, #006750 50%, #068667 100%);
-  --edge: #A8E8D2; --rel: #D7F5EA; --node: #D7F5EA; --accent: #fff;
-  --halo: #6FD6B4; --path: #A8E8D2;
-  --edge-o: .4; --rel-o: .6; --node-o: .85; --halo-o: .6;
-  --glow: drop-shadow(0 0 5px #6FD6B4); --ui: #fff;
+  --bg: linear-gradient(120deg in oklab, #1C1C1A 0%, #262522 55%, #2E2D29 100%);
+  --edge: #55554F; --rel: #8F8E88; --node: #C9C7BD; --accent: #F0EFEB;
+  --halo: #B3B0A4; --path: #DCDAD2;
+  --edge-o: 1; --rel-o: 1; --node-o: 1; --halo-o: 1;
+  --glow: drop-shadow(0 0 5px rgba(240, 239, 235, 0.35)); --ui: #B3B0A4;
 }
 ```
 
+### 本站设计令牌（`src/styles/tokens.css`）与星座变量对照表
+
+| 星座变量 | 浅色（Paper）本站令牌与色值 | 深色（Ink）本站令牌与色值 | 视觉角色 |
+| :--- | :--- | :--- | :--- |
+| `--bg` | `--mono-paper`（`#F0EFEB`）→ `--mono-bg-subtle`（`#E8E7E1`） | `--mono-dark-bg`（`#1C1C1A`）→ `--mono-dark-surface`（`#262522`）→ `--mono-dark-grid`（`#2E2D29`） | 画布背景渐变 |
+| `--edge` | `--mono-faint`（`#C6C5BF`） | `--mono-dark-faint`（`#55554F`） | 环境细连线（`.kg-e--fld`） |
+| `--rel` | `--mono-muted`（`#8F8E88`） | `--mono-dark-l5`（`#8F8E88`） | 骨干关联线（`.kg-e--rel`） |
+| `--node` | `--mono-l2`（`#4A4944`） | `--mono-dark-l3`（`#C9C7BD`） | 空心基础节点（`.kg-n`） |
+| `--accent` | `--mono-ink`（`#1C1C1A`） | `--mono-dark-ink`（`#F0EFEB`） | 主锚点与 hover 查询圆环 |
+| `--halo` | `--mono-l5`（`#B0AFA9`） | `--mono-dark-l4`（`#B3B0A4`） | 外圈光环与键盘焦点环 |
+| `--path` | `--mono-ink`（`#1C1C1A`） | `--mono-dark-l2`（`#DCDAD2`） | 鼠标移入高亮路径线（`.kg-qe`） |
+| `--ui` | `--mono-label`（`#65645E`，5.16:1 AA） | `--mono-dark-l4`（`#B3B0A4`） | 按钮与标签文字 |
+| `--glow` | `none` | `drop-shadow(0 0 5px rgba(240, 239, 235, 0.35))` | 沿描边轮廓的柔和微光 |
+
+*注：为了让上方嵌入的实时互动沙盒（`mfig.css`）在文章纸面上更清晰易读，实际渲染将 `--edge` 微调为 `#8F8E88`（透明度 `0.42`）、`--rel` 微调为 `#6A6963`（透明度 `0.56`）。*
+
 这里有三个实用的细节：
 
-- **为什么指定 `in oklab` 而非默认 sRGB？** 传统 **sRGB**（Standard Red Green Blue）渐变只做数值线性插值，跨色相时中段容易变脏变灰；**Oklab** 是符合人眼视觉感知的色彩空间，能让 `#EEFBF6 → #fff` 与 `#075A48 → #006750 → #068667` 的亮度与彩度过渡都更干净通透。
-- **保留十六进制回退值**：`background: #EEFBF6; background: var(--bg);` 让不支持 `in oklab` 的旧版浏览器仍能显示柔和薄荷底色，不会退回死白。
-- **浅色无滤镜、深色用 `drop-shadow`**：`box-shadow` 只会替 SVG 外框画出矩形阴影，而 `filter: drop-shadow(0 0 5px #6FD6B4)` 会沿着实际的线条与圆圈描边发光。浅色设为 `--glow: none` 避免白底显脏，深色则营造通透的微光感。
+- **为什么单色／暖灰系仍建议指定 `in oklab`？** 传统 **sRGB**（Standard Red Green Blue）渐变只做数值线性插值，即使是在暖灰阶（`#F0EFEB → #E8E7E1` 与 `#1C1C1A → #262522 → #2E2D29`）之间，亮度变化也可能不够均匀；**Oklab** 依照人眼感知亮度插值，能让纸面与墨底渐变都更干净平滑、不易产生沉闷混浊的中段。
+- **保留十六进制回退值**：`background: #F0EFEB; background: var(--bg);` 让不支持 `in oklab` 的旧版浏览器仍能显示温润的纸感底色，不会退回刺眼纯白。
+- **浅纸无滤镜、深墨微光 `drop-shadow`**：`box-shadow` 只会替 SVG 外框画出矩形阴影，而 `filter: drop-shadow(0 0 5px rgba(240, 239, 235, 0.35))` 会沿着实际的线条与圆圈描边柔和发光。浅色纸面设为 `--glow: none` 以维持印刷般的锐利利落，深色墨底则以低透明纸白微光带出层次。
 
 ---
 
@@ -174,7 +190,7 @@ document.getElementById('replay').onclick = function () {
 
 - **主动尊重减弱动态（`@media (prefers-reduced-motion: no-preference)`）**：与其默认全部会动再补写关闭规则，这里直接把所有开场 `@keyframes` 与鼠标 `transition` 包进 `no-preference` 条件里。开启系统“减少动态效果”的用户，会直接看到清晰静止的星座图。
 - **屏幕阅读器静音（`aria-hidden="true" focusable="false"`）**：加上 `aria-hidden="true"` 让辅助技术跳过这 47 个纯装饰线条与圆圈，`focusable="false"` 则避免旧浏览器把它变成多余的 Tab 键停靠点。
-- **明确的键盘焦点外框（`:focus-visible`）**：按钮套用 `outline: 3px solid var(--halo); outline-offset: 2px;`，让键盘用户获得醒目的翠绿焦点环，同时不影响鼠标点击外观。
+- **明确的键盘焦点与 WCAG 对比（`:focus-visible`）**：按钮套用 `outline: 3px solid var(--halo); outline-offset: 2px;`，让键盘用户获得醒目的暖灰焦点环（浅色纸面 `#B0AFA9`、深色墨底 `#B3B0A4`），同时不影响鼠标点击外观；标签文字色 `--mono-label`（`#65645E`）在 `#F0EFEB` 纸底上也具备 **5.16:1** 的 WCAG AA 对比度。
 
 ---
 
@@ -212,8 +228,11 @@ document.getElementById('replay').onclick = function () {
 | **pathLength** | SVG 属性，可将图形路径长度归一化为指定数值（本例为 `1`），让所有线条共用同一套 CSS 动画公式。 |
 | **stroke-dasharray** | SVG／CSS 属性，用来设置描边“实线段与空白段”的循环长度。 |
 | **stroke-dashoffset** | 虚线样式沿路径偏移的距离；从 `1.25` 过渡到 `0` 就能模拟一笔画出的效果。 |
-| **oklab** | CSS 支持的感知均匀色彩空间（`in oklab`），渐变过渡比传统 sRGB 更不易混出脏灰中段。 |
-| **sRGB** | *Standard Red Green Blue*，网页传统默认色彩空间，跨色相渐变的亮度变化较不均匀。 |
+| **oklab** | CSS 支持的感知均匀色彩空间（`in oklab`），即使在单色暖灰渐变中也能保持亮度均匀过渡，不易产生沉闷混浊的中段。 |
+| **sRGB** | *Standard Red Green Blue*，网页传统默认色彩空间，跨色相或亮度渐变的视觉过渡较不均匀。 |
+| **Design Tokens（设计令牌）** | 集中管理的语义化视觉变量（例如 `tokens.css` 中的 `--mono-paper`、`--mono-ink`、`--mono-label`），让颜色、字体与间距在全站保持一致。 |
+| **Hex / 十六进制色值** | 以十六进制（`00`–`FF`）表示红、绿、蓝强度的 CSS 颜色写法，例如纸白 `#F0EFEB` 与墨黑 `#1C1C1A`。 |
+| **`rgba()`** | 同时指定红、绿、蓝与 **Alpha** 透明度（`0` 透明至 `1` 不透明）的 CSS 颜色函数，例如 `rgba(240, 239, 235, 0.35)`。 |
 | **cubic-bezier** | 用四个控制点定义加速度曲线的 CSS 缓动函数，让动画起收更自然。 |
 | **`:is()`** | CSS 伪类选择器，可精简合并多组选择器（例如 `:is(.kg-qe, .kg-qn)`）。 |
 | **prefers-reduced-motion** | CSS 媒体查询，用来检测用户是否在操作系统开启“减少动态效果”。 |
@@ -233,8 +252,8 @@ document.getElementById('replay').onclick = function () {
 <html lang="zh-Hans">
 <meta charset="utf-8">
 <style>
-  svg { width: 320px; background: #eefbf6; border-radius: 12px; }
-  line, circle { fill: none; stroke: #068667; stroke-width: 2; }
+  svg { width: 320px; background: #F0EFEB; border-radius: 12px; }
+  line, circle { fill: none; stroke: #4A4944; stroke-width: 2; }
 
   /* 1. 把线整条藏在空白段里，再用动画慢慢拉出来 */
   .draw {
@@ -245,8 +264,8 @@ document.getElementById('replay').onclick = function () {
   }
   @keyframes show { to { stroke-dashoffset: 0; } } /* 推回 0 = 画完 */
 
-  /* 2. 鼠标移上去，整组变深绿加粗 */
-  svg:hover .draw { stroke: #006750; stroke-width: 3; transition: 0.25s; }
+  /* 2. 鼠标移上去，整组加深成墨黑 (#1C1C1A) 并加粗 */
+  svg:hover .draw { stroke: #1C1C1A; stroke-width: 3; transition: 0.25s; }
 </style>
 
 <svg viewBox="0 0 240 100">
@@ -288,15 +307,15 @@ document.getElementById('replay').onclick = function () {
 4. **`svg:hover .draw` — 鼠标碰到外框，里面的线条一起变色。** 你不必辛苦瞄准只有 2px 细的线，只要光标进入整张 `<svg>` 范围，底下的 `.draw` 元素都会同步变色加粗：
 
    ```css
-   /* 把 #006750 改成 #d946ef、3 改成 4，立刻看到霓虹划过效果 */
-   svg:hover .draw { stroke: #d946ef; stroke-width: 4; transition: 0.25s; }
+   /* 把 #1C1C1A 改成 #65645E（标签灰）或 #8F8E88、3 改成 4，立刻看到互动反馈 */
+   svg:hover .draw { stroke: #65645E; stroke-width: 4; transition: 0.25s; }
    ```
 
 ### 想自己玩？先改这 3 个数字就够
 
 | 想改的效果 | 对应位置 | 试试看这样改 |
 | :--- | :--- | :--- |
-| **换颜色** | `#068667`（线条与圆圈的 `stroke`） | 改成 `#2563eb` 科技蓝或 `#e11d48` 玫瑰红 |
+| **换颜色** | `#4A4944`（`--mono-l2` 描边）与 `#1C1C1A`（hover 墨黑） | 把 `#F0EFEB` / `#4A4944` 对调为 `#1C1C1A` / `#C9C7BD` 即可切换深色墨底，或改成 `#2563eb` 科技蓝 |
 | **改速度与顺序** | `0.6s`（画线时间）与 `--d`（延迟） | `0.6s` → `0.25s` 更利落，或把 `--d` 间隔拉宽到 `0.5s` |
 | **改粗细与大小** | `stroke-width: 2` 与圆半径 `r` | 把 `stroke-width` 调成 `3`，或将 `r="10"` 放大成 `r="14"` |
 
@@ -316,20 +335,20 @@ document.getElementById('replay').onclick = function () {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>星座圖</title>
 <style>
-/* 顏色：改這裡就能換配色 */
+/* 顏色：對應本站 src/styles/tokens.css 的 Mono 紙墨設計權杖 */
 :root {
-  --bg: linear-gradient(160deg in oklab, #EEFBF6 0%, #fff 100%);
-  --edge: #6FD6B4; --rel: #33C09B; --node: #068667; --accent: #006750; --halo: #6FD6B4; --path: #068667;
-  --edge-o: 1; --rel-o: 1; --node-o: 1; --halo-o: 1; --glow: none; --ui: #006750;
+  --bg: linear-gradient(160deg in oklab, #F0EFEB 0%, #E8E7E1 100%);
+  --edge: #C6C5BF; --rel: #8F8E88; --node: #4A4944; --accent: #1C1C1A; --halo: #B0AFA9; --path: #1C1C1A;
+  --edge-o: 1; --rel-o: 1; --node-o: 1; --halo-o: 1; --glow: none; --ui: #65645E;
   --ease: cubic-bezier(.2,.8,.2,1); --ease-in: cubic-bezier(.4,0,1,1);
 }
 :root.dark {
-  --bg: linear-gradient(120deg in oklab, #075A48 0%, #006750 50%, #068667 100%);
-  --edge: #A8E8D2; --rel: #D7F5EA; --node: #D7F5EA; --accent: #fff; --halo: #6FD6B4; --path: #A8E8D2;
-  --edge-o: .4; --rel-o: .6; --node-o: .85; --halo-o: .6; --glow: drop-shadow(0 0 5px #6FD6B4); --ui: #fff;
+  --bg: linear-gradient(120deg in oklab, #1C1C1A 0%, #262522 55%, #2E2D29 100%);
+  --edge: #55554F; --rel: #8F8E88; --node: #C9C7BD; --accent: #F0EFEB; --halo: #B3B0A4; --path: #DCDAD2;
+  --edge-o: 1; --rel-o: 1; --node-o: 1; --halo-o: 1; --glow: drop-shadow(0 0 5px rgba(240, 239, 235, 0.35)); --ui: #B3B0A4;
 }
 html, body { height: 100%; margin: 0; }
-body { display: grid; place-items: center; overflow: hidden; background: #EEFBF6; background: var(--bg); }
+body { display: grid; place-items: center; overflow: hidden; background: #F0EFEB; background: var(--bg); }
 .stage { width: min(92vw, 210vh); }
 .kg { display: block; width: 100%; height: auto; overflow: visible; filter: var(--glow); }
 

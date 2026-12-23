@@ -1,15 +1,15 @@
 ---
 title: "Plexus 星座連線背景 vs 節點連結圖：拆解純 CSS + SVG 互動星座動畫"
-description: "一次釐清裝飾性 Plexus（節點連線）／Constellation（星座連線）背景與資料驅動節點連結圖（Node-link Diagram）的差異，並逐行拆解零相依純 CSS + SVG 星座動畫的 pathLength、oklab 漸層、交錯延遲與無障礙動態設計。"
+description: "一次釐清裝飾性 Plexus（節點連線）／Constellation（星座連線）背景與資料驅動節點連結圖（Node-link Diagram）的差異，並以本站 Mono 編輯紙墨配色（#F0EFEB / #1C1C1A，tokens.css）逐行拆解零相依純 CSS + SVG 星座動畫的 pathLength、oklab 漸層、交錯延遲與無障礙動態設計。"
 pubDate: 2026-12-23T08:30:00+01:00
 category: "Design"
 tags: ["SVG 動畫", "CSS 設計", "動態設計", "網頁設計", "無障礙設計", "色彩理論", "資料視覺化"]
-keywords: ["Plexus 背景", "Constellation 星座連線", "Network Mesh 網路網格", "節點連結圖差異", "Node-link Diagram", "Network Graph 網路圖", "SVG pathLength 1", "stroke-dasharray 1.25", "stroke-dashoffset 動畫", "CSS 自訂屬性交錯延遲", "oklab 線性漸層", "prefers-reduced-motion SVG", "純 CSS hover 路徑亮起", "drop-shadow 光暈", "replaceWith cloneNode 重播", "animation-fill-mode backwards", "aria-hidden 裝飾性 SVG", "focus-visible 鍵盤焦點", "cubic-bezier 緩動曲線", "零相依 SVG 動畫範例"]
+keywords: ["Plexus 背景", "Constellation 星座連線", "Network Mesh 網路網格", "節點連結圖差異", "Node-link Diagram", "Network Graph 網路圖", "SVG pathLength 1", "stroke-dasharray 1.25", "stroke-dashoffset 動畫", "CSS 自訂屬性交錯延遲", "oklab 線性漸層", "prefers-reduced-motion SVG", "純 CSS hover 路徑亮起", "drop-shadow 光暈", "replaceWith cloneNode 重播", "animation-fill-mode backwards", "aria-hidden 裝飾性 SVG", "focus-visible 鍵盤焦點", "cubic-bezier 緩動曲線", "design tokens 設計權杖", "單色紙墨配色 Paper & Ink"]
 author: "Alex Trinity"
 featured: false
 readTime: "9 分鐘閱讀"
 cardImage: "./cover.webp"
-cardImageAlt: "編輯封面圖，呈現發光翠綠 Plexus 星座連線 SVG 網格、分層空心節點與 hover 高亮查詢路徑"
+cardImageAlt: "編輯封面圖，呈現單色紙墨配色（#F0EFEB / #1C1C1A）Plexus 星座連線 SVG 網格、分層空心節點與 hover 高亮查詢路徑"
 ---
 
 # Plexus 星座連線背景 vs 節點連結圖：拆解純 CSS + SVG 互動星座動畫
@@ -27,7 +27,7 @@ cardImageAlt: "編輯封面圖，呈現發光翠綠 Plexus 星座連線 SVG 網�
 
 ## 直接體驗即時星座動畫
 
-將滑鼠移入（或輕觸）下方畫布，觀察高亮查詢路徑如何由左至右依序點亮。點擊按鈕即可重播開場逐筆畫線動畫，或切換淺色／深色翠綠 `oklab` 主題。
+將滑鼠移入（或輕觸）下方畫布，觀察高亮查詢路徑如何由左至右依序點亮。點擊按鈕即可重播開場逐筆畫線動畫，或切換淺色紙感（`#F0EFEB`）／深色墨黑（`#1C1C1A`）單色編輯 `oklab` 主題。
 
 <section class="plx-lab" data-lang="zh-hant" aria-label="互動式 Plexus 星座連線 SVG 實驗室"><noscript>請開啟 JavaScript 以操作即時 SVG 星座連線動畫。</noscript></section>
 <script src="/js/plexus-constellation-demo.js" defer></script>
@@ -100,34 +100,50 @@ CSS 再用 `calc()` 把無單位數字轉成毫秒：
 
 ---
 
-## 4. 感知色彩與主題變數（`oklab` 漸層）
+## 4. 感知色彩與主題變數（紙墨配色 `oklab` 漸層）
 
-淺色薄荷與深色翠綠兩套主題之間，只需切換 `:root` 上的 `.dark` 類別即可完成所有顏色、透明度與光暈替換：
+在本站淺色**紙感（Paper，`#F0EFEB`）**與深色**墨黑（Ink，`#1C1C1A`）**兩套主題之間，只需切換 `:root` 上的 `.dark` 類別即可完成所有顏色、透明度與光暈替換，所有色票皆直接對應 `src/styles/tokens.css` 的 Mono 編輯設計權杖：
 
 ```css
 :root {
-  --bg: linear-gradient(160deg in oklab, #EEFBF6 0%, #fff 100%);
-  --edge: #6FD6B4; --rel: #33C09B; --node: #068667; --accent: #006750;
-  --halo: #6FD6B4; --path: #068667;
+  --bg: linear-gradient(160deg in oklab, #F0EFEB 0%, #E8E7E1 100%);
+  --edge: #C6C5BF; --rel: #8F8E88; --node: #4A4944; --accent: #1C1C1A;
+  --halo: #B0AFA9; --path: #1C1C1A;
   --edge-o: 1; --rel-o: 1; --node-o: 1; --halo-o: 1;
-  --glow: none; --ui: #006750;
+  --glow: none; --ui: #65645E;
   --ease: cubic-bezier(.2,.8,.2,1);
   --ease-in: cubic-bezier(.4,0,1,1);
 }
 :root.dark {
-  --bg: linear-gradient(120deg in oklab, #075A48 0%, #006750 50%, #068667 100%);
-  --edge: #A8E8D2; --rel: #D7F5EA; --node: #D7F5EA; --accent: #fff;
-  --halo: #6FD6B4; --path: #A8E8D2;
-  --edge-o: .4; --rel-o: .6; --node-o: .85; --halo-o: .6;
-  --glow: drop-shadow(0 0 5px #6FD6B4); --ui: #fff;
+  --bg: linear-gradient(120deg in oklab, #1C1C1A 0%, #262522 55%, #2E2D29 100%);
+  --edge: #55554F; --rel: #8F8E88; --node: #C9C7BD; --accent: #F0EFEB;
+  --halo: #B3B0A4; --path: #DCDAD2;
+  --edge-o: 1; --rel-o: 1; --node-o: 1; --halo-o: 1;
+  --glow: drop-shadow(0 0 5px rgba(240, 239, 235, 0.35)); --ui: #B3B0A4;
 }
 ```
 
+### 本站設計權杖（`src/styles/tokens.css`）與星座變數對照表
+
+| 星座變數 | 淺色（Paper）本站權杖與色值 | 深色（Ink）本站權杖與色值 | 視覺角色 |
+| :--- | :--- | :--- | :--- |
+| `--bg` | `--mono-paper`（`#F0EFEB`）→ `--mono-bg-subtle`（`#E8E7E1`） | `--mono-dark-bg`（`#1C1C1A`）→ `--mono-dark-surface`（`#262522`）→ `--mono-dark-grid`（`#2E2D29`） | 畫布背景漸層 |
+| `--edge` | `--mono-faint`（`#C6C5BF`） | `--mono-dark-faint`（`#55554F`） | 環境細連線（`.kg-e--fld`） |
+| `--rel` | `--mono-muted`（`#8F8E88`） | `--mono-dark-l5`（`#8F8E88`） | 骨幹關聯線（`.kg-e--rel`） |
+| `--node` | `--mono-l2`（`#4A4944`） | `--mono-dark-l3`（`#C9C7BD`） | 空心基礎節點（`.kg-n`） |
+| `--accent` | `--mono-ink`（`#1C1C1A`） | `--mono-dark-ink`（`#F0EFEB`） | 主錨點與 hover 查詢圓環 |
+| `--halo` | `--mono-l5`（`#B0AFA9`） | `--mono-dark-l4`（`#B3B0A4`） | 外圈光環與鍵盤焦點環 |
+| `--path` | `--mono-ink`（`#1C1C1A`） | `--mono-dark-l2`（`#DCDAD2`） | 滑鼠移入高亮路徑線（`.kg-qe`） |
+| `--ui` | `--mono-label`（`#65645E`，5.16:1 AA） | `--mono-dark-l4`（`#B3B0A4`） | 按鈕與標籤文字 |
+| `--glow` | `none` | `drop-shadow(0 0 5px rgba(240, 239, 235, 0.35))` | 沿描邊輪廓的柔和微光 |
+
+*註：為了讓上方嵌入的即時互動沙盒（`mfig.css`）在文章紙面上更清晰易讀，實際渲染將 `--edge` 微調為 `#8F8E88`（透明度 `0.42`）、`--rel` 微調為 `#6A6963`（透明度 `0.56`）。*
+
 這裡有三個實用的細節：
 
-- **為什麼指定 `in oklab` 而非預設 sRGB？** 傳統 **sRGB**（Standard Red Green Blue）漸層只做數值線性插值，跨色相時中段容易變髒變灰；**Oklab** 是符合人眼視覺感知的色彩空間，能讓 `#EEFBF6 → #fff` 與 `#075A48 → #006750 → #068667` 的亮度與彩度過渡都更乾淨通透。
-- **保留十六進位退路**：`background: #EEFBF6; background: var(--bg);` 讓不支援 `in oklab` 的舊版瀏覽器仍能顯示柔和薄荷底色，不會退回死白。
-- **淺色無濾鏡、深色用 `drop-shadow`**：`box-shadow` 只會替 SVG 外框畫出矩形陰影，而 `filter: drop-shadow(0 0 5px #6FD6B4)` 會沿著實際的線條與圓圈描邊發光。淺色設為 `--glow: none` 避免白底顯髒，深色則營造通透的微光感。
+- **為什麼單色／暖灰系仍建議指定 `in oklab`？** 傳統 **sRGB**（Standard Red Green Blue）漸層只做數值線性插值，即使是在暖灰階（`#F0EFEB → #E8E7E1` 與 `#1C1C1A → #262522 → #2E2D29`）之間，亮度變化也可能不夠均勻；**Oklab** 依照人眼感知亮度插值，能讓紙面與墨底漸層都更乾淨平滑、不易產生沉悶混濁的中段。
+- **保留十六進位退路**：`background: #F0EFEB; background: var(--bg);` 讓不支援 `in oklab` 的舊版瀏覽器仍能顯示溫潤的紙感底色，不會退回刺眼純白。
+- **淺紙無濾鏡、深墨微光 `drop-shadow`**：`box-shadow` 只會替 SVG 外框畫出矩形陰影，而 `filter: drop-shadow(0 0 5px rgba(240, 239, 235, 0.35))` 會沿著實際的線條與圓圈描邊柔和發光。淺色紙面設為 `--glow: none` 以維持印刷般的銳利俐落，深色墨底則以低透明紙白微光帶出層次。
 
 ---
 
@@ -174,7 +190,7 @@ document.getElementById('replay').onclick = function () {
 
 - **主動尊重減弱動態（`@media (prefers-reduced-motion: no-preference)`）**：與其預設全部會動再補寫關閉規則，這裡直接把所有開場 `@keyframes` 與滑鼠 `transition` 包進 `no-preference` 條件裡。開啟系統「減少動態效果」的使用者，會直接看到清晰靜止的星座圖。
 - **螢幕閱讀器靜音（`aria-hidden="true" focusable="false"`）**：加上 `aria-hidden="true"` 讓輔助科技跳過這 47 個純裝飾線條與圓圈，`focusable="false"` 則避免舊瀏覽器把它變成多餘的 Tab 鍵停靠點。
-- **明確的鍵盤焦點外框（`:focus-visible`）**：按鈕套用 `outline: 3px solid var(--halo); outline-offset: 2px;`，讓鍵盤使用者獲得醒目的翠綠焦點環，同時不影響滑鼠點擊外觀。
+- **明確的鍵盤焦點與 WCAG 對比（`:focus-visible`）**：按鈕套用 `outline: 3px solid var(--halo); outline-offset: 2px;`，讓鍵盤使用者獲得醒目的暖灰焦點環（淺色紙面 `#B0AFA9`、深色墨底 `#B3B0A4`），同時不影響滑鼠點擊外觀；標籤文字色 `--mono-label`（`#65645E`）在 `#F0EFEB` 紙底上也具備 **5.16:1** 的 WCAG AA 對比度。
 
 ---
 
@@ -212,8 +228,11 @@ document.getElementById('replay').onclick = function () {
 | **pathLength** | SVG 屬性，可將圖形路徑長度正規化為指定數值（本例為 `1`），讓所有線條共用同一套 CSS 動畫公式。 |
 | **stroke-dasharray** | SVG／CSS 屬性，用來設定描邊「實線段與空白段」的循環長度。 |
 | **stroke-dashoffset** | 虛線樣式沿路徑偏移的距離；從 `1.25` 過場到 `0` 就能模擬一筆畫出的效果。 |
-| **oklab** | CSS 支援的感知均勻色彩空間（`in oklab`），漸層過渡比傳統 sRGB 更不易混出髒灰中段。 |
-| **sRGB** | *Standard Red Green Blue*，網頁傳統預設色彩空間，跨色相漸層的亮度變化較不均勻。 |
+| **oklab** | CSS 支援的感知均勻色彩空間（`in oklab`），即使在單色暖灰漸層中也能保持亮度均勻過渡，不易產生沉悶混濁的中段。 |
+| **sRGB** | *Standard Red Green Blue*，網頁傳統預設色彩空間，跨色相或亮度漸層的視覺過渡較不均勻。 |
+| **Design Tokens（設計權杖）** | 集中管理的語意化視覺變數（例如 `tokens.css` 中的 `--mono-paper`、`--mono-ink`、`--mono-label`），讓顏色、字體與間距在全站保持一致。 |
+| **Hex / 十六進位色碼** | 以十六進位（`00`–`FF`）表示紅、綠、藍強度的 CSS 顏色寫法，例如紙白 `#F0EFEB` 與墨黑 `#1C1C1A`。 |
+| **`rgba()`** | 同時指定紅、綠、藍與 **Alpha** 透明度（`0` 透明至 `1` 不透明）的 CSS 顏色函式，例如 `rgba(240, 239, 235, 0.35)`。 |
 | **cubic-bezier** | 用四個控制點定義加速度曲線的 CSS 緩動函式，讓動畫起收更自然。 |
 | **`:is()`** | CSS 偽類選擇器，可精簡合併多組選擇器（例如 `:is(.kg-qe, .kg-qn)`）。 |
 | **prefers-reduced-motion** | CSS 媒體查詢，用來偵測使用者是否在作業系統開啟「減少動態效果」。 |
@@ -233,8 +252,8 @@ document.getElementById('replay').onclick = function () {
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <style>
-  svg { width: 320px; background: #eefbf6; border-radius: 12px; }
-  line, circle { fill: none; stroke: #068667; stroke-width: 2; }
+  svg { width: 320px; background: #F0EFEB; border-radius: 12px; }
+  line, circle { fill: none; stroke: #4A4944; stroke-width: 2; }
 
   /* 1. 把線整條藏在空白段裡，再用動畫慢慢拉出來 */
   .draw {
@@ -245,8 +264,8 @@ document.getElementById('replay').onclick = function () {
   }
   @keyframes show { to { stroke-dashoffset: 0; } } /* 推回 0 = 畫完 */
 
-  /* 2. 滑鼠移上去，整組變深綠加粗 */
-  svg:hover .draw { stroke: #006750; stroke-width: 3; transition: 0.25s; }
+  /* 2. 滑鼠移上去，整組加深成墨黑 (#1C1C1A) 並加粗 */
+  svg:hover .draw { stroke: #1C1C1A; stroke-width: 3; transition: 0.25s; }
 </style>
 
 <svg viewBox="0 0 240 100">
@@ -288,15 +307,15 @@ document.getElementById('replay').onclick = function () {
 4. **`svg:hover .draw` — 滑鼠摸到外框，裡面的線條一起變色。** 你不必辛苦瞄準只有 2px 細的線，只要游標進入整張 `<svg>` 範圍，底下的 `.draw` 元素都會同步變色加粗：
 
    ```css
-   /* 把 #006750 改成 #d946ef、3 改成 4，立刻看到霓虹滑過效果 */
-   svg:hover .draw { stroke: #d946ef; stroke-width: 4; transition: 0.25s; }
+   /* 把 #1C1C1A 改成 #65645E（標籤灰）或 #8F8E88、3 改成 4，立刻看到互動回饋 */
+   svg:hover .draw { stroke: #65645E; stroke-width: 4; transition: 0.25s; }
    ```
 
 ### 想自己玩？先改這 3 個數字就夠
 
 | 想改的效果 | 對應位置 | 試試看這樣改 |
 | :--- | :--- | :--- |
-| **換顏色** | `#068667`（線條與圓圈的 `stroke`） | 改成 `#2563eb` 科技藍或 `#e11d48` 玫瑰紅 |
+| **換顏色** | `#4A4944`（`--mono-l2` 描邊）與 `#1C1C1A`（hover 墨黑） | 把 `#F0EFEB` / `#4A4944` 對調為 `#1C1C1A` / `#C9C7BD` 即可切換深色墨底，或改成 `#2563eb` 科技藍 |
 | **改速度與順序** | `0.6s`（畫線時間）與 `--d`（延遲） | `0.6s` → `0.25s` 更俐落，或把 `--d` 間隔拉寬到 `0.5s` |
 | **改粗細與大小** | `stroke-width: 2` 與圓半徑 `r` | 把 `stroke-width` 調成 `3`，或將 `r="10"` 放大成 `r="14"` |
 
@@ -316,20 +335,20 @@ document.getElementById('replay').onclick = function () {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>星座圖</title>
 <style>
-/* 顏色：改這裡就能換配色 */
+/* 顏色：對應本站 src/styles/tokens.css 的 Mono 紙墨設計權杖 */
 :root {
-  --bg: linear-gradient(160deg in oklab, #EEFBF6 0%, #fff 100%);
-  --edge: #6FD6B4; --rel: #33C09B; --node: #068667; --accent: #006750; --halo: #6FD6B4; --path: #068667;
-  --edge-o: 1; --rel-o: 1; --node-o: 1; --halo-o: 1; --glow: none; --ui: #006750;
+  --bg: linear-gradient(160deg in oklab, #F0EFEB 0%, #E8E7E1 100%);
+  --edge: #C6C5BF; --rel: #8F8E88; --node: #4A4944; --accent: #1C1C1A; --halo: #B0AFA9; --path: #1C1C1A;
+  --edge-o: 1; --rel-o: 1; --node-o: 1; --halo-o: 1; --glow: none; --ui: #65645E;
   --ease: cubic-bezier(.2,.8,.2,1); --ease-in: cubic-bezier(.4,0,1,1);
 }
 :root.dark {
-  --bg: linear-gradient(120deg in oklab, #075A48 0%, #006750 50%, #068667 100%);
-  --edge: #A8E8D2; --rel: #D7F5EA; --node: #D7F5EA; --accent: #fff; --halo: #6FD6B4; --path: #A8E8D2;
-  --edge-o: .4; --rel-o: .6; --node-o: .85; --halo-o: .6; --glow: drop-shadow(0 0 5px #6FD6B4); --ui: #fff;
+  --bg: linear-gradient(120deg in oklab, #1C1C1A 0%, #262522 55%, #2E2D29 100%);
+  --edge: #55554F; --rel: #8F8E88; --node: #C9C7BD; --accent: #F0EFEB; --halo: #B3B0A4; --path: #DCDAD2;
+  --edge-o: 1; --rel-o: 1; --node-o: 1; --halo-o: 1; --glow: drop-shadow(0 0 5px rgba(240, 239, 235, 0.35)); --ui: #B3B0A4;
 }
 html, body { height: 100%; margin: 0; }
-body { display: grid; place-items: center; overflow: hidden; background: #EEFBF6; background: var(--bg); }
+body { display: grid; place-items: center; overflow: hidden; background: #F0EFEB; background: var(--bg); }
 .stage { width: min(92vw, 210vh); }
 .kg { display: block; width: 100%; height: auto; overflow: visible; filter: var(--glow); }
 

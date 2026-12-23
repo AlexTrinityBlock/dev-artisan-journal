@@ -7,7 +7,7 @@
  *   - Verbatim SVG constellation (viewBox="80 5 500 200") with pathLength="1"
  *     and staggered --d / --t / --i CSS custom properties
  *   - Replay button (clean SVG re-clone to restart intro stroke-dashoffset)
- *   - Stage-scoped Dark / Light emerald oklab tone toggle (.plx-dark)
+ *   - Stage-scoped Paper / Ink mono editorial oklab tone toggle (.plx-dark)
  *   - Pin Hover Path toggle (.plx-pinned) for touch / inspection
  *   - Layer filter pills (all / edges / nodes / query)
  *   - Live status readout (pathLength, tone, layer, reduced-motion state)
@@ -22,12 +22,12 @@
     en: {
       kicker: 'INTERACTIVE CONSTELLATION LAB · PURE SVG + CSS',
       title: 'Plexus Network Mesh Sandbox',
-      sub: 'Hover or focus the canvas to trigger the 4-hop query path cascade, toggle emerald light/dark tones, isolate SVG layers, or replay the staggered intro draw.',
+      sub: 'Hover or focus the canvas to trigger the 4-hop query path cascade, toggle Paper/Ink mono editorial tones, isolate SVG layers, or replay the staggered intro draw.',
       stageLabel: 'Interactive plexus constellation graph. Hover or focus to highlight the query path from node (218, 140) to anchor (486, 100).',
       hint: 'HOVER / FOCUS CANVAS · 3 LAYERS · 24 EDGES · 23 NODES',
       replay: 'Replay',
-      toDark: 'Dark',
-      toLight: 'Light',
+      toDark: 'Ink',
+      toLight: 'Paper',
       toneGroupLabel: 'Stage tone',
       pinOn: 'Pinned Path: ON',
       pinOff: 'Pin Hover Path',
@@ -41,7 +41,7 @@
       motionOn: 'ANIMATED',
       motionReduced: 'REDUCED MOTION',
       status: (state) => {
-        const tone = state.dark ? 'dark' : 'light';
+        const tone = state.dark ? 'ink' : 'paper';
         const layer = state.layer;
         const path = state.pinned ? 'pinned' : 'hover/focus';
         const motion = state.reduced ? 'reduced-motion' : 'no-preference';
@@ -51,12 +51,12 @@
     'zh-hant': {
       kicker: '互動星系圖實驗室 · 純 SVG + CSS',
       title: 'Plexus 網格連線圖沙盒',
-      sub: '將游標移至畫布或以鍵盤聚焦即可觸發四節點查詢路徑高亮；可切換翡翠淺色／深色模式、獨立檢視三個 SVG 圖層，或重播交錯進場繪製動畫。',
+      sub: '將游標移至畫布或以鍵盤聚焦即可觸發四節點查詢路徑高亮；可切換紙色／墨色單色編輯模式、獨立檢視三個 SVG 圖層，或重播交錯進場繪製動畫。',
       stageLabel: '互動 Plexus 節點連結圖。滑鼠懸停或鍵盤聚焦可高亮從 (218, 140) 到錨點 (486, 100) 的查詢路徑。',
       hint: '懸停／聚焦畫布 · 3 個圖層 · 24 條邊 · 23 個節點',
       replay: '重播',
-      toDark: '深色',
-      toLight: '淺色',
+      toDark: '墨色',
+      toLight: '紙色',
       toneGroupLabel: '畫布色調',
       pinOn: '路徑鎖定：開',
       pinOff: '鎖定路徑高亮',
@@ -70,7 +70,7 @@
       motionOn: '動畫啟用',
       motionReduced: '減少動態',
       status: (state) => {
-        const tone = state.dark ? 'dark' : 'light';
+        const tone = state.dark ? 'ink' : 'paper';
         const layer = state.layer;
         const path = state.pinned ? 'pinned' : 'hover/focus';
         const motion = state.reduced ? 'reduced-motion' : 'no-preference';
@@ -80,12 +80,12 @@
     'zh-hans': {
       kicker: '互动星系图实验室 · 纯 SVG + CSS',
       title: 'Plexus 网格连线图沙盒',
-      sub: '将指针移至画布或用键盘聚焦即可触发四节点查询路径高亮；可切换翡翠浅色／深色模式、独立查看三个 SVG 图层，或重播交错入场绘制动画。',
+      sub: '将指针移至画布或用键盘聚焦即可触发四节点查询路径高亮；可切换纸色／墨色单色编辑模式、独立查看三个 SVG 图层，或重播交错入场绘制动画。',
       stageLabel: '互动 Plexus 节点链接图。悬停或键盘聚焦可高亮从 (218, 140) 到锚点 (486, 100) 的查询路径。',
       hint: '悬停／聚焦画布 · 3 个图层 · 24 条边 · 23 个节点',
       replay: '重播',
-      toDark: '深色',
-      toLight: '浅色',
+      toDark: '墨色',
+      toLight: '纸色',
       toneGroupLabel: '画布色调',
       pinOn: '路径锁定：开',
       pinOff: '锁定路径高亮',
@@ -99,7 +99,7 @@
       motionOn: '动画启用',
       motionReduced: '减少动态',
       status: (state) => {
-        const tone = state.dark ? 'dark' : 'light';
+        const tone = state.dark ? 'ink' : 'paper';
         const layer = state.layer;
         const path = state.pinned ? 'pinned' : 'hover/focus';
         const motion = state.reduced ? 'reduced-motion' : 'no-preference';

@@ -1,15 +1,15 @@
 ---
 title: "Plexus Constellation Background vs. Node-Link Diagram: Dissecting a Pure CSS + SVG Animation"
-description: "Learn the difference between decorative Plexus/Constellation meshes and data-driven Node-link Diagrams, and dissect a zero-dependency CSS + SVG constellation animation using pathLength, oklab gradients, staggered custom properties, and accessible motion."
+description: "Learn the difference between decorative Plexus/Constellation meshes and data-driven Node-link Diagrams, and dissect a zero-dependency CSS + SVG constellation animation using the site's Mono / Editorial Paper & Ink (#F0EFEB / #1C1C1A) tokens.css palette, pathLength, oklab gradients, staggered custom properties, and accessible motion."
 pubDate: 2026-12-23T08:30:00+01:00
 category: "Design"
 tags: ["SVG Animation", "CSS Design", "Motion Design", "Web Design", "Accessibility", "Color Theory", "Data Visualization"]
-keywords: ["plexus background", "constellation SVG animation", "network mesh CSS", "node-link diagram vs plexus", "network graph design", "SVG pathLength 1", "stroke-dasharray 1.25", "stroke-dashoffset animation", "CSS custom properties stagger", "oklab linear gradient", "prefers-reduced-motion SVG", "pure CSS hover path highlight", "SVG drop-shadow glow", "replaceWith cloneNode replay", "animation-fill-mode backwards", "aria-hidden decorative SVG", "focus-visible keyboard ring", "cubic-bezier easing", "frontend motion craft", "zero-dependency SVG demo"]
+keywords: ["plexus background", "constellation SVG animation", "network mesh CSS", "node-link diagram vs plexus", "network graph design", "SVG pathLength 1", "stroke-dasharray 1.25", "stroke-dashoffset animation", "CSS custom properties stagger", "oklab linear gradient", "prefers-reduced-motion SVG", "pure CSS hover path highlight", "SVG drop-shadow glow", "replaceWith cloneNode replay", "animation-fill-mode backwards", "aria-hidden decorative SVG", "focus-visible keyboard ring", "cubic-bezier easing", "design tokens CSS", "monochrome paper ink palette", "tokens.css color schema"]
 author: "Alex Trinity"
 featured: false
 readTime: "9 min read"
 cardImage: "./cover.webp"
-cardImageAlt: "Editorial cover illustrating a glowing emerald plexus constellation SVG mesh with layered nodes, hollow rings, and an active highlighted query path"
+cardImageAlt: "Editorial cover illustrating a monochrome Paper & Ink (#F0EFEB / #1C1C1A) plexus constellation SVG mesh with layered nodes, hollow rings, and an active highlighted query path"
 ---
 
 # Plexus Constellation Background vs. Node-Link Diagram: Dissecting a Pure CSS + SVG Animation
@@ -27,7 +27,7 @@ Getting that distinction right matters before you write a single line of code. A
 
 ## Try the Live Constellation Demo
 
-Hover over (or tap) the SVG canvas below to watch the highlighted query path ripple outward node by node. Use the controls to replay the opening draw-in sequence or toggle between the light and dark emerald `oklab` themes.
+Hover over (or tap) the SVG canvas below to watch the highlighted query path ripple outward node by node. Use the controls to replay the opening draw-in sequence or toggle between the light Paper (`#F0EFEB`) and dark Ink (`#1C1C1A`) Mono Editorial `oklab` themes.
 
 <section class="plx-lab" data-lang="en" aria-label="Interactive Plexus Constellation SVG Sandbox"><noscript>Enable JavaScript to interact with the live SVG constellation animation.</noscript></section>
 <script src="/js/plexus-constellation-demo.js" defer></script>
@@ -100,34 +100,50 @@ All 47 vector primitives live inside a single `viewBox="80 5 500 200"` (`min-x m
 
 ---
 
-## 4. Perceptual Color & Theme Tokens (`oklab` Gradients)
+## 4. Perceptual Color & Theme Tokens (Paper & Ink `oklab` Gradients)
 
-Switching between the light mint canvas and the deep emerald night canvas requires toggling a single `.dark` class on `:root`. Every surface, stroke, opacity, and glow pulls from semantic custom properties:
+Switching between the site's light **Paper** (`#F0EFEB`) canvas and dark **Ink** (`#1C1C1A`) canvas requires toggling a single `.dark` class on `:root`. Every surface, stroke, opacity, and glow pulls directly from the Mono / Editorial design tokens in `src/styles/tokens.css`:
 
 ```css
 :root {
-  --bg: linear-gradient(160deg in oklab, #EEFBF6 0%, #fff 100%);
-  --edge: #6FD6B4; --rel: #33C09B; --node: #068667; --accent: #006750;
-  --halo: #6FD6B4; --path: #068667;
+  --bg: linear-gradient(160deg in oklab, #F0EFEB 0%, #E8E7E1 100%);
+  --edge: #C6C5BF; --rel: #8F8E88; --node: #4A4944; --accent: #1C1C1A;
+  --halo: #B0AFA9; --path: #1C1C1A;
   --edge-o: 1; --rel-o: 1; --node-o: 1; --halo-o: 1;
-  --glow: none; --ui: #006750;
+  --glow: none; --ui: #65645E;
   --ease: cubic-bezier(.2,.8,.2,1);
   --ease-in: cubic-bezier(.4,0,1,1);
 }
 :root.dark {
-  --bg: linear-gradient(120deg in oklab, #075A48 0%, #006750 50%, #068667 100%);
-  --edge: #A8E8D2; --rel: #D7F5EA; --node: #D7F5EA; --accent: #fff;
-  --halo: #6FD6B4; --path: #A8E8D2;
-  --edge-o: .4; --rel-o: .6; --node-o: .85; --halo-o: .6;
-  --glow: drop-shadow(0 0 5px #6FD6B4); --ui: #fff;
+  --bg: linear-gradient(120deg in oklab, #1C1C1A 0%, #262522 55%, #2E2D29 100%);
+  --edge: #55554F; --rel: #8F8E88; --node: #C9C7BD; --accent: #F0EFEB;
+  --halo: #B3B0A4; --path: #DCDAD2;
+  --edge-o: 1; --rel-o: 1; --node-o: 1; --halo-o: 1;
+  --glow: drop-shadow(0 0 5px rgba(240, 239, 235, 0.35)); --ui: #B3B0A4;
 }
 ```
 
+### Mapping Site Design Tokens (`src/styles/tokens.css`) to the Constellation
+
+| Constellation Variable | Light (Paper) Site Token & Value | Dark (Ink) Site Token & Value | Visual Role |
+| :--- | :--- | :--- | :--- |
+| `--bg` | `--mono-paper` (`#F0EFEB`) → `--mono-bg-subtle` (`#E8E7E1`) | `--mono-dark-bg` (`#1C1C1A`) → `--mono-dark-surface` (`#262522`) → `--mono-dark-grid` (`#2E2D29`) | Canvas background gradient |
+| `--edge` | `--mono-faint` (`#C6C5BF`) | `--mono-dark-faint` (`#55554F`) | Ambient field edges (`.kg-e--fld`) |
+| `--rel` | `--mono-muted` (`#8F8E88`) | `--mono-dark-l5` (`#8F8E88`) | Backbone relation edges (`.kg-e--rel`) |
+| `--node` | `--mono-l2` (`#4A4944`) | `--mono-dark-l3` (`#C9C7BD`) | Hollow base circles (`.kg-n`) |
+| `--accent` | `--mono-ink` (`#1C1C1A`) | `--mono-dark-ink` (`#F0EFEB`) | Anchor nodes & hover query rings |
+| `--halo` | `--mono-l5` (`#B0AFA9`) | `--mono-dark-l4` (`#B3B0A4`) | Outer anchor halos & keyboard focus ring |
+| `--path` | `--mono-ink` (`#1C1C1A`) | `--mono-dark-l2` (`#DCDAD2`) | Highlighted hover query edges (`.kg-qe`) |
+| `--ui` | `--mono-label` (`#65645E`, 5.16:1 AA) | `--mono-dark-l4` (`#B3B0A4`) | Action buttons & labels |
+| `--glow` | `none` | `drop-shadow(0 0 5px rgba(240, 239, 235, 0.35))` | Stroke-contour luminescence |
+
+*Note: For crisp on-page legibility inside the embedded live sandbox (`mfig.css`), `--edge` is slightly deepened to `#8F8E88` at `0.42` opacity and `--rel` to `#6A6963` at `0.56` opacity compared with the standalone snippet below.*
+
 Three subtle engineering choices stand out here:
 
-- **Why `in oklab` instead of default sRGB?** Classic **sRGB** (Standard Red Green Blue) linear gradients interpolate channels mathematically rather than perceptually, which can dip through slightly dull, grayish midtones. Interpolating inside the **Oklab** color space keeps perceived lightness and chroma smooth across `#EEFBF6 → #fff` and `#075A48 → #006750 → #068667`.
-- **Hex fallback before `var(--bg)`**: Writing `background: #EEFBF6; background: var(--bg);` ensures legacy environments that do not parse `in oklab` still render a clean mint background instead of falling back to harsh white.
-- **Zero-filter light mode, `drop-shadow` dark mode**: `box-shadow` draws a rectangular halo around the `<svg>` box, whereas `filter: drop-shadow(0 0 5px #6FD6B4)` wraps the actual drawn strokes and circles. Turning `--glow: none` in light mode avoids muddy shadows on white while giving dark mode an airy neon-emerald bloom.
+- **Why `in oklab` still matters for a monochrome / warm-neutral palette?** Classic **sRGB** (Standard Red Green Blue) gradients interpolate RGB channels numerically rather than by human-perceived lightness. Even across warm grays (`#F0EFEB → #E8E7E1` and `#1C1C1A → #262522 → #2E2D29`), **Oklab** maintains uniform perceived brightness across the ramp and avoids subtle mid-tone muddiness.
+- **Hex fallback before `var(--bg)`**: Writing `background: #F0EFEB; background: var(--bg);` ensures legacy environments that do not parse `in oklab` still render the crisp Paper ground instead of falling back to harsh pure white.
+- **Zero-filter light paper, subtle `drop-shadow` dark ink**: `box-shadow` draws a rectangular halo around the `<svg>` box, whereas `filter: drop-shadow(0 0 5px rgba(240, 239, 235, 0.35))` wraps only the drawn strokes and circles. Turning `--glow: none` in light Paper mode preserves print-like editorial crispness while dark Ink mode gains a restrained paper-tint glow.
 
 ---
 
@@ -174,7 +190,7 @@ Decorative animations can easily harm usability if they ignore vestibular sensit
 
 - **Opt-in motion (`@media (prefers-reduced-motion: no-preference)`)**: Rather than animating by default and trying to undo animations later, *every* entrance `@keyframes` rule and hover `transition` lives inside the `no-preference` media query. Users who enable "Reduce Motion" in their OS immediately see the crisp, static constellation with full hover clarity.
 - **Screen reader hygiene (`aria-hidden="true" focusable="false"`)**: Marking the decorative `<svg>` with `aria-hidden="true"` removes 47 meaningless `<line>` and `<circle>` elements from accessibility trees, while `focusable="false"` prevents legacy browsers from making the SVG a wasted Tab stop.
-- **Clear keyboard focus (`:focus-visible`)**: Both action buttons use `outline: 3px solid var(--halo); outline-offset: 2px;` so keyboard navigators get an unmistakable emerald focus ring without showing boxes on mouse clicks.
+- **Clear keyboard focus & WCAG contrast (`:focus-visible`)**: Both action buttons use `outline: 3px solid var(--halo); outline-offset: 2px;` so keyboard navigators get an unmistakable warm-gray ink focus ring (`#B0AFA9` in Paper mode, `#B3B0A4` in Ink mode) without showing boxes on mouse clicks, while `--mono-label` (`#65645E`) achieves a **5.16:1** WCAG AA contrast ratio on the `#F0EFEB` Paper ground.
 
 ---
 
@@ -212,8 +228,11 @@ Because both styles look similar at a glance, teams frequently reach for the wro
 | **pathLength** | SVG attribute that normalizes a shape's stroke length to a custom scale (here `1`) so CSS animations work identically on every line and circle. |
 | **stroke-dasharray** | SVG/CSS property defining alternating lengths of drawn dashes and empty gaps along a stroke. |
 | **stroke-dashoffset** | Distance by which a dash pattern is shifted along the path; animating from `1.25` to `0` creates a line-drawing effect. |
-| **oklab** | A modern perceptually uniform color space in CSS (`in oklab`) designed to blend gradients smoothly without muddy gray midtones. |
-| **sRGB** | *Standard Red Green Blue* — the legacy default color space of the web, less uniform than Oklab when interpolating hues. |
+| **oklab** | A modern perceptually uniform color space in CSS (`in oklab`) designed to blend gradients smoothly without muddy midtones, even across monochrome ramps. |
+| **sRGB** | *Standard Red Green Blue* — the legacy default color space of the web, less uniform than Oklab when interpolating lightness or hues. |
+| **Design Tokens** | Named, reusable visual variables (like `--mono-paper`, `--mono-ink`, and `--mono-label` in `tokens.css`) that keep colors, typography, and spacing consistent across components. |
+| **Hex / Hexadecimal Color** | A base-16 CSS color notation (e.g., `#F0EFEB` or `#1C1C1A`) encoding Red, Green, and Blue intensity from `00` to `FF`. |
+| **`rgba()`** | A CSS color function specifying Red, Green, Blue channels plus an **Alpha** opacity value from `0` (transparent) to `1` (opaque), e.g., `rgba(240, 239, 235, 0.35)`. |
 | **cubic-bezier** | A CSS timing function defining custom acceleration curves for smooth starts and decelerated landings. |
 | **`:is()`** | CSS pseudo-class that groups multiple selectors concisely (e.g., `:is(.kg-qe, .kg-qn)`). |
 | **prefers-reduced-motion** | CSS media feature detecting whether the user asked their operating system to minimize non-essential motion. |
@@ -233,8 +252,8 @@ The 47-primitive full version in Section 10 can look intimidating if you are jus
 <html lang="en">
 <meta charset="utf-8">
 <style>
-  svg { width: 320px; background: #eefbf6; border-radius: 12px; }
-  line, circle { fill: none; stroke: #068667; stroke-width: 2; }
+  svg { width: 320px; background: #F0EFEB; border-radius: 12px; }
+  line, circle { fill: none; stroke: #4A4944; stroke-width: 2; }
 
   /* 1. Hide the whole stroke in the gap, then pull it back in */
   .draw {
@@ -245,8 +264,8 @@ The 47-primitive full version in Section 10 can look intimidating if you are jus
   }
   @keyframes show { to { stroke-dashoffset: 0; } } /* Back to 0 = fully drawn */
 
-  /* 2. Hover anywhere on the SVG to darken and thicken every line */
-  svg:hover .draw { stroke: #006750; stroke-width: 3; transition: 0.25s; }
+  /* 2. Hover anywhere on the SVG to darken to ink (#1C1C1A) and thicken every line */
+  svg:hover .draw { stroke: #1C1C1A; stroke-width: 3; transition: 0.25s; }
 </style>
 
 <svg viewBox="0 0 240 100">
@@ -289,15 +308,15 @@ The 47-primitive full version in Section 10 can look intimidating if you are jus
 4. **`svg:hover .draw` — When the parent gets hovered, every child reacts.** You do not need to aim your cursor at a thin 2px line; hovering anywhere inside the `<svg>` box triggers the style change on all `.draw` children inside it:
 
    ```css
-   /* Change #006750 → #d946ef and 3 → 4 to test instant neon hover feedback */
-   svg:hover .draw { stroke: #d946ef; stroke-width: 4; transition: 0.25s; }
+   /* Change #1C1C1A -> #65645E (muted label) or #8F8E88 and 3 -> 4 to test hover feedback */
+   svg:hover .draw { stroke: #65645E; stroke-width: 4; transition: 0.25s; }
    ```
 
 ### Want to Tweak It? Just Change These 3 Numbers
 
 | What to Change | Where It Lives | Example Tweak |
 | :--- | :--- | :--- |
-| **Color** | `#068667` (line & circle `stroke`) | Swap to `#2563eb` for cobalt blue or `#e11d48` for rose |
+| **Color** | `#4A4944` (`--mono-l2` stroke) & `#1C1C1A` (hover ink) | Swap `#F0EFEB` / `#4A4944` to `#1C1C1A` / `#C9C7BD` for dark Ink mode, or `#2563eb` for cobalt blue |
 | **Speed & Order** | `0.6s` (draw duration) & `--d` (delay) | Set `0.6s` → `0.25s` for snappy motion, or widen `--d` gaps to `0.5s` |
 | **Thickness & Size** | `stroke-width: 2` & circle `r` | Bump `stroke-width` to `3` for bold icons, or enlarge `r="10"` → `r="14"` |
 
@@ -317,20 +336,20 @@ Save the code below as `constellation.html` and open it directly in any modern b
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Constellation Diagram</title>
 <style>
-/* Colors: edit these custom properties to re-theme */
+/* Colors: Mono / Editorial Paper & Ink tokens from src/styles/tokens.css */
 :root {
-  --bg: linear-gradient(160deg in oklab, #EEFBF6 0%, #fff 100%);
-  --edge: #6FD6B4; --rel: #33C09B; --node: #068667; --accent: #006750; --halo: #6FD6B4; --path: #068667;
-  --edge-o: 1; --rel-o: 1; --node-o: 1; --halo-o: 1; --glow: none; --ui: #006750;
+  --bg: linear-gradient(160deg in oklab, #F0EFEB 0%, #E8E7E1 100%);
+  --edge: #C6C5BF; --rel: #8F8E88; --node: #4A4944; --accent: #1C1C1A; --halo: #B0AFA9; --path: #1C1C1A;
+  --edge-o: 1; --rel-o: 1; --node-o: 1; --halo-o: 1; --glow: none; --ui: #65645E;
   --ease: cubic-bezier(.2,.8,.2,1); --ease-in: cubic-bezier(.4,0,1,1);
 }
 :root.dark {
-  --bg: linear-gradient(120deg in oklab, #075A48 0%, #006750 50%, #068667 100%);
-  --edge: #A8E8D2; --rel: #D7F5EA; --node: #D7F5EA; --accent: #fff; --halo: #6FD6B4; --path: #A8E8D2;
-  --edge-o: .4; --rel-o: .6; --node-o: .85; --halo-o: .6; --glow: drop-shadow(0 0 5px #6FD6B4); --ui: #fff;
+  --bg: linear-gradient(120deg in oklab, #1C1C1A 0%, #262522 55%, #2E2D29 100%);
+  --edge: #55554F; --rel: #8F8E88; --node: #C9C7BD; --accent: #F0EFEB; --halo: #B3B0A4; --path: #DCDAD2;
+  --edge-o: 1; --rel-o: 1; --node-o: 1; --halo-o: 1; --glow: drop-shadow(0 0 5px rgba(240, 239, 235, 0.35)); --ui: #B3B0A4;
 }
 html, body { height: 100%; margin: 0; }
-body { display: grid; place-items: center; overflow: hidden; background: #EEFBF6; background: var(--bg); }
+body { display: grid; place-items: center; overflow: hidden; background: #F0EFEB; background: var(--bg); }
 .stage { width: min(92vw, 210vh); }
 .kg { display: block; width: 100%; height: auto; overflow: visible; filter: var(--glow); }
 
