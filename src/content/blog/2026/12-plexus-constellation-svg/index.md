@@ -224,7 +224,88 @@ Because both styles look similar at a glance, teams frequently reach for the wro
 
 ---
 
-## 9. Complete Copy-Pasteable Single-File Source
+## 9. Minimal 3-Node Starter (Zero JS, Beginner CSS Guide)
+
+The 47-primitive full version in Section 10 can look intimidating if you are just learning CSS. Save the **~28-line, zero-JavaScript** snippet below as `mini.html` and open it in any browser—it uses just **3 hollow circles** and **2 connecting lines** to demonstrate the exact same drawing trick:
+
+```html
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<style>
+  svg { width: 320px; background: #eefbf6; border-radius: 12px; }
+  line, circle { fill: none; stroke: #068667; stroke-width: 2; }
+
+  /* 1. Hide the whole stroke in the gap, then pull it back in */
+  .draw {
+    stroke-dasharray: 1;   /* With pathLength="1": 1 dash, 1 gap */
+    stroke-dashoffset: 1;  /* Shift by 1 so it starts completely hidden */
+    animation: show 0.6s ease forwards;
+    animation-delay: var(--d, 0s); /* Each element enters on its own cue */
+  }
+  @keyframes show { to { stroke-dashoffset: 0; } } /* Back to 0 = fully drawn */
+
+  /* 2. Hover anywhere on the SVG to darken and thicken every line */
+  svg:hover .draw { stroke: #006750; stroke-width: 3; transition: 0.25s; }
+</style>
+
+<svg viewBox="0 0 240 100">
+  <!-- 3 hollow nodes -->
+  <circle class="draw" pathLength="1" style="--d:0s"   cx="40"  cy="50" r="8" />
+  <circle class="draw" pathLength="1" style="--d:0.3s" cx="120" cy="25" r="10" />
+  <circle class="draw" pathLength="1" style="--d:0.6s" cx="200" cy="60" r="7" />
+
+  <!-- 2 edges (endpoints pulled back by each radius so lines stop at the rim) -->
+  <line class="draw" pathLength="1" style="--d:0.15s" x1="48"  y1="47" x2="110" y2="28" />
+  <line class="draw" pathLength="1" style="--d:0.45s" x1="129" y1="29" x2="193" y2="57" />
+</svg>
+```
+
+### 4 Bite-Sized CSS Ideas Behind This Demo
+
+1. **`pathLength="1"` — Pretend every shape is 1 meter long.** Instead of measuring the exact pixel length of every line and circle perimeter, `pathLength="1"` normalizes them all to `1` so one CSS rule animates everything identically:
+
+   ```css
+   /* Without pathLength="1", a long line finishes late or stays half-drawn. */
+   /* With pathLength="1": dash 1 + offset 1 always hides 100% of any shape. */
+   .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+   ```
+
+2. **`stroke-dasharray` + `stroke-dashoffset` — A sliding window over a dashed line.** Imagine painting a solid line of length `1` followed by an invisible gap of length `1`, then sliding the tape left until only the blank gap sits on screen:
+
+   ```css
+   stroke-dashoffset: 1;   /* 100% hidden (gap fills the whole shape) */
+   stroke-dashoffset: 0.5; /* Half drawn (try this in @keyframes to see!) */
+   stroke-dashoffset: 0;   /* 100% visible (solid stroke fills the shape) */
+   ```
+
+3. **`--d` CSS custom property — Numbered cue cards for a stage entrance.** Think of `--d` as giving each actor a personal stopwatch delay while they all share the exact same `.draw` animation script:
+
+   ```html
+   <!-- Change 0.3s → 1s and the middle node waits a full second to appear -->
+   <circle class="draw" pathLength="1" style="--d:1s" cx="120" cy="25" r="10" />
+   ```
+
+4. **`svg:hover .draw` — When the parent gets hovered, every child reacts.** You do not need to aim your cursor at a thin 2px line; hovering anywhere inside the `<svg>` box triggers the style change on all `.draw` children inside it:
+
+   ```css
+   /* Change #006750 → #d946ef and 3 → 4 to test instant neon hover feedback */
+   svg:hover .draw { stroke: #d946ef; stroke-width: 4; transition: 0.25s; }
+   ```
+
+### Want to Tweak It? Just Change These 3 Numbers
+
+| What to Change | Where It Lives | Example Tweak |
+| :--- | :--- | :--- |
+| **Color** | `#068667` (line & circle `stroke`) | Swap to `#2563eb` for cobalt blue or `#e11d48` for rose |
+| **Speed & Order** | `0.6s` (draw duration) & `--d` (delay) | Set `0.6s` → `0.25s` for snappy motion, or widen `--d` gaps to `0.5s` |
+| **Thickness & Size** | `stroke-width: 2` & circle `r` | Bump `stroke-width` to `3` for bold icons, or enlarge `r="10"` → `r="14"` |
+
+> **Production reminder:** Once this mini version clicks, wrap the `animation` rule inside `@media (prefers-reduced-motion: no-preference)` and add `aria-hidden="true" focusable="false"` to purely decorative `<svg>` backgrounds—just like Section 10 below does.
+
+---
+
+## 10. Complete Copy-Pasteable Single-File Source
 
 Save the code below as `constellation.html` and open it directly in any modern browser—zero build tools, zero npm packages, zero external assets required.
 

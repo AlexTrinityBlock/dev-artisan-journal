@@ -224,7 +224,87 @@ document.getElementById('replay').onclick = function () {
 
 ---
 
-## 9. 完整單檔 HTML / CSS / SVG / JS 程式碼
+## 9. 最小 3 節點新手版（免 JS，剛學 CSS 也能秒懂）
+
+第 10 節的完整版有 47 個圖元，剛接觸 CSS 的朋友第一眼容易覺得複雜。先把下面這段 **約 28 行、零 JavaScript** 的 `mini.html` 存檔用瀏覽器打開——它只用 **3 個空心圓 + 2 條連線**，就能跑出完全相同的手繪動畫核心原理：
+
+```html
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<style>
+  svg { width: 320px; background: #eefbf6; border-radius: 12px; }
+  line, circle { fill: none; stroke: #068667; stroke-width: 2; }
+
+  /* 1. 把線整條藏在空白段裡，再用動畫慢慢拉出來 */
+  .draw {
+    stroke-dasharray: 1;   /* 配合 pathLength="1"：實線長 1、空白長 1 */
+    stroke-dashoffset: 1;  /* 偏移 1，一開始剛好完全看不見 */
+    animation: show 0.6s ease forwards;
+    animation-delay: var(--d, 0s); /* 每個元素各自晚幾秒出場 */
+  }
+  @keyframes show { to { stroke-dashoffset: 0; } } /* 推回 0 = 畫完 */
+
+  /* 2. 滑鼠移上去，整組變深綠加粗 */
+  svg:hover .draw { stroke: #006750; stroke-width: 3; transition: 0.25s; }
+</style>
+
+<svg viewBox="0 0 240 100">
+  <!-- 3 個空心節點 -->
+  <circle class="draw" pathLength="1" style="--d:0s"   cx="40"  cy="50" r="8" />
+  <circle class="draw" pathLength="1" style="--d:0.3s" cx="120" cy="25" r="10" />
+  <circle class="draw" pathLength="1" style="--d:0.6s" cx="200" cy="60" r="7" />
+
+  <!-- 2 條連線（端點已退開圓半徑，不穿過圓心） -->
+  <line class="draw" pathLength="1" style="--d:0.15s" x1="48"  y1="47" x2="110" y2="28" />
+  <line class="draw" pathLength="1" style="--d:0.45s" x1="129" y1="29" x2="193" y2="57" />
+</svg>
+```
+
+### 拆解 4 個 CSS 新手必懂小觀念
+
+1. **`pathLength="1"` — 把每條線都當成剛好 1 公尺長。** 不用自己算圓周長或斜線距離，只要加上 `pathLength="1"`，所有圓形和直線就能共用同一組 CSS 動畫數字：
+
+   ```css
+   /* 沒有 pathLength="1" 時，長線可能畫不完；加上後，1 永遠代表整條 100% */
+   .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+   ```
+
+2. **`stroke-dasharray` + `stroke-dashoffset` — 在虛線上滑動遮罩。** 想像一條長度 `1` 的實線後面接著長度 `1` 的空白，我們先把整條往旁邊移開，讓畫面只剩下空白段，再用動畫拉回來：
+
+   ```css
+   stroke-dashoffset: 1;   /* 100% 隱藏（停在空白段） */
+   stroke-dashoffset: 0.5; /* 只畫一半（改進 @keyframes 試試看！） */
+   stroke-dashoffset: 0;   /* 100% 畫完（實線完全現身） */
+   ```
+
+3. **`--d` CSS 自訂變數 — 幫每個元素發一張入場號碼牌。** 所有圓點和線條共用同一段 `.draw` 動畫，只要各自填上不同的 `--d`，就能排隊依序出場：
+
+   ```html
+   <!-- 把 0.3s 改成 1s，中間那顆圓點就會多等 1 秒才出現 -->
+   <circle class="draw" pathLength="1" style="--d:1s" cx="120" cy="25" r="10" />
+   ```
+
+4. **`svg:hover .draw` — 滑鼠摸到外框，裡面的線條一起變色。** 你不必辛苦瞄準只有 2px 細的線，只要游標進入整張 `<svg>` 範圍，底下的 `.draw` 元素都會同步變色加粗：
+
+   ```css
+   /* 把 #006750 改成 #d946ef、3 改成 4，立刻看到霓虹滑過效果 */
+   svg:hover .draw { stroke: #d946ef; stroke-width: 4; transition: 0.25s; }
+   ```
+
+### 想自己玩？先改這 3 個數字就夠
+
+| 想改的效果 | 對應位置 | 試試看這樣改 |
+| :--- | :--- | :--- |
+| **換顏色** | `#068667`（線條與圓圈的 `stroke`） | 改成 `#2563eb` 科技藍或 `#e11d48` 玫瑰紅 |
+| **改速度與順序** | `0.6s`（畫線時間）與 `--d`（延遲） | `0.6s` → `0.25s` 更俐落，或把 `--d` 間隔拉寬到 `0.5s` |
+| **改粗細與大小** | `stroke-width: 2` 與圓半徑 `r` | 把 `stroke-width` 調成 `3`，或將 `r="10"` 放大成 `r="14"` |
+
+> **上線小提醒：** 看懂這個新手版之後，正式用於網站背景時，記得像第 10 節一樣把動畫包進 `@media (prefers-reduced-motion: no-preference)`，並在 `<svg>` 補上 `aria-hidden="true" focusable="false"` 照顧無障礙體驗。
+
+---
+
+## 10. 完整單檔 HTML / CSS / SVG / JS 程式碼
 
 以下程式碼完全自包含，零外部相依。直接複製存成 `constellation.html`，用瀏覽器打開即可看到相同效果：
 
