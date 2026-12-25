@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 476" width="960" height="476">
+  <rect width="960" height="476" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="475" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+  <!-- Corner hairlines -->
+  <path d="M16,28 L16,16 L28,16 M932,16 L944,16 L944,28 M16,448 L16,460 L28,460 M932,460 L944,460 L944,448" fill="none" stroke="#B0AFA9" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="44" y="42" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" letter-spacing="1.4" fill="#65645E">FIG 02 // SYSTEM ARCHITECTURE</text>
+  <text x="44" y="68" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#1C1C1A">Five-Component Architecture in Three Calm Layers</text>
+  <text x="44" y="88" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" font-weight="400" fill="#65645E">Control plane on top, minimal execution loop in the center, history grounding below</text>
+  <line x1="44" y1="100" x2="916" y2="100" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Main content -->
+  <rect x="44" y="124" width="38" height="72" fill="#1C1C1A" stroke="#C6C5BF" stroke-width="0.7"/>
+<text x="63" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB" transform="rotate(-90 63 160)">CONTROL</text>
+<rect x="44" y="240" width="38" height="72" fill="#4A4944" stroke="#C6C5BF" stroke-width="0.7"/>
+<text x="63" y="280" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB" transform="rotate(-90 63 276)">EXECUTION</text>
+<rect x="44" y="354" width="38" height="72" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="0.7"/>
+<text x="63" y="394" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" letter-spacing="0.6" fill="#4A4944" transform="rotate(-90 63 390)">GROUNDING</text>
+<rect x="96" y="122" width="820" height="76" fill="#F5F4F0" stroke="#1C1C1A" stroke-width="1.2"/>
+<rect x="96" y="122" width="820" height="3" fill="#1C1C1A"/>
+<text x="116" y="153" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#1C1C1A">01 · Real-Time / Near-Real-Time UI</text>
+<text x="116" y="176" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#4A4944">Shared surface to inspect live progress and intervene before errors compound.</text>
+<rect x="624" y="144" width="84" height="32" rx="2" fill="#1C1C1A" stroke="#4A4944" stroke-width="0.8"/>
+<text x="666" y="164" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">PAUSE</text>
+<rect x="718" y="144" width="84" height="32" rx="2" fill="#E8E7E1" stroke="#4A4944" stroke-width="0.8"/>
+<text x="760" y="164" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">INTERRUPT</text>
+<rect x="812" y="144" width="84" height="32" rx="2" fill="#E8E7E1" stroke="#4A4944" stroke-width="0.8"/>
+<text x="854" y="164" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">EDIT</text>
+<line x1="287" y1="198" x2="287" y2="229" stroke="#1C1C1A" stroke-width="1.2"/>
+<polygon points="287,232 282.5,225 291.5,225" fill="#1C1C1A"/>
+<rect x="295" y="206" width="66" height="17" fill="#F0EFEB"/>
+<text x="297" y="218" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#65645E">STEER</text>
+<line x1="725" y1="232" x2="725" y2="201" stroke="#4A4944" stroke-width="1.2"/>
+<polygon points="725,198 720.5,205 729.5,205" fill="#4A4944"/>
+<rect x="733" y="206" width="72" height="17" fill="#F0EFEB"/>
+<text x="735" y="218" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#65645E">OBSERVE</text>
+<rect x="96" y="232" width="382" height="88" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1.3"/>
+<circle cx="116" cy="258" r="4" fill="#1C1C1A"/>
+<text x="128" y="262" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">02 · Simple Agent Loop + CLI</text>
+<text x="116" y="285" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#4A4944">Freehand / Bitter Lesson:</text>
+<text x="116" y="302" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#4A4944">keep the core loop simple and universal.</text>
+<rect x="534" y="232" width="382" height="88" fill="#F5F4F0" stroke="#4A4944" stroke-width="1.1"/>
+<text x="554" y="262" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">03 · Transparent Tool Feedback</text>
+<text x="554" y="285" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#4A4944">Full success &amp; error descriptions —</text>
+<text x="554" y="302" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#4A4944">never swallow context into opaque codes.</text>
+<line x1="482" y1="268" x2="528" y2="268" stroke="#1C1C1A" stroke-width="1.2"/>
+<polygon points="532,268 525,264 525,272" fill="#1C1C1A"/>
+<line x1="530" y1="284" x2="484" y2="284" stroke="#4A4944" stroke-width="1.2"/>
+<polygon points="480,284 487,280 487,288" fill="#4A4944"/>
+<line x1="287" y1="352" x2="287" y2="323" stroke="#4A4944" stroke-width="1.1" stroke-dasharray="3 2"/>
+<polygon points="287,320 282.5,327 291.5,327" fill="#4A4944"/>
+<line x1="725" y1="352" x2="725" y2="323" stroke="#4A4944" stroke-width="1.1" stroke-dasharray="3 2"/>
+<polygon points="725,320 720.5,327 729.5,327" fill="#4A4944"/>
+<rect x="96" y="352" width="382" height="76" fill="#F5F4F0" stroke="#C6C5BF" stroke-width="1.1"/>
+<text x="116" y="379" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">04 · Progressive-Disclosure History</text>
+<text x="116" y="399" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="600" fill="#65645E">Raw logs + Naive RAG + Monty Code Mode</text>
+<text x="116" y="415" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="400" fill="#4A4944">for targeted, low-token retrieval.</text>
+<rect x="534" y="352" width="382" height="76" fill="#F5F4F0" stroke="#C6C5BF" stroke-width="1.1"/>
+<text x="554" y="379" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">05 · Imitation Prompt</text>
+<text x="554" y="399" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="400" fill="#4A4944">Follow concrete past examples and</text>
+<text x="554" y="415" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="400" fill="#4A4944">minimize open-ended guesswork.</text>
+<line x1="482" y1="390" x2="528" y2="390" stroke="#1C1C1A" stroke-width="1.2"/>
+<polygon points="532,390 525,386 525,394" fill="#1C1C1A"/>
+
+  <!-- Footer -->
+  <line x1="44" y1="440" x2="916" y2="440" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="44" y="458" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#8F8E88">FIVE-COMPONENT SYSTEM ARCHITECTURE · HUMAN-IN-THE-LOOP</text>
+  <text x="916" y="458" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#8F8E88">PAPER / INK MONO SYSTEM</text>
+</svg>

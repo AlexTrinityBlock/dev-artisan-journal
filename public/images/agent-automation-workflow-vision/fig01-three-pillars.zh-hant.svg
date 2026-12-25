@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <rect width="960" height="440" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="439" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+  <!-- Corner hairlines -->
+  <path d="M16,28 L16,16 L28,16 M932,16 L944,16 L944,28 M16,412 L16,424 L28,424 M932,424 L944,424 L944,412" fill="none" stroke="#B0AFA9" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="44" y="42" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" letter-spacing="1.4" fill="#65645E">FIG 01 // 設計原則</text>
+  <text x="44" y="68" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#1C1C1A">圍繞「可用性 &gt; 複雜性」的三個設計支柱</text>
+  <text x="44" y="88" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" font-weight="400" fill="#65645E">人與 Agent 共享同一份可視介面，取代隱藏的黑盒編排</text>
+  <line x1="44" y1="100" x2="916" y2="100" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Main content -->
+  <rect x="352" y="118" width="256" height="34" rx="2" fill="#1C1C1A"/>
+<text x="480" y="139" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#F0EFEB">可用性  &gt;  複雜性</text>
+<line x1="480" y1="152" x2="480" y2="168" stroke="#4A4944" stroke-width="1.1"/>
+<line x1="180" y1="168" x2="780" y2="168" stroke="#4A4944" stroke-width="1.1"/>
+<line x1="180" y1="168" x2="180" y2="183" stroke="#4A4944" stroke-width="1.1"/><polygon points="180,186 176,179 184,179" fill="#1C1C1A"/>
+<line x1="480" y1="168" x2="480" y2="183" stroke="#4A4944" stroke-width="1.1"/><polygon points="480,186 476,179 484,179" fill="#1C1C1A"/>
+<line x1="780" y1="168" x2="780" y2="183" stroke="#4A4944" stroke-width="1.1"/><polygon points="780,186 776,179 784,179" fill="#1C1C1A"/>
+<rect x="44" y="186" width="272" height="196" fill="#F5F4F0" stroke="#C6C5BF" stroke-width="1"/>
+<rect x="44" y="186" width="272" height="3" fill="#1C1C1A"/>
+<text x="62" y="210" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#65645E">支柱 01</text>
+<text x="298" y="210" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">01/03</text>
+<line x1="62" y1="218" x2="298" y2="218" stroke="#DEDDD6" stroke-width="0.7"/>
+
+        <rect x="138" y="230" width="52" height="36" fill="#E8E7E1" stroke="#4A4944" stroke-width="1.1"/>
+        <rect x="170" y="240" width="52" height="36" fill="none" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <rect x="170" y="240" width="20" height="26" fill="#1C1C1A" opacity="0.12"/>
+        <circle cx="152" cy="248" r="3" fill="#4A4944"/>
+        <circle cx="206" cy="258" r="3" fill="#1C1C1A"/>
+        <line x1="155" y1="248" x2="203" y2="258" stroke="#1C1C1A" stroke-width="0.9"/>
+      
+<text x="62" y="304" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#1C1C1A">雙向透明</text>
+<text x="62" y="325" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#4A4944">人與 AI 共享同一份可視介面，</text>
+<text x="62" y="341" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#4A4944">隨時看見彼此的即時執行狀態。</text>
+<rect x="62" y="353" width="110" height="19" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.7"/>
+<text x="117" y="366" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" letter-spacing="0.8" fill="#4A4944">共享介面</text>
+<rect x="344" y="186" width="272" height="196" fill="#F5F4F0" stroke="#C6C5BF" stroke-width="1"/>
+<rect x="344" y="186" width="272" height="3" fill="#4A4944"/>
+<text x="362" y="210" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#65645E">支柱 02</text>
+<text x="598" y="210" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">02/03</text>
+<line x1="362" y1="218" x2="598" y2="218" stroke="#DEDDD6" stroke-width="0.7"/>
+
+        <line x1="432" y1="238" x2="468" y2="238" stroke="#B0AFA9" stroke-width="2"/>
+        <line x1="432" y1="247" x2="462" y2="247" stroke="#8F8E88" stroke-width="2"/>
+        <line x1="432" y1="256" x2="470" y2="256" stroke="#B0AFA9" stroke-width="2"/>
+        <line x1="432" y1="265" x2="458" y2="265" stroke="#8F8E88" stroke-width="2"/>
+        <path d="M476,252 L490,252 M486,248 L491,252 L486,256" fill="none" stroke="#1C1C1A" stroke-width="1.1"/>
+        <rect x="496" y="234" width="34" height="36" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1.1"/>
+        <line x1="503" y1="244" x2="523" y2="244" stroke="#1C1C1A" stroke-width="1.8"/>
+        <line x1="503" y1="252" x2="523" y2="252" stroke="#1C1C1A" stroke-width="1.8"/>
+        <line x1="503" y1="260" x2="517" y2="260" stroke="#4A4944" stroke-width="1.8"/>
+      
+<text x="362" y="304" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#1C1C1A">先模仿再行動</text>
+<text x="362" y="325" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#4A4944">先讀取人類原始操作紀錄，</text>
+<text x="362" y="341" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#4A4944">貼近既有的有效模式再執行。</text>
+<rect x="362" y="353" width="110" height="19" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.7"/>
+<text x="417" y="366" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" letter-spacing="0.8" fill="#4A4944">紀錄對齊</text>
+<rect x="644" y="186" width="272" height="196" fill="#F5F4F0" stroke="#C6C5BF" stroke-width="1"/>
+<rect x="644" y="186" width="272" height="3" fill="#65645E"/>
+<text x="662" y="210" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#65645E">支柱 03</text>
+<text x="898" y="210" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88">03/03</text>
+<line x1="662" y1="218" x2="898" y2="218" stroke="#DEDDD6" stroke-width="0.7"/>
+
+      <rect x="732" y="233" width="96" height="12" fill="#1C1C1A" rx="1"/>
+      <circle cx="741" cy="239" r="2.6" fill="#F0EFEB"/>
+      <line x1="750" y1="239" x2="814" y2="239" stroke="#F0EFEB" stroke-width="1.3"/>
+      <rect x="732" y="249" width="96" height="12" fill="none" stroke="#C6C5BF" stroke-width="1" rx="1"/>
+      <circle cx="741" cy="255" r="2.6" fill="none" stroke="#6A6963" stroke-width="1"/>
+      <line x1="750" y1="255" x2="802" y2="255" stroke="#8F8E88" stroke-width="1.2"/>
+      <rect x="732" y="265" width="96" height="12" fill="none" stroke="#C6C5BF" stroke-width="1" rx="1"/>
+      <circle cx="741" cy="271" r="2.6" fill="none" stroke="#6A6963" stroke-width="1"/>
+      <line x1="750" y1="271" x2="796" y2="271" stroke="#8F8E88" stroke-width="1.2"/>
+    
+<text x="662" y="304" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#1C1C1A">選擇題大於申論題</text>
+<text x="662" y="325" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#4A4944">提出基於歷史的選項清單，</text>
+<text x="662" y="341" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#4A4944">加速人類確認與決策流程。</text>
+<rect x="662" y="353" width="110" height="19" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.7"/>
+<text x="717" y="366" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" letter-spacing="0.8" fill="#4A4944">低摩擦決策</text>
+
+  <!-- Footer -->
+  <line x1="44" y1="404" x2="916" y2="404" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="44" y="422" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#8F8E88">AGENT 自動化工作流構想 · 三大設計支柱</text>
+  <text x="916" y="422" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#8F8E88">PAPER / INK MONO SYSTEM</text>
+</svg>
