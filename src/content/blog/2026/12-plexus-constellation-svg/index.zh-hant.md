@@ -94,7 +94,7 @@ CSS 再用 `calc()` 把無單位數字轉成毫秒：
 - **第 3 層 — 互動查詢覆蓋層（`.kg-q.kg-q--full`）**：包含 **3 條** `.kg-qe`（`--i:0..2`）與 **4 個** `.kg-qn`（`--i:0..3`），精準疊在底層之上，串連 `(218, 140) → (292, 104) → (360, 64) → (486, 100)` 這條高亮路徑。
 
 <figure class="mfig">
-  <img src="/images/plexus-constellation-svg/fig01-constellation-layers.zh-hant.svg" alt="單色編輯圖解，將 SVG 星座圖拆解為三層：.kg-a 主群集（7 邊 7 圓）、.kg-f 場域與骨幹網格（14 邊 12 圓）以及 .kg-q hover 查詢覆蓋層（3 邊 4 圓）" loading="lazy" />
+  <img src="/images/plexus-constellation-svg/fig01-constellation-layers.zh-hant.svg" alt="單色編輯圖解，將 SVG 星座圖拆解為三層：.kg-a 主群集（7 邊 7 圓）、.kg-f 場域與骨幹網格（14 邊 12 圓）以及 .kg-q hover 查詢覆蓋層（3 邊 4 圓）" width="600" height="860" loading="lazy" />
   <figcaption>圖 1 — 星座動畫的三層 SVG 解構圖（<code>viewBox="80 5 500 200"</code>）。將靜態底層（<code>.kg-a</code> + <code>.kg-f</code>，共 21 條邊／19 個圓）與互動覆蓋層（<code>.kg-q</code>，3 條邊／4 個節點）分離，可以在不修改底層屬性或重繪網格的前提下，乾淨地亮起指定路徑。</figcaption>
 </figure>
 
@@ -199,7 +199,7 @@ document.getElementById('replay').onclick = function () {
 雖然兩者在視覺上都由「點與線」構成，選錯技術工具會讓效能或可讀性大打折扣。動工前可以先對照這張比較圖與表格：
 
 <figure class="mfig">
-  <img src="/images/plexus-constellation-svg/fig02-plexus-vs-network-graph.zh-hant.svg" alt="單色編輯比較圖，左側為裝飾性 Plexus Constellation 星座連線背景，右側為資料驅動的 Node-link Diagram Network Graph 節點連結圖，比較座標來源、語意、渲染技術與無障礙處理" loading="lazy" />
+  <img src="/images/plexus-constellation-svg/fig02-plexus-vs-network-graph.zh-hant.svg" alt="單色編輯比較圖，左側為裝飾性 Plexus Constellation 星座連線背景，右側為資料驅動的 Node-link Diagram Network Graph 節點連結圖，比較座標來源、語意、渲染技術與無障礙處理" width="600" height="760" loading="lazy" />
   <figcaption>圖 2 — 裝飾性 <strong>Plexus / Constellation</strong> 網格（固定美感座標、<code>aria-hidden="true"</code>）與資料驅動 <strong>Node-link Diagram / Network Graph</strong>（依真實資料計算排版、具互動標籤與替代文字）的架構差異。</figcaption>
 </figure>
 

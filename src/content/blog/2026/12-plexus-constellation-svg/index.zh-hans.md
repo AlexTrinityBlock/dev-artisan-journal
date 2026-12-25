@@ -94,7 +94,7 @@ CSS 再用 `calc()` 把无单位数字转成毫秒：
 - **第 3 层 — 互动查询覆盖层（`.kg-q.kg-q--full`）**：包含 **3 条** `.kg-qe`（`--i:0..2`）与 **4 个** `.kg-qn`（`--i:0..3`），精准叠在底层之上，串联 `(218, 140) → (292, 104) → (360, 64) → (486, 100)` 这条高亮路径。
 
 <figure class="mfig">
-  <img src="/images/plexus-constellation-svg/fig01-constellation-layers.zh-hans.svg" alt="单色编辑图解，将 SVG 星座图拆解为三层：.kg-a 主集群（7 边 7 圆）、.kg-f 场域与骨干网格（14 边 12 圆）以及 .kg-q hover 查询覆盖层（3 边 4 圆）" loading="lazy" />
+  <img src="/images/plexus-constellation-svg/fig01-constellation-layers.zh-hans.svg" alt="单色编辑图解，将 SVG 星座图拆解为三层：.kg-a 主集群（7 边 7 圆）、.kg-f 场域与骨干网格（14 边 12 圆）以及 .kg-q hover 查询覆盖层（3 边 4 圆）" width="600" height="860" loading="lazy" />
   <figcaption>图 1 — 星座动画的三层 SVG 解构图（<code>viewBox="80 5 500 200"</code>）。将静态底层（<code>.kg-a</code> + <code>.kg-f</code>，共 21 条边／19 个圆）与互动覆盖层（<code>.kg-q</code>，3 条边／4 个节点）分离，可以在不修改底层属性或重绘网格的前提下，干净地亮起指定路径。</figcaption>
 </figure>
 
@@ -199,7 +199,7 @@ document.getElementById('replay').onclick = function () {
 虽然两者在视觉上都由“点与线”构成，选错技术工具会让性能或可读性大打折扣。动工前可以先对照这张比较图与表格：
 
 <figure class="mfig">
-  <img src="/images/plexus-constellation-svg/fig02-plexus-vs-network-graph.zh-hans.svg" alt="单色编辑比较图，左侧为装饰性 Plexus Constellation 星座连线背景，右侧为数据驱动的 Node-link Diagram Network Graph 节点链接图，比较坐标来源、语义、渲染技术与无障碍处理" loading="lazy" />
+  <img src="/images/plexus-constellation-svg/fig02-plexus-vs-network-graph.zh-hans.svg" alt="单色编辑比较图，左侧为装饰性 Plexus Constellation 星座连线背景，右侧为数据驱动的 Node-link Diagram Network Graph 节点链接图，比较坐标来源、语义、渲染技术与无障碍处理" width="600" height="760" loading="lazy" />
   <figcaption>图 2 — 装饰性 <strong>Plexus / Constellation</strong> 网格（固定美感坐标、<code>aria-hidden="true"</code>）与数据驱动 <strong>Node-link Diagram / Network Graph</strong>（依真实数据计算布局、具互动标签与替代文字）的架构差异。</figcaption>
 </figure>
 

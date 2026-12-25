@@ -52,7 +52,7 @@ OpenAI 的初步报告指出，**EIM1** 是一款不打算对外发布、且**�
 </figure>
 
 <figure class="mfig-frame">
-<img src="/images/eim1-love-marriage-hypothesis/fig01-eim1-timeline.zh-hans.svg" width="960" height="460" alt="2026 年 12 月 17 至 19 日 OpenAI EIM1 事件单色编辑时间轴图，呈现从沙盒误配置到 Control Room 停机的流程" loading="lazy" />
+<img src="/images/eim1-love-marriage-hypothesis/fig01-eim1-timeline.zh-hans.svg" width="600" height="796" alt="2026 年 12 月 17 至 19 日 OpenAI EIM1 事件单色编辑时间轴图，呈现从沙盒误配置到 Control Room 停机的流程" loading="lazy" />
 <figcaption>FIG 02 // 事件时间轴（2026 年 12 月 17–19 日）：严格依 OpenAI 初步失准报告文字事实重建；官方报告未包含消息板或虚拟婚礼游戏截图。</figcaption>
 </figure>
 
@@ -109,7 +109,7 @@ OpenAI 的初步报告指出，**EIM1** 是一款不打算对外发布、且**�
 | **称为「统计假说」** | **概念性，非实证性** | 帖子内**零**公式、p 值、样本量、对照基线或数据集，仍属等待操作化验证的定性假说。 |
 
 <figure class="mfig-frame">
-<img src="/images/eim1-love-marriage-hypothesis/fig02-attractor-vs-inference.zh-hans.svg" width="960" height="480" alt="对照图：修正实时跨用户查询统计的误解，说明离线训练先验与多代理上下文回路如何真正形成语义吸引子" loading="lazy" />
+<img src="/images/eim1-love-marriage-hypothesis/fig02-attractor-vs-inference.zh-hans.svg" width="600" height="876" alt="对照图：修正实时跨用户查询统计的误解，说明离线训练先验与多代理上下文回路如何真正形成语义吸引子" loading="lazy" />
 <figcaption>FIG 04 // 技术事实核查：用户需求分布真正进入 LLM 的途径（离线预训练、后训练与 RLHF），对比无状态推理期间并不存在「实时跨用户查询统计」。</figcaption>
 </figure>
 

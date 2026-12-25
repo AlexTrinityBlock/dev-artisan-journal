@@ -1,130 +1,129 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760">
   <defs>
-    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M1,1.5 L7,4 L1,6.5 z" fill="#1C1C1A"/>
     </marker>
-    <marker id="arrMuted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+    <marker id="arrMuted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M1,1.5 L7,4 L1,6.5 z" fill="#6A6963"/>
     </marker>
   </defs>
 
   <!-- Ground -->
-  <rect width="960" height="360" fill="#F0EFEB"/>
-  <rect x="14" y="14" width="932" height="332" fill="none" stroke="#DEDDD6" stroke-width="0.8"/>
+  <rect width="600" height="760" fill="#F0EFEB"/>
+  <rect x="10" y="10" width="580" height="740" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
 
   <!-- Header -->
-  <text x="28" y="37" font-family="Inter, DejaVu Sans, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#1C1C1A">Decorative plexus meshes and semantic node-link graphs solve different problems</text>
-  <text x="28" y="54" font-family="Inter, DejaVu Sans, system-ui, sans-serif" font-size="10.8" fill="#6A6963">Left: aesthetic background with no data encoding · Right: accessible data visualization with labeled relationships</text>
-  <line x1="28" y1="64" x2="932" y2="64" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="22" y="42" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1C1C1A">Decorative plexus meshes and semantic</text>
+  <text x="22" y="66" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1C1C1A">node-link graphs solve different problems</text>
+  <text x="22" y="89" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" fill="#6A6963">Top: aesthetic background · Bottom: accessible data visualization</text>
+  <line x1="22" y1="101" x2="578" y2="101" stroke="#DEDDD6" stroke-width="0.9"/>
 
-  <!-- LEFT PANEL: Plexus / Constellation / Mesh -->
-  <g transform="translate(28,76)">
-    <rect width="440" height="246" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.8"/>
-    <text x="16" y="21" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" letter-spacing="0.9" fill="#8F8E88">DECORATIVE BACKGROUND</text>
-    <text x="16" y="39" font-family="Inter, DejaVu Sans, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">Plexus / Constellation / Mesh</text>
-    <text x="16" y="54" font-family="Inter, DejaVu Sans, system-ui, sans-serif" font-size="9.5" fill="#6A6963">Atmosphere &amp; spatial rhythm only</text>
-    <line x1="16" y1="63" x2="424" y2="63" stroke="#E5E5E0" stroke-width="0.6"/>
+  <!-- TOP PANEL: Plexus / Constellation / Mesh -->
+  <g transform="translate(22,115)">
+    <rect width="556" height="284" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.9"/>
+    <text x="18" y="23" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="0.9" fill="#8F8E88">DECORATIVE BACKGROUND</text>
+    <text x="18" y="46" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="17.5" font-weight="700" fill="#1C1C1A">Plexus / Constellation / Mesh</text>
+    <text x="18" y="65" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" fill="#6A6963">Atmosphere &amp; spatial rhythm only</text>
+    <line x1="18" y1="75" x2="538" y2="75" stroke="#E5E5E0" stroke-width="0.8"/>
 
     <!-- Decorative aesthetic mesh canvas -->
-    <g transform="translate(16,71)">
-      <rect width="408" height="90" fill="#F7F7F5" stroke="#E5E5E0" stroke-width="0.6"/>
-      <!-- Ambient dashed circle -->
-      <circle cx="212" cy="45" r="34" fill="none" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 4"/>
-      <!-- Uniform low-opacity edges -->
-      <line x1="36" y1="22" x2="108" y2="64" stroke="#C6C5BF" stroke-width="0.8"/>
-      <line x1="36" y1="22" x2="122" y2="18" stroke="#C6C5BF" stroke-width="0.7"/>
-      <line x1="108" y1="64" x2="184" y2="48" stroke="#B0AFA9" stroke-width="0.8"/>
-      <line x1="122" y1="18" x2="184" y2="48" stroke="#C6C5BF" stroke-width="0.7"/>
-      <line x1="184" y1="48" x2="246" y2="22" stroke="#B0AFA9" stroke-width="0.8"/>
-      <line x1="184" y1="48" x2="278" y2="70" stroke="#C6C5BF" stroke-width="0.7"/>
-      <line x1="246" y1="22" x2="328" y2="38" stroke="#B0AFA9" stroke-width="0.8"/>
-      <line x1="278" y1="70" x2="328" y2="38" stroke="#C6C5BF" stroke-width="0.7"/>
-      <line x1="328" y1="38" x2="378" y2="18" stroke="#C6C5BF" stroke-width="0.7"/>
-      <line x1="328" y1="38" x2="374" y2="74" stroke="#C6C5BF" stroke-width="0.7"/>
-      <line x1="68" y1="74" x2="108" y2="64" stroke="#DEDDD6" stroke-width="0.7"/>
-      <line x1="246" y1="22" x2="278" y2="70" stroke="#DEDDD6" stroke-width="0.7"/>
-      <line x1="122" y1="18" x2="246" y2="22" stroke="#DEDDD6" stroke-width="0.7"/>
-      <!-- Unlabeled uniform hollow nodes -->
-      <circle cx="36" cy="22" r="3" fill="#F7F7F5" stroke="#8F8E88" stroke-width="1"/>
-      <circle cx="68" cy="74" r="2.6" fill="#F7F7F5" stroke="#B0AFA9" stroke-width="0.9"/>
-      <circle cx="108" cy="64" r="3.4" fill="#F7F7F5" stroke="#8F8E88" stroke-width="1"/>
-      <circle cx="122" cy="18" r="2.8" fill="#F7F7F5" stroke="#B0AFA9" stroke-width="0.9"/>
-      <circle cx="184" cy="48" r="4" fill="#F7F7F5" stroke="#6A6963" stroke-width="1.1"/>
-      <circle cx="246" cy="22" r="3" fill="#F7F7F5" stroke="#8F8E88" stroke-width="1"/>
-      <circle cx="278" cy="70" r="2.8" fill="#F7F7F5" stroke="#B0AFA9" stroke-width="0.9"/>
-      <circle cx="328" cy="38" r="3.6" fill="#F7F7F5" stroke="#8F8E88" stroke-width="1"/>
-      <circle cx="378" cy="18" r="2.6" fill="#F7F7F5" stroke="#B0AFA9" stroke-width="0.9"/>
-      <circle cx="374" cy="74" r="2.6" fill="#F7F7F5" stroke="#B0AFA9" stroke-width="0.9"/>
-      <!-- Tiny decorative tag -->
-      <text x="398" y="83" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="7.2" fill="#8F8E88">aria-hidden="true"</text>
+    <g transform="translate(18,86)">
+      <rect width="520" height="96" fill="#F7F7F5" stroke="#E5E5E0" stroke-width="0.7"/>
+      <circle cx="268" cy="48" r="36" fill="none" stroke="#DEDDD6" stroke-width="0.8" stroke-dasharray="2.5 4"/>
+      <line x1="42" y1="24" x2="136" y2="68" stroke="#C6C5BF" stroke-width="0.9"/>
+      <line x1="42" y1="24" x2="152" y2="18" stroke="#C6C5BF" stroke-width="0.8"/>
+      <line x1="136" y1="68" x2="232" y2="50" stroke="#B0AFA9" stroke-width="0.9"/>
+      <line x1="152" y1="18" x2="232" y2="50" stroke="#C6C5BF" stroke-width="0.8"/>
+      <line x1="232" y1="50" x2="314" y2="24" stroke="#B0AFA9" stroke-width="0.9"/>
+      <line x1="232" y1="50" x2="354" y2="74" stroke="#C6C5BF" stroke-width="0.8"/>
+      <line x1="314" y1="24" x2="418" y2="40" stroke="#B0AFA9" stroke-width="0.9"/>
+      <line x1="354" y1="74" x2="418" y2="40" stroke="#C6C5BF" stroke-width="0.8"/>
+      <line x1="418" y1="40" x2="480" y2="19" stroke="#C6C5BF" stroke-width="0.8"/>
+      <line x1="418" y1="40" x2="474" y2="58" stroke="#C6C5BF" stroke-width="0.8"/>
+      <line x1="84" y1="78" x2="136" y2="68" stroke="#DEDDD6" stroke-width="0.8"/>
+      <line x1="314" y1="24" x2="354" y2="74" stroke="#DEDDD6" stroke-width="0.8"/>
+      <line x1="152" y1="18" x2="314" y2="24" stroke="#DEDDD6" stroke-width="0.8"/>
+      <circle cx="42" cy="24" r="3.6" fill="#F7F7F5" stroke="#8F8E88" stroke-width="1.2"/>
+      <circle cx="84" cy="78" r="3" fill="#F7F7F5" stroke="#B0AFA9" stroke-width="1"/>
+      <circle cx="136" cy="68" r="4" fill="#F7F7F5" stroke="#8F8E88" stroke-width="1.2"/>
+      <circle cx="152" cy="18" r="3.2" fill="#F7F7F5" stroke="#B0AFA9" stroke-width="1"/>
+      <circle cx="232" cy="50" r="4.6" fill="#F7F7F5" stroke="#6A6963" stroke-width="1.3"/>
+      <circle cx="314" cy="24" r="3.6" fill="#F7F7F5" stroke="#8F8E88" stroke-width="1.2"/>
+      <circle cx="354" cy="74" r="3.2" fill="#F7F7F5" stroke="#B0AFA9" stroke-width="1"/>
+      <circle cx="418" cy="40" r="4.2" fill="#F7F7F5" stroke="#8F8E88" stroke-width="1.2"/>
+      <circle cx="480" cy="19" r="3" fill="#F7F7F5" stroke="#B0AFA9" stroke-width="1"/>
+      <circle cx="474" cy="58" r="3" fill="#F7F7F5" stroke="#B0AFA9" stroke-width="1"/>
+      <text x="508" y="88" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#8F8E88">aria-hidden="true"</text>
     </g>
 
     <!-- Characteristic bullets -->
-    <g transform="translate(16,178)" font-family="Inter, DejaVu Sans, system-ui, sans-serif" font-size="10" fill="#4A4944">
-      <text x="0" y="6">• Random or aesthetic node coordinates</text>
+    <g transform="translate(18,204)" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" fill="#4A4944">
+      <text x="0" y="0">• Random or aesthetic node coordinates</text>
       <text x="0" y="23">• No quantitative data encoding on edges</text>
-      <text x="0" y="40">• Marked aria-hidden=&quot;true&quot; (skip screen reader)</text>
-      <text x="0" y="57">• Low-opacity hairlines &amp; subtle ambient drift</text>
+      <text x="0" y="46">• Marked aria-hidden="true" (skip screen reader)</text>
+      <text x="0" y="69">• Low-opacity hairlines &amp; subtle ambient drift</text>
     </g>
   </g>
 
-  <!-- Center dashed vertical rule -->
-  <line x1="480" y1="78" x2="480" y2="320" stroke="#C6C5BF" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <!-- VS Divider -->
+  <line x1="22" y1="414" x2="274" y2="414" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="4 3"/>
+  <rect x="278" y="403" width="44" height="22" rx="11" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="300" y="418" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#6A6963">VS</text>
+  <line x1="326" y1="414" x2="578" y2="414" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="4 3"/>
 
-  <!-- RIGHT PANEL: Node-link Diagram / Network Graph -->
-  <g transform="translate(492,76)">
-    <rect width="440" height="246" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.8"/>
-    <text x="16" y="21" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" letter-spacing="0.9" fill="#1C1C1A">DATA VISUALIZATION</text>
-    <text x="16" y="39" font-family="Inter, DejaVu Sans, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">Node-link Diagram / Network Graph</text>
-    <text x="16" y="54" font-family="Inter, DejaVu Sans, system-ui, sans-serif" font-size="9.5" fill="#6A6963">Structured topology &amp; readable metrics</text>
-    <line x1="16" y1="63" x2="424" y2="63" stroke="#E5E5E0" stroke-width="0.6"/>
+  <!-- BOTTOM PANEL: Node-link Diagram / Network Graph -->
+  <g transform="translate(22,429)">
+    <rect width="556" height="284" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.9"/>
+    <text x="18" y="23" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="0.9" fill="#1C1C1A">DATA VISUALIZATION</text>
+    <text x="18" y="46" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="17.5" font-weight="700" fill="#1C1C1A">Node-link Diagram / Network Graph</text>
+    <text x="18" y="65" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" fill="#6A6963">Structured topology &amp; readable metrics</text>
+    <line x1="18" y1="75" x2="538" y2="75" stroke="#E5E5E0" stroke-width="0.8"/>
 
     <!-- Semantic network graph canvas -->
-    <g transform="translate(16,71)">
-      <rect width="408" height="90" fill="#F7F7F5" stroke="#E5E5E0" stroke-width="0.6"/>
+    <g transform="translate(18,86)">
+      <rect width="520" height="96" fill="#F7F7F5" stroke="#E5E5E0" stroke-width="0.7"/>
       <!-- Weighted directed edges -->
-      <line x1="88" y1="45" x2="184" y2="25" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arr)"/>
-      <line x1="88" y1="45" x2="184" y2="67" stroke="#6A6963" stroke-width="1.15" marker-end="url(#arrMuted)"/>
-      <line x1="210" y1="22" x2="314" y2="36" stroke="#1C1C1A" stroke-width="1.35" marker-end="url(#arr)"/>
-      <line x1="210" y1="69" x2="314" y2="48" stroke="#6A6963" stroke-width="0.95" stroke-dasharray="3 2" marker-end="url(#arrMuted)"/>
+      <line x1="104" y1="48" x2="232" y2="25" stroke="#1C1C1A" stroke-width="1.9" marker-end="url(#arr)"/>
+      <line x1="104" y1="48" x2="232" y2="72" stroke="#6A6963" stroke-width="1.35" marker-end="url(#arrMuted)"/>
+      <line x1="274" y1="22" x2="404" y2="41" stroke="#1C1C1A" stroke-width="1.6" marker-end="url(#arr)"/>
+      <line x1="274" y1="74" x2="404" y2="52" stroke="#6A6963" stroke-width="1.15" stroke-dasharray="4 2.5" marker-end="url(#arrMuted)"/>
 
       <!-- Edge weight labels -->
-      <rect x="122" y="21" width="28" height="12" rx="1" fill="#FFFFFF"/>
-      <text x="136" y="30" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="7.2" font-weight="700" fill="#1C1C1A">0.84</text>
-      <rect x="124" y="55" width="28" height="12" rx="1" fill="#FFFFFF"/>
-      <text x="138" y="64" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="7.2" fill="#6A6963">0.41</text>
-      <rect x="248" y="16" width="28" height="12" rx="1" fill="#FFFFFF"/>
-      <text x="262" y="25" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="7.2" font-weight="700" fill="#1C1C1A">0.62</text>
-      <rect x="248" y="56" width="28" height="12" rx="1" fill="#FFFFFF"/>
-      <text x="262" y="65" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="7.2" fill="#6A6963">0.29</text>
+      <rect x="148" y="21" width="38" height="17" rx="2" fill="#FFFFFF" stroke="#E5E5E0" stroke-width="0.6"/>
+      <text x="167" y="33" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">0.84</text>
+      <rect x="150" y="57" width="38" height="17" rx="2" fill="#FFFFFF" stroke="#E5E5E0" stroke-width="0.6"/>
+      <text x="169" y="69" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#6A6963">0.41</text>
+      <rect x="318" y="14" width="38" height="17" rx="2" fill="#FFFFFF" stroke="#E5E5E0" stroke-width="0.6"/>
+      <text x="337" y="26" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">0.62</text>
+      <rect x="318" y="58" width="38" height="17" rx="2" fill="#FFFFFF" stroke="#E5E5E0" stroke-width="0.6"/>
+      <text x="337" y="70" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#6A6963">0.29</text>
 
       <!-- Focus ring on API hub -->
-      <circle cx="72" cy="45" r="17" fill="none" stroke="#1C1C1A" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+      <circle cx="80" cy="48" r="24" fill="none" stroke="#1C1C1A" stroke-width="1.1" stroke-dasharray="3 2.5"/>
       <!-- API node (hub) -->
-      <circle cx="72" cy="45" r="12" fill="#1C1C1A"/>
-      <text x="72" y="48" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="7.6" font-weight="700" fill="#FFFFFF">API</text>
+      <circle cx="80" cy="48" r="18" fill="#1C1C1A"/>
+      <text x="80" y="52" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">API</text>
       <!-- Auth node -->
-      <circle cx="198" cy="22" r="10.5" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.6"/>
-      <text x="198" y="25" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="7" font-weight="700" fill="#1C1C1A">AUTH</text>
-      <!-- Cache node (diamond/rect semantic shape) -->
-      <rect x="187" y="59" width="22" height="20" rx="2" fill="#FFFFFF" stroke="#6A6963" stroke-width="1.2"/>
-      <text x="198" y="72" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="6.4" font-weight="600" fill="#4A4944">KV</text>
+      <circle cx="254" cy="22" r="17" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="2"/>
+      <text x="254" y="26" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">AUTH</text>
+      <!-- Cache node -->
+      <rect x="237" y="59" width="34" height="28" rx="3" fill="#FFFFFF" stroke="#6A6963" stroke-width="1.5"/>
+      <text x="254" y="77" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#4A4944">KV</text>
       <!-- DB node -->
-      <circle cx="330" cy="42" r="12" fill="#4A4944"/>
-      <text x="330" y="45" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="7.6" font-weight="700" fill="#FFFFFF">DB</text>
-      <!-- Accessible role tag -->
-      <text x="398" y="83" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="7.2" fill="#4A4944">role="img"</text>
+      <circle cx="426" cy="46" r="18" fill="#4A4944"/>
+      <text x="426" y="50" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">DB</text>
+      <text x="508" y="88" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#4A4944">role="img"</text>
     </g>
 
     <!-- Characteristic bullets -->
-    <g transform="translate(16,178)" font-family="Inter, DejaVu Sans, system-ui, sans-serif" font-size="10" fill="#1C1C1A">
-      <text x="0" y="6">• Semantic node size, shape &amp; active focus ring</text>
+    <g transform="translate(18,204)" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" fill="#1C1C1A">
+      <text x="0" y="0">• Semantic node size, shape &amp; active focus ring</text>
       <text x="0" y="23">• Labeled relationships &amp; edge weight values</text>
-      <text x="0" y="40">• Directional arrows or weighted stroke tiers</text>
-      <text x="0" y="57">• Accessible title/desc, keyboard focus &amp; legend</text>
+      <text x="0" y="46">• Directional arrows or weighted stroke tiers</text>
+      <text x="0" y="69">• Accessible title/desc, keyboard focus &amp; legend</text>
     </g>
   </g>
 
   <!-- Source line -->
-  <text x="28" y="340" font-family="DejaVu Sans Mono, monospace" font-size="8.6" font-weight="500" letter-spacing="0.8" fill="#8F8E88">COMPARISON MATRIX · DECORATIVE PLEXUS VS NETWORK GRAPH · DEV ARTISAN // JOURNAL</text>
+  <text x="22" y="738" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="500" letter-spacing="0.6" fill="#8F8E88">COMPARISON MATRIX · PLEXUS VS NETWORK GRAPH · DEV ARTISAN</text>
 </svg>

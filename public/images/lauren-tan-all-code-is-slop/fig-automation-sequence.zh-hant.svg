@@ -1,73 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-label="四階段自動化順序：不要自動化一個糟糕的迴圈">
-  <rect x="0" y="0" width="920" height="340" fill="#FAFAF9"/>
-  <rect x="12" y="12" width="896" height="316" rx="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
-  <text x="36" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" letter-spacing="1.2" fill="#8F8E88">FIGURE 02 // 自動化導入順序</text>
-  <text x="36" y="54" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="16" font-weight="700" fill="#111111">不要自動化一個糟糕的迴圈——先修好內迴圈再擴大規模</text>
-  <text x="36" y="70" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="10.5" fill="#6A6963">Lauren Tan 於 AI Engineer Code Summit 2026 演講建議的四階段導入順序</text>
-  <line x1="36" y1="82" x2="884" y2="82" stroke="#E5E5E5" stroke-width="0.9"/>
-  <rect x="36" y="100" width="194" height="114" rx="4" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="0.9"/>
-  <rect x="36" y="100" width="194" height="4" rx="1" fill="#807F79"/>
-  <text x="52" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#8F8E88">STAGE 01</text>
-  <text x="52" y="146" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="700" fill="#111111">先止血</text>
-  <text x="52" y="164" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="10" font-weight="600" fill="#4A4944">新增 Lint 規則</text>
-  <text x="52" y="182" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9" fill="#6A6963">用零 token 成本的診斷訊息</text>
-  <text x="52" y="195" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9" fill="#6A6963">攔截反覆發生的錯誤模式。</text>
-  <line x1="234" y1="157" x2="249" y2="157" stroke="#555555" stroke-width="1.2"/>
-  <polygon points="249,153 255,157 249,161" fill="#555555"/>
-  <rect x="254" y="100" width="194" height="114" rx="4" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="0.9"/>
-  <rect x="254" y="100" width="194" height="4" rx="1" fill="#5B5A55"/>
-  <text x="270" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#6A6963">STAGE 02</text>
-  <text x="270" y="146" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="700" fill="#111111">拔除雜草</text>
-  <text x="270" y="164" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="10" font-weight="600" fill="#4A4944">刪除不良範例</text>
-  <text x="270" y="182" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9" fill="#6A6963">清理舊的權宜寫法，避免</text>
-  <text x="270" y="195" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9" fill="#6A6963">Agent 繼續照抄不良範式。</text>
-  <line x1="452" y1="157" x2="467" y2="157" stroke="#555555" stroke-width="1.2"/>
-  <polygon points="467,153 473,157 467,161" fill="#555555"/>
-  <rect x="472" y="100" width="194" height="114" rx="4" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="0.9"/>
-  <rect x="472" y="100" width="194" height="4" rx="1" fill="#363632"/>
-  <text x="488" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#4A4944">STAGE 03</text>
-  <text x="488" y="146" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="700" fill="#111111">建立驗證機制</text>
-  <text x="488" y="164" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="10" font-weight="600" fill="#4A4944">執行期 + 形式化工具</text>
-  <text x="488" y="182" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9" fill="#6A6963">CDP 驅動、Bombadil 模糊測試</text>
-  <text x="488" y="195" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9" fill="#6A6963">以及 TLA+ / Lean 形式證明。</text>
-  <line x1="670" y1="157" x2="685" y2="157" stroke="#1C1C1A" stroke-width="1.2"/>
-  <polygon points="685,153 691,157 685,161" fill="#1C1C1A"/>
-  <rect x="690" y="100" width="194" height="114" rx="4" fill="#1C1C1A"/>
-  <text x="706" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#B0AFA9">STAGE 04</text>
-  <text x="706" y="146" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">最後才擴大規模</text>
-  <text x="706" y="164" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="10" font-weight="600" fill="#E5E5E0">自動化外迴圈</text>
-  <text x="706" y="182" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9" fill="#C6C5BF">確認內迴圈足夠可靠後，</text>
-  <text x="706" y="195" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9" fill="#C6C5BF">才啟動雲端 Agent 與自動觸發。</text>
-  <path d="M 787 214 L 787 228" fill="none" stroke="#999999" stroke-width="1" stroke-dasharray="3 2"/>
-  <polygon points="783.5,227 787,233 790.5,227" fill="#999999"/>
-  <rect x="36" y="234" width="848" height="60" rx="6" fill="#F4F3EF" stroke="#DEDDD6" stroke-width="0.9"/>
-  <text x="52" y="253" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.6" fill="#555555">外迴圈觸發來源（OUTER LOOP TRIGGERS）</text>
-  <rect x="52" y="261" width="54" height="22" rx="3" fill="#FFFFFF" stroke="#999999" stroke-width="0.8"/>
-  <text x="79" y="275.5" text-anchor="middle" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9.5" font-weight="600" fill="#111111">X</text>
-  <rect x="114" y="261" width="66" height="22" rx="3" fill="#FFFFFF" stroke="#999999" stroke-width="0.8"/>
-  <text x="147" y="275.5" text-anchor="middle" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9.5" font-weight="600" fill="#111111">Linear</text>
-  <rect x="188" y="261" width="64" height="22" rx="3" fill="#FFFFFF" stroke="#999999" stroke-width="0.8"/>
-  <text x="220" y="275.5" text-anchor="middle" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9.5" font-weight="600" fill="#111111">Slack</text>
-  <rect x="260" y="261" width="96" height="22" rx="3" fill="#FFFFFF" stroke="#999999" stroke-width="0.8"/>
-  <text x="308" y="275.5" text-anchor="middle" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9.5" font-weight="600" fill="#111111">發布新版</text>
-  <line x1="366" y1="272" x2="404" y2="272" stroke="#1C1C1A" stroke-width="1.2"/>
-  <polygon points="404,268.5 410,272 404,275.5" fill="#1C1C1A"/>
-  <text x="385" y="264" text-anchor="middle" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="7.6" fill="#8F8E88">驅動</text>
-  <text x="422" y="253" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.6" fill="#111111">內迴圈：單次變更（INNER LOOP）</text>
-  <rect x="422" y="261" width="84" height="22" rx="3" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.8"/>
-  <text x="464" y="275.5" text-anchor="middle" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9.5" font-weight="600" fill="#111111">修改</text>
-  <line x1="510" y1="272" x2="526" y2="272" stroke="#6A6963" stroke-width="1"/>
-  <polygon points="525,269 530,272 525,275" fill="#6A6963"/>
-  <rect x="532" y="261" width="84" height="22" rx="3" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.8"/>
-  <text x="574" y="275.5" text-anchor="middle" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9.5" font-weight="600" fill="#111111">檢查</text>
-  <line x1="620" y1="272" x2="636" y2="272" stroke="#6A6963" stroke-width="1"/>
-  <polygon points="635,269 640,272 635,275" fill="#6A6963"/>
-  <rect x="642" y="261" width="84" height="22" rx="3" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.8"/>
-  <text x="684" y="275.5" text-anchor="middle" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9.5" font-weight="600" fill="#111111">驗證</text>
-  <line x1="730" y1="272" x2="746" y2="272" stroke="#1C1C1A" stroke-width="1"/>
-  <polygon points="745,269 750,272 745,275" fill="#1C1C1A"/>
-  <rect x="752" y="261" width="116" height="22" rx="3" fill="#1C1C1A"/>
-  <text x="810" y="275.5" text-anchor="middle" font-family="Inter, Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">自動合併</text>
-  <line x1="36" y1="304" x2="884" y2="304" stroke="#E5E5E5" stroke-width="0.8"/>
-  <text x="36" y="319" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" letter-spacing="0.8" fill="#8F8E88">SOURCE: LAUREN TAN (@POTETO) · AI ENGINEER CODE SUMMIT 2026 ("GROK BOT OUTER LOOP")</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 864" width="600" height="864" role="img" aria-label="四階段自動化順序：不要自動化一個糟糕的迴圈">
+  <rect x="0" y="0" width="600" height="864" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="568" height="832" rx="10" fill="#FFFFFF" stroke="#D8D6CE" stroke-width="1"/>
+  <text x="36" y="44" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#7A7972">FIGURE 02 // 自動化導入順序</text>
+  <text x="36" y="74" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1C1C1A">不要自動化一個糟糕的迴圈——</text>
+  <text x="36" y="100" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1C1C1A">先修好內迴圈再擴大規模</text>
+  <text x="36" y="124" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#5B5A55">Lauren Tan 於 AI Engineer Code Summit 2026 建議的四階段順序</text>
+  <line x1="36" y1="140" x2="564" y2="140" stroke="#E0DED6" stroke-width="1"/>
+  <rect x="36" y="158" width="528" height="96" rx="6" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="1"/>
+  <rect x="36" y="158" width="6" height="96" rx="2" fill="#807F79"/>
+  <text x="56" y="182" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#7A7972">STAGE 01</text>
+  <text x="546" y="182" text-anchor="end" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#4A4944">新增 Lint 規則</text>
+  <text x="56" y="209" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#1C1C1A">先止血</text>
+  <text x="56" y="233" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" fill="#5B5A55">用零 token 成本的診斷訊息攔截反覆發生的錯誤模式。</text>
+  <line x1="300" y1="254" x2="300" y2="270" stroke="#5B5A55" stroke-width="1.4"/>
+  <polygon points="295,269 300,276 305,269" fill="#5B5A55"/>
+  <rect x="36" y="276" width="528" height="96" rx="6" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="1"/>
+  <rect x="36" y="276" width="6" height="96" rx="2" fill="#5B5A55"/>
+  <text x="56" y="300" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#5B5A55">STAGE 02</text>
+  <text x="546" y="300" text-anchor="end" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#4A4944">刪除不良範例</text>
+  <text x="56" y="327" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#1C1C1A">拔除雜草</text>
+  <text x="56" y="351" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" fill="#5B5A55">清理舊的權宜寫法，避免 Agent 繼續照抄不良範式。</text>
+  <line x1="300" y1="372" x2="300" y2="388" stroke="#363632" stroke-width="1.4"/>
+  <polygon points="295,387 300,394 305,387" fill="#363632"/>
+  <rect x="36" y="394" width="528" height="96" rx="6" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="1"/>
+  <rect x="36" y="394" width="6" height="96" rx="2" fill="#363632"/>
+  <text x="56" y="418" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#4A4944">STAGE 03</text>
+  <text x="546" y="418" text-anchor="end" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#363632">執行期 + 形式化工具</text>
+  <text x="56" y="445" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#1C1C1A">建立驗證機制</text>
+  <text x="56" y="469" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" fill="#5B5A55">CDP 驅動、Bombadil 模糊測試與 TLA+ / Lean 形式證明。</text>
+  <line x1="300" y1="490" x2="300" y2="506" stroke="#1C1C1A" stroke-width="1.4"/>
+  <polygon points="295,505 300,512 305,505" fill="#1C1C1A"/>
+  <rect x="36" y="512" width="528" height="96" rx="6" fill="#1C1C1A"/>
+  <text x="56" y="536" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#B8B7B1">STAGE 04</text>
+  <text x="546" y="536" text-anchor="end" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#E5E5E0">自動化外迴圈</text>
+  <text x="56" y="563" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">最後才擴大規模</text>
+  <text x="56" y="587" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" fill="#D5D4CE">確認內迴圈可靠後，才啟動雲端 Agent 與自動觸發。</text>
+  <line x1="300" y1="608" x2="300" y2="624" stroke="#7A7972" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <polygon points="295.5,622 300,628 304.5,622" fill="#7A7972"/>
+  <rect x="36" y="628" width="528" height="152" rx="8" fill="#F4F3EF" stroke="#D8D6CE" stroke-width="1"/>
+  <text x="52" y="651" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#4A4944">外迴圈觸發來源（OUTER LOOP TRIGGERS）</text>
+  <rect x="52" y="661" width="76" height="30" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="0.9"/>
+  <text x="90" y="681" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" font-weight="600" fill="#1C1C1A">X</text>
+  <rect x="140" y="661" width="110" height="30" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="0.9"/>
+  <text x="195" y="681" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" font-weight="600" fill="#1C1C1A">Linear</text>
+  <rect x="262" y="661" width="104" height="30" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="0.9"/>
+  <text x="314" y="681" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" font-weight="600" fill="#1C1C1A">Slack</text>
+  <rect x="378" y="661" width="170" height="30" rx="4" fill="#FFFFFF" stroke="#999999" stroke-width="0.9"/>
+  <text x="463" y="681" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" font-weight="600" fill="#1C1C1A">發布新版</text>
+  <line x1="300" y1="691" x2="300" y2="709" stroke="#1C1C1A" stroke-width="1.3"/>
+  <polygon points="295.5,708 300,715 304.5,708" fill="#1C1C1A"/>
+  <text x="314" y="707" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="600" fill="#6A6963">驅動</text>
+  <text x="52" y="727" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#1C1C1A">內迴圈：單次變更（INNER LOOP）</text>
+  <rect x="52" y="737" width="96" height="30" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="100" y="757" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" font-weight="600" fill="#1C1C1A">修改</text>
+  <line x1="151" y1="752" x2="162" y2="752" stroke="#5B5A55" stroke-width="1.2"/>
+  <polygon points="161,748 167,752 161,756" fill="#5B5A55"/>
+  <rect x="168" y="737" width="96" height="30" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="216" y="757" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" font-weight="600" fill="#1C1C1A">檢查</text>
+  <line x1="267" y1="752" x2="278" y2="752" stroke="#5B5A55" stroke-width="1.2"/>
+  <polygon points="277,748 283,752 277,756" fill="#5B5A55"/>
+  <rect x="284" y="737" width="96" height="30" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="332" y="757" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" font-weight="600" fill="#1C1C1A">驗證</text>
+  <line x1="383" y1="752" x2="394" y2="752" stroke="#1C1C1A" stroke-width="1.2"/>
+  <polygon points="393,748 399,752 393,756" fill="#1C1C1A"/>
+  <rect x="400" y="737" width="148" height="30" rx="4" fill="#1C1C1A"/>
+  <text x="474" y="757" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">自動合併</text>
+  <line x1="36" y1="796" x2="564" y2="796" stroke="#E0DED6" stroke-width="0.9"/>
+  <text x="36" y="816" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6A6963">SOURCE: LAUREN TAN (@POTETO) · AI ENGINEER CODE SUMMIT 2026</text>
+  <text x="36" y="833" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#8F8E88">TALK: "GROK BOT OUTER LOOP"</text>
 </svg>

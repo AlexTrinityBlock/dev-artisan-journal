@@ -1,83 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" role="img" aria-label="五层倒置信任金字塔与七层确定性工程对照图">
-  <rect x="0" y="0" width="920" height="440" fill="#FAFAF9"/>
-  <rect x="12" y="12" width="896" height="416" rx="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
-  <text x="36" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" letter-spacing="1.2" fill="#8F8E88">FIGURE 01 // 确定性护栏对照</text>
-  <text x="36" y="54" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#111111">将 Agent 判断力下沉为你拥有的确定性代码与工具</text>
-  <text x="36" y="70" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#6A6963">对照 Lauren Tan 的 AI Engineer 演讲五层金字塔（左）与 X 七层确定性工程清单（右）</text>
-  <line x1="36" y1="82" x2="884" y2="82" stroke="#E5E5E5" stroke-width="0.9"/>
-  <text x="208" y="102" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#555555">演讲 // 倒置信任金字塔（5 层）</text>
-  <text x="460" y="102" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#555555">X 帖子 // 确定性工程 7 层清单</text>
-  <polygon points="36,118 380,118 364,166 52,166" fill="#1C1C1A"/>
-  <text x="208" y="139" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">1. 代码库（Codebase）</text>
-  <text x="208" y="155" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" fill="#D8D7D1">干净 API · 代码就是记忆</text>
-  <polygon points="56,172 360,172 344,220 72,220" fill="#363632"/>
-  <text x="208" y="193" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">2. 静态分析（Static Analysis）</text>
-  <text x="208" y="209" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" fill="#D8D7D1">Lint · 类型 · 编译器 · 测试 · CI</text>
-  <polygon points="76,226 340,226 324,274 92,274" fill="#5B5A55"/>
-  <text x="208" y="247" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">3. 验证（Verification）</text>
-  <text x="208" y="263" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" fill="#E5E5E0">形式化验证 + 运行时验证</text>
-  <polygon points="96,280 320,280 304,328 112,328" fill="#E8E7E2" stroke="#999999" stroke-width="0.9"/>
-  <text x="208" y="301" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#111111">4. 文字规范（Prose）</text>
-  <text x="208" y="317" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="9" fill="#555555">规则 · Skills · AGENTS.md</text>
-  <polygon points="116,334 300,334 284,382 132,382" fill="#FFFFFF" stroke="#111111" stroke-width="1" stroke-dasharray="3 2"/>
-  <text x="208" y="355" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#111111">5. 人工审查</text>
-  <text x="208" y="371" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="8.8" fill="#555555">成本最高 · 最窄尖端</text>
-  <path d="M 372 142 C 412 142, 420 134.5, 456 134.5" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
-  <path d="M 352 196 C 398 196, 418 173, 456 173" fill="none" stroke="#4A4944" stroke-width="1"/>
-  <path d="M 352 196 C 398 196, 418 211.5, 456 211.5" fill="none" stroke="#4A4944" stroke-width="1"/>
-  <path d="M 332 250 L 456 250" fill="none" stroke="#6A6963" stroke-width="1"/>
-  <path d="M 332 250 C 392 250, 416 288.5, 456 288.5" fill="none" stroke="#6A6963" stroke-width="1"/>
-  <path d="M 332 250 C 392 250, 416 327, 456 327" fill="none" stroke="#6A6963" stroke-width="1"/>
-  <path d="M 312 304 C 382 304, 414 360, 456 360" fill="none" stroke="#777772" stroke-width="0.9" stroke-dasharray="3 2.5"/>
-  <path d="M 292 358 C 360 358, 404 371, 456 371" fill="none" stroke="#111111" stroke-width="0.9" stroke-dasharray="3 2.5"/>
-  <circle cx="372" cy="142" r="2.2" fill="#1C1C1A"/>
-  <circle cx="352" cy="196" r="2.2" fill="#4A4944"/>
-  <circle cx="332" cy="250" r="2.2" fill="#6A6963"/>
-  <circle cx="312" cy="304" r="2.2" fill="#777772"/>
-  <circle cx="292" cy="358" r="2.2" fill="#111111"/>
-  <rect x="460" y="118" width="326" height="33" rx="3" fill="#FAFAF9" stroke="#1C1C1A" stroke-width="0.9"/>
-  <rect x="460" y="118" width="4" height="33" rx="1" fill="#1C1C1A"/>
-  <text x="474" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">L1</text>
-  <text x="496" y="133" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#111111">代码库形状</text>
-  <text x="496" y="145" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="8.6" fill="#6A6963">类型系统 · 深模块 · AST codemod · 删除死代码</text>
-  <rect x="460" y="156.5" width="326" height="33" rx="3" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="0.9"/>
-  <rect x="460" y="156.5" width="4" height="33" rx="1" fill="#363632"/>
-  <text x="474" y="176.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#363632">L2</text>
-  <text x="496" y="171.5" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#111111">静态分析</text>
-  <text x="496" y="183.5" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="8.6" fill="#6A6963">自定义 Lint 规则 · 类型检查 · 导入边界规范</text>
-  <rect x="460" y="195" width="326" height="33" rx="3" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="0.9"/>
-  <rect x="460" y="195" width="4" height="33" rx="1" fill="#4A4944"/>
-  <text x="474" y="215" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#4A4944">L3</text>
-  <text x="496" y="210" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#111111">测试</text>
-  <text x="496" y="222" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="8.6" fill="#6A6963">E2E · 黄金快照 · 属性测试 · 模糊测试 · 变异测试</text>
-  <rect x="460" y="233.5" width="326" height="33" rx="3" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="0.9"/>
-  <rect x="460" y="233.5" width="4" height="33" rx="1" fill="#5B5A55"/>
-  <text x="474" y="253.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#5B5A55">L4</text>
-  <text x="496" y="248.5" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#111111">形式化方法</text>
-  <text x="496" y="260.5" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="8.6" fill="#6A6963">TLA+ · Lean / Coq · Z3 SMT 求解器 · 契约设计</text>
-  <rect x="460" y="272" width="326" height="33" rx="3" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="0.9"/>
-  <rect x="460" y="272" width="4" height="33" rx="1" fill="#6A6963"/>
-  <text x="474" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#6A6963">L5</text>
-  <text x="496" y="287" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#111111">运行时检查</text>
-  <text x="496" y="299" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="8.6" fill="#6A6963">断言 · 确定性模拟 · 金丝雀发布 · 追踪 · 功能标志</text>
-  <rect x="460" y="310.5" width="326" height="33" rx="3" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="0.9"/>
-  <rect x="460" y="310.5" width="4" height="33" rx="1" fill="#807F79"/>
-  <text x="474" y="330.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#6A6963">L6</text>
-  <text x="496" y="325.5" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#111111">反馈循环</text>
-  <text x="496" y="337.5" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="8.6" fill="#6A6963">CI 门禁 · 密封构建 · 沙盒环境 · 快速验证循环</text>
-  <line x1="460" y1="346.3" x2="884" y2="346.3" stroke="#999999" stroke-width="0.8" stroke-dasharray="3 3"/>
-  <rect x="460" y="349" width="326" height="33" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="0.9" stroke-dasharray="3 2"/>
-  <text x="474" y="369" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#111111">L7</text>
-  <text x="496" y="364" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#111111">Agent 判断力</text>
-  <text x="496" y="376" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="8.6" fill="#555555">规则 · Skills · 提示词 · 审查（须以 eval 验证）</text>
-  <path d="M 794 118 L 800 118 L 800 343.5 L 794 343.5" fill="none" stroke="#1C1C1A" stroke-width="1"/>
-  <text x="808" y="220" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="9" font-weight="700" fill="#111111">第 1–6 层</text>
-  <text x="808" y="233" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="8.4" fill="#555555">确定性代码</text>
-  <text x="808" y="244" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="8.4" fill="#555555">与自有工具</text>
-  <text x="808" y="257" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="7.8" fill="#8F8E88">零供应商绑定</text>
-  <path d="M 794 349 L 800 349 L 800 382 L 794 382" fill="none" stroke="#999999" stroke-width="1"/>
-  <text x="808" y="363" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="8.6" font-weight="700" fill="#111111">第 7 层</text>
-  <text x="808" y="375" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="8.2" fill="#555555">需要 eval</text>
-  <line x1="36" y1="395" x2="884" y2="395" stroke="#E5E5E5" stroke-width="0.8"/>
-  <text x="36" y="412" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" letter-spacing="0.8" fill="#8F8E88">SOURCE: LAUREN TAN (@POTETO) · AI ENGINEER CODE SUMMIT 2026 &amp; X CHECKLIST (DEC 7, 2026)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 984" width="600" height="984" role="img" aria-label="五层倒置信任金字塔与七层确定性工程对照图">
+  <rect x="0" y="0" width="600" height="984" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="568" height="952" rx="10" fill="#FFFFFF" stroke="#D8D6CE" stroke-width="1"/>
+  <text x="36" y="44" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#7A7972">FIGURE 01 // 确定性护栏对照</text>
+  <text x="36" y="74" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1C1C1A">将 Agent 判断力下沉为</text>
+  <text x="36" y="100" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1C1C1A">你拥有的确定性代码与工具</text>
+  <text x="36" y="124" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#5B5A55">对照演讲五层金字塔（上）与 X 七层确定性工程清单（下）</text>
+  <line x1="36" y1="140" x2="564" y2="140" stroke="#E0DED6" stroke-width="1"/>
+  <text x="300" y="162" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5" fill="#4A4944">演讲 // 倒置信任金字塔（5 层）</text>
+  <polygon points="36,174 564,174 544,226 56,226" fill="#1C1C1A"/>
+  <text x="300" y="197" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">1. 代码库（Codebase）</text>
+  <text x="300" y="216" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#D8D7D1">干净 API · 代码就是记忆</text>
+  <polygon points="60,232 540,232 520,284 80,284" fill="#363632"/>
+  <text x="300" y="255" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">2. 静态分析（Static Analysis）</text>
+  <text x="300" y="274" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#D8D7D1">Lint · 类型 · 编译器 · 测试 · CI</text>
+  <polygon points="84,290 516,290 496,342 104,342" fill="#5B5A55"/>
+  <text x="300" y="313" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">3. 验证（Verification）</text>
+  <text x="300" y="332" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#E5E5E0">形式化验证 + 运行时验证</text>
+  <polygon points="108,348 492,348 472,400 128,400" fill="#E8E7E2" stroke="#999999" stroke-width="1"/>
+  <text x="300" y="371" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">4. 文字规范（Prose）</text>
+  <text x="300" y="390" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#4A4944">规则 · Skills · AGENTS.md</text>
+  <polygon points="132,406 468,406 448,458 152,458" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="300" y="429" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">5. 人工审查</text>
+  <text x="300" y="448" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#4A4944">成本最高 · 最窄尖端</text>
+  <text x="36" y="486" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#4A4944">X 帖子 // 确定性工程 7 层清单</text>
+  <text x="564" y="486" text-anchor="end" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="600" fill="#7A7972">对应层级</text>
+  <rect x="36" y="498" width="528" height="48" rx="4" fill="#FAFAF9" stroke="#1C1C1A" stroke-width="1"/>
+  <rect x="36" y="498" width="6" height="48" rx="2" fill="#1C1C1A"/>
+  <text x="54" y="527" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#1C1C1A">L1</text>
+  <text x="84" y="518" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">代码库形状</text>
+  <text x="550" y="518" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#5B5A55">← T1</text>
+  <text x="84" y="537" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#5B5A55">类型系统 · 深模块 · AST codemod · 删除死代码</text>
+  <rect x="36" y="552" width="528" height="48" rx="4" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="1"/>
+  <rect x="36" y="552" width="6" height="48" rx="2" fill="#363632"/>
+  <text x="54" y="581" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#363632">L2</text>
+  <text x="84" y="572" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">静态分析</text>
+  <text x="550" y="572" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#5B5A55">← T2</text>
+  <text x="84" y="591" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#5B5A55">自定义 Lint 规则 · 类型检查 · 导入边界规范</text>
+  <rect x="36" y="606" width="528" height="48" rx="4" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="1"/>
+  <rect x="36" y="606" width="6" height="48" rx="2" fill="#4A4944"/>
+  <text x="54" y="635" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#4A4944">L3</text>
+  <text x="84" y="626" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">测试</text>
+  <text x="550" y="626" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#5B5A55">← T2</text>
+  <text x="84" y="645" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#5B5A55">E2E · 黄金快照 · 属性测试 · 模糊测试 · 变异测试</text>
+  <rect x="36" y="660" width="528" height="48" rx="4" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="1"/>
+  <rect x="36" y="660" width="6" height="48" rx="2" fill="#5B5A55"/>
+  <text x="54" y="689" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#5B5A55">L4</text>
+  <text x="84" y="680" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">形式化方法</text>
+  <text x="550" y="680" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#5B5A55">← T3</text>
+  <text x="84" y="699" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#5B5A55">TLA+ · Lean / Coq · Z3 SMT 求解器 · 契约设计</text>
+  <rect x="36" y="714" width="528" height="48" rx="4" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="1"/>
+  <rect x="36" y="714" width="6" height="48" rx="2" fill="#6A6963"/>
+  <text x="54" y="743" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#6A6963">L5</text>
+  <text x="84" y="734" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">运行时检查</text>
+  <text x="550" y="734" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#5B5A55">← T3</text>
+  <text x="84" y="753" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#5B5A55">断言 · 确定性模拟 · 金丝雀发布 · 追踪 · 功能标志</text>
+  <rect x="36" y="768" width="528" height="48" rx="4" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="1"/>
+  <rect x="36" y="768" width="6" height="48" rx="2" fill="#807F79"/>
+  <text x="54" y="797" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#6A6963">L6</text>
+  <text x="84" y="788" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">反馈循环</text>
+  <text x="550" y="788" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#5B5A55">← T3</text>
+  <text x="84" y="807" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#5B5A55">CI 门禁 · 密封构建 · 沙盒环境 · 快速验证循环</text>
+  <line x1="36" y1="827" x2="564" y2="827" stroke="#999999" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="36" y="844" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="600" fill="#4A4944">第 1–6 层：确定性代码与自有工具（零供应商绑定）</text>
+  <text x="564" y="844" text-anchor="end" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="600" fill="#7A7972">第 7 层：需要 eval</text>
+  <rect x="36" y="854" width="528" height="48" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="54" y="883" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#1C1C1A">L7</text>
+  <text x="84" y="874" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">Agent 判断力</text>
+  <text x="550" y="874" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#5B5A55">← T4–T5</text>
+  <text x="84" y="893" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#4A4944">规则 · Skills · 提示词 · 审查（须以 eval 验证）</text>
+  <line x1="36" y1="918" x2="564" y2="918" stroke="#E0DED6" stroke-width="0.9"/>
+  <text x="36" y="938" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6A6963">SOURCE: LAUREN TAN (@POTETO) · AI ENGINEER CODE SUMMIT 2026</text>
+  <text x="36" y="954" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#8F8E88">&amp; X CHECKLIST (DEC 7, 2026)</text>
 </svg>

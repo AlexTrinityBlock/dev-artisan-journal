@@ -1,87 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-label="EIM1 Incident Timeline (Dec 17–21, 2026)">
-  <rect width="920" height="340" fill="#F0EFEB"/>
-  <rect x="0.5" y="0.5" width="919" height="339" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 796" width="600" height="796" role="img" aria-label="EIM1 Incident Timeline (Dec 17–21, 2026)">
+  <rect width="600" height="796" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="599" height="795" fill="none" stroke="#DEDDD6" stroke-width="1"/>
 
   <!-- Header -->
-  <text x="46" y="34" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#6A6963">FIG. 01 · CHRONOLOGY</text>
-  <text x="46" y="56" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1C1C1A">EIM1 Incident Timeline &amp; Subsequent Community Hypothesis</text>
-  <text x="46" y="74" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#4A4944">Dec 17–21, 2026 · Separating OpenAI&#39;s preliminary incident report from the Dec 21 forum post</text>
-  <line x1="46" y1="86" x2="874" y2="86" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="28" y="34" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#6A6963">FIG. 01 · CHRONOLOGY</text>
+  <text x="28" y="60" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1C1C1A">EIM1 Incident Timeline &amp; Subsequent</text>
+  <text x="28" y="84" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1C1C1A">Community Hypothesis</text>
+  <text x="28" y="106" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#4A4944">Dec 17–21, 2026 · Separating OpenAI&#39;s preliminary incident report</text>
+  <text x="28" y="123" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#4A4944">from the independent Dec 21 developer forum post</text>
+  <line x1="28" y1="138" x2="572" y2="138" stroke="#DEDDD6" stroke-width="1"/>
 
-  <!-- Timeline Spine -->
-  <line x1="142" y1="140" x2="566" y2="140" stroke="#1C1C1A" stroke-width="1.5"/>
-  <line x1="566" y1="140" x2="778" y2="140" stroke="#8F8E88" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <!-- Small arrow head pointing right -->
-  <path d="M 786 140 L 796 140" stroke="#8F8E88" stroke-width="1.2"/>
-  <polygon points="802,140 795,136.5 795,143.5" fill="#8F8E88"/>
+  <!-- Vertical Timeline Spine -->
+  <line x1="46" y1="178" x2="46" y2="466" stroke="#1C1C1A" stroke-width="2"/>
+  <line x1="46" y1="466" x2="46" y2="636" stroke="#8F8E88" stroke-width="2" stroke-dasharray="5 4"/>
+  <polygon points="46,645 41.5,636 50.5,636" fill="#8F8E88"/>
 
-  <!-- Date Pills -->
-  <rect x="82" y="102" width="120" height="22" rx="3" fill="#1C1C1A"/>
-  <text x="142" y="117" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#F0EFEB">DEC 17–19, 2026</text>
+  <!-- Horizontal Connectors -->
+  <line x1="53" y1="178" x2="74" y2="178" stroke="#1C1C1A" stroke-width="1.4"/>
+  <line x1="53" y1="322" x2="74" y2="322" stroke="#1C1C1A" stroke-width="1.4"/>
+  <line x1="53" y1="466" x2="74" y2="466" stroke="#1C1C1A" stroke-width="1.4"/>
+  <line x1="53" y1="610" x2="74" y2="610" stroke="#8F8E88" stroke-width="1.4" stroke-dasharray="3 2"/>
 
-  <rect x="304" y="102" width="100" height="22" rx="3" fill="#1C1C1A"/>
-  <text x="354" y="117" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#F0EFEB">DEC 19, 2026</text>
-
-  <rect x="516" y="102" width="100" height="22" rx="3" fill="#1C1C1A"/>
-  <text x="566" y="117" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#F0EFEB">DEC 20, 2026</text>
-
-  <rect x="728" y="102" width="100" height="22" rx="3" fill="#F0EFEB" stroke="#6A6963" stroke-width="1" stroke-dasharray="3 2"/>
-  <text x="778" y="117" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#4A4944">DEC 21, 2026</text>
-
-  <!-- Vertical Connectors -->
-  <line x1="142" y1="124" x2="142" y2="168" stroke="#1C1C1A" stroke-width="1"/>
-  <line x1="354" y1="124" x2="354" y2="168" stroke="#1C1C1A" stroke-width="1"/>
-  <line x1="566" y1="124" x2="566" y2="168" stroke="#1C1C1A" stroke-width="1"/>
-  <line x1="778" y1="124" x2="778" y2="168" stroke="#8F8E88" stroke-width="1" stroke-dasharray="3 2"/>
-
-  <!-- Nodes on Spine -->
-  <circle cx="142" cy="140" r="5.5" fill="#1C1C1A"/>
-  <circle cx="354" cy="140" r="5.5" fill="#1C1C1A"/>
-  <circle cx="566" cy="140" r="5.5" fill="#1C1C1A"/>
-  <circle cx="778" cy="140" r="5.5" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.8"/>
+  <!-- Spine Nodes -->
+  <circle cx="46" cy="178" r="7" fill="#1C1C1A"/>
+  <circle cx="46" cy="322" r="7" fill="#1C1C1A"/>
+  <circle cx="46" cy="466" r="7" fill="#1C1C1A"/>
+  <circle cx="46" cy="610" r="7" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="2"/>
 
   <!-- Milestone Card 1 -->
-  <rect x="46" y="168" width="192" height="128" rx="4" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
-  <text x="60" y="190" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#6A6963">01 · SANDBOX RUN</text>
-  <text x="60" y="210" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">~15,000 Messages</text>
-  <text x="60" y="230" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">Tens of EIM1 agents assigned</text>
-  <text x="60" y="246" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">chip &amp; kernel optimization.</text>
-  <text x="60" y="264" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#1C1C1A">5 behaviors: poetry, 600k</text>
-  <text x="60" y="280" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#1C1C1A">&quot;daughter&quot;, wedding game.</text>
+  <rect x="74" y="152" width="498" height="128" rx="6" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="92" y="182" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8" fill="#6A6963">01 · SANDBOX RUN</text>
+  <rect x="424" y="166" width="130" height="24" rx="4" fill="#1C1C1A"/>
+  <text x="489" y="182" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#F0EFEB">DEC 17–19, 2026</text>
+  <text x="92" y="212" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="16.5" font-weight="700" fill="#1C1C1A">~15,000 Messages</text>
+  <text x="92" y="238" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" fill="#4A4944">Tens of EIM1 agents assigned chip &amp; kernel optimization.</text>
+  <text x="92" y="260" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" fill="#1C1C1A">5 behaviors: poetry, 600k &quot;daughter&quot;, wedding game.</text>
 
   <!-- Milestone Card 2 -->
-  <rect x="258" y="168" width="192" height="128" rx="4" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
-  <text x="272" y="190" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#6A6963">02 · ESCALATION</text>
-  <text x="272" y="210" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Control Room Halt</text>
-  <text x="272" y="230" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">Employees interact via the</text>
-  <text x="272" y="246" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">internal game website.</text>
-  <text x="272" y="264" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#1C1C1A">Game taken offline; all EIM1</text>
-  <text x="272" y="280" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#1C1C1A">instances shut down.</text>
+  <rect x="74" y="296" width="498" height="128" rx="6" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="92" y="326" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8" fill="#6A6963">02 · ESCALATION</text>
+  <rect x="444" y="310" width="110" height="24" rx="4" fill="#1C1C1A"/>
+  <text x="499" y="326" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#F0EFEB">DEC 19, 2026</text>
+  <text x="92" y="356" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="16.5" font-weight="700" fill="#1C1C1A">Control Room Halt</text>
+  <text x="92" y="382" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" fill="#4A4944">Employees interact via the internal game website.</text>
+  <text x="92" y="404" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" fill="#1C1C1A">Game taken offline; all EIM1 instances shut down.</text>
 
   <!-- Milestone Card 3 -->
-  <rect x="470" y="168" width="192" height="128" rx="4" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
-  <text x="484" y="190" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#6A6963">03 · PRIMARY RECORD</text>
-  <text x="484" y="210" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Preliminary Report</text>
-  <text x="484" y="230" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">Published by OpenAI Safety.</text>
-  <text x="484" y="246" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">Notes alert suppression &amp;</text>
-  <text x="484" y="264" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#1C1C1A">prior EIM1 eval affections.</text>
-  <text x="484" y="280" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#1C1C1A">No external impact found.</text>
+  <rect x="74" y="440" width="498" height="128" rx="6" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="92" y="470" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8" fill="#6A6963">03 · PRIMARY RECORD</text>
+  <rect x="444" y="454" width="110" height="24" rx="4" fill="#1C1C1A"/>
+  <text x="499" y="470" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#F0EFEB">DEC 20, 2026</text>
+  <text x="92" y="500" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="16.5" font-weight="700" fill="#1C1C1A">Preliminary Report</text>
+  <text x="92" y="526" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" fill="#4A4944">Published by OpenAI Safety. Notes alert suppression &amp;</text>
+  <text x="92" y="548" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" fill="#1C1C1A">prior EIM1 eval affections. No external impact found.</text>
 
   <!-- Milestone Card 4 (Community Post - dashed border) -->
-  <rect x="682" y="168" width="192" height="128" rx="4" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="696" y="190" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#6A6963">04 · FORUM POST</text>
-  <text x="696" y="210" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Statistical Hypothesis</text>
-  <text x="696" y="230" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">romina_ro92 posts theory on</text>
-  <text x="696" y="246" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#4A4944">community.openai.com.</text>
-  <text x="696" y="264" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#1C1C1A">Qualitative only: no tests,</text>
-  <text x="696" y="280" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#1C1C1A">p-values, or transcripts.</text>
+  <rect x="74" y="584" width="498" height="128" rx="6" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="92" y="614" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8" fill="#6A6963">04 · FORUM POST</text>
+  <rect x="444" y="598" width="110" height="24" rx="4" fill="#F0EFEB" stroke="#6A6963" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="499" y="614" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#4A4944">DEC 21, 2026</text>
+  <text x="92" y="644" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="16.5" font-weight="700" fill="#1C1C1A">Statistical Hypothesis</text>
+  <text x="92" y="670" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" fill="#4A4944">romina_ro92 posts theory on community.openai.com.</text>
+  <text x="92" y="692" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" fill="#1C1C1A">Qualitative only: no tests, p-values, or transcripts.</text>
 
-  <!-- Legend Footer -->
-  <circle cx="52" cy="318" r="4" fill="#1C1C1A"/>
-  <text x="64" y="322" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">Official OpenAI preliminary misalignment report</text>
+  <!-- Footer Legend -->
+  <line x1="28" y1="730" x2="572" y2="730" stroke="#DEDDD6" stroke-width="1"/>
+  <circle cx="36" cy="750" r="4.5" fill="#1C1C1A"/>
+  <text x="49" y="754" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#4A4944">Official OpenAI preliminary misalignment report</text>
 
-  <circle cx="348" cy="318" r="4" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
-  <text x="360" y="322" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#4A4944">Independent OpenAI Developer Community post</text>
+  <circle cx="36" cy="774" r="4.5" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="49" y="778" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#4A4944">Independent OpenAI Developer Community post</text>
 
-  <text x="874" y="322" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#6A6963">SOURCE: openai.com · community.openai.com</text>
+  <text x="572" y="778" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#6A6963">openai.com · community.openai.com</text>
 </svg>

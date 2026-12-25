@@ -76,7 +76,7 @@ cardImageAlt: "Lauren Tan 在 AI Engineer Code Summit 2026 演講 All Code Is Sl
 
 <figure class="mfig"><img src="/images/lauren-tan-all-code-is-slop/slide-trust-pyramid.avif" alt="Lauren Tan 官方投影片繪製的倒信任金字塔，由上而下依序為程式碼庫、靜態分析、驗證、散文規則與人工審查" loading="lazy" decoding="async" /><figcaption><strong>圖 5 — 官方倒信任金字塔投影片。</strong>信任與槓桿應該由具備確定性的程式碼結構、靜態分析與驗證層來承擔，而非過度依賴散文與人工審查。來源：<em>Lauren Tan / AI Engineer Code Summit 2026</em>。</figcaption></figure>
 
-<figure class="mfig"><img src="/images/lauren-tan-all-code-is-slop/fig-trust-pyramid.zh-hant.svg" alt="倒信任金字塔編輯插圖，以單色資訊圖呈現五層的確定性、成本與分工" loading="lazy" decoding="async" /><figcaption><strong>圖 6 — 倒信任金字塔結構拆解。</strong>越上層的規則在通過時幾乎零 Token 成本且具確定性；越下層則在每次修改時持續消耗人類或模型的判斷力。</figcaption></figure>
+<figure class="mfig"><img src="/images/lauren-tan-all-code-is-slop/fig-trust-pyramid.zh-hant.svg" width="600" height="984" alt="倒信任金字塔編輯插圖，以單色資訊圖呈現五層的確定性、成本與分工" loading="lazy" decoding="async" /><figcaption><strong>圖 6 — 倒信任金字塔結構拆解。</strong>越上層的規則在通過時幾乎零 Token 成本且具確定性；越下層則在每次修改時持續消耗人類或模型的判斷力。</figcaption></figure>
 
 ---
 
@@ -163,7 +163,7 @@ Lauren Tan 的反制非常果決：
 3. **建驗證（Build verification）：** 提供執行期與形式驗證工具，讓「單一變更的內迴路」可靠自證。
 4. **最後才擴展（Scale last）：** 內迴路穩定後，才接上自動化觸發器與平行雲端代理。
 
-<figure class="mfig"><img src="/images/lauren-tan-all-code-is-slop/fig-automation-sequence.zh-hant.svg" alt="四步驟自動化順序編輯插圖：先止血、除雜草、建驗證、最後才擴展" loading="lazy" decoding="async" /><figcaption><strong>圖 13 — 別自動化一條爛迴路。</strong>平行代理只會放大內迴路的既有品質；先補齊靜態檢查、清理壞範例並完成單次變更驗證，最後才接自動化觸發器。</figcaption></figure>
+<figure class="mfig"><img src="/images/lauren-tan-all-code-is-slop/fig-automation-sequence.zh-hant.svg" width="600" height="864" alt="四步驟自動化順序編輯插圖：先止血、除雜草、建驗證、最後才擴展" loading="lazy" decoding="async" /><figcaption><strong>圖 13 — 別自動化一條爛迴路。</strong>平行代理只會放大內迴路的既有品質；先補齊靜態檢查、清理壞範例並完成單次變更驗證，最後才接自動化觸發器。</figcaption></figure>
 
 當內迴路足夠堅固後，SpaceXSI 的 **Grok Bot 外迴路** 就能安全地自動運轉。外部觸發訊號來自 **X 回饋、Linear 工單、Slack 訊息、排程任務、監控警報，或是「切出新版本（cut a release）」**。切版會自動啟動一個 **Cursor 專案**，跑起新版本並像真實使用者一樣進行模糊測試；每抓到一個 Bug 就自動開修補 PR 並**自動合併**——之所以敢這麼做，全因每個補丁都必須通過 Dune 邊界、靜態檢查與執行期驗證。
 

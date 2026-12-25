@@ -94,7 +94,7 @@ All 47 vector primitives live inside a single `viewBox="80 5 500 200"` (`min-x m
 - **Layer 3 — Hover Query Overlay (`.kg-q.kg-q--full`)**: **3** `.kg-qe` query edges (`--i:0..2`) and **4** `.kg-qn` query nodes (`--i:0..3`) stacked directly above the base mesh, tracing the four-node path `(218, 140) → (292, 104) → (360, 64) → (486, 100)`.
 
 <figure class="mfig">
-  <img src="/images/plexus-constellation-svg/fig01-constellation-layers.svg" alt="Monochrome editorial diagram decomposing the SVG constellation into three stacked layers: .kg-a anchor cluster with 7 edges and 7 circles, .kg-f field and relation mesh with 14 edges and 12 circles, and .kg-q hover query overlay with 3 edges and 4 nodes" loading="lazy" />
+  <img src="/images/plexus-constellation-svg/fig01-constellation-layers.svg" alt="Monochrome editorial diagram decomposing the SVG constellation into three stacked layers: .kg-a anchor cluster with 7 edges and 7 circles, .kg-f field and relation mesh with 14 edges and 12 circles, and .kg-q hover query overlay with 3 edges and 4 nodes" width="600" height="860" loading="lazy" />
   <figcaption>Figure 1 — Three-layer SVG anatomy of the constellation demo (<code>viewBox="80 5 500 200"</code>). Separating base structure (<code>.kg-a</code> + <code>.kg-f</code>, 21 edges / 19 circles) from the interactive overlay (<code>.kg-q</code>, 3 edges / 4 nodes) keeps stroke highlighting crisp without mutating DOM attributes or redrawing the background mesh.</figcaption>
 </figure>
 
@@ -199,7 +199,7 @@ Decorative animations can easily harm usability if they ignore vestibular sensit
 Because both styles look similar at a glance, teams frequently reach for the wrong tool. Use this comparison before starting your next hero banner or analytics view:
 
 <figure class="mfig">
-  <img src="/images/plexus-constellation-svg/fig02-plexus-vs-network-graph.svg" alt="Monochrome editorial comparison diagram contrasting a decorative Plexus Constellation background on the left with a data-driven Node-Link Diagram Network Graph on the right across coordinates, semantics, rendering technology, and accessibility" loading="lazy" />
+  <img src="/images/plexus-constellation-svg/fig02-plexus-vs-network-graph.svg" alt="Monochrome editorial comparison diagram contrasting a decorative Plexus Constellation background on the left with a data-driven Node-Link Diagram Network Graph on the right across coordinates, semantics, rendering technology, and accessibility" width="600" height="760" loading="lazy" />
   <figcaption>Figure 2 — Conceptual split between a decorative <strong>Plexus / Constellation</strong> mesh (fixed aesthetic coordinates, <code>aria-hidden="true"</code>) and a data-driven <strong>Node-link Diagram / Network Graph</strong> (computed layout from real records, interactive labels, accessible descriptions).</figcaption>
 </figure>
 

@@ -1,83 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" role="img" aria-label="Mapping the 5-tier Inverse Trust Pyramid to the 7 Layers of Deterministic Engineering">
-  <rect x="0" y="0" width="920" height="440" fill="#FAFAF9"/>
-  <rect x="12" y="12" width="896" height="416" rx="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
-  <text x="36" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" letter-spacing="1.2" fill="#8F8E88">FIGURE 01 // DETERMINISTIC GUARDRAILS</text>
-  <text x="36" y="54" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.3" fill="#111111">Push agent judgment down into deterministic code and tools you own</text>
-  <text x="36" y="70" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" fill="#6A6963">Mapping Lauren Tan's AI Engineer talk pyramid (left) to her 7-layer checklist on X (right)</text>
-  <line x1="36" y1="82" x2="884" y2="82" stroke="#E5E5E5" stroke-width="0.9"/>
-  <text x="208" y="102" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" letter-spacing="0.9" fill="#555555">TALK // INVERSE TRUST PYRAMID (5 TIERS)</text>
-  <text x="460" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" letter-spacing="0.9" fill="#555555">X POST // 7 LAYERS OF DETERMINISTIC ENGINEERING</text>
-  <polygon points="36,118 380,118 364,166 52,166" fill="#1C1C1A"/>
-  <text x="208" y="139" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">1. Codebase</text>
-  <text x="208" y="155" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" fill="#D8D7D1">clean APIs · code is memory</text>
-  <polygon points="56,172 360,172 344,220 72,220" fill="#363632"/>
-  <text x="208" y="193" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">2. Static Analysis</text>
-  <text x="208" y="209" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" fill="#D8D7D1">lint · types · compiler · tests · CI</text>
-  <polygon points="76,226 340,226 324,274 92,274" fill="#5B5A55"/>
-  <text x="208" y="247" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">3. Verification</text>
-  <text x="208" y="263" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" fill="#E5E5E0">formal + runtime verification</text>
-  <polygon points="96,280 320,280 304,328 112,328" fill="#E8E7E2" stroke="#999999" stroke-width="0.9"/>
-  <text x="208" y="301" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#111111">4. Prose</text>
-  <text x="208" y="317" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9" fill="#555555">rules · skills · AGENTS.md</text>
-  <polygon points="116,334 300,334 284,382 132,382" fill="#FFFFFF" stroke="#111111" stroke-width="1" stroke-dasharray="3 2"/>
-  <text x="208" y="355" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#111111">5. Human Review</text>
-  <text x="208" y="371" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8.8" fill="#555555">highest cost · narrowest tip</text>
-  <path d="M 372 142 C 412 142, 420 134.5, 456 134.5" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
-  <path d="M 352 196 C 398 196, 418 173, 456 173" fill="none" stroke="#4A4944" stroke-width="1"/>
-  <path d="M 352 196 C 398 196, 418 211.5, 456 211.5" fill="none" stroke="#4A4944" stroke-width="1"/>
-  <path d="M 332 250 L 456 250" fill="none" stroke="#6A6963" stroke-width="1"/>
-  <path d="M 332 250 C 392 250, 416 288.5, 456 288.5" fill="none" stroke="#6A6963" stroke-width="1"/>
-  <path d="M 332 250 C 392 250, 416 327, 456 327" fill="none" stroke="#6A6963" stroke-width="1"/>
-  <path d="M 312 304 C 382 304, 414 360, 456 360" fill="none" stroke="#777772" stroke-width="0.9" stroke-dasharray="3 2.5"/>
-  <path d="M 292 358 C 360 358, 404 371, 456 371" fill="none" stroke="#111111" stroke-width="0.9" stroke-dasharray="3 2.5"/>
-  <circle cx="372" cy="142" r="2.2" fill="#1C1C1A"/>
-  <circle cx="352" cy="196" r="2.2" fill="#4A4944"/>
-  <circle cx="332" cy="250" r="2.2" fill="#6A6963"/>
-  <circle cx="312" cy="304" r="2.2" fill="#777772"/>
-  <circle cx="292" cy="358" r="2.2" fill="#111111"/>
-  <rect x="460" y="118" width="326" height="33" rx="3" fill="#FAFAF9" stroke="#1C1C1A" stroke-width="0.9"/>
-  <rect x="460" y="118" width="4" height="33" rx="1" fill="#1C1C1A"/>
-  <text x="474" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">L1</text>
-  <text x="496" y="133" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#111111">Codebase shape</text>
-  <text x="496" y="145" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8.6" fill="#6A6963">Types · deep modules · AST codemods · delete dead code</text>
-  <rect x="460" y="156.5" width="326" height="33" rx="3" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="0.9"/>
-  <rect x="460" y="156.5" width="4" height="33" rx="1" fill="#363632"/>
-  <text x="474" y="176.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#363632">L2</text>
-  <text x="496" y="171.5" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#111111">Static analysis</text>
-  <text x="496" y="183.5" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8.6" fill="#6A6963">Custom lint rules · type checks · import boundaries</text>
-  <rect x="460" y="195" width="326" height="33" rx="3" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="0.9"/>
-  <rect x="460" y="195" width="4" height="33" rx="1" fill="#4A4944"/>
-  <text x="474" y="215" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#4A4944">L3</text>
-  <text x="496" y="210" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#111111">Testing</text>
-  <text x="496" y="222" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8.6" fill="#6A6963">E2E · golden · property-based · fuzzing · mutation</text>
-  <rect x="460" y="233.5" width="326" height="33" rx="3" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="0.9"/>
-  <rect x="460" y="233.5" width="4" height="33" rx="1" fill="#5B5A55"/>
-  <text x="474" y="253.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#5B5A55">L4</text>
-  <text x="496" y="248.5" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#111111">Formal methods</text>
-  <text x="496" y="260.5" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8.6" fill="#6A6963">TLA+ · Lean / Coq · Z3 SMT solvers · contracts</text>
-  <rect x="460" y="272" width="326" height="33" rx="3" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="0.9"/>
-  <rect x="460" y="272" width="4" height="33" rx="1" fill="#6A6963"/>
-  <text x="474" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#6A6963">L5</text>
-  <text x="496" y="287" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#111111">Runtime checks</text>
-  <text x="496" y="299" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8.6" fill="#6A6963">Assertions · DST · canary · tracing · feature flags</text>
-  <rect x="460" y="310.5" width="326" height="33" rx="3" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="0.9"/>
-  <rect x="460" y="310.5" width="4" height="33" rx="1" fill="#807F79"/>
-  <text x="474" y="330.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#6A6963">L6</text>
-  <text x="496" y="325.5" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#111111">The feedback loop</text>
-  <text x="496" y="337.5" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8.6" fill="#6A6963">CI gates · hermetic builds · sandboxes · fast loops</text>
-  <line x1="460" y1="346.3" x2="884" y2="346.3" stroke="#999999" stroke-width="0.8" stroke-dasharray="3 3"/>
-  <rect x="460" y="349" width="326" height="33" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="0.9" stroke-dasharray="3 2"/>
-  <text x="474" y="369" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#111111">L7</text>
-  <text x="496" y="364" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#111111">Agent judgment</text>
-  <text x="496" y="376" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8.6" fill="#555555">Rules · skills · prompts · review (must be eval-ed)</text>
-  <path d="M 794 118 L 800 118 L 800 343.5 L 794 343.5" fill="none" stroke="#1C1C1A" stroke-width="1"/>
-  <text x="808" y="220" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="#111111">LAYERS 1–6</text>
-  <text x="808" y="233" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8.4" fill="#555555">Deterministic</text>
-  <text x="808" y="244" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8.4" fill="#555555">code &amp; tools</text>
-  <text x="808" y="257" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.6" fill="#8F8E88">NO LOCK-IN</text>
-  <path d="M 794 349 L 800 349 L 800 382 L 794 382" fill="none" stroke="#999999" stroke-width="1"/>
-  <text x="808" y="363" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8.6" font-weight="700" fill="#111111">LAYER 7</text>
-  <text x="808" y="375" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8.2" fill="#555555">Requires evals</text>
-  <line x1="36" y1="395" x2="884" y2="395" stroke="#E5E5E5" stroke-width="0.8"/>
-  <text x="36" y="412" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" letter-spacing="0.8" fill="#8F8E88">SOURCE: LAUREN TAN (@POTETO) · AI ENGINEER CODE SUMMIT 2026 &amp; X CHECKLIST (DEC 7, 2026)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 984" width="600" height="984" role="img" aria-label="Mapping the 5-tier Inverse Trust Pyramid to the 7 Layers of Deterministic Engineering">
+  <rect x="0" y="0" width="600" height="984" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="568" height="952" rx="10" fill="#FFFFFF" stroke="#D8D6CE" stroke-width="1"/>
+  <text x="36" y="44" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#7A7972">FIGURE 01 // DETERMINISTIC GUARDRAILS</text>
+  <text x="36" y="74" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">Push agent judgment down into</text>
+  <text x="36" y="100" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">deterministic code and tools you own</text>
+  <text x="36" y="124" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#5B5A55">Mapping the 5-tier talk pyramid (top) to the 7-layer X checklist (below)</text>
+  <line x1="36" y1="140" x2="564" y2="140" stroke="#E0DED6" stroke-width="1"/>
+  <text x="300" y="162" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#4A4944">TALK // INVERSE TRUST PYRAMID (5 TIERS)</text>
+  <polygon points="36,174 564,174 544,226 56,226" fill="#1C1C1A"/>
+  <text x="300" y="197" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">1. Codebase</text>
+  <text x="300" y="216" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#D8D7D1">clean APIs · code is memory</text>
+  <polygon points="60,232 540,232 520,284 80,284" fill="#363632"/>
+  <text x="300" y="255" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">2. Static Analysis</text>
+  <text x="300" y="274" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#D8D7D1">lint · types · compiler · tests · CI</text>
+  <polygon points="84,290 516,290 496,342 104,342" fill="#5B5A55"/>
+  <text x="300" y="313" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">3. Verification</text>
+  <text x="300" y="332" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#E5E5E0">formal + runtime verification</text>
+  <polygon points="108,348 492,348 472,400 128,400" fill="#E8E7E2" stroke="#999999" stroke-width="1"/>
+  <text x="300" y="371" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">4. Prose</text>
+  <text x="300" y="390" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#4A4944">rules · skills · AGENTS.md</text>
+  <polygon points="132,406 468,406 448,458 152,458" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="300" y="429" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">5. Human Review</text>
+  <text x="300" y="448" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#4A4944">highest cost · narrowest tip</text>
+  <text x="36" y="486" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="0.6" fill="#4A4944">X POST // 7 LAYERS OF DETERMINISTIC ENGINEERING</text>
+  <text x="564" y="486" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#7A7972">TIER MAP</text>
+  <rect x="36" y="498" width="528" height="48" rx="4" fill="#FAFAF9" stroke="#1C1C1A" stroke-width="1"/>
+  <rect x="36" y="498" width="6" height="48" rx="2" fill="#1C1C1A"/>
+  <text x="54" y="527" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#1C1C1A">L1</text>
+  <text x="84" y="518" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">Codebase shape</text>
+  <text x="550" y="518" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#5B5A55">← T1</text>
+  <text x="84" y="537" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#5B5A55">Types · deep modules · AST codemods · delete dead code</text>
+  <rect x="36" y="552" width="528" height="48" rx="4" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="1"/>
+  <rect x="36" y="552" width="6" height="48" rx="2" fill="#363632"/>
+  <text x="54" y="581" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#363632">L2</text>
+  <text x="84" y="572" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">Static analysis</text>
+  <text x="550" y="572" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#5B5A55">← T2</text>
+  <text x="84" y="591" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#5B5A55">Custom lint rules · type checks · import boundaries</text>
+  <rect x="36" y="606" width="528" height="48" rx="4" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="1"/>
+  <rect x="36" y="606" width="6" height="48" rx="2" fill="#4A4944"/>
+  <text x="54" y="635" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#4A4944">L3</text>
+  <text x="84" y="626" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">Testing</text>
+  <text x="550" y="626" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#5B5A55">← T2</text>
+  <text x="84" y="645" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#5B5A55">E2E · golden · property-based · fuzzing · mutation</text>
+  <rect x="36" y="660" width="528" height="48" rx="4" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="1"/>
+  <rect x="36" y="660" width="6" height="48" rx="2" fill="#5B5A55"/>
+  <text x="54" y="689" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#5B5A55">L4</text>
+  <text x="84" y="680" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">Formal methods</text>
+  <text x="550" y="680" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#5B5A55">← T3</text>
+  <text x="84" y="699" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#5B5A55">TLA+ · Lean / Coq · Z3 SMT solvers · contracts</text>
+  <rect x="36" y="714" width="528" height="48" rx="4" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="1"/>
+  <rect x="36" y="714" width="6" height="48" rx="2" fill="#6A6963"/>
+  <text x="54" y="743" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#6A6963">L5</text>
+  <text x="84" y="734" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">Runtime checks</text>
+  <text x="550" y="734" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#5B5A55">← T3</text>
+  <text x="84" y="753" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#5B5A55">Assertions · DST · canary · tracing · feature flags</text>
+  <rect x="36" y="768" width="528" height="48" rx="4" fill="#FAFAF9" stroke="#CFCFC9" stroke-width="1"/>
+  <rect x="36" y="768" width="6" height="48" rx="2" fill="#807F79"/>
+  <text x="54" y="797" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#6A6963">L6</text>
+  <text x="84" y="788" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">The feedback loop</text>
+  <text x="550" y="788" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#5B5A55">← T3</text>
+  <text x="84" y="807" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#5B5A55">CI gates · hermetic builds · sandboxes · fast loops</text>
+  <line x1="36" y1="827" x2="564" y2="827" stroke="#999999" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="36" y="844" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#4A4944">L1–L6: Deterministic code &amp; tools (no lock-in)</text>
+  <text x="564" y="844" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#7A7972">L7: Requires evals</text>
+  <rect x="36" y="854" width="528" height="48" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="54" y="883" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#1C1C1A">L7</text>
+  <text x="84" y="874" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">Agent judgment</text>
+  <text x="550" y="874" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#5B5A55">← T4–T5</text>
+  <text x="84" y="893" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#4A4944">Rules · skills · prompts · review (must be eval-ed)</text>
+  <line x1="36" y1="918" x2="564" y2="918" stroke="#E0DED6" stroke-width="0.9"/>
+  <text x="36" y="938" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6A6963">SOURCE: LAUREN TAN (@POTETO) · AI ENGINEER CODE SUMMIT 2026</text>
+  <text x="36" y="954" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#8F8E88">&amp; X CHECKLIST (DEC 7, 2026)</text>
 </svg>

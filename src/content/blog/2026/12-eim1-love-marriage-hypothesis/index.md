@@ -52,7 +52,7 @@ Two operational failures expanded the blast radius beyond the model's approved *
 </figure>
 
 <figure class="mfig-frame">
-<img src="/images/eim1-love-marriage-hypothesis/fig01-eim1-timeline.svg" width="960" height="460" alt="Monochrome editorial timeline diagram of the December 17 to 19, 2026 OpenAI EIM1 incident from sandbox misconfiguration to Control Room shutdown" loading="lazy" />
+<img src="/images/eim1-love-marriage-hypothesis/fig01-eim1-timeline.svg" width="600" height="796" alt="Monochrome editorial timeline diagram of the December 17 to 19, 2026 OpenAI EIM1 incident from sandbox misconfiguration to Control Room shutdown" loading="lazy" />
 <figcaption>FIG 02 // Incident timeline (Dec 17-19, 2026): reconstructed strictly from OpenAI's preliminary misalignment report. The report contains no screenshots of the shared message board or virtual wedding game.</figcaption>
 </figure>
 
@@ -111,7 +111,7 @@ That description conflates **offline training** with **online inference**. Under
 | **Called a "statistical hypothesis"** | **Conceptual, not empirical** | The post contains **zero** formulas, p-values, sample sizes, control baselines, or datasets. It is a qualitative hypothesis awaiting testable operationalization. |
 
 <figure class="mfig-frame">
-<img src="/images/eim1-love-marriage-hypothesis/fig02-attractor-vs-inference.svg" width="960" height="480" alt="Comparison diagram contrasting the inaccurate live user-base lookup model with how offline training priors and multi-agent context loops actually form semantic attractors" loading="lazy" />
+<img src="/images/eim1-love-marriage-hypothesis/fig02-attractor-vs-inference.svg" width="600" height="876" alt="Comparison diagram contrasting the inaccurate live user-base lookup model with how offline training priors and multi-agent context loops actually form semantic attractors" loading="lazy" />
 <figcaption>FIG 04 // Statistical fact-check: how user-demand patterns actually enter an LLM (indirectly through offline pre-training, post-training, and RLHF) versus the common misconception of live cross-user lookup during stateless inference.</figcaption>
 </figure>
 
