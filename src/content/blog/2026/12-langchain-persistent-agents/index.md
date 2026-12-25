@@ -18,7 +18,7 @@ Standard **request–response agents** run one bounded task at a time and consta
 
 Rather than hardcoding rigid product modes, LangChain's **LangSmith Managed Agents** runtime (`managed_deepagents`) exposes small, composable primitives: Slack channel triggers, silent `[quiet]` suppression, a dynamic **Schedules SDK** (software development kit), layered user memory (`MemoryLayer`), deployed **Skills** (`SKILL.md`, a standard Markdown recipe file), `@before_agent` **middleware** (a deterministic hook run before each agent turn), **LangSmith Traces** (recorded execution logs), and **async subagents**. Composing those primitives yields six foundational patterns that cover the full 24-hour lifecycle of a persistent teammate.
 
-<figure class="mfig-frame"><img src="/images/langchain-persistent-agents/fig01-six-patterns-architecture.svg" alt="Monochrome architecture diagram mapping the six persistent agent patterns onto LangSmith Managed Agents primitives" width="960" height="460" loading="eager" /><figcaption>FIG 01 // Architecture map of the six persistent-agent patterns built from LangSmith Managed Agents primitives: triggers, memory layers, middleware, shared skills, schedules, and async subagents.</figcaption></figure>
+<figure class="mfig-frame"><img src="/images/langchain-persistent-agents/fig01-six-patterns-architecture.svg" alt="Monochrome architecture diagram mapping the six persistent agent patterns onto LangSmith Managed Agents primitives" width="600" height="1420" loading="eager" /><figcaption>FIG 01 // Architecture map of the six persistent-agent patterns built from LangSmith Managed Agents primitives: triggers, memory layers, middleware, shared skills, schedules, and async subagents.</figcaption></figure>
 
 ---
 
@@ -203,7 +203,7 @@ As the author warns, *"An agent that never sleeps can easily become an agent tha
 
 **Dreaming** turns raw observations gathered across conversations into clean, indexed long-term memory during an off-hours job. Rather than scanning every historical chat log on every turn, the agent caches durable context where future runs can read it cheaply.
 
-<figure class="mfig-frame"><img src="/images/langchain-persistent-agents/fig02-heartbeat-dreaming-lifecycle.svg" alt="Monochrome lifecycle diagram showing the hourly Heartbeat loop, proactivity budget gate, DM buffer writes, and nightly Dreaming consolidation into AGENTS.md" width="960" height="460" loading="lazy" /><figcaption>FIG 06 // Dual-cadence operational loop: hourly Heartbeat advances active goals under a fail-closed attention budget, while nightly Dreaming consolidates buffered notes or LangSmith traces into durable memory.</figcaption></figure>
+<figure class="mfig-frame"><img src="/images/langchain-persistent-agents/fig02-heartbeat-dreaming-lifecycle.svg" alt="Monochrome lifecycle diagram showing the hourly Heartbeat loop, proactivity budget gate, DM buffer writes, and nightly Dreaming consolidation into AGENTS.md" width="600" height="1280" loading="lazy" /><figcaption>FIG 06 // Dual-cadence operational loop: hourly Heartbeat advances active goals under a fail-closed attention budget, while nightly Dreaming consolidates buffered notes or LangSmith traces into durable memory.</figcaption></figure>
 
 ### Mounting `MemoryLayer` on Scheduled Runs
 

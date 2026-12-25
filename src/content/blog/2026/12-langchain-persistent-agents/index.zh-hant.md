@@ -18,7 +18,7 @@ keywords: ["持久型 Agent", "LangChain", "LangSmith Managed Agents", "managed_
 
 LangChain 並未把這些做法寫死成僵化的產品模式，而是透過 **LangSmith Managed Agents**（`managed_deepagents`）執行環境提供一組可自由組合的基礎原語：Slack 頻道觸發器、靜默 `[quiet]` 抑制符號、動態 **Schedules SDK**（軟體開發套件）、分層使用者記憶（`MemoryLayer`）、共享 **Skills**（`SKILL.md`，標準化的 Markdown 技能配方檔）、`@before_agent` **中介層（Middleware，在每輪 Agent 執行前確定性觸發的掛鉤）**、**LangSmith Traces**（執行軌跡紀錄）與**非同步子代理（Async Subagents）**。把它們組合起來，便構成持久型團隊夥伴完整的 24 小時運作藍圖。
 
-<figure class="mfig-frame"><img src="/images/langchain-persistent-agents/fig01-six-patterns-architecture.zh-hant.svg" alt="單色架構圖：將持久型 Agent 六大模式對應至 LangSmith Managed Agents 的基礎原語" width="960" height="460" loading="eager" /><figcaption>FIG 01 // 六大持久型 Agent 模式的系統架構圖，展示如何由觸發器、記憶層、中介層、共用技能、排程與非同步子代理組合而成。</figcaption></figure>
+<figure class="mfig-frame"><img src="/images/langchain-persistent-agents/fig01-six-patterns-architecture.zh-hant.svg" alt="單色架構圖：將持久型 Agent 六大模式對應至 LangSmith Managed Agents 的基礎原語" width="600" height="1420" loading="eager" /><figcaption>FIG 01 // 六大持久型 Agent 模式的系統架構圖，展示如何由觸發器、記憶層、中介層、共用技能、排程與非同步子代理組合而成。</figcaption></figure>
 
 ---
 
@@ -203,7 +203,7 @@ def ensure_heartbeat(state: AgentState, runtime: ManagedRuntime) -> None:
 
 **做夢（Dreaming）**將一段時間內累積的零散筆記與經驗，透過離峰時段的排程任務整理成結構化、可索引的長期記憶，避免未來每一輪對話都必須重新掃描龐大的歷史紀錄。
 
-<figure class="mfig-frame"><img src="/images/langchain-persistent-agents/fig02-heartbeat-dreaming-lifecycle.zh-hant.svg" alt="單色生命週期圖：展示每小時心跳迴圈、主動性預算閘門、私訊暫存區寫入與夜間做夢整合至 AGENTS.md 的流程" width="960" height="460" loading="lazy" /><figcaption>FIG 06 // 雙週期運作閉環：每小時心跳在失效關閉的注意力預算下推進目標，夜間做夢則將暫存筆記或 LangSmith Traces 整合進長期記憶。</figcaption></figure>
+<figure class="mfig-frame"><img src="/images/langchain-persistent-agents/fig02-heartbeat-dreaming-lifecycle.zh-hant.svg" alt="單色生命週期圖：展示每小時心跳迴圈、主動性預算閘門、私訊暫存區寫入與夜間做夢整合至 AGENTS.md 的流程" width="600" height="1280" loading="lazy" /><figcaption>FIG 06 // 雙週期運作閉環：每小時心跳在失效關閉的注意力預算下推進目標，夜間做夢則將暫存筆記或 LangSmith Traces 整合進長期記憶。</figcaption></figure>
 
 ### 在排程執行中掛載 `MemoryLayer`
 

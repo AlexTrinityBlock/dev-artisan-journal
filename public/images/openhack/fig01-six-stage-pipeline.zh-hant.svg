@@ -1,103 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="Inter, DejaVu Sans, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" role="img" aria-label="雙重執行 PoC 驗證將真實漏洞與臆測區隔開來">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1176" width="600" height="1176" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" role="img" aria-label="雙重執行 PoC 驗證將真實漏洞與臆測區隔開來">
   <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <marker id="arr-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
       <path d="M 1 1 L 9 5 L 1 9 z" fill="#1C1C1A"/>
     </marker>
-    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+    <marker id="arr-down-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
       <path d="M 1 1 L 9 5 L 1 9 z" fill="#8F8E88"/>
     </marker>
   </defs>
-  <rect width="960" height="460" fill="#F0EFEB"/>
-  <rect x="20" y="20" width="920" height="420" rx="6" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
-  <!-- Corner hairline ticks -->
-  <path d="M20 34 V20 H34 M926 20 H940 V34 M940 426 V440 H926 M34 440 H20 V426" fill="none" stroke="#1C1C1A" stroke-width="0.9"/>
+  <rect width="600" height="1176" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="568" height="1144" rx="6" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
+  <path d="M16 30 V16 H30 M570 16 H584 V30 M584 1146 V1160 H570 M30 1160 H16 V1146" fill="none" stroke="#1C1C1A" stroke-width="1"/>
 
   <!-- Header -->
-  <text x="36" y="54" font-size="18.5" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">雙重執行 PoC 驗證將真實漏洞與臆測區隔開來</text>
-  <text x="36" y="75" font-size="11.5" font-weight="400" fill="#6A6963">OpenHack v2.1.1 黑箱滲透測試管線（ph4）· 從沙箱隔離到報告產出的 6 個階段</text>
-  <line x1="36" y1="90" x2="924" y2="90" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="32" y="44" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="0.08em" fill="#8F8E88">EXECUTION FLOW · 01 → 06</text>
+  <text x="32" y="72" font-size="21" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">雙重執行 PoC 驗證</text>
+  <text x="32" y="99" font-size="21" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">將真實漏洞與臆測區隔開來</text>
+  <text x="32" y="122" font-size="13" font-weight="400" fill="#6A6963">OpenHack v2.1.1 黑箱滲透測試管線（ph4）</text>
+  <text x="32" y="140" font-size="13" font-weight="400" fill="#6A6963">從沙箱隔離到報告產出的 6 個階段</text>
+  <line x1="32" y1="156" x2="568" y2="156" stroke="#DEDDD6" stroke-width="0.9"/>
 
-  <!-- Stage step index dots -->
-  <text x="36" y="109" font-size="9" font-weight="600" letter-spacing="0.12em" fill="#8F8E88">EXECUTION FLOW · 01 → 06</text>
-  <circle cx="645" cy="106" r="3" fill="#1C1C1A"/>
-  <text x="653" y="109" font-size="9" font-weight="600" letter-spacing="0.08em" fill="#4A4944">框架強制閘門（POC 與對照組）</text>
+  <!-- Legend -->
+  <circle cx="37" cy="172" r="4" fill="#1C1C1A"/>
+  <text x="48" y="176" font-size="12" font-weight="600" fill="#4A4944">框架強制閘門（POC 與對照組）</text>
 
-  <!-- 6 stages & arrows -->
+  <!-- Stage 01 -->
   <g>
-      <rect x="36" y="122" width="132" height="158" rx="4" fill="#F7F6F2" stroke="#CFCFC8" stroke-width="0.9"/>
-      <text x="48" y="146" font-size="10" font-weight="700" letter-spacing="0.1em" fill="#8F8E88">01</text>
-      <text x="48" y="171" font-size="13.5" font-weight="700" letter-spacing="-0.01em" fill="#1C1C1A">沙箱隔離</text>
-      <line x1="48" y1="184" x2="156" y2="184" stroke="#DEDDD6" stroke-width="0.7"/>
-      <text x="48" y="208" font-size="10.5" font-weight="500" fill="#4A4944">獨立 Docker 網路</text>
-      <text x="48" y="228" font-size="10.5" font-weight="500" fill="#4A4944">出口代理轉送</text>
-      <text x="48" y="248" font-size="10.5" font-weight="500" fill="#4A4944">唯讀檔案系統</text>
-      <rect x="48" y="266" width="108" height="3" rx="1.5" fill="#B0AFA9"/>
-    </g><g>
-      <rect x="187" y="122" width="132" height="158" rx="4" fill="#F7F6F2" stroke="#CFCFC8" stroke-width="0.9"/>
-      <text x="199" y="146" font-size="10" font-weight="700" letter-spacing="0.1em" fill="#8F8E88">02</text>
-      <text x="199" y="171" font-size="13.5" font-weight="700" letter-spacing="-0.01em" fill="#1C1C1A">主動測試</text>
-      <line x1="199" y1="184" x2="307" y2="184" stroke="#DEDDD6" stroke-width="0.7"/>
-      <text x="199" y="208" font-size="10.5" font-weight="500" fill="#4A4944">單一 Shell 工具</text>
-      <text x="199" y="228" font-size="10.5" font-weight="500" fill="#4A4944">多租戶雙帳號</text>
-      <text x="199" y="248" font-size="10.5" font-weight="500" fill="#4A4944">授權／IDOR 檢測</text>
-      <rect x="199" y="266" width="108" height="3" rx="1.5" fill="#8F8E88"/>
-    </g><g>
-      <rect x="338" y="122" width="132" height="158" rx="4" fill="#F7F6F2" stroke="#CFCFC8" stroke-width="0.9"/>
-      <text x="350" y="146" font-size="10" font-weight="700" letter-spacing="0.1em" fill="#8F8E88">03</text>
-      <text x="350" y="171" font-size="13.5" font-weight="700" letter-spacing="-0.01em" fill="#1C1C1A">去重審查</text>
-      <line x1="350" y1="184" x2="458" y2="184" stroke="#DEDDD6" stroke-width="0.7"/>
-      <text x="350" y="208" font-size="10.5" font-weight="500" fill="#4A4944">無工具 LLM 呼叫</text>
-      <text x="350" y="228" font-size="10.5" font-weight="500" fill="#4A4944">無測試階段記憶</text>
-      <text x="350" y="248" font-size="10.5" font-weight="500" fill="#4A4944">合併重複宣稱</text>
-      <rect x="350" y="266" width="108" height="3" rx="1.5" fill="#8F8E88"/>
-    </g><g>
-      <rect x="489" y="122" width="132" height="158" rx="4" fill="#F7F6F2" stroke="#CFCFC8" stroke-width="0.9"/>
-      <text x="501" y="146" font-size="10" font-weight="700" letter-spacing="0.1em" fill="#8F8E88">04</text>
-      <text x="501" y="171" font-size="13.5" font-weight="700" letter-spacing="-0.01em" fill="#1C1C1A">獨立重現</text>
-      <line x1="501" y1="184" x2="609" y2="184" stroke="#DEDDD6" stroke-width="0.7"/>
-      <text x="501" y="208" font-size="10.5" font-weight="500" fill="#4A4944">全新代理重跑</text>
-      <text x="501" y="228" font-size="10.5" font-weight="500" fill="#4A4944">依書面步驟驗證</text>
-      <text x="501" y="248" font-size="10.5" font-weight="500" fill="#4A4944">標註 CWE 與修補</text>
-      <rect x="501" y="266" width="108" height="3" rx="1.5" fill="#4A4944"/>
-    </g><g>
-      <rect x="640" y="122" width="132" height="158" rx="4" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.4"/>
-      <text x="652" y="146" font-size="10" font-weight="700" letter-spacing="0.1em" fill="#8F8E88">05</text>
-      <text x="652" y="171" font-size="13.5" font-weight="700" letter-spacing="-0.01em" fill="#F0EFEB">雙重 PoC 驗證</text>
-      <line x1="652" y1="184" x2="760" y2="184" stroke="#4A4944" stroke-width="0.7"/>
-      <text x="652" y="208" font-size="10.5" font-weight="500" fill="#DCDAD2">攻擊輸出 CONFIRMED</text>
-      <text x="652" y="228" font-size="10.5" font-weight="500" fill="#DCDAD2">對照組必須失敗</text>
-      <text x="652" y="248" font-size="10.5" font-weight="500" fill="#DCDAD2">框架親自執行</text>
-      <rect x="652" y="266" width="108" height="3" rx="1.5" fill="#F0EFEB"/>
-    </g><g>
-      <rect x="791" y="122" width="132" height="158" rx="4" fill="#F7F6F2" stroke="#CFCFC8" stroke-width="0.9"/>
-      <text x="803" y="146" font-size="10" font-weight="700" letter-spacing="0.1em" fill="#8F8E88">06</text>
-      <text x="803" y="171" font-size="13.5" font-weight="700" letter-spacing="-0.01em" fill="#1C1C1A">報告產出</text>
-      <line x1="803" y1="184" x2="911" y2="184" stroke="#DEDDD6" stroke-width="0.7"/>
-      <text x="803" y="208" font-size="10.5" font-weight="500" fill="#4A4944">report.md</text>
-      <text x="803" y="228" font-size="10.5" font-weight="500" fill="#4A4944">report.json</text>
-      <text x="803" y="248" font-size="10.5" font-weight="500" fill="#4A4944">proxy-log.jsonl</text>
-      <rect x="803" y="266" width="108" height="3" rx="1.5" fill="#8F8E88"/>
-    </g>
-  <line x1="170" y1="201" x2="185" y2="201" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arr)"/><line x1="321" y1="201" x2="336" y2="201" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arr)"/><line x1="472" y1="201" x2="487" y2="201" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arr)"/><line x1="623" y1="201" x2="638" y2="201" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arr)"/><line x1="774" y1="201" x2="789" y2="201" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arr)"/>
+    <rect x="32" y="194" width="536" height="88" rx="5" fill="#F7F6F2" stroke="#CFCFC8" stroke-width="1"/>
+    <text x="48" y="222" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="0.08em" fill="#8F8E88">01</text>
+    <text x="80" y="223" font-size="16.5" font-weight="700" letter-spacing="-0.01em" fill="#1C1C1A">沙箱隔離</text>
+    <line x1="48" y1="235" x2="552" y2="235" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="48" y="259" font-size="13.5" font-weight="500" fill="#4A4944">獨立 Docker 網路  ·  出口代理轉送  ·  唯讀檔案系統</text>
+    <rect x="48" y="272" width="504" height="3" rx="1.5" fill="#B0AFA9"/>
+  </g>
+  <line x1="300" y1="284" x2="300" y2="300" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-down)"/>
 
-  <!-- Docker isolation box -->
-  <rect x="36" y="310" width="888" height="76" rx="4" fill="none" stroke="#C6C5BF" stroke-width="0.8" stroke-dasharray="3 3"/>
-  <text x="48" y="326" font-size="9" font-weight="700" letter-spacing="0.12em" fill="#6A6963">DOCKER 隔離拓撲 · 3 個容器</text>
+  <!-- Stage 02 -->
   <g>
-      <rect x="36" y="334" width="196" height="42" rx="3" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.8"/>
-      <text x="48" y="352" font-size="11" font-weight="700" font-family="DejaVu Sans Mono, monospace" fill="#1C1C1A">engine</text>
-      <text x="48" y="367" font-size="9.5" font-weight="500" fill="#6A6963">Python ≥3.11 流程編排器</text>
-    </g><line x1="234" y1="355" x2="248" y2="355" stroke="#8F8E88" stroke-width="0.9" marker-end="url(#arr-muted)"/><g>
-      <rect x="250" y="334" width="356" height="42" rx="3" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.8"/>
-      <text x="262" y="352" font-size="11" font-weight="700" font-family="DejaVu Sans Mono, monospace" fill="#1C1C1A">sandbox</text>
-      <text x="262" y="367" font-size="9.5" font-weight="500" fill="#6A6963">非特權使用者 · 唯讀 · 無額外權限 · 瀏覽器與工具</text>
-    </g><line x1="608" y1="355" x2="622" y2="355" stroke="#8F8E88" stroke-width="0.9" marker-end="url(#arr-muted)"/><g>
-      <rect x="624" y="334" width="300" height="42" rx="3" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.8"/>
-      <text x="636" y="352" font-size="11" font-weight="700" font-family="DejaVu Sans Mono, monospace" fill="#1C1C1A">proxy</text>
-      <text x="636" y="367" font-size="9.5" font-weight="500" fill="#6A6963">唯一出口 · 主機白名單 · X-OpenHack-Engagement</text>
-    </g>
+    <rect x="32" y="304" width="536" height="88" rx="5" fill="#F7F6F2" stroke="#CFCFC8" stroke-width="1"/>
+    <text x="48" y="332" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="0.08em" fill="#8F8E88">02</text>
+    <text x="80" y="333" font-size="16.5" font-weight="700" letter-spacing="-0.01em" fill="#1C1C1A">主動測試</text>
+    <line x1="48" y1="345" x2="552" y2="345" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="48" y="369" font-size="13.5" font-weight="500" fill="#4A4944">單一 Shell 工具  ·  多租戶雙帳號  ·  授權／IDOR 檢測</text>
+    <rect x="48" y="382" width="504" height="3" rx="1.5" fill="#8F8E88"/>
+  </g>
+  <line x1="300" y1="394" x2="300" y2="410" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-down)"/>
+
+  <!-- Stage 03 -->
+  <g>
+    <rect x="32" y="414" width="536" height="88" rx="5" fill="#F7F6F2" stroke="#CFCFC8" stroke-width="1"/>
+    <text x="48" y="442" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="0.08em" fill="#8F8E88">03</text>
+    <text x="80" y="443" font-size="16.5" font-weight="700" letter-spacing="-0.01em" fill="#1C1C1A">去重審查</text>
+    <line x1="48" y1="455" x2="552" y2="455" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="48" y="479" font-size="13.5" font-weight="500" fill="#4A4944">無工具 LLM 呼叫  ·  無測試階段記憶  ·  合併重複宣稱</text>
+    <rect x="48" y="492" width="504" height="3" rx="1.5" fill="#8F8E88"/>
+  </g>
+  <line x1="300" y1="504" x2="300" y2="520" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-down)"/>
+
+  <!-- Stage 04 -->
+  <g>
+    <rect x="32" y="524" width="536" height="88" rx="5" fill="#F7F6F2" stroke="#CFCFC8" stroke-width="1"/>
+    <text x="48" y="552" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="0.08em" fill="#8F8E88">04</text>
+    <text x="80" y="553" font-size="16.5" font-weight="700" letter-spacing="-0.01em" fill="#1C1C1A">獨立重現</text>
+    <line x1="48" y1="565" x2="552" y2="565" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="48" y="589" font-size="13.5" font-weight="500" fill="#4A4944">全新代理重跑  ·  依書面步驟驗證  ·  標註 CWE 與修補</text>
+    <rect x="48" y="602" width="504" height="3" rx="1.5" fill="#4A4944"/>
+  </g>
+  <line x1="300" y1="614" x2="300" y2="630" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-down)"/>
+
+  <!-- Stage 05 (Highlight Gate) -->
+  <g>
+    <rect x="32" y="634" width="536" height="88" rx="5" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.4"/>
+    <text x="48" y="662" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="0.08em" fill="#A09F98">05</text>
+    <text x="80" y="663" font-size="16.5" font-weight="700" letter-spacing="-0.01em" fill="#F0EFEB">雙重 PoC 驗證</text>
+    <rect x="492" y="646" width="60" height="21" rx="3" fill="#F0EFEB"/>
+    <text x="522" y="661" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1C1C1A">閘門</text>
+    <line x1="48" y1="675" x2="552" y2="675" stroke="#4A4944" stroke-width="0.8"/>
+    <text x="48" y="699" font-size="13" font-weight="500" fill="#DCDAD2">攻擊輸出 CONFIRMED  ·  對照組必須失敗  ·  框架親自執行</text>
+    <rect x="48" y="712" width="504" height="3" rx="1.5" fill="#F0EFEB"/>
+  </g>
+  <line x1="300" y1="724" x2="300" y2="740" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr-down)"/>
+
+  <!-- Stage 06 -->
+  <g>
+    <rect x="32" y="744" width="536" height="88" rx="5" fill="#F7F6F2" stroke="#CFCFC8" stroke-width="1"/>
+    <text x="48" y="772" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="0.08em" fill="#8F8E88">06</text>
+    <text x="80" y="773" font-size="16.5" font-weight="700" letter-spacing="-0.01em" fill="#1C1C1A">報告產出</text>
+    <line x1="48" y1="785" x2="552" y2="785" stroke="#DEDDD6" stroke-width="0.8"/>
+    <text x="48" y="809" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" fill="#4A4944">report.md  ·  report.json  ·  proxy-log.jsonl</text>
+    <rect x="48" y="822" width="504" height="3" rx="1.5" fill="#8F8E88"/>
+  </g>
+
+  <!-- Docker Isolation Topology -->
+  <rect x="32" y="856" width="536" height="240" rx="5" fill="none" stroke="#C6C5BF" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="48" y="878" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="#6A6963">DOCKER 隔離拓撲 · 3 個容器</text>
+
+  <g>
+    <rect x="48" y="890" width="504" height="54" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.9"/>
+    <text x="62" y="913" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" fill="#1C1C1A">engine</text>
+    <text x="62" y="933" font-size="13" font-weight="500" fill="#6A6963">Python ≥3.11 流程編排器</text>
+  </g>
+  <line x1="300" y1="946" x2="300" y2="955" stroke="#8F8E88" stroke-width="1.2" marker-end="url(#arr-down-muted)"/>
+
+  <g>
+    <rect x="48" y="958" width="504" height="54" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.9"/>
+    <text x="62" y="981" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" fill="#1C1C1A">sandbox</text>
+    <text x="62" y="1001" font-size="13" font-weight="500" fill="#6A6963">非特權使用者 · 唯讀 · 無額外權限 · 瀏覽器與工具</text>
+  </g>
+  <line x1="300" y1="1014" x2="300" y2="1023" stroke="#8F8E88" stroke-width="1.2" marker-end="url(#arr-down-muted)"/>
+
+  <g>
+    <rect x="48" y="1026" width="504" height="54" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.9"/>
+    <text x="62" y="1049" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" fill="#1C1C1A">proxy</text>
+    <text x="62" y="1069" font-size="13" font-weight="500" fill="#6A6963">唯一出口 · 主機白名單 · X-OpenHack-Engagement</text>
+  </g>
 
   <!-- Footer -->
-  <line x1="36" y1="404" x2="924" y2="404" stroke="#DEDDD6" stroke-width="0.7"/>
-  <text x="36" y="424" font-size="9.5" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">管線架構圖 · OPENHACK v2.1.1 · PENTEST-HARNESS-4 (PH4) · 來源：GITHUB.COM/OPENHACKAI/OPENHACK</text>
+  <line x1="32" y1="1118" x2="568" y2="1118" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="32" y="1140" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="500" letter-spacing="0.04em" fill="#8F8E88">OPENHACK v2.1.1 · PH4 · GITHUB.COM/OPENHACKAI/OPENHACK</text>
 </svg>

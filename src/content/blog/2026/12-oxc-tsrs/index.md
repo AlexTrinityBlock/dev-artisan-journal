@@ -48,7 +48,7 @@ Its versioning scheme mirrors that contract: major and minor versions track the 
 
 Rather than rewriting TypeScript's type system from scratch, `tsrs` mirrors `tsgo`'s module boundaries across **38 Cargo workspace crates** under `crates/`. That structure keeps upstream updates mechanical and lets downstream tools embed only the layers they need.
 
-<figure class="mfig"><img src="/images/oxc-tsrs/fig01-tsgo-to-tsrs-pipeline.svg" alt="Monochrome pipeline diagram showing how microsoft/TypeScript 7.1.2 (tsgo) maps through the 38-crate tsrs Rust workspace into CLI, LSP, Node API, tsrs-lint, and WASM targets" width="960" height="460" loading="lazy" /><figcaption>FIG 02 // From <code>tsgo</code> behavioral spec to <code>tsrs</code> delivery targets: 38 Rust workspace crates organized across frontend, checking, emit, language service, and tooling layers.</figcaption></figure>
+<figure class="mfig"><img src="/images/oxc-tsrs/fig01-tsgo-to-tsrs-pipeline.svg" alt="Monochrome pipeline diagram showing how microsoft/TypeScript 7.1.2 (tsgo) maps through the 38-crate tsrs Rust workspace into CLI, LSP, Node API, tsrs-lint, and WASM targets" width="600" height="1184" loading="lazy" /><figcaption>FIG 02 // From <code>tsgo</code> behavioral spec to <code>tsrs</code> delivery targets: 38 Rust workspace crates organized across frontend, checking, emit, language service, and tooling layers.</figcaption></figure>
 
 | Layer | Representative Workspace Crates | Role |
 | :--- | :--- | :--- |
@@ -87,7 +87,7 @@ A key reason `tsrs` achieves both strict parity and aggressive speedups is separ
 
 Because every bug report is judged against `tsgo`, conformance coverage is tracked directly in `docs/COMPATIBILITY.md`. At the **`7.1.2`** pin, `tsrs` reports zero unexpected differences across its core compiler conformance sweep:
 
-<figure class="mfig"><img src="/images/oxc-tsrs/fig02-tsrs-conformance-matrix.svg" alt="Monochrome conformance matrix chart displaying tsrs 7.1.2 pass rates across compiler variants, Fourslash LSP, Node API SDK, tsbuild, tsc scenarios, tsgolint rules, and content mappers" width="960" height="460" loading="lazy" /><figcaption>FIG 03 // <code>tsrs</code> conformance snapshot against TypeScript <code>7.1.2</code> (excluding documented skips and known differences). Source: <a href="https://github.com/oxc-project/tsrs/blob/main/docs/COMPATIBILITY.md" target="_blank" rel="noopener noreferrer">docs/COMPATIBILITY.md</a>.</figcaption></figure>
+<figure class="mfig"><img src="/images/oxc-tsrs/fig02-tsrs-conformance-matrix.svg" alt="Monochrome conformance matrix chart displaying tsrs 7.1.2 pass rates across compiler variants, Fourslash LSP, Node API SDK, tsbuild, tsc scenarios, tsgolint rules, and content mappers" width="600" height="902" loading="lazy" /><figcaption>FIG 03 // <code>tsrs</code> conformance snapshot against TypeScript <code>7.1.2</code> (excluding documented skips and known differences). Source: <a href="https://github.com/oxc-project/tsrs/blob/main/docs/COMPATIBILITY.md" target="_blank" rel="noopener noreferrer">docs/COMPATIBILITY.md</a>.</figcaption></figure>
 
 | Suite | Result at `7.1.2` Pin | Notes |
 | :--- | :--- | :--- |

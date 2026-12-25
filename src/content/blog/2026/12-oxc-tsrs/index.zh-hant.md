@@ -48,7 +48,7 @@ Cloudflare 在 2026 年 10 月 20 日的公告與專案文件中都明確強調�
 
 `tsrs` 並未從零重寫型別系統，而是在 `crates/` 下以 **38 個 Cargo workspace crates** 對應 `tsgo` 的模組邊界。這種架構讓同步上游更新更具機械性，也方便下游工具只嵌入需要的層級。
 
-<figure class="mfig"><img src="/images/oxc-tsrs/fig01-tsgo-to-tsrs-pipeline.zh-hant.svg" alt="單色管線圖，展示 microsoft/TypeScript 7.1.2（tsgo）如何透過 38 個 tsrs Rust crate 對應至 CLI、LSP、Node API、tsrs-lint 與 WASM 目標" width="960" height="460" loading="lazy" /><figcaption>FIG 02 // 從 <code>tsgo</code> 行為規格到 <code>tsrs</code> 交付目標：38 個 Rust workspace crates 分層涵蓋前端、檢查、輸出、語言服務與工具鏈。</figcaption></figure>
+<figure class="mfig"><img src="/images/oxc-tsrs/fig01-tsgo-to-tsrs-pipeline.zh-hant.svg" alt="單色管線圖，展示 microsoft/TypeScript 7.1.2（tsgo）如何透過 38 個 tsrs Rust crate 對應至 CLI、LSP、Node API、tsrs-lint 與 WASM 目標" width="600" height="1184" loading="lazy" /><figcaption>FIG 02 // 從 <code>tsgo</code> 行為規格到 <code>tsrs</code> 交付目標：38 個 Rust workspace crates 分層涵蓋前端、檢查、輸出、語言服務與工具鏈。</figcaption></figure>
 
 | 分層 | 代表性 Workspace Crates | 職責 |
 | :--- | :--- | :--- |
@@ -87,7 +87,7 @@ Cloudflare 在 2026 年 10 月 20 日的公告與專案文件中都明確強調�
 
 由於所有差異都會以 `tsgo` 為基準判定，`docs/COMPATIBILITY.md` 直接公開各項測試通過率。在 **`7.1.2`** 鎖定點上，核心編譯器相容測試達成零非預期差異：
 
-<figure class="mfig"><img src="/images/oxc-tsrs/fig02-tsrs-conformance-matrix.zh-hant.svg" alt="單色相容性矩陣圖，呈現 tsrs 7.1.2 在編譯器變體、Fourslash LSP、Node API SDK、tsbuild、tsc 情境、tsgolint 規則與內容映射器的通過率" width="960" height="460" loading="lazy" /><figcaption>FIG 03 // <code>tsrs</code> 對齊 TypeScript <code>7.1.2</code> 的相容性快照（不含文件記載的略過項目與已知差異）。來源：<a href="https://github.com/oxc-project/tsrs/blob/main/docs/COMPATIBILITY.md" target="_blank" rel="noopener noreferrer">docs/COMPATIBILITY.md</a>。</figcaption></figure>
+<figure class="mfig"><img src="/images/oxc-tsrs/fig02-tsrs-conformance-matrix.zh-hant.svg" alt="單色相容性矩陣圖，呈現 tsrs 7.1.2 在編譯器變體、Fourslash LSP、Node API SDK、tsbuild、tsc 情境、tsgolint 規則與內容映射器的通過率" width="600" height="902" loading="lazy" /><figcaption>FIG 03 // <code>tsrs</code> 對齊 TypeScript <code>7.1.2</code> 的相容性快照（不含文件記載的略過項目與已知差異）。來源：<a href="https://github.com/oxc-project/tsrs/blob/main/docs/COMPATIBILITY.md" target="_blank" rel="noopener noreferrer">docs/COMPATIBILITY.md</a>。</figcaption></figure>
 
 | 測試套件 | `7.1.2` 鎖定結果 | 備註 |
 | :--- | :--- | :--- |

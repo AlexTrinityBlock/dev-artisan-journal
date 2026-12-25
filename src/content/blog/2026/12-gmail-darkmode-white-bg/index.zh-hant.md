@@ -46,7 +46,7 @@ Gmail 在不同行動平台上採用不同的深色化處理策略：
 1. **`@media (prefers-color-scheme)` 在 Gmail 為 Not supported：** 根據 [`Can I email… @media (prefers-color-scheme)`](https://www.caniemail.com/features/css-at-media-prefers-color-scheme/)，此語法在 Apple Mail 支援、Outlook 部分支援，但在 **Gmail 與 Yahoo! Mail 皆不支援**，因此無法用標準深色模式 media query 主動換圖。
 2. **`mix-blend-mode` 在 Gmail 僅為 Partially supported：** [`Can I email… mix-blend-mode`](https://www.caniemail.com/features/css-mix-blend-mode/) 與 [`Can I email… background-blend-mode`](https://www.caniemail.com/features/css-background-blend-mode/) 均標示部分支援。Rémi Parmentier 在 [`Fixing Gmail’s dark mode issues with CSS Blend Modes`](https://www.hteumeuleu.com/2021/fixing-gmail-dark-mode-css-blend-modes/) 也說明此技巧主要用來救回文字與純色容器對比，無法保證阻擋 `<img>` 內部點陣像素的反轉（不論是遠端 HTTPS 或內嵌 `cid:` 圖片）。
 
-<figure class="mfig"><img src="/images/gmail-darkmode-white-bg/fig01-gmail-darkmode-inversion.zh-hant.svg" alt="單色對照圖展示純白 #FFFFFF JPEG 背景在 Gmail 深色模式被負片反轉，以及暖近白羊皮紙色 JPEG 與帶透明邊距 PNG 的緩解對比" width="960" height="460" loading="eager" /><figcaption>圖 01 // Gmail 深色模式素材層緩解對比：由於 Gmail 不支援 <code>@media (prefers-color-scheme)</code>，改用帶 padding 的透明 PNG 或微暖近白色背景 JPEG（<code>#FAF6EE</code> / <code>#F7F4EE</code> / <code>#FAF8F5</code>）比純靠 CSS 覆寫更穩定。</figcaption></figure>
+<figure class="mfig"><img src="/images/gmail-darkmode-white-bg/fig01-gmail-darkmode-inversion.zh-hant.svg" alt="單色對照圖展示純白 #FFFFFF JPEG 背景在 Gmail 深色模式被負片反轉，以及暖近白羊皮紙色 JPEG 與帶透明邊距 PNG 的緩解對比" width="600" height="1020" loading="eager" /><figcaption>圖 01 // Gmail 深色模式素材層緩解對比：由於 Gmail 不支援 <code>@media (prefers-color-scheme)</code>，改用帶 padding 的透明 PNG 或微暖近白色背景 JPEG（<code>#FAF6EE</code> / <code>#F7F4EE</code> / <code>#FAF8F5</code>）比純靠 CSS 覆寫更穩定。</figcaption></figure>
 
 ---
 

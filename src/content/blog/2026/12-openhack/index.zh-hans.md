@@ -62,7 +62,7 @@ OpenHack 将静态扫描与动态测试整合进单一本地独立可执行文�
 
 `v2.1.0` 新增的 `pentest-harness-4`（`ph4`）将大语言模型智能体包裹在严格的六阶段管线中，大幅降低猜测型误报。该引擎取自 `openhackai/pentest-harness`，并移除了托管 Cloudflare 服务与基准测试脚本。
 
-<figure class="mfig"><img src="/images/openhack/fig01-six-stage-pipeline.zh-hans.svg" alt="OpenHack 六阶段渗透测试管线黑白信息图：沙箱隔离、测试、审查、独立复现、双重 PoC 验证、报告输出" width="960" height="460" loading="lazy" /><figcaption>FIG 03 // <code>ph4</code> 六阶段执行框架：隔离网络沙箱、无记忆审查、全新智能体独立复现，以及确定性的双重 PoC 门槛，只有全部通过的漏洞才会进入正式报告。</figcaption></figure>
+<figure class="mfig"><img src="/images/openhack/fig01-six-stage-pipeline.zh-hans.svg" alt="OpenHack 六阶段渗透测试管线黑白信息图：沙箱隔离、测试、审查、独立复现、双重 PoC 验证、报告输出" width="600" height="1176" loading="lazy" /><figcaption>FIG 03 // <code>ph4</code> 六阶段执行框架：隔离网络沙箱、无记忆审查、全新智能体独立复现，以及确定性的双重 PoC 门槛，只有全部通过的漏洞才会进入正式报告。</figcaption></figure>
 
 1. **沙箱隔离（Sandbox）：** 在隔离的 Docker 网络中启动三个容器：**引擎**、无特权的**智能体沙箱**（只读文件系统、零 Linux capabilities、无主机挂载，内置浏览器、`curl`、Python、`ffuf` 与 `sqlmap`），以及作为唯一对外出口的**出口代理（Egress Proxy）**，强制执行主机白名单与请求限流。
 2. **测试（Testing）：** 单一模型搭配单一 shell 工具探索并测试目标，直到达到时间或费用上限。特别的是，`ph4` 内置**固定的多租户授权检测阶段**，会使用两个分属不同租户的账号与未认证请求，遍历每个对象标识符（Object-ID）路由与 HTTP 方法，专抓跨租户 **IDOR** 越权缺陷。
@@ -115,7 +115,7 @@ openhack docker status && openhack providers && openhack update check
 
 2026 年 12 月 18 日更新的官方数据显示，OpenHack 在 **PentestBench** 基准上与 **ARTEX**、**Strix** 进行了**黑盒测试**对比。该基准涵盖 **17 个现代 Web 应用**（横跨 Next.js、Express、Fastify、SvelteKit、Django、Flask、FastAPI、Ruby on Rails、Laravel、Spring Boot 与 Gin），共计植入 **761 个已知漏洞**。
 
-<figure class="mfig"><img src="/images/openhack/fig02-pentestbench-scores.zh-hans.svg" alt="PentestBench 黑盒基准测试黑白柱状图，对比 OpenHack、ARTEX 与 Strix 在 GPT-6-Sol 与 Ergo 上的得分" width="960" height="460" loading="lazy" /><figcaption>FIG 04 // 官方 PentestBench 黑盒漏洞检出率（17 个 Web 应用、761 个植入漏洞）。仅在运行中目标上成功验证运作的漏洞才予计分。来源：<a href="https://openhack.com/benchmarks" target="_blank" rel="noopener noreferrer">openhack.com/benchmarks</a>。</figcaption></figure>
+<figure class="mfig"><img src="/images/openhack/fig02-pentestbench-scores.zh-hans.svg" alt="PentestBench 黑盒基准测试黑白柱状图，对比 OpenHack、ARTEX 与 Strix 在 GPT-6-Sol 与 Ergo 上的得分" width="600" height="782" loading="lazy" /><figcaption>FIG 04 // 官方 PentestBench 黑盒漏洞检出率（17 个 Web 应用、761 个植入漏洞）。仅在运行中目标上成功验证运作的漏洞才予计分。来源：<a href="https://openhack.com/benchmarks" target="_blank" rel="noopener noreferrer">openhack.com/benchmarks</a>。</figcaption></figure>
 
 ### 总体成绩（黑盒测试，761 个已知漏洞）
 
