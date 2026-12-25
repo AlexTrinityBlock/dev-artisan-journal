@@ -1,71 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 476" width="960" height="476">
-  <rect width="960" height="476" fill="#F0EFEB"/>
-  <rect x="0.5" y="0.5" width="959" height="475" fill="none" stroke="#DEDDD6" stroke-width="1"/>
-  <!-- Corner hairlines -->
-  <path d="M16,28 L16,16 L28,16 M932,16 L944,16 L944,28 M16,448 L16,460 L28,460 M932,460 L944,460 L944,448" fill="none" stroke="#B0AFA9" stroke-width="0.9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" width="600" height="840">
+  <rect width="600" height="840" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="599" height="839" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+  <path d="M16,28 L16,16 L28,16 M572,16 L584,16 L584,28 M16,812 L16,824 L28,824 M572,824 L584,824 L584,812" fill="none" stroke="#B0AFA9" stroke-width="0.9"/>
 
   <!-- Header -->
-  <text x="44" y="42" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" letter-spacing="1.4" fill="#65645E">FIG 02 // 系統架構</text>
-  <text x="44" y="68" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#1C1C1A">三層協作架構：五個核心系統元件</text>
-  <text x="44" y="88" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" font-weight="400" fill="#65645E">頂層即時控制、中層極簡執行迴圈、底層歷史紀錄錨定</text>
-  <line x1="44" y1="100" x2="916" y2="100" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="32" y="42" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#65645E">FIG 02 // 系統架構</text>
+  <text x="32" y="70" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1C1C1A">五個核心系統元件（縱向總覽）</text>
+  <text x="32" y="94" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" font-weight="400" fill="#65645E">頂層即時控制、中層極簡執行迴圈、底層歷史紀錄錨定</text>
+  <line x1="32" y1="108" x2="568" y2="108" stroke="#DEDDD6" stroke-width="1"/>
 
-  <!-- Main content -->
-  <rect x="44" y="124" width="38" height="72" fill="#1C1C1A" stroke="#C6C5BF" stroke-width="0.7"/>
-<text x="63" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB" transform="rotate(-90 63 160)">控制層</text>
-<rect x="44" y="240" width="38" height="72" fill="#4A4944" stroke="#C6C5BF" stroke-width="0.7"/>
-<text x="63" y="280" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB" transform="rotate(-90 63 276)">執行層</text>
-<rect x="44" y="354" width="38" height="72" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="0.7"/>
-<text x="63" y="394" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" letter-spacing="0.6" fill="#4A4944" transform="rotate(-90 63 390)">錨定層</text>
-<rect x="96" y="122" width="820" height="76" fill="#F5F4F0" stroke="#1C1C1A" stroke-width="1.2"/>
-<rect x="96" y="122" width="820" height="3" fill="#1C1C1A"/>
-<text x="116" y="153" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#1C1C1A">01 · 即時 / 近即時 UI</text>
-<text x="116" y="176" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#4A4944">共享可視介面，即時掌握執行進度，並在錯誤擴散前介入調整。</text>
-<rect x="624" y="144" width="84" height="32" rx="2" fill="#1C1C1A" stroke="#4A4944" stroke-width="0.8"/>
-<text x="666" y="164" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">暫停</text>
-<rect x="718" y="144" width="84" height="32" rx="2" fill="#E8E7E1" stroke="#4A4944" stroke-width="0.8"/>
-<text x="760" y="164" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">介入</text>
-<rect x="812" y="144" width="84" height="32" rx="2" fill="#E8E7E1" stroke="#4A4944" stroke-width="0.8"/>
-<text x="854" y="164" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6" fill="#1C1C1A">修改</text>
-<line x1="287" y1="198" x2="287" y2="229" stroke="#1C1C1A" stroke-width="1.2"/>
-<polygon points="287,232 282.5,225 291.5,225" fill="#1C1C1A"/>
-<rect x="295" y="206" width="66" height="17" fill="#F0EFEB"/>
-<text x="297" y="218" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#65645E">介入指令</text>
-<line x1="725" y1="232" x2="725" y2="201" stroke="#4A4944" stroke-width="1.2"/>
-<polygon points="725,198 720.5,205 729.5,205" fill="#4A4944"/>
-<rect x="733" y="206" width="72" height="17" fill="#F0EFEB"/>
-<text x="735" y="218" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#65645E">狀態回傳</text>
-<rect x="96" y="232" width="382" height="88" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1.3"/>
-<circle cx="116" cy="258" r="4" fill="#1C1C1A"/>
-<text x="128" y="262" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">02 · 極簡 Agent 迴圈 + CLI</text>
-<text x="116" y="285" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#4A4944">Freehand／Bitter Lesson 原則：</text>
-<text x="116" y="302" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#4A4944">保持核心執行迴圈簡單而通用。</text>
-<rect x="534" y="232" width="382" height="88" fill="#F5F4F0" stroke="#4A4944" stroke-width="1.1"/>
-<text x="554" y="262" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">03 · 透明工具回饋</text>
-<text x="554" y="285" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#4A4944">回傳完整的成功與錯誤描述，</text>
-<text x="554" y="302" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#4A4944">避免將關鍵原因隱藏在抽象代碼裡。</text>
-<line x1="482" y1="268" x2="528" y2="268" stroke="#1C1C1A" stroke-width="1.2"/>
-<polygon points="532,268 525,264 525,272" fill="#1C1C1A"/>
-<line x1="530" y1="284" x2="484" y2="284" stroke="#4A4944" stroke-width="1.2"/>
-<polygon points="480,284 487,280 487,288" fill="#4A4944"/>
-<line x1="287" y1="352" x2="287" y2="323" stroke="#4A4944" stroke-width="1.1" stroke-dasharray="3 2"/>
-<polygon points="287,320 282.5,327 291.5,327" fill="#4A4944"/>
-<line x1="725" y1="352" x2="725" y2="323" stroke="#4A4944" stroke-width="1.1" stroke-dasharray="3 2"/>
-<polygon points="725,320 720.5,327 729.5,327" fill="#4A4944"/>
-<rect x="96" y="352" width="382" height="76" fill="#F5F4F0" stroke="#C6C5BF" stroke-width="1.1"/>
-<text x="116" y="379" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">04 · 漸進式揭露歷史紀錄</text>
-<text x="116" y="399" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="600" fill="#65645E">原始紀錄 + Naive RAG + Monty 程式碼模式</text>
-<text x="116" y="415" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="400" fill="#4A4944">兼顧完整保留與低 Token 精準檢索。</text>
-<rect x="534" y="352" width="382" height="76" fill="#F5F4F0" stroke="#C6C5BF" stroke-width="1.1"/>
-<text x="554" y="379" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">05 · 模仿式 Prompt</text>
-<text x="554" y="399" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="400" fill="#4A4944">遵循過去的真實操作範例，</text>
-<text x="554" y="415" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="400" fill="#4A4944">盡量減少開放式留白與盲目猜測。</text>
-<line x1="482" y1="390" x2="528" y2="390" stroke="#1C1C1A" stroke-width="1.2"/>
-<polygon points="532,390 525,386 525,394" fill="#1C1C1A"/>
+  
+  <g transform="translate(32, 128)">
+    <rect width="536" height="112" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="1"/>
+    <rect width="84" height="22" fill="#1C1C1A"/>
+    <text x="42" y="15" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">控制層</text>
+    <text x="518" y="18" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#8F8E88">01 / 05</text>
+    <text x="20" y="50" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="17.5" font-weight="700" fill="#1C1C1A">01 · 即時 UI（暫停・中斷・修改）</text>
+    <text x="20" y="74" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="400" fill="#4A4944">共享可視介面，即時掌握進度並在錯誤擴散前介入。</text>
+    <rect x="20" y="84" width="88" height="20" rx="2" fill="#1C1C1A" stroke="#4A4944" stroke-width="0.8"/>
+    <text x="64" y="98" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#F0EFEB">暫停</text>
+    <rect x="118" y="84" width="88" height="20" rx="2" fill="#E8E7E1" stroke="#4A4944" stroke-width="0.8"/>
+    <text x="162" y="98" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">中斷</text>
+    <rect x="216" y="84" width="88" height="20" rx="2" fill="#E8E7E1" stroke="#4A4944" stroke-width="0.8"/>
+    <text x="260" y="98" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">修改</text>
+  </g>
+  <line x1="300" y1="240" x2="300" y2="260" stroke="#4A4944" stroke-width="1.3"/><polygon points="300,264 295,256 305,256" fill="#1C1C1A"/>
+  <g transform="translate(32, 264)">
+    <rect width="536" height="112" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1.4"/>
+    <rect width="84" height="22" fill="#4A4944"/>
+    <text x="42" y="15" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">執行層</text>
+    <text x="518" y="18" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#8F8E88">02 / 05</text>
+    <text x="20" y="50" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="17.5" font-weight="700" fill="#1C1C1A">02 · 極簡 Agent 迴圈 + 極簡 Tool</text>
+    <text x="20" y="74" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="400" fill="#4A4944">保持核心執行迴圈與工具介面簡單而通用。</text>
+    <rect x="20" y="84" width="206.39999999999998" height="20" fill="#1C1C1A" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="123.19999999999999" y="98" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#F0EFEB">Freehand · Bitter Lesson</text>
+  </g>
+  <line x1="300" y1="376" x2="300" y2="396" stroke="#4A4944" stroke-width="1.3"/><polygon points="300,400 295,392 305,392" fill="#1C1C1A"/>
+  <g transform="translate(32, 400)">
+    <rect width="536" height="112" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="1"/>
+    <rect width="84" height="22" fill="#4A4944"/>
+    <text x="42" y="15" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#F0EFEB">執行層</text>
+    <text x="518" y="18" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#8F8E88">03 / 05</text>
+    <text x="20" y="50" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="17.5" font-weight="700" fill="#1C1C1A">03 · 透明工具呼叫反饋</text>
+    <text x="20" y="74" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="400" fill="#4A4944">回傳完整的成功與錯誤報告，不隱藏關鍵失敗原因。</text>
+    <rect x="20" y="84" width="152" height="20" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="96" y="98" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#4A4944">完整成功／錯誤報告</text>
+  </g>
+  <line x1="300" y1="512" x2="300" y2="532" stroke="#4A4944" stroke-width="1.3"/><polygon points="300,536 295,528 305,528" fill="#1C1C1A"/>
+  <g transform="translate(32, 536)">
+    <rect width="536" height="112" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="1"/>
+    <rect width="84" height="22" fill="#E8E7E1"/>
+    <text x="42" y="15" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#4A4944">錨定層</text>
+    <text x="518" y="18" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#8F8E88">04 / 05</text>
+    <text x="20" y="50" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="17.5" font-weight="700" fill="#1C1C1A">04 · 原始歷史記憶 + Code Mode</text>
+    <text x="20" y="74" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="400" fill="#4A4944">完整保留未壓縮紀錄，搭配沙箱腳本精準篩選。</text>
+    <rect x="20" y="84" width="320.4" height="20" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="180.2" y="98" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#4A4944">Progressive disclosure · pydantic/monty</text>
+  </g>
+  <line x1="300" y1="648" x2="300" y2="668" stroke="#4A4944" stroke-width="1.3"/><polygon points="300,672 295,664 305,664" fill="#1C1C1A"/>
+  <g transform="translate(32, 672)">
+    <rect width="536" height="112" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="1"/>
+    <rect width="84" height="22" fill="#E8E7E1"/>
+    <text x="42" y="15" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#4A4944">錨定層</text>
+    <text x="518" y="18" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#8F8E88">05 / 05</text>
+    <text x="20" y="50" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="17.5" font-weight="700" fill="#1C1C1A">05 · 模仿優先提示詞</text>
+    <text x="20" y="74" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="400" fill="#4A4944">遵循過去的真實範例，不確定時先貼近既有模式。</text>
+    <rect x="20" y="84" width="152" height="20" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="96" y="98" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#4A4944">範例優先</text>
+  </g>
 
   <!-- Footer -->
-  <line x1="44" y1="440" x2="916" y2="440" stroke="#DEDDD6" stroke-width="0.8"/>
-  <text x="44" y="458" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#8F8E88">五元件系統架構 · 人機協作迴圈</text>
-  <text x="916" y="458" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#8F8E88">PAPER / INK MONO SYSTEM</text>
+  <line x1="32" y1="800" x2="568" y2="800" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="32" y="820" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">五元件架構 · 行動版縱向閱讀</text>
+  <text x="568" y="820" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#8F8E88">PAPER / INK</text>
 </svg>

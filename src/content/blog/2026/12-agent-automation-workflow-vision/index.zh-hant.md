@@ -1,15 +1,15 @@
 ---
-title: "一個 Agent 自動化工作流的構想：可用性大於複雜性"
-description: "工程的本質在於可用性而非複雜性。結合雙向透明、模仿原始操作歷史、選擇題優於申論題三大支柱，以及即時介面、極簡 Agent Loop、透明工具反饋、Raw-RAG 漸進式揭露與次毫秒級 Code Mode 沙盒的五大系統元件構想。"
+title: "我與你，一個模仿人類操作的Agent平臺系統設計"
+description: "「我與你」是一個模仿人類操作的 Agent 平臺系統設計。結合雙向透明、模仿原始操作歷史、選擇題優於申論題三大支柱，以及即時介面、極簡 Agent Loop 與極簡 Tool、透明工具反饋、Raw-RAG 漸進式揭露與次毫秒級 Code Mode 沙盒五大元件。"
 pubDate: 2026-12-25T05:40:00+01:00
 category: "AI Agents"
 tags: ["ai-agents", "agent-workflow", "agent-harness", "rag", "human-in-the-loop", "monty", "system-design"]
-keywords: ["Agent 自動化工作流", "可用性大於複雜性", "雙向透明", "人機協作", "選擇題工作流", "Agent Harness", "Freehand", "苦澀的教訓", "Raw-RAG", "漸進式揭露", "Code Mode", "pydantic monty", "透明工具反饋", "模仿優先提示", "Agent 記憶", "極簡 Agent Loop", "LoCoMo", "LongMemEval", "BEAM-1M", "系統設計"]
+keywords: ["我與你", "模仿人類操作", "Agent 平臺系統設計", "可用性大於複雜性", "雙向透明", "人機協作", "選擇題工作流", "Agent Harness", "Freehand", "苦澀的教訓", "極簡 Tool", "極簡 Agent Loop", "Raw-RAG", "漸進式揭露", "Code Mode", "pydantic monty", "透明工具反饋", "模仿優先提示", "Agent 記憶", "LoCoMo", "LongMemEval"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "9 分鐘閱讀"
 cardImage: "./cover.webp"
-cardImageAlt: "以低多邊形幾何切面呈現人類與 AI Agent 雙向透明協作工作流的低調編輯風封面圖"
+cardImageAlt: "以低多邊形幾何切面描繪人與 AI Agent 對看協作的低調編輯風封面圖"
 ---
 
 **工程的本質在於可用性，而非複雜性。**
@@ -25,7 +25,7 @@ cardImageAlt: "以低多邊形幾何切面呈現人類與 AI Agent 雙向透明�
 底下所有的系統元件，都從這三個支柱長出來。如果某個新功能違反了其中任何一條，它通常帶來的是摩擦力，而不是生產力。
 
 <figure class="fig">
-<img src="/images/agent-automation-workflow-vision/fig01-three-pillars.zh-hant.svg" alt="三大核心設計支柱架構圖：雙向透明、模仿原始人類操作歷史、選擇題大於申論題" width="960" height="440" loading="lazy" />
+<img src="/images/agent-automation-workflow-vision/fig01-three-pillars.zh-hant.svg" alt="三大核心設計支柱架構圖：雙向透明、模仿原始人類操作歷史、選擇題大於申論題" width="600" height="720" loading="lazy" />
 <figcaption>FIG 01 // 高可用性 Agent 自動化工作流的三大支柱：雙方操作彼此可見、行動前先讀原始歷史並模仿、以及提出基於歷史的具體選擇題。</figcaption>
 </figure>
 
@@ -58,8 +58,8 @@ Agent 應該**在採取行動之前先讀取人類的原始操作歷史**，直�
 把三大支柱變成真的能跑的系統，不需要臃腫的微服務堆疊，而是需要**五個彼此咬合的核心元件**。
 
 <figure class="fig">
-<img src="/images/agent-automation-workflow-vision/fig02-five-components.zh-hant.svg" alt="五大系統元件架構圖：即時介面、極簡 Agent Loop、透明工具反饋、原始歷史漸進記憶與 Code Mode、模仿優先提示詞" width="960" height="476" loading="lazy" />
-<figcaption>FIG 02 // 落實工作流的五大系統元件：即時可視與可介入的 UI、極簡 Agent Loop、誠實完整的工具回報、原始歷史漸進式記憶與模仿優先指令。</figcaption>
+<img src="/images/agent-automation-workflow-vision/fig02-five-components.zh-hant.svg" alt="五大系統元件架構圖：即時介面、極簡 Agent Loop 與極簡 Tool、透明工具反饋、原始歷史漸進記憶與 Code Mode、模仿優先提示詞" width="600" height="840" loading="lazy" />
+<figcaption>FIG 02 // 落實工作流的五大系統元件：即時可視與可介入的 UI、極簡 Agent Loop 與極簡 Tool、誠實完整的工具回報、原始歷史漸進式記憶與模仿優先指令。</figcaption>
 </figure>
 
 ### 1. 即時或近即時的使用者介面（Real-Time / Near-Real-Time UI）
@@ -68,11 +68,13 @@ Agent 應該**在採取行動之前先讀取人類的原始操作歷史**，直�
 
 更重要的是，可視化必須伴隨控制權：人類要能**隨時暫停、中斷並在中途直接修改**，而不是只能把整個任務殺掉重來。如果 Agent 在第 8/20 輪走偏了，在第 8 輪輕輕拉回正軌，就能保住前面 7 輪已經做對的所有工作。
 
-### 2. 流暢且極簡的 Agent Loop（`Freehand` 與〈苦澀的教訓〉）
+### 2. 流暢且極簡的 Agent Loop 與極簡 Tool（`Freehand` 與〈苦澀的教訓〉）
 
 Rich Sutton 在 *The Bitter Lesson*（2019）中寫道：*「從 70 年的 AI 研究中可以讀出的最大教訓是，能夠善用運算資源的通用方法最終最為有效，而且領先幅度極大。」*
 
 現代許多 Agent 外殼（Harness）恰好忘了這個教訓。它們用冗長的 Prompt 預先規定流程、把基本操作包裝成數十個死板工具，還在模型背後自動壓縮上下文。*Freehand: The Bitter Lesson Comes to Agent Harnesses*（`arXiv:2612.02442v2`）測試了完全相反的極端：**只有約 200 字的描述性提示詞（靜態前綴約 0.35K Token，對比主流外殼的 ~5.2K–15.1K Token，縮減 93%–98%）、單一 `bash(command, timeout_s?)` 原語、可自行編輯的 `transcript.json`，以及一行成本與 Token 計量表。**
+
+雖然 *Freehand* 論文特別以單一 `bash(command, timeout_s?)` 原語進行實驗（並與 Codex、Claude Code、Gemini CLI 比較），但我們的平臺將這個洞察推廣為 **極簡 Tool（Minimal Tool）** 原則：盡可能只暴露最小且可組合的工具介面，而不是數十個死板的窄化 Schema。
 
 | 實驗發現（`arXiv:2612.02442v2`） | 已驗證數據 | 工程啟示 |
 |---|---|---|
@@ -94,7 +96,7 @@ Agent 之所以會陷入盲目重試的死循環，往往不是它笨，而是�
 如果你希望 Agent 準確模仿人類習慣，**千萬不要用有損的 LLM 摘要或臆測性的圖譜覆寫來破壞原始歷史**。把原始紀錄完整留存，並用乾淨的檢索方式取用它。
 
 <figure class="fig">
-<img src="/images/agent-automation-workflow-vision/fig03-progressive-memory.zh-hant.svg" alt="Raw-RAG 與漸進式揭露記憶流程圖：原始不可變歷史切片索引、透過 Code Mode 沙盒先搜尋標題與短片段、需要時再展開完整紀錄" width="960" height="440" loading="lazy" />
+<img src="/images/agent-automation-workflow-vision/fig03-progressive-memory.zh-hant.svg" alt="Raw-RAG 與漸進式揭露記憶流程圖：原始不可變歷史切片索引、透過 Code Mode 沙盒先搜尋標題與短片段、需要時再展開完整紀錄" width="600" height="760" loading="lazy" />
 <figcaption>FIG 03 // 結合不可變原始歷史、漸進式揭露（先看標題與短摘要，按需展開原文）與 pydantic/monty 次毫秒級 Code Mode 篩選的記憶管線。</figcaption>
 </figure>
 
@@ -132,7 +134,7 @@ System Prompt 不該試圖用文字窮舉所有邊界情況，而應確立清楚
 | **雙向透明** | 透明的工具呼叫反饋 | 遇到晦澀供應商錯誤（`API_ERR_400`、Token 上限）後的盲目重試死循環 | [給 Agent 透明有效的環境反饋](/zh-hant/blog/2026/12-transparent-agent-error-feedback/) |
 | **模仿優於猜測** | 原始歷史 + 漸進式揭露 + Code Mode（`pydantic/monty`） | 有損 LLM 摘要；記憶覆寫導致資訊流失；索引過慢；上下文膨脹 | [`arXiv:2610.30755`](https://arxiv.org/abs/2610.30755)；[`pydantic/monty`](https://github.com/pydantic/monty) |
 | **模仿優於猜測** | 模仿優先的系統提示詞 | 忽略團隊命名、語氣與慣例的罐頭式「AI 預設輸出」 | 以人類歷史操作作為即時 Few-shot 示範 |
-| **選擇題大於申論題** | 流暢極簡的 Agent Loop（`Freehand` 風格） | 過度設計的外殼框架束縛前沿推理；高昂慢速的多工具開銷 | [`arXiv:2612.02442`](https://arxiv.org/abs/2612.02442)；[*The Bitter Lesson*](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) |
+| **選擇題大於申論題** | 流暢極簡的 Agent Loop 與極簡 Tool（`Freehand` 風格） | 過度設計的外殼框架束縛前沿推理；高昂慢速的多工具開銷 | [`arXiv:2612.02442`](https://arxiv.org/abs/2612.02442)；[*The Bitter Lesson*](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) |
 
 ## 4. 本站相關延伸閱讀
 
@@ -150,6 +152,7 @@ System Prompt 不該試圖用文字窮舉所有邊界情況，而應確立清楚
 
 - **Agent Loop：** 模型觀察上下文、決定動作（或工具呼叫）、執行、讀取結果並決定下一步的循環流程，直到任務完成。
 - **Agent Harness（Agent 外殼）：** 包裹在 LLM 外層的執行環境，包含系統提示詞、工具定義、執行沙盒、逾時規則、上下文壓縮與錯誤處理。
+- **Minimal Tool（極簡 Tool）：** 只向 Agent 暴露最小且可組合的工具介面（例如單一 `run_code` 或統一執行原語），而非數十個死板的窄化 JSON Schema，藉此降低提示開銷並保留模型推理自由。
 - **CLI（Command-Line Interface，命令列介面）：** 透過文字指令（如 `bash`）執行程式、檢視檔案並用管線與腳本串接工具的介面。
 - **UI（User Interface，使用者介面）/ GUI（Graphical User Interface，圖形使用者介面）：** 讓人類檢視狀態、閱讀日誌與發出控制指令（如暫停、中斷、修改）的操作層；GUI 以視窗、按鈕與面板呈現，而非僅靠純文字指令。
 - **LLM（Large Language Model，大型語言模型）：** 經過大量語料訓練的基礎模型，能理解指令、進行上下文推理並生成文字或工具呼叫。

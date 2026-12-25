@@ -1,15 +1,15 @@
 ---
-title: "An Idea for an Agent Automation Workflow: Usability Over Complexity"
-description: "The essence of engineering is usability, not complexity. A practical blueprint for human-agent automation built on bidirectional transparency, imitation of raw history, multiple-choice decisions, minimal agent loops, Raw-RAG progressive disclosure, and sub-millisecond Code Mode sandboxes."
+title: "You and I: Designing an Agent Platform That Imitates Human Workflows"
+description: "You and I is a system design for an AI agent platform that imitates human workflows. Built on bidirectional transparency, imitation of raw history, and multiple-choice decisions, combining real-time UI, minimal agent loop and minimal Tool surface, transparent feedback, Raw-RAG progressive disclosure, and sub-millisecond Code Mode sandboxes."
 pubDate: 2026-12-25T05:40:00+01:00
 category: "AI Agents"
 tags: ["ai-agents", "agent-workflow", "agent-harness", "rag", "human-in-the-loop", "monty", "system-design"]
-keywords: ["agent automation workflow", "usability over complexity", "bidirectional transparency", "human-in-the-loop", "multiple-choice AI workflow", "agent harness", "Freehand", "The Bitter Lesson", "Raw-RAG", "progressive disclosure", "Code Mode", "pydantic monty", "transparent tool feedback", "imitation-first prompting", "agent memory", "minimal agent loop", "LoCoMo", "LongMemEval", "BEAM-1M", "system design"]
+keywords: ["You and I", "imitating human workflows", "agent platform system design", "usability over complexity", "bidirectional transparency", "human-in-the-loop", "multiple-choice AI workflow", "agent harness", "Freehand", "The Bitter Lesson", "minimal Tool", "minimal agent loop", "Raw-RAG", "progressive disclosure", "Code Mode", "pydantic monty", "transparent tool feedback", "imitation-first prompting", "agent memory", "LoCoMo", "LongMemEval"]
 featured: false
 author: "Alex.Hsiao"
 readTime: "9 min read"
 cardImage: "./cover.webp"
-cardImageAlt: "Low-poly geometric illustration representing a collaborative human-and-agent automation workflow with connected facets and clear sightlines"
+cardImageAlt: "Low-poly geometric editorial illustration depicting a human and an AI agent facing each other in collaboration"
 ---
 
 The essence of engineering is **usability, not complexity**.
@@ -25,7 +25,7 @@ This post outlines a concrete vision for an **agent automation workflow** design
 Every implementation choice below flows from three design pillars. If a new feature violates one of them, it usually adds friction rather than capability.
 
 <figure class="fig">
-<img src="/images/agent-automation-workflow-vision/fig01-three-pillars.svg" alt="Diagram of the three core design pillars: bidirectional transparency, imitation from raw human history, and multiple-choice decisions over open-ended essay questions" width="960" height="440" loading="lazy" />
+<img src="/images/agent-automation-workflow-vision/fig01-three-pillars.svg" alt="Diagram of the three core design pillars: bidirectional transparency, imitation from raw human history, and multiple-choice decisions over open-ended essay questions" width="600" height="720" loading="lazy" />
 <figcaption>FIG 01 // Three core pillars for a usable agent automation workflow: mutually visible operations, history-grounded imitation before action, and concrete multiple-choice proposals.</figcaption>
 </figure>
 
@@ -58,8 +58,8 @@ Asking a busy human an open-ended essay question (*"How would you like to struct
 Turning those three pillars into a working system does not require a sprawling microservices stack. It takes **five tightly aligned components**.
 
 <figure class="fig">
-<img src="/images/agent-automation-workflow-vision/fig02-five-components.svg" alt="Architecture diagram of the five system components: real-time UI, minimal agent loop, transparent tool-call feedback, raw-history progressive memory with Code Mode, and imitation-first prompting" width="960" height="476" loading="lazy" />
-<figcaption>FIG 02 // Five system components implementing the workflow: human-visible execution control, a minimal agent loop, honest tool reports, raw-history progressive memory, and imitation-first system instructions.</figcaption>
+<img src="/images/agent-automation-workflow-vision/fig02-five-components.svg" alt="Architecture diagram of the five system components: real-time UI, minimal agent loop and minimal Tool surface, transparent tool-call feedback, raw-history progressive memory with Code Mode, and imitation-first prompting" width="600" height="840" loading="lazy" />
+<figcaption>FIG 02 // Five system components implementing the workflow: human-visible execution control, a minimal agent loop and minimal Tool surface, honest tool reports, raw-history progressive memory, and imitation-first system instructions.</figcaption>
 </figure>
 
 ### 1. Real-Time or Near-Real-Time UI
@@ -68,11 +68,13 @@ Transparency requires an interface that reflects reality as it unfolds. Every ba
 
 Just as importantly, visibility must come with control: humans need to **pause, interrupt, and edit mid-flight** without killing the whole session and starting over. If an agent is heading down the wrong path on turn 8 of 20, steering it at turn 8 preserves all seven valid steps that came before it.
 
-### 2. A Fluid, Minimal Agent Loop (`Freehand` & *The Bitter Lesson*)
+### 2. A Fluid, Minimal Agent Loop and Minimal Tool Surface (`Freehand` & *The Bitter Lesson*)
 
 Rich Sutton wrote in *The Bitter Lesson* that *"The biggest lesson that can be read from 70 years of AI research is that general methods that leverage computation are ultimately the most effective, and by a large margin."*
 
 Modern agent harnesses often forget that lesson. They pre-decide workflows in sprawling prompts, wrap every basic operation in dozens of rigid tools, and auto-compact context behind the model's back. In *Freehand: The Bitter Lesson Comes to Agent Harnesses* (`arXiv:2612.02442v2`), researchers tested the opposite extreme: **a ~200-word descriptive prompt (~0.35K static prefix tokens vs. ~5.2K–15.1K in mainstream harnesses, a 93%–98% reduction), a single `bash(command, timeout_s?)` primitive, a mutable `transcript.json` context file, and a one-line token/cost meter.**
+
+While *Freehand* specifically tests a single `bash(command, timeout_s?)` primitive (and compares against Codex, Claude Code, and Gemini CLI), our platform generalizes that insight into the **minimal Tool** principle: expose the smallest possible composable tool surface instead of dozens of rigid schemas.
 
 | Finding (`arXiv:2612.02442v2`) | Verified Result | Engineering Takeaway |
 |---|---|---|
@@ -94,7 +96,7 @@ When a tool fails silently or surfaces an opaque vendor code like `API_ERR_400`,
 If you want an agent to imitate human habits accurately, **do not destroy the raw history with lossy LLM summarization or speculative graph mutations**. Keep the raw record intact and retrieve from it cleanly.
 
 <figure class="fig">
-<img src="/images/agent-automation-workflow-vision/fig03-progressive-memory.svg" alt="Diagram showing Raw-RAG and progressive disclosure memory flow: raw immutable history indexed into chunks, broad snippet search first via Code Mode sandbox, and on-demand full record expansion" width="960" height="440" loading="lazy" />
+<img src="/images/agent-automation-workflow-vision/fig03-progressive-memory.svg" alt="Diagram showing Raw-RAG and progressive disclosure memory flow: raw immutable history indexed into chunks, broad snippet search first via Code Mode sandbox, and on-demand full record expansion" width="600" height="760" loading="lazy" />
 <figcaption>FIG 03 // Memory pipeline combining immutable raw history, progressive disclosure (titles and short snippets before full records), and sub-millisecond Code Mode filtering via pydantic/monty.</figcaption>
 </figure>
 
@@ -132,7 +134,7 @@ System prompts should stop trying to describe every edge case procedurally and i
 | **Bidirectional Transparency** | Transparent Tool-Call Feedback | Blind retry loops after opaque vendor errors (`API_ERR_400`, token ceilings) | [Transparent Agent Error Feedback](/blog/2026/12-transparent-agent-error-feedback/) |
 | **Imitation Before Action** | Raw History + Progressive Disclosure + Code Mode (`pydantic/monty`) | Lossy LLM summaries; memory mutation drift; slow ingestion; context bloat | [`arXiv:2610.30755`](https://arxiv.org/abs/2610.30755); [`pydantic/monty`](https://github.com/pydantic/monty) |
 | **Imitation Before Action** | Imitation-First System Prompting | Generic "AI default" outputs that ignore team naming, tone, and conventions | Past human operation history as live few-shot demonstrations |
-| **Multiple-Choice Over Essays** | Fluid, Minimal Agent Loop (`Freehand` style) | Rigid harness presets boxing in frontier reasoning; slow, expensive multi-tool overhead | [`arXiv:2612.02442`](https://arxiv.org/abs/2612.02442); [*The Bitter Lesson*](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) |
+| **Multiple-Choice Over Essays** | Fluid, Minimal Agent Loop & Minimal Tool (`Freehand` style) | Rigid harness presets boxing in frontier reasoning; slow, expensive multi-tool overhead | [`arXiv:2612.02442`](https://arxiv.org/abs/2612.02442); [*The Bitter Lesson*](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) |
 
 ## 4. Related Reading on This Journal
 
@@ -150,6 +152,7 @@ If you want to go deeper into any individual piece of this architecture, these p
 
 - **Agent Loop:** The repeated cycle where a model observes context, decides an action (or tool call), executes it, reads the result, and decides the next step until the task finishes.
 - **Agent Harness:** The outer runtime wrapping an LLM—its system prompt, tool definitions, execution environment, timeout rules, context compaction logic, and error handling.
+- **Minimal Tool:** Exposing the smallest possible composable tool surface (such as a single `run_code` or unified execution primitive) instead of dozens of rigid, narrowly scoped JSON schemas, reducing prompt overhead and preserving model reasoning freedom.
 - **CLI (Command-Line Interface):** A text-based interface (like `bash`) for running programs, inspecting files, and composing utilities via pipes and scripts.
 - **UI (User Interface) / GUI (Graphical User Interface):** The visual layer through which humans inspect state, read logs, and issue controls (`pause`, `interrupt`, `edit`). A GUI uses graphical windows, buttons, and panels rather than text commands alone.
 - **LLM (Large Language Model):** A neural foundation model trained on large text corpora to interpret instructions, reason over context, and generate text or tool calls.
