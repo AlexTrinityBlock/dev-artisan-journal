@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1000" width="600" height="1000">
+  <rect x="0" y="0" width="600" height="1000" fill="#F0EFEB"/>
+  <rect x="14" y="14" width="572" height="972" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="1.1">FIG 02 // 指令集與 API 演進</text>
+  <text x="28" y="63" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A" letter-spacing="-0.2">Valkey 9.2 正式版 12 個 @pathhash 指令與 PR #4506 對照</text>
+  <text x="28" y="84" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#6A6963">GA 前六個 PR（#5066–#5071）重命名草案指令、拆分掃描語意並對齊空鍵回收機制</text>
+  <line x1="28" y1="98" x2="572" y2="98" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Top Panel: 12 Commands -->
+  <rect x="28" y="114" width="544" height="414" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="44" y="136" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#8F8E88" letter-spacing="1">12 個官方指令 (@pathhash)</text>
+  <line x1="44" y1="144" x2="556" y2="144" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <!-- WRITE (2) -->
+  <text x="44" y="164" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="700" fill="#4A4944" letter-spacing="0.8">寫入 WRITE (2)</text>
+  <rect x="44" y="172" width="248" height="42" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="168" y="190" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="700" fill="#1C1C1A">PHSET</text>
+  <text x="168" y="204" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="8.6" font-weight="500" fill="#6A6963">FNX / FXX</text>
+  <rect x="308" y="172" width="248" height="42" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="432" y="190" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="700" fill="#1C1C1A">PHMSET</text>
+  <text x="432" y="204" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="8.6" font-weight="500" fill="#6A6963">原子多路徑</text>
+
+  <!-- READ (3) -->
+  <text x="44" y="236" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="700" fill="#4A4944" letter-spacing="0.8">讀取 READ (3)</text>
+  <rect x="44" y="244" width="162" height="42" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="125" y="262" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="700" fill="#1C1C1A">PHGET</text>
+  <text x="125" y="276" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="8.6" font-weight="500" fill="#6A6963">精確路徑</text>
+  <rect x="219" y="244" width="162" height="42" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="300" y="262" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="700" fill="#1C1C1A">PHMGET</text>
+  <text x="300" y="276" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="8.6" font-weight="500" fill="#6A6963">扁平陣列</text>
+  <rect x="394" y="244" width="162" height="42" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="475" y="262" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="700" fill="#1C1C1A">PHGETALL</text>
+  <text x="475" y="276" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="8.6" font-weight="500" fill="#6A6963">欄位值映射</text>
+
+  <!-- QUERY / SCAN (5) -->
+  <text x="44" y="308" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="700" fill="#4A4944" letter-spacing="0.8">查詢 / 掃描 QUERY &amp; SCAN (5)</text>
+  <rect x="44" y="316" width="162" height="42" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="125" y="334" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="700" fill="#1C1C1A">PHPATHEXISTS</text>
+  <text x="125" y="348" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="8.6" font-weight="500" fill="#6A6963">O(L) 精確</text>
+  <rect x="219" y="316" width="162" height="42" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="300" y="334" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="700" fill="#F0EFEB">PHPREFIXES</text>
+  <text x="300" y="348" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="8.6" font-weight="500" fill="#DEDDD6">最長優先</text>
+  <rect x="394" y="316" width="162" height="42" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="475" y="334" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="700" fill="#1C1C1A">PHPATHCOUNT</text>
+  <text x="475" y="348" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="8.6" font-weight="500" fill="#6A6963">無前綴 O(1)</text>
+  <rect x="44" y="368" width="248" height="42" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="168" y="386" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="700" fill="#1C1C1A">PHPATHSCAN</text>
+  <text x="168" y="400" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="8.6" font-weight="500" fill="#6A6963">位元組序游標</text>
+  <rect x="308" y="368" width="248" height="42" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="432" y="386" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="700" fill="#1C1C1A">PHSCAN</text>
+  <text x="432" y="400" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="8.6" font-weight="500" fill="#6A6963">單一路徑欄位</text>
+
+  <!-- DELETE (2) -->
+  <text x="44" y="432" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="700" fill="#4A4944" letter-spacing="0.8">刪除 DELETE (2)</text>
+  <rect x="44" y="440" width="248" height="42" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="168" y="458" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="700" fill="#1C1C1A">PHDEL</text>
+  <text x="168" y="472" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="8.6" font-weight="500" fill="#6A6963">欄位或路徑</text>
+  <rect x="308" y="440" width="248" height="42" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="432" y="458" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="700" fill="#1C1C1A">PHPATHDEL</text>
+  <text x="432" y="472" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="8.6" font-weight="500" fill="#6A6963">[WITHSUBPATHS]</text>
+
+  <!-- Bottom Panel: Rename Map -->
+  <rect x="28" y="550" width="544" height="394" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="44" y="572" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#8F8E88" letter-spacing="1">PR #4506 草案 → VALKEY 9.2.0 正式版</text>
+  <line x1="44" y1="580" x2="556" y2="580" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <rect x="44" y="594" width="512" height="46" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="58" y="622" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#8F8E88" text-decoration="line-through">PHEXISTS</text>
+  <line x1="194" y1="617" x2="218" y2="617" stroke="#1C1C1A" stroke-width="1.1"/><polygon points="224,617 218,613.5 218,620.5" fill="#1C1C1A"/>
+  <text x="236" y="622" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.2" font-weight="700" fill="#1C1C1A">PHPATHEXISTS</text>
+  <text x="544" y="610" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.6" font-weight="600" fill="#8F8E88">#5069</text>
+  <rect x="44" y="650" width="512" height="46" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="58" y="678" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#8F8E88" text-decoration="line-through">PHCARD</text>
+  <line x1="194" y1="673" x2="218" y2="673" stroke="#1C1C1A" stroke-width="1.1"/><polygon points="224,673 218,669.5 218,676.5" fill="#1C1C1A"/>
+  <text x="236" y="678" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.2" font-weight="700" fill="#1C1C1A">PHPATHCOUNT [PREFIX]</text>
+  <text x="544" y="666" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.6" font-weight="600" fill="#8F8E88">#5071</text>
+  <rect x="44" y="706" width="512" height="46" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="58" y="734" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#8F8E88" text-decoration="line-through">PHLONGEST</text>
+  <line x1="194" y1="729" x2="218" y2="729" stroke="#1C1C1A" stroke-width="1.1"/><polygon points="224,729 218,725.5 218,732.5" fill="#1C1C1A"/>
+  <text x="236" y="734" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.2" font-weight="700" fill="#1C1C1A">PHPREFIXES ... COUNT 1</text>
+  <text x="544" y="722" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.6" font-weight="600" fill="#8F8E88">#5070</text>
+  <rect x="44" y="762" width="512" height="46" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="58" y="790" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#8F8E88" text-decoration="line-through">PHDELPREFIX</text>
+  <line x1="194" y1="785" x2="218" y2="785" stroke="#1C1C1A" stroke-width="1.1"/><polygon points="224,785 218,781.5 218,788.5" fill="#1C1C1A"/>
+  <text x="236" y="790" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.2" font-weight="700" fill="#1C1C1A">PHPATHDEL [WITHSUBPATHS]</text>
+  <text x="544" y="778" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.6" font-weight="600" fill="#8F8E88">#5067</text>
+  <rect x="44" y="818" width="512" height="46" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="58" y="846" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="600" fill="#8F8E88" text-decoration="line-through">PHSCAN (混合)</text>
+  <line x1="194" y1="841" x2="218" y2="841" stroke="#1C1C1A" stroke-width="1.1"/><polygon points="224,841 218,837.5 218,844.5" fill="#1C1C1A"/>
+  <text x="236" y="846" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.2" font-weight="700" fill="#1C1C1A">PHPATHSCAN + PHSCAN</text>
+  <text x="544" y="834" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.6" font-weight="600" fill="#8F8E88">#5066</text>
+  <rect x="44" y="874" width="512" height="46" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="58" y="902" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="600" fill="#8F8E88" text-decoration="line-through">保留空鍵</text>
+  <line x1="194" y1="897" x2="218" y2="897" stroke="#1C1C1A" stroke-width="1.1"/><polygon points="224,897 218,893.5 218,900.5" fill="#1C1C1A"/>
+  <text x="236" y="902" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.2" font-weight="700" fill="#1C1C1A">刪末路徑即刪鍵</text>
+  <text x="544" y="890" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.6" font-weight="600" fill="#8F8E88">#5068</text>
+
+  <!-- Footer -->
+  <line x1="28" y1="962" x2="572" y2="962" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="28" y="981" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="500" fill="#8F8E88" letter-spacing="0.7">PATH HASHES · 指令與演進對照 · VALKEY 9.2.0 (PR #4506 → #5066–#5071)</text>
+</svg>

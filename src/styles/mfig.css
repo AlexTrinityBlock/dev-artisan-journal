@@ -210,8 +210,15 @@
   -webkit-overflow-scrolling: touch;
 }
 
+.prose-inner figure.mfig > picture {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
 .prose-inner figure.mfig > svg,
-.prose-inner figure.mfig > img {
+.prose-inner figure.mfig > img,
+.prose-inner figure.mfig > picture > img {
   display: block;
   width: 100%;
   max-width: 100%;

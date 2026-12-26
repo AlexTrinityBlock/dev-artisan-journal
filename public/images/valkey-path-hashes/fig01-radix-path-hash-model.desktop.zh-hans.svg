@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <rect x="0" y="0" width="960" height="560" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="928" height="528" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="1.2">FIG 01 // 内部架构</text>
+  <text x="36" y="67" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="18.5" font-weight="700" fill="#1C1C1A" letter-spacing="-0.3">单一 Valkey 键内嵌 rax 压缩基数树与 Hash 负载</text>
+  <text x="36" y="88" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="400" fill="#6A6963">字节前缀压缩节点将逻辑路径映射至标准 createHashObject() 字段值映射</text>
+  <line x1="36" y1="102" x2="924" y2="102" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Col 1: Top-level Key -->
+  <rect x="36" y="180" width="166" height="176" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="36" y="180" width="166" height="28" fill="#1C1C1A"/>
+  <text x="48" y="198" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB" letter-spacing="0.8">顶层键 (KEY)</text>
+  <text x="48" y="232" font-family="JetBrains Mono, ui-monospace, monospace" font-size="17" font-weight="800" fill="#1C1C1A">cfg</text>
+  <line x1="48" y1="244" x2="190" y2="244" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="48" y="264" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#4A4944">TYPE: pathhash</text>
+  <text x="48" y="284" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="500" fill="#6A6963">index: raxNew()</text>
+  <text x="48" y="304" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="500" fill="#6A6963">num_fields: 5</text>
+  <text x="48" y="328" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="600" fill="#1C1C1A">TTL: 仅限顶层键</text>
+
+  <!-- Arrow Col 1 -> Col 2 -->
+  <line x1="202" y1="268" x2="230" y2="268" stroke="#1C1C1A" stroke-width="1.2"/><polygon points="236,268 230,264.5 230,271.5" fill="#1C1C1A"/>
+
+  <!-- Col 2: rax Compressed Radix Tree -->
+  <rect x="236" y="122" width="310" height="292" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="252" y="143" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#8F8E88" letter-spacing="1">rax 压缩基数树</text>
+  <line x1="252" y1="151" x2="530" y2="151" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <!-- Root "" -->
+  <rect x="252" y="160" width="278" height="32" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <circle cx="266" cy="176" r="3.5" fill="none" stroke="#4A4944" stroke-width="1.2"/>
+  <text x="278" y="180" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">""</text>
+  <text x="304" y="180" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9" fill="#6A6963">有效根路径 · PHPREFIXES 默认祖先</text>
+
+  <!-- Connector root -> /app -->
+  <line x1="266" y1="192" x2="266" y2="218" stroke="#6A6963" stroke-width="0.9"/>
+  <line x1="266" y1="218" x2="280" y2="218" stroke="#6A6963" stroke-width="0.9"/>
+
+  <!-- /app (nav-only intermediate node) -->
+  <rect x="280" y="201" width="250" height="34" fill="#F0EFEB" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+  <circle cx="294" cy="218" r="3.5" fill="none" stroke="#8F8E88" stroke-width="1.2"/>
+  <text x="305" y="222" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#4A4944">/app</text>
+  <text x="342" y="222" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="8.6" fill="#8F8E88">仅导航 · 0 字段 · PHPATHEXISTS=0</text>
+
+  <!-- Trunk from /app -->
+  <line x1="294" y1="235" x2="294" y2="378" stroke="#1C1C1A" stroke-width="1"/>
+  <!-- Branch /app/api -->
+  <line x1="294" y1="266" x2="312" y2="266" stroke="#1C1C1A" stroke-width="1"/>
+  <rect x="312" y="246" width="218" height="40" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1"/>
+  <circle cx="326" cy="266" r="4" fill="#1C1C1A"/>
+  <text x="338" y="270" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#1C1C1A">/app/api</text>
+  <text x="518" y="270" text-anchor="end" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="600" fill="#6A6963">已存储</text>
+
+  <!-- Indented trunk /app/api -> /app/api/v2 -->
+  <line x1="326" y1="286" x2="326" y2="322" stroke="#1C1C1A" stroke-width="1"/>
+  <line x1="326" y1="322" x2="342" y2="322" stroke="#1C1C1A" stroke-width="1"/>
+  <rect x="342" y="302" width="188" height="40" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1"/>
+  <circle cx="356" cy="322" r="4" fill="#1C1C1A"/>
+  <text x="368" y="326" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#1C1C1A">/app/api/v2</text>
+  <text x="518" y="326" text-anchor="end" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="600" fill="#6A6963">已存储</text>
+
+  <!-- Branch /app/db -->
+  <line x1="294" y1="378" x2="312" y2="378" stroke="#1C1C1A" stroke-width="1"/>
+  <rect x="312" y="358" width="218" height="40" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1"/>
+  <circle cx="326" cy="378" r="4" fill="#1C1C1A"/>
+  <text x="338" y="382" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#1C1C1A">/app/db</text>
+  <text x="518" y="382" text-anchor="end" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="600" fill="#6A6963">已存储</text>
+
+  <!-- Straight Horizontal Arrows Col 2 -> Col 3 -->
+  <line x1="530" y1="266" x2="576" y2="266" stroke="#1C1C1A" stroke-width="1.1"/><polygon points="582,266 576,262.5 576,269.5" fill="#1C1C1A"/>
+  <line x1="530" y1="322" x2="576" y2="322" stroke="#1C1C1A" stroke-width="1.1"/><polygon points="582,322 576,318.5 576,325.5" fill="#1C1C1A"/>
+  <line x1="530" y1="378" x2="576" y2="378" stroke="#1C1C1A" stroke-width="1.1"/><polygon points="582,378 576,374.5 576,381.5" fill="#1C1C1A"/>
+
+  <!-- Col 3: Per-Path createHashObject() Payloads -->
+  <rect x="582" y="122" width="342" height="292" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="598" y="143" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#8F8E88" letter-spacing="1">createHashObject() 负载</text>
+  <line x1="598" y1="151" x2="908" y2="151" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <!-- Payload sub-banner -->
+  <rect x="598" y="160" width="310" height="32" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <rect x="606" y="167" width="84" height="18" fill="#1C1C1A"/>
+  <text x="648" y="179" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.2" font-weight="700" fill="#F0EFEB">EXPIRY_NONE</text>
+  <text x="700" y="180" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.3" font-weight="500" fill="#4A4944">listpack → hashtable · v1 无单字段 TTL</text>
+
+  <!-- Payload 1 -->
+  <rect x="598" y="246" width="310" height="40" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="610" y="262" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#8F8E88">listpack · 2 fields</text>
+  <text x="610" y="278" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="600" fill="#1C1C1A">worker-a: &quot;g4&quot;  |  hbm: &quot;ok&quot;</text>
+
+  <!-- Payload 2 -->
+  <rect x="598" y="302" width="310" height="40" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="610" y="318" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#8F8E88">listpack · 2 fields</text>
+  <text x="610" y="334" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="600" fill="#1C1C1A">worker-b: &quot;g9&quot;  |  tier: &quot;hot&quot;</text>
+
+  <!-- Payload 3 -->
+  <rect x="598" y="358" width="310" height="40" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="610" y="374" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#8F8E88">listpack · 1 field</text>
+  <text x="610" y="390" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="600" fill="#1C1C1A">primary: &quot;n1&quot;</text>
+
+  <!-- Helper note in empty space inside Col 3 (y=204..234) -->
+  <text x="598" y="218" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#6A6963">pathHashCreatePayload() → createHashObject()</text>
+  <line x1="598" y1="228" x2="908" y2="228" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+
+  <!-- Bottom Subsystem Strip (3 cards) -->
+  <rect x="36" y="432" width="284" height="68" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="50" y="452" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#8F8E88" letter-spacing="0.9">RDB 持久化</text>
+  <text x="50" y="472" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="800" fill="#1C1C1A">Type 23 · Version 81</text>
+  <text x="50" y="489" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.2" fill="#6A6963">支持 RDB/AOF；旧版无法降级读取</text>
+
+  <rect x="336" y="432" width="288" height="68" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="350" y="452" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#8F8E88" letter-spacing="0.9">键空间通知</text>
+  <text x="350" y="472" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="800" fill="#1C1C1A">Flag p (NOTIFY_PATH_HASH)</text>
+  <text x="350" y="489" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#6A6963">phset · phmset · phdel · phpathdel · del</text>
+
+  <rect x="640" y="432" width="284" height="68" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="654" y="452" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#8F8E88" letter-spacing="0.9">PHPATHDEL WITHSUBPATHS</text>
+  <text x="654" y="472" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="800" fill="#1C1C1A">256 paths / 64 KiB</text>
+  <text x="654" y="489" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.2" fill="#6A6963">暂存复制上限；仍为同步删除</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="516" x2="924" y2="516" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="36" y="534" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="500" fill="#8F8E88" letter-spacing="0.8">PATH HASHES · 内部数据结构 · VALKEY 9.2.0 (SRC/T_PATH_HASH.C)</text>
+</svg>
