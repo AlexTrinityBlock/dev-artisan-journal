@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650" width="600" height="650" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif">
+  <rect width="600" height="650" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="568" height="618" rx="16" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="38" y="46" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#8F8E88">EMPIRICAL RECORDS // RUNTIME &amp; LLM COST</text>
+  <text x="38" y="72" font-size="17" font-weight="700" letter-spacing="-0.2" fill="#1C1C1A">無字幕時，本機 Whisper ASR 佔耗時約 78%</text>
+  <text x="38" y="93" font-size="10.8" fill="#6A6963">2026-10-01 · Apple Silicon Mac · qwen-plus · 非標準化單次實測紀錄</text>
+  <line x1="38" y1="108" x2="562" y2="108" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Legend -->
+  <rect x="38" y="122" width="10" height="10" rx="2" fill="#1C1C1A"/>
+  <text x="53" y="131" font-size="9.8" fill="#4A4944">下載</text>
+  <rect x="92" y="122" width="10" height="10" rx="2" fill="#4A4944"/>
+  <text x="107" y="131" font-size="9.8" fill="#4A4944">本機 Whisper ASR</text>
+  <rect x="210" y="122" width="10" height="10" rx="2" fill="#8F8E88"/>
+  <text x="225" y="131" font-size="9.8" fill="#4A4944">選片 (LLM)</text>
+  <rect x="294" y="122" width="10" height="10" rx="2" fill="#B0AFA9"/>
+  <text x="309" y="131" font-size="9.8" fill="#4A4944">精修／包裝</text>
+  <rect x="378" y="122" width="10" height="10" rx="2" fill="#D8D7D1" stroke="#8F8E88" stroke-width="0.6"/>
+  <text x="393" y="131" font-size="9.8" fill="#4A4944">算圖匯出 (10 支)</text>
+
+  <!-- Record 01: Jensen Huang -->
+  <rect x="38" y="146" width="524" height="150" rx="8" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="54" y="170" font-size="13" font-weight="700" fill="#1C1C1A">01 · 黃仁勳訪談 (1h 43m · EN → 小紅書)</text>
+  <text x="546" y="170" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="700" fill="#1C1C1A">作者字幕 · 0m ASR</text>
+
+  <!-- KPI row -->
+  <text x="54" y="198" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="800" fill="#1C1C1A">7.5 min</text>
+  <text x="54" y="212" font-size="9.2" fill="#6A6963">回報總耗時</text>
+  <text x="180" y="198" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="800" fill="#1C1C1A">21 → 10</text>
+  <text x="180" y="212" font-size="9.2" fill="#6A6963">候選 → 自動產片</text>
+  <text x="318" y="198" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="800" fill="#1C1C1A">34</text>
+  <text x="318" y="212" font-size="9.2" fill="#6A6963">LLM 呼叫 (77K/12K tok)</text>
+  <text x="470" y="198" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="800" fill="#1C1C1A">¥0.09</text>
+  <text x="470" y="212" font-size="9.2" fill="#6A6963">估算 LLM 費用</text>
+
+  <!-- Bar (scale: 14.8 px/min, x0=54) -->
+  <rect x="54" y="226" width="460" height="28" rx="4" fill="#E8E7E1"/>
+  <rect x="54" y="226" width="14.8" height="28" rx="2" fill="#1C1C1A"/>
+  <rect x="68.8" y="226" width="6.2" height="28" fill="#8F8E88"/>
+  <rect x="75.0" y="226" width="37.0" height="28" fill="#B0AFA9"/>
+  <rect x="112.0" y="226" width="44.4" height="28" rx="2" fill="#D8D7D1" stroke="#8F8E88" stroke-width="0.6"/>
+  <text x="166" y="244" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#4A4944">下載 1m · ASR 0m · 選片 25s · 包裝 2.5m · 算圖 3m</text>
+
+  <!-- Axis ticks -->
+  <line x1="54" y1="264" x2="514" y2="264" stroke="#C6C5BF" stroke-width="0.7"/>
+  <text x="54" y="279" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">0m</text>
+  <text x="128" y="279" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">5m</text>
+  <text x="202" y="279" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">10m</text>
+  <text x="276" y="279" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">15m</text>
+  <text x="350" y="279" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">20m</text>
+  <text x="424" y="279" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">25m</text>
+  <text x="498" y="279" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">30m</text>
+
+  <!-- Record 02: TIM x Luo Yonghao -->
+  <rect x="38" y="310" width="524" height="150" rx="8" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.1"/>
+  <text x="54" y="334" font-size="13" font-weight="700" fill="#1C1C1A">02 · TIM × 羅永浩 (2h 52m · ZH → 抖音)</text>
+  <text x="546" y="334" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="700" fill="#4A4944">本機 WHISPER BASE</text>
+
+  <!-- KPI row -->
+  <text x="54" y="362" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="800" fill="#1C1C1A">29.5 min</text>
+  <text x="54" y="376" font-size="9.2" fill="#6A6963">回報總耗時</text>
+  <text x="180" y="362" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="800" fill="#1C1C1A">18 → 10</text>
+  <text x="180" y="376" font-size="9.2" fill="#6A6963">候選 → 自動產片</text>
+  <text x="318" y="362" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="800" fill="#1C1C1A">32</text>
+  <text x="318" y="376" font-size="9.2" fill="#6A6963">LLM 呼叫 (222K/11K tok)</text>
+  <text x="470" y="362" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="800" fill="#1C1C1A">¥0.20</text>
+  <text x="470" y="376" font-size="9.2" fill="#6A6963">估算 LLM 費用</text>
+
+  <!-- Bar (same 14.8 px/min scale) -->
+  <rect x="54" y="390" width="460" height="28" rx="4" fill="#E8E7E1"/>
+  <rect x="54" y="390" width="14.8" height="28" rx="2" fill="#1C1C1A"/>
+  <rect x="68.8" y="390" width="340.4" height="28" fill="#4A4944"/>
+  <text x="239" y="408" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#F0EFEB">本機 Whisper ASR · 23.0 分鐘 (約 78%)</text>
+  <rect x="409.2" y="390" width="10.4" height="28" fill="#8F8E88"/>
+  <rect x="419.6" y="390" width="44.4" height="28" fill="#B0AFA9"/>
+  <rect x="464.0" y="390" width="41.4" height="28" rx="2" fill="#D8D7D1" stroke="#8F8E88" stroke-width="0.6"/>
+
+  <!-- Axis ticks -->
+  <line x1="54" y1="428" x2="514" y2="428" stroke="#C6C5BF" stroke-width="0.7"/>
+  <text x="54" y="443" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">0m</text>
+  <text x="128" y="443" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">5m</text>
+  <text x="202" y="443" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">10m</text>
+  <text x="276" y="443" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">15m</text>
+  <text x="350" y="443" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">20m</text>
+  <text x="424" y="443" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">25m</text>
+  <text x="498" y="443" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">30m</text>
+
+  <!-- Context note box -->
+  <rect x="38" y="476" width="524" height="106" rx="8" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="54" y="498" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="700" letter-spacing="0.7" fill="#4A4944">補充背景與限制 (DOCS/COST_PER_VIDEO.MD)</text>
+  <text x="54" y="519" font-size="10.2" fill="#1C1C1A">• 雲端 ASR (qwen-audio-3.1-asr-flash，8 路並行)：TIM × 羅永浩 23m → 3.6m</text>
+  <text x="54" y="538" font-size="10.2" fill="#4A4944">• 舊管線對照：MrBeast (2h 06m) 65 分 · 194 次 · ¥0.64 | Karpathy 34 分 · ¥0.16</text>
+  <text x="54" y="557" font-size="9.4" fill="#6A6963">• 各階段時間為四捨五入紀錄，非競品標準基準測試。LLM 費用不含雲端 ASR、</text>
+  <text x="61" y="571" font-size="9.4" fill="#6A6963">視覺模型、AI 封面生成與外部發布服務。</text>
+
+  <text x="38" y="614" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="500" letter-spacing="0.8" fill="#8F8E88">EMPIRICAL RECORDS · DOCS/COST_PER_VIDEO.MD · 2026-10-01</text>
+</svg>

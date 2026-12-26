@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 716" width="600" height="716">
+  <rect width="600" height="716" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="599" height="715" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="24" y="34" fill="#8F8E88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">FIG. 02 // OFFICIAL BENCHMARK RESULTS</text>
+  <text x="24" y="59" fill="#1C1C1A" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.3">NOCA Single-Attempt Evaluation Across Five Suites</text>
+  <text x="24" y="79" fill="#6A6963" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="400">Dark = NOCA primary · Light gray = partial credit · Mid gray = published baseline</text>
+  <line x1="24" y1="95" x2="576" y2="95" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Grid -->
+  <line x1="196.0" y1="108" x2="196.0" y2="648" stroke="#B0AFA9" stroke-width="0.9" />
+  <text x="196.0" y="102" text-anchor="middle" fill="#8F8E88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" font-weight="600">0%</text>
+  <line x1="268.5" y1="108" x2="268.5" y2="648" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="268.5" y="102" text-anchor="middle" fill="#8F8E88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" font-weight="600">25%</text>
+  <line x1="341.0" y1="108" x2="341.0" y2="648" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="341.0" y="102" text-anchor="middle" fill="#8F8E88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" font-weight="600">50%</text>
+  <line x1="413.5" y1="108" x2="413.5" y2="648" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="413.5" y="102" text-anchor="middle" fill="#8F8E88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" font-weight="600">75%</text>
+  <line x1="486.0" y1="108" x2="486.0" y2="648" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="486.0" y="102" text-anchor="middle" fill="#8F8E88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" font-weight="600">100%</text>
+
+  <!-- Groups -->
+  <text x="24" y="133" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="700" letter-spacing="0.7">OSWORLD 1.0</text>
+  <text x="576" y="133" text-anchor="end" fill="#6A6963" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="500">360 tasks · Claude Opus 5.5</text>
+  <text x="186" y="157" text-anchor="end" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.2" font-weight="700">Full success (317/360)</text>
+  <rect x="196" y="146" width="290" height="15" fill="#E8E7E1"/>
+  <rect x="196" y="146" width="255.5" height="15" fill="#1C1C1A"/>
+  <text x="494" y="157.5" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" font-weight="800">88.1%</text>
+  <text x="186" y="183" text-anchor="end" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.2" font-weight="500">Mean partial credit</text>
+  <rect x="196" y="172" width="290" height="15" fill="#E8E7E1"/>
+  <rect x="196" y="172" width="263.3" height="15" fill="#B0AFA9"/>
+  <text x="494" y="183.5" fill="#4A4944" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" font-weight="600">90.8%</text>
+  <line x1="24" y1="204" x2="576" y2="204" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="24" y="229" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="700" letter-spacing="0.7">OSWORLD 2.1</text>
+  <text x="576" y="229" text-anchor="end" fill="#6A6963" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="500">108 tasks · Claude Opus 5.5</text>
+  <text x="186" y="253" text-anchor="end" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.2" font-weight="700">Full success</text>
+  <rect x="196" y="242" width="290" height="15" fill="#E8E7E1"/>
+  <rect x="196" y="242" width="128.8" height="15" fill="#1C1C1A"/>
+  <text x="494" y="253.5" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" font-weight="800">44.4%</text>
+  <text x="186" y="279" text-anchor="end" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.2" font-weight="500">Mean partial credit</text>
+  <rect x="196" y="268" width="290" height="15" fill="#E8E7E1"/>
+  <rect x="196" y="268" width="240.7" height="15" fill="#B0AFA9"/>
+  <text x="494" y="279.5" fill="#4A4944" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" font-weight="600">83.0%</text>
+  <line x1="24" y1="300" x2="576" y2="300" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="24" y="325" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="700" letter-spacing="0.7">WEBARENA-VERIFIED</text>
+  <text x="576" y="325" text-anchor="end" fill="#6A6963" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="500">NOCA: 678/812 · Baselines: 812</text>
+  <text x="186" y="349" text-anchor="end" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.2" font-weight="700">NOCA · Opus 5.5</text>
+  <rect x="196" y="338" width="290" height="15" fill="#E8E7E1"/>
+  <rect x="196" y="338" width="221.6" height="15" fill="#1C1C1A"/>
+  <text x="494" y="349.5" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" font-weight="800">76.4%</text>
+  <text x="186" y="375" text-anchor="end" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.2" font-weight="500">NorthCUA-Pro</text>
+  <rect x="196" y="364" width="290" height="15" fill="#E8E7E1"/>
+  <rect x="196" y="364" width="214.3" height="15" fill="#6A6963"/>
+  <text x="494" y="375.5" fill="#4A4944" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" font-weight="600">73.9%</text>
+  <text x="186" y="401" text-anchor="end" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.2" font-weight="500">Claude Opus 5.5</text>
+  <rect x="196" y="390" width="290" height="15" fill="#E8E7E1"/>
+  <rect x="196" y="390" width="203.9" height="15" fill="#8F8E88"/>
+  <text x="494" y="401.5" fill="#4A4944" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" font-weight="600">70.3%</text>
+  <line x1="24" y1="422" x2="576" y2="422" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="24" y="447" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="700" letter-spacing="0.7">MYPCBENCH</text>
+  <text x="576" y="447" text-anchor="end" fill="#6A6963" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="500">184 tasks · Perfect task rate</text>
+  <text x="186" y="471" text-anchor="end" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.2" font-weight="700">NOCA · Opus 4.8 (117)</text>
+  <rect x="196" y="460" width="290" height="15" fill="#E8E7E1"/>
+  <rect x="196" y="460" width="184.4" height="15" fill="#1C1C1A"/>
+  <text x="494" y="471.5" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" font-weight="800">63.6%</text>
+  <text x="186" y="497" text-anchor="end" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.2" font-weight="500">NOCA · GPT-5.6-sol (111)</text>
+  <rect x="196" y="486" width="290" height="15" fill="#E8E7E1"/>
+  <rect x="196" y="486" width="174.9" height="15" fill="#4A4944"/>
+  <text x="494" y="497.5" fill="#4A4944" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" font-weight="600">60.3%</text>
+  <text x="186" y="523" text-anchor="end" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.2" font-weight="500">OpenAI CUA · GPT-5.6-sol</text>
+  <rect x="196" y="512" width="290" height="15" fill="#E8E7E1"/>
+  <rect x="196" y="512" width="160.7" height="15" fill="#8F8E88"/>
+  <text x="494" y="523.5" fill="#4A4944" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" font-weight="600">55.4%</text>
+  <line x1="24" y1="544" x2="576" y2="544" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="24" y="569" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="700" letter-spacing="0.7">WEAVEBENCH</text>
+  <text x="576" y="569" text-anchor="end" fill="#6A6963" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="500">114 tasks · Pass (score >= 0.80)</text>
+  <text x="186" y="593" text-anchor="end" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.2" font-weight="700">NOCA · Opus 4.7</text>
+  <rect x="196" y="582" width="290" height="15" fill="#E8E7E1"/>
+  <rect x="196" y="582" width="122.1" height="15" fill="#1C1C1A"/>
+  <text x="494" y="593.5" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" font-weight="800">42.1% (0.666)</text>
+  <text x="186" y="619" text-anchor="end" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.2" font-weight="500">Claude Code · Opus 4.7</text>
+  <rect x="196" y="608" width="290" height="15" fill="#E8E7E1"/>
+  <rect x="196" y="608" width="119.5" height="15" fill="#8F8E88"/>
+  <text x="494" y="619.5" fill="#4A4944" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" font-weight="600">41.2% (0.532)</text>
+
+  <!-- Footnote & Source -->
+  <line x1="24" y1="658" x2="576" y2="658" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="24" y="678" fill="#6A6963" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" font-style="italic">Note: WeaveBench parentheses report mean score. WebArena baselines from NorthCUA report.</text>
+  <text x="24" y="698" fill="#8F8E88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.4" font-weight="600" letter-spacing="0.6">1-ATTEMPT · NO BEST-OF-N · SOURCE: NVIDIA/NOCA README &amp; ARXIV:2612.29645 (TABLES 11–16)</text>
+</svg>

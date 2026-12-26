@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" width="600" height="840" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif">
+  <rect width="600" height="840" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="568" height="808" rx="16" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="38" y="46" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#8F8E88">ARCHITECTURE // PIPELINE &amp; MCP</text>
+  <text x="38" y="72" font-size="17" font-weight="700" letter-spacing="-0.2" fill="#1C1C1A">单一本地进程串起导入到发布包全流程</text>
+  <text x="38" y="93" font-size="11.2" fill="#6A6963">FastAPI + SQLite 运行时（免 Redis/Celery），支持免密钥 MCP 分段模式</text>
+  <line x1="38" y1="108" x2="562" y2="108" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <text x="38" y="128" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#6A6963">A. 本地优先单进程管线 (LOCAL-FIRST PIPELINE)</text>
+
+  <!-- Stage 01 -->
+  <rect x="38" y="140" width="524" height="78" rx="8" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="52" y="154" width="26" height="19" rx="4" fill="#1C1C1A"/>
+  <text x="65" y="167.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">01</text>
+  <text x="86" y="168" font-size="13" font-weight="700" fill="#1C1C1A">导入音视频来源</text>
+  <text x="548" y="167" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#8F8E88">INPUT</text>
+  <text x="86" y="189" font-size="10.8" fill="#4A4944">本地视频 (.mp4/.mkv)、HTTPS 链接 (YouTube/B站)、OBS 直播回放</text>
+  <text x="86" y="206" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#6A6963">yt-dlp · list_recordings · 本地上传备援</text>
+
+  <polygon points="300,236 293,225 307,225" fill="#1C1C1A"/>
+
+  <!-- Stage 02 -->
+  <rect x="38" y="242" width="524" height="78" rx="8" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="52" y="256" width="26" height="19" rx="4" fill="#1C1C1A"/>
+  <text x="65" y="269.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">02</text>
+  <text x="86" y="270" font-size="13" font-weight="700" fill="#1C1C1A">语音识别 (ASR) 与字幕对齐</text>
+  <text x="548" y="269" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#8F8E88">TRANSCRIPT</text>
+  <text x="86" y="291" font-size="10.8" fill="#4A4944">已有 SRT 快速通道可跳过 ASR；无字幕则切换本地或云端模型</text>
+  <text x="86" y="308" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#6A6963">SRT 快速通道 · faster-whisper · SenseVoiceSmall · qwen-audio</text>
+
+  <polygon points="300,338 293,327 307,327" fill="#1C1C1A"/>
+
+  <!-- Stage 03 -->
+  <rect x="38" y="344" width="524" height="78" rx="8" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="52" y="358" width="26" height="19" rx="4" fill="#1C1C1A"/>
+  <text x="65" y="371.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">03</text>
+  <text x="86" y="372" font-size="13" font-weight="700" fill="#1C1C1A">LLM 精彩片段评分与筛选</text>
+  <text x="548" y="371" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#8F8E88">RANKING</text>
+  <text x="86" y="393" font-size="10.8" fill="#4A4944">单次评分挑选每平台前 10 条片段；可搭配视觉模型辅助游戏画面</text>
+  <text x="86" y="410" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#6A6963">Editorial v2 hooks · POST /rescreen · Ollama / Qwen / OpenAI / Gemini</text>
+
+  <polygon points="300,440 293,429 307,429" fill="#1C1C1A"/>
+
+  <!-- Stage 04 (Hero stage) -->
+  <rect x="38" y="446" width="524" height="78" rx="8" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="38" y="446" width="5" height="78" rx="2" fill="#1C1C1A"/>
+  <rect x="52" y="460" width="26" height="19" rx="4" fill="#1C1C1A"/>
+  <text x="65" y="473.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">04</text>
+  <text x="86" y="474" font-size="13" font-weight="700" fill="#1C1C1A">9:16 讲者构图与本地渲染</text>
+  <text x="548" y="473" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#1C1C1A">STATIC FFMPEG</text>
+  <text x="86" y="495" font-size="10.8" fill="#4A4944">讲者追踪裁切、烧录字幕、5 款内置与 ONNX 景深模板</text>
+  <text x="86" y="512" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#6A6963">SAR 1:1 (1080×1920) · AutoMotion Beta · Apple Silicon 硬件编码</text>
+
+  <polygon points="300,542 293,531 307,531" fill="#1C1C1A"/>
+
+  <!-- Stage 05 -->
+  <rect x="38" y="548" width="524" height="78" rx="8" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="52" y="562" width="26" height="19" rx="4" fill="#1C1C1A"/>
+  <text x="65" y="575.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">05</text>
+  <text x="86" y="576" font-size="13" font-weight="700" fill="#1C1C1A">持久队列与发布包导出</text>
+  <text x="548" y="575" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#8F8E88">OUTPUT</text>
+  <text x="86" y="597" font-size="10.8" fill="#4A4944">支持崩溃恢复的批次队列、封面图、文案标签与 ZIP 发布包</text>
+  <text x="86" y="614" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#6A6963">FastAPI + SQLite · Tauri v2 桌面版 · B站 / Upload-Post</text>
+
+  <!-- Section B: Zero-API-Key MCP Split -->
+  <rect x="38" y="646" width="524" height="136" rx="10" fill="#E8E7E1" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="4 3"/>
+  <text x="54" y="670" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#1C1C1A">B. 免 API 密钥 MCP 分段工作流</text>
+  <text x="546" y="670" text-anchor="end" font-size="9.5" fill="#6A6963">复用宿主代理订阅额度</text>
+
+  <!-- Box 1 -->
+  <rect x="54" y="684" width="144" height="82" rx="7" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="126" y="705" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" font-weight="600" fill="#8F8E88">MCP TOOL 01</text>
+  <text x="126" y="727" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">prepare_media</text>
+  <text x="126" y="747" text-anchor="middle" font-size="9.5" fill="#4A4944">autoclip ingest → SRT</text>
+
+  <polygon points="218,725 207,718 207,732" fill="#1C1C1A"/>
+
+  <!-- Box 2 (Dark focal node) -->
+  <rect x="224" y="684" width="152" height="82" rx="7" fill="#1C1C1A"/>
+  <text x="300" y="705" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" font-weight="600" fill="#B3B0A4">HOST AI AGENT</text>
+  <text x="300" y="727" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#F0EFEB">读取 SRT 并规划</text>
+  <text x="300" y="747" text-anchor="middle" font-size="9.5" fill="#DCDAD2">Claude Code / Cursor</text>
+
+  <polygon points="396,725 385,718 385,732" fill="#1C1C1A"/>
+
+  <!-- Box 3 -->
+  <rect x="402" y="684" width="144" height="82" rx="7" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="474" y="705" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" font-weight="600" fill="#8F8E88">MCP TOOL 02</text>
+  <text x="474" y="727" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">render_from_plan</text>
+  <text x="474" y="747" text-anchor="middle" font-size="9.5" fill="#4A4944">autoclip render → ZIP</text>
+
+  <text x="38" y="805" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="500" letter-spacing="0.8" fill="#8F8E88">ARCHITECTURE · AUTOCLIP V1.8.3 · ZHOUXIAOKA/AUTOCLIP (MIT)</text>
+</svg>

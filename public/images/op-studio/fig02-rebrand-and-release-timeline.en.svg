@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720">
+  <rect width="600" height="720" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="599" height="719" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+  <!-- Header -->
+  <text x="24" y="30" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#8F8E88">FIG 02 // EVOLUTION &amp; VERIFICATION</text>
+  <text x="24" y="54" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">From OpenPencil to OP Studio v0.11.0 in eight days</text>
+  <text x="24" y="74" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.2" font-weight="400" fill="#6A6963">Release milestones and local headless wgpu probes (no published benchmark table)</text>
+  <line x1="24" y1="86" x2="576" y2="86" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Vertical Timeline Spine -->
+  <line x1="118" y1="142" x2="118" y2="416" stroke="#B0AFA9" stroke-width="1.2"/>
+
+  <!-- Milestone 1: v0.9.4 -->
+  <text x="100" y="139" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#4A4944">2026-12-17</text>
+  <text x="100" y="155" text-anchor="end" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" fill="#8F8E88">Dec 10–17</text>
+  <circle cx="118" cy="142" r="5.5" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.4"/>
+  <line x1="124" y1="142" x2="142" y2="142" stroke="#C6C5BF" stroke-width="0.9"/>
+  <rect x="142" y="106" width="434" height="74" rx="6" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="158" y="129" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">v0.9.4 · OpenPencil</text>
+  <text x="158" y="149" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.8" fill="#4A4944">Final release line under the original OpenPencil brand.</text>
+  <text x="158" y="166" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#6A6963">Existing .op JSON documents stay compatible in v0.10+.</text>
+
+  <!-- Milestone 2: v0.10.0 Rebrand -->
+  <text x="100" y="232" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">2026-12-20</text>
+  <text x="100" y="248" text-anchor="end" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" fill="#6A6963">Rebrand</text>
+  <circle cx="118" cy="235" r="5.5" fill="#4A4944"/>
+  <line x1="124" y1="235" x2="142" y2="235" stroke="#8F8E88" stroke-width="0.9"/>
+  <rect x="142" y="194" width="434" height="80" rx="6" fill="#E8E7E1" stroke="#8F8E88" stroke-width="0.9"/>
+  <text x="158" y="218" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">v0.10.0 · Cloudspire · 云阙</text>
+  <text x="158" y="239" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.8" fill="#1C1C1A">Official rebrand to OP Studio (MIT · Rust / wgpu / Jian).</text>
+  <text x="158" y="257" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.2" fill="#4A4944">Note: README header &amp; some filenames still retain legacy text.</text>
+
+  <!-- Milestone 3: v0.10.1 & v0.10.2 -->
+  <text x="100" y="317" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="600" fill="#6A6963">2026-12-22</text>
+  <text x="100" y="332" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#8F8E88">→ 12-24</text>
+  <circle cx="118" cy="319" r="3.8" fill="#8F8E88"/>
+  <line x1="122" y1="319" x2="142" y2="319" stroke="#C6C5BF" stroke-width="0.8"/>
+  <rect x="142" y="288" width="434" height="62" rx="6" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="158" y="313" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#4A4944">v0.10.1 &amp; v0.10.2</text>
+  <text x="158" y="333" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#6A6963">Rapid stabilization patches before the Clockwork milestone.</text>
+
+  <!-- Milestone 4: v0.11.0 Hero -->
+  <text x="100" y="413" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="800" fill="#1C1C1A">2026-12-24</text>
+  <text x="100" y="429" text-anchor="end" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="600" fill="#4A4944">Latest</text>
+  <circle cx="118" cy="416" r="10.5" fill="none" stroke="#1C1C1A" stroke-width="1.0"/>
+  <circle cx="118" cy="416" r="5.5" fill="#1C1C1A"/>
+  <line x1="129" y1="416" x2="142" y2="416" stroke="#1C1C1A" stroke-width="1.1"/>
+  <rect x="142" y="366" width="434" height="98" rx="7" fill="#1C1C1A"/>
+  <text x="158" y="388" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="600" letter-spacing="1.0" fill="#B0AFA9">LATEST RELEASE · CARGO.TOML 0.11.0</text>
+  <text x="158" y="411" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#F0EFEB">v0.11.0 · Clockwork · 千机</text>
+  <text x="158" y="432" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.8" fill="#DCDAD2">Millimeter 2D CAD drafting + linked 3D solids (DXF / PDF / STL).</text>
+  <text x="158" y="449" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#B3B0A4">Motion timeline editing (split, trim, mute/vol) &amp; 3D speedups.</text>
+
+  <!-- Section Divider -->
+  <line x1="24" y1="486" x2="576" y2="486" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+  <!-- Headless wgpu Probes Panel -->
+  <text x="24" y="512" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="600" letter-spacing="1.0" fill="#4A4944">LOCAL HEADLESS WGPU PROBES · NO PUBLISHED BENCHMARK TABLE</text>
+
+  <rect x="24" y="526" width="552" height="58" rx="6" fill="#F6F5F1" stroke="#C6C5BF" stroke-width="0.9"/>
+  <rect x="24" y="526" width="4" height="58" rx="2" fill="#1C1C1A"/>
+  <text x="40" y="549" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">large_doc_frame_probe.rs</text>
+  <text x="40" y="569" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">100 boards · 10,100 nodes · reports mean / p50 / p90 / max ms</text>
+
+  <rect x="24" y="596" width="552" height="58" rx="6" fill="#F6F5F1" stroke="#C6C5BF" stroke-width="0.9"/>
+  <rect x="24" y="596" width="4" height="58" rx="2" fill="#4A4944"/>
+  <text x="40" y="619" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#1C1C1A">model3d_frame_probe.rs</text>
+  <text x="40" y="639" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" fill="#4A4944">Orbit &amp; part rotation on .op (OP_PERF_3D=docs/examples/native-3d.op)</text>
+
+  <text x="24" y="676" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.2" fill="#6A6963">v0.11.0 qualitative gains: GPU mesh reuse on captures, ray-filtered picking, cached boards on drag.</text>
+
+  <!-- Source footer -->
+  <text x="24" y="702" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="500" letter-spacing="0.8" fill="#8F8E88">TIMELINE · GITHUB RELEASES &amp; CARGO-TEST PROBES · ZSEVEN-W/OP-STUDIO</text>
+</svg>

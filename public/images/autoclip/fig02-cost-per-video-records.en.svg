@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650" width="600" height="650" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif">
+  <rect width="600" height="650" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="568" height="618" rx="16" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="38" y="46" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#8F8E88">EMPIRICAL RECORDS // RUNTIME &amp; LLM COST</text>
+  <text x="38" y="72" font-size="17" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">Local Whisper ASR accounts for ~78% of runtime</text>
+  <text x="38" y="93" font-size="10.8" fill="#6A6963">2026-10-01 · Apple Silicon Mac · qwen-plus · Non-standardized single-run records</text>
+  <line x1="38" y1="108" x2="562" y2="108" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Legend -->
+  <rect x="38" y="122" width="10" height="10" rx="2" fill="#1C1C1A"/>
+  <text x="53" y="131" font-size="9.8" fill="#4A4944">Download</text>
+  <rect x="116" y="122" width="10" height="10" rx="2" fill="#4A4944"/>
+  <text x="131" y="131" font-size="9.8" fill="#4A4944">Local Whisper ASR</text>
+  <rect x="234" y="122" width="10" height="10" rx="2" fill="#8F8E88"/>
+  <text x="249" y="131" font-size="9.8" fill="#4A4944">Pick (LLM)</text>
+  <rect x="316" y="122" width="10" height="10" rx="2" fill="#B0AFA9"/>
+  <text x="331" y="131" font-size="9.8" fill="#4A4944">Refine / Pack</text>
+  <rect x="410" y="122" width="10" height="10" rx="2" fill="#D8D7D1" stroke="#8F8E88" stroke-width="0.6"/>
+  <text x="425" y="131" font-size="9.8" fill="#4A4944">Render (10 clips)</text>
+
+  <!-- Record 01: Jensen Huang -->
+  <rect x="38" y="146" width="524" height="150" rx="8" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="54" y="170" font-size="13" font-weight="700" fill="#1C1C1A">01 · Jensen Huang (1h 43m · EN → Xiaohongshu)</text>
+  <text x="546" y="170" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="700" fill="#1C1C1A">AUTHOR SUBS · 0m ASR</text>
+
+  <!-- KPI row -->
+  <text x="54" y="198" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="800" fill="#1C1C1A">7.5 min</text>
+  <text x="54" y="212" font-size="9.2" fill="#6A6963">Reported total</text>
+  <text x="180" y="198" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="800" fill="#1C1C1A">21 → 10</text>
+  <text x="180" y="212" font-size="9.2" fill="#6A6963">Candidates → auto</text>
+  <text x="318" y="198" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="800" fill="#1C1C1A">34</text>
+  <text x="318" y="212" font-size="9.2" fill="#6A6963">LLM calls (77K/12K tok)</text>
+  <text x="470" y="198" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="800" fill="#1C1C1A">¥0.09</text>
+  <text x="470" y="212" font-size="9.2" fill="#6A6963">Est. LLM cost</text>
+
+  <!-- Bar (scale: 14.8 px/min, x0=54) -->
+  <rect x="54" y="226" width="460" height="28" rx="4" fill="#E8E7E1"/>
+  <rect x="54" y="226" width="14.8" height="28" rx="2" fill="#1C1C1A"/>
+  <rect x="68.8" y="226" width="6.2" height="28" fill="#8F8E88"/>
+  <rect x="75.0" y="226" width="37.0" height="28" fill="#B0AFA9"/>
+  <rect x="112.0" y="226" width="44.4" height="28" rx="2" fill="#D8D7D1" stroke="#8F8E88" stroke-width="0.6"/>
+  <text x="166" y="244" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#4A4944">1m dl · 0m ASR · 25s pick · 2.5m pack · 3m render</text>
+
+  <!-- Axis ticks -->
+  <line x1="54" y1="264" x2="514" y2="264" stroke="#C6C5BF" stroke-width="0.7"/>
+  <text x="54" y="279" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">0m</text>
+  <text x="128" y="279" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">5m</text>
+  <text x="202" y="279" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">10m</text>
+  <text x="276" y="279" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">15m</text>
+  <text x="350" y="279" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">20m</text>
+  <text x="424" y="279" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">25m</text>
+  <text x="498" y="279" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">30m</text>
+
+  <!-- Record 02: TIM x Luo Yonghao -->
+  <rect x="38" y="310" width="524" height="150" rx="8" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.1"/>
+  <text x="54" y="334" font-size="13" font-weight="700" fill="#1C1C1A">02 · TIM × Luo Yonghao (2h 52m · ZH → Douyin)</text>
+  <text x="546" y="334" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="700" fill="#4A4944">LOCAL WHISPER BASE</text>
+
+  <!-- KPI row -->
+  <text x="54" y="362" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="800" fill="#1C1C1A">29.5 min</text>
+  <text x="54" y="376" font-size="9.2" fill="#6A6963">Reported total</text>
+  <text x="180" y="362" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="800" fill="#1C1C1A">18 → 10</text>
+  <text x="180" y="376" font-size="9.2" fill="#6A6963">Candidates → auto</text>
+  <text x="318" y="362" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="800" fill="#1C1C1A">32</text>
+  <text x="318" y="376" font-size="9.2" fill="#6A6963">LLM calls (222K/11K tok)</text>
+  <text x="470" y="362" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="800" fill="#1C1C1A">¥0.20</text>
+  <text x="470" y="376" font-size="9.2" fill="#6A6963">Est. LLM cost</text>
+
+  <!-- Bar (same 14.8 px/min scale) -->
+  <rect x="54" y="390" width="460" height="28" rx="4" fill="#E8E7E1"/>
+  <rect x="54" y="390" width="14.8" height="28" rx="2" fill="#1C1C1A"/>
+  <rect x="68.8" y="390" width="340.4" height="28" fill="#4A4944"/>
+  <text x="239" y="408" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#F0EFEB">Local Whisper ASR · 23.0 min (~78%)</text>
+  <rect x="409.2" y="390" width="10.4" height="28" fill="#8F8E88"/>
+  <rect x="419.6" y="390" width="44.4" height="28" fill="#B0AFA9"/>
+  <rect x="464.0" y="390" width="41.4" height="28" rx="2" fill="#D8D7D1" stroke="#8F8E88" stroke-width="0.6"/>
+
+  <!-- Axis ticks -->
+  <line x1="54" y1="428" x2="514" y2="428" stroke="#C6C5BF" stroke-width="0.7"/>
+  <text x="54" y="443" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">0m</text>
+  <text x="128" y="443" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">5m</text>
+  <text x="202" y="443" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">10m</text>
+  <text x="276" y="443" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">15m</text>
+  <text x="350" y="443" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">20m</text>
+  <text x="424" y="443" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">25m</text>
+  <text x="498" y="443" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#8F8E88">30m</text>
+
+  <!-- Context note box -->
+  <rect x="38" y="476" width="524" height="106" rx="8" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="54" y="498" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="700" letter-spacing="0.7" fill="#4A4944">CONTEXT &amp; CAVEATS (DOCS/COST_PER_VIDEO.MD)</text>
+  <text x="54" y="519" font-size="10.2" fill="#1C1C1A">• Cloud ASR (qwen-audio-3.1-asr-flash, 8-way): TIM × Luo ASR 23 min → 3.6 min</text>
+  <text x="54" y="538" font-size="10.2" fill="#4A4944">• Earlier pipelines: MrBeast (2h 06m) 65 min · 194 calls · ¥0.64 | Karpathy 34 min · ¥0.16</text>
+  <text x="54" y="557" font-size="9.4" fill="#6A6963">• Rounded stage estimates (not competitor benchmarks). LLM cost excludes cloud ASR,</text>
+  <text x="61" y="571" font-size="9.4" fill="#6A6963">vision models, AI cover generation, and external publishing services.</text>
+
+  <text x="38" y="614" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="500" letter-spacing="0.8" fill="#8F8E88">EMPIRICAL RECORDS · DOCS/COST_PER_VIDEO.MD · 2026-10-01</text>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760">
+  <rect width="600" height="760" fill="#F0EFEB"/>
+  <!-- Outer subtle hairline border -->
+  <rect x="16" y="16" width="568" height="728" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="32" y="48" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A" letter-spacing="-0.2">Google Colab CLI 串接本地終端與遠端 GPU 執行環境</text>
+  <text x="32" y="68" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="400" fill="#6A6963">無本地常駐 Daemon · OS Keyring 或 ADC 驗證 · WebSocket 執行與 SSH</text>
+  <line x1="32" y1="82" x2="568" y2="82" stroke="#C6C5BF" stroke-width="0.8"/>
+
+  <!-- SECTION 01: LOCAL CLIENT & AUTH -->
+  <rect x="32" y="98" width="536" height="128" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="32" y="98" width="4" height="128" fill="#1C1C1A"/>
+  <text x="48" y="118" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="1">01 // 本地客戶端與驗證機制</text>
+  <text x="48" y="138" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">colab CLI（Python &gt;= 3.12 · 無常駐行程）</text>
+
+  <!-- Two auth cards -->
+  <rect x="48" y="150" width="246" height="48" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="60" y="170" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">--auth=oauth2 (default)</text>
+  <text x="60" y="187" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10" fill="#4A4944">瀏覽器複製貼上 · OS 金鑰圈儲存</text>
+
+  <rect x="306" y="150" width="246" height="48" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="0.8"/>
+  <text x="318" y="170" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#F0EFEB">--auth=adc (agents / CI)</text>
+  <text x="318" y="187" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10" fill="#DCDAD2">無頭 gcloud 驗證 · 4 項 OAuth Scope</text>
+
+  <text x="48" y="216" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#6A6963">提示：可透過 --config PATH 隔離多組平行或 Agent 會話</text>
+
+  <line x1="300" y1="226" x2="300" y2="250" stroke="#4A4944" stroke-width="1.2"/><polygon points="295.5,248 304.5,248 300,256" fill="#1C1C1A"/><rect x="312" y="233.5" width="186" height="16" rx="2" fill="#F0EFEB"/><text x="316" y="244.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#6A6963">HTTPS / WSS · TFE 或 Public API</text>
+
+  <!-- SECTION 02: COMMAND ROUTING (2x2 grid) -->
+  <rect x="32" y="256" width="536" height="184" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="32" y="256" width="4" height="184" fill="#4A4944"/>
+  <text x="48" y="276" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="1">02 // 指令路由層</text>
+  <text x="48" y="295" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">四大執行與檔案傳輸通道</text>
+
+  <!-- 2x2 routing boxes (2-line descriptions for zero overflow) -->
+  <rect x="48" y="307" width="246" height="58" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="60" y="324" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">colab exec / repl</text>
+  <text x="60" y="340" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" fill="#4A4944">持久化 Jupyter 核心狀態</text>
+  <text x="60" y="354" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" fill="#6A6963">閒置 --timeout（預設 30s，0=不限）</text>
+
+  <rect x="306" y="307" width="246" height="58" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="318" y="324" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">colab run</text>
+  <text x="318" y="340" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" fill="#4A4944">短暫任務：new -&gt; exec -&gt; stop</text>
+  <text x="318" y="354" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" fill="#6A6963">自動釋放 VM · 可加 --keep</text>
+
+  <rect x="48" y="372" width="246" height="58" fill="#E8E7E1" stroke="#4A4944" stroke-width="0.8"/>
+  <text x="60" y="389" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">colab ssh</text>
+  <text x="60" y="405" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" fill="#4A4944">WS 終端 (/colab/ssh) 與 -- CMD</text>
+  <text x="60" y="419" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" fill="#6A6963">IDE ProxyCommand（拒收 ssh-rsa）</text>
+
+  <rect x="306" y="372" width="246" height="58" fill="#F0EFEB" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="318" y="389" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">colab upload / download</text>
+  <text x="318" y="405" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" fill="#4A4944">Jupyter Contents REST API</text>
+  <text x="318" y="419" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" fill="#6A6963">/api/contents · 支援二進位 base64</text>
+
+  <line x1="300" y1="440" x2="300" y2="460" stroke="#4A4944" stroke-width="1.2"/><polygon points="295.5,458 304.5,458 300,466" fill="#1C1C1A"/><rect x="312" y="445.5" width="235.6" height="16" rx="2" fill="#F0EFEB"/><text x="316" y="456.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#6A6963">WSS 通道 · /tun/m/... 或 /v1beta/runtimes</text>
+
+  <!-- SECTION 03: REMOTE VM -->
+  <rect x="32" y="466" width="536" height="122" fill="#1C1C1A"/>
+  <text x="48" y="486" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="1">03 // 遠端 COLAB 執行環境 VM</text>
+  <text x="48" y="505" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#F0EFEB">按需配置之 CPU / GPU / TPU 加速器</text>
+
+  <!-- Hardware pills -->
+  <rect x="330" y="474" width="222" height="20" rx="2" fill="#2E2D29" stroke="#4A4944" stroke-width="0.7"/>
+  <text x="441" y="488" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#DCDAD2">T4 · L4 · G4 · A100 · H100 · v5e1/v6e1</text>
+
+  <!-- 3 internal boxes -->
+  <rect x="48" y="519" width="160" height="54" fill="#2A2925" stroke="#55554F" stroke-width="0.8"/>
+  <text x="128" y="541" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="700" fill="#F0EFEB">Jupyter 核心</text>
+  <text x="128" y="559" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" fill="#B0AFA9">VRAM 與變數常駐</text>
+
+  <rect x="220" y="519" width="160" height="54" fill="#2A2925" stroke="#55554F" stroke-width="0.8"/>
+  <text x="300" y="541" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="700" fill="#F0EFEB">/content 目錄</text>
+  <text x="300" y="559" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" fill="#B0AFA9">暫存空間（停止清空）</text>
+
+  <rect x="392" y="519" width="160" height="54" fill="#2A2925" stroke="#55554F" stroke-width="0.8"/>
+  <text x="472" y="541" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="700" fill="#F0EFEB">SSH 服務</text>
+  <text x="472" y="559" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" fill="#B0AFA9">nohup 背景與 IDE 連線</text>
+
+  <line x1="300" y1="588" x2="300" y2="612" stroke="#4A4944" stroke-width="1.2"/><polygon points="295.5,610 304.5,610 300,618" fill="#1C1C1A"/><rect x="312" y="595.5" width="120" height="16" rx="2" fill="#F0EFEB"/><text x="316" y="606.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#6A6963">停止 VM 前先備份輸出成品</text>
+
+  <!-- SECTION 04: PERSISTENCE & CLEANUP -->
+  <rect x="32" y="618" width="536" height="86" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="32" y="618" width="4" height="86" fill="#8F8E88"/>
+  <text x="48" y="638" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#8F8E88" letter-spacing="1">04 // 成品保存與計費清理</text>
+
+  <rect x="48" y="648" width="246" height="42" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="60" y="666" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700" fill="#1C1C1A">colab download / Drive / GCS</text>
+  <text x="60" y="681" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" fill="#4A4944">匯出 PNG、WAV、權重檔</text>
+
+  <rect x="306" y="648" width="246" height="42" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="318" y="666" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700" fill="#1C1C1A">colab stop -s NAME | --all</text>
+  <text x="318" y="681" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" fill="#4A4944">停止計費 · 用 colab usage 查詢</text>
+
+  <!-- Source footer -->
+  <line x1="32" y1="718" x2="568" y2="718" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="32" y="734" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" font-weight="500" fill="#8F8E88" letter-spacing="0.8">ARCHITECTURE · GOOGLECOLAB/GOOGLE-COLAB-CLI v0.8.1 · APACHE-2.0</text>
+</svg>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" width="600" height="840">
+  <rect width="600" height="840" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="599" height="839" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="24" y="34" fill="#8F8E88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">图 01 // 三域安全隔离架构</text>
+  <text x="24" y="59" fill="#1C1C1A" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.3">提案留在沙盒内，授权与凭据留在沙盒外</text>
+  <text x="24" y="79" fill="#6A6963" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" font-weight="400">跨 Operator Host、OpenShell 沙盒与 Target VM 的五项确定性安全控制</text>
+  <line x1="24" y1="95" x2="576" y2="95" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- DOMAIN 1: OPERATOR HOST -->
+  <rect x="24" y="112" width="552" height="152" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1.1"/>
+  <text x="40" y="135" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">DOMAIN 01 · 操作主机 (HOST)</text>
+  <rect x="430" y="120" width="130" height="22" fill="#1C1C1A"/>
+  <text x="495" y="135" text-anchor="middle" fill="#F0EFEB" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" font-weight="700" letter-spacing="0.6">持有全部凭据</text>
+
+  <!-- Control 01 -->
+  <rect x="40" y="150" width="252" height="62" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.8"/>
+  <rect x="40" y="150" width="28" height="22" fill="#1C1C1A"/>
+  <text x="54" y="165" text-anchor="middle" fill="#F0EFEB" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="800">01</text>
+  <text x="76" y="165" fill="#1C1C1A" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700">权责分离</text>
+  <text x="52" y="185" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.8">模型路由器、签名工具中继</text>
+  <text x="52" y="200" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.8">与 SFTP 代理隔离所有密钥</text>
+
+  <!-- Control 04 -->
+  <rect x="308" y="150" width="252" height="62" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.8"/>
+  <rect x="308" y="150" width="28" height="22" fill="#1C1C1A"/>
+  <text x="322" y="165" text-anchor="middle" fill="#F0EFEB" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="800">04</text>
+  <text x="344" y="165" fill="#1C1C1A" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700">精确调用批准</text>
+  <text x="320" y="185" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.8">绑定参数与 state_id；</text>
+  <text x="320" y="200" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.8">主机中继批准限单次使用</text>
+
+  <!-- Host Footer -->
+  <rect x="40" y="224" width="520" height="28" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="300" y="242" text-anchor="middle" fill="#4A4944" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="600">Go/Cobra noca CLI · OpenShell Gateway (mTLS) · Secret Service / systemd-creds</text>
+
+  <!-- Connector 1 -->
+  
+  <line x1="300" y1="264" x2="300" y2="292" stroke="#4A4944" stroke-width="1.2"/>
+  <polygon points="295.5,291 304.5,291 300,298" fill="#1C1C1A"/>
+  <text x="314" y="285" fill="#6A6963" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="600">任务控制 · 签名工具调用</text>
+
+  <!-- DOMAIN 2: OPENSHELL SANDBOX -->
+  <rect x="24" y="298" width="552" height="156" fill="#F6F5F1" stroke="#4A4944" stroke-width="1.1" stroke-dasharray="5 3"/>
+  <text x="40" y="321" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">DOMAIN 02 · OPENSHELL 沙盒</text>
+  <rect x="430" y="306" width="130" height="22" fill="#E8E7E1" stroke="#4A4944" stroke-width="0.8"/>
+  <text x="495" y="321" text-anchor="middle" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" font-weight="700" letter-spacing="0.6">零主机密钥</text>
+
+  <!-- Control 03 -->
+  <rect x="40" y="336" width="252" height="66" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.8"/>
+  <rect x="40" y="336" width="28" height="22" fill="#4A4944"/>
+  <text x="54" y="351" text-anchor="middle" fill="#F0EFEB" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="800">03</text>
+  <text x="76" y="351" fill="#1C1C1A" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700">状态对账取代盲目重播</text>
+  <text x="52" y="373" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.8">派发前写入检查点；中断后</text>
+  <text x="52" y="388" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.8">不确定结果标记为未解决</text>
+
+  <!-- Control 05 -->
+  <rect x="308" y="336" width="252" height="66" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.8"/>
+  <rect x="308" y="336" width="28" height="22" fill="#4A4944"/>
+  <text x="322" y="351" text-anchor="middle" fill="#F0EFEB" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="800">05</text>
+  <text x="344" y="351" fill="#1C1C1A" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700">证据门控完成判定</text>
+  <text x="320" y="373" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.8">每项需求须引用合格观测证据</text>
+  <text x="320" y="388" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.8">且不得存在未解决动作</text>
+
+  <!-- Sandbox Footer -->
+  <rect x="40" y="414" width="520" height="28" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="300" y="432" text-anchor="middle" fill="#4A4944" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.1" font-weight="600">noca-agent (Pydantic AI) · Planner → Executors → Assessor · 出口白名单</text>
+
+  <!-- Connector 2 -->
+  
+  <line x1="300" y1="454" x2="300" y2="482" stroke="#4A4944" stroke-width="1.2"/>
+  <polygon points="295.5,481 304.5,481 300,488" fill="#1C1C1A"/>
+  <text x="314" y="475" fill="#6A6963" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="600">HTTPS · 固定 CA 与 bearer token</text>
+
+  <!-- DOMAIN 3: TARGET VM -->
+  <rect x="24" y="488" width="552" height="190" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1.1"/>
+  <text x="40" y="511" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">DOMAIN 03 · 目标虚拟机 (MANAGED / BYOVM)</text>
+  <rect x="430" y="496" width="130" height="22" fill="#1C1C1A"/>
+  <text x="495" y="511" text-anchor="middle" fill="#F0EFEB" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" font-weight="700" letter-spacing="0.6">签名控制器</text>
+
+  <!-- Control 02 Banner -->
+  <rect x="40" y="528" width="520" height="58" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="0.9"/>
+  <rect x="40" y="528" width="32" height="58" fill="#1C1C1A"/>
+  <text x="56" y="562" text-anchor="middle" fill="#F0EFEB" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="800">02</text>
+  <text x="86" y="551" fill="#1C1C1A" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" font-weight="700">观测绑定动作 (TOCTOU)</text>
+  <text x="86" y="571" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.9">派发前验证 state_id、世代、焦点与遮挡；状态过期即拒绝执行</text>
+
+  <!-- 3 Controllers -->
+  <rect x="40" y="600" width="166" height="62" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.8"/>
+  <text x="52" y="620" fill="#6A6963" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">:8000</text>
+  <text x="96" y="620" fill="#1C1C1A" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700">Computer</text>
+  <line x1="52" y1="630" x2="194" y2="630" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="52" y="647" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="500">桌面 · state_id 与世代检查</text>
+  <rect x="217" y="600" width="166" height="62" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.8"/>
+  <text x="229" y="620" fill="#6A6963" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">:8001</text>
+  <text x="273" y="620" fill="#1C1C1A" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700">Browser</text>
+  <line x1="229" y1="630" x2="371" y2="630" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="229" y="647" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="500">Chromium · 标签与元素索引</text>
+  <rect x="394" y="600" width="166" height="62" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="0.8"/>
+  <text x="406" y="620" fill="#6A6963" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">:8002</text>
+  <text x="450" y="620" fill="#1C1C1A" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700">Terminal</text>
+  <line x1="406" y1="630" x2="548" y2="630" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="406" y="647" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="500">终端 · operation_id 异步</text>
+
+  <!-- Summary Strip -->
+  <rect x="24" y="698" width="552" height="90" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="36" y="717" fill="#6A6963" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" letter-spacing="1">五项安全控制总览</text>
+  <rect x="36" y="726" width="98" height="28" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="0.8"/>
+  <text x="85" y="744" text-anchor="middle" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="700">01 权责分离</text>
+  <rect x="143.5" y="726" width="98" height="28" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="0.8"/>
+  <text x="192.5" y="744" text-anchor="middle" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="700">02 观测绑定</text>
+  <rect x="251" y="726" width="98" height="28" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="0.8"/>
+  <text x="300" y="744" text-anchor="middle" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="700">03 状态对账</text>
+  <rect x="358.5" y="726" width="98" height="28" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="0.8"/>
+  <text x="407.5" y="744" text-anchor="middle" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="700">04 精确批准</text>
+  <rect x="466" y="726" width="98" height="28" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="0.8"/>
+  <text x="515" y="744" text-anchor="middle" fill="#1C1C1A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="700">05 证据门控</text>
+  <text x="36" y="775" fill="#4A4944" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="9.4" font-style="italic">说明：程序仅验证引用资格，观测是否语义证明需求仍由评估器判断。</text>
+
+  <!-- Footer Source -->
+  <line x1="24" y1="806" x2="576" y2="806" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="24" y="825" fill="#8F8E88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" font-weight="600" letter-spacing="0.7">架构摘要 · NVIDIA NOCA v0.0.2 · NVIDIA RESEARCH BLOG (2026-12) &amp; ARXIV:2612.29645</text>
+</svg>
