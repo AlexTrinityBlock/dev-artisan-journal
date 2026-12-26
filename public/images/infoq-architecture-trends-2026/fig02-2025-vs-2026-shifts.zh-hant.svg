@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1090" viewBox="0 0 600 1090">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#1C1C1A"/></marker></defs>
+<rect width="600" height="1090" fill="#F0EFEB"/>
+<rect x="1" y="1" width="598" height="1088" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+<text x="24" y="28" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="1.1" fill="#7A7A72">INFOQ 2025 → 2026 // FIG 02</text>
+<text x="576" y="28" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="1" fill="#7A7A72">29 → 28 項趨勢</text>
+<line x1="24" y1="36" x2="576" y2="36" stroke="#C9C8BF" stroke-width="1"/>
+<text x="24" y="64" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#1C1C1A">核心結構變化：2025 → 2026 對照</text>
+<text x="24" y="86" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#5C5C57">Agentic AI 一拆四、Dapr 整併、10 項晉升與 11 項移出趨勢</text>
+<rect x="24" y="104" width="552" height="226" rx="5" fill="#F7F6F2" stroke="#C9C8BF" stroke-width="1"/>
+<rect x="24" y="104" width="552" height="32" rx="5" fill="#1C1C1A"/>
+<rect x="24" y="124" width="552" height="12" fill="#1C1C1A"/>
+<text x="38" y="125" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">01 · 一拆四：籠統的「Agentic AI」正式細分化</text>
+<rect x="38" y="192" width="132" height="80" rx="4" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1.2"/>
+<text x="104" y="216" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9.2" fill="#5C5C57">2025 · 創新者</text>
+<text x="104" y="238" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A">Agentic AI</text>
+<text x="104" y="256" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#7A7A72">單一寬泛標籤</text>
+<path d="M 170 232 H 188 V 168 H 202" fill="none" stroke="#3A3A36" stroke-width="1.2" marker-end="url(#arr)"/>
+<rect x="206" y="150" width="356" height="36" rx="4" fill="#FFFFFF" stroke="#C9C8BF" stroke-width="1"/>
+<text x="216" y="172.5" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">駕馭工程（Harness Engineering）</text>
+<rect x="462" y="159" width="92" height="18" rx="3" fill="#1C1C1A"/>
+<text x="508" y="171" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="8.8" font-weight="600" fill="#F0EFEB">創新者</text>
+<path d="M 170 232 H 188 V 212 H 202" fill="none" stroke="#3A3A36" stroke-width="1.2" marker-end="url(#arr)"/>
+<rect x="206" y="194" width="356" height="36" rx="4" fill="#FFFFFF" stroke="#C9C8BF" stroke-width="1"/>
+<text x="216" y="216.5" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">持續性 AI 評估與保證</text>
+<rect x="462" y="203" width="92" height="18" rx="3" fill="#1C1C1A"/>
+<text x="508" y="215" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="8.8" font-weight="600" fill="#F0EFEB">創新者</text>
+<path d="M 170 232 H 188 V 256 H 202" fill="none" stroke="#3A3A36" stroke-width="1.2" marker-end="url(#arr)"/>
+<rect x="206" y="238" width="356" height="36" rx="4" fill="#FFFFFF" stroke="#C9C8BF" stroke-width="1"/>
+<text x="216" y="260.5" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">脈絡與知識架構</text>
+<rect x="462" y="247" width="92" height="18" rx="3" fill="#E2E1D9"/>
+<text x="508" y="259" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="8.8" font-weight="600" fill="#1C1C1A">早期採用者</text>
+<path d="M 170 232 H 188 V 300 H 202" fill="none" stroke="#3A3A36" stroke-width="1.2" marker-end="url(#arr)"/>
+<rect x="206" y="282" width="356" height="36" rx="4" fill="#FFFFFF" stroke="#C9C8BF" stroke-width="1"/>
+<text x="216" y="304.5" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">生產級代理式 AI 架構</text>
+<rect x="462" y="291" width="92" height="18" rx="3" fill="#E2E1D9"/>
+<text x="508" y="303" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="8.8" font-weight="600" fill="#1C1C1A">早期採用者</text>
+<rect x="24" y="346" width="552" height="106" rx="5" fill="#F7F6F2" stroke="#C9C8BF" stroke-width="1"/>
+<rect x="24" y="346" width="552" height="30" rx="5" fill="#33332F"/>
+<rect x="24" y="364" width="552" height="12" fill="#33332F"/>
+<text x="38" y="366" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">02 · 工具 → 能力整併</text>
+<rect x="38" y="388" width="176" height="52" rx="4" fill="#E8E7E1" stroke="#C9C8BF" stroke-width="1"/>
+<text x="126" y="403" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9" fill="#5C5C57">2025 · 早期採用者</text>
+<text x="126" y="422" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="14.5" font-weight="700" fill="#1C1C1A">Dapr</text>
+<text x="126" y="435" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#7A7A72">單一開源專案</text>
+<line x1="222" y1="414" x2="278" y2="414" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="288" y="388" width="274" height="52" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+<text x="425" y="403" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9" fill="#5C5C57">2026 · 早期採用者</text>
+<text x="425" y="422" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">持久執行（Durable Execution）</text>
+<text x="425" y="435" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#7A7A72">跨框架架構能力</text>
+<rect x="24" y="468" width="552" height="196" rx="5" fill="#F7F6F2" stroke="#C9C8BF" stroke-width="1"/>
+<rect x="24" y="468" width="552" height="30" rx="5" fill="#4B4B45"/>
+<rect x="24" y="486" width="552" height="12" fill="#4B4B45"/>
+<text x="38" y="488" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">03 · 沿採用曲線向右晉升（共 10 項）</text>
+<rect x="38" y="512" width="524" height="40" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+<text x="50" y="528" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#5C5C57">創新者 → 早期採用者（3）</text>
+<text x="50" y="544" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="500" fill="#1C1C1A">小型語言模型（SLMs）  ·  綠色軟體  ·  隱私工程</text>
+<rect x="38" y="560" width="524" height="40" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+<text x="50" y="576" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#5C5C57">早期採用者 → 早期大眾（4）</text>
+<text x="50" y="592" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="500" fill="#1C1C1A">社會技術架構  ·  資料驅動架構  ·  邊緣運算  ·  RAG</text>
+<rect x="38" y="608" width="524" height="40" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+<text x="50" y="624" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#5C5C57">早期大眾 → 晚期大眾（3）</text>
+<text x="50" y="640" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="500" fill="#1C1C1A">架構決策紀錄（ADR）  ·  OpenTelemetry  ·  平台架構</text>
+<rect x="24" y="680" width="552" height="354" rx="5" fill="#F7F6F2" stroke="#C9C8BF" stroke-width="1"/>
+<rect x="24" y="680" width="552" height="30" rx="5" fill="#64645D"/>
+<rect x="24" y="698" width="552" height="12" fill="#64645D"/>
+<text x="38" y="700" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">04 · 自 2026 圖表移出或消失的趨勢（共 11 項）</text>
+<rect x="38" y="724" width="524" height="114" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+<rect x="50" y="734" width="196" height="20" rx="3" fill="#33332F"/>
+<text x="148" y="747.5" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">飽和 → 落後者（5）</text>
+<text x="256" y="747.5" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.8" fill="#7A7A72">技術已高度成熟，不再列於前沿雷達</text>
+<rect x="50" y="762" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="60" y="776" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">Functional programming（函式程式設計）</text>
+<rect x="306" y="762" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="316" y="776" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">Serverless（無伺服器）</text>
+<rect x="50" y="786" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="60" y="800" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">Reactive programming（響應式程式設計）</text>
+<rect x="306" y="786" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="316" y="800" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">HTTP/2 and gRPC</text>
+<rect x="50" y="810" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="60" y="824" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">Event sourcing（事件溯源）</text>
+<rect x="38" y="850" width="524" height="84" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+<rect x="50" y="860" width="196" height="20" rx="3" fill="#5C5C57"/>
+<text x="148" y="873.5" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">移除 · 關注度不足（3）</text>
+<text x="256" y="873.5" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.8" fill="#7A7A72">報告明確指出缺乏足夠社群興趣</text>
+<rect x="50" y="888" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="60" y="902" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">dApps（原創新者）</text>
+<rect x="306" y="888" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="316" y="902" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">WebAssembly（原早期採用者）</text>
+<rect x="50" y="912" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="60" y="926" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">AsyncAPI（原早期採用者）</text>
+<rect x="38" y="946" width="524" height="84" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+<rect x="50" y="956" width="196" height="20" rx="3" fill="#E2E1D9"/>
+<text x="148" y="969.5" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">未見於 2026 圖表（3）</text>
+<text x="256" y="969.5" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.8" fill="#7A7A72">2025 圖表存在，但 2026 正文未提及</text>
+<rect x="50" y="984" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="60" y="998" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">HTTP/3（原創新者）</text>
+<rect x="306" y="984" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="316" y="998" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">Actor model（原晚期大眾）</text>
+<rect x="50" y="1008" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="60" y="1022" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">Service mesh（原晚期大眾）</text>
+<line x1="24" y1="1054" x2="576" y2="1054" stroke="#DEDDD6" stroke-width="1"/>
+<text x="24" y="1074" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#7A7A72">直接對照官方 2025（29 項）與 2026（28 項）趨勢圖表驗證。</text>
+<text x="576" y="1074" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="10.5" fill="#7A7A72">InfoQ · 2026/12/24</text>
+</svg>

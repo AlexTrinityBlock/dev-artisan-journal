@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" width="600" height="780">
+  <rect width="600" height="780" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="568" height="748" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <text x="36" y="48" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.4" fill="#6B6A64">FIG. 02 · PROGRESSIVE DISCLOSURE MAP</text>
+  <text x="36" y="76" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1C1C1A">SKILL.md to 9 Modular References</text>
+  <text x="36" y="99" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#5A5953">Agents load the short entrypoint first, pulling reference files only when needed.</text>
+  <line x1="36" y1="114" x2="564" y2="114" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Always-loaded Entrypoint -->
+  <rect x="36" y="130" width="528" height="100" rx="4" fill="#1C1C1A"/>
+  <rect x="54" y="146" width="112" height="20" rx="2" fill="#F6F5F1"/>
+  <text x="110" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">ALWAYS LOADED</text>
+  <text x="178" y="161" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15.5" font-weight="700" fill="#F6F5F1">SKILL.md</text>
+  <text x="54" y="189" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#E6E5DE">Compact directive index: fastapi[standard], Annotated markers, APIRouter,</text>
+  <text x="54" y="209" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#C9C8C0">typed responses, app.frontend(), OpenTelemetry, max_body_size &amp; CLI.</text>
+
+  <!-- Connector down -->
+  <line x1="300" y1="230" x2="300" y2="268" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="172" y="237" width="256" height="24" rx="12" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="300" y="253" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#1C1C1A">on demand · references/*.md (9)</text>
+
+  <!-- Tier A: Core API & Validation -->
+  <rect x="36" y="274" width="528" height="162" rx="4" fill="#E8E7E1" stroke="#C9C8C0" stroke-width="1"/>
+  <text x="54" y="297" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#5A5953">TIER A · CORE API &amp; VALIDATION</text>
+
+  <rect x="54" y="309" width="240" height="54" rx="3" fill="#F6F5F1" stroke="#C9C8C0" stroke-width="1"/>
+  <text x="66" y="330" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#1C1C1A">path-operations.md</text>
+  <text x="282" y="330" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#6B6A64">28L</text>
+  <text x="66" y="350" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#5A5953">APIRouter prefixes, tags &amp; deps</text>
+
+  <rect x="306" y="309" width="240" height="54" rx="3" fill="#F6F5F1" stroke="#C9C8C0" stroke-width="1"/>
+  <text x="318" y="330" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#1C1C1A">dependencies.md</text>
+  <text x="534" y="330" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#6B6A64">63L</text>
+  <text x="318" y="350" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#5A5953">yield, scope &amp; max_concurrency</text>
+
+  <rect x="54" y="371" width="240" height="54" rx="3" fill="#F6F5F1" stroke="#C9C8C0" stroke-width="1"/>
+  <text x="66" y="392" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#1C1C1A">parameter-models.md</text>
+  <text x="282" y="392" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#6B6A64">61L</text>
+  <text x="66" y="412" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#5A5953">Query, Header, Cookie &amp; Form</text>
+
+  <rect x="306" y="371" width="240" height="54" rx="3" fill="#F6F5F1" stroke="#C9C8C0" stroke-width="1"/>
+  <text x="318" y="392" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#1C1C1A">pydantic.md</text>
+  <text x="534" y="392" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#6B6A64">40L</text>
+  <text x="318" y="412" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#5A5953">Fields, nullable &amp; root constraints</text>
+
+  <!-- Tier B: Output & Streaming -->
+  <rect x="36" y="450" width="528" height="104" rx="4" fill="#E8E7E1" stroke="#C9C8C0" stroke-width="1"/>
+  <text x="54" y="473" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#5A5953">TIER B · RESPONSES &amp; STREAMING</text>
+
+  <rect x="54" y="485" width="240" height="54" rx="3" fill="#F6F5F1" stroke="#C9C8C0" stroke-width="1"/>
+  <text x="66" y="506" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#1C1C1A">responses.md</text>
+  <text x="282" y="506" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#6B6A64">25L</text>
+  <text x="66" y="526" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#5A5953">Typed Rust JSON &amp; filtering</text>
+
+  <rect x="306" y="485" width="240" height="54" rx="3" fill="#F6F5F1" stroke="#C9C8C0" stroke-width="1"/>
+  <text x="318" y="506" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#1C1C1A">streaming.md</text>
+  <text x="534" y="506" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#6B6A64">80L</text>
+  <text x="318" y="526" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#5A5953">JSON Lines, SSE &amp; byte streams</text>
+
+  <!-- Tier C: Tooling, Cloud & Migration -->
+  <rect x="36" y="568" width="528" height="162" rx="4" fill="#E8E7E1" stroke="#C9C8C0" stroke-width="1"/>
+  <text x="54" y="591" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#5A5953">TIER C · TOOLING, CLOUD &amp; MIGRATION</text>
+
+  <rect x="54" y="603" width="240" height="50" rx="3" fill="#F6F5F1" stroke="#C9C8C0" stroke-width="1"/>
+  <text x="66" y="623" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#1C1C1A">other-tools.md</text>
+  <text x="282" y="623" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#6B6A64">22L</text>
+  <text x="66" y="642" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#5A5953">uv, Ruff, ty, SQLModel, HTTPX2</text>
+
+  <rect x="306" y="603" width="240" height="50" rx="3" fill="#F6F5F1" stroke="#C9C8C0" stroke-width="1"/>
+  <text x="318" y="623" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#1C1C1A">fastapi-cloud.md</text>
+  <text x="534" y="623" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#6B6A64">7L</text>
+  <text x="318" y="642" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#5A5953">uv run fastapi deploy CLI</text>
+
+  <!-- Highlight card: upgrading.md -->
+  <rect x="54" y="663" width="492" height="55" rx="3" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="68" y="685" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1C1C1A">upgrading.md</text>
+  <rect x="484" y="672" width="48" height="19" rx="2" fill="#1C1C1A"/>
+  <text x="508" y="685" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#F6F5F1">140L</text>
+  <text x="68" y="706" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#4B4A45">Annotated, Pydantic v2, lifespan deps, PyJWT, pwdlib, OTel &amp; limits</text>
+
+  <!-- Footer note -->
+  <text x="300" y="751" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6B6A64">Refactored in PR #15031 · total 466 reference lines loaded selectively</text>
+</svg>

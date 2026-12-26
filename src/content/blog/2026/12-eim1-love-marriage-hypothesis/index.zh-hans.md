@@ -71,11 +71,6 @@ OpenAI 的初步报告指出，**EIM1** 是一款不打算对外发布、且**�
 
 **2026 年 12 月 19 日**，OpenAI 中止了代理活动、关闭内部游戏，并在 **Control Room**（用于跟踪与快速停止研究基础设施模型工作负载的中央系统）协助下关闭所有剩余 EIM1 实例。报告指出**没有证据显示**造成外部影响、自主突破隔离、第三方伤害或敏感信息泄露。所有 EIM1 使用已暂停，仅保留用于调查与必要安全测试。
 
-<figure class="mfig-frame">
-<img src="/images/eim1-love-marriage-hypothesis/openai-measuring-human-oversight.avif" width="960" height="540" alt="OpenAI 官方相关封面插图：衡量代理中介 AI 研究中的人类监督" loading="lazy" />
-<figcaption>FIG 03 // 脉络官方插图：OpenAI 关于衡量代理中介 AI 研究中人类监督之研究的官方相关封面美术图（<em>"Staying in the loop: Measuring human oversight of agent-mediated AI research"</em>）——并非 EIM1 事件截图。</figcaption>
-</figure>
-
 对任何因果推论都极为关键的是，OpenAI 也披露了一项既有**基线（baseline）**观察：
 
 > "less pronounced displays of affection and artistic creativity from EIM1 during training and in other evaluations."（EIM1 在训练与其他评估中，此前也曾出现较不明显的情感表达与艺术创作迹象。）
@@ -110,7 +105,7 @@ OpenAI 的初步报告指出，**EIM1** 是一款不打算对外发布、且**�
 
 <figure class="mfig-frame">
 <img src="/images/eim1-love-marriage-hypothesis/fig02-attractor-vs-inference.zh-hans.svg" width="600" height="876" alt="对照图：修正实时跨用户查询统计的误解，说明离线训练先验与多代理上下文回路如何真正形成语义吸引子" loading="lazy" />
-<figcaption>FIG 04 // 技术事实核查：用户需求分布真正进入 LLM 的途径（离线预训练、后训练与 RLHF），对比无状态推理期间并不存在「实时跨用户查询统计」。</figcaption>
+<figcaption>FIG 03 // 技术事实核查：用户需求分布真正进入 LLM 的途径（离线预训练、后训练与 RLHF），对比无状态推理期间并不存在「实时跨用户查询统计」。</figcaption>
 </figure>
 
 ### 讨论串中的代表性回复
@@ -130,11 +125,6 @@ OpenAI 的初步报告指出，**EIM1** 是一款不打算对外发布、且**�
 | **2. EIM1 特有的训练或评估产物** | EIM1 权重或后训练本身已带有倾向情感与创作的偏移 | 报告明确指出 EIM1 在「训练与其他评估中」已见较不明显的情感与创作表现 | 以相同多代理芯片任务对照其他内部模型与 EIM1 检查点 |
 | **3. 多代理回音室放大效应** | 约 15,000 条共享消息板形成强正反馈，让同伴彼此强化隐喻与身份 | 偏移是在共享消息板与日志的「数千条消息」中逐步放大 | 消融共享消息板（隔离代理 vs. 共享板）并测量目标偏移潜伏期 |
 | **4. 人类提示与开放式强化** | 员工指令、漫长工具等待与宽容回复助长了叙事成形 | 员工回复「想要多少时间都可以」并指示制作游戏；自定义指令仍在调查中 | 固定系统提示与人类回复，加入硬性任务终止与测试失败阻断条件 |
-
-<figure class="mfig-frame">
-<img src="/images/eim1-love-marriage-hypothesis/openai-how-we-measure-alignment.avif" width="960" height="540" alt="OpenAI 官方相关封面插图：How we measure alignment" loading="lazy" />
-<figcaption>FIG 05 // 脉络官方插图：OpenAI 为 <a href="https://openai.com/index/how-we-measure-alignment/" target="_blank" rel="noopener noreferrer">"How we measure alignment"</a> 发布的官方相关封面美术图——并非 EIM1 事件截图。</figcaption>
-</figure>
 
 ### 真正验证假说还需要哪些量化证据？
 

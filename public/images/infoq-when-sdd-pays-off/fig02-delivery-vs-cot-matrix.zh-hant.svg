@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 830" width="600" height="830" role="img" aria-label="規格驅動開發（SDD）究竟何時真正划算？">
+  <rect width="600" height="830" fill="#F0EFEB" />
+  <text x="24" y="38" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="500" letter-spacing="1.2" fill="#64635D">FIG 02 · 生成實驗對照與適用決策</text>
+  <text x="24" y="66" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1C1C1A">規格驅動開發（SDD）究竟何時真正划算？</text>
+  <text x="24" y="88" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#64635D">高難度任務上「分階段 SPEC.md」勝過單次提示；簡單任務上 CoT 與規格持平</text>
+  <line x1="24" y1="104" x2="576" y2="104" stroke="#DEDDD6" stroke-width="1" />
+
+  <rect x="24" y="122" width="552" height="226" rx="3" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1" />
+  <text x="40" y="152" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15.5" font-weight="700" fill="#1C1C1A">A. 20 不變量銀行服務（較弱模型）</text>
+  <rect x="436" y="136" width="124" height="22" rx="2" fill="#1C1C1A" />
+  <text x="498" y="151" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="500" fill="#F6F5F1">高難度 · 分階段勝</text>
+  <line x1="40" y1="168" x2="560" y2="168" stroke="#DEDDD6" stroke-width="1" />
+  <text x="218" y="185" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#64635D">0%</text>
+  <text x="358" y="185" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#64635D">50%</text>
+  <text x="498" y="185" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#64635D">100%</text>
+  <line x1="358" y1="190" x2="358" y2="294" stroke="#DEDDD6" stroke-width="1" stroke-dasharray="3,3" />
+  
+  <text x="40" y="209" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" font-weight="400" fill="#45443F">直接生成（無規格）</text>
+  <rect x="218" y="196" width="280" height="18" rx="1" fill="#E8E7E1" />
+  <rect x="218" y="196" width="66.6" height="18" rx="1" fill="#9A9992" />
+  <text x="508" y="209.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#64635D">23.8%</text>
+  <text x="40" y="245" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" font-weight="400" fill="#45443F">單次提示（規格＋程式）</text>
+  <rect x="218" y="232" width="280" height="18" rx="1" fill="#E8E7E1" />
+  <rect x="218" y="232" width="66.6" height="18" rx="1" fill="#9A9992" />
+  <text x="508" y="245.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#64635D">23.8%</text>
+  <text x="40" y="281" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" font-weight="600" fill="#1C1C1A">分階段 SPEC.md（獨立步驟）</text>
+  <rect x="218" y="268" width="280" height="18" rx="1" fill="#E8E7E1" />
+  <rect x="218" y="268" width="126" height="18" rx="1" fill="#1C1C1A" />
+  <text x="508" y="281.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#1C1C1A">45.0%</text>
+  <rect x="40" y="306" width="520" height="28" rx="2" fill="#E8E7E1" />
+  <text x="52" y="324" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" fill="#45443F">通過率約 2 倍（+~21 pp）· 建置失敗減半 · 限制：n=4, p≈0.18, 雙次推論混淆</text>
+
+  <rect x="24" y="366" width="552" height="226" rx="3" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1" />
+  <text x="40" y="396" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15.5" font-weight="700" fill="#1C1C1A">B. 10 組單一函式題型（2 款強模型）</text>
+  <rect x="436" y="380" width="124" height="22" rx="2" fill="#E8E7E1" />
+  <text x="498" y="395" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="500" fill="#45443F">簡單 · CoT ≈ 規格</text>
+  <line x1="40" y1="412" x2="560" y2="412" stroke="#DEDDD6" stroke-width="1" />
+  <text x="218" y="429" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#64635D">0%</text>
+  <text x="358" y="429" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#64635D">50%</text>
+  <text x="498" y="429" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#64635D">100%</text>
+  <line x1="358" y1="434" x2="358" y2="538" stroke="#DEDDD6" stroke-width="1" stroke-dasharray="3,3" />
+  
+  <text x="40" y="453" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" font-weight="400" fill="#45443F">直接生成（僅寫程式）</text>
+  <rect x="218" y="440" width="280" height="18" rx="1" fill="#E8E7E1" />
+  <rect x="218" y="440" width="165.2" height="18" rx="1" fill="#9A9992" />
+  <text x="508" y="453.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#64635D">59%</text>
+  <text x="40" y="489" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" font-weight="600" fill="#1C1C1A">思維鏈 CoT（無規格）</text>
+  <rect x="218" y="476" width="280" height="18" rx="1" fill="#E8E7E1" />
+  <rect x="218" y="476" width="266" height="18" rx="1" fill="#4A4944" />
+  <text x="508" y="489.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#1C1C1A">95%</text>
+  <text x="40" y="525" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" font-weight="600" fill="#1C1C1A">規格先行 Spec-first</text>
+  <rect x="218" y="512" width="280" height="18" rx="1" fill="#E8E7E1" />
+  <rect x="218" y="512" width="257.6" height="18" rx="1" fill="#1C1C1A" />
+  <text x="508" y="525.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#1C1C1A">92%</text>
+  <rect x="40" y="550" width="520" height="28" rx="2" fill="#E8E7E1" />
+  <text x="52" y="568" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" fill="#45443F">CoT 與規格先行無顯著差異——簡單任務的「規格優勢」多為推理效果的偽裝。</text>
+
+  <rect x="24" y="610" width="552" height="176" rx="3" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1" />
+  <text x="40" y="638" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15.5" font-weight="700" fill="#1C1C1A">C. 實務採用決策原則</text>
+  <line x1="40" y1="650" x2="560" y2="650" stroke="#DEDDD6" stroke-width="1" />
+
+  <rect x="40" y="662" width="252" height="108" rx="2" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2" />
+  <rect x="40" y="662" width="252" height="28" rx="2" fill="#1C1C1A" />
+  <text x="54" y="680.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#F6F5F1">採用 SDD 治理流程</text>
+  <text x="54" y="710" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#1C1C1A">• 高難度、多重約束核心邏輯</text>
+  <text x="54" y="732" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#1C1C1A">• 強大但仍會出錯的模型</text>
+  <text x="54" y="754" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#1C1C1A">• 受監管、需長期稽核的系統</text>
+
+  <rect x="308" y="662" width="252" height="108" rx="2" fill="#F0EFEB" stroke="#C4C2B8" stroke-width="1" />
+  <rect x="308" y="662" width="252" height="28" rx="2" fill="#E8E7E1" />
+  <text x="322" y="680.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#45443F">略過／改用 CoT 即可</text>
+  <text x="322" y="710" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#45443F">• 一次性腳本與快速原型</text>
+  <text x="322" y="732" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#45443F">• 簡單的單一函式任務</text>
+  <text x="322" y="754" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#45443F">• 模型能穩定一次寫對的需求</text>
+
+  <text x="24" y="810" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#64635D">來源：Nitin Garg, &quot;When Spec-Driven Development Pays off&quot; (InfoQ, 2026)</text>
+</svg>

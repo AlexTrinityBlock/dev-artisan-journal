@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 972" width="600" height="972">
+  <rect width="600" height="972" fill="#F0EFEB"/>
+  <rect x="8" y="8" width="584" height="956" rx="4" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="24" y="34" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#63625C" letter-spacing="1.4">FIG. 01 · v2.3.2 BUILT-IN RULES</text>
+  <text x="24" y="64" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1C1C1A">All 8 Active ls-lint Rules Cheat-Sheet</text>
+  <text x="24" y="85" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#5E5D58">Directory &amp; filename rules from internal/rule/rule.go — valid vs invalid examples</text>
+  <line x1="24" y1="95" x2="576" y2="95" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- 8 Rule Cards -->
+  <g>
+    <rect x="24" y="104" width="552" height="82" rx="4" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+    <rect x="38" y="115" width="90" height="22" rx="3" fill="#1C1C1A"/>
+    <text x="83" y="130" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.8" font-weight="600" fill="#F6F5F1">lowercase</text>
+    
+    <text x="38" y="153" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.8" fill="#32312D">All letters lowercase; non-letters ignored.</text>
+    <rect x="38" y="160" width="176" height="20" rx="3" fill="#E6EFEA" stroke="#C2D5CB" stroke-width="0.9"/>
+    <text x="48" y="174" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#234D38">✓ readme.md</text>
+    <rect x="224" y="160" width="176" height="20" rx="3" fill="#F4E7E7" stroke="#DCBEBE" stroke-width="0.9"/>
+    <text x="234" y="174" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#7D3232">✕ ReadMe.md</text>
+  </g>
+  <g>
+    <rect x="24" y="196" width="552" height="82" rx="4" fill="#EBEAE4" stroke="#DEDDD6" stroke-width="1"/>
+    <rect x="38" y="207" width="90" height="22" rx="3" fill="#1C1C1A"/>
+    <text x="83" y="222" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.8" font-weight="600" fill="#F6F5F1">camelcase</text>
+    <text x="138" y="222" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#63625C">alias: camelCase</text>
+    <text x="38" y="245" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.8" fill="#32312D">Lowercase start; letters &amp; digits only.</text>
+    <rect x="38" y="252" width="176" height="20" rx="3" fill="#E6EFEA" stroke="#C2D5CB" stroke-width="0.9"/>
+    <text x="48" y="266" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#234D38">✓ userProfile.ts</text>
+    <rect x="224" y="252" width="176" height="20" rx="3" fill="#F4E7E7" stroke="#DCBEBE" stroke-width="0.9"/>
+    <text x="234" y="266" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#7D3232">✕ user_profile.ts</text>
+  </g>
+  <g>
+    <rect x="24" y="288" width="552" height="82" rx="4" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+    <rect x="38" y="299" width="98" height="22" rx="3" fill="#1C1C1A"/>
+    <text x="87" y="314" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.8" font-weight="600" fill="#F6F5F1">pascalcase</text>
+    <text x="146" y="314" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#63625C">alias: PascalCase</text>
+    <text x="38" y="337" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.8" fill="#32312D">Uppercase start; letters &amp; digits only.</text>
+    <rect x="38" y="344" width="176" height="20" rx="3" fill="#E6EFEA" stroke="#C2D5CB" stroke-width="0.9"/>
+    <text x="48" y="358" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#234D38">✓ UserProfile.tsx</text>
+    <rect x="224" y="344" width="176" height="20" rx="3" fill="#F4E7E7" stroke="#DCBEBE" stroke-width="0.9"/>
+    <text x="234" y="358" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#7D3232">✕ userProfile.tsx</text>
+  </g>
+  <g>
+    <rect x="24" y="380" width="552" height="82" rx="4" fill="#EBEAE4" stroke="#DEDDD6" stroke-width="1"/>
+    <rect x="38" y="391" width="90" height="22" rx="3" fill="#1C1C1A"/>
+    <text x="83" y="406" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.8" font-weight="600" fill="#F6F5F1">snakecase</text>
+    <text x="138" y="406" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#63625C">alias: snake_case</text>
+    <text x="38" y="429" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.8" fill="#32312D">Lowercase, digits, and _ only.</text>
+    <rect x="38" y="436" width="176" height="20" rx="3" fill="#E6EFEA" stroke="#C2D5CB" stroke-width="0.9"/>
+    <text x="48" y="450" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#234D38">✓ fetch_user.go</text>
+    <rect x="224" y="436" width="176" height="20" rx="3" fill="#F4E7E7" stroke="#DCBEBE" stroke-width="0.9"/>
+    <text x="234" y="450" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#7D3232">✕ fetch-user.go</text>
+  </g>
+  <g>
+    <rect x="24" y="472" width="552" height="82" rx="4" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+    <rect x="38" y="483" width="160" height="22" rx="3" fill="#1C1C1A"/>
+    <text x="118" y="498" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.8" font-weight="600" fill="#F6F5F1">screamingsnakecase</text>
+    <text x="208" y="498" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#63625C">alias: SCREAMING_SNAKE_CASE</text>
+    <text x="38" y="521" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.8" fill="#32312D">Uppercase, digits, and _ only.</text>
+    <rect x="38" y="528" width="176" height="20" rx="3" fill="#E6EFEA" stroke="#C2D5CB" stroke-width="0.9"/>
+    <text x="48" y="542" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#234D38">✓ API_KEYS.md</text>
+    <rect x="224" y="528" width="176" height="20" rx="3" fill="#F4E7E7" stroke="#DCBEBE" stroke-width="0.9"/>
+    <text x="234" y="542" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#7D3232">✕ Api_Keys.md</text>
+  </g>
+  <g>
+    <rect x="24" y="564" width="552" height="82" rx="4" fill="#EBEAE4" stroke="#DEDDD6" stroke-width="1"/>
+    <rect x="38" y="575" width="90" height="22" rx="3" fill="#1C1C1A"/>
+    <text x="83" y="590" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.8" font-weight="600" fill="#F6F5F1">kebabcase</text>
+    <text x="138" y="590" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#63625C">alias: kebab-case</text>
+    <text x="38" y="613" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.8" fill="#32312D">Lowercase, digits, and - only.</text>
+    <rect x="38" y="620" width="176" height="20" rx="3" fill="#E6EFEA" stroke="#C2D5CB" stroke-width="0.9"/>
+    <text x="48" y="634" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#234D38">✓ format-date.js</text>
+    <rect x="224" y="620" width="176" height="20" rx="3" fill="#F4E7E7" stroke="#DCBEBE" stroke-width="0.9"/>
+    <text x="234" y="634" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#7D3232">✕ formatDate.js</text>
+  </g>
+  <g>
+    <rect x="24" y="656" width="552" height="82" rx="4" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+    <rect x="38" y="667" width="88" height="22" rx="3" fill="#1C1C1A"/>
+    <text x="82" y="682" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.8" font-weight="600" fill="#F6F5F1">regex</text>
+    <text x="136" y="682" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#63625C">alias: ^{pattern}$</text>
+    <text x="38" y="705" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.8" fill="#32312D">Full-match regex; ! negates; ${0} = parent dir.</text>
+    <rect x="38" y="712" width="176" height="20" rx="3" fill="#E6EFEA" stroke="#C2D5CB" stroke-width="0.9"/>
+    <text x="48" y="726" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#234D38">✓ btn/btn.ts</text>
+    <rect x="224" y="712" width="176" height="20" rx="3" fill="#F4E7E7" stroke="#DCBEBE" stroke-width="0.9"/>
+    <text x="234" y="726" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#7D3232">✕ btn/index.ts</text>
+  </g>
+  <g>
+    <rect x="24" y="748" width="552" height="82" rx="4" fill="#EBEAE4" stroke="#DEDDD6" stroke-width="1"/>
+    <rect x="38" y="759" width="88" height="22" rx="3" fill="#1C1C1A"/>
+    <text x="82" y="774" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.8" font-weight="600" fill="#F6F5F1">exists</text>
+    <text x="136" y="774" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#63625C">alias: N | N-M</text>
+    <text x="38" y="797" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.8" fill="#32312D">File or .dir count in current dir (non-recursive).</text>
+    <rect x="38" y="804" width="176" height="20" rx="3" fill="#E6EFEA" stroke="#C2D5CB" stroke-width="0.9"/>
+    <text x="48" y="818" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#234D38">✓ exists:0 (none)</text>
+    <rect x="224" y="804" width="176" height="20" rx="3" fill="#F4E7E7" stroke="#DCBEBE" stroke-width="0.9"/>
+    <text x="234" y="818" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#7D3232">✕ extra.tmp</text>
+  </g>
+
+  <!-- Removed Rule Callout -->
+  <g transform="translate(24, 848)">
+    <rect x="0" y="0" width="552" height="80" rx="4" fill="#F2ECE1" stroke="#C9B28B" stroke-width="1.2"/>
+    <rect x="0" y="0" width="5" height="80" rx="2" fill="#8C5A23"/>
+    <rect x="18" y="12" width="132" height="20" rx="3" fill="#8C5A23"/>
+    <text x="84" y="26" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#F9F6F0">REMOVED · v2.3.0</text>
+    <text x="160" y="27" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#4A2E0E">pointcase / point.case is no longer available</text>
+    <text x="18" y="49" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.2" fill="#5B4223">Breaking change in v2.3.0 (July 2024).</text>
+    <text x="18" y="67" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.2" fill="#5B4223">Migrate legacy rules to kebab-case, snake_case, or regex:.</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="24" y="952" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#6E6D67">Source: loeffel-io/ls-lint (internal/rule/rule.go) &amp; ls-lint.org/2.3</text>
+</svg>

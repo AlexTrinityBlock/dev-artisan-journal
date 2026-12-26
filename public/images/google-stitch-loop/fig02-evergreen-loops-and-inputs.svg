@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 820" width="600" height="820" role="img" aria-labelledby="title desc">
+  <title id="title">Stitch Loop Context Inputs, Evergreen Loops, and Outputs</title>
+  <desc id="desc">Vertical architecture diagram showing GitHub, 180+ integrations, custom MCP, and Stitch CLI feeding the three default evergreen loops (Cybersecurity powered by Gemini 4 Carbon and CodeMender, Latency, Accessibility) plus custom loops, outputting to GitHub PRs, Google Antigravity, and Slack @stitch.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#1C1C1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="600" height="820" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="36" y="34" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="0.08em" fill="#55544F">FIG. 02 · CONTEXT, LOOPS &amp; OUTPUTS</text>
+  <text x="36" y="62" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1C1C1A">Stitch Loop Architecture Overview</text>
+  <text x="36" y="84" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#55544F">How code and live telemetry feed always-on loops and developer tools.</text>
+  <line x1="36" y1="100" x2="564" y2="100" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Band A: Input Channels -->
+  <text x="36" y="124" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="0.06em" fill="#55544F">A · INPUT CHANNELS</text>
+  <!-- GitHub bar -->
+  <rect x="36" y="136" width="528" height="44" rx="4" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="52" y="163" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">GitHub Codebase</text>
+  <text x="548" y="162" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#55544F">source · history · pull requests</text>
+
+  <!-- 3 Context Input Cards -->
+  <rect x="36" y="192" width="168" height="76" rx="4" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="50" y="216" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">180+ Integrations</text>
+  <text x="50" y="236" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#3D3C38">Logs, analytics, issues</text>
+  <text x="50" y="253" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#6E6D67">&amp; live user feedback</text>
+
+  <rect x="216" y="192" width="168" height="76" rx="4" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="230" y="216" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">Custom MCP</text>
+  <text x="230" y="236" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#3D3C38">Model Context Protocol</text>
+  <text x="230" y="253" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#6E6D67">internal servers &amp; APIs</text>
+
+  <rect x="396" y="192" width="168" height="76" rx="4" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="410" y="216" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">Stitch CLI</text>
+  <text x="410" y="236" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#3D3C38">Local context uploads</text>
+  <text x="410" y="253" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#6E6D67">&amp; workspace signals</text>
+
+  <!-- Connectors A -> B -->
+  <line x1="120" y1="268" x2="120" y2="286" stroke="#1C1C1A" stroke-width="1.2"/>
+  <line x1="300" y1="268" x2="300" y2="286" stroke="#1C1C1A" stroke-width="1.2"/>
+  <line x1="480" y1="268" x2="480" y2="286" stroke="#1C1C1A" stroke-width="1.2"/>
+  <line x1="120" y1="286" x2="480" y2="286" stroke="#1C1C1A" stroke-width="1.2"/>
+  <line x1="300" y1="286" x2="300" y2="308" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Band B: Evergreen Loops -->
+  <text x="36" y="328" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="0.06em" fill="#55544F">B · EVERGREEN LOOPS (ALWAYS-ON 24/7)</text>
+  <rect x="36" y="338" width="528" height="244" rx="4" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Default 01: Cybersecurity -->
+  <rect x="52" y="354" width="496" height="58" rx="4" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="64" y="365" width="76" height="19" rx="2" fill="#1C1C1A"/>
+  <text x="102" y="378" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#F6F5F1">DEFAULT 1</text>
+  <text x="150" y="380" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">Cybersecurity</text>
+  <text x="64" y="401" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#3D3C38">Scans vulnerabilities &amp; proposes fixes with evidence PRs</text>
+  <rect x="330" y="363" width="206" height="22" rx="3" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="433" y="378" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#1C1C1A">Gemini 4 Carbon + CodeMender</text>
+
+  <!-- Default 02: Latency -->
+  <rect x="52" y="422" width="496" height="48" rx="4" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="64" y="436" width="76" height="19" rx="2" fill="#E8E7E1" stroke="#9E9D96" stroke-width="0.8"/>
+  <text x="102" y="449" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#1C1C1A">DEFAULT 2</text>
+  <text x="150" y="451" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">Latency</text>
+  <text x="536" y="450" text-anchor="end" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#55544F">Resolves performance bottlenecks</text>
+
+  <!-- Default 03: Accessibility -->
+  <rect x="52" y="480" width="496" height="48" rx="4" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="64" y="494" width="76" height="19" rx="2" fill="#E8E7E1" stroke="#9E9D96" stroke-width="0.8"/>
+  <text x="102" y="507" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#1C1C1A">DEFAULT 3</text>
+  <text x="150" y="509" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">Accessibility</text>
+  <text x="536" y="508" text-anchor="end" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#55544F">Audits &amp; improves usability compliance</text>
+
+  <!-- Custom Outcome Loops -->
+  <rect x="52" y="538" width="496" height="32" rx="4" fill="#F6F5F1" stroke="#8C8B84" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="64" y="558" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#1C1C1A">CUSTOM</text>
+  <text x="128" y="558" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#3D3C38">Outcome loops (e.g., checkout conversion, UI surface polish)</text>
+
+  <!-- Connectors B -> C -->
+  <line x1="300" y1="582" x2="300" y2="604" stroke="#1C1C1A" stroke-width="1.2"/>
+  <line x1="120" y1="604" x2="480" y2="604" stroke="#1C1C1A" stroke-width="1.2"/>
+  <line x1="120" y1="604" x2="120" y2="628" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="300" y1="604" x2="300" y2="628" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="480" y1="604" x2="480" y2="628" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Band C: Outputs & Ecosystem -->
+  <text x="36" y="652" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="0.06em" fill="#55544F">C · OUTPUTS &amp; AGENT ECOSYSTEM</text>
+
+  <rect x="36" y="664" width="168" height="90" rx="4" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1.4"/>
+  <text x="50" y="688" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">GitHub PRs</text>
+  <text x="50" y="707" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#3D3C38">Cloud sandbox build</text>
+  <text x="50" y="724" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#3D3C38">Screenshots &amp; video</text>
+  <text x="50" y="741" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#1C1C1A">Human review gate</text>
+
+  <rect x="216" y="664" width="168" height="90" rx="4" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="228" y="688" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1C1A">Google Antigravity</text>
+  <text x="230" y="707" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#3D3C38">Pulls persistent context</text>
+  <text x="230" y="724" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#3D3C38">via Stitch CLI &amp; MCP</text>
+  <text x="230" y="741" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6E6D67">Agent service layer</text>
+
+  <rect x="396" y="664" width="168" height="90" rx="4" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="410" y="688" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">Slack @stitch</text>
+  <text x="410" y="707" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#3D3C38">Daily insight digests</text>
+  <text x="410" y="724" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#3D3C38">Create new loops</text>
+  <text x="410" y="741" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6E6D67">directly from chat</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="778" x2="564" y2="778" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="36" y="800" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6E6D67">SOURCE: GOOGLE LABS · STITCH.GOOGLE.COM/LOOP (NOV 2026)</text>
+</svg>

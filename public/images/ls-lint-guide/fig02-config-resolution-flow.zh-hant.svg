@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 846" width="600" height="846">
+  <rect width="600" height="846" fill="#F0EFEB"/>
+  <rect x="8" y="8" width="584" height="830" rx="4" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="24" y="34" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#63625C" letter-spacing="1.4">圖 02 · 設定解析與 CI 流程</text>
+  <text x="24" y="64" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1C1C1A">.ls-lint.yml 如何驗證 Monorepo</text>
+  <text x="24" y="85" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#5E5D58">從多層 --config 合併到毫秒級 CI / Pre-commit 退出碼</text>
+  <line x1="24" y1="95" x2="576" y2="95" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Step 01 -->
+  <g transform="translate(24, 108)">
+    <rect x="0" y="0" width="552" height="110" rx="4" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1.2"/>
+    <rect x="16" y="14" width="32" height="22" rx="3" fill="#1C1C1A"/>
+    <text x="32" y="29" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#F6F5F1">01</text>
+    <text x="58" y="30" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15.5" font-weight="700" fill="#1C1C1A">疊加 --config 設定檔</text>
+    <text x="16" y="54" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.6" fill="#3B3A36">依 CLI 順序載入組織共用設定與本地 .ls-lint.yml。</text>
+    <text x="16" y="72" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.6" fill="#3B3A36">ls 鍵值透過 maps.Copy 合併；ignore 清單串接、排序並去重。</text>
+    <rect x="16" y="81" width="520" height="21" rx="3" fill="#E8E7E1" stroke="#D4D3CC" stroke-width="0.8"/>
+    <text x="26" y="95.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#1C1C1A">$ ls-lint --config org.yml --config .ls-lint.yml</text>
+  </g>
+
+  <line x1="300" y1="218" x2="300" y2="240" stroke="#1C1C1A" stroke-width="1.5"/>
+  <path d="M 294 234 L 300 242 L 306 234" fill="none" stroke="#1C1C1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 02 -->
+  <g transform="translate(24, 246)">
+    <rect x="0" y="0" width="552" height="96" rx="4" fill="#EBEAE4" stroke="#DEDDD6" stroke-width="1.2"/>
+    <rect x="16" y="14" width="32" height="22" rx="3" fill="#1C1C1A"/>
+    <text x="32" y="29" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#F6F5F1">02</text>
+    <text x="58" y="30" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15.5" font-weight="700" fill="#1C1C1A">過濾 ignore Glob 樣式</text>
+    <text x="16" y="53" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.6" fill="#3B3A36">在規則比對前，直接略過排除的目錄、檔案與 glob 樣式。</text>
+    <!-- Ignore chips -->
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#3B3A36">
+      <rect x="16" y="63" width="66" height="22" rx="3" fill="#F6F5F1" stroke="#CCCBC3" stroke-width="0.9"/>
+      <text x="49" y="78" text-anchor="middle">.git</text>
+      <rect x="92" y="63" width="122" height="22" rx="3" fill="#F6F5F1" stroke="#CCCBC3" stroke-width="0.9"/>
+      <text x="153" y="78" text-anchor="middle">node_modules</text>
+      <rect x="224" y="63" width="96" height="22" rx="3" fill="#F6F5F1" stroke="#CCCBC3" stroke-width="0.9"/>
+      <text x="272" y="78" text-anchor="middle">**/*.png</text>
+      <rect x="330" y="63" width="84" height="22" rx="3" fill="#F6F5F1" stroke="#CCCBC3" stroke-width="0.9"/>
+      <text x="372" y="78" text-anchor="middle">bazel-*</text>
+    </g>
+  </g>
+
+  <line x1="300" y1="342" x2="300" y2="364" stroke="#1C1C1A" stroke-width="1.5"/>
+  <path d="M 294 358 L 300 366 L 306 358" fill="none" stroke="#1C1C1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 03 -->
+  <g transform="translate(24, 370)">
+    <rect x="0" y="0" width="552" height="128" rx="4" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1.2"/>
+    <rect x="16" y="14" width="32" height="22" rx="3" fill="#1C1C1A"/>
+    <text x="32" y="29" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#F6F5F1">03</text>
+    <text x="58" y="30" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15.5" font-weight="700" fill="#1C1C1A">比對路徑與副檔名優先層級</text>
+    <!-- 3 mini rows -->
+    <rect x="16" y="45" width="520" height="23" rx="3" fill="#ECEBE5"/>
+    <text x="26" y="61" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#464540">目錄 glob：</text>
+    <text x="176" y="61" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#1C1C1A">packages/*/{src,tests}   **</text>
+
+    <rect x="16" y="72" width="520" height="23" rx="3" fill="#ECEBE5"/>
+    <text x="26" y="88" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#464540">子／萬用副檔名：</text>
+    <text x="176" y="88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#1C1C1A">.d.ts  .spec.ts  →  .*.js  →  .*</text>
+
+    <rect x="16" y="99" width="520" height="23" rx="3" fill="#ECEBE5"/>
+    <text x="26" y="115" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#464540">目錄命名規則：</text>
+    <text x="176" y="115" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#1C1C1A">.dir（向下遞迴套用，可覆寫）</text>
+  </g>
+
+  <line x1="300" y1="498" x2="300" y2="520" stroke="#1C1C1A" stroke-width="1.5"/>
+  <path d="M 294 514 L 300 522 L 306 514" fill="none" stroke="#1C1C1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 04 -->
+  <g transform="translate(24, 526)">
+    <rect x="0" y="0" width="552" height="112" rx="4" fill="#EBEAE4" stroke="#DEDDD6" stroke-width="1.2"/>
+    <rect x="16" y="14" width="32" height="22" rx="3" fill="#1C1C1A"/>
+    <text x="32" y="29" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#F6F5F1">04</text>
+    <text x="58" y="30" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15.5" font-weight="700" fill="#1C1C1A">評估規則運算子</text>
+    <text x="16" y="53" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#3B3A36">OR 運算子 | 前後必須保留空白（讓 regex 內部可直接使用 |）：</text>
+    <rect x="16" y="61" width="248" height="36" rx="3" fill="#F6F5F1" stroke="#CCCBC3" stroke-width="0.9"/>
+    <text x="140" y="83" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.6" font-weight="600" fill="#1C1C1A">.ts: camelCase | PascalCase</text>
+    <rect x="274" y="61" width="262" height="36" rx="3" fill="#F6F5F1" stroke="#CCCBC3" stroke-width="0.9"/>
+    <text x="405" y="83" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.3" fill="#1C1C1A">regex:${0}   regex:![0-9]+   exists:0</text>
+  </g>
+
+  <line x1="300" y1="638" x2="300" y2="660" stroke="#1C1C1A" stroke-width="1.5"/>
+  <path d="M 294 654 L 300 662 L 306 654" fill="none" stroke="#1C1C1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 05 -->
+  <g transform="translate(24, 666)">
+    <rect x="0" y="0" width="552" height="136" rx="4" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1.2"/>
+    <rect x="16" y="14" width="32" height="22" rx="3" fill="#1C1C1A"/>
+    <text x="32" y="29" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#F6F5F1">05</text>
+    <text x="58" y="30" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15.5" font-weight="700" fill="#1C1C1A">輸出結果與 CI 退出碼</text>
+
+    <!-- Pass box -->
+    <rect x="16" y="45" width="252" height="58" rx="3" fill="#E6EFEA" stroke="#BFD3C8" stroke-width="1"/>
+    <text x="28" y="64" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#234D38">exit 0 · 通過 / --warn</text>
+    <text x="28" y="81" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.6" fill="#2F4A3C">無違規項目，或啟用</text>
+    <text x="28" y="96" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.6" fill="#2F4A3C">--warn 將警告輸出至 stdout</text>
+
+    <!-- Fail box -->
+    <rect x="284" y="45" width="252" height="58" rx="3" fill="#F4E7E7" stroke="#DCBEBE" stroke-width="1"/>
+    <text x="296" y="64" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#7D3232">exit 1 · 失敗</text>
+    <text x="296" y="81" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.6" fill="#5D2E2E">違規項目輸出至 stderr</text>
+    <text x="296" y="96" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.3" fill="#5D2E2E">text 或 --error-output-format json</text>
+
+    <text x="16" y="122" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" fill="#55544F">CI 與 Hooks：GitHub Actions (ls-lint/action@v2) · Husky / lint-staged</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="24" y="824" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#6E6D67">資料來源：loeffel-io/ls-lint (cmd/ls_lint/main.go) 與 v2.3 CLI 文件</text>
+</svg>

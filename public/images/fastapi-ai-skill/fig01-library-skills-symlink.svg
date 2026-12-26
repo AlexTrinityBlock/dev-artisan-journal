@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 680" width="600" height="680">
+  <rect width="600" height="680" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="568" height="648" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#1C1C1A"/>
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <text x="36" y="48" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.4" fill="#6B6A64">FIG. 01 · VERSION-SYNCED INSTALLATION</text>
+  <text x="36" y="76" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1C1C1A">How uvx library-skills Links FastAPI</text>
+  <text x="36" y="99" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#5A5953">Relative symlinks keep agent instructions synced with your installed package.</text>
+  <line x1="36" y1="114" x2="564" y2="114" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Layer 1: Project Manifest -->
+  <rect x="36" y="132" width="528" height="82" rx="4" fill="#F0EFEB" stroke="#C9C8C0" stroke-width="1"/>
+  <rect x="52" y="146" width="70" height="20" rx="2" fill="#1C1C1A"/>
+  <text x="87" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#F6F5F1">LAYER 01</text>
+  <text x="134" y="161" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15.5" font-weight="700" fill="#1C1C1A">Declared Project Dependencies</text>
+  <text x="52" y="191" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#3A3935">pyproject.toml</text>
+  <text x="166" y="191" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#5A5953">(fastapi[standard])</text>
+  <text x="302" y="191" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#8C8B84">·</text>
+  <text x="316" y="191" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#3A3935">package.json</text>
+  <text x="422" y="191" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#5A5953">(Node.js)</text>
+
+  <!-- Arrow 1 -->
+  <line x1="300" y1="214" x2="300" y2="252" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="198" y="221" width="204" height="24" rx="12" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="300" y="237" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#1C1C1A">uvx library-skills scans</text>
+
+  <!-- Layer 2: Installed Package Environment -->
+  <rect x="36" y="258" width="528" height="184" rx="4" fill="#E8E7E1" stroke="#B8B7AF" stroke-width="1"/>
+  <rect x="52" y="272" width="70" height="20" rx="2" fill="#1C1C1A"/>
+  <text x="87" y="286" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#F6F5F1">LAYER 02</text>
+  <text x="134" y="287" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" fill="#1C1C1A">.venv/lib/.../site-packages/</text>
+
+  <!-- Inner box A: bundled SKILL.md -->
+  <rect x="54" y="304" width="492" height="58" rx="3" fill="#F6F5F1" stroke="#C9C8C0" stroke-width="1"/>
+  <text x="68" y="328" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1C1C1A">fastapi/.agents/skills/fastapi/SKILL.md</text>
+  <text x="68" y="348" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#5A5953">Bundled directly inside the wheel + 9 modular references/*.md files</text>
+
+  <!-- Inner box B: transitive manifest -->
+  <rect x="54" y="370" width="492" height="58" rx="3" fill="#F6F5F1" stroke="#C9C8C0" stroke-width="1"/>
+  <text x="68" y="393" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1C1C1A">fastapi/.agents/library-skills.json</text>
+  <text x="68" y="414" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#5A5953">include:</text>
+  <rect x="132" y="400" width="144" height="20" rx="3" fill="#E8E7E1" stroke="#BDBCB4" stroke-width="1"/>
+  <text x="204" y="414" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#1C1C1A">fastapi-cloud-cli</text>
+  <rect x="286" y="400" width="84" height="20" rx="3" fill="#E8E7E1" stroke="#BDBCB4" stroke-width="1"/>
+  <text x="328" y="414" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#1C1C1A">pydantic</text>
+  <text x="382" y="414" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11.5" fill="#6B6A64">(transitive)</text>
+
+  <!-- Arrow 2: Split relative symlink -->
+  <path d="M 300 442 L 300 464 L 163 464 L 163 482" fill="none" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 300 464 L 437 464 L 437 482" fill="none" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="196" y="451" width="208" height="22" rx="11" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="300" y="466" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#1C1C1A">relative symlink (auto-sync)</text>
+
+  <!-- Layer 3: Target agent directories -->
+  <rect x="36" y="488" width="254" height="96" rx="4" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="52" y="510" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="0.8" fill="#6B6A64">CODEX &amp; OTHER AGENTS</text>
+  <text x="52" y="534" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#1C1C1A">.agents/skills/fastapi</text>
+  <text x="52" y="556" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#4B4A45">Default target for Agent-Skills-</text>
+  <text x="52" y="572" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#4B4A45">compatible coding tools.</text>
+
+  <rect x="310" y="488" width="254" height="96" rx="4" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.3"/>
+  <text x="326" y="510" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="0.8" fill="#6B6A64">CLAUDE CODE (--claude)</text>
+  <text x="326" y="534" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#1C1C1A">.claude/skills/fastapi</text>
+  <text x="326" y="556" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#4B4A45">Optional symlink for Claude Code.</text>
+  <text x="326" y="572" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#4B4A45">Commit symlinks to share in Git.</text>
+
+  <!-- Bottom takeaway bar -->
+  <rect x="36" y="602" width="528" height="44" rx="4" fill="#1C1C1A"/>
+  <text x="300" y="629" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" font-weight="600" fill="#F6F5F1">Upgrade FastAPI  →  Symlinks immediately reflect the new SKILL.md</text>
+</svg>

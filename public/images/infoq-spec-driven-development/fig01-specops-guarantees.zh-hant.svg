@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1048" width="600" height="1048" role="img" aria-labelledby="title-zh-hant desc-zh-hant">
+  <title id="title-zh-hant">SpecOps 三大保證、五大能力與架構反轉</title>
+  <desc id="desc-zh-hant">編輯級直式資訊圖：對比傳統線性交付流程與 SDD 閉環控制平面，並整理產生器三大保證與 SpecOps 五大必要能力。</desc>
+
+  <!-- Background Paper -->
+  <rect x="0" y="0" width="600" height="1048" fill="#F0EFEB"/>
+  <!-- Outer Editorial Frame -->
+  <rect x="10" y="10" width="580" height="1028" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="24" y="34" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#5F5F59">SPECOPS // 架構控制平面</text>
+  <text x="24" y="62" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1C1C1A">SDD 三大保證與 SpecOps 堆疊</text>
+  <text x="24" y="83" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#555550">可執行規格將系統真相從程式碼反轉回契約本身。</text>
+  <line x1="24" y1="98" x2="576" y2="98" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Section 01: Architectural Inversion -->
+  <text x="24" y="122" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1" fill="#5F5F59">01 / 架構反轉（ARCHITECTURAL INVERSION）</text>
+
+  <!-- Classical Card -->
+  <rect x="24" y="134" width="552" height="82" rx="2" fill="#E8E7E1" stroke="#C9C8C0" stroke-width="1"/>
+  <rect x="38" y="146" width="60" height="18" rx="2" fill="#C9C8C0"/>
+  <text x="68" y="159" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="600" fill="#1C1C1A">傳統模式</text>
+  <text x="108" y="160" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="600" fill="#1C1C1A">線性且會失真的交付管線</text>
+  <!-- Flow Boxes -->
+  <g font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#1C1C1A" text-anchor="middle">
+    <rect x="38" y="175" width="110" height="28" rx="2" fill="#F6F5F1" stroke="#B8B7AF" stroke-width="1"/>
+    <text x="93" y="193">需求規格</text>
+    <line x1="148" y1="189" x2="170" y2="189" stroke="#6B6B64" stroke-width="1.2"/>
+    <polygon points="170,189 164,185 164,193" fill="#6B6B64"/>
+
+    <rect x="172" y="175" width="110" height="28" rx="2" fill="#F6F5F1" stroke="#B8B7AF" stroke-width="1"/>
+    <text x="227" y="193">架構設計</text>
+    <line x1="282" y1="189" x2="304" y2="189" stroke="#6B6B64" stroke-width="1.2"/>
+    <polygon points="304,189 298,185 298,193" fill="#6B6B64"/>
+
+    <rect x="306" y="175" width="110" height="28" rx="2" fill="#F6F5F1" stroke="#B8B7AF" stroke-width="1"/>
+    <text x="361" y="193">程式碼(真相)</text>
+    <line x1="416" y1="189" x2="438" y2="189" stroke="#6B6B64" stroke-width="1.2"/>
+    <polygon points="438,189 432,185 432,193" fill="#6B6B64"/>
+
+    <rect x="440" y="175" width="122" height="28" rx="2" fill="#F6F5F1" stroke="#B8B7AF" stroke-width="1"/>
+    <text x="501" y="193">執行期漂移</text>
+  </g>
+
+  <!-- Inversion Arrow -->
+  <line x1="300" y1="216" x2="300" y2="244" stroke="#1C1C1A" stroke-width="1.4"/>
+  <polygon points="300,247 295,239 305,239" fill="#1C1C1A"/>
+  <rect x="234" y="222" width="132" height="17" rx="2" fill="#F0EFEB" stroke="#C9C8C0" stroke-width="1"/>
+  <text x="300" y="234" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="600" fill="#1C1C1A">反轉真相來源</text>
+
+  <!-- SDD Card -->
+  <rect x="24" y="248" width="552" height="106" rx="2" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1.3"/>
+  <rect x="38" y="260" width="44" height="18" rx="2" fill="#1C1C1A"/>
+  <text x="60" y="273" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#F6F5F1">SDD</text>
+  <text x="92" y="274" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">受治理的可執行控制迴圈</text>
+  <!-- Flow Boxes -->
+  <g font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" text-anchor="middle">
+    <rect x="38" y="289" width="110" height="28" rx="2" fill="#1C1C1A"/>
+    <text x="93" y="307" fill="#F6F5F1" font-weight="600">規格(真相)</text>
+    <line x1="148" y1="303" x2="170" y2="303" stroke="#1C1C1A" stroke-width="1.3"/>
+    <polygon points="170,303 164,299 164,307" fill="#1C1C1A"/>
+
+    <rect x="172" y="289" width="110" height="28" rx="2" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="227" y="307" fill="#1C1C1A">自動生成</text>
+    <line x1="282" y1="303" x2="304" y2="303" stroke="#1C1C1A" stroke-width="1.3"/>
+    <polygon points="304,303 298,299 298,307" fill="#1C1C1A"/>
+
+    <rect x="306" y="289" width="110" height="28" rx="2" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="361" y="307" fill="#1C1C1A">持續驗證</text>
+    <line x1="416" y1="303" x2="438" y2="303" stroke="#1C1C1A" stroke-width="1.3"/>
+    <polygon points="438,303 432,299 432,307" fill="#1C1C1A"/>
+
+    <rect x="440" y="289" width="122" height="28" rx="2" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="501" y="307" fill="#1C1C1A">執行環境</text>
+  </g>
+  <!-- Closed Loop Return Path -->
+  <path d="M501,317 L501,334 L93,334 L93,321" fill="none" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <polygon points="93,318 89,324 97,324" fill="#1C1C1A"/>
+  <rect x="180" y="325" width="240" height="17" rx="2" fill="#F6F5F1"/>
+  <text x="300" y="337" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="11" fill="#1C1C1A">持續漂移偵測 → 修正規格與重新生成</text>
+
+  <line x1="24" y1="372" x2="576" y2="372" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Section 02: Three Generator Guarantees -->
+  <text x="24" y="396" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1" fill="#5F5F59">02 / 產生器三大保證（TCB 可信運算基）</text>
+
+  <!-- G1 -->
+  <rect x="24" y="408" width="552" height="58" rx="2" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="38" y="421" width="34" height="32" rx="2" fill="#1C1C1A"/>
+  <text x="55" y="442" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#F6F5F1">G1</text>
+  <text x="84" y="432" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">輸入決定論（Input Determinism）</text>
+  <text x="84" y="452" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#4A4A45">相同的規格輸入，每次都必須產出完全一致的產物。</text>
+
+  <!-- G2 -->
+  <rect x="24" y="476" width="552" height="58" rx="2" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="38" y="489" width="34" height="32" rx="2" fill="#1C1C1A"/>
+  <text x="55" y="510" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#F6F5F1">G2</text>
+  <text x="84" y="500" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">目標無關性（Target Agnosticism）</text>
+  <text x="84" y="520" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#4A4A45">跨語言、跨框架與跨平台皆能保持一致的語意與行為。</text>
+
+  <!-- G3 -->
+  <rect x="24" y="544" width="552" height="58" rx="2" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="38" y="557" width="34" height="32" rx="2" fill="#1C1C1A"/>
+  <text x="55" y="578" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#F6F5F1">G3</text>
+  <text x="84" y="568" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1C1C1A">邏輯可逆性（Logical Reversibility）</text>
+  <text x="84" y="588" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#4A4A45">完整血緣可追溯：能反查執行期行為對應的規格版本。</text>
+
+  <line x1="24" y1="620" x2="576" y2="620" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Section 03: Five SpecOps Capabilities -->
+  <text x="24" y="644" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1" fill="#5F5F59">03 / SPECOPS 五大必要能力</text>
+
+  <!-- 01 -->
+  <rect x="24" y="656" width="552" height="54" rx="2" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="42" y="688" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#5F5F59">01</text>
+  <text x="74" y="678" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#1C1C1A">規格編撰作為一等公民工程介面</text>
+  <text x="74" y="698" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#4A4A45">版本控制、同儕審查、分支合併與可組合領域模型。</text>
+
+  <!-- 02 -->
+  <rect x="24" y="718" width="552" height="54" rx="2" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="42" y="750" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#5F5F59">02</text>
+  <text x="74" y="740" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#1C1C1A">形式化驗證與型別強制力</text>
+  <text x="74" y="760" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#4A4A45">結構檢查、領域不變量、條件約束與跨規格一致性。</text>
+
+  <!-- 03 -->
+  <rect x="24" y="780" width="552" height="54" rx="2" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="42" y="812" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#5F5F59">03</text>
+  <text x="74" y="802" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#1C1C1A">決定性生成與系統組合</text>
+  <text x="74" y="822" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#4A4A45">由上方 G1、G2、G3 嚴格把關的可重現多目標生成。</text>
+
+  <!-- 04 -->
+  <rect x="24" y="842" width="552" height="54" rx="2" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="42" y="874" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#5F5F59">04</text>
+  <text x="74" y="864" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#1C1C1A">持續合規與漂移強制管控</text>
+  <text x="74" y="884" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#4A4A45">透過 CI、契約測試與酬載檢查阻絕未定義的執行期行為。</text>
+
+  <!-- 05 (Hardest) -->
+  <rect x="24" y="904" width="552" height="58" rx="2" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="24" y="904" width="5" height="58" fill="#1C1C1A"/>
+  <text x="42" y="938" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#1C1C1A">05</text>
+  <text x="74" y="927" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#1C1C1A">受治理的演進與相容性控制</text>
+  <rect x="514" y="914" width="50" height="17" rx="2" fill="#1C1C1A"/>
+  <text x="539" y="926" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="600" fill="#F6F5F1">最難</text>
+  <text x="74" y="948" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12.5" fill="#4A4A45">自動判別相容或破壞性變更，管理棄用期與人工審批閘門。</text>
+
+  <!-- Footer -->
+  <line x1="24" y1="980" x2="576" y2="980" stroke="#DEDDD6" stroke-width="1"/>
+  <text x="24" y="1002" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" font-weight="600" fill="#1C1C1A">交付的基本單位不再是程式碼庫，而是規格本身。</text>
+  <text x="24" y="1022" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#6B6B64">來源：LEIGH GRIFFIN &amp; RAY CARROLL · INFOQ · 2026-01-12</text>
+</svg>

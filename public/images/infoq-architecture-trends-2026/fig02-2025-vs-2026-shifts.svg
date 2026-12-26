@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1090" viewBox="0 0 600 1090">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#1C1C1A"/></marker></defs>
+<rect width="600" height="1090" fill="#F0EFEB"/>
+<rect x="1" y="1" width="598" height="1088" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+<text x="24" y="28" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="1.1" fill="#7A7A72">INFOQ 2025 → 2026 // FIG 02</text>
+<text x="576" y="28" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="1" fill="#7A7A72">29 → 28 TRENDS</text>
+<line x1="24" y1="36" x2="576" y2="36" stroke="#C9C8BF" stroke-width="1"/>
+<text x="24" y="64" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#1C1C1A">Key Structural Shifts: 2025 to 2026</text>
+<text x="24" y="86" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#5C5C57">Agentic AI split, Dapr merge, 10 promotions, and 11 removed trends</text>
+<rect x="24" y="104" width="552" height="226" rx="5" fill="#F7F6F2" stroke="#C9C8BF" stroke-width="1"/>
+<rect x="24" y="104" width="552" height="32" rx="5" fill="#1C1C1A"/>
+<rect x="24" y="124" width="552" height="12" fill="#1C1C1A"/>
+<text x="38" y="125" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">01 · 1 → 4 Split: Monolithic &quot;Agentic AI&quot; Decomposed</text>
+<rect x="38" y="192" width="132" height="80" rx="4" fill="#E8E7E1" stroke="#1C1C1A" stroke-width="1.2"/>
+<text x="104" y="216" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9.2" fill="#5C5C57">2025 · INNOVATORS</text>
+<text x="104" y="238" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A">Agentic AI</text>
+<text x="104" y="256" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#7A7A72">Single broad label</text>
+<path d="M 170 232 H 188 V 168 H 202" fill="none" stroke="#3A3A36" stroke-width="1.2" marker-end="url(#arr)"/>
+<rect x="206" y="150" width="356" height="36" rx="4" fill="#FFFFFF" stroke="#C9C8BF" stroke-width="1"/>
+<text x="216" y="172.5" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">Harness Engineering</text>
+<rect x="462" y="159" width="92" height="18" rx="3" fill="#1C1C1A"/>
+<text x="508" y="171" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="8.8" font-weight="600" fill="#F0EFEB">INNOVATORS</text>
+<path d="M 170 232 H 188 V 212 H 202" fill="none" stroke="#3A3A36" stroke-width="1.2" marker-end="url(#arr)"/>
+<rect x="206" y="194" width="356" height="36" rx="4" fill="#FFFFFF" stroke="#C9C8BF" stroke-width="1"/>
+<text x="216" y="216.5" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">Continuous AI Evaluation &amp; Assurance</text>
+<rect x="462" y="203" width="92" height="18" rx="3" fill="#1C1C1A"/>
+<text x="508" y="215" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="8.8" font-weight="600" fill="#F0EFEB">INNOVATORS</text>
+<path d="M 170 232 H 188 V 256 H 202" fill="none" stroke="#3A3A36" stroke-width="1.2" marker-end="url(#arr)"/>
+<rect x="206" y="238" width="356" height="36" rx="4" fill="#FFFFFF" stroke="#C9C8BF" stroke-width="1"/>
+<text x="216" y="260.5" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">Context &amp; Knowledge Architecture</text>
+<rect x="462" y="247" width="92" height="18" rx="3" fill="#E2E1D9"/>
+<text x="508" y="259" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="8.8" font-weight="600" fill="#1C1C1A">EARLY ADOPTERS</text>
+<path d="M 170 232 H 188 V 300 H 202" fill="none" stroke="#3A3A36" stroke-width="1.2" marker-end="url(#arr)"/>
+<rect x="206" y="282" width="356" height="36" rx="4" fill="#FFFFFF" stroke="#C9C8BF" stroke-width="1"/>
+<text x="216" y="304.5" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.5" font-weight="600" fill="#1C1C1A">Production Agentic AI Architectures</text>
+<rect x="462" y="291" width="92" height="18" rx="3" fill="#E2E1D9"/>
+<text x="508" y="303" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="8.8" font-weight="600" fill="#1C1C1A">EARLY ADOPTERS</text>
+<rect x="24" y="346" width="552" height="106" rx="5" fill="#F7F6F2" stroke="#C9C8BF" stroke-width="1"/>
+<rect x="24" y="346" width="552" height="30" rx="5" fill="#33332F"/>
+<rect x="24" y="364" width="552" height="12" fill="#33332F"/>
+<text x="38" y="366" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">02 · Tool → Capability Merge</text>
+<rect x="38" y="388" width="176" height="52" rx="4" fill="#E8E7E1" stroke="#C9C8BF" stroke-width="1"/>
+<text x="126" y="403" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9" fill="#5C5C57">2025 · EARLY ADOPTERS</text>
+<text x="126" y="422" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="14.5" font-weight="700" fill="#1C1C1A">Dapr</text>
+<text x="126" y="435" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#7A7A72">Single project</text>
+<line x1="222" y1="414" x2="278" y2="414" stroke="#1C1C1A" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="288" y="388" width="274" height="52" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+<text x="425" y="403" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9" fill="#5C5C57">2026 · EARLY ADOPTERS</text>
+<text x="425" y="422" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" fill="#1C1C1A">Durable Execution</text>
+<text x="425" y="435" text-anchor="middle" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#7A7A72">Cross-runtime pattern</text>
+<rect x="24" y="468" width="552" height="196" rx="5" fill="#F7F6F2" stroke="#C9C8BF" stroke-width="1"/>
+<rect x="24" y="468" width="552" height="30" rx="5" fill="#4B4B45"/>
+<rect x="24" y="486" width="552" height="12" fill="#4B4B45"/>
+<text x="38" y="488" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">03 · Stage Promotions Along the Curve (10)</text>
+<rect x="38" y="512" width="524" height="40" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+<text x="50" y="528" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#5C5C57">INNOVATORS → EARLY ADOPTERS (3)</text>
+<text x="50" y="544" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="500" fill="#1C1C1A">Small Language Models  ·  Green Software  ·  Privacy Engineering</text>
+<rect x="38" y="560" width="524" height="40" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+<text x="50" y="576" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#5C5C57">EARLY ADOPTERS → EARLY MAJORITY (4)</text>
+<text x="50" y="592" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="500" fill="#1C1C1A">Socio-Technical Arch.  ·  Data-Driven Arch.  ·  Edge Computing  ·  RAG</text>
+<rect x="38" y="608" width="524" height="40" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+<text x="50" y="624" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#5C5C57">EARLY MAJORITY → LATE MAJORITY (3)</text>
+<text x="50" y="640" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="500" fill="#1C1C1A">Architecture Decision Records  ·  OpenTelemetry  ·  Platform Architecture</text>
+<rect x="24" y="680" width="552" height="354" rx="5" fill="#F7F6F2" stroke="#C9C8BF" stroke-width="1"/>
+<rect x="24" y="680" width="552" height="30" rx="5" fill="#64645D"/>
+<rect x="24" y="698" width="552" height="12" fill="#64645D"/>
+<text x="38" y="700" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">04 · Removed or Absent from 2026 Graph (11)</text>
+<rect x="38" y="724" width="524" height="114" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+<rect x="50" y="734" width="196" height="20" rx="3" fill="#33332F"/>
+<text x="148" y="747.5" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">SATURATED → LAGGARDS (5)</text>
+<text x="256" y="747.5" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.8" fill="#7A7A72">Too mature to remain on the emerging architecture radar</text>
+<rect x="50" y="762" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="60" y="776" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">Functional programming</text>
+<rect x="306" y="762" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="316" y="776" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">Serverless</text>
+<rect x="50" y="786" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="60" y="800" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">Reactive programming</text>
+<rect x="306" y="786" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="316" y="800" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">HTTP/2 and gRPC</text>
+<rect x="50" y="810" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="60" y="824" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">Event sourcing</text>
+<rect x="38" y="850" width="524" height="84" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+<rect x="50" y="860" width="196" height="20" rx="3" fill="#5C5C57"/>
+<text x="148" y="873.5" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#F0EFEB">DROPPED · LOW INTEREST (3)</text>
+<text x="256" y="873.5" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.8" fill="#7A7A72">Explicitly dropped due to limited community momentum</text>
+<rect x="50" y="888" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="60" y="902" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">dApps (was Innovators)</text>
+<rect x="306" y="888" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="316" y="902" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">WebAssembly (was Early Adopters)</text>
+<rect x="50" y="912" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="60" y="926" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">AsyncAPI (was Early Adopters)</text>
+<rect x="38" y="946" width="524" height="84" rx="4" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+<rect x="50" y="956" width="196" height="20" rx="3" fill="#E2E1D9"/>
+<text x="148" y="969.5" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">ABSENT FROM 2026 GRAPH (3)</text>
+<text x="256" y="969.5" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.8" fill="#7A7A72">Present on 2025 graph, unmentioned in 2026 prose</text>
+<rect x="50" y="984" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="60" y="998" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">HTTP/3 (was Innovators)</text>
+<rect x="306" y="984" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="316" y="998" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">Actor model (was Late Majority)</text>
+<rect x="50" y="1008" width="244" height="20" rx="3" fill="#E8E7E1" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="60" y="1022" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="11.2" fill="#3A3A36">Service mesh (was Late Majority)</text>
+<line x1="24" y1="1054" x2="576" y2="1054" stroke="#DEDDD6" stroke-width="1"/>
+<text x="24" y="1074" font-family="Inter, Noto Sans TC, Noto Sans SC, Noto Sans CJK TC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#7A7A72">Verified directly against official 2025 (29) and 2026 (28) graphs.</text>
+<text x="576" y="1074" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans Mono, ui-monospace, monospace" font-size="10.5" fill="#7A7A72">InfoQ · Dec 24, 2026</text>
+</svg>

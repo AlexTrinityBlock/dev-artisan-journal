@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" width="600" height="780" role="img" aria-labelledby="title desc">
+  <title id="title">Stitch Loop Four-Stage Evergreen Loop and PR Gate</title>
+  <desc id="desc">Vertical diagram showing Suggestions, Solutions, Build inside an isolated cloud sandbox with a human-in-the-loop GitHub PR gate, and Reflect monitoring live metrics in a continuous 24/7 loop.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#1C1C1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#55544F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="600" height="780" fill="#F0EFEB"/>
+
+  <!-- Header -->
+  <text x="36" y="34" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="0.08em" fill="#55544F">FIG. 01 · CONTINUOUS PRODUCT LOOP</text>
+  <text x="36" y="62" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1C1C1A">Four-Stage Evergreen Loop &amp; PR Gate</text>
+  <text x="36" y="84" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#55544F">From scattered product signals to verified pull requests and live watch.</text>
+  <line x1="36" y1="100" x2="564" y2="100" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Stage 1: Suggestions -->
+  <rect x="36" y="122" width="474" height="102" rx="4" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="52" y="136" width="118" height="22" rx="3" fill="#E8E7E1"/>
+  <text x="61" y="151" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#1C1C1A">01 · SUGGESTIONS</text>
+  <text x="52" y="181" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A">Prioritized Opportunities</text>
+  <text x="52" y="201" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#3D3C38">Surfaces concrete ways to move the target metric forward,</text>
+  <text x="52" y="216" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6E6D67">grounded in logs, user behavior, analytics &amp; feedback</text>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="273" y1="224" x2="273" y2="250" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Solutions -->
+  <rect x="36" y="254" width="474" height="102" rx="4" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="52" y="268" width="104" height="22" rx="3" fill="#E8E7E1"/>
+  <text x="61" y="283" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#1C1C1A">02 · SOLUTIONS</text>
+  <text x="52" y="313" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A">Scoped Options &amp; Tradeoffs</text>
+  <text x="52" y="333" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#3D3C38">Offers one or more solutions with explicit scope &amp; tradeoffs,</text>
+  <text x="52" y="348" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6E6D67">plus visual design options whenever UI changes apply</text>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="273" y1="356" x2="273" y2="382" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="284" y="373" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#55544F">direction picked</text>
+
+  <!-- Stage 3: Build + Human PR Gate -->
+  <rect x="36" y="386" width="474" height="134" rx="4" fill="#F6F5F1" stroke="#1C1C1A" stroke-width="1.5"/>
+  <rect x="52" y="400" width="80" height="22" rx="3" fill="#E8E7E1"/>
+  <text x="61" y="415" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#1C1C1A">03 · BUILD</text>
+  <text x="52" y="444" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A">Isolated Cloud Sandbox → GitHub PR</text>
+  <text x="52" y="464" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#3D3C38">Implements code safely and opens a pull request with</text>
+  <text x="52" y="480" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#3D3C38">screenshots and videos demonstrating the work.</text>
+  <!-- Human Gate pill -->
+  <rect x="52" y="489" width="442" height="22" rx="3" fill="#1C1C1A"/>
+  <text x="273" y="504" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#F6F5F1">HUMAN GATE · NOTHING MERGES UNTIL YOU REVIEW THE PR</text>
+
+  <!-- Connector 3 -> 4 -->
+  <line x1="273" y1="520" x2="273" y2="548" stroke="#1C1C1A" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="284" y="538" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#55544F">approved &amp; merged</text>
+
+  <!-- Stage 4: Reflect -->
+  <rect x="36" y="552" width="474" height="104" rx="4" fill="#F6F5F1" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="52" y="566" width="96" height="22" rx="3" fill="#E8E7E1"/>
+  <text x="61" y="581" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#1C1C1A">04 · REFLECT</text>
+  <text x="52" y="611" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1C1C1A">Live Metrics &amp; Regression Watch</text>
+  <text x="52" y="631" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#3D3C38">Tracks real product impact and learns from both wins &amp; slips.</text>
+  <text x="52" y="646" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6E6D67">continues watching even after the target goal is met</text>
+
+  <!-- Evergreen return loop rail on the right -->
+  <path d="M 510 604 L 542 604 Q 550 604 550 596 L 550 181 Q 550 173 542 173 L 514 173" fill="none" stroke="#55544F" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+  <rect x="537" y="318" width="26" height="142" rx="3" fill="#F0EFEB"/>
+  <text x="554" y="389" text-anchor="middle" transform="rotate(-90 554 389)" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="0.06em" fill="#55544F">EVERGREEN · 24/7</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="684" x2="564" y2="684" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="36" y="700" width="8" height="8" rx="1" fill="#1C1C1A"/>
+  <text x="52" y="709" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" fill="#1C1C1A">Human-in-the-loop invariant: no code auto-merges into production.</text>
+  <text x="36" y="732" font-family="Inter, Noto Sans TC, Noto Sans SC, sans-serif" font-size="12" fill="#55544F">Every cycle feeds post-merge telemetry back into Stage 01 to sharpen future proposals.</text>
+  <text x="36" y="758" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6E6D67">SOURCE: GOOGLE LABS · STITCH LOOP LAUNCH (NOV 18, 2026)</text>
+</svg>
