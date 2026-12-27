@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 792" width="600" height="792" font-family="'DejaVu Sans', 'Inter', system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 8.5 5 L 1 9 z" fill="#141414"/>
+    </marker>
+  </defs>
+  <rect width="600" height="792" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="599" height="791" fill="none" stroke="#e2e2dd"/>
+  <!-- Header -->
+  <text x="24" y="28" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#666666">FIG 01 · EVALUATION ARCHITECTURE</text>
+  <text x="24" y="52" font-size="17" font-weight="700" fill="#141414">MultiVerse Cross-Harness Pipeline &amp; Four-Verifier Gate</text>
+  <text x="24" y="71" font-size="11" fill="#666666">396 validation tasks × 12 models × 5 harnesses × 3 runs = 71,280 scored attempts</text>
+  <line x1="24" y1="81" x2="576" y2="81" stroke="#e2e2dd"/>
+
+  <!-- Step 1 -->
+  <rect x="24" y="94" width="552" height="156" rx="2" fill="#f7f7f5" stroke="#d6d6d0"/>
+  <text x="38" y="114" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#666666">01 / INPUT · Task Delegation</text>
+  <rect x="36" y="124" width="528" height="56" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="46" y="142" font-size="12" font-weight="700" fill="#141414">User Query + Hidden DB</text>
+  <text x="46" y="160" font-size="10.5" fill="#333333">35 simulated services · 809 tools · Median 148.5 candidates / task</text>
+  <text x="46" y="174" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9" fill="#666666">ST 100 · IF 97 · MT 100 · MTIF 99</text>
+  <rect x="36" y="188" width="258" height="50" rx="2" fill="#ffffff" stroke="#d6d6d0" stroke-dasharray="3,2"/>
+  <text x="46" y="208" font-size="11.2" font-weight="700" fill="#141414">Behavioral Instructions</text>
+  <text x="46" y="226" font-size="9.8" fill="#666666">IF/MTIF · 731 rules · 9 categories</text>
+  <rect x="306" y="188" width="258" height="50" rx="2" fill="#ffffff" stroke="#d6d6d0" stroke-dasharray="3,2"/>
+  <text x="316" y="208" font-size="11.2" font-weight="700" fill="#141414">Reticent User Simulator</text>
+  <text x="316" y="226" font-size="9.8" fill="#666666">Gemini 3.5 Flash · 268 items</text>
+
+  <line x1="300" y1="250" x2="300" y2="270" stroke="#141414" stroke-width="1.5" marker-end="url(#arr-m)"/>
+
+  <!-- Step 2 -->
+  <rect x="24" y="274" width="552" height="138" rx="2" fill="#f7f7f5" stroke="#d6d6d0"/>
+  <text x="38" y="294" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#666666">02 / HARNESS · Agent Runtime</text>
+  <rect x="36" y="304" width="528" height="32" rx="2" fill="#141414"/>
+  <text x="46" y="324" font-size="11" font-weight="700" fill="#ffffff">Shared Eval Budget — High reasoning · 320-call cap</text>
+  <rect x="36" y="344" width="258" height="44" rx="2" fill="#ffffff" stroke="#141414" stroke-width="1.2"/>
+  <text x="46" y="362" font-size="11" font-weight="700" fill="#141414">MCP Protocol</text>
+  <text x="46" y="378" font-size="9.6" fill="#666666">Bare · Hermes · OpenCode, OH</text>
+  <rect x="306" y="344" width="258" height="44" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="316" y="362" font-size="11" font-weight="700" fill="#141414">Skills + Sandboxed Shell</text>
+  <text x="316" y="378" font-size="9.6" fill="#666666">OpenClaw (/discover)</text>
+  <text x="300" y="403" text-anchor="middle" font-size="9.8" fill="#666666">No host shell, Python, FS, or web</text>
+
+  <line x1="300" y1="412" x2="300" y2="432" stroke="#141414" stroke-width="1.5" marker-end="url(#arr-m)"/>
+
+  <!-- Step 3 -->
+  <rect x="24" y="436" width="552" height="122" rx="2" fill="#f7f7f5" stroke="#d6d6d0"/>
+  <text x="38" y="456" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#666666">03 / SANDBOX · State &amp; Trace</text>
+  <rect x="36" y="466" width="258" height="40" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="46" y="483" font-size="11" font-weight="700" fill="#141414">Deterministic DB State</text>
+  <text x="46" y="498" font-size="9.5" fill="#666666">33K unit tests · 88% coverage</text>
+  <rect x="306" y="466" width="258" height="40" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="316" y="483" font-size="11" font-weight="700" fill="#141414">Full Tool-Call Trace</text>
+  <text x="316" y="498" font-size="9.5" fill="#666666">Arguments + call order logged</text>
+  <rect x="36" y="514" width="528" height="32" rx="2" fill="#f0f0ec" stroke="#666666" stroke-dasharray="3,2"/>
+  <text x="46" y="534" font-size="10.2" fill="#333333"><tspan font-weight="700">Infra-Error Isolation:</tspan> Quota / 429 / container → retry</text>
+
+  <line x1="300" y1="558" x2="300" y2="578" stroke="#141414" stroke-width="1.5" marker-end="url(#arr-m)"/>
+
+  <!-- Step 4 -->
+  <rect x="24" y="582" width="552" height="152" rx="2" fill="#f7f7f5" stroke="#d6d6d0"/>
+  <text x="38" y="602" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#666666">04 / VERIFY · Four-Verifier Gate</text>
+  <rect x="36" y="612" width="258" height="38" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="46" y="629" font-size="11" font-weight="700" fill="#141414">1. Assertion Code</text>
+  <text x="46" y="643" font-size="9.4" fill="#666666">Deterministic DB checks</text>
+  <rect x="306" y="612" width="258" height="38" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="316" y="629" font-size="11" font-weight="700" fill="#141414">2. DB-Diff Judge</text>
+  <text x="316" y="643" font-size="9.4" fill="#666666">Gemini 3.1 Pro · 97.5% audit</text>
+  <rect x="36" y="656" width="258" height="38" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="46" y="673" font-size="11" font-weight="700" fill="#141414">3. Response Judge</text>
+  <text x="46" y="687" font-size="9.4" fill="#666666">3-vote majority · 92% audit</text>
+  <rect x="306" y="656" width="258" height="38" rx="2" fill="#ffffff" stroke="#141414" stroke-width="1.2"/>
+  <text x="316" y="673" font-size="11" font-weight="700" fill="#141414">4. Instruction Judge</text>
+  <text x="316" y="687" font-size="9.4" fill="#666666">Reads trace · 100% audit</text>
+  <rect x="36" y="700" width="528" height="26" rx="2" fill="#141414"/>
+  <text x="300" y="717" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10.2" font-weight="700" letter-spacing="0.6" fill="#ffffff">ALL PASS = SUCCESS</text>
+
+  <!-- Footer -->
+  <text x="24" y="756" font-size="10.2" fill="#333333">30.6% of failed IF/MTIF attempts pass all state &amp; final-response checks yet fail behavioral instructions.</text>
+  <text x="576" y="778" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.2" fill="#8a8a84">Source: Yang et al. (2026), arXiv:2611.37957</text>
+</svg>

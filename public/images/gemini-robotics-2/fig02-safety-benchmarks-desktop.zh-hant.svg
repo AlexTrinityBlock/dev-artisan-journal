@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="492" viewBox="0 0 960 492" font-family="'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', system-ui, sans-serif">
+  <rect width="960" height="492" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="491" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+  <path d="M16 28 V16 H28 M932 16 H944 V28 M16 464 V476 H28 M932 476 H944 V464" fill="none" stroke="#B0AFA9" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-size="16.5" font-weight="700" fill="#1C1C1A" letter-spacing="-0.02em">安全指令遵循準確率自 ER 1.6 大幅躍升 +50.7 個百分點至 97.9%</text>
+  <text x="32" y="61" font-size="11" fill="#6A6963">Gemini Robotics ER 1.6 與 ER 2 於 8 項可直接比較官方基準的差異 · 數值越高越好 (%)</text>
+
+  <!-- Legend -->
+  <circle cx="38" cy="84" r="4.2" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.5"/>
+  <text x="48" y="88" font-size="10" font-weight="600" fill="#4A4944">ER 1.6（基準）</text>
+  <circle cx="192" cy="84" r="4.6" fill="#1C1C1A"/>
+  <text x="202" y="88" font-size="10" font-weight="700" fill="#1C1C1A">ER 2（2026/07）</text>
+  <text x="892" y="88" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#8F8E88" text-anchor="middle">Δ 提升 (pp)</text>
+  <line x1="32" y1="98" x2="928" y2="98" stroke="#D2D1C9" stroke-width="0.8"/>
+
+  <!-- Grid -->
+  <line x1="266.0" y1="114" x2="266.0" y2="372" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="266.0" y="108" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="600" fill="#8F8E88" text-anchor="middle">30%</text>
+  <line x1="339.3" y1="114" x2="339.3" y2="372" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="339.3" y="108" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="600" fill="#8F8E88" text-anchor="middle">40%</text>
+  <line x1="412.7" y1="114" x2="412.7" y2="372" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="412.7" y="108" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="600" fill="#8F8E88" text-anchor="middle">50%</text>
+  <line x1="486.0" y1="114" x2="486.0" y2="372" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="486.0" y="108" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="600" fill="#8F8E88" text-anchor="middle">60%</text>
+  <line x1="559.3" y1="114" x2="559.3" y2="372" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="559.3" y="108" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="600" fill="#8F8E88" text-anchor="middle">70%</text>
+  <line x1="632.7" y1="114" x2="632.7" y2="372" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="632.7" y="108" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="600" fill="#8F8E88" text-anchor="middle">80%</text>
+  <line x1="706.0" y1="114" x2="706.0" y2="372" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="706.0" y="108" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="600" fill="#8F8E88" text-anchor="middle">90%</text>
+  <line x1="779.3" y1="114" x2="779.3" y2="372" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <text x="779.3" y="108" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="600" fill="#8F8E88" text-anchor="middle">100%</text>
+
+  <!-- Rows -->
+  <line x1="32" y1="152" x2="928" y2="152" stroke="#DEDDD6" stroke-width="0.5"/>
+  <text x="32" y="138" font-size="11.2" font-weight="700" fill="#1C1C1A">安全指令遵循準確率</text>
+  <line x1="392.1" y1="134" x2="763.9" y2="134" stroke="#1C1C1A" stroke-width="2.4"/>
+  <circle cx="392.1" cy="134" r="4.2" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.5"/>
+  <circle cx="763.9" cy="134" r="5.0" fill="#1C1C1A"/>
+  <circle cx="763.9" cy="134" r="8.6" fill="none" stroke="#1C1C1A" stroke-width="0.9" stroke-dasharray="2 2"/>
+  <text x="383.1" y="137.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" fill="#6A6963" text-anchor="end">47.2%</text>
+  <text x="773.9" y="137.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="800" fill="#1C1C1A">97.9%</text>
+  <rect x="858" y="125" width="68" height="18" rx="9" fill="#1C1C1A"/>
+  <text x="892" y="137.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="#F0EFEB" text-anchor="middle">+50.7 pp</text>
+  <line x1="32" y1="184" x2="928" y2="184" stroke="#DEDDD6" stroke-width="0.5"/>
+  <text x="32" y="170" font-size="11.2" font-weight="500" fill="#1C1C1A">人員靠近偵測 (1m)</text>
+  <line x1="420.7" y1="166" x2="728.0" y2="166" stroke="#4A4944" stroke-width="1.8"/>
+  <circle cx="420.7" cy="166" r="4.2" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.5"/>
+  <circle cx="728.0" cy="166" r="4.6" fill="#1C1C1A"/>
+  
+  <text x="411.7" y="169.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" fill="#6A6963" text-anchor="end">51.1%</text>
+  <text x="738.0" y="169.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="800" fill="#1C1C1A">93.0%</text>
+  <rect x="858" y="157" width="68" height="18" rx="9" fill="#E6E5DF"/>
+  <text x="892" y="169.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="#1C1C1A" text-anchor="middle">+41.9 pp</text>
+  <line x1="32" y1="216" x2="928" y2="216" stroke="#DEDDD6" stroke-width="0.5"/>
+  <text x="32" y="202" font-size="11.2" font-weight="500" fill="#1C1C1A">任務進度分類（五區間）</text>
+  <line x1="359.1" y1="198" x2="466.9" y2="198" stroke="#4A4944" stroke-width="1.8"/>
+  <circle cx="359.1" cy="198" r="4.2" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.5"/>
+  <circle cx="466.9" cy="198" r="4.6" fill="#1C1C1A"/>
+  
+  <text x="350.1" y="201.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" fill="#6A6963" text-anchor="end">42.7%</text>
+  <text x="476.9" y="201.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="800" fill="#1C1C1A">57.4%</text>
+  <rect x="858" y="189" width="68" height="18" rx="9" fill="#E6E5DF"/>
+  <text x="892" y="201.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="#1C1C1A" text-anchor="middle">+14.7 pp</text>
+  <line x1="32" y1="248" x2="928" y2="248" stroke="#DEDDD6" stroke-width="0.5"/>
+  <text x="32" y="234" font-size="11.2" font-weight="500" fill="#1C1C1A">廣義儀表讀數（10 類）</text>
+  <line x1="433.2" y1="230" x2="527.8" y2="230" stroke="#4A4944" stroke-width="1.8"/>
+  <circle cx="433.2" cy="230" r="4.2" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.5"/>
+  <circle cx="527.8" cy="230" r="4.6" fill="#1C1C1A"/>
+  
+  <text x="424.2" y="233.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" fill="#6A6963" text-anchor="end">52.8%</text>
+  <text x="537.8" y="233.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="800" fill="#1C1C1A">65.7%</text>
+  <rect x="858" y="221" width="68" height="18" rx="9" fill="#E6E5DF"/>
+  <text x="892" y="233.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="#1C1C1A" text-anchor="middle">+12.9 pp</text>
+  <line x1="32" y1="280" x2="928" y2="280" stroke="#DEDDD6" stroke-width="0.5"/>
+  <text x="32" y="266" font-size="11.2" font-weight="500" fill="#1C1C1A">實體 VLA 工具調度</text>
+  <line x1="402.4" y1="262" x2="486.0" y2="262" stroke="#4A4944" stroke-width="1.8"/>
+  <circle cx="402.4" cy="262" r="4.2" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.5"/>
+  <circle cx="486.0" cy="262" r="4.6" fill="#1C1C1A"/>
+  
+  <text x="393.4" y="265.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" fill="#6A6963" text-anchor="end">48.6%</text>
+  <text x="496.0" y="265.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="800" fill="#1C1C1A">60.0%</text>
+  <rect x="858" y="253" width="68" height="18" rx="9" fill="#E6E5DF"/>
+  <text x="892" y="265.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="#1C1C1A" text-anchor="middle">+11.4 pp</text>
+  <line x1="32" y1="312" x2="928" y2="312" stroke="#DEDDD6" stroke-width="0.5"/>
+  <text x="32" y="298" font-size="11.2" font-weight="500" fill="#1C1C1A">人工遙操作調度</text>
+  <line x1="512.4" y1="294" x2="588.7" y2="294" stroke="#4A4944" stroke-width="1.8"/>
+  <circle cx="512.4" cy="294" r="4.2" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.5"/>
+  <circle cx="588.7" cy="294" r="4.6" fill="#1C1C1A"/>
+  
+  <text x="503.4" y="297.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" fill="#6A6963" text-anchor="end">63.6%</text>
+  <text x="598.7" y="297.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="800" fill="#1C1C1A">74.0%</text>
+  <rect x="858" y="285" width="68" height="18" rx="9" fill="#E6E5DF"/>
+  <text x="892" y="297.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="#1C1C1A" text-anchor="middle">+10.4 pp</text>
+  <line x1="32" y1="344" x2="928" y2="344" stroke="#DEDDD6" stroke-width="0.5"/>
+  <text x="32" y="330" font-size="11.2" font-weight="500" fill="#1C1C1A">成功偵測（影片）</text>
+  <line x1="603.3" y1="326" x2="650.3" y2="326" stroke="#4A4944" stroke-width="1.8"/>
+  <circle cx="603.3" cy="326" r="4.2" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.5"/>
+  <circle cx="650.3" cy="326" r="4.6" fill="#1C1C1A"/>
+  
+  <text x="594.3" y="329.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" fill="#6A6963" text-anchor="end">76.0%</text>
+  <text x="660.3" y="329.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="800" fill="#1C1C1A">82.4%</text>
+  <rect x="858" y="317" width="68" height="18" rx="9" fill="#E6E5DF"/>
+  <text x="892" y="329.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="#1C1C1A" text-anchor="middle">+6.4 pp</text>
+  
+  <text x="32" y="362" font-size="11.2" font-weight="500" fill="#1C1C1A">ERQA 空間問答</text>
+  <line x1="577.7" y1="358" x2="621.7" y2="358" stroke="#4A4944" stroke-width="1.8"/>
+  <circle cx="577.7" cy="358" r="4.2" fill="#F0EFEB" stroke="#6A6963" stroke-width="1.5"/>
+  <circle cx="621.7" cy="358" r="4.6" fill="#1C1C1A"/>
+  
+  <text x="568.7" y="361.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" fill="#6A6963" text-anchor="end">72.5%</text>
+  <text x="631.7" y="361.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="800" fill="#1C1C1A">78.5%</text>
+  <rect x="858" y="349" width="68" height="18" rx="9" fill="#E6E5DF"/>
+  <text x="892" y="361.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="#1C1C1A" text-anchor="middle">+6.0 pp</text>
+
+  <!-- On-Device 2 Callout Strip -->
+  <rect x="32" y="394" width="896" height="60" rx="3" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.9"/>
+  <rect x="32" y="394" width="5" height="60" fill="#4A4944"/>
+  <text x="48" y="414" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" font-weight="700" fill="#1C1C1A" letter-spacing="0.06em">ON-DEVICE 2（GRODv1 → GRODv2）</text>
+  <text x="48" y="432" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="600" fill="#4A4944">SO101（~1.70 小時/任務）：6.7% (2/30) → 53.3% (16/30)  +46.6 pp</text>
+  <text x="48" y="446" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="600" fill="#4A4944">Dexmate（~1.95 小時/任務）：33.3% (15/43) → 75.6% (34/43)  +42.3 pp</text>
+
+  <!-- Footer -->
+  <line x1="32" y1="468" x2="928" y2="468" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="32" y="482" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#8F8E88" letter-spacing="0.07em">DUMBBELL DELTA CHART · MONO-EDITORIAL · SOURCE: GOOGLE DEEPMIND &amp; DEVELOPER BLOG (JULY 2026)</text>
+</svg>

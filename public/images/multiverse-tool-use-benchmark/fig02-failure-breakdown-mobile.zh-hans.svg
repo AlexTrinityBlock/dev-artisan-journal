@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 726" width="600" height="726" font-family="'Noto Sans CJK SC', 'Noto Sans SC', 'DejaVu Sans', system-ui, sans-serif">
+  <rect width="600" height="726" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="599" height="725" fill="none" stroke="#e2e2dd"/>
+  <!-- Header -->
+  <text x="24" y="28" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#666666">图 02 · 核心实证发现</text>
+  <text x="24" y="52" font-size="17" font-weight="700" fill="#141414">多轮澄清断崖与跨框架悖论</text>
+  <text x="24" y="71" font-size="10.8" fill="#666666">为何总体平均值掩盖了模型与运行框架之间剧烈的行为分歧</text>
+  <line x1="24" y1="81" x2="576" y2="81" stroke="#e2e2dd"/>
+
+  <!-- Panel 1: Clarification Cliff -->
+  <rect x="24" y="94" width="552" height="272" rx="2" fill="#f7f7f5" stroke="#d6d6d0"/>
+  <text x="40" y="118" font-size="14" font-weight="700" fill="#141414">多轮澄清断崖（MT）</text>
+  <text x="40" y="135" font-size="10.5" fill="#666666">18,000 次多轮尝试（涵盖所有模型与框架）</text>
+  <line x1="40" y1="144" x2="560" y2="144" stroke="#e2e2dd"/>
+
+  <text x="40" y="165" font-size="10.5" font-weight="600" fill="#333333">任务成功率（%）</text>
+  <text x="40" y="187" font-size="11.5" font-weight="700" fill="#141414">单轮结束，未询问</text>
+  <text x="560" y="187" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.8" fill="#666666">占 MT 29.5%（5,311 次）</text>
+  <rect x="40" y="194" width="440" height="22" rx="1" fill="#deded8"/>
+  <rect x="40" y="194" width="34.5" height="22" rx="1" fill="#6e6e68"/>
+  <text x="82" y="209.5" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#141414">4.7%</text>
+
+  <text x="40" y="238" font-size="11.5" font-weight="700" fill="#141414">有向用户澄清</text>
+  <text x="560" y="238" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.8" fill="#666666">占 MT 70.5%（12,689 次）</text>
+  <rect x="40" y="245" width="440" height="22" rx="1" fill="#deded8"/>
+  <rect x="40" y="245" width="370.3" height="22" rx="1" fill="#1a1a1a"/>
+  <text x="418" y="260.5" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#141414">50.5%</text>
+  <text x="40" y="280" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.6" fill="#8a8a84">0%</text>
+  <text x="260" y="280" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.6" fill="#8a8a84">30%</text>
+  <text x="480" y="280" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.6" fill="#8a8a84">60%</text>
+
+  <line x1="40" y1="291" x2="560" y2="291" stroke="#e2e2dd"/>
+  <text x="40" y="308" font-size="10.6" font-weight="600" fill="#333333">248 次未询问却侥幸通过的原因：</text>
+  <rect x="40" y="315" width="353.6" height="13" fill="#1a1a1a"/>
+  <rect x="393.6" y="315" width="135.2" height="13" fill="#6e6e68"/>
+  <rect x="528.8" y="315" width="20.8" height="13" fill="#b4b4ae"/>
+  <rect x="549.6" y="315" width="10.4" height="13" fill="#deded8"/>
+  <rect x="40" y="336" width="8" height="8" fill="#1a1a1a"/>
+  <text x="52" y="343.5" font-size="9.5" fill="#333333">68% 默认选项</text>
+  <rect x="172" y="336" width="8" height="8" fill="#6e6e68"/>
+  <text x="184" y="343.5" font-size="9.5" fill="#333333">26% 工作区线索</text>
+  <rect x="304" y="336" width="8" height="8" fill="#b4b4ae"/>
+  <text x="316" y="343.5" font-size="9.5" fill="#333333">4% 先验猜测</text>
+  <rect x="408" y="336" width="8" height="8" fill="#deded8" stroke="#d6d6d0"/>
+  <text x="420" y="343.5" font-size="9.5" fill="#333333">1.2% 裁判误判</text>
+  <text x="40" y="359" font-size="9.4" fill="#666666">询问比例：47.7%（Gemini 3.5 Flash）→ 96.2%（GPT 6 Astra）</text>
+
+  <!-- Panel 2: Harness Diverging Chart -->
+  <rect x="24" y="382" width="552" height="292" rx="2" fill="#f7f7f5" stroke="#d6d6d0"/>
+  <text x="40" y="406" font-size="14" font-weight="700" fill="#141414">框架相对 Bare 的变化（pp）</text>
+  <text x="40" y="423" font-size="10.5" fill="#666666">三轮执行方向一致的最大模型级别波动</text>
+  <text x="560" y="406" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#333333">平均 −0.05 pp</text>
+  <line x1="40" y1="432" x2="560" y2="432" stroke="#e2e2dd"/>
+  <line x1="241.8" y1="438" x2="241.8" y2="655" stroke="#e2e2dd" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="241.8" y="669" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" fill="#666666">-15</text>
+  <line x1="288.2" y1="438" x2="288.2" y2="655" stroke="#e2e2dd" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="288.2" y="669" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" fill="#666666">-10</text>
+  <line x1="334.6" y1="438" x2="334.6" y2="655" stroke="#e2e2dd" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="334.6" y="669" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" fill="#666666">-5</text>
+  <line x1="381.0" y1="438" x2="381.0" y2="655" stroke="#141414" stroke-width="1.2" />
+  <text x="381.0" y="669" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" fill="#666666">0</text>
+  <line x1="427.4" y1="438" x2="427.4" y2="655" stroke="#e2e2dd" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="427.4" y="669" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" fill="#666666">+5</text>
+  <line x1="473.8" y1="438" x2="473.8" y2="655" stroke="#e2e2dd" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="473.8" y="669" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" fill="#666666">+10</text>
+  <line x1="520.2" y1="438" x2="520.2" y2="655" stroke="#e2e2dd" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="520.2" y="669" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" fill="#666666">+15</text>
+  <line x1="380.5" y1="436" x2="380.5" y2="653" stroke="#8a8a84" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="206" y="457.75" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" fill="#333333">Sonnet 5 + OCl (ST)</text>
+  <rect x="381.0" y="448.3" width="127.1" height="12" rx="1" fill="#1a1a1a"/>
+  <text x="512.1" y="457.75" text-anchor="start" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#141414">+13.7</text>
+  <text x="206" y="478.25" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" fill="#333333">Opus 4.6 + OCl (ST)</text>
+  <rect x="381.0" y="468.8" width="123.4" height="12" rx="1" fill="#1a1a1a"/>
+  <text x="508.4" y="478.25" text-anchor="start" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#141414">+13.3</text>
+  <text x="206" y="498.75" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" fill="#333333">Sonnet 5 + OH (MT)</text>
+  <rect x="381.0" y="489.3" width="95.6" height="12" rx="1" fill="#1a1a1a"/>
+  <text x="480.6" y="498.75" text-anchor="start" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#141414">+10.3</text>
+  <text x="206" y="519.25" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" fill="#333333">Kimi K3 + OCl (ST)</text>
+  <rect x="381.0" y="509.8" width="71.4" height="12" rx="1" fill="#1a1a1a"/>
+  <text x="456.4" y="519.25" text-anchor="start" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#141414">+7.7</text>
+  <text x="206" y="539.75" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" fill="#333333">Kimi K3 + OCl (MTIF)</text>
+  <rect x="381.0" y="530.3" width="68.7" height="12" rx="1" fill="#1a1a1a"/>
+  <text x="453.7" y="539.75" text-anchor="start" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#141414">+7.4</text>
+  <line x1="36" y1="545.5" x2="548" y2="545.5" stroke="#d6d6d0" stroke-width="0.8"/>
+  <text x="206" y="560.25" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" fill="#333333">Gemini 3.8 + OCl (MTIF)</text>
+  <rect x="293.8" y="550.8" width="87.2" height="12" rx="1" fill="#6e6e68"/>
+  <text x="289.8" y="560.25" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#141414">-9.4</text>
+  <text x="206" y="580.75" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" fill="#333333">Opus 4.6 + OH (MT)</text>
+  <rect x="281.7" y="571.3" width="99.3" height="12" rx="1" fill="#6e6e68"/>
+  <text x="277.7" y="580.75" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#141414">-10.7</text>
+  <text x="206" y="601.25" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" fill="#333333">Gemini 3.8 + OCl (IF)</text>
+  <rect x="281.7" y="591.8" width="99.3" height="12" rx="1" fill="#6e6e68"/>
+  <text x="277.7" y="601.25" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#141414">-10.7</text>
+  <text x="206" y="621.75" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" fill="#333333">GPT 6 Astra + OCl (IF)</text>
+  <rect x="276.2" y="612.3" width="104.8" height="12" rx="1" fill="#6e6e68"/>
+  <text x="272.2" y="621.75" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#141414">-11.3</text>
+  <text x="206" y="642.25" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" fill="#333333">GPT 5.4 + OCl (MTIF)</text>
+  <rect x="240.0" y="632.8" width="141.0" height="12" rx="1" fill="#6e6e68"/>
+  <text x="236.0" y="642.25" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#141414">-15.2</text>
+
+  <!-- Footer -->
+  <text x="24" y="694" font-size="10.2" fill="#333333">跨框架平均差异趋近于零（−0.05 pp），但同一模型在不同框架间却可摆荡 −15.2 至 +13.7 pp。</text>
+  <text x="576" y="713" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.2" fill="#8a8a84">数据来源：Yang et al. (2026), arXiv:2611.37957 · 第 5.4–5.5 节与附录 F</text>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="770" viewBox="0 0 600 770" font-family="'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', system-ui, sans-serif">
+  <defs>
+    <marker id="arrDarkM" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0.5 1 L7 4 L0.5 7 Z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrMutedM" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0.5 1 L7 4 L0.5 7 Z" fill="#6A6963"/>
+    </marker>
+  </defs>
+  <rect width="600" height="770" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="599" height="769" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+  <path d="M14 26 V14 H26 M574 14 H586 V26 M14 744 V756 H26 M574 756 H586 V744" fill="none" stroke="#B0AFA9" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="26" y="42" font-size="15.8" font-weight="700" fill="#1C1C1A" letter-spacing="-0.02em">解耦式高階大腦架構，實現不中斷的全身協同控制</text>
+  <text x="26" y="61" font-size="10.2" fill="#6A6963">Gemini Robotics 2 三層架構 · Live API 雙向串流 · 2026 年 7 月 30 日發布</text>
+  <line x1="26" y1="74" x2="574" y2="74" stroke="#D2D1C9" stroke-width="0.8"/>
+
+  <!-- Feedback Rail on Left -->
+  <path d="M52 678 H28 V192 H42" fill="none" stroke="#6A6963" stroke-width="1.0" stroke-dasharray="4 3" marker-end="url(#arrMutedM)"/>
+  <rect x="19" y="340" width="18" height="170" fill="#F0EFEB"/>
+  <text x="28" y="425" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="600" fill="#6A6963" letter-spacing="0.06em" text-anchor="middle" transform="rotate(-90 28 425)">影像＋本體感覺回饋</text>
+
+  <!-- LAYER 01 -->
+  <rect x="48" y="92" width="526" height="236" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+  <rect x="48" y="92" width="526" height="24" rx="4" fill="#1C1C1A"/>
+  <rect x="48" y="108" width="526" height="8" fill="#1C1C1A"/>
+  <text x="62" y="108" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" fill="#F0EFEB" letter-spacing="0.07em">LAYER 01 // 高階具身大腦（雲端）</text>
+
+  <!-- Core Brain -->
+  <rect x="64" y="130" width="494" height="58" rx="3" fill="#F8F7F4" stroke="#1C1C1A" stroke-width="0.9"/>
+  <text x="78" y="151" font-size="14" font-weight="800" fill="#1C1C1A">Gemini Robotics ER 2</text>
+  <text x="78" y="169" font-size="10" fill="#6A6963">基於 Gemini 3.5 Flash · JAX + TPU · 128k 上下文</text>
+  <text x="544" y="151" font-size="10" font-weight="700" fill="#1C1C1A" text-anchor="end">雙向 Live API 串流</text>
+  <text x="544" y="169" font-size="9" fill="#6A6963" text-anchor="end">邊執行邊規劃（無停頓思考）</text>
+
+  <!-- Inputs + Outputs row -->
+  <rect x="64" y="200" width="218" height="62" rx="3" fill="#F8F7F4" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="78" y="217" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700" fill="#8F8E88" letter-spacing="0.08em">輸入</text>
+  <text x="78" y="236" font-size="11.2" font-weight="700" fill="#1C1C1A">影像・音訊・文字</text>
+  <text x="78" y="252" font-size="9.8" fill="#6A6963">交錯多模態串流</text>
+
+  <rect x="294" y="200" width="264" height="62" rx="3" fill="#F8F7F4" stroke="#DEDDD6" stroke-width="0.9"/>
+  <circle cx="308" cy="216" r="2.2" fill="#1C1C1A"/>
+  <text x="316" y="220" font-size="10" font-weight="600" fill="#1C1C1A">多步驟規劃與工具呼叫</text>
+  <circle cx="308" cy="233" r="2.2" fill="#4A4944"/>
+  <text x="316" y="237" font-size="10" font-weight="600" fill="#1C1C1A">進度分類（0–100% 五區間）</text>
+  <circle cx="308" cy="250" r="2.2" fill="#6A6963"/>
+  <text x="316" y="254" font-size="10" font-weight="600" fill="#1C1C1A">關鍵時刻定位（0.96s MAD）</text>
+
+  <!-- Safety Gate -->
+  <rect x="64" y="272" width="494" height="44" rx="3" fill="#E6E5DF" stroke="#1C1C1A" stroke-width="1.0" stroke-dasharray="3 2"/>
+  <text x="78" y="291" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700" fill="#1C1C1A" letter-spacing="0.05em">SAFETY GATE // ASIMOV-Agentic 安全閘門</text>
+  <text x="78" y="307" font-size="9.8" fill="#4A4944">拒絕危險呼叫・1m 內人員靠近停機</text>
+
+  <!-- Connector L1->L2 (routed clear of left label) -->
+  <line x1="482" y1="328" x2="482" y2="360" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrDarkM)"/>
+  <text x="48" y="352" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="700" fill="#4A4944" letter-spacing="0.06em">LAYER 02 // 低階動作模型與本體路由</text>
+
+  <!-- LAYER 02 stacked -->
+  <rect x="48" y="364" width="526" height="72" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.0"/>
+  <rect x="48" y="364" width="5" height="72" fill="#1C1C1A"/>
+  <text x="66" y="385" font-size="13" font-weight="800" fill="#1C1C1A">Gemini Robotics 2 (VLA)</text>
+  <rect x="442" y="372" width="118" height="17" rx="2" fill="#1C1C1A"/>
+  <text x="501" y="384" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="700" fill="#F0EFEB" text-anchor="middle">單一共享權重</text>
+  <text x="66" y="406" font-size="10.2" fill="#4A4944">單一 checkpoint 控制 3+ 種機器人本體 · 從腳步到指尖的全身與靈巧操作</text>
+  <text x="66" y="424" font-size="9.4" fill="#8F8E88">早期合作夥伴（Trusted Tester）</text>
+
+  <rect x="48" y="446" width="526" height="72" rx="4" fill="#FFFFFF" stroke="#4A4944" stroke-width="1.0"/>
+  <rect x="48" y="446" width="5" height="72" fill="#4A4944"/>
+  <text x="66" y="467" font-size="12.8" font-weight="800" fill="#1C1C1A">Gemini Robotics On-Device 2</text>
+  <rect x="466" y="454" width="94" height="17" rx="2" fill="#E6E5DF" stroke="#D2D1C9" stroke-width="0.7"/>
+  <text x="513" y="466" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="700" fill="#1C1C1A" text-anchor="middle">GRODv2 · 離線本機</text>
+  <text x="66" y="488" font-size="10.2" fill="#4A4944">基於 Gemma 的本機 VLA・無需連網</text>
+  <text x="66" y="506" font-size="9.5" fill="#8F8E88">少於 200 筆示範即可適配新雙臂本體</text>
+
+  <rect x="48" y="528" width="526" height="36" rx="4" fill="#F8F7F4" stroke="#D2D1C9" stroke-width="0.9" stroke-dasharray="4 2"/>
+  <text x="66" y="550" font-size="10.5" font-weight="700" fill="#1C1C1A">多機協作交接</text>
+  <text x="558" y="550" font-size="9.6" fill="#6A6963" text-anchor="end">共享語意協調 異質機器人分工</text>
+
+  <!-- Connector L2->L3 -->
+  <line x1="311" y1="564" x2="311" y2="594" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrDarkM)"/>
+  <text x="48" y="588" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="700" fill="#4A4944" letter-spacing="0.07em">LAYER 03 // 實體機器人本體</text>
+
+  <!-- LAYER 03 cards -->
+  <rect x="48" y="598" width="526" height="38" rx="3" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.9"/>
+  <circle cx="68" cy="617" r="5.5" fill="none" stroke="#1C1C1A" stroke-width="1.2"/>
+  <circle cx="68" cy="617" r="1.8" fill="#1C1C1A"/>
+  <text x="84" y="621" font-size="11.2" font-weight="700" fill="#1C1C1A">Apptronik Apollo 2</text>
+  <text x="558" y="621" font-size="9.5" fill="#6A6963" text-anchor="end">人形機器人・Inspire 靈巧手 / 22 自由度 SharpaWave 五指手</text>
+
+  <rect x="48" y="644" width="526" height="38" rx="3" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.9"/>
+  <circle cx="68" cy="663" r="5.5" fill="none" stroke="#4A4944" stroke-width="1.2"/>
+  <circle cx="68" cy="663" r="1.8" fill="#4A4944"/>
+  <text x="84" y="667" font-size="11.2" font-weight="700" fill="#1C1C1A">Franka FR3 Duo</text>
+  <text x="558" y="667" font-size="9.5" fill="#6A6963" text-anchor="end">雙臂協作操作平台 · Robotiq 平行兩指夾爪</text>
+
+  <rect x="48" y="690" width="526" height="38" rx="3" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="0.9"/>
+  <circle cx="68" cy="709" r="5.5" fill="none" stroke="#6A6963" stroke-width="1.2"/>
+  <circle cx="68" cy="709" r="1.8" fill="#6A6963"/>
+  <text x="84" y="713" font-size="11.2" font-weight="700" fill="#1C1C1A">Spot · SO101 · Dexmate</text>
+  <text x="558" y="713" font-size="9.5" fill="#6A6963" text-anchor="end">四足機器人（Spot API）與 Trossen 等本機適配平台</text>
+
+  <!-- Footer -->
+  <line x1="30" y1="742" x2="574" y2="742" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="30" y="756" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5" font-weight="500" fill="#8F8E88" letter-spacing="0.04em">ARCHITECTURE DIAGRAM · MONO-EDITORIAL · SOURCE: GOOGLE DEEPMIND &amp; DEVELOPER BLOG (JULY 2026)</text>
+</svg>

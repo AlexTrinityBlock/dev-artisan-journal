@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 448" width="960" height="448" font-family="'DejaVu Sans', 'Inter', system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 8.5 5 L 1 9 z" fill="#141414"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 8.5 5 L 1 9 z" fill="#666666"/>
+    </marker>
+  </defs>
+  <rect width="960" height="448" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="959" height="447" fill="none" stroke="#e2e2dd"/>
+  <!-- Header -->
+  <text x="28" y="30" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#666666">FIG 01 · EVALUATION ARCHITECTURE</text>
+  <text x="28" y="54" font-size="19" font-weight="700" fill="#141414">MultiVerse Cross-Harness Pipeline &amp; Four-Verifier Gate</text>
+  <text x="28" y="73" font-size="12" fill="#666666">396 validation tasks × 12 models × 5 harnesses × 3 runs = 71,280 scored attempts</text>
+  <line x1="28" y1="82" x2="932" y2="82" stroke="#e2e2dd"/>
+
+  <!-- Column 1: Task Delegation -->
+  <rect x="28" y="92" width="212" height="290" rx="2" fill="#f7f7f5" stroke="#d6d6d0"/>
+  <text x="42" y="114" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#666666">01 / INPUT</text>
+  <text x="42" y="133" font-size="14" font-weight="700" fill="#141414">Task Delegation</text>
+  <line x1="42" y1="142" x2="226" y2="142" stroke="#e2e2dd"/>
+  <!-- Block 1a -->
+  <rect x="40" y="152" width="188" height="86" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="50" y="170" font-size="11.5" font-weight="700" fill="#141414">User Query + Hidden DB</text>
+  <text x="50" y="188" font-size="10.2" fill="#333333">35 simulated services · 809 tools</text>
+  <text x="50" y="205" font-size="10.2" fill="#666666">Median 148.5 candidates / task</text>
+  <rect x="46" y="214" width="176" height="18" rx="1" fill="#f0f0ec"/>
+  <text x="134" y="226.5" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="7.9" font-weight="600" fill="#141414">ST 100 · IF 97 · MT 100 · MTIF 99</text>
+  <!-- Block 1b -->
+  <rect x="40" y="248" width="188" height="54" rx="2" fill="#ffffff" stroke="#d6d6d0" stroke-dasharray="3,2"/>
+  <text x="50" y="268" font-size="11.5" font-weight="700" fill="#141414">Behavioral Instructions</text>
+  <text x="50" y="286" font-size="10.2" fill="#666666">IF/MTIF · 731 rules · 9 categories</text>
+  <!-- Block 1c -->
+  <rect x="40" y="312" width="188" height="56" rx="2" fill="#ffffff" stroke="#d6d6d0" stroke-dasharray="3,2"/>
+  <text x="50" y="332" font-size="11.5" font-weight="700" fill="#141414">Reticent User Simulator</text>
+  <text x="50" y="350" font-size="9.6" fill="#666666">Gemini 3.5 Flash · 268 items</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="240" y1="232" x2="263" y2="232" stroke="#141414" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Column 2: Harness Layer -->
+  <rect x="266" y="92" width="212" height="290" rx="2" fill="#f7f7f5" stroke="#d6d6d0"/>
+  <text x="280" y="114" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#666666">02 / HARNESS</text>
+  <text x="280" y="133" font-size="14" font-weight="700" fill="#141414">Agent Runtime</text>
+  <line x1="280" y1="142" x2="464" y2="142" stroke="#e2e2dd"/>
+  <!-- Block 2a -->
+  <rect x="278" y="152" width="188" height="48" rx="2" fill="#141414"/>
+  <text x="288" y="171" font-size="11.2" font-weight="700" fill="#ffffff">Shared Eval Budget</text>
+  <text x="288" y="188" font-size="9.8" fill="#d8d8d2">High reasoning · 320-call cap</text>
+  <!-- Block 2b: MCP -->
+  <rect x="278" y="210" width="188" height="74" rx="2" fill="#ffffff" stroke="#141414" stroke-width="1.2"/>
+  <text x="288" y="229" font-size="11.5" font-weight="700" fill="#141414">MCP Protocol</text>
+  <text x="288" y="248" font-size="10.2" fill="#333333">Bare · Hermes · OpenCode</text>
+  <text x="288" y="265" font-size="10.0" fill="#666666">OpenHands (auto schemas)</text>
+  <!-- Block 2c: Skills -->
+  <rect x="278" y="294" width="188" height="50" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="288" y="313" font-size="11.2" font-weight="700" fill="#141414">Skills + Sandboxed Shell</text>
+  <text x="288" y="331" font-size="10.0" fill="#666666">OpenClaw (/discover)</text>
+  <text x="372" y="366" text-anchor="middle" font-size="9.6" fill="#666666">No host shell, Python, FS, or web</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="478" y1="232" x2="501" y2="232" stroke="#141414" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Column 3: Sandbox & Trajectory -->
+  <rect x="504" y="92" width="192" height="290" rx="2" fill="#f7f7f5" stroke="#d6d6d0"/>
+  <text x="518" y="114" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#666666">03 / SANDBOX</text>
+  <text x="518" y="133" font-size="14" font-weight="700" fill="#141414">State &amp; Trace</text>
+  <line x1="518" y1="142" x2="682" y2="142" stroke="#e2e2dd"/>
+  <!-- Block 3a -->
+  <rect x="516" y="152" width="168" height="52" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="526" y="172" font-size="11.2" font-weight="700" fill="#141414">Deterministic DB State</text>
+  <text x="526" y="190" font-size="9.8" fill="#666666">33K unit tests · 88% coverage</text>
+  <!-- Block 3b -->
+  <rect x="516" y="212" width="168" height="52" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="526" y="232" font-size="11.2" font-weight="700" fill="#141414">Full Tool-Call Trace</text>
+  <text x="526" y="250" font-size="9.8" fill="#666666">Arguments + call order logged</text>
+  <!-- Block 3c -->
+  <rect x="516" y="272" width="168" height="34" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="526" y="293" font-size="11.2" font-weight="700" fill="#141414">Final User Reply</text>
+  <!-- Infra branch -->
+  <rect x="516" y="318" width="168" height="50" rx="2" fill="#f0f0ec" stroke="#666666" stroke-dasharray="3,2"/>
+  <text x="526" y="337" font-size="10.4" font-weight="700" fill="#333333">Infra-Error Isolation</text>
+  <text x="524" y="354" font-size="8.8" fill="#666666">Quota / 429 / container → retry</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="696" y1="232" x2="719" y2="232" stroke="#141414" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Column 4: Four-Verifier Gate -->
+  <rect x="722" y="92" width="210" height="290" rx="2" fill="#f7f7f5" stroke="#d6d6d0"/>
+  <text x="736" y="114" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#666666">04 / VERIFY</text>
+  <text x="736" y="133" font-size="14" font-weight="700" fill="#141414">Four-Verifier Gate</text>
+  <line x1="736" y1="142" x2="918" y2="142" stroke="#e2e2dd"/>
+  <!-- 4 verifiers -->
+  <rect x="734" y="152" width="186" height="40" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="742" y="169" font-size="11" font-weight="700" fill="#141414">1. Assertion Code</text>
+  <text x="742" y="184" font-size="9.5" fill="#666666">Deterministic DB checks</text>
+
+  <rect x="734" y="198" width="186" height="40" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="742" y="215" font-size="11" font-weight="700" fill="#141414">2. DB-Diff Judge</text>
+  <text x="742" y="230" font-size="9.5" fill="#666666">Gemini 3.1 Pro · 97.5% audit</text>
+
+  <rect x="734" y="244" width="186" height="40" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="742" y="261" font-size="11" font-weight="700" fill="#141414">3. Response Judge</text>
+  <text x="742" y="276" font-size="9.5" fill="#666666">3-vote majority · 92% audit</text>
+
+  <rect x="734" y="290" width="186" height="40" rx="2" fill="#ffffff" stroke="#141414" stroke-width="1.2"/>
+  <text x="742" y="307" font-size="11" font-weight="700" fill="#141414">4. Instruction Judge</text>
+  <text x="742" y="322" font-size="9.5" fill="#666666">Reads trace · 100% audit</text>
+
+  <!-- Gate pill -->
+  <rect x="734" y="340" width="186" height="28" rx="2" fill="#141414"/>
+  <text x="827" y="358" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10.2" font-weight="700" letter-spacing="0.6" fill="#ffffff">ALL PASS = SUCCESS</text>
+
+  <!-- Footer -->
+  <line x1="28" y1="398" x2="932" y2="398" stroke="#e2e2dd"/>
+  <text x="28" y="418" font-size="11" fill="#333333">30.6% of failed IF/MTIF attempts pass all state &amp; final-response checks yet fail behavioral instructions.</text>
+  <text x="932" y="434" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" fill="#8a8a84">Source: Yang et al. (2026), arXiv:2611.37957</text>
+</svg>

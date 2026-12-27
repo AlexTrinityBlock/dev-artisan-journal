@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 792" width="600" height="792" font-family="'Noto Sans CJK TC', 'Noto Sans TC', 'DejaVu Sans', system-ui, sans-serif">
+  <defs>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 8.5 5 L 1 9 z" fill="#141414"/>
+    </marker>
+  </defs>
+  <rect width="600" height="792" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="599" height="791" fill="none" stroke="#e2e2dd"/>
+  <!-- Header -->
+  <text x="24" y="28" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#666666">圖 01 · 評測架構</text>
+  <text x="24" y="52" font-size="17" font-weight="700" fill="#141414">MultiVerse 跨框架評測管線與四重驗證閘門</text>
+  <text x="24" y="71" font-size="11" fill="#666666">396 驗證任務 × 12 模型 × 5 框架 × 3 輪執行 = 71,280 次計分嘗試</text>
+  <line x1="24" y1="81" x2="576" y2="81" stroke="#e2e2dd"/>
+
+  <!-- Step 1 -->
+  <rect x="24" y="94" width="552" height="156" rx="2" fill="#f7f7f5" stroke="#d6d6d0"/>
+  <text x="38" y="114" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#666666">01 / 輸入 · 任務委派與情境</text>
+  <rect x="36" y="124" width="528" height="56" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="46" y="142" font-size="12" font-weight="700" fill="#141414">使用者需求與隱藏 DB 狀態</text>
+  <text x="46" y="160" font-size="10.5" fill="#333333">35 模擬服務 · 809 工具 · 每任務中位數 148.5 候選工具</text>
+  <text x="46" y="174" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9" fill="#666666">ST 100 · IF 97 · MT 100 · MTIF 99</text>
+  <rect x="36" y="188" width="258" height="50" rx="2" fill="#ffffff" stroke="#d6d6d0" stroke-dasharray="3,2"/>
+  <text x="46" y="208" font-size="11.2" font-weight="700" fill="#141414">行為約束指令</text>
+  <text x="46" y="226" font-size="9.8" fill="#666666">IF/MTIF · 731 條規則 · 9 大類別</text>
+  <rect x="306" y="188" width="258" height="50" rx="2" fill="#ffffff" stroke="#d6d6d0" stroke-dasharray="3,2"/>
+  <text x="316" y="208" font-size="11.2" font-weight="700" fill="#141414">寡言使用者模擬器</text>
+  <text x="316" y="226" font-size="9.8" fill="#666666">Gemini 3.5 Flash · 268 隱藏資訊</text>
+
+  <line x1="300" y1="250" x2="300" y2="270" stroke="#141414" stroke-width="1.5" marker-end="url(#arr-m)"/>
+
+  <!-- Step 2 -->
+  <rect x="24" y="274" width="552" height="138" rx="2" fill="#f7f7f5" stroke="#d6d6d0"/>
+  <text x="38" y="294" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#666666">02 / 框架 · 代理執行環境</text>
+  <rect x="36" y="304" width="528" height="32" rx="2" fill="#141414"/>
+  <text x="46" y="324" font-size="11" font-weight="700" fill="#ffffff">統一評測預算 — 高推理強度 · 上限 320 次呼叫</text>
+  <rect x="36" y="344" width="258" height="44" rx="2" fill="#ffffff" stroke="#141414" stroke-width="1.2"/>
+  <text x="46" y="362" font-size="11" font-weight="700" fill="#141414">MCP 協定接入</text>
+  <text x="46" y="378" font-size="9.6" fill="#666666">Bare · Hermes · OpenCode, OH</text>
+  <rect x="306" y="344" width="258" height="44" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="316" y="362" font-size="11" font-weight="700" fill="#141414">Skills + 沙盒 Shell</text>
+  <text x="316" y="378" font-size="9.6" fill="#666666">OpenClaw（/discover 按需探索）</text>
+  <text x="300" y="403" text-anchor="middle" font-size="9.8" fill="#666666">禁用宿主 Shell、Python、FS 與網路</text>
+
+  <line x1="300" y1="412" x2="300" y2="432" stroke="#141414" stroke-width="1.5" marker-end="url(#arr-m)"/>
+
+  <!-- Step 3 -->
+  <rect x="24" y="436" width="552" height="122" rx="2" fill="#f7f7f5" stroke="#d6d6d0"/>
+  <text x="38" y="456" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#666666">03 / 沙盒 · 狀態與軌跡紀錄</text>
+  <rect x="36" y="466" width="258" height="40" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="46" y="483" font-size="11" font-weight="700" fill="#141414">確定性資料庫狀態</text>
+  <text x="46" y="498" font-size="9.5" fill="#666666">33K 單元測試 · 88% 覆蓋率</text>
+  <rect x="306" y="466" width="258" height="40" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="316" y="483" font-size="11" font-weight="700" fill="#141414">完整工具呼叫軌跡</text>
+  <text x="316" y="498" font-size="9.5" fill="#666666">紀錄參數與呼叫順序</text>
+  <rect x="36" y="514" width="528" height="32" rx="2" fill="#f0f0ec" stroke="#666666" stroke-dasharray="3,2"/>
+  <text x="46" y="534" font-size="10.2" fill="#333333"><tspan font-weight="700">基礎設施錯誤隔離:</tspan> 配額 / 429 / 容器錯誤 → 重試不計分</text>
+
+  <line x1="300" y1="558" x2="300" y2="578" stroke="#141414" stroke-width="1.5" marker-end="url(#arr-m)"/>
+
+  <!-- Step 4 -->
+  <rect x="24" y="582" width="552" height="152" rx="2" fill="#f7f7f5" stroke="#d6d6d0"/>
+  <text x="38" y="602" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#666666">04 / 驗證 · 四重驗證閘門</text>
+  <rect x="36" y="612" width="258" height="38" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="46" y="629" font-size="11" font-weight="700" fill="#141414">1. 斷言程式碼</text>
+  <text x="46" y="643" font-size="9.4" fill="#666666">確定性 DB 狀態檢查</text>
+  <rect x="306" y="612" width="258" height="38" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="316" y="629" font-size="11" font-weight="700" fill="#141414">2. DB-Diff 裁判</text>
+  <text x="316" y="643" font-size="9.4" fill="#666666">Gemini 3.1 Pro · 97.5% 一致</text>
+  <rect x="36" y="656" width="258" height="38" rx="2" fill="#ffffff" stroke="#d6d6d0"/>
+  <text x="46" y="673" font-size="11" font-weight="700" fill="#141414">3. 最終回覆裁判</text>
+  <text x="46" y="687" font-size="9.4" fill="#666666">三票多數決 · 92% 一致</text>
+  <rect x="306" y="656" width="258" height="38" rx="2" fill="#ffffff" stroke="#141414" stroke-width="1.2"/>
+  <text x="316" y="673" font-size="11" font-weight="700" fill="#141414">4. 指令遵循裁判</text>
+  <text x="316" y="687" font-size="9.4" fill="#666666">讀取完整軌跡 · 100% 一致</text>
+  <rect x="36" y="700" width="528" height="26" rx="2" fill="#141414"/>
+  <text x="300" y="717" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="10.2" font-weight="700" letter-spacing="0.6" fill="#ffffff">全數通過 = 任務成功</text>
+
+  <!-- Footer -->
+  <text x="24" y="756" font-size="10.2" fill="#333333">在失敗的 IF/MTIF 嘗試中，高達 30.6% 通過了所有狀態與回覆檢查，卻僅因違反行為指令而失敗。</text>
+  <text x="576" y="778" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.2" fill="#8a8a84">資料來源：Yang et al. (2026), arXiv:2611.37957</text>
+</svg>
