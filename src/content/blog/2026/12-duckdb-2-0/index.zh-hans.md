@@ -1,5 +1,5 @@
 ---
-title: "DuckDB 2.0.0 LTS“Cinnamon Teal”深度解析：Async I/O 基准测试、Agent Mode、PEG Parser 与破坏性变更清单"
+title: "DuckDB 2.0 到底改了啥？能当服务器、少搬冤枉数据、读 S3 CSV 快近 20 倍"
 description: "深入解析 DuckDB 2.0.0 LTS“Cinnamon Teal”与 2.0.1 补丁版：Quack 服务器模式、官方验证的 TPC-H Q6 Async I/O 性能（S3 CSV 最高 19.4×）、CLI Agent Mode（输出 Token −59%）、PEG Parser 语义变化与完整升级检查表。"
 pubDate: 2026-12-26T15:20:00+01:00
 category: "Databases"
@@ -11,7 +11,7 @@ featured: false
 readTime: "11 分钟阅读"
 ---
 
-# DuckDB 2.0.0 LTS“Cinnamon Teal”深度解析：Async I/O 基准测试、Agent Mode、PEG Parser 与破坏性变更清单
+# DuckDB 2.0 到底改了啥？能当服务器、少搬冤枉数据、读 S3 CSV 快近 20 倍
 
 于 **2026 年 10 月 21 日**正式发布的 **DuckDB 2.0.0 LTS（“Cinnamon Teal”）**，是这套嵌入式 **OLAP**（Online Analytical Processing，联机分析处理）数据库史上规模最大的一次里程碑——自 DuckDB 1.5（2026 年 3 月）以来累计近 **20,000 次 commits**。DuckDB 2.0 不再只是一套单纯的嵌入式分析库，而是演进为多模式数据引擎：引入面向生产环境的 **Quack** 网络服务器协议、能打满 25 Gbit/s 云端带宽的 **Asynchronous I/O（`Async I/O`，异步 I/O）** 架构、替代 2018 年旧版语法分析器的 **PEG Parser**（Parsing Expression Grammar，解析表达式文法）、端到端**分拆（Shredding）的 `VARIANT` 类型**，以及专为 AI 编程代理打造的 **CLI**（Command-Line Interface，命令行界面）**Agent Mode**。
 

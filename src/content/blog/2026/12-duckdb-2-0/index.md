@@ -1,5 +1,5 @@
 ---
-title: "DuckDB 2.0.0 LTS “Cinnamon Teal”: Async I/O Benchmarks, Agent Mode, PEG Parser, and Breaking Changes"
+title: "What Actually Changed in DuckDB 2.0? Server Mode, Less Useless Data Hauling, ~20× Faster S3 CSV"
 description: "A technical deep dive into DuckDB 2.0.0 LTS “Cinnamon Teal” and patch release 2.0.1: Quack server mode, verified TPC-H Q6 Async I/O benchmarks (up to 19.4× on S3 CSV), CLI Agent Mode (−59% output tokens), PEG parser shifts, and the full upgrade checklist."
 pubDate: 2026-12-26T15:20:00+01:00
 category: "Databases"
@@ -11,7 +11,7 @@ featured: false
 readTime: "11 min read"
 ---
 
-# DuckDB 2.0.0 LTS “Cinnamon Teal”: Async I/O Benchmarks, Agent Mode, PEG Parser, and Breaking Changes
+# What Actually Changed in DuckDB 2.0? Server Mode, Less Useless Data Hauling, ~20× Faster S3 CSV
 
 Released on **October 21, 2026**, **DuckDB 2.0.0 LTS (“Cinnamon Teal”)** marks the largest engineering milestone in the history of the in-process **OLAP** (Online Analytical Processing) database—packing nearly **20,000 commits** since DuckDB 1.5 (March 2026). Rather than remaining solely an embedded analytics library, DuckDB 2.0 expands into a multi-mode engine: adding a production-oriented **Quack** network server protocol, a decoupled **Asynchronous I/O (`Async I/O`)** pipeline capable of saturating 25 Gbit/s cloud links, a **PEG Parser** (Parsing Expression Grammar) replacing its 2018 parser, end-to-end **shredded `VARIANT`** storage, and a dedicated **Agent Mode** in the **CLI** (Command-Line Interface) built for AI coding agents.
 
