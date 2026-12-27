@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 385" width="840" height="385" font-family="Inter, DejaVu Sans, sans-serif">
+<rect width="840" height="385" rx="18" fill="#F0EFEB"/>
+<text x="32" y="38" font-size="16.5" font-weight="700" letter-spacing="-0.02em" fill="#1C1C1A">102 tok/s decode and 131K context inside a fanless 16 GB M5 Air</text>
+<text x="32" y="57" font-size="11" font-weight="400" fill="#8F8E88">Apple M5 MacBook Air (16 GB unified memory, Metal ceiling 12.71 GB) · solid = fits · dashed = OOM</text>
+<line x1="32" y1="70" x2="808" y2="70" stroke="#DEDDD6" stroke-width="0.8"/>
+<text x="32" y="88" font-size="9.5" font-weight="700" letter-spacing="0.08em" fill="#1C1C1A">A. DECODE SPEED (TOK/S)</text>
+<text x="454" y="88" font-size="9.5" font-weight="700" letter-spacing="0.08em" fill="#1C1C1A">B. UNIFIED RAM @ 131K CONTEXT (GB)</text>
+<line x1="436" y1="84" x2="436" y2="342" stroke="#C6C5BF" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="198.0" y1="102" x2="198.0" y2="328" stroke="#DEDDD6" stroke-width="0.9" />
+<text x="198.0" y="342" font-size="8.8" font-weight="600" text-anchor="middle" fill="#8F8E88">0</text>
+<line x1="238.0" y1="102" x2="238.0" y2="328" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="238.0" y="342" font-size="8.8" font-weight="600" text-anchor="middle" fill="#8F8E88">25</text>
+<line x1="278.0" y1="102" x2="278.0" y2="328" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="278.0" y="342" font-size="8.8" font-weight="600" text-anchor="middle" fill="#8F8E88">50</text>
+<line x1="318.0" y1="102" x2="318.0" y2="328" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="318.0" y="342" font-size="8.8" font-weight="600" text-anchor="middle" fill="#8F8E88">75</text>
+<line x1="358.0" y1="102" x2="358.0" y2="328" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="358.0" y="342" font-size="8.8" font-weight="600" text-anchor="middle" fill="#8F8E88">100</text>
+<text x="190" y="116.0" font-size="9.1" font-weight="700" text-anchor="end" fill="#1C1C1A">Neutrino-2 Spec. (4.8G+131M)</text>
+<rect x="198" y="108.2" width="163.4" height="9.6" rx="4.8" fill="#1C1C1A"/>
+<text x="366.4" y="116.0" font-size="9" font-weight="800" fill="#1C1C1A">102.1</text>
+<text x="190" y="136.5" font-size="9.1" font-weight="700" text-anchor="end" fill="#1C1C1A">Neutrino-2 + KV @ 32K</text>
+<rect x="198" y="128.7" width="158.2" height="9.6" rx="4.8" fill="#1C1C1A"/>
+<text x="361.2" y="136.5" font-size="9" font-weight="800" fill="#1C1C1A">98.9</text>
+<text x="190" y="157.0" font-size="9.1" font-weight="500" text-anchor="end" fill="#4A4944">Neutrino-2 (no draft)</text>
+<rect x="198" y="149.2" width="71.0" height="9.6" rx="4.8" fill="#4A4944"/>
+<text x="274.0" y="157.0" font-size="9" font-weight="800" fill="#4A4944">44.4</text>
+<text x="190" y="177.5" font-size="9.1" font-weight="500" text-anchor="end" fill="#4A4944">AtomicChat 26B (6.9G)</text>
+<rect x="198" y="169.7" width="42.1" height="9.6" rx="4.8" fill="#8F8E88"/>
+<text x="245.1" y="177.5" font-size="9" font-weight="800" fill="#4A4944">26.3</text>
+<text x="190" y="198.0" font-size="9.1" font-weight="500" text-anchor="end" fill="#4A4944">Ministral-3 8B (5.2G)</text>
+<rect x="198" y="190.2" width="33.4" height="9.6" rx="4.8" fill="#B0AFA9"/>
+<text x="236.4" y="198.0" font-size="9" font-weight="800" fill="#4A4944">20.9</text>
+<text x="190" y="218.5" font-size="9.1" font-weight="500" text-anchor="end" fill="#4A4944">Unsloth 26B (7.8G)</text>
+<rect x="198" y="210.7" width="33.1" height="9.6" rx="4.8" fill="#B0AFA9"/>
+<text x="236.1" y="218.5" font-size="9" font-weight="800" fill="#4A4944">20.7</text>
+<text x="190" y="239.0" font-size="9.1" font-weight="500" text-anchor="end" fill="#4A4944">LookAtMyQuant v4 (4.7G)</text>
+<rect x="198" y="231.2" width="30.4" height="9.6" rx="4.8" fill="#B0AFA9"/>
+<text x="233.4" y="239.0" font-size="9" font-weight="800" fill="#4A4944">19.0</text>
+<text x="190" y="259.5" font-size="9.1" font-weight="500" text-anchor="end" fill="#4A4944">Neutrino-2 CPU NEON</text>
+<rect x="198" y="251.7" width="27.7" height="9.6" rx="4.8" fill="#6A6963"/>
+<text x="230.7" y="259.5" font-size="9" font-weight="800" fill="#4A4944">17.3</text>
+<text x="190" y="280.0" font-size="9.1" font-weight="500" text-anchor="end" fill="#4A4944">Bonsai 2.5 27B (6.0G)</text>
+<rect x="198" y="272.2" width="25.9" height="9.6" rx="4.8" fill="#C6C5BF"/>
+<text x="228.9" y="280.0" font-size="9" font-weight="800" fill="#4A4944">16.2</text>
+<text x="190" y="300.5" font-size="9.1" font-weight="500" text-anchor="end" fill="#4A4944">Gemma 4 12B (7.0G)</text>
+<rect x="198" y="292.7" width="22.4" height="9.6" rx="4.8" fill="#C6C5BF"/>
+<text x="225.4" y="300.5" font-size="9" font-weight="800" fill="#4A4944">14.0</text>
+<text x="190" y="321.0" font-size="9.1" font-weight="500" text-anchor="end" fill="#4A4944">Loyal-Puli 30B (7.0G)</text>
+<rect x="198" y="313.2" width="13.8" height="9.6" rx="4.8" fill="#C6C5BF"/>
+<text x="216.8" y="321.0" font-size="9" font-weight="800" fill="#4A4944">8.6</text>
+<line x1="594.0" y1="102" x2="594.0" y2="328" stroke="#DEDDD6" stroke-width="0.9" />
+<text x="594.0" y="342" font-size="8.8" font-weight="600" text-anchor="middle" fill="#8F8E88">0</text>
+<line x1="627.5" y1="102" x2="627.5" y2="328" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="627.5" y="342" font-size="8.8" font-weight="600" text-anchor="middle" fill="#8F8E88">5</text>
+<line x1="660.9" y1="102" x2="660.9" y2="328" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="660.9" y="342" font-size="8.8" font-weight="600" text-anchor="middle" fill="#8F8E88">10</text>
+<line x1="694.4" y1="102" x2="694.4" y2="328" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="694.4" y="342" font-size="8.8" font-weight="600" text-anchor="middle" fill="#8F8E88">15</text>
+<line x1="727.8" y1="102" x2="727.8" y2="328" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="727.8" y="342" font-size="8.8" font-weight="600" text-anchor="middle" fill="#8F8E88">20</text>
+<line x1="761.3" y1="102" x2="761.3" y2="328" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="761.3" y="342" font-size="8.8" font-weight="600" text-anchor="middle" fill="#8F8E88">25</text>
+<text x="586" y="129.0" font-size="9.2" font-weight="700" text-anchor="end" fill="#1C1C1A">Neutrino-2 + KV Compact</text>
+<rect x="594" y="120.8" width="42.2" height="10.4" rx="5.2" fill="#1C1C1A"/>
+<text x="641.2" y="129.0" font-size="9" font-weight="800" fill="#1C1C1A">6.3</text>
+<text x="586" y="154.0" font-size="9.2" font-weight="700" text-anchor="end" fill="#1C1C1A">Neutrino-2 + KV Balanced</text>
+<rect x="594" y="145.8" width="43.5" height="10.4" rx="5.2" fill="#1C1C1A"/>
+<text x="642.5" y="154.0" font-size="9" font-weight="800" fill="#1C1C1A">6.5</text>
+<text x="586" y="179.0" font-size="9.2" font-weight="700" text-anchor="end" fill="#1C1C1A">Neutrino-2 + FP16 KV</text>
+<rect x="594" y="170.8" width="66.3" height="10.4" rx="5.2" fill="#4A4944"/>
+<rect x="663.3" y="170.0" width="22.0" height="12.0" rx="2" fill="#F0EFEB"/>
+<text x="665.3" y="179.0" font-size="9" font-weight="800" fill="#1C1C1A">9.9</text>
+<text x="586" y="203.0" font-size="9.2" font-weight="500" text-anchor="end" fill="#8F8E88">Bonsai 2.5 27B + FP16</text>
+<rect x="594" y="194.8" width="98.4" height="10.4" rx="5.2" fill="#E7E6E0" stroke="#B0AFA9" stroke-width="0.9" stroke-dasharray="3 2"/>
+<text x="697.4" y="203.0" font-size="8.8" font-weight="700" fill="#8F8E88">14.7 OOM</text>
+<text x="586" y="229.0" font-size="9.2" font-weight="500" text-anchor="end" fill="#8F8E88">Loyal-6GB + FP16</text>
+<rect x="594" y="220.8" width="99.7" height="10.4" rx="5.2" fill="#E7E6E0" stroke="#B0AFA9" stroke-width="0.9" stroke-dasharray="3 2"/>
+<text x="698.7" y="229.0" font-size="8.8" font-weight="700" fill="#8F8E88">14.9 OOM</text>
+<text x="586" y="255.0" font-size="9.2" font-weight="500" text-anchor="end" fill="#8F8E88">Liquid LFM2.5 24B Q4</text>
+<rect x="594" y="246.8" width="109.1" height="10.4" rx="5.2" fill="#E7E6E0" stroke="#B0AFA9" stroke-width="0.9" stroke-dasharray="3 2"/>
+<text x="708.1" y="255.0" font-size="8.8" font-weight="700" fill="#8F8E88">16.3 OOM</text>
+<text x="586" y="281.0" font-size="9.2" font-weight="500" text-anchor="end" fill="#8F8E88">Ministral-3 8B + FP16</text>
+<rect x="594" y="272.8" width="157.3" height="10.4" rx="5.2" fill="#E7E6E0" stroke="#B0AFA9" stroke-width="0.9" stroke-dasharray="3 2"/>
+<text x="756.3" y="281.0" font-size="8.8" font-weight="700" fill="#8F8E88">23.5 OOM</text>
+<text x="586" y="307.0" font-size="9.2" font-weight="500" text-anchor="end" fill="#8F8E88">Official Release + FP16</text>
+<rect x="594" y="298.8" width="160.6" height="10.4" rx="5.2" fill="#E7E6E0" stroke="#B0AFA9" stroke-width="0.9" stroke-dasharray="3 2"/>
+<text x="759.6" y="307.0" font-size="8.8" font-weight="700" fill="#8F8E88">24.0 OOM</text>
+<line x1="679.1" y1="98" x2="679.1" y2="328" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="663.3" y="170.0" width="22.0" height="12.0" rx="2" fill="#F0EFEB"/>
+<text x="665.3" y="179.0" font-size="9" font-weight="800" fill="#1C1C1A">9.9</text>
+<rect x="629.1" y="99" width="100" height="14" rx="3" fill="#F0EFEB"/>
+<text x="679.1" y="109" font-size="8.2" font-weight="700" text-anchor="middle" fill="#1C1C1A">12.71 GB Metal Limit</text>
+<text x="32" y="367" font-size="9" font-weight="500" letter-spacing="0.08em" fill="#8F8E88">TWO-PANEL BAR · APPLE M5 16 GB UNIFIED MEMORY · SOURCE: FERMION RESEARCH NEUTRINO-2 RELEASE</text>
+</svg>
