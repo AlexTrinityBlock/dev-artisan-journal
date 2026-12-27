@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
+  <!-- Card Background -->
+  <rect width="960" height="420" rx="16" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="419" rx="15.5" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">Default kubeadm certificate lifespans and rotation paths</text>
+  <text x="36" y="63" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#6A6963">Leaf certs expire every 1 year; Root CAs last 10 years · Only kubelet client cert auto-rotates by default</text>
+  <line x1="36" y1="78" x2="924" y2="78" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Axis labels & vertical gridlines (chart area x=310..908) -->
+  <!-- Ticks: 0=310, 1y=410, 5y=570, 10y=760, ∞=890 -->
+  <text x="36" y="106" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="#8F8E88">CERTIFICATE / KEY</text>
+  <text x="310" y="106" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88" text-anchor="middle">0</text>
+  <text x="410" y="106" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A" text-anchor="middle">1 yr</text>
+  <text x="570" y="106" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#8F8E88" text-anchor="middle">5 yr</text>
+  <text x="760" y="106" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A" text-anchor="middle">10 yr</text>
+  <text x="890" y="106" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#6A6963" text-anchor="middle">∞</text>
+
+  <!-- Vertical hairline guides -->
+  <line x1="310" y1="116" x2="310" y2="352" stroke="#6A6963" stroke-width="0.9"/>
+  <line x1="410" y1="116" x2="410" y2="352" stroke="#DEDDD6" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <line x1="570" y1="116" x2="570" y2="352" stroke="#E5E4DE" stroke-width="0.8" stroke-dasharray="2 3"/>
+  <line x1="760" y1="116" x2="760" y2="352" stroke="#DEDDD6" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <line x1="890" y1="116" x2="890" y2="352" stroke="#E5E4DE" stroke-width="0.8" stroke-dasharray="2 3"/>
+
+  <!-- Row 1: Root CAs (10 yr) -->
+  <line x1="36" y1="164" x2="924" y2="164" stroke="#E5E4DE" stroke-width="0.8"/>
+  <text x="36" y="137" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Root CAs (3 domains)</text>
+  <text x="36" y="153" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#6A6963">ca.crt · etcd/ca.crt · front-proxy-ca</text>
+  <rect x="310" y="130" width="450" height="22" rx="11" fill="#1C1C1A"/>
+  <circle cx="760" cy="141" r="4" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.5"/>
+  <text x="774" y="145" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="600" fill="#1C1C1A">10y · Manual CA rollover</text>
+
+  <!-- Row 2: Control-plane Leaf Certs (1 yr) -->
+  <line x1="36" y1="212" x2="924" y2="212" stroke="#E5E4DE" stroke-width="0.8"/>
+  <text x="36" y="185" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Leaf certs &amp; kubeconfigs</text>
+  <text x="36" y="201" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#6A6963">apiserver · etcd/* · front-proxy · *.conf</text>
+  <rect x="310" y="178" width="100" height="22" rx="11" fill="#4A4944"/>
+  <circle cx="410" cy="189" r="3.5" fill="#F0EFEB" stroke="#4A4944" stroke-width="1.4"/>
+  <text x="424" y="193" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#1C1C1A">1y · kubeadm certs renew all</text>
+  <text x="614" y="193" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9.3" fill="#6A6963">(auto-renewed on upgrade apply)</text>
+
+  <!-- Row 3: Kubelet Client Cert (1 yr, auto-rotated) -->
+  <line x1="36" y1="260" x2="924" y2="260" stroke="#E5E4DE" stroke-width="0.8"/>
+  <text x="36" y="233" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Kubelet client cert</text>
+  <text x="36" y="249" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#6A6963">kubelet-client-current.pem</text>
+  <rect x="310" y="226" width="100" height="22" rx="11" fill="#6A6963"/>
+  <!-- repeat ticks indicating auto-rotation -->
+  <rect x="414" y="233" width="94" height="8" rx="4" fill="none" stroke="#6A6963" stroke-width="1" stroke-dasharray="3 2"/>
+  <rect x="512" y="233" width="94" height="8" rx="4" fill="none" stroke="#B0AFA9" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="618" y="241" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="600" fill="#4A4944">1y · Auto-rotated via CSR</text>
+
+  <!-- Row 4: Kubelet Serving Cert (1 yr, self-signed default) -->
+  <line x1="36" y1="308" x2="924" y2="308" stroke="#E5E4DE" stroke-width="0.8"/>
+  <text x="36" y="281" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">Kubelet serving cert</text>
+  <text x="36" y="297" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#6A6963">/var/lib/kubelet/pki/kubelet.crt</text>
+  <rect x="310" y="274" width="100" height="22" rx="11" fill="none" stroke="#4A4944" stroke-width="1.3" stroke-dasharray="4 2"/>
+  <text x="424" y="289" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9.8" fill="#4A4944">1y · Self-signed default — enable serverTLSBootstrap for CA-signed</text>
+
+  <!-- Row 5: ServiceAccount Keypair (no expiry) -->
+  <line x1="36" y1="352" x2="924" y2="352" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="36" y="328" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">ServiceAccount keypair</text>
+  <text x="36" y="344" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9" fill="#6A6963">sa.key / sa.pub (RSA 2048)</text>
+  <rect x="310" y="321" width="572" height="20" rx="10" fill="#E4E3DC" stroke="#B0AFA9" stroke-width="0.9"/>
+  <circle cx="890" cy="331" r="4" fill="#1C1C1A"/>
+  <text x="596" y="335" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" font-weight="600" fill="#4A4944" text-anchor="middle">No X.509 expiry · rotate manually (old + new keys)</text>
+
+  <!-- Footer Note & Source -->
+  <text x="36" y="378" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#4A4944">CHECK: kubeadm certs check-expiration   ·   NOTE: restart static pods or let kube-apiserver reload after renewal</text>
+  <line x1="36" y1="388" x2="924" y2="388" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="36" y="405" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="0.9" fill="#8F8E88">LIFECYCLE · DEFAULT KUBEADM EXPIRATIONS · KUBERNETES PKI</text>
+  <text x="924" y="405" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#B0AFA9" text-anchor="end">FIG. 03 · ROTATION TIMELINE</text>
+</svg>

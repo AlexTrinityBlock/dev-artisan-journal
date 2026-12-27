@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrMid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4A4944"/>
+    </marker>
+  </defs>
+
+  <!-- Card Background -->
+  <rect width="960" height="520" rx="16" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="519" rx="15.5" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">Three isolated CA roots partition Kubernetes cluster trust</text>
+  <text x="36" y="63" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#6A6963">Each root CA signs only its own leaf certificates and kubeconfigs · ServiceAccount tokens use a standalone RSA keypair</text>
+  <line x1="36" y1="78" x2="924" y2="78" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- ===================== DOMAIN 01: CLUSTER CA ===================== -->
+  <rect x="36" y="98" width="280" height="284" fill="#F7F6F3" stroke="#DEDDD6" stroke-width="1"/>
+  <!-- Root CA Header Box -->
+  <rect x="36" y="98" width="280" height="56" fill="#1C1C1A"/>
+  <text x="52" y="118" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#B0AFA9">DOMAIN 01 · CLUSTER ROOT CA (10y)</text>
+  <text x="52" y="139" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="13.5" font-weight="700" fill="#F0EFEB">ca.crt  /  ca.key</text>
+
+  <!-- Vertical spine -->
+  <line x1="56" y1="154" x2="56" y2="352" stroke="#1C1C1A" stroke-width="1"/>
+
+  <!-- Leaf 1 -->
+  <line x1="56" y1="184" x2="72" y2="184" stroke="#1C1C1A" stroke-width="1" marker-end="url(#arrDark)"/>
+  <rect x="76" y="168" width="224" height="32" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="86" y="182" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">apiserver.crt</text>
+  <text x="86" y="195" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9" fill="#6A6963">API server TLS (with SANs)</text>
+
+  <!-- Leaf 2 -->
+  <line x1="56" y1="226" x2="72" y2="226" stroke="#1C1C1A" stroke-width="1" marker-end="url(#arrDark)"/>
+  <rect x="76" y="210" width="224" height="32" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="86" y="224" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">apiserver-kubelet-client.crt</text>
+  <text x="86" y="237" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9" fill="#6A6963">Client cert: API server → kubelet</text>
+
+  <!-- Leaf 3 -->
+  <line x1="56" y1="268" x2="72" y2="268" stroke="#1C1C1A" stroke-width="1" marker-end="url(#arrDark)"/>
+  <rect x="76" y="252" width="224" height="32" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="86" y="266" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">admin.conf / super-admin.conf</text>
+  <text x="86" y="279" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9" fill="#6A6963">Embedded client cert (cluster-admin)</text>
+
+  <!-- Leaf 4 -->
+  <line x1="56" y1="310" x2="72" y2="310" stroke="#1C1C1A" stroke-width="1" marker-end="url(#arrDark)"/>
+  <rect x="76" y="294" width="224" height="32" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="86" y="308" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">controller-manager · scheduler</text>
+  <text x="86" y="321" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9" fill="#6A6963">Control-plane kubeconfig identities</text>
+
+  <!-- Leaf 5 -->
+  <line x1="56" y1="352" x2="72" y2="352" stroke="#1C1C1A" stroke-width="1" marker-end="url(#arrDark)"/>
+  <rect x="76" y="336" width="224" height="32" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="86" y="350" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">kubelet.conf (node client)</text>
+  <text x="86" y="363" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9" fill="#6A6963">Auto-rotated node identity cert</text>
+
+  <!-- ===================== DOMAIN 02: ETCD CA ===================== -->
+  <rect x="340" y="98" width="280" height="284" fill="#F7F6F3" stroke="#DEDDD6" stroke-width="1"/>
+  <!-- Root CA Header Box -->
+  <rect x="340" y="98" width="280" height="56" fill="#4A4944"/>
+  <text x="356" y="118" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#DEDDD6">DOMAIN 02 · ETCD ROOT CA (10y)</text>
+  <text x="356" y="139" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="13.5" font-weight="700" fill="#F0EFEB">etcd/ca.crt  /  ca.key</text>
+
+  <!-- Vertical spine -->
+  <line x1="360" y1="154" x2="360" y2="310" stroke="#4A4944" stroke-width="1"/>
+
+  <!-- Leaf 1 -->
+  <line x1="360" y1="184" x2="376" y2="184" stroke="#4A4944" stroke-width="1" marker-end="url(#arrMid)"/>
+  <rect x="380" y="168" width="224" height="32" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="390" y="182" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">etcd/server.crt</text>
+  <text x="390" y="195" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9" fill="#6A6963">Client-facing TLS server (:2379)</text>
+
+  <!-- Leaf 2 -->
+  <line x1="360" y1="226" x2="376" y2="226" stroke="#4A4944" stroke-width="1" marker-end="url(#arrMid)"/>
+  <rect x="380" y="210" width="224" height="32" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="390" y="224" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">etcd/peer.crt</text>
+  <text x="390" y="237" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9" fill="#6A6963">etcd ↔ etcd member mTLS (:2380)</text>
+
+  <!-- Leaf 3 -->
+  <line x1="360" y1="268" x2="376" y2="268" stroke="#4A4944" stroke-width="1" marker-end="url(#arrMid)"/>
+  <rect x="380" y="252" width="224" height="32" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="390" y="266" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">etcd/healthcheck-client.crt</text>
+  <text x="390" y="279" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9" fill="#6A6963">Probe client cert for liveness check</text>
+
+  <!-- Leaf 4 (highlight important cross-component nuance) -->
+  <line x1="360" y1="310" x2="376" y2="310" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrDark)"/>
+  <rect x="380" y="294" width="224" height="32" fill="#ECEBE4" stroke="#4A4944" stroke-width="1"/>
+  <text x="390" y="308" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">apiserver-etcd-client.crt</text>
+  <text x="390" y="321" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9" fill="#4A4944">Signed by etcd CA, not Cluster CA</text>
+
+  <!-- Small explanatory note in bottom of lane 2 -->
+  <rect x="356" y="340" width="248" height="28" fill="none" stroke="#DEDDD6" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <text x="480" y="358" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9" fill="#6A6963" text-anchor="middle">Blast radius isolated from Cluster CA</text>
+
+  <!-- ===================== DOMAIN 03: FRONT-PROXY CA ===================== -->
+  <rect x="644" y="98" width="280" height="284" fill="#F7F6F3" stroke="#DEDDD6" stroke-width="1"/>
+  <!-- Root CA Header Box -->
+  <rect x="644" y="98" width="280" height="56" fill="#6A6963"/>
+  <text x="660" y="118" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#F0EFEB">DOMAIN 03 · FRONT-PROXY CA (10y)</text>
+  <text x="660" y="139" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="13" font-weight="700" fill="#F0EFEB">front-proxy-ca.crt / .key</text>
+
+  <!-- Vertical spine -->
+  <line x1="664" y1="154" x2="664" y2="210" stroke="#6A6963" stroke-width="1"/>
+
+  <!-- Leaf 1 -->
+  <line x1="664" y1="184" x2="680" y2="184" stroke="#6A6963" stroke-width="1" marker-end="url(#arrMid)"/>
+  <rect x="684" y="168" width="224" height="32" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="694" y="182" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">front-proxy-client.crt</text>
+  <text x="694" y="195" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9" fill="#6A6963">API server → aggregated APIs</text>
+
+  <!-- Info box about Aggregation Layer -->
+  <rect x="660" y="218" width="248" height="108" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <text x="674" y="240" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">HOW AGGREGATED APIs VERIFY</text>
+  <text x="674" y="260" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#4A4944">1. kube-apiserver authenticates user</text>
+  <text x="674" y="278" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#4A4944">2. Presents front-proxy-client.crt</text>
+  <text x="674" y="296" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#4A4944">3. Sets X-Remote-User &amp; Group headers</text>
+  <text x="674" y="314" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#6A6963">e.g., metrics-server, custom APIs</text>
+
+  <rect x="660" y="340" width="248" height="28" fill="none" stroke="#DEDDD6" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <text x="784" y="358" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#6A6963" text-anchor="middle">--requestheader-client-ca-file</text>
+
+  <!-- ===================== STANDALONE SA KEYPAIR STRIP ===================== -->
+  <rect x="36" y="400" width="888" height="68" fill="#E8E7E1" stroke="#4A4944" stroke-width="1" stroke-dasharray="5 3"/>
+  <text x="56" y="422" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#1C1C1A">STANDALONE KEYPAIR — NOT AN X.509 CERTIFICATE (NO CA ROOT, NO EXPIRY)</text>
+
+  <!-- sa.key box -->
+  <rect x="56" y="432" width="230" height="26" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="68" y="449" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">sa.key</text>
+  <text x="118" y="449" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#6A6963">private · controller-manager signs</text>
+
+  <!-- arrow -->
+  <line x1="294" y1="445" x2="352" y2="445" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrDark)"/>
+  <text x="323" y="439" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.5" font-weight="600" fill="#4A4944" text-anchor="middle">JWT</text>
+
+  <!-- sa.pub box -->
+  <rect x="360" y="432" width="232" height="26" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="0.9"/>
+  <text x="372" y="449" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">sa.pub</text>
+  <text x="422" y="449" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#6A6963">public · kube-apiserver verifies</text>
+
+  <text x="614" y="442" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#4A4944">Manual rotation: list old + new keys via</text>
+  <text x="614" y="456" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#6A6963">--service-account-key-file</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="484" x2="924" y2="484" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="36" y="502" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="0.9" fill="#8F8E88">ARCHITECTURE · /ETC/KUBERNETES/PKI · KUBEADM DEFAULT TRUST DOMAINS</text>
+  <text x="924" y="502" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#B0AFA9" text-anchor="end">FIG. 01 · TRUST BOUNDARIES</text>
+</svg>

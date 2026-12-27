@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <marker id="mArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="mArrL2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4A4944"/>
+    </marker>
+  </defs>
+
+  <!-- Card Background -->
+  <rect width="960" height="500" rx="16" fill="#F0EFEB"/>
+  <rect x="0.5" y="0.5" width="959" height="499" rx="15.5" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">Who acts as TLS server vs. client — and where mTLS runs</text>
+  <text x="36" y="63" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#6A6963">Every arrow points Client → Server · Double arrows denote bidirectional peer mTLS between etcd members</text>
+  <line x1="36" y1="78" x2="924" y2="78" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Column headers -->
+  <text x="158" y="102" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#8F8E88" text-anchor="middle">TLS CLIENTS → API SERVER</text>
+  <text x="480" y="102" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#1C1C1A" text-anchor="middle">CONTROL PLANE HUB</text>
+  <text x="794" y="102" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#8F8E88" text-anchor="middle">DOWNSTREAM SERVERS &amp; PEERS</text>
+
+  <!-- ===================== LEFT COLUMN: CLIENTS ===================== -->
+  <!-- kubectl / admin.conf -->
+  <rect x="36" y="132" width="244" height="62" fill="#F7F6F3" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="36" y="132" width="5" height="62" fill="#1C1C1A"/>
+  <text x="52" y="155" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">kubectl / admin.conf</text>
+  <text x="52" y="173" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" fill="#6A6963">client cert: system:masters</text>
+  <text x="52" y="186" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#8F8E88">verified by ca.crt</text>
+
+  <!-- controller-manager -->
+  <rect x="36" y="218" width="244" height="62" fill="#F7F6F3" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="36" y="218" width="5" height="62" fill="#4A4944"/>
+  <text x="52" y="241" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">kube-controller-manager</text>
+  <text x="52" y="259" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" fill="#6A6963">controller-manager.conf</text>
+  <text x="52" y="272" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#8F8E88">also signs JWT with sa.key</text>
+
+  <!-- scheduler -->
+  <rect x="36" y="304" width="244" height="62" fill="#F7F6F3" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="36" y="304" width="5" height="62" fill="#4A4944"/>
+  <text x="52" y="327" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">kube-scheduler</text>
+  <text x="52" y="345" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" fill="#6A6963">scheduler.conf</text>
+  <text x="52" y="358" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#8F8E88">verified by ca.crt</text>
+
+  <!-- Arrows Left -> Center Hub -->
+  <path d="M 280 163 L 352 163 L 352 212 L 368 212" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#mArr)"/>
+  <text x="316" y="156" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" font-weight="600" fill="#1C1C1A" text-anchor="middle">mTLS :6443</text>
+
+  <line x1="280" y1="249" x2="368" y2="249" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#mArr)"/>
+  <text x="324" y="242" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" font-weight="600" fill="#4A4944" text-anchor="middle">mTLS :6443</text>
+
+  <path d="M 280 335 L 352 335 L 352 286 L 368 286" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#mArr)"/>
+  <text x="316" y="328" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" font-weight="600" fill="#4A4944" text-anchor="middle">mTLS :6443</text>
+
+  <!-- ===================== CENTER HUB: KUBE-APISERVER ===================== -->
+  <rect x="372" y="160" width="216" height="198" fill="#1C1C1A"/>
+  <text x="480" y="185" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#B0AFA9" text-anchor="middle">DUAL ROLE · SERVER &amp; CLIENT</text>
+  <text x="480" y="210" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="800" fill="#F0EFEB" text-anchor="middle">kube-apiserver</text>
+  <text x="480" y="226" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="10" fill="#8F8E88" text-anchor="middle">TCP :6443</text>
+
+  <line x1="392" y1="240" x2="568" y2="240" stroke="#3D3C37" stroke-width="0.9"/>
+
+  <text x="392" y="259" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" font-weight="700" fill="#B0AFA9">SERVER CERT</text>
+  <text x="392" y="274" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" fill="#F0EFEB">• apiserver.crt</text>
+
+  <text x="392" y="298" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" font-weight="700" fill="#B0AFA9">CLIENT CERTS (OUTBOUND)</text>
+  <text x="392" y="313" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#D8D7D1">• apiserver-etcd-client.crt</text>
+  <text x="392" y="328" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#D8D7D1">• apiserver-kubelet-client.crt</text>
+  <text x="392" y="343" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#D8D7D1">• front-proxy-client.crt</text>
+
+  <!-- ===================== RIGHT COLUMN: DOWNSTREAM SERVERS ===================== -->
+  <!-- etcd server + peer -->
+  <rect x="668" y="122" width="256" height="90" fill="#F7F6F3" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="919" y="122" width="5" height="90" fill="#1C1C1A"/>
+  <text x="684" y="145" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">etcd  (server :2379)</text>
+  <text x="684" y="162" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" fill="#6A6963">server cert: etcd/server.crt</text>
+  <line x1="684" y1="173" x2="904" y2="173" stroke="#DEDDD6" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <text x="684" y="190" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.3" font-weight="700" fill="#1C1C1A">⇄ peer (:2380) bidirectional mTLS</text>
+  <text x="684" y="203" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.6" fill="#4A4944">etcd/peer.crt ↔ etcd/peer.crt</text>
+
+  <!-- kubelet -->
+  <rect x="668" y="232" width="256" height="72" fill="#F7F6F3" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="919" y="232" width="5" height="72" fill="#4A4944"/>
+  <text x="684" y="255" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">kubelet  (:10250)</text>
+  <text x="684" y="272" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#6A6963">server: kubelet.crt (logs / exec)</text>
+  <text x="684" y="287" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.2" fill="#4A4944">client: kubelet-client-current.pem</text>
+
+  <!-- Aggregated API -->
+  <rect x="668" y="324" width="256" height="68" fill="#F7F6F3" stroke="#DEDDD6" stroke-width="1"/>
+  <rect x="919" y="324" width="5" height="68" fill="#6A6963"/>
+  <text x="684" y="347" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">Aggregated APIs</text>
+  <text x="684" y="363" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#6A6963">e.g., metrics-server, extension API</text>
+  <text x="684" y="378" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.8" fill="#8F8E88">trusts front-proxy-ca.crt</text>
+
+  <!-- Arrows Center Hub -> Right Column -->
+  <!-- API -> etcd -->
+  <path d="M 588 202 L 620 202 L 620 156 L 664 156" fill="none" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#mArr)"/>
+  <text x="626" y="149" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.5" font-weight="600" fill="#1C1C1A" text-anchor="middle">mTLS</text>
+
+  <!-- API -> kubelet (:10250) -->
+  <line x1="588" y1="258" x2="664" y2="258" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#mArr)"/>
+  <text x="626" y="251" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.5" font-weight="600" fill="#4A4944" text-anchor="middle">mTLS</text>
+
+  <!-- kubelet -> API (reverse client connection) -->
+  <line x1="668" y1="286" x2="592" y2="286" stroke="#4A4944" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#mArrL2)"/>
+  <text x="628" y="300" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2" fill="#6A6963" text-anchor="middle">:6443 client</text>
+
+  <!-- API -> Aggregated API -->
+  <path d="M 588 328 L 620 328 L 620 358 L 664 358" fill="none" stroke="#4A4944" stroke-width="1.1" stroke-dasharray="5 3" marker-end="url(#mArrL2)"/>
+  <text x="628" y="372" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="8.2" fill="#6A6963" text-anchor="middle">+headers</text>
+
+  <!-- Legend Strip -->
+  <rect x="36" y="410" width="888" height="44" fill="#F7F6F3" stroke="#DEDDD6" stroke-width="0.9"/>
+  <!-- Item 1 -->
+  <line x1="58" y1="432" x2="104" y2="432" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#mArr)"/>
+  <text x="114" y="436" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#1C1C1A">Client → Server mTLS</text>
+  <!-- Item 2 -->
+  <text x="272" y="436" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" fill="#1C1C1A">⇄</text>
+  <text x="290" y="436" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#1C1C1A">Bidirectional Peer mTLS (etcd/peer.crt)</text>
+  <!-- Item 3 -->
+  <line x1="548" y1="432" x2="594" y2="432" stroke="#4A4944" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#mArrL2)"/>
+  <text x="604" y="436" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#4A4944">Reverse kubelet client / X-Remote-User proxy forwarding</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="468" x2="924" y2="468" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="36" y="486" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="0.9" fill="#8F8E88">PROTOCOL FLOW · KUBE-APISERVER · ETCD · KUBELET · AGGREGATION LAYER</text>
+  <text x="924" y="486" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#B0AFA9" text-anchor="end">FIG. 02 · TLS DIRECTION MAP</text>
+</svg>
