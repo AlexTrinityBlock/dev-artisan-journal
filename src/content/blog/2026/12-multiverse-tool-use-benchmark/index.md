@@ -87,18 +87,23 @@ From August 25 to September 25, 2026, the authors evaluated **9 proprietary mode
 
 <figure class="mfig"><img src="/images/multiverse-tool-use-benchmark/official-main-results.avif" alt="MultiVerse main results heatmap showing 12 models across 5 harnesses and 4 task settings (ST, IF, MT, MTIF) with rank, mean, and standard deviation" width="996" height="462" loading="lazy" /><figcaption>Figure 3: Official MultiVerse validation success rates (3-run mean ± SD, standard deviation) across 12 models, 5 harnesses, and 4 settings. Headline averages weight <code>ST</code>, <code>IF</code>, <code>MT</code>, and <code>MTIF</code> equally. Source: <a href="https://arxiv.org/html/2611.37957" target="_blank" rel="noopener noreferrer">arXiv:2611.37957</a>.</figcaption></figure>
 
-> **Figure 3 Quick Legend (Plain-Language Guide):**
-> - **Four task settings (what each column tests):**
->   - **`ST` (Single-Turn — one shot, full info):** Everything is handed to the agent up front with no missing facts and no extra rules—just get the job done cleanly.
->   - **`IF` (Instruction Following — full info + strict rules):** Same complete info, **plus process and formatting rules** (e.g., "check before modifying," "reply in 3 bullets"). Reaching the right end state while breaking a rule still counts as a fail.
->   - **`MT` (Multi-Turn — missing info, ask first):** Key details are **deliberately left out** (like which date or which person with the same name). The agent must pause and ask instead of guessing.
->   - **`MTIF` (Multi-Turn + IF — ask first + follow rules):** Closest to real workplace delegation—**incomplete info (must ask) plus standing rules (no shortcuts)**, both required to pass.
-> - **Five harness code mappings:**
->   - **`B` = `Bare`:** Minimal baseline loop (only basic MultiVerse instructions + prompt via MCP, almost no extra wrapper).
->   - **`H` = `Hermes`:** `NousResearch/hermes-agent` (pinned commit `023149f6`, MCP).
->   - **`OC` = `OpenCode`:** `anomalyco/opencode` (pinned `1.14.48`, MCP).
->   - **`OH` = `OpenHands`:** OpenHands SDK `1.40.1` (LiteLLM `1.94.0`, MCP).
->   - **`OCl` = `OpenClaw`:** `openclaw/openclaw` (`v2026.4.20` fork, no native MCP—uses **Skills + `/discover`** for on-demand tool lookup).
+<div class="mv-fig3-legend">
+<p class="mv-fig3-section-label">Figure 3 Legend (1): Four Task Settings in Plain Language</p>
+<div class="mv-fig3-tasks">
+<div class="mv-fig3-task"><div class="mv-fig3-task-head"><span class="mv-fig3-code">ST</span><span class="mv-fig3-task-title">Single-Turn</span></div><p class="mv-fig3-task-desc">Full info up front, no extra rules — just get it done cleanly.</p></div>
+<div class="mv-fig3-task"><div class="mv-fig3-task-head"><span class="mv-fig3-code">IF</span><span class="mv-fig3-task-title">Follow Rules</span></div><p class="mv-fig3-task-desc">Full info plus strict process/format rules — shortcuts fail.</p></div>
+<div class="mv-fig3-task"><div class="mv-fig3-task-head"><span class="mv-fig3-code">MT</span><span class="mv-fig3-task-title">Ask First</span></div><p class="mv-fig3-task-desc">Key details omitted — must ask the user instead of guessing.</p></div>
+<div class="mv-fig3-task"><div class="mv-fig3-task-head"><span class="mv-fig3-code">MTIF</span><span class="mv-fig3-task-title">Ask + Rules</span></div><p class="mv-fig3-task-desc">Missing info plus standing rules — both required to pass.</p></div>
+</div>
+<p class="mv-fig3-section-label">Figure 3 Legend (2): Five Harness Code Mappings &amp; Official Icons</p>
+<div class="mv-fig3-harnesses">
+<div class="mv-fig3-harness"><img class="mv-fig3-logo" src="/images/multiverse-tool-use-benchmark/harnesses/bare-logo.svg" alt="Bare baseline harness emblem" width="36" height="36" loading="lazy" /><span class="mv-fig3-harness-code">B</span><span class="mv-fig3-harness-name">Bare</span><span class="mv-fig3-harness-meta">Minimal · MCP</span></div>
+<a class="mv-fig3-harness" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer"><img class="mv-fig3-logo" src="/images/multiverse-tool-use-benchmark/harnesses/hermes-logo.avif" alt="Hermes official logo" width="36" height="36" loading="lazy" /><span class="mv-fig3-harness-code">H</span><span class="mv-fig3-harness-name">Hermes</span><span class="mv-fig3-harness-meta">023149f6 · MCP</span></a>
+<a class="mv-fig3-harness" href="https://github.com/anomalyco/opencode" target="_blank" rel="noopener noreferrer"><img class="mv-fig3-logo" src="/images/multiverse-tool-use-benchmark/harnesses/opencode-logo.svg" alt="OpenCode official logo" width="36" height="36" loading="lazy" /><span class="mv-fig3-harness-code">OC</span><span class="mv-fig3-harness-name">OpenCode</span><span class="mv-fig3-harness-meta">v1.14.48 · MCP</span></a>
+<a class="mv-fig3-harness" href="https://github.com/OpenHands/OpenHands" target="_blank" rel="noopener noreferrer"><img class="mv-fig3-logo" src="/images/multiverse-tool-use-benchmark/harnesses/openhands-logo.svg" alt="OpenHands official logo" width="36" height="36" loading="lazy" /><span class="mv-fig3-harness-code">OH</span><span class="mv-fig3-harness-name">OpenHands</span><span class="mv-fig3-harness-meta">SDK 1.40.1 · MCP</span></a>
+<a class="mv-fig3-harness" href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer"><img class="mv-fig3-logo" src="/images/multiverse-tool-use-benchmark/harnesses/openclaw-logo.svg" alt="OpenClaw official logo" width="36" height="36" loading="lazy" /><span class="mv-fig3-harness-code">OCl</span><span class="mv-fig3-harness-name">OpenClaw</span><span class="mv-fig3-harness-meta">Skills + /discover</span></a>
+</div>
+</div>
 
 ### Headline Rankings & Three-Run Consistency (`pass^3`)
 

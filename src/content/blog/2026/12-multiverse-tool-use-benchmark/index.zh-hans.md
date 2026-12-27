@@ -87,18 +87,23 @@ MultiVerse 共收录 **796 个任务**，划分为四种设定，分别隔离单
 
 <figure class="mfig"><img src="/images/multiverse-tool-use-benchmark/official-main-results.avif" alt="MultiVerse 主要结果热力图，显示 12 个模型在 5 种 Harness 与 4 种任务设定下的排名、平均值与标准差" width="996" height="462" loading="lazy" /><figcaption>图 3：MultiVerse 验证集官方成功率（3 次运行平均 ± 标准差），总平均对 <code>ST</code>、<code>IF</code>、<code>MT</code>、<code>MTIF</code> 等权加总。来源：<a href="https://arxiv.org/html/2611.37957" target="_blank" rel="noopener noreferrer">arXiv:2611.37957</a>。</figcaption></figure>
 
-> **图 3 速查（白话对照）：**
-> - **四种任务设定（考什么？）**
->   - **`ST`（Single-Turn，单轮一次做完）**：把需求一次说清楚、没漏信息、也没有额外规矩，就像“帮我查明天的日程并发邮件确认”——AI 直接把事情做对就好。
->   - **`IF`（Instruction Following，单轮＋守规矩）**：信息一样给齐，但**多了流程与格式限制**（例如“修改前一定要先比对”“回复只能列三点”）。结果对了但中途踩红线，一样判失败。
->   - **`MT`（Multi-Turn，多轮先问再做）**：题目**故意藏起关键细节**（例如没说哪天、没说发给哪位同名联系人）。AI 不能自己硬猜，必须先开口问清楚再动手。
->   - **`MTIF`（Multi-Turn + IF，多轮先问＋同时守规矩）**：最像真实职场的综合考验——**信息不全（要先追问），同时还绑一堆规矩（不能违规）**，两边都做到才算过关。
-> - **五种 Harness 代号对标**
->   - **`B` = `Bare`**：极简基线循环（只通过 MCP 提供基本说明与题目，几乎不加额外包装）。
->   - **`H` = `Hermes`**：`NousResearch/hermes-agent`（固定 commit `023149f6`，MCP）。
->   - **`OC` = `OpenCode`**：`anomalyco/opencode`（固定版本 `1.14.48`，MCP）。
->   - **`OH` = `OpenHands`**：OpenHands SDK `1.40.1`（LiteLLM `1.94.0`，MCP）。
->   - **`OCl` = `OpenClaw`**：`openclaw/openclaw`（`v2026.4.20` 分支，无原生 MCP，改走 **Skills + `/discover`** 动态找工具）。
+<div class="mv-fig3-legend">
+<p class="mv-fig3-section-label">图 3 速查（一）：四种任务设定（白话说明）</p>
+<div class="mv-fig3-tasks">
+<div class="mv-fig3-task"><div class="mv-fig3-task-head"><span class="mv-fig3-code">ST</span><span class="mv-fig3-task-title">单轮一次做完</span></div><p class="mv-fig3-task-desc">信息一次给齐、没有额外规矩，直接把事办好。</p></div>
+<div class="mv-fig3-task"><div class="mv-fig3-task-head"><span class="mv-fig3-code">IF</span><span class="mv-fig3-task-title">单轮＋守规矩</span></div><p class="mv-fig3-task-desc">信息齐全但附带流程／格式限制，踩红线一样算错。</p></div>
+<div class="mv-fig3-task"><div class="mv-fig3-task-head"><span class="mv-fig3-code">MT</span><span class="mv-fig3-task-title">多轮先问再做</span></div><p class="mv-fig3-task-desc">故意漏掉关键细节，不能硬猜，要先追问再动手。</p></div>
+<div class="mv-fig3-task"><div class="mv-fig3-task-head"><span class="mv-fig3-code">MTIF</span><span class="mv-fig3-task-title">多轮＋守规矩</span></div><p class="mv-fig3-task-desc">信息不全又要守规矩，两边都做到才算过关。</p></div>
+</div>
+<p class="mv-fig3-section-label">图 3 速查（二）：五种 Harness 代号对标与官方图示</p>
+<div class="mv-fig3-harnesses">
+<div class="mv-fig3-harness"><img class="mv-fig3-logo" src="/images/multiverse-tool-use-benchmark/harnesses/bare-logo.svg" alt="Bare baseline harness emblem" width="36" height="36" loading="lazy" /><span class="mv-fig3-harness-code">B</span><span class="mv-fig3-harness-name">Bare</span><span class="mv-fig3-harness-meta">极简基线 · MCP</span></div>
+<a class="mv-fig3-harness" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer"><img class="mv-fig3-logo" src="/images/multiverse-tool-use-benchmark/harnesses/hermes-logo.avif" alt="Hermes official logo" width="36" height="36" loading="lazy" /><span class="mv-fig3-harness-code">H</span><span class="mv-fig3-harness-name">Hermes</span><span class="mv-fig3-harness-meta">023149f6 · MCP</span></a>
+<a class="mv-fig3-harness" href="https://github.com/anomalyco/opencode" target="_blank" rel="noopener noreferrer"><img class="mv-fig3-logo" src="/images/multiverse-tool-use-benchmark/harnesses/opencode-logo.svg" alt="OpenCode official logo" width="36" height="36" loading="lazy" /><span class="mv-fig3-harness-code">OC</span><span class="mv-fig3-harness-name">OpenCode</span><span class="mv-fig3-harness-meta">v1.14.48 · MCP</span></a>
+<a class="mv-fig3-harness" href="https://github.com/OpenHands/OpenHands" target="_blank" rel="noopener noreferrer"><img class="mv-fig3-logo" src="/images/multiverse-tool-use-benchmark/harnesses/openhands-logo.svg" alt="OpenHands official logo" width="36" height="36" loading="lazy" /><span class="mv-fig3-harness-code">OH</span><span class="mv-fig3-harness-name">OpenHands</span><span class="mv-fig3-harness-meta">SDK 1.40.1 · MCP</span></a>
+<a class="mv-fig3-harness" href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer"><img class="mv-fig3-logo" src="/images/multiverse-tool-use-benchmark/harnesses/openclaw-logo.svg" alt="OpenClaw official logo" width="36" height="36" loading="lazy" /><span class="mv-fig3-harness-code">OCl</span><span class="mv-fig3-harness-name">OpenClaw</span><span class="mv-fig3-harness-meta">Skills + /discover</span></a>
+</div>
+</div>
 
 ### 总排行榜与三次执行一致性（`pass^3`）
 

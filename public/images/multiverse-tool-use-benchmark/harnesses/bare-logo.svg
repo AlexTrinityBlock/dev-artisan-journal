@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Bare harness icon">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="2.5"/>
+  <!-- Minimal baseline loop arc -->
+  <path d="M46.2 22.8A16.8 16.8 0 1 0 48.8 32" stroke="#1C1C1A" stroke-width="3" stroke-linecap="round"/>
+  <polyline points="41.4,19.4 46.8,23.2 42.2,27.6" stroke="#1C1C1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Minimal terminal prompt >_ -->
+  <polyline points="24,26 30,32 24,38" stroke="#1C1C1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="32.5" y1="38" x2="40" y2="38" stroke="#1C1C1A" stroke-width="3" stroke-linecap="round"/>
+</svg>
