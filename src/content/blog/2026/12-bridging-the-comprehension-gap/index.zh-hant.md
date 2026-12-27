@@ -56,7 +56,7 @@ author: "Alex.Hsiao"
 
 最大化每個人的潛能與創造力，正是我們在這個時代仍能親手完成、也最值得投入的定義性工作。
 
-<figure class="mfig"><img src="/images/bridging-the-comprehension-gap/fig02-bridge-architecture.svg" alt="單色編輯風格圖表，展示從高密度形式化產物出發，經由 AI Coding 與冷靜介面工藝，通往易懂人類直覺與創造力的橋樑架構" width="840" height="300" loading="lazy" /><figcaption>圖 2：橋樑架構。將原始形式化系統轉譯為直覺、冷靜的視覺模型與人類易用的介面，能成倍放大整個社會吸收新知的速度。</figcaption></figure>
+<figure class="mfig"><img src="/images/bridging-the-comprehension-gap/fig02-bridge-architecture.zh-hant.svg" alt="單色編輯風格圖表，展示從高密度形式化產物出發，經由 AI Coding 與冷靜介面工藝，通往易懂人類直覺與創造力的橋樑架構" width="840" height="300" loading="lazy" /><figcaption>圖 2：橋樑架構。將原始形式化系統轉譯為直覺、冷靜的視覺模型與人類易用的介面，能成倍放大整個社會吸收新知的速度。</figcaption></figure>
 
 ## 4. 搭橋的三步實務手冊
 
