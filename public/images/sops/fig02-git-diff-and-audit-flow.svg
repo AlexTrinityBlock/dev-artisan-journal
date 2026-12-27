@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+  <defs>
+    <marker id="arrDark2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrGray2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#8F8E88"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="928" height="428" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="38" y="48" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#1C1C1A">Structured encryption turns secret changes into auditable Git diffs</text>
+  <text x="38" y="68" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#6A6963">Comparison · ad-hoc plaintext .env sharing (top) vs. SOPS + GitOps pull-request workflow (bottom)</text>
+  <line x1="38" y1="84" x2="922" y2="84" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- LANE A: Ad-hoc Secrets (Muted / Dashed) -->
+  <text x="38" y="110" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#6A6963" letter-spacing="1.2">A · AD-HOC SECRETS (PLAIN .ENV SPRAWL)</text>
+  <g transform="translate(38,122)">
+    <!-- Step 1 -->
+    <rect x="0" y="0" width="194" height="72" fill="#E8E7E1" stroke="#B0AFA9" stroke-width="0.9" stroke-dasharray="4 3"/>
+    <text x="14" y="22" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#4A4944">1. LOCAL .ENV</text>
+    <text x="14" y="42" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">Plaintext credentials</text>
+    <text x="14" y="58" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">on developer laptop</text>
+    <!-- Arrow -->
+    <line x1="198" y1="36" x2="224" y2="36" stroke="#8F8E88" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arrGray2)"/>
+    <!-- Step 2 -->
+    <rect x="230" y="0" width="194" height="72" fill="#E8E7E1" stroke="#B0AFA9" stroke-width="0.9" stroke-dasharray="4 3"/>
+    <text x="244" y="22" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#4A4944">2. CHAT / EMAIL</text>
+    <text x="244" y="42" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">Paste in Slack / DM</text>
+    <text x="244" y="58" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">or commit by mistake</text>
+    <!-- Arrow -->
+    <line x1="428" y1="36" x2="454" y2="36" stroke="#8F8E88" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arrGray2)"/>
+    <!-- Step 3 -->
+    <rect x="460" y="0" width="194" height="72" fill="#E8E7E1" stroke="#B0AFA9" stroke-width="0.9" stroke-dasharray="4 3"/>
+    <text x="474" y="22" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#4A4944">3. UNREVIEWED DRIFT</text>
+    <text x="474" y="42" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">No PR history or diff</text>
+    <text x="474" y="58" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">copies diverge silently</text>
+    <!-- Arrow -->
+    <line x1="658" y1="36" x2="684" y2="36" stroke="#8F8E88" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arrGray2)"/>
+    <!-- Step 4 -->
+    <rect x="690" y="0" width="194" height="72" fill="#E8E7E1" stroke="#6A6963" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="704" y="22" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#4A4944">4. LEAK RISK</text>
+    <text x="704" y="42" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#4A4944">Zero access audit trail</text>
+    <text x="704" y="58" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">manual emergency rotate</text>
+  </g>
+
+  <!-- Subtle consequence pills for Lane A -->
+  <g transform="translate(38,204)" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#6A6963">
+    <rect x="0" y="0" width="112" height="18" fill="none" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="56" y="12" text-anchor="middle">NO KEY-LEVEL DIFF</text>
+    <rect x="122" y="0" width="112" height="18" fill="none" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="178" y="12" text-anchor="middle">NO ACCESS LOGGING</text>
+    <rect x="244" y="0" width="128" height="18" fill="none" stroke="#C6C5BF" stroke-width="0.8"/>
+    <text x="308" y="12" text-anchor="middle">SECRET SPRAWL RISK</text>
+  </g>
+
+  <!-- Horizontal Divider -->
+  <line x1="38" y1="240" x2="922" y2="240" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="5 4"/>
+
+  <!-- LANE B: SOPS + GitOps Flow (Crisp Solid Ink) -->
+  <text x="38" y="268" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700" fill="#1C1C1A" letter-spacing="1.2">B · SOPS + GITOPS AUDITABLE WORKFLOW</text>
+  <g transform="translate(38,280)">
+    <!-- Step 1 -->
+    <polygon points="0,0 184,0 194,10 194,74 10,74 0,64" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="14" y="22" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">1. EDIT IN PLACE</text>
+    <text x="14" y="42" font-family="DejaVu Sans Mono, monospace" font-size="9.8" fill="#4A4944">sops secrets.yaml</text>
+    <text x="14" y="59" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">re-encrypts on save</text>
+    <!-- Arrow -->
+    <line x1="198" y1="37" x2="224" y2="37" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrDark2)"/>
+    <!-- Step 2 -->
+    <polygon points="230,0 414,0 424,10 424,74 240,74 230,64" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="244" y="22" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">2. GIT PR REVIEW</text>
+    <text x="244" y="42" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#1C1C1A">Only changed keys diff</text>
+    <text x="244" y="59" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">values stay ciphertext</text>
+    <!-- Arrow -->
+    <line x1="428" y1="37" x2="454" y2="37" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrDark2)"/>
+    <!-- Step 3 -->
+    <polygon points="460,0 644,0 654,10 654,74 470,74 460,64" fill="#1C1C1A"/>
+    <text x="474" y="22" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#DCDAD2">3. KEY AUDIT LOG</text>
+    <text x="474" y="42" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#F0EFEB">KMS / Vault / age</text>
+    <text x="474" y="59" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#B0AFA9">who decrypted &amp; when</text>
+    <!-- Arrow -->
+    <line x1="658" y1="37" x2="684" y2="37" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arrDark2)"/>
+    <!-- Step 4 -->
+    <polygon points="690,0 874,0 884,10 884,74 700,74 690,64" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1"/>
+    <text x="704" y="22" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">4. DEPLOY DECRYPT</text>
+    <text x="704" y="42" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#1C1C1A">CI/CD · Flux · Argo</text>
+    <text x="704" y="59" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#6A6963">runtime memory only</text>
+  </g>
+
+  <!-- Mini Git Diff Preview Box -->
+  <g transform="translate(38,366)">
+    <rect x="0" y="0" width="884" height="44" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="0.9"/>
+    <rect x="0" y="0" width="126" height="44" fill="#1C1C1A"/>
+    <text x="63" y="20" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" font-weight="700" fill="#F0EFEB">GIT DIFF PREVIEW</text>
+    <text x="63" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8" fill="#B0AFA9">secrets.yaml</text>
+
+    <text x="142" y="17" font-family="DejaVu Sans Mono, monospace" font-size="9.8" fill="#6A6963">  db_host: ENC[AES256_GCM,data:k9X2pQ==]  <tspan fill="#8F8E88">(unchanged)</tspan></text>
+    <text x="142" y="33" font-family="DejaVu Sans Mono, monospace" font-size="9.8" fill="#1C1C1A" font-weight="700">- api_key: ENC[AES256_GCM,data:old8rT==]  <tspan fill="#4A4944" font-weight="400">→  + api_key: ENC[AES256_GCM,data:new4vK==]</tspan></text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="38" y1="422" x2="922" y2="422" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="38" y="437" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#8F8E88" letter-spacing="0.9">WORKFLOW COMPARISON · GITOPS SECRETS GOVERNANCE · SOURCE: GETSOPS.IO</text>
+  <text x="922" y="437" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#8F8E88" letter-spacing="0.8">FIG 02</text>
+</svg>

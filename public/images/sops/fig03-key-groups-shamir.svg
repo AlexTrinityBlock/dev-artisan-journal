@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470">
+  <defs>
+    <marker id="arrDark3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#1C1C1A"/>
+    </marker>
+    <marker id="arrFaint3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#B0AFA9"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="928" height="438" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="38" y="48" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#1C1C1A">Key groups and Shamir thresholds enforce quorum decryption</text>
+  <text x="38" y="68" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#6A6963">key_groups with shamir_threshold: 2 · any 2 of 3 independent groups reconstruct the DEK</text>
+  <line x1="38" y1="84" x2="922" y2="84" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Column headers -->
+  <text x="38" y="108" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#6A6963" letter-spacing="1.1">01 · KEY GROUPS (n = 3)</text>
+  <text x="394" y="108" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#6A6963" letter-spacing="1.1">02 · THRESHOLD GATE (k = 2)</text>
+  <text x="694" y="108" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#6A6963" letter-spacing="1.1">03 · DEK RECONSTRUCTION</text>
+
+  <!-- Group 1 (Active Share 1) -->
+  <g transform="translate(38,122)">
+    <polygon points="0,0 264,0 276,12 276,74 12,74 0,62" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+    <rect x="0" y="0" width="6" height="62" fill="#1C1C1A"/>
+    <text x="20" y="22" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">GROUP 01 · CLOUD KMS</text>
+    <text x="20" y="41" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#4A4944">aws-kms: arn:aws:kms:us-east-1:...</text>
+    <text x="20" y="59" font-family="DejaVu Sans Mono, monospace" font-size="8.8" fill="#6A6963">ROLE: primary CI/CD &amp; cluster</text>
+    <rect x="206" y="10" width="58" height="17" fill="#1C1C1A"/>
+    <text x="235" y="22" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#F0EFEB">SHARE 1</text>
+  </g>
+
+  <!-- Group 2 (Active Share 2) -->
+  <g transform="translate(38,216)">
+    <polygon points="0,0 264,0 276,12 276,74 12,74 0,62" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+    <rect x="0" y="0" width="6" height="62" fill="#4A4944"/>
+    <text x="20" y="22" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">GROUP 02 · SECURITY TEAM</text>
+    <text x="20" y="41" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#4A4944">age: age1sec9x2p...q7l4</text>
+    <text x="20" y="59" font-family="DejaVu Sans Mono, monospace" font-size="8.8" fill="#6A6963">ROLE: hardware-backed approval</text>
+    <rect x="206" y="10" width="58" height="17" fill="#4A4944"/>
+    <text x="235" y="22" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" font-weight="700" fill="#F0EFEB">SHARE 2</text>
+  </g>
+
+  <!-- Group 3 (Standby Share 3) -->
+  <g transform="translate(38,310)">
+    <polygon points="0,0 264,0 276,12 276,74 12,74 0,62" fill="#E8E7E1" stroke="#B0AFA9" stroke-width="0.9" stroke-dasharray="4 3"/>
+    <text x="20" y="22" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#6A6963">GROUP 03 · SRE BREAK-GLASS</text>
+    <text x="20" y="41" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#6A6963">pgp: 4A8F 91C0 E2B3 77D1</text>
+    <text x="20" y="59" font-family="DejaVu Sans Mono, monospace" font-size="8.8" fill="#8F8E88">ROLE: offline recovery / standby</text>
+    <rect x="202" y="10" width="62" height="17" fill="none" stroke="#8F8E88" stroke-width="0.8"/>
+    <text x="233" y="22" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.2" fill="#6A6963">STANDBY</text>
+  </g>
+
+  <!-- Connectors from Groups to Shamir Gate -->
+  <path d="M 314 159 L 366 159 L 366 232 L 398 232" fill="none" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrDark3)"/>
+  <circle cx="314" cy="159" r="3" fill="#1C1C1A"/>
+  <text x="342" y="151" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#1C1C1A">✓</text>
+
+  <line x1="314" y1="253" x2="398" y2="253" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrDark3)"/>
+  <circle cx="314" cy="253" r="3" fill="#1C1C1A"/>
+  <text x="342" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#1C1C1A">✓</text>
+
+  <path d="M 314 347 L 366 347 L 366 274 L 398 274" fill="none" stroke="#B0AFA9" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrFaint3)"/>
+  <circle cx="314" cy="347" r="3" fill="#F0EFEB" stroke="#B0AFA9" stroke-width="1.1"/>
+  <text x="342" y="361" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8" fill="#8F8E88">optional</text>
+
+  <!-- Center: Shamir Threshold Gate (Dark Card) -->
+  <g transform="translate(406,178)">
+    <polygon points="0,0 198,0 214,16 214,150 16,150 0,134" fill="#1C1C1A"/>
+    <text x="107" y="28" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#B0AFA9" letter-spacing="1.2">SHAMIR QUORUM</text>
+    <line x1="20" y1="38" x2="194" y2="38" stroke="#3E3D38" stroke-width="0.8"/>
+    <text x="107" y="76" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#F0EFEB">2 / 3</text>
+    <text x="107" y="96" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.2" fill="#C6C5BF">shamir_threshold: 2</text>
+    <rect x="28" y="110" width="158" height="24" fill="#2A2925" stroke="#6A6963" stroke-width="0.8"/>
+    <text x="107" y="126" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.6" fill="#F0EFEB">LAGRANGE INTERPOLATION</text>
+  </g>
+
+  <!-- Arrow Center -> Right -->
+  <line x1="620" y1="253" x2="684" y2="253" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrDark3)"/>
+  <text x="652" y="242" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.5" fill="#4A4944">RECOMBINE</text>
+
+  <!-- Right: Reconstructed DEK & Verify Pipeline -->
+  <g transform="translate(692,138)">
+    <rect x="0" y="0" width="230" height="58" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.1"/>
+    <text x="115" y="24" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">Reconstructed DEK</text>
+    <text x="115" y="42" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.8" fill="#6A6963">256-bit key in memory only</text>
+
+    <line x1="115" y1="58" x2="115" y2="82" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrDark3)"/>
+
+    <rect x="0" y="88" width="230" height="58" fill="#FFFFFF" stroke="#4A4944" stroke-width="1"/>
+    <text x="115" y="112" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#1C1C1A">Verify SHA-512 MAC</text>
+    <text x="115" y="130" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.8" fill="#6A6963">rejects tampering / drift</text>
+
+    <line x1="115" y1="146" x2="115" y2="170" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arrDark3)"/>
+
+    <rect x="0" y="176" width="230" height="58" fill="#1C1C1A"/>
+    <text x="115" y="200" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#F0EFEB">Plaintext Values</text>
+    <text x="115" y="218" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.8" fill="#B0AFA9">injected to process runtime</text>
+  </g>
+
+  <!-- Callout strip at bottom -->
+  <rect x="38" y="398" width="884" height="24" fill="#E8E7E1" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="480" y="414" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#4A4944">SECURITY PROPERTY: 1 compromised key reveals 0 bytes of the DEK · rotation via <tspan font-weight="700" fill="#1C1C1A">sops updatekeys</tspan> keeps quorum intact</text>
+
+  <!-- Footer -->
+  <line x1="38" y1="434" x2="922" y2="434" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="38" y="449" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#8F8E88" letter-spacing="0.9">KEY ARCHITECTURE · SHAMIR THRESHOLD &amp; KEY GROUPS · SOURCE: GITHUB.COM/GETSOPS/SOPS</text>
+  <text x="922" y="449" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#8F8E88" letter-spacing="0.8">FIG 03</text>
+</svg>
