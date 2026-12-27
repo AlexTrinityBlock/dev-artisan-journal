@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 310" width="880" height="310">
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5L6.5 4L1 6.5" fill="none" stroke="#4A4944" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-d" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5L6.5 4L1 6.5" fill="none" stroke="#1C1C1A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="310" fill="#F8F9FA"/>
+  <rect x="0.5" y="0.5" width="879" height="309" fill="none" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="32" y="30" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#111827" letter-spacing="-0.2">Six-stage workflow separates frozen tests from the fresh rewrite</text>
+  <text x="32" y="47" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.2" font-weight="600" fill="#6B7280" letter-spacing="0.8">ISOLATED WORKTREE · LOCKED BASELINE · ANTI-CHEATING CONTEXT BOUNDARY</text>
+  <line x1="32" y1="56" x2="848" y2="56" stroke="#D1D5DB" stroke-width="0.8"/>
+
+  <!-- Side A label -->
+  <circle cx="37" cy="68.5" r="2.8" fill="#6B7280"/>
+  <text x="45" y="72" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#4B5563" letter-spacing="0.7">FROZEN TEST SIDE  ·  LOCKED BEFORE REWRITE</text>
+
+  <!-- Isolation boundary -->
+  <line x1="32" y1="168" x2="848" y2="168" stroke="#111827" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <rect x="215" y="159" width="450" height="18" rx="2" fill="#111827"/>
+  <text x="440" y="171.2" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#F8F9FA" letter-spacing="0.6">ISOLATION WALL  ·  ORIGINAL TESTS &amp; HISTORY HIDDEN FROM REWRITE CONTEXT</text>
+
+  <!-- Clean left-gutter transition arrow from Row 1 to Row 2 (zero text overlap) -->
+  <path d="M 32 115 L 18 115 L 18 235 L 28 235" fill="none" stroke="#1C1C1A" stroke-width="1.15" stroke-dasharray="3 2.5" marker-end="url(#arr-d)"/>
+  <circle cx="32" cy="115" r="2.3" fill="#4A4944"/>
+
+  <!-- Side B label -->
+  <circle cx="37" cy="188.5" r="2.8" fill="#111827"/>
+  <text x="45" y="192" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#111827" letter-spacing="0.7">FRESH REWRITE &amp; VERIFICATION SIDE  ·  NO ORIGINAL TESTS</text>
+
+  
+  <rect x="32" y="78" width="256" height="74" rx="2" fill="#F8F9FA" stroke="#C6C5BF" stroke-width="0.9"/>
+  <rect x="44" y="89" width="26" height="16" rx="1.5" fill="#E5E7EB"/>
+  <text x="57" y="100.5" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1F2937">01</text>
+  <g transform="translate(262,90)" style="color:#4A4944"><path d="M4 3v8M4 7h5a2 2 0 0 0 2-2V3M4 11a1.5 1.5 0 1 0 0 .01M11 3a1.5 1.5 0 1 0 0 .01" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+  <text x="78" y="101.5" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#111827">Isolated Worktree</text>
+  <line x1="44" y1="112" x2="276" y2="112" stroke="#E5E7EB" stroke-width="0.7"/>
+  <text x="44" y="127" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#374151">Branch nanolize/input-&lt;id&gt;</text>
+  <text x="44" y="142" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.5" fill="#6B7280">Clean snapshot, zero edits to main</text>
+  <line x1="291" y1="115" x2="308" y2="115" stroke="#4A4944" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="312" y="78" width="256" height="74" rx="2" fill="#F8F9FA" stroke="#C6C5BF" stroke-width="0.9"/>
+  <rect x="324" y="89" width="26" height="16" rx="1.5" fill="#E5E7EB"/>
+  <text x="337" y="100.5" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1F2937">02</text>
+  <g transform="translate(542,90)" style="color:#4A4944"><rect x="2" y="3" width="10" height="8" rx="1" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M5 3v8M9 3v8M2 7h10" stroke="currentColor" stroke-width="1.1"/></g>
+  <text x="358" y="101.5" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#111827">Static Evidence &amp; Map</text>
+  <line x1="324" y1="112" x2="556" y2="112" stroke="#E5E7EB" stroke-width="0.7"/>
+  <text x="324" y="127" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#374151">AST graph &amp; capability tree</text>
+  <text x="324" y="142" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.5" fill="#6B7280">Core foundations locked as required</text>
+  <line x1="571" y1="115" x2="588" y2="115" stroke="#4A4944" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="592" y="78" width="256" height="74" rx="2" fill="#F8F9FA" stroke="#C6C5BF" stroke-width="0.9"/>
+  <rect x="604" y="89" width="26" height="16" rx="1.5" fill="#E5E7EB"/>
+  <text x="617" y="100.5" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1F2937">03</text>
+  <g transform="translate(822,90)" style="color:#4A4944"><rect x="3" y="6.5" width="8" height="5.5" rx="1" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M4.8 6.5V4.8a2.2 2.2 0 0 1 4.4 0v1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/></g>
+  <text x="638" y="101.5" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#111827">Frozen Baseline Tests</text>
+  <line x1="604" y1="112" x2="836" y2="112" stroke="#E5E7EB" stroke-width="0.7"/>
+  <text x="604" y="127" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#374151">Behavior checks frozen before rewrite</text>
+  <text x="604" y="142" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.5" fill="#6B7280">Pass rate recorded as acceptance gate</text>
+  
+  <rect x="32" y="198" width="256" height="74" rx="2" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="44" y="209" width="26" height="16" rx="1.5" fill="#1C1C1A"/>
+  <text x="57" y="220.5" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">04</text>
+  <g transform="translate(262,210)" style="color:#1C1C1A"><path d="M7 1.8l1.2 3.2L11.4 6.2 8.2 7.4 7 10.6 5.8 7.4 2.6 6.2l3.2-1.2L7 1.8z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" fill="none"/></g>
+  <text x="78" y="221.5" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#111827">Fresh Rewrite Context</text>
+  <line x1="44" y1="232" x2="276" y2="232" stroke="#E5E7EB" stroke-width="0.7"/>
+  <text x="44" y="247" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#374151">50% token target, blank agent session</text>
+  <text x="44" y="262" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.5" fill="#6B7280">Cannot inspect original test assertions</text>
+  <line x1="291" y1="235" x2="308" y2="235" stroke="#4A4944" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="312" y="198" width="256" height="74" rx="2" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="324" y="209" width="26" height="16" rx="1.5" fill="#1C1C1A"/>
+  <text x="337" y="220.5" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">05</text>
+  <g transform="translate(542,210)" style="color:#1C1C1A"><path d="M7 1.8l4.5 1.7v3.4c0 2.7-1.9 4.7-4.5 5.6-2.6-.9-4.5-2.9-4.5-5.6V3.5L7 1.8z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/><path d="M5 7l1.4 1.4L9.2 5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+  <text x="358" y="221.5" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#111827">Separate Verify &amp; Repair</text>
+  <line x1="324" y1="232" x2="556" y2="232" stroke="#E5E7EB" stroke-width="0.7"/>
+  <text x="324" y="247" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#374151">Runs frozen checks + install checks</text>
+  <text x="324" y="262" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.5" fill="#6B7280">Targeted repair on failing contracts</text>
+  <line x1="571" y1="235" x2="588" y2="235" stroke="#4A4944" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="592" y="198" width="256" height="74" rx="2" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <rect x="604" y="209" width="26" height="16" rx="1.5" fill="#1C1C1A"/>
+  <text x="617" y="220.5" text-anchor="middle" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">06</text>
+  <g transform="translate(822,210)" style="color:#1C1C1A"><rect x="3" y="1.8" width="8" height="10.4" rx="1" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M5 5h4M5 7.5h4M5 10h2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></g>
+  <text x="638" y="221.5" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#111827">Disclosure Report</text>
+  <line x1="604" y1="232" x2="836" y2="232" stroke="#E5E7EB" stroke-width="0.7"/>
+  <text x="604" y="247" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#374151">Lent files, token overlap &amp; full diff</text>
+  <text x="604" y="262" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.5" fill="#6B7280">Auditable side-by-side reduction metrics</text>
+  
+
+  <line x1="32" y1="286" x2="848" y2="286" stroke="#D1D5DB" stroke-width="0.7"/>
+  <text x="32" y="299" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.6" font-weight="500" fill="#6B7280" letter-spacing="0.8">WORKFLOW ARCHITECTURE · NVLABS/NANOLIZE · STAGES 1–6</text>
+  <text x="848" y="299" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.6" font-weight="500" fill="#9CA3AF" letter-spacing="0.6">NVLABS.GITHUB.IO/NANOLIZE</text>
+</svg>

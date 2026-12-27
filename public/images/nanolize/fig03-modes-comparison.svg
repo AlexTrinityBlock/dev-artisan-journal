@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300">
+  <rect x="0" y="0" width="880" height="300" fill="#F8F9FA"/>
+  <rect x="0.5" y="0.5" width="879" height="299" fill="none" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="32" y="30" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#111827" letter-spacing="-0.2">Standard Repo Mode vs. Product Mode: choosing the right boundary</text>
+  <text x="32" y="47" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.0" font-weight="600" fill="#6B7280" letter-spacing="0.8">DUAL EXECUTION MODES · CAPABILITY PRESETS · SANDBOXED EVIDENCE &amp; ACCEPTANCE GATES</text>
+  <line x1="32" y1="56" x2="848" y2="56" stroke="#D1D5DB" stroke-width="0.8"/>
+
+  
+  <rect x="32" y="72" width="396" height="200" rx="2" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+  <rect x="32" y="72" width="396" height="3" fill="#6B7280"/>
+  <g transform="translate(398,87)" style="color:#4B5563"><rect x="2.2" y="2.5" width="9.6" height="9" rx="1.2" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M4.5 5.5h5M4.5 8h3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></g>
+  <text x="48" y="94" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.6" font-weight="700" fill="#6B7280" letter-spacing="0.8">MODE A  ·  STANDARD REPO</text>
+  <text x="48" y="112" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#111827">Library &amp; Codebase Rewriting</text>
+  <text x="48" y="126" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.5" fill="#6B7280">Target a repository's source tree with frozen tests</text>
+  
+  <line x1="48" y1="130" x2="412" y2="130" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="48" y="144" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">Scope Control</text>
+  <text x="412" y="144" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">scope=core  /  scope=all</text>
+  <line x1="48" y1="155" x2="412" y2="155" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="48" y="169" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">Feature Selection</text>
+  <text x="412" y="169" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">Interactive capability selector tree</text>
+  <line x1="48" y1="180" x2="412" y2="180" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="48" y="194" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">Verification Gate</text>
+  <text x="412" y="194" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">Frozen behavior checks + install checks</text>
+  <line x1="48" y1="205" x2="412" y2="205" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="48" y="219" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">Token Accounting</text>
+  <text x="412" y="219" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">tiktoken cl100k_base (excl. unchanged)</text>
+  <line x1="48" y1="230" x2="412" y2="230" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="48" y="244" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">Best Suited For</text>
+  <text x="412" y="244" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">Python packages, CLI tools, ML libraries</text>
+  
+  <rect x="452" y="72" width="396" height="200" rx="2" fill="#FFFFFF" stroke="#111827" stroke-width="1.3"/>
+  <rect x="452" y="72" width="396" height="3" fill="#111827"/>
+  <g transform="translate(818,87)" style="color:#111827"><path d="M7 1.8l5 2.7v5L7 12.2 2 9.5v-5L7 1.8z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/><path d="M2 4.5l5 2.7 5-2.7M7 7.2v5" stroke="currentColor" stroke-width="1.1"/></g>
+  <text x="468" y="94" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.6" font-weight="700" fill="#111827" letter-spacing="0.8">MODE B  ·  PRODUCT MODE</text>
+  <text x="468" y="112" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#111827">End-to-End Runtime Specialization</text>
+  <text x="468" y="126" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.5" fill="#6B7280">Strip a large app down to one observed workload</text>
+  
+  <line x1="468" y1="130" x2="832" y2="130" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="468" y="144" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">Workload Target</text>
+  <text x="832" y="144" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">product=video  (concrete user task)</text>
+  <line x1="468" y1="155" x2="832" y2="155" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="468" y="169" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">Dependency Tracing</text>
+  <text x="832" y="169" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">strace need set (executed paths only)</text>
+  <line x1="468" y1="180" x2="832" y2="180" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="468" y="194" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">Isolation Layer</text>
+  <text x="832" y="194" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">bubblewrap sandboxed execution</text>
+  <line x1="468" y1="205" x2="832" y2="205" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="468" y="219" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">Acceptance Modes</text>
+  <text x="832" y="219" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">accept=visual  /  accept=exact  /  tolerance</text>
+  <line x1="468" y1="230" x2="832" y2="230" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="468" y="244" font-family="'DejaVu Sans', 'Inter', system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">Size Sweeps</text>
+  <text x="832" y="244" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">sizes=one  /  sizes=all</text>
+
+  <line x1="440" y1="72" x2="440" y2="272" stroke="#D1D5DB" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+  <text x="32" y="289" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.5" font-weight="500" fill="#6B7280" letter-spacing="0.8">MODE COMPARISON · MONO EDITORIAL · NVLABS/NANOLIZE ARCHITECTURE</text>
+  <text x="848" y="289" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.5" font-weight="500" fill="#9CA3AF" letter-spacing="0.6">NVLABS.GITHUB.IO/NANOLIZE</text>
+</svg>

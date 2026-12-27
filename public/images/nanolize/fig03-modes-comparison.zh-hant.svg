@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300">
+  <rect x="0" y="0" width="880" height="300" fill="#F8F9FA"/>
+  <rect x="0.5" y="0.5" width="879" height="299" fill="none" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="32" y="30" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="15.5" font-weight="700" fill="#111827" letter-spacing="-0.2">標準儲存庫模式與產品模式：選擇合適的重寫邊界</text>
+  <text x="32" y="47" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.0" font-weight="600" fill="#6B7280" letter-spacing="0.8">雙重執行模式 · 能力範圍預設 · 沙盒證據追蹤與驗收門檻</text>
+  <line x1="32" y1="56" x2="848" y2="56" stroke="#D1D5DB" stroke-width="0.8"/>
+
+  
+  <rect x="32" y="72" width="396" height="200" rx="2" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+  <rect x="32" y="72" width="396" height="3" fill="#6B7280"/>
+  <g transform="translate(398,87)" style="color:#4B5563"><rect x="2.2" y="2.5" width="9.6" height="9" rx="1.2" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M4.5 5.5h5M4.5 8h3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></g>
+  <text x="48" y="94" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.6" font-weight="700" fill="#6B7280" letter-spacing="0.8">模式 A  ·  標準儲存庫模式</text>
+  <text x="48" y="112" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="700" fill="#111827">函式庫與原始碼重寫</text>
+  <text x="48" y="126" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.5" fill="#6B7280">針對整個儲存庫的原始碼樹，搭配凍結測試驗證</text>
+  
+  <line x1="48" y1="130" x2="412" y2="130" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="48" y="144" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">範圍控制</text>
+  <text x="412" y="144" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">scope=core  /  scope=all</text>
+  <line x1="48" y1="155" x2="412" y2="155" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="48" y="169" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">功能選取</text>
+  <text x="412" y="169" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">互動式能力選擇樹（Capability tree）</text>
+  <line x1="48" y1="180" x2="412" y2="180" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="48" y="194" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">驗證門檻</text>
+  <text x="412" y="194" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">凍結行為檢查 + 乾淨安裝測試</text>
+  <line x1="48" y1="205" x2="412" y2="205" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="48" y="219" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">Token 計算</text>
+  <text x="412" y="219" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">tiktoken cl100k_base（另註未變更檔）</text>
+  <line x1="48" y1="230" x2="412" y2="230" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="48" y="244" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">適用場景</text>
+  <text x="412" y="244" text-anchor="end" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.3" font-weight="700" fill="#111827">Python 套件、CLI 工具、ML 函式庫</text>
+  
+  <rect x="452" y="72" width="396" height="200" rx="2" fill="#FFFFFF" stroke="#111827" stroke-width="1.3"/>
+  <rect x="452" y="72" width="396" height="3" fill="#111827"/>
+  <g transform="translate(818,87)" style="color:#111827"><path d="M7 1.8l5 2.7v5L7 12.2 2 9.5v-5L7 1.8z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/><path d="M2 4.5l5 2.7 5-2.7M7 7.2v5" stroke="currentColor" stroke-width="1.1"/></g>
+  <text x="468" y="94" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.6" font-weight="700" fill="#111827" letter-spacing="0.8">模式 B  ·  產品模式</text>
+  <text x="468" y="112" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="700" fill="#111827">端到端執行期特化</text>
+  <text x="468" y="126" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.5" fill="#6B7280">依實際觀察到的單一任務裁剪大型應用程式</text>
+  
+  <line x1="468" y1="130" x2="832" y2="130" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="468" y="144" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">任務目標</text>
+  <text x="832" y="144" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">product=video（具體使用者工作負載）</text>
+  <line x1="468" y1="155" x2="832" y2="155" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="468" y="169" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">依賴追蹤</text>
+  <text x="832" y="169" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">strace 需求集合（僅保留實際執行路徑）</text>
+  <line x1="468" y1="180" x2="832" y2="180" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="468" y="194" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">隔離層</text>
+  <text x="832" y="194" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">bubblewrap 沙盒化執行環境</text>
+  <line x1="468" y1="205" x2="832" y2="205" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="468" y="219" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">驗收模式</text>
+  <text x="832" y="219" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">accept=visual  /  accept=exact  /  tolerance</text>
+  <line x1="468" y1="230" x2="832" y2="230" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="468" y="244" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">尺寸掃描</text>
+  <text x="832" y="244" text-anchor="end" font-family="'Noto Sans CJK TC', 'DejaVu Sans', sans-serif" font-size="9.3" font-weight="700" fill="#111827">sizes=one  /  sizes=all</text>
+
+  <line x1="440" y1="72" x2="440" y2="272" stroke="#D1D5DB" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+  <text x="32" y="289" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.5" font-weight="500" fill="#6B7280" letter-spacing="0.8">模式對比 · 單色編輯風格 · NVLABS/NANOLIZE 架構</text>
+  <text x="848" y="289" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.5" font-weight="500" fill="#9CA3AF" letter-spacing="0.6">NVLABS.GITHUB.IO/NANOLIZE</text>
+</svg>

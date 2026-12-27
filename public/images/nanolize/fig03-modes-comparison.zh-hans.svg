@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300">
+  <rect x="0" y="0" width="880" height="300" fill="#F8F9FA"/>
+  <rect x="0.5" y="0.5" width="879" height="299" fill="none" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="32" y="30" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="15.5" font-weight="700" fill="#111827" letter-spacing="-0.2">标准仓库模式与产品模式：选择合适的重写边界</text>
+  <text x="32" y="47" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.0" font-weight="600" fill="#6B7280" letter-spacing="0.8">双重执行模式 · 能力范围预设 · 沙盒证据追踪与验收门槛</text>
+  <line x1="32" y1="56" x2="848" y2="56" stroke="#D1D5DB" stroke-width="0.8"/>
+
+  
+  <rect x="32" y="72" width="396" height="200" rx="2" fill="#FFFFFF" stroke="#C6C5BF" stroke-width="1"/>
+  <rect x="32" y="72" width="396" height="3" fill="#6B7280"/>
+  <g transform="translate(398,87)" style="color:#4B5563"><rect x="2.2" y="2.5" width="9.6" height="9" rx="1.2" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M4.5 5.5h5M4.5 8h3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></g>
+  <text x="48" y="94" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.6" font-weight="700" fill="#6B7280" letter-spacing="0.8">模式 A  ·  标准仓库模式</text>
+  <text x="48" y="112" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="700" fill="#111827">函数库与源码重写</text>
+  <text x="48" y="126" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.5" fill="#6B7280">针对整个仓库的源码树，搭配冻结测试验证</text>
+  
+  <line x1="48" y1="130" x2="412" y2="130" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="48" y="144" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">范围控制</text>
+  <text x="412" y="144" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">scope=core  /  scope=all</text>
+  <line x1="48" y1="155" x2="412" y2="155" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="48" y="169" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">功能选取</text>
+  <text x="412" y="169" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">交互式能力选择树（Capability tree）</text>
+  <line x1="48" y1="180" x2="412" y2="180" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="48" y="194" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">验证门槛</text>
+  <text x="412" y="194" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">冻结行为检查 + 干净安装测试</text>
+  <line x1="48" y1="205" x2="412" y2="205" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="48" y="219" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">Token 计算</text>
+  <text x="412" y="219" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">tiktoken cl100k_base（另注未变更文件）</text>
+  <line x1="48" y1="230" x2="412" y2="230" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="48" y="244" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">适用场景</text>
+  <text x="412" y="244" text-anchor="end" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.3" font-weight="700" fill="#111827">Python 包、CLI 工具、ML 函数库</text>
+  
+  <rect x="452" y="72" width="396" height="200" rx="2" fill="#FFFFFF" stroke="#111827" stroke-width="1.3"/>
+  <rect x="452" y="72" width="396" height="3" fill="#111827"/>
+  <g transform="translate(818,87)" style="color:#111827"><path d="M7 1.8l5 2.7v5L7 12.2 2 9.5v-5L7 1.8z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/><path d="M2 4.5l5 2.7 5-2.7M7 7.2v5" stroke="currentColor" stroke-width="1.1"/></g>
+  <text x="468" y="94" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.6" font-weight="700" fill="#111827" letter-spacing="0.8">模式 B  ·  产品模式</text>
+  <text x="468" y="112" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="700" fill="#111827">端到端运行时特化</text>
+  <text x="468" y="126" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.5" fill="#6B7280">按实际观察到的单一任务裁剪大型应用程序</text>
+  
+  <line x1="468" y1="130" x2="832" y2="130" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="468" y="144" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">任务目标</text>
+  <text x="832" y="144" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">product=video（具体用户工作负载）</text>
+  <line x1="468" y1="155" x2="832" y2="155" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="468" y="169" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">依赖追踪</text>
+  <text x="832" y="169" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">strace 需求集合（仅保留实际执行路径）</text>
+  <line x1="468" y1="180" x2="832" y2="180" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="468" y="194" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">隔离层</text>
+  <text x="832" y="194" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">bubblewrap 沙盒化执行环境</text>
+  <line x1="468" y1="205" x2="832" y2="205" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="468" y="219" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">验收模式</text>
+  <text x="832" y="219" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="9.3" font-weight="700" fill="#111827">accept=visual  /  accept=exact  /  tolerance</text>
+  <line x1="468" y1="230" x2="832" y2="230" stroke="#E5E7EB" stroke-width="0.6"/>
+  <text x="468" y="244" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.6" font-weight="600" fill="#6B7280">尺寸扫描</text>
+  <text x="832" y="244" text-anchor="end" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="9.3" font-weight="700" fill="#111827">sizes=one  /  sizes=all</text>
+
+  <line x1="440" y1="72" x2="440" y2="272" stroke="#D1D5DB" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+  <text x="32" y="289" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.5" font-weight="500" fill="#6B7280" letter-spacing="0.8">模式对比 · 单色编辑风格 · NVLABS/NANOLIZE 架构</text>
+  <text x="848" y="289" text-anchor="end" font-family="'DejaVu Sans Mono', ui-monospace, monospace" font-size="8.5" font-weight="500" fill="#9CA3AF" letter-spacing="0.6">NVLABS.GITHUB.IO/NANOLIZE</text>
+</svg>
