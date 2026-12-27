@@ -46,7 +46,7 @@ author: "Alex.Hsiao"
 | **`clusterTrustBundle`** | 投射 X.509 信任束，供叢集工作負載進行 TLS（傳輸層安全性）／mTLS（雙向 TLS）驗證。 | Alpha v1.29 → **Stable v1.37** |
 | **`podCertificate`** | 投射由叢集簽署器核發的 Pod 專屬 X.509 用戶端／伺服器憑證。 | Alpha v1.34 → **Stable v1.37** |
 
-<figure class="mfig"><img src="/images/k8s-projected-volumes-serviceaccounttoken/fig01-projected-volume-anatomy.svg" alt="Kubernetes projected volume 結構圖：將 secret、downwardAPI、configMap、serviceAccountToken 與 clusterTrustBundle/podCertificate 合併投射至 /var/run/secrets/tokens/" width="960" height="500" loading="lazy" /><figcaption><strong>Projected volume 結構解剖。</strong> 多個來源——包含 <code>secret</code>、<code>downwardAPI</code>、<code>configMap</code>、<code>serviceAccountToken</code> 與 X.509 憑證來源——可合併掛載至 Pod 內的單一目錄（例如 <code>/var/run/secrets/tokens/</code>）。</figcaption></figure>
+<figure class="mfig"><img src="/images/k8s-projected-volumes-serviceaccounttoken/fig01-projected-volume-anatomy.zh-hant.svg" alt="Kubernetes projected volume 結構圖：將 secret、downwardAPI、configMap、serviceAccountToken 與 clusterTrustBundle/podCertificate 合併投射至 /var/run/secrets/tokens/" width="960" height="500" loading="lazy" /><figcaption><strong>Projected volume 結構解剖。</strong> 多個來源——包含 <code>secret</code>、<code>downwardAPI</code>、<code>configMap</code>、<code>serviceAccountToken</code> 與 X.509 憑證來源——可合併掛載至 Pod 內的單一目錄（例如 <code>/var/run/secrets/tokens/</code>）。</figcaption></figure>
 
 以下是一個結合 `secret`、`downwardAPI` 與 `configMap` 的精簡範例：
 
@@ -209,7 +209,7 @@ volumes:
 3. **無須重啟的原子切換：** kubelet 寫入新檔案後，會以原子方式更新符號連結（symlink）——就像幫你換好卡卻不用你搬房間，你的容器**不會**重啟。
 4. **應用程式必須定期重讀：** 這裡最容易讓人踩雷——**就算櫃檯把新卡塞進你口袋，如果你還是一直拿著「記在腦袋裡或貼在手背上的舊卡」去刷門，門鎖一樣會把你鎖在外面。** 由於磁碟上的權杖內容會更新，應用程式不能只在啟動時讀取一次就永久快取在記憶體中。Kubernetes 官方文件建議，多數場景下約**每 5 分鐘重新讀取一次**便已足夠。
 
-<figure class="mfig"><img src="/images/k8s-projected-volumes-serviceaccounttoken/fig02-token-rotation-lifecycle.svg" alt="四步驟 kubelet TokenRequest 權杖輪換流程與 0m 至 72m 時間軸，標示 80% TTL（48m）觸發更新與 12m 緩衝重疊期" width="960" height="450" loading="lazy" /><figcaption><strong>自動權杖輪換生命週期。</strong> 以預設 <code>expirationSeconds: 3600</code> 為例，kubelet 會在約 48 分鐘（80% TTL）透過 <code>TokenRequest</code> 更新權杖，確保舊 JWT 在 60 分鐘過期前有 12 分鐘的平滑切換視窗。</figcaption></figure>
+<figure class="mfig"><img src="/images/k8s-projected-volumes-serviceaccounttoken/fig02-token-rotation-lifecycle.zh-hant.svg" alt="四步驟 kubelet TokenRequest 權杖輪換流程與 0m 至 72m 時間軸，標示 80% TTL（48m）觸發更新與 12m 緩衝重疊期" width="960" height="450" loading="lazy" /><figcaption><strong>自動權杖輪換生命週期。</strong> 以預設 <code>expirationSeconds: 3600</code> 為例，kubelet 會在約 48 分鐘（80% TTL）透過 <code>TokenRequest</code> 更新權杖，確保舊 JWT 在 60 分鐘過期前有 12 分鐘的平滑切換視窗。</figcaption></figure>
 
 此外還有兩個正式環境不可忽略的安全細節：
 
@@ -238,7 +238,7 @@ volumes:
 
 攤開來看，這就是**「抄在便利貼上的永久備用家門鑰匙」**與**「現代化飯店房卡」**的差別：
 
-<figure class="mfig"><img src="/images/k8s-projected-volumes-serviceaccounttoken/fig03-legacy-vs-projected-security.svg" alt="舊版 Secret 權杖與新版 projected serviceAccountToken 的五大安全維度並排比較圖" width="960" height="476" loading="lazy" /><figcaption><strong>舊版 Secret 權杖與新版 <code>serviceAccountToken</code> 安全比較。</strong> 綁定式投射權杖在生命週期、受眾範圍、物件綁定、儲存媒介與輪換機制五個維度上全面縮小爆炸半徑。</figcaption></figure>
+<figure class="mfig"><img src="/images/k8s-projected-volumes-serviceaccounttoken/fig03-legacy-vs-projected-security.zh-hant.svg" alt="舊版 Secret 權杖與新版 projected serviceAccountToken 的五大安全維度並排比較圖" width="960" height="476" loading="lazy" /><figcaption><strong>舊版 Secret 權杖與新版 <code>serviceAccountToken</code> 安全比較。</strong> 綁定式投射權杖在生命週期、受眾範圍、物件綁定、儲存媒介與輪換機制五個維度上全面縮小爆炸半徑。</figcaption></figure>
 
 | 比較維度 | 舊版 `Secret` 權杖（`kubernetes.io/service-account-token`） | Projected `serviceAccountToken`（`TokenRequest` API） |
 | :--- | :--- | :--- |
