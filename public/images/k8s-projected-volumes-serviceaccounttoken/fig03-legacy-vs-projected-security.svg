@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="476" viewBox="0 0 960 476">
+  <!-- Card background -->
+  <rect width="960" height="476" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="928" height="444" rx="6" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Card Header -->
+  <text x="44" y="50" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="18" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">Projected Bound Tokens Eliminate Five Legacy Static-Secret Risks</text>
+  <text x="44" y="70" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" fill="#6A6963">Side-by-side security posture · legacy ServiceAccount Secret token vs projected serviceAccountToken</text>
+  <line x1="44" y1="84" x2="916" y2="84" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Left Column Header -->
+  <rect x="44" y="102" width="408" height="36" rx="4" fill="#E3E2DB" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="60" y="124" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#4A4944">LEGACY · STATIC SECRET TOKEN</text>
+  <text x="438" y="124" text-anchor="end" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9" fill="#6A6963">PRE-1.22 DEFAULT</text>
+
+  <!-- Right Column Header -->
+  <rect x="508" y="102" width="408" height="36" rx="4" fill="#1C1C1A"/>
+  <text x="524" y="124" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#F0EFEB">MODERN · PROJECTED BOUND TOKEN</text>
+  <text x="902" y="124" text-anchor="end" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9" fill="#B0AFA9">RECOMMENDED</text>
+
+  <!-- Comparison rows -->
+  
+      <!-- Subtle horizontal bridge rail -->
+      <line x1="452" y1="173" x2="508" y2="173" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="2 2"/>
+      <text x="480" y="168" text-anchor="middle" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="7.5" font-weight="700" letter-spacing="0.4" fill="#8F8E88">LIFETIME</text>
+
+      <!-- Legacy row card -->
+      <g>
+        <rect x="44" y="148" width="408" height="50" rx="4" fill="#F7F6F2" stroke="#D8D7D1" stroke-width="0.9"/>
+        <!-- Monochrome hollow X badge -->
+        <circle cx="70" cy="173" r="9" fill="none" stroke="#8F8E88" stroke-width="1"/>
+        <path d="M66.8,169.8 L73.2,176.2 M73.2,169.8 L66.8,176.2" stroke="#6A6963" stroke-width="1.2"/>
+        <text x="92" y="170" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#4A4944">Never expires</text>
+        <text x="92" y="186" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.2" fill="#8F8E88">Indefinite blast radius if leaked</text>
+      </g>
+
+      <!-- Modern row card -->
+      <g>
+        <rect x="508" y="148" width="408" height="50" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.05"/>
+        <!-- Monochrome solid check badge -->
+        <circle cx="534" cy="173" r="9" fill="#1C1C1A"/>
+        <path d="M529.8,173.3 L532.6,176.2 L538.4,169.9" fill="none" stroke="#F0EFEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="556" y="170" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">Time-bound TTL</text>
+        <text x="556" y="186" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.2" fill="#4A4944">Explicit expirationSeconds (e.g. 3600s)</text>
+      </g>
+    
+
+      <!-- Subtle horizontal bridge rail -->
+      <line x1="452" y1="231" x2="508" y2="231" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="2 2"/>
+      <text x="480" y="226" text-anchor="middle" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="7.5" font-weight="700" letter-spacing="0.4" fill="#8F8E88">AUDIENCE</text>
+
+      <!-- Legacy row card -->
+      <g>
+        <rect x="44" y="206" width="408" height="50" rx="4" fill="#F7F6F2" stroke="#D8D7D1" stroke-width="0.9"/>
+        <!-- Monochrome hollow X badge -->
+        <circle cx="70" cy="231" r="9" fill="none" stroke="#8F8E88" stroke-width="1"/>
+        <path d="M66.8,227.8 L73.2,234.2 M73.2,227.8 L66.8,234.2" stroke="#6A6963" stroke-width="1.2"/>
+        <text x="92" y="228" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#4A4944">No aud binding</text>
+        <text x="92" y="244" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.2" fill="#8F8E88">Replayable against any API consumer</text>
+      </g>
+
+      <!-- Modern row card -->
+      <g>
+        <rect x="508" y="206" width="408" height="50" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.05"/>
+        <!-- Monochrome solid check badge -->
+        <circle cx="534" cy="231" r="9" fill="#1C1C1A"/>
+        <path d="M529.8,231.3 L532.6,234.2 L538.4,227.9" fill="none" stroke="#F0EFEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="556" y="228" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">Audience-bound (aud)</text>
+        <text x="556" y="244" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.2" fill="#4A4944">Scoped strictly to target service / API</text>
+      </g>
+    
+
+      <!-- Subtle horizontal bridge rail -->
+      <line x1="452" y1="289" x2="508" y2="289" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="2 2"/>
+      <text x="480" y="284" text-anchor="middle" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="7.5" font-weight="700" letter-spacing="0.4" fill="#8F8E88">BINDING</text>
+
+      <!-- Legacy row card -->
+      <g>
+        <rect x="44" y="264" width="408" height="50" rx="4" fill="#F7F6F2" stroke="#D8D7D1" stroke-width="0.9"/>
+        <!-- Monochrome hollow X badge -->
+        <circle cx="70" cy="289" r="9" fill="none" stroke="#8F8E88" stroke-width="1"/>
+        <path d="M66.8,285.8 L73.2,292.2 M73.2,285.8 L66.8,292.2" stroke="#6A6963" stroke-width="1.2"/>
+        <text x="92" y="286" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#4A4944">Unbound to Pod</text>
+        <text x="92" y="302" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.2" fill="#8F8E88">Remains valid even after Pod deletion</text>
+      </g>
+
+      <!-- Modern row card -->
+      <g>
+        <rect x="508" y="264" width="408" height="50" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.05"/>
+        <!-- Monochrome solid check badge -->
+        <circle cx="534" cy="289" r="9" fill="#1C1C1A"/>
+        <path d="M529.8,289.3 L532.6,292.2 L538.4,285.9" fill="none" stroke="#F0EFEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="556" y="286" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">Pod / SA object-bound</text>
+        <text x="556" y="302" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.2" fill="#4A4944">Invalidated when bound Pod terminates</text>
+      </g>
+    
+
+      <!-- Subtle horizontal bridge rail -->
+      <line x1="452" y1="347" x2="508" y2="347" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="2 2"/>
+      <text x="480" y="342" text-anchor="middle" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="7.5" font-weight="700" letter-spacing="0.4" fill="#8F8E88">STORAGE</text>
+
+      <!-- Legacy row card -->
+      <g>
+        <rect x="44" y="322" width="408" height="50" rx="4" fill="#F7F6F2" stroke="#D8D7D1" stroke-width="0.9"/>
+        <!-- Monochrome hollow X badge -->
+        <circle cx="70" cy="347" r="9" fill="none" stroke="#8F8E88" stroke-width="1"/>
+        <path d="M66.8,343.8 L73.2,350.2 M73.2,343.8 L66.8,350.2" stroke="#6A6963" stroke-width="1.2"/>
+        <text x="92" y="344" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#4A4944">Static etcd Secret</text>
+        <text x="92" y="360" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.2" fill="#8F8E88">Exposed to anyone with Secret read RBAC</text>
+      </g>
+
+      <!-- Modern row card -->
+      <g>
+        <rect x="508" y="322" width="408" height="50" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.05"/>
+        <!-- Monochrome solid check badge -->
+        <circle cx="534" cy="347" r="9" fill="#1C1C1A"/>
+        <path d="M529.8,347.3 L532.6,350.2 L538.4,343.9" fill="none" stroke="#F0EFEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="556" y="344" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">No static etcd Secret</text>
+        <text x="556" y="360" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.2" fill="#4A4944">Issued dynamically via TokenRequest API</text>
+      </g>
+    
+
+      <!-- Subtle horizontal bridge rail -->
+      <line x1="452" y1="405" x2="508" y2="405" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="2 2"/>
+      <text x="480" y="400" text-anchor="middle" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="7.5" font-weight="700" letter-spacing="0.4" fill="#8F8E88">ROTATION</text>
+
+      <!-- Legacy row card -->
+      <g>
+        <rect x="44" y="380" width="408" height="50" rx="4" fill="#F7F6F2" stroke="#D8D7D1" stroke-width="0.9"/>
+        <!-- Monochrome hollow X badge -->
+        <circle cx="70" cy="405" r="9" fill="none" stroke="#8F8E88" stroke-width="1"/>
+        <path d="M66.8,401.8 L73.2,408.2 M73.2,401.8 L66.8,408.2" stroke="#6A6963" stroke-width="1.2"/>
+        <text x="92" y="402" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#4A4944">Manual rotation only</text>
+        <text x="92" y="418" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.2" fill="#8F8E88">Requires operator script or pod restart</text>
+      </g>
+
+      <!-- Modern row card -->
+      <g>
+        <rect x="508" y="380" width="408" height="50" rx="4" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="1.05"/>
+        <!-- Monochrome solid check badge -->
+        <circle cx="534" cy="405" r="9" fill="#1C1C1A"/>
+        <path d="M529.8,405.3 L532.6,408.2 L538.4,401.9" fill="none" stroke="#F0EFEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="556" y="402" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#1C1C1A">Auto-rotated by kubelet</text>
+        <text x="556" y="418" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="10.2" fill="#4A4944">Refreshed at 80% TTL or 24h cap</text>
+      </g>
+    
+
+  <!-- Footer Source Line -->
+  <line x1="44" y1="436" x2="916" y2="436" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="44" y="452" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9" font-weight="500" letter-spacing="0.9" fill="#8F8E88">COMPARISON · SERVICEACCOUNT TOKEN SECURITY · KUBERNETES V1.22+ (BOUND SERVICE ACCOUNT TOKEN VOLUME)</text>
+</svg>

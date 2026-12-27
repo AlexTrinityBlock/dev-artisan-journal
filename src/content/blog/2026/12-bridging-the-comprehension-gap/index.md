@@ -1,5 +1,5 @@
 ---
-title: "The Last Urgent Work: Bridging the Comprehension Gap in an Era of AI-Generated Knowledge"
+title: "The Last Urgent Work: Bridging the Comprehension Gap — When AI Advances Every Field Beyond Human Understanding"
 description: "When AI-assisted formal proofs and preprints outrun human understanding, the most urgent human craft left is building bridges—turning dense breakthroughs into intuition, calm interfaces, and accessible learning tools with AI Coding."
 pubDate: 2026-12-27T07:10:00+01:00
 category: "AI"
@@ -12,11 +12,13 @@ featured: false
 author: "Alex.Hsiao"
 ---
 
-# The Last Urgent Work: Bridging the Comprehension Gap in an Era of AI-Generated Knowledge
+# The Last Urgent Work: Bridging the Comprehension Gap — When AI Advances Every Field Beyond Human Understanding
 
 Something quiet and irreversible crossed a threshold in the final weeks of 2026. For decades, we imagined artificial intelligence arriving as a better search engine, a faster coder, or a tireless assistant summarizing papers humans had already written. Instead, the bottleneck flipped overnight. Machine-assisted discovery began producing frontier mathematics faster than the human community can read, digest, or teach it.
 
 <p class="mfig-source-note"><strong>Primary Sources:</strong> Formal proof repository: <a href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener noreferrer">anthropics/formal-math</a> · Research archive: <a href="https://github.com/openai/math" target="_blank" rel="noopener noreferrer">openai/math</a> · Preprint: <a href="https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026" target="_blank" rel="noopener noreferrer">Arithmetic tensor geometry</a> (December 11, 2026).</p>
+
+<figure class="mfig"><img src="/images/bridging-the-comprehension-gap/fig00-plexus-bridge-art.svg" alt="Panoramic monochrome Plexus Low-poly editorial artwork depicting a dense crystalline cluster on the left connected by a delicate suspended geometric truss bridge to a calm open radial prism on the right" width="840" height="280" loading="lazy" /><figcaption>Editorial plate: From dense cross-domain frontier output (left) across a minimalist Plexus Low-poly truss bridge toward calm, shared human understanding (right).</figcaption></figure>
 
 ## 1. Two Late-2026 Signals That Flipped the Bottleneck
 

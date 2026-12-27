@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450">
+  <defs>
+    <marker id="arrowMid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#4A4944"/>
+    </marker>
+    <marker id="arrowBlk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1C1C1A"/>
+    </marker>
+    <pattern id="diagHatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#C6C5BF" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Card background -->
+  <rect width="960" height="450" fill="#F0EFEB"/>
+  <rect x="16" y="16" width="928" height="418" rx="6" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Card Header -->
+  <text x="44" y="50" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="18" font-weight="700" letter-spacing="-0.3" fill="#1C1C1A">kubelet Rotates Bound Tokens at 80% TTL Before Expiry</text>
+  <text x="44" y="70" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="11.5" fill="#6A6963">expirationSeconds: 3600 (60 min) · proactive refresh at 48 min · 12 min dual-validity overlap window</text>
+  <line x1="44" y1="84" x2="916" y2="84" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Top 4 lifecycle steps -->
+  
+      <g>
+        <rect x="44" y="104" width="206" height="68" rx="4" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="0.9"/>
+        <text x="58" y="124" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9" font-weight="700" letter-spacing="0.8" fill="#8F8E88">STEP 01</text>
+        <text x="58" y="143" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">TokenRequest API</text>
+        <text x="58" y="160" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="8.6" fill="#4A4944">JWT issued · aud + exp: 3600s</text>
+      </g>
+      <line x1="250" y1="138" x2="264" y2="138" stroke="#4A4944" stroke-width="1.2" marker-end="url(#arrowMid)"/>
+    
+
+      <g>
+        <rect x="266" y="104" width="206" height="68" rx="4" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="0.9"/>
+        <text x="280" y="124" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9" font-weight="700" letter-spacing="0.8" fill="#8F8E88">STEP 02</text>
+        <text x="280" y="143" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Initial Mount</text>
+        <text x="280" y="160" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="8.6" fill="#4A4944">kubelet writes /tokens/token</text>
+      </g>
+      <line x1="472" y1="138" x2="486" y2="138" stroke="#4A4944" stroke-width="1.2" marker-end="url(#arrowMid)"/>
+    
+
+      <g>
+        <rect x="488" y="104" width="206" height="68" rx="4" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1.3"/>
+        <text x="502" y="124" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9" font-weight="700" letter-spacing="0.8" fill="#8F8E88">STEP 03</text>
+        <text x="502" y="143" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#F0EFEB">80% TTL Refresh</text>
+        <text x="502" y="160" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="8.6" fill="#DCDAD2">48 min · proactive re-issue</text>
+      </g>
+      <line x1="694" y1="138" x2="708" y2="138" stroke="#4A4944" stroke-width="1.2" marker-end="url(#arrowMid)"/>
+    
+
+      <g>
+        <rect x="710" y="104" width="206" height="68" rx="4" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="0.9"/>
+        <text x="724" y="124" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9" font-weight="700" letter-spacing="0.8" fill="#8F8E88">STEP 04</text>
+        <text x="724" y="143" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#1C1C1A">Atomic Swap</text>
+        <text x="724" y="160" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="8.6" fill="#4A4944">updated before 60 min expiry</text>
+      </g>
+      
+    
+
+  <!-- Overlap grace band (48m to 60m) -->
+  <rect x="624" y="200" width="132" height="122" fill="url(#diagHatch)" opacity="0.65"/>
+  <rect x="624" y="198" width="132" height="18" fill="#1C1C1A" rx="2"/>
+  <text x="690" y="210" text-anchor="middle" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="8.2" font-weight="700" letter-spacing="0.4" fill="#F0EFEB">12m GRACE OVERLAP</text>
+
+  <!-- Token #1 bar (0m - 60m) -->
+  <rect x="96" y="232" width="660" height="24" rx="3" fill="#6A6963"/>
+  <text x="118" y="248" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="10" font-weight="700" fill="#F0EFEB">TOKEN #1  (valid 0m → 60m)</text>
+
+  <!-- Vertical marker at 48m (80% TTL) -->
+  <line x1="624" y1="216" x2="624" y2="338" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <!-- Vertical marker at 60m (100% TTL) -->
+  <line x1="756" y1="216" x2="756" y2="338" stroke="#6A6963" stroke-width="1.1" stroke-dasharray="3 2"/>
+
+  <!-- Main Timeline Axis -->
+  <line x1="76" y1="278" x2="904" y2="278" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arrowBlk)"/>
+  
+      <line x1="96" y1="273" x2="96" y2="283" stroke="#8F8E88" stroke-width="0.9"/>
+      <text x="96" y="301" text-anchor="middle" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9.5" font-weight="500" fill="#6A6963">0m</text>
+    
+
+      <line x1="228" y1="273" x2="228" y2="283" stroke="#8F8E88" stroke-width="0.9"/>
+      <text x="228" y="301" text-anchor="middle" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9.5" font-weight="500" fill="#6A6963">12m</text>
+    
+
+      <line x1="360" y1="273" x2="360" y2="283" stroke="#8F8E88" stroke-width="0.9"/>
+      <text x="360" y="301" text-anchor="middle" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9.5" font-weight="500" fill="#6A6963">24m</text>
+    
+
+      <line x1="492" y1="273" x2="492" y2="283" stroke="#8F8E88" stroke-width="0.9"/>
+      <text x="492" y="301" text-anchor="middle" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9.5" font-weight="500" fill="#6A6963">36m</text>
+    
+
+      <line x1="624" y1="270" x2="624" y2="286" stroke="#1C1C1A" stroke-width="1.3"/>
+      <text x="624" y="301" text-anchor="middle" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">48m</text>
+    
+
+      <line x1="756" y1="270" x2="756" y2="286" stroke="#1C1C1A" stroke-width="1.3"/>
+      <text x="756" y="301" text-anchor="middle" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">60m</text>
+    
+
+      <line x1="888" y1="273" x2="888" y2="283" stroke="#8F8E88" stroke-width="0.9"/>
+      <text x="888" y="301" text-anchor="middle" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9.5" font-weight="500" fill="#6A6963">72m</text>
+    
+
+  <!-- Hero rotation dot on axis at 48m -->
+  <circle cx="624" cy="278" r="8.2" fill="none" stroke="#1C1C1A" stroke-width="1"/>
+  <circle cx="624" cy="278" r="4.6" fill="#1C1C1A"/>
+
+  <!-- Token #2 bar (48m -> 72m+) -->
+  <rect x="624" y="310" width="264" height="24" rx="3" fill="#1C1C1A"/>
+  <text x="640.5" y="326" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="10" font-weight="700" fill="#F0EFEB">TOKEN #2  (active → 108m)</text>
+  <line x1="892" y1="322" x2="908" y2="322" stroke="#1C1C1A" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arrowBlk)"/>
+
+  <!-- Annotation captions below timeline -->
+  <text x="616" y="353" text-anchor="end" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9" font-weight="700" fill="#1C1C1A">← 80% TTL (48m) · kubelet rotates</text>
+  <text x="764" y="353" text-anchor="start" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9" fill="#6A6963">100% TTL (60m) · #1 expires →</text>
+
+  <!-- Bottom rule bar -->
+  <rect x="44" y="370" width="872" height="32" rx="4" fill="#F7F6F2" stroke="#C6C5BF" stroke-width="0.9"/>
+  <text x="58" y="390" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9.5" font-weight="700" fill="#1C1C1A">TRIGGER RULE:</text>
+  <text x="154" y="390" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9.5" fill="#4A4944">min(80% × expirationSeconds, 24h)  ·  App must re-read the token file on disk before expiry</text>
+
+  <!-- Footer Source Line -->
+  <text x="44" y="421" font-family="'DejaVu Sans Mono', 'DejaVu Sans', monospace" font-size="9" font-weight="500" letter-spacing="0.9" fill="#8F8E88">LIFECYCLE · KUBELET BOUND TOKEN ROTATION · KUBERNETES TOKENREQUEST API</text>
+</svg>

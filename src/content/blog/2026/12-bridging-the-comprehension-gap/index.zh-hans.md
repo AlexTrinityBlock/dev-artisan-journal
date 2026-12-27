@@ -1,10 +1,10 @@
 ---
-title: "最后的紧迫工作：拉平鸿沟——当 AI 推进数学的速度远超人类理解力"
+title: "最后的紧迫工作：拉平鸿沟——当 AI 推进全领域知识的速度远超人类理解力"
 description: "当 AI 辅助的形式化证明与研究预印本远超人类阅读速度，人类最紧迫且无可取代的工作，就是善用 AI Coding 搭建桥梁——把艰深系统转化为直觉、冷静易用的界面与低门槛学习工具。"
 pubDate: 2026-12-27T07:10:00+01:00
 category: "AI"
 tags: ["AI Philosophy", "Education", "Lean 4", "Mathematics", "UX Design", "AI Coding"]
-keywords: ["拉平鸿沟", "理解鸿沟", "AI 推进数学", "Lean 4", "黎曼猜想", "广义黎曼猜想", "Levent Alpöge", "anthropics/formal-math", "openai/math", "Arithmetic tensor geometry", "形式化验证与同行评审", "AI Coding", "教育成本"]
+keywords: ["拉平鸿沟", "理解鸿沟", "AI 推进全领域", "AI 推进知识", "Lean 4", "黎曼猜想", "广义黎曼猜想", "Levent Alpöge", "anthropics/formal-math", "openai/math", "Arithmetic tensor geometry", "形式化验证与同行评审", "AI Coding", "教育成本"]
 cardImage: "./cover.webp"
 cardImageAlt: "低多边形单色编辑风格封面图，象征跨越机器生成数学前线与人类理解力之间的几何桥梁"
 readTime: "9 分钟阅读"
@@ -12,11 +12,13 @@ featured: false
 author: "Alex.Hsiao"
 ---
 
-# 最后的紧迫工作：拉平鸿沟——当 AI 推进数学的速度远超人类理解力
+# 最后的紧迫工作：拉平鸿沟——当 AI 推进全领域知识的速度远超人类理解力
 
 2026 年的最后几周，一件安静却不可逆的事情跨过了临界点。过去几十年，我们总把人工智能想象成更快的搜索引擎、更勤劳的编程助手，或是帮我们摘要既有论文的工具。没想到，真正的瓶颈在一夜之间翻转了：机器辅助的科学发现，开始以前所未有的速度产出尖端数学，远远超过人类社群能阅读、消化与教学的极限。
 
 <p class="mfig-source-note"><strong>原始资料来源：</strong> 形式化证明仓库：<a href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener noreferrer">anthropics/formal-math</a> · 研究归档：<a href="https://github.com/openai/math" target="_blank" rel="noopener noreferrer">openai/math</a> · 预印本论文：<a href="https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026" target="_blank" rel="noopener noreferrer">Arithmetic tensor geometry</a>（2026 年 12 月 11 日）。</p>
+
+<figure class="mfig"><img src="/images/bridging-the-comprehension-gap/fig00-plexus-bridge-art.svg" alt="横幅单色 Plexus 低多边形编辑艺术图，左侧高密度结晶丛象征跨领域前线突破，经由中央极简悬索几何桁架桥，连接右侧通透平静的放射状棱镜，象征人类共同的理解" width="840" height="280" loading="lazy" /><figcaption>编辑艺术插图：从左侧高密度的跨领域 AI 前线产出，经过极简 Plexus 低多边形几何桥梁，转译至右侧通透、易于共享的人类理解。</figcaption></figure>
 
 ## 1. 让瓶颈翻转的两个 2026 年末信号
 
@@ -27,7 +29,7 @@ author: "Alex.Hsiao"
 
 我们不需要夸大或制造恐慌，就能看清眼前的结构现实：即便保留健康的审慎与等待同行评审，**人类当下最稀缺的资源，早已不是产出下一个候选证明，而是追上 AI 已经摆在桌上的知识。**
 
-<figure class="mfig"><img src="/images/bridging-the-comprehension-gap/fig01-comprehension-gap.svg" alt="单色编辑风格图表，描绘 AI 辅助形式化发现的指数增长曲线与人类理解吸收能力的线性曲线之间不断扩大的理解鸿沟" width="840" height="340" loading="lazy" /><figcaption>图 1：理解鸿沟（Comprehension Gap）。当形式化验证让科学发现远超人类阅读速度时，真正的系统瓶颈就从“找到答案”转移到“搭建让人类大脑能走过去的桥”。</figcaption></figure>
+<figure class="mfig"><img src="/images/bridging-the-comprehension-gap/fig01-comprehension-gap.zh-hans.svg" alt="单色编辑风格图表，描绘 AI 辅助形式化发现的指数增长曲线与人类理解吸收能力的线性曲线之间不断扩大的理解鸿沟" width="840" height="340" loading="lazy" /><figcaption>图 1：理解鸿沟（Comprehension Gap）。当形式化验证让科学发现远超人类阅读速度时，真正的系统瓶颈就从“找到答案”转移到“搭建让人类大脑能走过去的桥”。</figcaption></figure>
 
 ## 2. 通过机器验证，不等于人类已经理解
 

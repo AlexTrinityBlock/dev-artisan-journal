@@ -1,10 +1,10 @@
 ---
-title: "最後的緊迫工作：拉平鴻溝——當 AI 推進數學的速度遠超人類理解力"
+title: "最後的緊迫工作：拉平鴻溝——當 AI 推進全領域知識的速度遠超人類理解力"
 description: "當 AI 輔助的形式化證明與研究預印本遠超人類閱讀速度，人類最緊迫且無可取代的工作，就是善用 AI Coding 搭建橋樑——把艱深系統轉化為直覺、冷靜易用的介面與低門檻學習工具。"
 pubDate: 2026-12-27T07:10:00+01:00
 category: "AI"
 tags: ["AI Philosophy", "Education", "Lean 4", "Mathematics", "UX Design", "AI Coding"]
-keywords: ["拉平鴻溝", "理解鴻溝", "AI 推進數學", "Lean 4", "黎曼猜想", "廣義黎曼猜想", "Levent Alpöge", "anthropics/formal-math", "openai/math", "Arithmetic tensor geometry", "形式化驗證與同儕審查", "AI Coding", "教育成本"]
+keywords: ["拉平鴻溝", "理解鴻溝", "AI 推進全領域", "AI 推進知識", "Lean 4", "黎曼猜想", "廣義黎曼猜想", "Levent Alpöge", "anthropics/formal-math", "openai/math", "Arithmetic tensor geometry", "形式化驗證與同儕審查", "AI Coding", "教育成本"]
 cardImage: "./cover.webp"
 cardImageAlt: "低多邊形單色編輯風格封面圖，象徵跨越機器生成數學前線與人類理解力之間的幾何橋樑"
 readTime: "9 分鐘閱讀"
@@ -12,11 +12,13 @@ featured: false
 author: "Alex.Hsiao"
 ---
 
-# 最後的緊迫工作：拉平鴻溝——當 AI 推進數學的速度遠超人類理解力
+# 最後的緊迫工作：拉平鴻溝——當 AI 推進全領域知識的速度遠超人類理解力
 
 2026 年的最後幾週，一件安靜卻不可逆的事情跨過了臨界點。過去幾十年，我們總把人工智慧想像成更快的搜尋引擎、更勤勞的程式助手，或是幫我們摘要既有論文的工具。沒想到，真正的瓶頸在一夜之間翻轉了：機器輔助的科學發現，開始以前所未有的速度產出尖端數學，遠遠超過人類社群能閱讀、消化與教學的極限。
 
 <p class="mfig-source-note"><strong>原始資料來源：</strong> 形式化證明儲存庫：<a href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener noreferrer">anthropics/formal-math</a> · 研究歸檔：<a href="https://github.com/openai/math" target="_blank" rel="noopener noreferrer">openai/math</a> · 預印本論文：<a href="https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026" target="_blank" rel="noopener noreferrer">Arithmetic tensor geometry</a>（2026 年 12 月 11 日）。</p>
+
+<figure class="mfig"><img src="/images/bridging-the-comprehension-gap/fig00-plexus-bridge-art.svg" alt="橫幅單色 Plexus 低多邊形編輯藝術圖，左側高密度結晶叢象徵跨領域前線突破，經由中央極簡懸索幾何桁架橋，連結右側通透平靜的放射狀稜鏡，象徵人類共同的理解" width="840" height="280" loading="lazy" /><figcaption>編輯藝術插圖：從左側高密度的跨領域 AI 前線產出，經過極簡 Plexus 低多邊形幾何橋樑，轉譯至右側通透、易於共享的人類理解。</figcaption></figure>
 
 ## 1. 讓瓶頸翻轉的兩個 2026 年末訊號
 
@@ -27,7 +29,7 @@ author: "Alex.Hsiao"
 
 我們不需要誇大或製造恐慌，就能看清眼前的結構現實：即便保留健康的審慎與等待同儕審查，**人類當下最稀缺的資源，早已不是產出下一個候選證明，而是追上 AI 已經擺在桌上的知識。**
 
-<figure class="mfig"><img src="/images/bridging-the-comprehension-gap/fig01-comprehension-gap.svg" alt="單色編輯風格圖表，描繪 AI 輔助形式化發現的指數成長曲線與人類理解吸收能力的線性曲線之間不斷擴大的理解鴻溝" width="840" height="340" loading="lazy" /><figcaption>圖 1：理解鴻溝（Comprehension Gap）。當形式化驗證讓科學發現遠超人類閱讀速度時，真正的系統瓶頸就從「找到答案」轉移到「搭建讓人類腦袋能走過去的橋」。</figcaption></figure>
+<figure class="mfig"><img src="/images/bridging-the-comprehension-gap/fig01-comprehension-gap.zh-hant.svg" alt="單色編輯風格圖表，描繪 AI 輔助形式化發現的指數成長曲線與人類理解吸收能力的線性曲線之間不斷擴大的理解鴻溝" width="840" height="340" loading="lazy" /><figcaption>圖 1：理解鴻溝（Comprehension Gap）。當形式化驗證讓科學發現遠超人類閱讀速度時，真正的系統瓶頸就從「找到答案」轉移到「搭建讓人類腦袋能走過去的橋」。</figcaption></figure>
 
 ## 2. 通過機器驗證，不等於人類已經理解
 
