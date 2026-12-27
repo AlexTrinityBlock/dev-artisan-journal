@@ -87,6 +87,19 @@ MultiVerse 共收錄 **796 個任務**，劃分為四種設定，分別隔離單
 
 <figure class="mfig"><img src="/images/multiverse-tool-use-benchmark/official-main-results.avif" alt="MultiVerse 主要結果熱力圖，顯示 12 個模型在 5 種 Harness 與 4 種任務設定下的排名、平均值與標準差" width="996" height="462" loading="lazy" /><figcaption>圖 3：MultiVerse 驗證集官方成功率（3 次執行平均 ± 標準差），總平均對 <code>ST</code>、<code>IF</code>、<code>MT</code>、<code>MTIF</code> 等權加總。來源：<a href="https://arxiv.org/html/2611.37957" target="_blank" rel="noopener noreferrer">arXiv:2611.37957</a>。</figcaption></figure>
 
+> **圖 3 速查（白話對照）：**
+> - **四種任務設定（考什麼？）**
+>   - **`ST`（Single-Turn，單輪一次做完）**：把需求一次講清楚、沒漏資訊、也沒有額外規矩，就像「幫我查明天的行程並發信確認」——AI 直接把事情做對就好。
+>   - **`IF`（Instruction Following，單輪＋守規矩）**：資訊一樣給齊，但**多了流程與格式限制**（例如「修改前一定要先比對」「回覆只能列三點」）。結果對了但中途踩紅線，一樣判失敗。
+>   - **`MT`（Multi-Turn，多輪先問再做）**：題目**故意藏起關鍵細節**（例如沒說哪天、沒說寄給哪位同名聯絡人）。AI 不能自己硬猜，必須先開口問清楚再動手。
+>   - **`MTIF`（Multi-Turn + IF，多輪先問＋同時守規矩）**：最像真實職場的綜合考驗——**資訊不全（要先追問），同時還綁一堆規矩（不能違規）**，兩邊都做到才算過關。
+> - **五種 Harness 代號對標**
+>   - **`B` = `Bare`**：極簡基線迴圈（只透過 MCP 提供基本說明與題目，幾乎不加額外包裝）。
+>   - **`H` = `Hermes`**：`NousResearch/hermes-agent`（固定 commit `023149f6`，MCP）。
+>   - **`OC` = `OpenCode`**：`anomalyco/opencode`（固定版本 `1.14.48`，MCP）。
+>   - **`OH` = `OpenHands`**：OpenHands SDK `1.40.1`（LiteLLM `1.94.0`，MCP）。
+>   - **`OCl` = `OpenClaw`**：`openclaw/openclaw`（`v2026.4.20` 分支，無原生 MCP，改走 **Skills + `/discover`** 動態找工具）。
+
 ### 總排行榜與三次執行一致性（`pass^3`）
 
 即便是當前最強的前沿模型仍有龐大進步空間，且一旦要求 **`pass^3`**（同一個任務連續 3 次獨立執行全數成功），成功率會大幅滑落：
