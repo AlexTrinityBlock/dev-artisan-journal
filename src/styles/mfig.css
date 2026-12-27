@@ -17987,3 +17987,9 @@ html.dark .post-container .prose-inner .plx-pill[aria-pressed='true'],
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+.post-container .prose-inner .mv-fig3-harness-desc {
+  margin-top: 5px;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--mono-l2);
+}
