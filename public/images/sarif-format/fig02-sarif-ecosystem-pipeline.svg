@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="SARIF v2.1.0 ecosystem pipeline diagram from producers through validators to consumers">
+  <defs>
+    <marker id="arr2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#1C1C1A"/>
+    </marker>
+    <style>
+      .f-sans { font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'DejaVu Sans', sans-serif; }
+      .f-mono { font-family: 'JetBrains Mono', ui-monospace, 'DejaVu Sans Mono', monospace; }
+    </style>
+  </defs>
+
+  <!-- Card Ground -->
+  <rect x="0" y="0" width="960" height="400" fill="#F0EFEB"/>
+  <!-- Chamfered Frame -->
+  <polygon points="16,16 928,16 944,32 944,384 32,384 16,368" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <path d="M16,38 L16,16 L38,16" fill="none" stroke="#8F8E88" stroke-width="0.9"/>
+  <path d="M944,362 L944,384 L922,384" fill="none" stroke="#8F8E88" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="38" y="45" class="f-sans" font-size="16.5" font-weight="700" fill="#1C1C1A" letter-spacing="-0.2">One interchange format decouples scanners from security platforms</text>
+  <text x="38" y="63" class="f-sans" font-size="11" font-weight="400" fill="#6A6963">Three-stage pipeline · producers emit .sarif / .sarif.json · validators verify conformance before ingestion</text>
+  <line x1="38" y1="75" x2="922" y2="75" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Stage 01: Producers -->
+  <rect x="38" y="96" width="256" height="240" rx="4" fill="#F7F6F2" stroke="#4A4944" stroke-width="1.0"/>
+  <text x="54" y="117" class="f-mono" font-size="8.5" font-weight="700" fill="#8F8E88" letter-spacing="0.8">STAGE 01 // PRODUCERS</text>
+  <text x="54" y="135" class="f-sans" font-size="13" font-weight="700" fill="#1C1C1A">Static &amp; Security Scanners</text>
+  <line x1="54" y1="145" x2="278" y2="145" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- 2x4 tool pills -->
+  <rect x="54" y="158" width="106" height="28" rx="3" fill="#EAE8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="107" y="176" class="f-mono" font-size="10" font-weight="600" fill="#1C1C1A" text-anchor="middle">Opengrep</text>
+
+  <rect x="172" y="158" width="106" height="28" rx="3" fill="#EAE8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="225" y="176" class="f-mono" font-size="10" font-weight="600" fill="#1C1C1A" text-anchor="middle">Semgrep</text>
+
+  <rect x="54" y="196" width="106" height="28" rx="3" fill="#EAE8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="107" y="214" class="f-mono" font-size="10" font-weight="600" fill="#1C1C1A" text-anchor="middle">CodeQL</text>
+
+  <rect x="172" y="196" width="106" height="28" rx="3" fill="#EAE8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="225" y="214" class="f-mono" font-size="10" font-weight="600" fill="#1C1C1A" text-anchor="middle">Trivy</text>
+
+  <rect x="54" y="234" width="106" height="28" rx="3" fill="#EAE8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="107" y="252" class="f-mono" font-size="10" font-weight="600" fill="#1C1C1A" text-anchor="middle">Gitleaks</text>
+
+  <rect x="172" y="234" width="106" height="28" rx="3" fill="#EAE8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="225" y="252" class="f-mono" font-size="10" font-weight="600" fill="#1C1C1A" text-anchor="middle">Bandit</text>
+
+  <rect x="54" y="272" width="106" height="28" rx="3" fill="#EAE8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="107" y="290" class="f-mono" font-size="10" font-weight="600" fill="#1C1C1A" text-anchor="middle">Checkov</text>
+
+  <rect x="172" y="272" width="106" height="28" rx="3" fill="#EAE8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="225" y="290" class="f-mono" font-size="10" font-weight="600" fill="#1C1C1A" text-anchor="middle">ESLint</text>
+
+  <text x="166" y="322" class="f-mono" font-size="8.5" fill="#6A6963" text-anchor="middle">--sarif  /  --format sarif</text>
+
+  <!-- Arrow 1 -->
+  <text x="319" y="206" class="f-mono" font-size="8.5" font-weight="600" fill="#6A6963" text-anchor="middle">EMIT</text>
+  <line x1="294" y1="216" x2="340" y2="216" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr2)"/>
+
+  <!-- Stage 02: Interchange Hub -->
+  <rect x="344" y="96" width="272" height="240" rx="4" fill="#F7F6F2" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="360" y="117" class="f-mono" font-size="8.5" font-weight="700" fill="#8F8E88" letter-spacing="0.8">STAGE 02 // INTERCHANGE</text>
+
+  <!-- Dark hero block -->
+  <rect x="360" y="130" width="240" height="88" rx="4" fill="#1C1C1A"/>
+  <text x="480" y="160" class="f-sans" font-size="22" font-weight="800" fill="#F0EFEB" text-anchor="middle" letter-spacing="-0.3">SARIF v2.1.0</text>
+  <text x="480" y="182" class="f-mono" font-size="10" fill="#DCDAD2" text-anchor="middle">.sarif  /  .sarif.json</text>
+  <line x1="396" y1="193" x2="564" y2="193" stroke="#3A3934" stroke-width="0.8"/>
+  <text x="480" y="207" class="f-mono" font-size="8" fill="#8F8E88" text-anchor="middle">UTF-8 JSON · OASIS STANDARD</text>
+
+  <!-- Validators box -->
+  <line x1="360" y1="232" x2="600" y2="232" stroke="#C6C5BF" stroke-width="0.8" stroke-dasharray="3 2.5"/>
+  <rect x="360" y="244" width="240" height="78" rx="3" fill="#E6E5DF" stroke="#6A6963" stroke-width="0.9"/>
+  <text x="374" y="262" class="f-mono" font-size="8.5" font-weight="700" fill="#1C1C1A" letter-spacing="0.5">VALIDATORS &amp; CLI</text>
+  <text x="374" y="280" class="f-mono" font-size="9.5" fill="#1C1C1A">• Sarif.Multitool</text>
+  <text x="586" y="280" class="f-sans" font-size="8.5" fill="#6A6963" text-anchor="end">validate</text>
+  <text x="374" y="297" class="f-mono" font-size="9.5" fill="#1C1C1A">• sarif-tools</text>
+  <text x="586" y="297" class="f-sans" font-size="8.5" fill="#6A6963" text-anchor="end">summary / diff</text>
+  <text x="374" y="313" class="f-mono" font-size="9.5" fill="#1C1C1A">• JSON Schema</text>
+  <text x="586" y="313" class="f-sans" font-size="8.5" fill="#6A6963" text-anchor="end">2.1.0-rtm.5</text>
+
+  <!-- Arrow 2 -->
+  <text x="641" y="206" class="f-mono" font-size="8.5" font-weight="600" fill="#6A6963" text-anchor="middle">INGEST</text>
+  <line x1="616" y1="216" x2="662" y2="216" stroke="#1C1C1A" stroke-width="1.3" marker-end="url(#arr2)"/>
+
+  <!-- Stage 03: Consumers & Viewers -->
+  <rect x="666" y="96" width="256" height="240" rx="4" fill="#F7F6F2" stroke="#4A4944" stroke-width="1.0"/>
+  <text x="682" y="117" class="f-mono" font-size="8.5" font-weight="700" fill="#8F8E88" letter-spacing="0.8">STAGE 03 // CONSUMERS</text>
+  <text x="682" y="135" class="f-sans" font-size="13" font-weight="700" fill="#1C1C1A">CI Platforms &amp; Viewers</text>
+  <line x1="682" y1="145" x2="906" y2="145" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- 4 consumer cards -->
+  <rect x="682" y="157" width="224" height="36" rx="3" fill="#EAE8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="694" y="173" class="f-sans" font-size="10.5" font-weight="700" fill="#1C1C1A">GitHub Code Scanning</text>
+  <text x="694" y="186" class="f-mono" font-size="8" fill="#6A6963">codeql-action/upload-sarif</text>
+
+  <rect x="682" y="201" width="224" height="36" rx="3" fill="#EAE8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="694" y="217" class="f-sans" font-size="10.5" font-weight="700" fill="#1C1C1A">Azure DevOps</text>
+  <text x="694" y="230" class="f-mono" font-size="8" fill="#6A6963">SARIF SAST Scans Tab</text>
+
+  <rect x="682" y="245" width="224" height="36" rx="3" fill="#EAE8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="694" y="261" class="f-sans" font-size="10.5" font-weight="700" fill="#1C1C1A">GitLab SAST Workflows</text>
+  <text x="694" y="274" class="f-mono" font-size="8" fill="#6A6963">CI artifact / report converter</text>
+
+  <rect x="682" y="289" width="224" height="36" rx="3" fill="#EAE8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="694" y="305" class="f-sans" font-size="10.5" font-weight="700" fill="#1C1C1A">VS Code SARIF Viewer</text>
+  <text x="694" y="318" class="f-mono" font-size="8" fill="#6A6963">local triage &amp; codeFlows</text>
+
+  <!-- Footer -->
+  <line x1="38" y1="354" x2="922" y2="354" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="38" y="371" class="f-sans" font-size="9" font-weight="500" fill="#8F8E88" letter-spacing="0.8">ECOSYSTEM PIPELINE · PRODUCERS → SARIF V2.1.0 → CONSUMERS</text>
+  <text x="922" y="371" class="f-mono" font-size="9" font-weight="500" fill="#8F8E88" text-anchor="end">FIG. 02 · INTEROPERABILITY</text>
+</svg>

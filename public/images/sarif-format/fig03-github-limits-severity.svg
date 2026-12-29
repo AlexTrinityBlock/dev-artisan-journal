@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="GitHub Code Scanning security-severity mapping and SARIF upload limits">
+  <defs>
+    <style>
+      .f-sans { font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'DejaVu Sans', sans-serif; }
+      .f-mono { font-family: 'JetBrains Mono', ui-monospace, 'DejaVu Sans Mono', monospace; }
+    </style>
+  </defs>
+
+  <!-- Card Ground -->
+  <rect x="0" y="0" width="960" height="400" fill="#F0EFEB"/>
+  <!-- Chamfered Frame -->
+  <polygon points="16,16 928,16 944,32 944,384 32,384 16,368" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <path d="M16,38 L16,16 L38,16" fill="none" stroke="#8F8E88" stroke-width="0.9"/>
+  <path d="M944,362 L944,384 L922,384" fill="none" stroke="#8F8E88" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="38" y="45" class="f-sans" font-size="16.5" font-weight="700" fill="#1C1C1A" letter-spacing="-0.2">GitHub Code Scanning maps CVSS scores and enforces hard ingestion limits</text>
+  <text x="38" y="63" class="f-sans" font-size="11" font-weight="400" fill="#6A6963">Left: security-severity range mapping (0.0–10.0) · Right: per-file, per-run, and repository upload quotas</text>
+  <line x1="38" y1="75" x2="922" y2="75" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Vertical Center Partition -->
+  <line x1="454" y1="96" x2="454" y2="338" stroke="#C6C5BF" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+  <!-- LEFT PANEL: security-severity mapping -->
+  <text x="38" y="109" class="f-mono" font-size="9" font-weight="700" fill="#1C1C1A" letter-spacing="0.6">PANEL A · SECURITY-SEVERITY MAPPING</text>
+  <text x="38" y="123" class="f-sans" font-size="9.5" fill="#8F8E88">Darker luminance = higher severity tier (0.0 – 10.0 scale)</text>
+
+  <!-- Chart area: x=116 to x=356 (width=240 => 24px per 1.0 unit) -->
+  <!-- Subtle vertical grid lines -->
+  <line x1="116" y1="138" x2="116" y2="318" stroke="#DEDDD6" stroke-width="0.8"/>
+  <line x1="164" y1="138" x2="164" y2="318" stroke="#E2E1DA" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="212" y1="138" x2="212" y2="318" stroke="#E2E1DA" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="260" y1="138" x2="260" y2="318" stroke="#E2E1DA" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="308" y1="138" x2="308" y2="318" stroke="#E2E1DA" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <line x1="356" y1="138" x2="356" y2="318" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Row 1: Critical (> 9.0) -->
+  <text x="106" y="162" class="f-sans" font-size="11" font-weight="700" fill="#1C1C1A" text-anchor="end">Critical</text>
+  <rect x="116" y="149" width="240" height="18" rx="9" fill="#E6E5DF"/>
+  <rect x="332" y="149" width="24" height="18" rx="9" fill="#1C1C1A"/>
+  <text x="368" y="162" class="f-mono" font-size="10.5" font-weight="800" fill="#1C1C1A">&gt; 9.0</text>
+
+  <!-- Row 2: High (7.0 – 8.9) -->
+  <text x="106" y="198" class="f-sans" font-size="11" font-weight="700" fill="#4A4944" text-anchor="end">High</text>
+  <rect x="116" y="185" width="240" height="18" rx="9" fill="#E6E5DF"/>
+  <rect x="284" y="185" width="45.6" height="18" rx="9" fill="#4A4944"/>
+  <text x="368" y="198" class="f-mono" font-size="10.5" font-weight="700" fill="#4A4944">7.0–8.9</text>
+
+  <!-- Row 3: Medium (4.0 – 6.9) -->
+  <text x="106" y="234" class="f-sans" font-size="11" font-weight="600" fill="#6A6963" text-anchor="end">Medium</text>
+  <rect x="116" y="221" width="240" height="18" rx="9" fill="#E6E5DF"/>
+  <rect x="212" y="221" width="69.6" height="18" rx="9" fill="#6A6963"/>
+  <text x="368" y="234" class="f-mono" font-size="10.5" font-weight="700" fill="#6A6963">4.0–6.9</text>
+
+  <!-- Row 4: Low (0.1 – 3.9) -->
+  <text x="106" y="270" class="f-sans" font-size="11" font-weight="600" fill="#8F8E88" text-anchor="end">Low</text>
+  <rect x="116" y="257" width="240" height="18" rx="9" fill="#E6E5DF"/>
+  <rect x="118.4" y="257" width="91.2" height="18" rx="9" fill="#8F8E88"/>
+  <text x="368" y="270" class="f-mono" font-size="10.5" font-weight="700" fill="#8F8E88">0.1–3.9</text>
+
+  <!-- Row 5: None (0.0) -->
+  <text x="106" y="306" class="f-sans" font-size="11" font-weight="500" fill="#8F8E88" text-anchor="end">None</text>
+  <rect x="116" y="293" width="240" height="18" rx="9" fill="#E6E5DF"/>
+  <circle cx="122" cy="302" r="5" fill="#F0EFEB" stroke="#8F8E88" stroke-width="1.3"/>
+  <text x="368" y="306" class="f-mono" font-size="10.5" font-weight="600" fill="#8F8E88">0.0</text>
+
+  <!-- X-axis ticks -->
+  <text x="116" y="331" class="f-mono" font-size="8.5" font-weight="600" fill="#8F8E88" text-anchor="middle">0.0</text>
+  <text x="164" y="331" class="f-mono" font-size="8.5" font-weight="600" fill="#8F8E88" text-anchor="middle">2.0</text>
+  <text x="212" y="331" class="f-mono" font-size="8.5" font-weight="600" fill="#8F8E88" text-anchor="middle">4.0</text>
+  <text x="260" y="331" class="f-mono" font-size="8.5" font-weight="600" fill="#8F8E88" text-anchor="middle">6.0</text>
+  <text x="308" y="331" class="f-mono" font-size="8.5" font-weight="600" fill="#8F8E88" text-anchor="middle">8.0</text>
+  <text x="356" y="331" class="f-mono" font-size="8.5" font-weight="600" fill="#8F8E88" text-anchor="middle">10.0</text>
+
+  <!-- RIGHT PANEL: GitHub Upload & Run Limits -->
+  <text x="478" y="109" class="f-mono" font-size="9" font-weight="700" fill="#1C1C1A" letter-spacing="0.6">PANEL B · UPLOAD &amp; RUN LIMITS</text>
+  <text x="478" y="123" class="f-sans" font-size="9.5" fill="#8F8E88">Maximum accepted payload and truncation thresholds</text>
+
+  <!-- Table header -->
+  <text x="478" y="146" class="f-mono" font-size="8.5" font-weight="700" fill="#6A6963">LIMIT METRIC</text>
+  <text x="772" y="146" class="f-mono" font-size="8.5" font-weight="700" fill="#6A6963" text-anchor="end">MAX LIMIT</text>
+  <text x="920" y="146" class="f-mono" font-size="8.5" font-weight="700" fill="#6A6963" text-anchor="end">UI / TRUNCATION</text>
+  <line x1="478" y1="152" x2="922" y2="152" stroke="#1C1C1A" stroke-width="0.9"/>
+
+  <!-- Rows (pitch 23px) -->
+  <text x="478" y="170" class="f-sans" font-size="10.5" font-weight="600" fill="#1C1C1A">Gzipped SARIF file</text>
+  <text x="772" y="170" class="f-mono" font-size="10.5" font-weight="800" fill="#1C1C1A" text-anchor="end">≤ 10 MB</text>
+  <text x="920" y="170" class="f-mono" font-size="9" fill="#6A6963" text-anchor="end">hard reject</text>
+  <line x1="478" y1="177" x2="922" y2="177" stroke="#DEDDD6" stroke-width="0.6"/>
+
+  <text x="478" y="193" class="f-sans" font-size="10.5" font-weight="600" fill="#1C1C1A">Runs per file</text>
+  <text x="772" y="193" class="f-mono" font-size="10.5" font-weight="800" fill="#1C1C1A" text-anchor="end">20</text>
+  <text x="920" y="193" class="f-mono" font-size="9" fill="#6A6963" text-anchor="end">hard reject</text>
+  <line x1="478" y1="200" x2="922" y2="200" stroke="#DEDDD6" stroke-width="0.6"/>
+
+  <text x="478" y="216" class="f-sans" font-size="10.5" font-weight="600" fill="#1C1C1A">Results per run</text>
+  <text x="772" y="216" class="f-mono" font-size="10.5" font-weight="800" fill="#1C1C1A" text-anchor="end">25,000</text>
+  <text x="920" y="216" class="f-mono" font-size="9" font-weight="600" fill="#4A4944" text-anchor="end">trunc. 5,000</text>
+  <line x1="478" y1="223" x2="922" y2="223" stroke="#DEDDD6" stroke-width="0.6"/>
+
+  <text x="478" y="239" class="f-sans" font-size="10.5" font-weight="600" fill="#1C1C1A">Rules per run</text>
+  <text x="772" y="239" class="f-mono" font-size="10.5" font-weight="800" fill="#1C1C1A" text-anchor="end">25,000</text>
+  <text x="920" y="239" class="f-mono" font-size="9" fill="#6A6963" text-anchor="end">hard reject</text>
+  <line x1="478" y1="246" x2="922" y2="246" stroke="#DEDDD6" stroke-width="0.6"/>
+
+  <text x="478" y="262" class="f-sans" font-size="10.5" font-weight="600" fill="#1C1C1A">Thread flow locations</text>
+  <text x="772" y="262" class="f-mono" font-size="10.5" font-weight="800" fill="#1C1C1A" text-anchor="end">10,000</text>
+  <text x="920" y="262" class="f-mono" font-size="9" font-weight="600" fill="#4A4944" text-anchor="end">trunc. 1,000</text>
+  <line x1="478" y1="269" x2="922" y2="269" stroke="#DEDDD6" stroke-width="0.6"/>
+
+  <text x="478" y="285" class="f-sans" font-size="10.5" font-weight="600" fill="#1C1C1A">Locations per result</text>
+  <text x="772" y="285" class="f-mono" font-size="10.5" font-weight="800" fill="#1C1C1A" text-anchor="end">1,000</text>
+  <text x="920" y="285" class="f-mono" font-size="9" font-weight="600" fill="#4A4944" text-anchor="end">trunc. 100</text>
+  <line x1="478" y1="292" x2="922" y2="292" stroke="#DEDDD6" stroke-width="0.6"/>
+
+  <text x="478" y="308" class="f-sans" font-size="10.5" font-weight="600" fill="#1C1C1A">Tags per rule</text>
+  <text x="772" y="308" class="f-mono" font-size="10.5" font-weight="800" fill="#1C1C1A" text-anchor="end">20</text>
+  <text x="920" y="308" class="f-mono" font-size="9" font-weight="600" fill="#4A4944" text-anchor="end">trunc. 10</text>
+  <line x1="478" y1="315" x2="922" y2="315" stroke="#DEDDD6" stroke-width="0.6"/>
+
+  <text x="478" y="331" class="f-sans" font-size="10.5" font-weight="600" fill="#1C1C1A">Alerts per repository</text>
+  <text x="772" y="331" class="f-mono" font-size="10.5" font-weight="800" fill="#1C1C1A" text-anchor="end">1,000,000</text>
+  <text x="920" y="331" class="f-mono" font-size="9" fill="#6A6963" text-anchor="end">hard cap</text>
+
+  <!-- Footer -->
+  <line x1="38" y1="354" x2="922" y2="354" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="38" y="371" class="f-sans" font-size="9" font-weight="500" fill="#8F8E88" letter-spacing="0.8">GITHUB CODE SCANNING · SECURITY-SEVERITY &amp; SARIF SUPPORT LIMITS</text>
+  <text x="922" y="371" class="f-mono" font-size="9" font-weight="500" fill="#8F8E88" text-anchor="end">FIG. 03 · OPERATIONAL QUOTAS</text>
+</svg>

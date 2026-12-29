@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="SARIF 2.1.0 JSON object model hierarchy diagram">
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#1C1C1A"/>
+    </marker>
+    <style>
+      .f-sans { font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'DejaVu Sans', sans-serif; }
+      .f-mono { font-family: 'JetBrains Mono', ui-monospace, 'DejaVu Sans Mono', monospace; }
+    </style>
+  </defs>
+
+  <!-- Card Ground -->
+  <rect x="0" y="0" width="960" height="460" fill="#F0EFEB"/>
+  <!-- Chamfered Hairline Frame -->
+  <polygon points="16,16 928,16 944,32 944,444 32,444 16,428" fill="#F0EFEB" stroke="#DEDDD6" stroke-width="1"/>
+  <!-- Corner Calibration Ticks -->
+  <path d="M16,38 L16,16 L38,16" fill="none" stroke="#8F8E88" stroke-width="0.9"/>
+  <path d="M944,422 L944,444 L922,444" fill="none" stroke="#8F8E88" stroke-width="0.9"/>
+
+  <!-- Header -->
+  <text x="38" y="45" class="f-sans" font-size="16.5" font-weight="700" fill="#1C1C1A" letter-spacing="-0.2">SARIF 2.1.0 anchors every finding inside a self-contained run</text>
+  <text x="38" y="63" class="f-sans" font-size="11" font-weight="400" fill="#6A6963">Core JSON object hierarchy · solid stroke = required path · 1-based line and column coordinates</text>
+  <line x1="38" y1="75" x2="922" y2="75" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Connectors -->
+  <!-- sarifLog -> runs[] -->
+  <line x1="480" y1="149" x2="480" y2="167" stroke="#1C1C1A" stroke-width="1.2" marker-end="url(#arr)"/>
+  <!-- runs[] -> split rail -->
+  <line x1="480" y1="217" x2="480" y2="233" stroke="#1C1C1A" stroke-width="1.2"/>
+  <line x1="208" y1="233" x2="660" y2="233" stroke="#1C1C1A" stroke-width="1.1"/>
+  <line x1="208" y1="233" x2="208" y2="249" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arr)"/>
+  <line x1="660" y1="233" x2="660" y2="249" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arr)"/>
+
+  <!-- Level 0: sarifLog -->
+  <rect x="300" y="92" width="360" height="57" rx="4" fill="#1C1C1A"/>
+  <circle cx="318" cy="112" r="3.5" fill="#F0EFEB"/>
+  <text x="330" y="116" class="f-mono" font-size="13" font-weight="700" fill="#F0EFEB">sarifLog</text>
+  <text x="646" y="115" class="f-mono" font-size="8.5" font-weight="600" fill="#B0AFA9" text-anchor="end">ROOT OBJECT</text>
+  <text x="318" y="136" class="f-mono" font-size="9.5" fill="#DCDAD2">version: "2.1.0"  ·  $schema  ·  runs[]</text>
+
+  <!-- Level 1: runs[] -->
+  <rect x="300" y="169" width="360" height="48" rx="4" fill="#E6E5DF" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="318" y="189" class="f-mono" font-size="12" font-weight="700" fill="#1C1C1A">runs[i]</text>
+  <text x="646" y="189" class="f-mono" font-size="8.5" font-weight="600" fill="#6A6963" text-anchor="end">1 EXECUTION PER ENTRY</text>
+  <text x="318" y="207" class="f-mono" font-size="9.5" fill="#4A4944">tool  ·  results[]  ·  invocations[]  ·  artifacts[]</text>
+
+  <!-- Level 2 Left: tool.driver -->
+  <rect x="38" y="251" width="340" height="148" rx="4" fill="#F7F6F2" stroke="#4A4944" stroke-width="1.0"/>
+  <rect x="38" y="251" width="340" height="26" rx="4" fill="#4A4944"/>
+  <rect x="38" y="269" width="340" height="8" fill="#4A4944"/>
+  <text x="52" y="268" class="f-mono" font-size="10.5" font-weight="700" fill="#F0EFEB">tool.driver</text>
+  <text x="364" y="268" class="f-mono" font-size="8" font-weight="600" fill="#DCDAD2" text-anchor="end">ANALYZER</text>
+
+  <text x="52" y="295" class="f-mono" font-size="9.5" fill="#4A4944">name  ·  version  ·  informationUri</text>
+
+  <!-- Nested rules[] box -->
+  <rect x="52" y="308" width="312" height="78" rx="3" fill="#EAE8E2" stroke="#8F8E88" stroke-width="0.9"/>
+  <text x="64" y="325" class="f-mono" font-size="10" font-weight="700" fill="#1C1C1A">rules[]</text>
+  <text x="352" y="325" class="f-mono" font-size="8" fill="#6A6963" text-anchor="end">ReportingDescriptor</text>
+  <line x1="64" y1="332" x2="352" y2="332" stroke="#C6C5BF" stroke-width="0.7"/>
+  <text x="64" y="347" class="f-mono" font-size="9" fill="#1C1C1A">id</text>
+  <text x="190" y="347" class="f-sans" font-size="9" fill="#6A6963">unique rule identifier</text>
+  <text x="64" y="362" class="f-mono" font-size="9" fill="#1C1C1A">security-severity</text>
+  <text x="190" y="362" class="f-sans" font-size="9" fill="#6A6963">CVSS-like score (0.0–10.0)</text>
+  <text x="64" y="377" class="f-mono" font-size="9" fill="#1C1C1A">tags[]</text>
+  <text x="190" y="377" class="f-sans" font-size="9" fill="#6A6963">e.g. external/cwe/cwe-89</text>
+
+  <!-- Level 2 Right: results[] -->
+  <rect x="402" y="251" width="520" height="148" rx="4" fill="#F7F6F2" stroke="#1C1C1A" stroke-width="1.1"/>
+  <rect x="402" y="251" width="520" height="26" rx="4" fill="#1C1C1A"/>
+  <rect x="402" y="269" width="520" height="8" fill="#1C1C1A"/>
+  <text x="416" y="268" class="f-mono" font-size="10.5" font-weight="700" fill="#F0EFEB">results[]</text>
+  <text x="908" y="268" class="f-mono" font-size="8" font-weight="600" fill="#B0AFA9" text-anchor="end">INDIVIDUAL FINDINGS</text>
+
+  <!-- Cross-reference dashed line from ruleId to rules[].id -->
+  <path d="M402,299 C390,299 390,344 366,344" fill="none" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+  <circle cx="366" cy="344" r="2.2" fill="#8F8E88"/>
+
+  <!-- Left column of results[] -->
+  <text x="416" y="301" class="f-mono" font-size="9.5" font-weight="700" fill="#1C1C1A">ruleId</text>
+  <text x="416" y="313" class="f-sans" font-size="8.5" fill="#6A6963">links to tool.driver.rules[].id</text>
+
+  <text x="416" y="331" class="f-mono" font-size="9.5" font-weight="700" fill="#1C1C1A">level</text>
+  <text x="462" y="331" class="f-mono" font-size="8.5" fill="#4A4944">error | warning | note | none</text>
+
+  <text x="416" y="350" class="f-mono" font-size="9.5" font-weight="700" fill="#1C1C1A">kind</text>
+  <text x="462" y="350" class="f-mono" font-size="8.5" fill="#4A4944">fail | pass | open | review</text>
+
+  <text x="416" y="369" class="f-mono" font-size="9.5" font-weight="700" fill="#1C1C1A">message.text</text>
+  <text x="514" y="369" class="f-sans" font-size="8.5" fill="#6A6963">finding summary</text>
+
+  <text x="416" y="387" class="f-mono" font-size="9.5" font-weight="700" fill="#1C1C1A">suppressions[]</text>
+  <text x="514" y="387" class="f-sans" font-size="8.5" fill="#6A6963">inSource | external</text>
+
+  <!-- Vertical internal divider -->
+  <line x1="654" y1="286" x2="654" y2="390" stroke="#DEDDD6" stroke-width="0.9" stroke-dasharray="2.5 2.5"/>
+
+  <!-- Right column of results[] -->
+  <text x="668" y="301" class="f-mono" font-size="9.5" font-weight="700" fill="#1C1C1A">locations[].physicalLocation</text>
+  <text x="668" y="314" class="f-mono" font-size="8.3" fill="#6A6963">artifactLocation.uri + region [1-based]</text>
+
+  <line x1="668" y1="322" x2="908" y2="322" stroke="#E2E1DA" stroke-width="0.7"/>
+
+  <text x="668" y="338" class="f-mono" font-size="9.5" font-weight="700" fill="#1C1C1A">codeFlows[]</text>
+  <text x="760" y="338" class="f-sans" font-size="8.5" fill="#6A6963">multi-step taint / data flow</text>
+
+  <text x="668" y="360" class="f-mono" font-size="9.5" font-weight="700" fill="#1C1C1A">fixes[]</text>
+  <text x="760" y="360" class="f-sans" font-size="8.5" fill="#6A6963">proposed patch edits</text>
+
+  <text x="668" y="382" class="f-mono" font-size="9.5" font-weight="700" fill="#1C1C1A">partialFingerprints</text>
+  <text x="802" y="382" class="f-sans" font-size="8.5" fill="#6A6963">stable dedup key</text>
+
+  <!-- Footer -->
+  <line x1="38" y1="414" x2="922" y2="414" stroke="#DEDDD6" stroke-width="0.8"/>
+  <text x="38" y="431" class="f-sans" font-size="9" font-weight="500" fill="#8F8E88" letter-spacing="0.8">OBJECT MODEL · OASIS SARIF VERSION 2.1.0 STANDARD</text>
+  <text x="922" y="431" class="f-mono" font-size="9" font-weight="500" fill="#8F8E88" text-anchor="end">FIG. 01 · SCHEMA HIERARCHY</text>
+</svg>
