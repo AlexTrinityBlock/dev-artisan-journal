@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrowDark" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1.2 L7,4 L1,6.8" fill="none" stroke="#0b0d10" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1.2 L7,4 L1,6.8" fill="none" stroke="#5f646b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Card background -->
+  <rect x="0" y="0" width="920" height="420" rx="16" fill="#fafafa" stroke="#e2e4e7" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-size="16.5" font-weight="700" letter-spacing="-0.3" fill="#0b0d10">HorizonKV keeps GPU VRAM O(1) while archiving cold KV to NVMe L4</text>
+  <text x="32" y="56" font-size="11.2" font-weight="400" fill="#6b7076">L0–L4 hierarchical KV cache · dual-channel screening · async staggered prefetch · zero-drop moment residuals</text>
+  <line x1="32" y1="70" x2="888" y2="70" stroke="#dedfe2" stroke-width="0.8"/>
+
+  <!-- Left Tier Index Rail -->
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" fill="#6b7076" letter-spacing="0.8">
+    <text x="32" y="102">TIER 01</text>
+    <text x="32" y="114" fill="#0b0d10" font-size="9.5">GPU VRAM</text>
+    <text x="32" y="126" fill="#8f949a">O(1) ACTIVE</text>
+
+    <text x="32" y="206">TIER 02</text>
+    <text x="32" y="218" fill="#0b0d10" font-size="9.5">CONTROL</text>
+    <text x="32" y="230" fill="#8f949a">SCREEN &amp; IO</text>
+
+    <text x="32" y="310">TIER 03</text>
+    <text x="32" y="322" fill="#0b0d10" font-size="9.5">COLD L4</text>
+    <text x="32" y="334" fill="#8f949a">O(T) NVME</text>
+  </g>
+
+  <!-- Subtle Horizontal Tier Separators -->
+  <line x1="32" y1="168" x2="888" y2="168" stroke="#e4e6e9" stroke-width="0.7" stroke-dasharray="3 3"/>
+  <line x1="32" y1="274" x2="888" y2="274" stroke="#e4e6e9" stroke-width="0.7" stroke-dasharray="3 3"/>
+
+  <!-- ==================== TIER 01: GPU VRAM O(1) ==================== -->
+  <!-- Outer frame -->
+  <rect x="116" y="84" width="548" height="72" rx="6" fill="#ffffff" stroke="#0b0d10" stroke-width="1.2"/>
+
+  <!-- L0 Sinks -->
+  <rect x="128" y="96" width="148" height="48" rx="4" fill="#0b0d10"/>
+  <text x="140" y="114" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#fafafa">L0 · SINKS</text>
+  <text x="140" y="128" font-size="9.5" fill="#d0d3d7">Initial attention anchors</text>
+  <text x="140" y="139" font-size="8.5" fill="#9ea3aa">Pinned permanently on GPU</text>
+
+  <!-- L1 Hot Window -->
+  <rect x="288" y="96" width="166" height="48" rx="4" fill="#2f3237"/>
+  <text x="300" y="114" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#fafafa">L1 · HOT WINDOW</text>
+  <text x="300" y="128" font-size="9.5" fill="#d9dcdf">Recent causal context</text>
+  <text x="300" y="139" font-size="8.5" fill="#aeb3b9">Ring buffer · exact FP16/INT8</text>
+
+  <!-- L2 Working Set -->
+  <rect x="466" y="96" width="186" height="48" rx="4" fill="#f1f2f4" stroke="#3a3d42" stroke-width="0.9"/>
+  <text x="478" y="114" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0b0d10">L2 · WORKING SET</text>
+  <text x="478" y="128" font-size="9.5" fill="#3a3d42">Top-K retrieved cold blocks</text>
+  <text x="478" y="139" font-size="8.5" fill="#6b7076">Double-buffered · FlashDecode</text>
+
+  <!-- Right KPI Callout for Tier 01 -->
+  <rect x="680" y="84" width="208" height="72" rx="6" fill="#0b0d10"/>
+  <text x="696" y="103" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="600" fill="#9ea3aa" letter-spacing="0.8">QWEN4-35B @ 1,048,576 TOK</text>
+  <text x="696" y="128" font-size="22" font-weight="800" fill="#fafafa" letter-spacing="-0.4">51.83 MiB</text>
+  <text x="696" y="144" font-size="9.3" fill="#c9cdd1">493.9× smaller than 25.00 GiB stock</text>
+
+  <!-- ==================== TIER 02: CONTROL PLANE ==================== -->
+  <!-- Box 1: Dual-Channel Screening -->
+  <rect x="116" y="184" width="244" height="76" rx="6" fill="#ffffff" stroke="#3a3d42" stroke-width="1"/>
+  <text x="130" y="203" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#0b0d10">DUAL-CHANNEL SCREENING</text>
+  <text x="130" y="218" font-size="9.6" fill="#3a3d42">DC-Box (UB + midpoint) &amp; SBOX-8</text>
+  <text x="130" y="232" font-size="8.8" fill="#6b7076">Groups 8 cold blocks per Level-2 box</text>
+  <text x="130" y="246" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" font-weight="600" fill="#0b0d10">5.59×–14.39× less index read I/O</text>
+
+  <!-- Box 2: Async Staggered Prefetch -->
+  <rect x="376" y="184" width="244" height="76" rx="6" fill="#ffffff" stroke="#3a3d42" stroke-width="1"/>
+  <text x="390" y="203" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#0b0d10">ASYNC STAGGERED PREFETCH</text>
+  <text x="390" y="218" font-size="9.6" fill="#3a3d42">1-step-ahead double-buffered NVMe</text>
+  <text x="390" y="232" font-size="8.8" fill="#6b7076">≤1 layer refreshed per decode step</text>
+  <text x="390" y="246" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" font-weight="600" fill="#0b0d10">p99 15.60 ms (5.32× vs sync 82.96 ms)</text>
+
+  <!-- Box 3: Zero-Drop Moment Residual -->
+  <rect x="636" y="184" width="252" height="76" rx="6" fill="#f3f4f6" stroke="#0b0d10" stroke-width="1"/>
+  <text x="650" y="203" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#0b0d10">ZERO-DROP MOMENT RESIDUAL</text>
+  <text x="650" y="218" font-size="9.5" fill="#3a3d42">GQA / MHA: disk-streamed .mbox</text>
+  <text x="650" y="232" font-size="9.5" fill="#3a3d42">Absorbed MLA: 0 B latent c_KV midpoint</text>
+  <text x="650" y="246" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" font-weight="600" fill="#0b0d10">RoPE-inv Gibbs · KL cut up to 21.2×</text>
+
+  <!-- Vertical Connectors: Tier 02 <-> Tier 01 -->
+  <line x1="238" y1="184" x2="238" y2="174" stroke="#5f646b" stroke-width="0.9"/>
+  <line x1="238" y1="174" x2="516" y2="174" stroke="#5f646b" stroke-width="0.9"/>
+  <line x1="516" y1="174" x2="516" y2="158" stroke="#0b0d10" stroke-width="1.1" marker-end="url(#arrowDark)"/>
+
+  <line x1="559" y1="184" x2="559" y2="158" stroke="#0b0d10" stroke-width="1.1" marker-end="url(#arrowDark)"/>
+  <line x1="762" y1="184" x2="762" y2="174" stroke="#5f646b" stroke-width="0.9" stroke-dasharray="2 2"/>
+  <line x1="762" y1="174" x2="606" y2="174" stroke="#5f646b" stroke-width="0.9" stroke-dasharray="2 2"/>
+  <line x1="606" y1="174" x2="606" y2="158" stroke="#5f646b" stroke-width="0.9" marker-end="url(#arrowMuted)"/>
+
+  <!-- Flow label on Tier 01/02 connector -->
+  <rect x="448" y="160" width="54" height="12" rx="2" fill="#fafafa"/>
+  <text x="475" y="169" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.3" font-weight="600" fill="#5f646b">L2 PAGE</text>
+
+  <!-- ==================== TIER 03: COLD NVME L4 + ZIG CORE ==================== -->
+  <!-- Box A: Cold NVMe Archive -->
+  <rect x="116" y="290" width="332" height="78" rx="6" fill="#e9ebee" stroke="#0b0d10" stroke-width="1.1"/>
+  <text x="130" y="309" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#0b0d10">COLD NVME L4 ARCHIVE · O(T)</text>
+
+  <!-- Mini file pills inside Cold NVMe -->
+  <rect x="130" y="319" width="96" height="22" rx="3" fill="#ffffff" stroke="#8f949a" stroke-width="0.7"/>
+  <text x="178" y="333" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="700" fill="#0b0d10">.blk (int8/wht)</text>
+
+  <rect x="234" y="319" width="96" height="22" rx="3" fill="#ffffff" stroke="#8f949a" stroke-width="0.7"/>
+  <text x="282" y="333" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="700" fill="#0b0d10">.box / .sbox</text>
+
+  <rect x="338" y="319" width="96" height="22" rx="3" fill="#ffffff" stroke="#8f949a" stroke-width="0.7"/>
+  <text x="386" y="333" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="700" fill="#0b0d10">.mbox / .hkvnode</text>
+
+  <text x="130" y="357" font-size="8.7" fill="#3a3d42">wht4: 3.88×–3.89× · wht3: 5.12×–5.14× vs fp16 · atomic gen_*/</text>
+
+  <!-- Box B: Optional Pure-Zig Native Core -->
+  <rect x="464" y="290" width="240" height="78" rx="6" fill="#ffffff" stroke="#3a3d42" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="478" y="309" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" font-weight="700" fill="#0b0d10">OPTIONAL PURE-ZIG CORE</text>
+  <text x="478" y="325" font-size="9.2" fill="#3a3d42">AES-256-GCM AEAD (zero OpenSSL)</text>
+  <text x="478" y="339" font-size="9.2" fill="#3a3d42">O_DIRECT / 16-thread 4 KiB pread()</text>
+  <text x="478" y="353" font-size="9.2" fill="#3a3d42">@Vector(4, f32) SIMD box &amp; WHT</text>
+
+  <!-- Box C: Host RAM Steady State -->
+  <rect x="720" y="290" width="168" height="78" rx="6" fill="#f1f2f4" stroke="#3a3d42" stroke-width="1"/>
+  <text x="734" y="309" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" font-weight="700" fill="#6b7076">HOST RAM L4</text>
+  <text x="734" y="334" font-size="21" font-weight="800" fill="#0b0d10" letter-spacing="-0.4">0.00 MiB</text>
+  <text x="734" y="349" font-size="8.4" fill="#3a3d42">nvme steady state (MLA / 1M)</text>
+  <text x="734" y="360" font-size="8.0" fill="#6b7076">0.42–2.90 MiB w/ .mbox GQA</text>
+
+  <!-- Vertical Connectors: Tier 03 -> Tier 02 -->
+  <line x1="238" y1="290" x2="238" y2="262" stroke="#0b0d10" stroke-width="1.1" marker-end="url(#arrowDark)"/>
+  <line x1="414" y1="290" x2="414" y2="262" stroke="#0b0d10" stroke-width="1.1" marker-end="url(#arrowDark)"/>
+  <line x1="498" y1="290" x2="498" y2="262" stroke="#5f646b" stroke-width="0.9" stroke-dasharray="2 2" marker-end="url(#arrowMuted)"/>
+  <line x1="762" y1="290" x2="762" y2="262" stroke="#5f646b" stroke-width="0.9" stroke-dasharray="2 2" marker-end="url(#arrowMuted)"/>
+
+  <!-- Horizontal dashed link: NVMe <-> Zig Core -->
+  <line x1="448" y1="329" x2="464" y2="329" stroke="#3a3d42" stroke-width="0.9"/>
+
+  <!-- Small Connector Labels -->
+  <rect x="200" y="268" width="76" height="12" rx="2" fill="#fafafa"/>
+  <text x="238" y="277" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.1" font-weight="600" fill="#5f646b">.box / .sbox</text>
+
+  <rect x="386" y="268" width="56" height="12" rx="2" fill="#fafafa"/>
+  <text x="414" y="277" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.1" font-weight="600" fill="#5f646b">.blk read</text>
+
+  <!-- Footer Source Line -->
+  <line x1="32" y1="386" x2="888" y2="386" stroke="#dedfe2" stroke-width="0.7"/>
+  <text x="32" y="403" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" font-weight="600" fill="#8f949a" letter-spacing="0.8">ARCHITECTURE DIAGRAM · HORIZONKV V0.9.0 · GITHUB.COM/ASHHART/HKV</text>
+  <text x="888" y="403" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" font-weight="600" fill="#8f949a" letter-spacing="0.6">O(1) GPU · O(1) HOST · O(T) NVME</text>
+</svg>
