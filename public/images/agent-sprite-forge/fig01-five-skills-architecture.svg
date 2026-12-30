@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Five Agent Skills, One Deterministic Core</title>
+  <desc id="desc">Architecture diagram of 0x0funky/agent-sprite-forge v1.2.1 showing the five Agent Skills, script and reference counts, shared deterministic core modules, and stdout ASCII JSON exit codes 0 through 4.</desc>
+  <style>
+    .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Background & Outer Frame -->
+  <rect x="0" y="0" width="920" height="420" fill="#F0EFEB"/>
+  <path d="M 14 14 L 892 14 L 906 28 L 906 406 L 28 406 L 14 392 Z" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Subtle corner calibration ticks -->
+  <path d="M 14 22 L 22 22 M 22 14 L 22 22" stroke="#C6C5BF" stroke-width="0.7" fill="none"/>
+  <path d="M 898 398 L 906 398 M 898 398 L 898 406" stroke="#C6C5BF" stroke-width="0.7" fill="none"/>
+
+  <!-- Header -->
+  <text x="32" y="42" class="sans" font-size="16.5" font-weight="700" fill="#1C1C1A" letter-spacing="-0.02em">Five Agent Skills share one deterministic Python core</text>
+  <text x="32" y="59" class="sans" font-size="11" font-weight="400" fill="#6A6963">agent-sprite-forge v1.2.1 · 112 Python scripts · 81 reference docs · Solid = default route · Dashed = explicit-only fallback</text>
+  <line x1="32" y1="71" x2="888" y2="71" stroke="#DEDDD6" stroke-width="0.8"/>
+  <!-- Small axis tick marks on header divider -->
+  <line x1="32" y1="68" x2="32" y2="74" stroke="#8F8E88" stroke-width="0.8"/>
+  <line x1="460" y1="69" x2="460" y2="73" stroke="#C6C5BF" stroke-width="0.7"/>
+  <line x1="888" y1="68" x2="888" y2="74" stroke="#8F8E88" stroke-width="0.8"/>
+
+  <!-- Top Row: 5 Skill Cards (w=162, gap=11.5, x starts at 32 -> 32 + 5*162 + 4*11.5 = 888) -->
+  <!-- Card 1: generate2dsprite -->
+  <g transform="translate(32, 86)">
+    <path d="M 0 0 L 152 0 L 162 10 L 162 126 L 10 126 L 0 116 Z" fill="#F5F6F7" stroke="#1C1C1A" stroke-width="1"/>
+    <rect x="0" y="0" width="152" height="3" fill="#1C1C1A"/>
+    <text x="10" y="19" class="mono" font-size="8.5" font-weight="600" fill="#8F8E88" letter-spacing="0.08em">SKILL // 01</text>
+    <text x="10" y="36" class="mono" font-size="11.5" font-weight="700" fill="#1C1C1A">generate2dsprite</text>
+    <text x="10" y="51" class="sans" font-size="9.5" font-weight="700" fill="#4A4944">29 scripts · 22 refs</text>
+    <line x1="10" y1="59" x2="152" y2="59" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="10" y="73" class="sans" font-size="9" fill="#4A4944">Masters, bosses, props,</text>
+    <text x="10" y="85" class="sans" font-size="9" fill="#4A4944">painted moves, living idles,</text>
+    <text x="10" y="97" class="sans" font-size="9" fill="#4A4944">8-way &amp; turning solid forms</text>
+    <text x="10" y="114" class="mono" font-size="7.8" fill="#6A6963">OUT: master.json, clips v2</text>
+  </g>
+
+  <!-- Card 2: video2dsprite -->
+  <g transform="translate(205.5, 86)">
+    <path d="M 0 0 L 152 0 L 162 10 L 162 126 L 10 126 L 0 116 Z" fill="#F5F6F7" stroke="#1C1C1A" stroke-width="1"/>
+    <rect x="0" y="0" width="152" height="3" fill="#4A4944"/>
+    <text x="10" y="19" class="mono" font-size="8.5" font-weight="600" fill="#8F8E88" letter-spacing="0.08em">SKILL // 02</text>
+    <text x="10" y="36" class="mono" font-size="11.5" font-weight="700" fill="#1C1C1A">video2dsprite</text>
+    <text x="10" y="51" class="sans" font-size="9.5" font-weight="700" fill="#4A4944">21 scripts · 13 refs</text>
+    <line x1="10" y1="59" x2="152" y2="59" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="10" y="73" class="sans" font-size="9" fill="#4A4944">1 master → video clips,</text>
+    <text x="10" y="85" class="sans" font-size="9" fill="#4A4944">soft-matte chroma keying,</text>
+    <text x="10" y="97" class="sans" font-size="9" fill="#4A4944">gait loops &amp; hibit finishing</text>
+    <text x="10" y="114" class="mono" font-size="7.8" fill="#6A6963">OUT: animation.json 3.0</text>
+  </g>
+
+  <!-- Card 3: generate2dmap -->
+  <g transform="translate(379, 86)">
+    <path d="M 0 0 L 152 0 L 162 10 L 162 126 L 10 126 L 0 116 Z" fill="#F5F6F7" stroke="#1C1C1A" stroke-width="1"/>
+    <rect x="0" y="0" width="152" height="3" fill="#1C1C1A"/>
+    <text x="10" y="19" class="mono" font-size="8.5" font-weight="600" fill="#8F8E88" letter-spacing="0.08em">SKILL // 03</text>
+    <text x="10" y="36" class="mono" font-size="11.5" font-weight="700" fill="#1C1C1A">generate2dmap</text>
+    <text x="10" y="51" class="sans" font-size="9.5" font-weight="700" fill="#4A4944">40 scripts · 21 refs</text>
+    <line x1="10" y1="59" x2="152" y2="59" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="10" y="73" class="sans" font-size="9" fill="#4A4944">Maps, tilesets, parallax,</text>
+    <text x="10" y="85" class="sans" font-size="9" fill="#4A4944">Blender-lit HD-2D battles,</text>
+    <text x="10" y="97" class="sans" font-size="9" fill="#4A4944">single-file playable HTML</text>
+    <text x="10" y="114" class="mono" font-size="7.8" fill="#6A6963">OUT: map_bundle.v2</text>
+  </g>
+
+  <!-- Card 4: generate2dmedia -->
+  <g transform="translate(552.5, 86)">
+    <path d="M 0 0 L 152 0 L 162 10 L 162 126 L 10 126 L 0 116 Z" fill="#F5F6F7" stroke="#1C1C1A" stroke-width="1"/>
+    <rect x="0" y="0" width="152" height="3" fill="#6A6963"/>
+    <text x="10" y="19" class="mono" font-size="8.5" font-weight="600" fill="#8F8E88" letter-spacing="0.08em">SKILL // 04</text>
+    <text x="10" y="36" class="mono" font-size="11.5" font-weight="700" fill="#1C1C1A">generate2dmedia</text>
+    <text x="10" y="51" class="sans" font-size="9.5" font-weight="700" fill="#4A4944">9 scripts · 11 refs</text>
+    <line x1="10" y1="59" x2="152" y2="59" stroke="#DEDDD6" stroke-width="0.7"/>
+    <text x="10" y="73" class="sans" font-size="9" fill="#4A4944">Unified media router:</text>
+    <text x="10" y="85" class="sans" font-size="9" fill="#4A4944">route_media, forge_doctor,</text>
+    <text x="10" y="97" class="sans" font-size="9" fill="#4A4944">spend ledger &amp; 5 APIs</text>
+    <text x="10" y="114" class="mono" font-size="7.8" fill="#6A6963">OUT: job.json, SHA-256</text>
+  </g>
+
+  <!-- Card 5: codeart2d (explicit-only dashed) -->
+  <g transform="translate(726, 86)">
+    <path d="M 0 0 L 152 0 L 162 10 L 162 126 L 10 126 L 0 116 Z" fill="#FFFFFF" stroke="#8F8E88" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="10" y="19" class="mono" font-size="8.2" font-weight="600" fill="#8F8E88" letter-spacing="0.06em">05 // EXPLICIT-ONLY</text>
+    <text x="10" y="36" class="mono" font-size="11.5" font-weight="700" fill="#4A4944">codeart2d</text>
+    <text x="10" y="51" class="sans" font-size="9.5" font-weight="700" fill="#6A6963">13 scripts · 14 refs</text>
+    <line x1="10" y1="59" x2="152" y2="59" stroke="#DEDDD6" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <text x="10" y="73" class="sans" font-size="9" fill="#6A6963">Last resort / exit 3 only:</text>
+    <text x="10" y="85" class="sans" font-size="9" fill="#6A6963">PixelSpec JSON, SVG rigs</text>
+    <text x="10" y="97" class="sans" font-size="9" fill="#6A6963">(FK/2-bone IK) &amp; fx.v1</text>
+    <text x="10" y="114" class="mono" font-size="7.8" fill="#8F8E88">OUT: codeart-meta.json</text>
+  </g>
+
+  <!-- Connector Bus from 5 Skills down to Shared Core -->
+  <line x1="113" y1="212" x2="113" y2="232" stroke="#1C1C1A" stroke-width="0.9"/>
+  <line x1="286.5" y1="212" x2="286.5" y2="232" stroke="#1C1C1A" stroke-width="0.9"/>
+  <line x1="460" y1="212" x2="460" y2="246" stroke="#1C1C1A" stroke-width="1"/>
+  <line x1="633.5" y1="212" x2="633.5" y2="232" stroke="#1C1C1A" stroke-width="0.9"/>
+  <line x1="807" y1="212" x2="807" y2="232" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <line x1="113" y1="232" x2="633.5" y2="232" stroke="#1C1C1A" stroke-width="0.9"/>
+  <line x1="633.5" y1="232" x2="807" y2="232" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <circle cx="113" cy="232" r="2.2" fill="#1C1C1A"/>
+  <circle cx="286.5" cy="232" r="2.2" fill="#1C1C1A"/>
+  <circle cx="460" cy="232" r="2.6" fill="#1C1C1A"/>
+  <circle cx="633.5" cy="232" r="2.2" fill="#1C1C1A"/>
+  <circle cx="807" cy="232" r="2.2" fill="#FFFFFF" stroke="#8F8E88" stroke-width="1"/>
+  <polygon points="456,243 464,243 460,249" fill="#1C1C1A"/>
+
+  <!-- Shared Core Bar -->
+  <g transform="translate(32, 250)">
+    <rect x="0" y="0" width="856" height="58" fill="#1C1C1A"/>
+    <text x="16" y="21" class="mono" font-size="9" font-weight="700" fill="#B0AFA9" letter-spacing="0.1em">SHARED DETERMINISTIC CORE · VENDORED INTO EACH SKILL VIA tools/vendor_sync.py</text>
+
+    <!-- 4 inner columns -->
+    <g transform="translate(16, 30)">
+      <text x="0" y="14" class="mono" font-size="11" font-weight="700" fill="#F0EFEB">shared/</text>
+      <text x="64" y="14" class="sans" font-size="10" fill="#C6C5BF">9 Python modules (*.py)</text>
+    </g>
+    <line x1="236" y1="30" x2="236" y2="49" stroke="#4A4944" stroke-width="0.8"/>
+    <g transform="translate(252, 30)">
+      <text x="0" y="14" class="mono" font-size="11" font-weight="700" fill="#F0EFEB">shared/schemas/</text>
+      <text x="116" y="14" class="sans" font-size="10" fill="#C6C5BF">7 JSON schemas</text>
+    </g>
+    <line x1="466" y1="30" x2="466" y2="49" stroke="#4A4944" stroke-width="0.8"/>
+    <g transform="translate(482, 30)">
+      <text x="0" y="14" class="mono" font-size="11" font-weight="700" fill="#F0EFEB">tools/</text>
+      <text x="48" y="14" class="sans" font-size="10" fill="#C6C5BF">3 repo tools</text>
+    </g>
+    <line x1="628" y1="30" x2="628" y2="49" stroke="#4A4944" stroke-width="0.8"/>
+    <g transform="translate(644, 30)">
+      <text x="0" y="14" class="mono" font-size="11" font-weight="700" fill="#F0EFEB">tests/</text>
+      <text x="48" y="14" class="sans" font-size="10" fill="#C6C5BF">107 pytest + 3 Node</text>
+    </g>
+  </g>
+
+  <!-- Connector down to Exit Codes -->
+  <line x1="460" y1="308" x2="460" y2="322" stroke="#1C1C1A" stroke-width="0.9"/>
+  <polygon points="456,320 464,320 460,326" fill="#1C1C1A"/>
+
+  <!-- Exit Code Strip -->
+  <text x="32" y="338" class="mono" font-size="8.5" font-weight="600" fill="#6A6963" letter-spacing="0.08em">DETERMINISTIC CONTRACT: 1 ASCII JSON LINE TO STDOUT · NO OVERWRITE · ATOMIC STAGING</text>
+
+  <!-- 5 Exit Code Pills (w=162, gap=11.5) -->
+  <g transform="translate(32, 346)">
+    <rect x="0" y="0" width="162" height="32" fill="#1C1C1A"/>
+    <text x="10" y="14" class="mono" font-size="9" font-weight="700" fill="#F0EFEB">EXIT 0</text>
+    <text x="10" y="25" class="sans" font-size="8.8" fill="#D8D7D1">success (published)</text>
+  </g>
+  <g transform="translate(205.5, 346)">
+    <rect x="0" y="0" width="162" height="32" fill="#F5F6F7" stroke="#D0D7DE" stroke-width="0.9"/>
+    <text x="10" y="14" class="mono" font-size="9" font-weight="700" fill="#1C1C1A">EXIT 1</text>
+    <text x="10" y="25" class="sans" font-size="8.8" fill="#4A4944">failure (nothing usable)</text>
+  </g>
+  <g transform="translate(379, 346)">
+    <rect x="0" y="0" width="162" height="32" fill="#F5F6F7" stroke="#D0D7DE" stroke-width="0.9"/>
+    <text x="10" y="14" class="mono" font-size="9" font-weight="700" fill="#1C1C1A">EXIT 2</text>
+    <text x="10" y="25" class="sans" font-size="8.8" fill="#4A4944">usage error</text>
+  </g>
+  <g transform="translate(552.5, 346)">
+    <rect x="0" y="0" width="162" height="32" fill="#FFFFFF" stroke="#8F8E88" stroke-width="0.9" stroke-dasharray="3 2"/>
+    <text x="10" y="14" class="mono" font-size="9" font-weight="700" fill="#1C1C1A">EXIT 3</text>
+    <text x="10" y="25" class="sans" font-size="8.8" fill="#4A4944">no-route → codeart2d</text>
+  </g>
+  <g transform="translate(726, 346)">
+    <rect x="0" y="0" width="162" height="32" fill="#F5F6F7" stroke="#4A4944" stroke-width="0.9"/>
+    <text x="10" y="14" class="mono" font-size="9" font-weight="700" fill="#1C1C1A">EXIT 4</text>
+    <text x="10" y="25" class="sans" font-size="8.8" fill="#4A4944">published · QA status = fail</text>
+  </g>
+
+  <!-- Footer Source Line -->
+  <text x="32" y="396" class="mono" font-size="8.5" font-weight="500" fill="#8F8E88" letter-spacing="0.08em">ARCHITECTURE · 0X0FUNKY/AGENT-SPRITE-FORGE V1.2.1 · VERIFIED 2026-12-30</text>
+  <text x="888" y="396" text-anchor="end" class="mono" font-size="8.5" font-weight="500" fill="#8F8E88" letter-spacing="0.06em">AI PAINTS · TOOLS MEASURE</text>
+</svg>

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">route_media.py Three-Tier Media Routing Order</title>
+  <desc id="desc">Diagram showing strict three-tier routing in route_media.py: Tier 1 Paid APIs (OpenAI, Gemini, xAI, BytePlus ModelArk, fal.ai edit-only), Tier 2 Local CLIs (Codex, Antigravity agy, Grok CLI / ACP video), and Tier 3 Explicit codeart2d fallback on exit 3.</desc>
+  <style>
+    .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Background & Outer Frame -->
+  <rect x="0" y="0" width="920" height="380" fill="#F0EFEB"/>
+  <path d="M 14 14 L 892 14 L 906 28 L 906 366 L 28 366 L 14 352 Z" fill="#FFFFFF" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Corner calibration ticks -->
+  <path d="M 14 22 L 22 22 M 22 14 L 22 22" stroke="#C6C5BF" stroke-width="0.7" fill="none"/>
+  <path d="M 898 358 L 906 358 M 898 358 L 898 366" stroke="#C6C5BF" stroke-width="0.7" fill="none"/>
+
+  <!-- Header -->
+  <text x="32" y="42" class="sans" font-size="16.5" font-weight="700" fill="#1C1C1A" letter-spacing="-0.02em">route_media.py enforces a strict three-tier routing order</text>
+  <text x="32" y="59" class="sans" font-size="11" font-weight="400" fill="#6A6963">API key = owner consent (no per-call prompt) · Local CLI uses subscription quota · Code-drawn fallback only on exit 3</text>
+  <line x1="32" y1="71" x2="888" y2="71" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- TIER 1: Paid APIs -->
+  <g transform="translate(32, 84)">
+    <rect x="0" y="0" width="856" height="112" fill="#F5F6F7" stroke="#1C1C1A" stroke-width="1"/>
+    <rect x="0" y="0" width="5" height="112" fill="#1C1C1A"/>
+    <text x="16" y="18" class="mono" font-size="9" font-weight="700" fill="#1C1C1A" letter-spacing="0.09em">TIER 1 · PAID APIS (ENV OR USER CONFIG — NEVER INSIDE PROJECT)</text>
+    <text x="844" y="18" text-anchor="end" class="sans" font-size="8.5" fill="#6A6963">capabilities.json shapes doc-only · no live call by author</text>
+
+    <!-- 5 provider cards (w=157, gap=10, starts x=16 -> 16 + 5*157 + 4*10 = 841) -->
+    <!-- OpenAI -->
+    <g transform="translate(16, 28)">
+      <rect x="0" y="0" width="157" height="72" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="0.8"/>
+      <text x="8" y="15" class="sans" font-size="10.5" font-weight="700" fill="#1C1C1A">OpenAI</text>
+      <text x="8" y="27" class="mono" font-size="7.5" fill="#6A6963">OPENAI_API_KEY</text>
+      <text x="8" y="40" class="sans" font-size="8.5" fill="#4A4944">Img gen/edit · 16 refs · alpha</text>
+      <text x="8" y="52" class="mono" font-size="7.3" fill="#4A4944">gpt-image-2.5-sunburst</text>
+      <text x="8" y="64" class="sans" font-size="7.5" font-weight="600" fill="#1C1C1A">gpt-image-2 retires 2027-02-10</text>
+    </g>
+
+    <!-- Gemini -->
+    <g transform="translate(183, 28)">
+      <rect x="0" y="0" width="157" height="72" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="0.8"/>
+      <text x="8" y="15" class="sans" font-size="10.5" font-weight="700" fill="#1C1C1A">Google Gemini</text>
+      <text x="8" y="27" class="mono" font-size="7.2" fill="#6A6963">GOOGLE / GEMINI_API_KEY</text>
+      <text x="8" y="40" class="sans" font-size="8.5" fill="#4A4944">Img gen/edit · 14 refs</text>
+      <text x="8" y="52" class="mono" font-size="7.3" fill="#4A4944">gemini-3.1-flash / 3-pro</text>
+      <text x="8" y="64" class="sans" font-size="7.5" fill="#6A6963">SynthID watermark included</text>
+    </g>
+
+    <!-- xAI -->
+    <g transform="translate(350, 28)">
+      <rect x="0" y="0" width="157" height="72" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="0.8"/>
+      <text x="8" y="15" class="sans" font-size="10.5" font-weight="700" fill="#1C1C1A">xAI</text>
+      <text x="8" y="27" class="mono" font-size="7.5" fill="#6A6963">XAI_API_KEY</text>
+      <text x="8" y="40" class="sans" font-size="8.5" fill="#4A4944">Img (5 refs) &amp; Video 1–15 s</text>
+      <text x="8" y="52" class="mono" font-size="7.3" fill="#4A4944">grok-imagine-video-1.5</text>
+      <text x="8" y="64" class="sans" font-size="7.5" fill="#6A6963">Pins last frame (480p / 720p)</text>
+    </g>
+
+    <!-- BytePlus ModelArk -->
+    <g transform="translate(517, 28)">
+      <rect x="0" y="0" width="157" height="72" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="0.8"/>
+      <text x="8" y="15" class="sans" font-size="10.5" font-weight="700" fill="#1C1C1A">BytePlus ModelArk</text>
+      <text x="8" y="27" class="mono" font-size="7.5" fill="#6A6963">ARK_API_KEY</text>
+      <text x="8" y="40" class="sans" font-size="8.5" fill="#4A4944">Seedream 5.0 (10 refs)</text>
+      <text x="8" y="52" class="mono" font-size="7.3" fill="#4A4944">Seedance 2.0 / 2.5 video</text>
+      <text x="8" y="64" class="sans" font-size="7.5" fill="#6A6963">Pins last frame · no real faces</text>
+    </g>
+
+    <!-- fal.ai -->
+    <g transform="translate(684, 28)">
+      <rect x="0" y="0" width="157" height="72" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.9" stroke-dasharray="3 2"/>
+      <text x="8" y="15" class="sans" font-size="10.5" font-weight="700" fill="#1C1C1A">fal.ai</text>
+      <rect x="92" y="6" width="58" height="13" fill="#1C1C1A"/>
+      <text x="121" y="15.5" text-anchor="middle" class="mono" font-size="7" font-weight="700" fill="#F0EFEB">EDIT-ONLY</text>
+      <text x="8" y="27" class="mono" font-size="7.5" fill="#6A6963">FAL_KEY · generate: false</text>
+      <text x="8" y="40" class="sans" font-size="8.5" fill="#4A4944">10 video endpoints (last frame)</text>
+      <text x="8" y="52" class="mono" font-size="7.1" fill="#4A4944">Kling v3 · Veo 3.1 · Wan 3.0</text>
+      <text x="8" y="64" class="sans" font-size="7.5" fill="#6A6963">Luma Ray 3.2 · MiniMax H3…</text>
+    </g>
+  </g>
+
+  <!-- Transition 1 -> 2 -->
+  <line x1="460" y1="196" x2="460" y2="213" stroke="#1C1C1A" stroke-width="1"/>
+  <polygon points="456,211 464,211 460,217" fill="#1C1C1A"/>
+  <text x="470" y="209" class="mono" font-size="8" fill="#6A6963">no API key configured</text>
+
+  <!-- TIER 2: Local CLIs -->
+  <g transform="translate(32, 218)">
+    <rect x="0" y="0" width="856" height="72" fill="#F5F6F7" stroke="#4A4944" stroke-width="1"/>
+    <rect x="0" y="0" width="5" height="72" fill="#4A4944"/>
+    <text x="16" y="18" class="mono" font-size="9" font-weight="700" fill="#1C1C1A" letter-spacing="0.09em">TIER 2 · LOCAL CLIS (SUBSCRIPTION QUOTA, NO API KEY)</text>
+
+    <!-- Images Chain -->
+    <g transform="translate(16, 26)">
+      <text x="0" y="10" class="mono" font-size="7.5" font-weight="700" fill="#6A6963" letter-spacing="0.08em">IMAGES</text>
+      <rect x="0" y="15" width="166" height="22" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="0.8"/>
+      <text x="83" y="29" text-anchor="middle" class="sans" font-size="8.6" font-weight="600" fill="#1C1C1A">Codex image_gen (≤8 refs)</text>
+      <line x1="166" y1="26" x2="180" y2="26" stroke="#4A4944" stroke-width="0.9"/>
+      <polygon points="178,23 184,26 178,29" fill="#4A4944"/>
+
+      <rect x="184" y="15" width="168" height="22" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="0.8"/>
+      <text x="268" y="29" text-anchor="middle" class="sans" font-size="8.6" font-weight="600" fill="#1C1C1A">Antigravity agy (JPEG→PNG)</text>
+      <line x1="352" y1="26" x2="366" y2="26" stroke="#4A4944" stroke-width="0.9"/>
+      <polygon points="364,23 370,26 364,29" fill="#4A4944"/>
+
+      <rect x="370" y="15" width="128" height="22" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="0.8"/>
+      <text x="434" y="29" text-anchor="middle" class="sans" font-size="8.6" font-weight="600" fill="#1C1C1A">Grok CLI one-shot</text>
+    </g>
+
+    <!-- Divider -->
+    <line x1="532" y1="25" x2="532" y2="63" stroke="#DEDDD6" stroke-width="0.9"/>
+
+    <!-- Video Chain -->
+    <g transform="translate(548, 26)">
+      <text x="0" y="10" class="mono" font-size="7.5" font-weight="700" fill="#6A6963" letter-spacing="0.08em">VIDEO (ACP MODE)</text>
+      <rect x="0" y="15" width="292" height="22" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="0.8"/>
+      <text x="8" y="29" class="sans" font-size="8.5" font-weight="600" fill="#1C1C1A">Grok CLI ACP (6s or 10s)</text>
+      <text x="284" y="29" text-anchor="end" class="sans" font-size="7.8" fill="#6A6963">no last-frame pin · isolated HOME</text>
+    </g>
+  </g>
+
+  <!-- Transition 2 -> 3 -->
+  <line x1="460" y1="290" x2="460" y2="307" stroke="#8F8E88" stroke-width="1" stroke-dasharray="3 2"/>
+  <polygon points="456,305 464,305 460,311" fill="#8F8E88"/>
+  <text x="470" y="303" class="mono" font-size="8" fill="#6A6963">no key &amp; no CLI → exit 3 (no-route)</text>
+
+  <!-- TIER 3: Fallback -->
+  <g transform="translate(32, 312)">
+    <rect x="0" y="0" width="856" height="32" fill="#FFFFFF" stroke="#8F8E88" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="16" y="20" class="mono" font-size="9" font-weight="700" fill="#4A4944" letter-spacing="0.08em">TIER 3 · codeart2d (EXPLICIT FALLBACK)</text>
+    <text x="288" y="20" class="sans" font-size="9" fill="#6A6963">PixelSpec JSON · SVG rigs (FK/2-bone IK) · fx.v1 · seam-proven autotiles · Always disclosed as code-drawn</text>
+  </g>
+
+  <!-- Footer Source Line -->
+  <text x="32" y="357" class="mono" font-size="8.5" font-weight="500" fill="#8F8E88" letter-spacing="0.08em">MEDIA ROUTING · ROUTE_MEDIA.PY &amp; CAPABILITIES.JSON · 0X0FUNKY/AGENT-SPRITE-FORGE V1.2.1</text>
+  <text x="888" y="357" text-anchor="end" class="mono" font-size="8.5" font-weight="500" fill="#8F8E88" letter-spacing="0.06em">VERIFIED 2026-12-30</text>
+</svg>
