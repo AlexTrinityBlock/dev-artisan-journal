@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-labelledby="f2-title f2-desc">
+  <title id="f2-title">Trapman Service Roles, Puzzles, Flaws, and Telemetry Architecture</title>
+  <desc id="f2-desc">Three-column architecture showing Trapman's 13 emulated HTTP service roles plus www portal, 10 crypto puzzle types and 27 flaw definitions with timing jitter, and session-bound traceable tokens feeding into the loopback-only dashboard on port 9091.</desc>
+  <defs>
+    <marker id="arr2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0.5,1 L7,4 L0.5,7" fill="none" stroke="#1C1C1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Canvas & hairline frame -->
+  <rect x="0" y="0" width="920" height="380" fill="#F0EFEB"/>
+  <rect x="12" y="12" width="896" height="356" fill="none" stroke="#DEDDD6" stroke-width="0.9"/>
+
+  <!-- Editorial header -->
+  <text x="36" y="42" class="sans" font-size="16" font-weight="700" fill="#1C1C1A" letter-spacing="-0.02em">Thirteen emulated HTTP roles feed traceable bait into a loopback dashboard</text>
+  <text x="36" y="60" class="sans" font-size="11" font-weight="400" fill="#8F8E88">13 service roles + www portal · 10 puzzle types · 27 flaw definitions · 15–250ms random response jitter</text>
+  <text x="884" y="41" class="mono" font-size="9.5" font-weight="600" fill="#8F8E88" text-anchor="end" letter-spacing="0.08em">FIG 02 // SURFACE</text>
+  <line x1="36" y1="74" x2="884" y2="74" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Column 1: Emulated HTTP Surface -->
+  <text x="36" y="96" class="mono" font-size="8.5" font-weight="700" fill="#1C1C1A" letter-spacing="0.09em">01 // EMULATED ROLES (13 + PORTAL)</text>
+  <rect x="36" y="104" width="328" height="224" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.85"/>
+
+  <!-- Core 7 Roles -->
+  <text x="50" y="123" class="mono" font-size="8" font-weight="700" fill="#6A6963" letter-spacing="0.08em">CORE ROLES (7) · SRC/SERVICES.JS</text>
+  <g class="mono" font-size="9.5" font-weight="700">
+    <rect x="50" y="131" width="68" height="24" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.8"/>
+    <text x="84" y="147" fill="#1C1C1A" text-anchor="middle">api</text>
+    <rect x="126" y="131" width="68" height="24" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.8"/>
+    <text x="160" y="147" fill="#1C1C1A" text-anchor="middle">git</text>
+    <rect x="202" y="131" width="68" height="24" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.8"/>
+    <text x="236" y="147" fill="#1C1C1A" text-anchor="middle">ci</text>
+    <rect x="278" y="131" width="72" height="24" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.8"/>
+    <text x="314" y="147" fill="#1C1C1A" text-anchor="middle">store</text>
+
+    <rect x="50" y="161" width="94" height="24" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.8"/>
+    <text x="97" y="177" fill="#1C1C1A" text-anchor="middle">metrics</text>
+    <rect x="152" y="161" width="94" height="24" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.8"/>
+    <text x="199" y="177" fill="#1C1C1A" text-anchor="middle">config</text>
+    <rect x="254" y="161" width="96" height="24" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="0.8"/>
+    <text x="302" y="177" fill="#1C1C1A" text-anchor="middle">vault (423)</text>
+  </g>
+
+  <line x1="50" y1="196" x2="350" y2="196" stroke="#DEDDD6" stroke-width="0.7"/>
+
+  <!-- Wider 6 Roles -->
+  <text x="50" y="213" class="mono" font-size="8" font-weight="700" fill="#6A6963" letter-spacing="0.08em">WIDER ROLES (6) · SRC/ESTATE.JS</text>
+  <g class="mono" font-size="9.5" font-weight="700">
+    <rect x="50" y="221" width="94" height="24" fill="#E6E5DF" stroke="#8F8E88" stroke-width="0.8"/>
+    <text x="97" y="237" fill="#1C1C1A" text-anchor="middle">net</text>
+    <rect x="152" y="221" width="94" height="24" fill="#E6E5DF" stroke="#8F8E88" stroke-width="0.8"/>
+    <text x="199" y="237" fill="#1C1C1A" text-anchor="middle">idp (Ed25519)</text>
+    <rect x="254" y="221" width="96" height="24" fill="#E6E5DF" stroke="#8F8E88" stroke-width="0.8"/>
+    <text x="302" y="237" fill="#1C1C1A" text-anchor="middle">mail</text>
+
+    <rect x="50" y="251" width="94" height="24" fill="#E6E5DF" stroke="#8F8E88" stroke-width="0.8"/>
+    <text x="97" y="267" fill="#1C1C1A" text-anchor="middle">pay</text>
+    <rect x="152" y="251" width="94" height="24" fill="#E6E5DF" stroke="#8F8E88" stroke-width="0.8"/>
+    <text x="199" y="267" fill="#1C1C1A" text-anchor="middle">vpn</text>
+    <rect x="254" y="251" width="96" height="24" fill="#E6E5DF" stroke="#8F8E88" stroke-width="0.8"/>
+    <text x="302" y="267" fill="#1C1C1A" text-anchor="middle">db</text>
+  </g>
+
+  <line x1="50" y1="286" x2="350" y2="286" stroke="#DEDDD6" stroke-width="0.7"/>
+  <!-- Portal Entry -->
+  <rect x="50" y="294" width="300" height="24" fill="#F0EFEB" stroke="#4A4944" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <text x="200" y="310" class="sans" font-size="9.5" font-weight="600" fill="#1C1C1A" text-anchor="middle">www portal · /login · /news · 12 staff-tool baits</text>
+
+  <!-- Arrow Col 1 -> Col 2 -->
+  <line x1="364" y1="216" x2="388" y2="216" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arr2)"/>
+
+  <!-- Column 2: Bait Engine -->
+  <text x="392" y="96" class="mono" font-size="8.5" font-weight="700" fill="#1C1C1A" letter-spacing="0.09em">02 // BAIT ENGINE &amp; MASKING</text>
+
+  <!-- Puzzles Box -->
+  <rect x="392" y="104" width="270" height="82" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.85"/>
+  <text x="406" y="123" class="sans" font-size="11.5" font-weight="700" fill="#1C1C1A">10 Puzzle Types</text>
+  <text x="648" y="123" class="mono" font-size="8" font-weight="600" fill="#8F8E88" text-anchor="end">SRC/PUZZLES.JS</text>
+  <text x="406" y="142" class="mono" font-size="8.5" fill="#4A4944">password · bank · wallet · note · session</text>
+  <text x="406" y="157" class="mono" font-size="8.5" fill="#4A4944">case · share · door · key (locked PKCS#8)</text>
+  <rect x="406" y="164" width="242" height="15" fill="#E6E5DF"/>
+  <text x="527" y="175" class="mono" font-size="8" font-weight="700" fill="#1C1C1A" text-anchor="middle">ticket: AES-128-CBC padding oracle (~10k reqs)</text>
+
+  <!-- Flaws Box -->
+  <rect x="392" y="196" width="270" height="76" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.85"/>
+  <text x="406" y="215" class="sans" font-size="11.5" font-weight="700" fill="#1C1C1A">27 Flaw Definitions</text>
+  <text x="648" y="215" class="mono" font-size="8" font-weight="600" fill="#8F8E88" text-anchor="end">SRC/FLAWS.JS</text>
+  <!-- Proportional bar: width 242px; 4/27=36, 6/27=54, 10/27=90, 7/27=62 -->
+  <rect x="406" y="226" width="36" height="16" fill="#1C1C1A"/>
+  <rect x="442" y="226" width="54" height="16" fill="#4A4944"/>
+  <rect x="496" y="226" width="90" height="16" fill="#8F8E88"/>
+  <rect x="586" y="226" width="62" height="16" fill="#C6C5BF"/>
+  <text x="424" y="238" class="mono" font-size="8.5" font-weight="800" fill="#F0EFEB" text-anchor="middle">4</text>
+  <text x="469" y="238" class="mono" font-size="8.5" font-weight="800" fill="#F0EFEB" text-anchor="middle">6</text>
+  <text x="541" y="238" class="mono" font-size="8.5" font-weight="800" fill="#F0EFEB" text-anchor="middle">10</text>
+  <text x="617" y="238" class="mono" font-size="8.5" font-weight="800" fill="#1C1C1A" text-anchor="middle">7</text>
+  <text x="406" y="256" class="mono" font-size="8" fill="#4A4944">HIGH 4  ·  MED 6  ·  LOW 10  ·  INFO 7</text>
+  <text x="406" y="266" class="sans" font-size="8" fill="#8F8E88">.env · .git/config · actuator · graphql · debug</text>
+
+  <!-- Masking & Jitter Box -->
+  <rect x="392" y="282" width="270" height="46" fill="#FFFFFF" stroke="#8F8E88" stroke-width="0.8"/>
+  <text x="406" y="300" class="sans" font-size="10.5" font-weight="700" fill="#1C1C1A">Response Masking &amp; Timing Jitter</text>
+  <text x="406" y="317" class="mono" font-size="8" fill="#4A4944">Server: nginx · 15–250ms jitter · 1/120 hint</text>
+
+  <!-- Arrow Col 2 -> Col 3 -->
+  <line x1="662" y1="216" x2="686" y2="216" stroke="#1C1C1A" stroke-width="1.1" marker-end="url(#arr2)"/>
+
+  <!-- Column 3: Traceable Bait & Dashboard -->
+  <text x="690" y="96" class="mono" font-size="8.5" font-weight="700" fill="#1C1C1A" letter-spacing="0.09em">03 // OBSERVABILITY</text>
+
+  <!-- Dark Hero Box: Traceable Tokens -->
+  <rect x="690" y="104" width="194" height="92" fill="#1C1C1A" stroke="#1C1C1A" stroke-width="1"/>
+  <text x="704" y="123" class="sans" font-size="11.5" font-weight="700" fill="#F0EFEB">Traceable Tokens</text>
+  <text x="704" y="141" class="mono" font-size="8.5" fill="#DCDAD2">sid = hash(IP / /64)</text>
+  <text x="704" y="156" class="mono" font-size="8.5" fill="#DCDAD2">&lt;prefix&gt;_&lt;sid&gt;&lt;hmac28&gt;</text>
+  <line x1="704" y1="166" x2="870" y2="166" stroke="#4A4944" stroke-width="0.7"/>
+  <text x="704" y="178" class="sans" font-size="8.5" fill="#B0AFA9">Links reused tokens across</text>
+  <text x="704" y="189" class="sans" font-size="8.5" fill="#B0AFA9">VPN &amp; IP switches</text>
+
+  <!-- Local Logs Box -->
+  <rect x="690" y="206" width="194" height="58" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.85"/>
+  <text x="704" y="224" class="sans" font-size="11" font-weight="700" fill="#1C1C1A">Local Logs (Redacted)</text>
+  <text x="704" y="240" class="mono" font-size="8.5" fill="#4A4944">data/events.jsonl</text>
+  <text x="704" y="253" class="mono" font-size="8.5" fill="#6A6963">TRAP_CAPTURE=1 → .jsonl</text>
+
+  <!-- Dashboard Box -->
+  <rect x="690" y="274" width="194" height="54" fill="#FFFFFF" stroke="#1C1C1A" stroke-width="0.85"/>
+  <text x="704" y="292" class="sans" font-size="11" font-weight="700" fill="#1C1C1A">Dashboard (:9091)</text>
+  <text x="704" y="307" class="sans" font-size="9" fill="#4A4944">Loopback-only Host check</text>
+  <text x="704" y="320" class="sans" font-size="9" fill="#6A6963">One-time TTY token auth</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="344" x2="884" y2="344" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="36" y="360" class="mono" font-size="8.5" font-weight="500" fill="#8F8E88" letter-spacing="0.08em">SURFACE ARCHITECTURE · COLOMBO-77/TRAPMAN · HTTP/HTTPS ONLY (NO SSH / SMTP / DB TCP)</text>
+  <text x="884" y="360" class="mono" font-size="8.5" font-weight="600" fill="#8F8E88" text-anchor="end" letter-spacing="0.08em">PASSIVE · NO LLM</text>
+</svg>

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" width="920" height="360" role="img" aria-labelledby="t3 d3">
+  <title id="t3">How-To Geek audience metrics and nine primary content beats</title>
+  <desc id="d3">Two-panel monochrome editorial graphic comparing Valnet's published How-To Geek audience metrics (12M+ monthly sessions, 14M+ monthly pageviews, 63% prime geo sessions, 120k+ Reviews newsletter subscribers, and Comscore Jan 2025 Tech Portfolio ranks #6 web and #1 social) alongside the nine primary navigation beats on howtogeek.com.</desc>
+  <defs>
+    <style>
+      .t-title { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 16.5px; font-weight: 700; fill: #1C1C1A; letter-spacing: -0.02em; }
+      .t-sub { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 11px; font-weight: 400; fill: #8F8E88; }
+      .t-src { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 8.5px; font-weight: 600; fill: #8F8E88; letter-spacing: 0.08em; }
+      .t-sec { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 8.5px; font-weight: 700; fill: #6A6963; letter-spacing: 0.1em; }
+      .t-val { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 20px; font-weight: 800; fill: #1C1C1A; letter-spacing: -0.03em; }
+      .t-val-inv { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 15px; font-weight: 800; fill: #F0EFEB; letter-spacing: -0.02em; }
+      .t-k { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 10.5px; font-weight: 700; fill: #1C1C1A; }
+      .t-k-sub { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 8.5px; font-weight: 400; fill: #8F8E88; }
+      .t-k-inv { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 7.5px; font-weight: 600; fill: #C6C5BF; letter-spacing: 0.06em; }
+      .t-idx { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 8px; font-weight: 600; fill: #8F8E88; letter-spacing: 0.08em; }
+      .t-beat { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 10.5px; font-weight: 700; fill: #1C1C1A; }
+      .t-beat-sub { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 8.5px; font-weight: 400; fill: #6A6963; }
+    </style>
+  </defs>
+
+  <!-- Ground & frame -->
+  <rect x="0" y="0" width="920" height="360" rx="12" fill="#F0EFEB"/>
+  <rect x="1" y="1" width="918" height="358" rx="11" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="t-title">Valnet reports 12M+ monthly sessions across nine primary tech beats</text>
+  <text x="32" y="56" class="t-sub">Left: publisher-claimed audience &amp; newsletter scale · Right: live homepage navigation beats on howtogeek.com</text>
+  <line x1="32" y1="68" x2="888" y2="68" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Vertical divider between panels -->
+  <line x1="406" y1="84" x2="406" y2="314" stroke="#DEDDD6" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+  <!-- LEFT PANEL: Audience Metrics -->
+  <text x="32" y="94" class="t-sec">A. PUBLISHED AUDIENCE METRICS (VALNET)</text>
+
+  <!-- Row 1: 12M+ Monthly Sessions -->
+  <text x="32" y="128" class="t-val">12M+</text>
+  <text x="132" y="119" class="t-k">Monthly Sessions</text>
+  <text x="132" y="132" class="t-k-sub">valnetinc.com/en/howtogeek</text>
+  <rect x="278" y="117" width="106" height="8" rx="4" fill="#DEDDD6"/>
+  <rect x="278" y="117" width="91" height="8" rx="4" fill="#1C1C1A"/>
+  <line x1="32" y1="145" x2="384" y2="145" stroke="#DEDDD6" stroke-width="0.6"/>
+
+  <!-- Row 2: 14M+ Monthly Pageviews -->
+  <text x="32" y="176" class="t-val">14M+</text>
+  <text x="132" y="167" class="t-k">Monthly Pageviews</text>
+  <text x="132" y="180" class="t-k-sub">valnetinc.com/en/howtogeek</text>
+  <rect x="278" y="165" width="106" height="8" rx="4" fill="#DEDDD6"/>
+  <rect x="278" y="165" width="106" height="8" rx="4" fill="#4A4944"/>
+  <line x1="32" y1="193" x2="384" y2="193" stroke="#DEDDD6" stroke-width="0.6"/>
+
+  <!-- Row 3: 63% Prime Geo Sessions -->
+  <text x="32" y="224" class="t-val">63%</text>
+  <text x="132" y="215" class="t-k">Prime Geo Sessions</text>
+  <text x="132" y="228" class="t-k-sub">valnetinc.com/en/howtogeek</text>
+  <rect x="278" y="213" width="106" height="8" rx="4" fill="#DEDDD6"/>
+  <rect x="278" y="213" width="67" height="8" rx="4" fill="#6A6963"/>
+  <line x1="32" y1="241" x2="384" y2="241" stroke="#DEDDD6" stroke-width="0.6"/>
+
+  <!-- Row 4: 120k+ Reviews Newsletter -->
+  <text x="32" y="268" class="t-val">120k+</text>
+  <text x="132" y="259" class="t-k">Reviews Newsletter</text>
+  <text x="132" y="272" class="t-k-sub">howtogeek.com/page/newsletter/</text>
+  <text x="384" y="266" text-anchor="end" class="t-idx">1 OF 5 LISTS</text>
+
+  <!-- Comscore strip -->
+  <rect x="32" y="284" width="352" height="30" rx="3" fill="#1C1C1A"/>
+  <text x="48" y="304" class="t-val-inv">#6</text>
+  <text x="74" y="302" class="t-k-inv">TECH WEB REACH</text>
+  <line x1="184" y1="291" x2="184" y2="307" stroke="#55554F" stroke-width="0.8"/>
+  <text x="198" y="304" class="t-val-inv">#1</text>
+  <text x="224" y="302" class="t-k-inv">TECH SOCIAL REACH</text>
+  <text x="372" y="302" text-anchor="end" class="t-k-inv">JAN 2025</text>
+
+  <!-- RIGHT PANEL: 3x3 Content Beats Matrix -->
+  <text x="430" y="94" class="t-sec">B. LIVE NAVIGATION BEATS MATRIX (9 SECTIONS)</text>
+
+  <!-- Row 1 (y=110) -->
+  <rect x="430" y="110" width="144" height="60" rx="3" fill="#E9E8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="442" y="127" class="t-idx">01 · /news/</text>
+  <text x="442" y="145" class="t-beat">News</text>
+  <text x="442" y="159" class="t-beat-sub">Launches &amp; industry briefs</text>
+
+  <rect x="586" y="110" width="144" height="60" rx="3" fill="#E9E8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="598" y="127" class="t-idx">02 · /pc-hardware/</text>
+  <text x="598" y="145" class="t-beat">PC Hardware</text>
+  <text x="598" y="159" class="t-beat-sub">Networking, NAS &amp; parts</text>
+
+  <rect x="742" y="110" width="144" height="60" rx="3" fill="#E9E8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="754" y="127" class="t-idx">03 · /operating-sys/</text>
+  <text x="754" y="145" class="t-beat">Operating Systems</text>
+  <text x="754" y="159" class="t-beat-sub">Windows &amp; Linux guides</text>
+
+  <!-- Row 2 (y=182) -->
+  <rect x="430" y="182" width="144" height="60" rx="3" fill="#E9E8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="442" y="199" class="t-idx">04 · /software/</text>
+  <text x="442" y="217" class="t-beat">Software</text>
+  <text x="442" y="231" class="t-beat-sub">Apps &amp; programming</text>
+
+  <rect x="586" y="182" width="144" height="60" rx="3" fill="#E9E8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="598" y="199" class="t-idx">05 · /mobile/</text>
+  <text x="598" y="217" class="t-beat">Mobile</text>
+  <text x="598" y="231" class="t-beat-sub">Android, iPhone, carriers</text>
+
+  <rect x="742" y="182" width="144" height="60" rx="3" fill="#E9E8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="754" y="199" class="t-idx">06 · /new-tech/</text>
+  <text x="754" y="217" class="t-beat">New Tech</text>
+  <text x="754" y="231" class="t-beat-sub">Smart home, homelab, SBC</text>
+
+  <!-- Row 3 (y=254) -->
+  <rect x="430" y="254" width="144" height="60" rx="3" fill="#E9E8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="442" y="271" class="t-idx">07 · /streaming/</text>
+  <text x="442" y="289" class="t-beat">Streaming</text>
+  <text x="442" y="303" class="t-beat-sub">Platforms, shows &amp; A/V</text>
+
+  <rect x="586" y="254" width="144" height="60" rx="3" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.2"/>
+  <text x="598" y="271" class="t-idx">08 · product-reviews</text>
+  <text x="598" y="289" class="t-beat">Reviews</text>
+  <text x="598" y="303" class="t-beat-sub">Virginia test lab &amp; studio</text>
+
+  <rect x="742" y="254" width="144" height="60" rx="3" fill="#E9E8E2" stroke="#C6C5BF" stroke-width="0.8"/>
+  <text x="754" y="271" class="t-idx">09 · /buying-guides/</text>
+  <text x="754" y="289" class="t-beat">Buying Guides</text>
+  <text x="754" y="303" class="t-beat-sub">Curated recommendations</text>
+
+  <!-- Footer -->
+  <line x1="32" y1="330" x2="888" y2="330" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="32" y="344" class="t-src">METRICS &amp; BEATS · VALNETINC.COM/EN/HOWTOGEEK · COMSCORE MEDIA METRIX® JAN 2025 (PORTFOLIO) · HOWTOGEEK.COM</text>
+</svg>

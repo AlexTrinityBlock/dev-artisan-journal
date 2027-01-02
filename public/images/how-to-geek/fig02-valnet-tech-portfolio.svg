@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" width="920" height="360" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Valnet Inc. Technology Portfolio and How-To Geek governance architecture</title>
+  <desc id="d2">Ecosystem diagram showing parent company Valnet Inc. above five technology portfolio sibling brands (How-To Geek, Android Police, XDA, Pocket-lint, MakeUseOf) and five centralized editorial governance and distribution nodes.</desc>
+  <defs>
+    <style>
+      .t-title { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 16.5px; font-weight: 700; fill: #1C1C1A; letter-spacing: -0.02em; }
+      .t-sub { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 11px; font-weight: 400; fill: #8F8E88; }
+      .t-src { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 8.5px; font-weight: 600; fill: #8F8E88; letter-spacing: 0.08em; }
+      .t-tier { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 8px; font-weight: 600; fill: #8F8E88; letter-spacing: 0.1em; }
+      .t-parent { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 800; fill: #F0EFEB; letter-spacing: 0.05em; }
+      .t-parent-sub { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 8.5px; font-weight: 500; fill: #C6C5BF; }
+      .t-brand { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 11.5px; font-weight: 700; fill: #1C1C1A; }
+      .t-brand-sub { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 8px; font-weight: 500; fill: #6A6963; letter-spacing: 0.04em; }
+      .t-brand-inv { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 7.5px; font-weight: 700; fill: #F0EFEB; letter-spacing: 0.07em; }
+      .t-gov { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 10px; font-weight: 700; fill: #1C1C1A; }
+      .t-gov-sub { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 8.5px; font-weight: 400; fill: #6A6963; }
+      .t-note { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 8px; font-weight: 500; fill: #6A6963; }
+    </style>
+  </defs>
+
+  <!-- Ground & frame -->
+  <rect x="0" y="0" width="920" height="360" rx="12" fill="#F0EFEB"/>
+  <rect x="1" y="1" width="918" height="358" rx="11" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="t-title">Valnet consolidates five tech brands under shared governance and feeds</text>
+  <text x="32" y="56" class="t-sub">Parent network · Technology Portfolio (5 sibling outlets) · centralized policy, disclosure &amp; distribution layers</text>
+  <line x1="32" y1="68" x2="888" y2="68" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Tier 1 Label -->
+  <text x="32" y="106" class="t-tier">TIER 01 · PARENT</text>
+
+  <!-- Parent box -->
+  <rect x="272" y="84" width="376" height="52" rx="4" fill="#1C1C1A"/>
+  <text x="460" y="106" text-anchor="middle" class="t-parent">VALNET INC.</text>
+  <text x="460" y="123" text-anchor="middle" class="t-parent-sub">Montreal, Canada · Est. Aug 2012 · 27+ brands · 400M+ monthly readers</text>
+
+  <!-- Connector bus Parent -> Portfolio -->
+  <line x1="460" y1="136" x2="460" y2="164" stroke="#1C1C1A" stroke-width="1.1"/>
+  <line x1="130" y1="164" x2="790" y2="164" stroke="#1C1C1A" stroke-width="0.9"/>
+  <line x1="130" y1="164" x2="130" y2="178" stroke="#1C1C1A" stroke-width="0.9"/>
+  <line x1="295" y1="164" x2="295" y2="178" stroke="#1C1C1A" stroke-width="0.9"/>
+  <line x1="460" y1="164" x2="460" y2="178" stroke="#1C1C1A" stroke-width="0.9"/>
+  <line x1="625" y1="164" x2="625" y2="178" stroke="#1C1C1A" stroke-width="0.9"/>
+  <line x1="790" y1="164" x2="790" y2="178" stroke="#1C1C1A" stroke-width="0.9"/>
+  <!-- Bus nodes -->
+  <circle cx="460" cy="164" r="2.5" fill="#1C1C1A"/>
+
+  <!-- Tier 2 Label (clear above connector bus) -->
+  <text x="56" y="155" class="t-tier">TIER 02 · TECHNOLOGY PORTFOLIO</text>
+  <text x="864" y="155" text-anchor="end" class="t-tier">RANK #6 WEB / #1 SOCIAL REACH · COMSCORE JAN 2025</text>
+
+  <!-- Brand 1: How-To Geek (highlighted focus) -->
+  <rect x="56" y="178" width="148" height="56" rx="3" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.5"/>
+  <rect x="56" y="178" width="148" height="16" rx="2" fill="#1C1C1A"/>
+  <text x="130" y="189" text-anchor="middle" class="t-brand-inv">FEATURED SUBJECT</text>
+  <text x="130" y="210" text-anchor="middle" class="t-brand">How-To Geek</text>
+  <text x="130" y="225" text-anchor="middle" class="t-brand-sub">EST. 2006 · ACQ. 2023</text>
+
+  <!-- Brand 2: Android Police -->
+  <rect x="221" y="178" width="148" height="56" rx="3" fill="#E9E8E2" stroke="#B0AFA9" stroke-width="0.8"/>
+  <text x="295" y="205" text-anchor="middle" class="t-brand">Android Police</text>
+  <text x="295" y="221" text-anchor="middle" class="t-brand-sub">SISTER OUTLET</text>
+
+  <!-- Brand 3: XDA -->
+  <rect x="386" y="178" width="148" height="56" rx="3" fill="#E9E8E2" stroke="#B0AFA9" stroke-width="0.8"/>
+  <text x="460" y="205" text-anchor="middle" class="t-brand">XDA</text>
+  <text x="460" y="221" text-anchor="middle" class="t-brand-sub">SISTER OUTLET</text>
+
+  <!-- Brand 4: Pocket-lint -->
+  <rect x="551" y="178" width="148" height="56" rx="3" fill="#E9E8E2" stroke="#B0AFA9" stroke-width="0.8"/>
+  <text x="625" y="205" text-anchor="middle" class="t-brand">Pocket-lint</text>
+  <text x="625" y="221" text-anchor="middle" class="t-brand-sub">SISTER OUTLET</text>
+
+  <!-- Brand 5: MakeUseOf -->
+  <rect x="716" y="178" width="148" height="56" rx="3" fill="#E9E8E2" stroke="#B0AFA9" stroke-width="0.8"/>
+  <text x="790" y="205" text-anchor="middle" class="t-brand">MakeUseOf</text>
+  <text x="790" y="221" text-anchor="middle" class="t-brand-sub">SISTER OUTLET</text>
+
+  <!-- Governance redirect connector from How-To Geek -->
+  <line x1="130" y1="234" x2="130" y2="253" stroke="#1C1C1A" stroke-width="0.9" stroke-dasharray="2 2"/>
+  <line x1="130" y1="253" x2="790" y2="253" stroke="#8F8E88" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <line x1="130" y1="253" x2="130" y2="266" stroke="#8F8E88" stroke-width="0.8"/>
+  <line x1="295" y1="253" x2="295" y2="266" stroke="#8F8E88" stroke-width="0.8"/>
+  <line x1="460" y1="253" x2="460" y2="266" stroke="#8F8E88" stroke-width="0.8"/>
+  <line x1="625" y1="253" x2="625" y2="266" stroke="#8F8E88" stroke-width="0.8"/>
+  <line x1="790" y1="253" x2="790" y2="266" stroke="#8F8E88" stroke-width="0.8"/>
+
+  <!-- Tier 3 Label -->
+  <text x="142" y="248" class="t-note">How-To Geek /our-editorial-guidelines/ &amp; /advertise/ redirect to valnetinc.com</text>
+
+  <!-- Tier 3: Governance & Distribution Nodes -->
+  <rect x="56" y="264" width="148" height="48" rx="3" fill="#F0EFEB" stroke="#6A6963" stroke-width="0.8"/>
+  <text x="130" y="284" text-anchor="middle" class="t-gov">Editorial Integrity</text>
+  <text x="130" y="299" text-anchor="middle" class="t-gov-sub">Originality &amp; corrections</text>
+
+  <rect x="221" y="264" width="148" height="48" rx="3" fill="#F0EFEB" stroke="#6A6963" stroke-width="0.8"/>
+  <text x="295" y="284" text-anchor="middle" class="t-gov">Sponsor Transparency</text>
+  <text x="295" y="299" text-anchor="middle" class="t-gov-sub">FTC-aligned ad labels</text>
+
+  <rect x="386" y="264" width="148" height="48" rx="3" fill="#F0EFEB" stroke="#6A6963" stroke-width="0.8"/>
+  <text x="460" y="284" text-anchor="middle" class="t-gov">Affiliate Disclaimer</text>
+  <text x="460" y="299" text-anchor="middle" class="t-gov-sub">Shared purchase revenue</text>
+
+  <rect x="551" y="264" width="148" height="48" rx="3" fill="#F0EFEB" stroke="#6A6963" stroke-width="0.8"/>
+  <text x="625" y="284" text-anchor="middle" class="t-gov">RSS 2.0 Feed</text>
+  <text x="625" y="299" text-anchor="middle" class="t-gov-sub">howtogeek.com/feed/</text>
+
+  <rect x="716" y="264" width="148" height="48" rx="3" fill="#F0EFEB" stroke="#6A6963" stroke-width="0.8"/>
+  <text x="790" y="284" text-anchor="middle" class="t-gov">Newsletters (5)</text>
+  <text x="790" y="299" text-anchor="middle" class="t-gov-sub">Reviews · Linux · Android</text>
+
+  <!-- Footer -->
+  <line x1="32" y1="330" x2="888" y2="330" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="32" y="344" class="t-src">ECOSYSTEM ARCHITECTURE · VALNETINC.COM/EN/HOWTOGEEK · VALNETINC.COM/EN/EDITORIAL-INTEGRITY · WIKIPEDIA/VALNET</text>
+</svg>

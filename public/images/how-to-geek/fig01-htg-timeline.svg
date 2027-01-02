@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-labelledby="t1 d1">
+  <title id="t1">How-To Geek timeline from 2006 founding to Valnet Inc. ownership</title>
+  <desc id="d1">Monochrome editorial timeline showing five verified milestones: 2006 founding by Lowell Heddings, December 2015 one billion views milestone, July 2023 Valnet Inc. acquisition, January 2025 Comscore Technology Portfolio ranking, and 2026-2027 active multi-beat publication.</desc>
+  <defs>
+    <style>
+      .t-title { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 16.5px; font-weight: 700; fill: #1C1C1A; letter-spacing: -0.02em; }
+      .t-sub { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 11px; font-weight: 400; fill: #8F8E88; }
+      .t-src { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 8.5px; font-weight: 600; fill: #8F8E88; letter-spacing: 0.08em; }
+      .t-yr { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 11px; font-weight: 700; fill: #1C1C1A; letter-spacing: 0.06em; }
+      .t-lbl { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 11px; font-weight: 700; fill: #1C1C1A; }
+      .t-body { font-family: Inter, "DejaVu Sans", system-ui, -apple-system, sans-serif; font-size: 9.5px; font-weight: 400; fill: #6A6963; }
+      .t-era { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 8.5px; font-weight: 600; fill: #6A6963; letter-spacing: 0.09em; }
+      .t-tag { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 8px; font-weight: 700; fill: #F0EFEB; letter-spacing: 0.08em; }
+    </style>
+  </defs>
+
+  <!-- Paper ground + crisp outer hairline -->
+  <rect x="0" y="0" width="920" height="340" rx="12" fill="#F0EFEB"/>
+  <rect x="1" y="1" width="918" height="338" rx="11" fill="none" stroke="#DEDDD6" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="t-title">Two decades from solo Windows tutorials to Valnet's tech portfolio</text>
+  <text x="32" y="56" class="t-sub">Verified publication milestones · founder-led era (2006–2023) vs. Valnet Inc. era (2023–2027) · halo = ownership change</text>
+  <line x1="32" y1="68" x2="888" y2="68" stroke="#DEDDD6" stroke-width="0.8"/>
+
+  <!-- Era background spans -->
+  <rect x="78" y="280" width="388" height="18" rx="2" fill="#E4E3DC"/>
+  <text x="272" y="292" text-anchor="middle" class="t-era">INDEPENDENT / FOUNDER-LED ERA · 17 YEARS</text>
+
+  <rect x="472" y="280" width="376" height="18" rx="2" fill="#1C1C1A"/>
+  <text x="660" y="292" text-anchor="middle" class="t-tag">VALNET INC. OWNERSHIP ERA · ONGOING</text>
+
+  <!-- Subtle vertical grid guides -->
+  <line x1="115" y1="158" x2="115" y2="274" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <line x1="292" y1="90" x2="292" y2="196" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <line x1="470" y1="158" x2="470" y2="274" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <line x1="648" y1="90" x2="648" y2="196" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <line x1="815" y1="158" x2="815" y2="274" stroke="#DEDDD6" stroke-width="0.6" stroke-dasharray="2 3"/>
+
+  <!-- Main horizontal axis -->
+  <line x1="66" y1="186" x2="848" y2="186" stroke="#1C1C1A" stroke-width="1.2"/>
+  <line x1="848" y1="186" x2="876" y2="186" stroke="#B0AFA9" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- Minor ruler ticks -->
+  <line x1="159" y1="183" x2="159" y2="189" stroke="#C6C5BF" stroke-width="0.7"/>
+  <line x1="204" y1="183" x2="204" y2="189" stroke="#C6C5BF" stroke-width="0.7"/>
+  <line x1="248" y1="183" x2="248" y2="189" stroke="#C6C5BF" stroke-width="0.7"/>
+  <line x1="336" y1="183" x2="336" y2="189" stroke="#C6C5BF" stroke-width="0.7"/>
+  <line x1="381" y1="183" x2="381" y2="189" stroke="#C6C5BF" stroke-width="0.7"/>
+  <line x1="425" y1="183" x2="425" y2="189" stroke="#C6C5BF" stroke-width="0.7"/>
+  <line x1="514" y1="183" x2="514" y2="189" stroke="#C6C5BF" stroke-width="0.7"/>
+  <line x1="559" y1="183" x2="559" y2="189" stroke="#C6C5BF" stroke-width="0.7"/>
+  <line x1="603" y1="183" x2="603" y2="189" stroke="#C6C5BF" stroke-width="0.7"/>
+  <line x1="690" y1="183" x2="690" y2="189" stroke="#C6C5BF" stroke-width="0.7"/>
+  <line x1="732" y1="183" x2="732" y2="189" stroke="#C6C5BF" stroke-width="0.7"/>
+  <line x1="773" y1="183" x2="773" y2="189" stroke="#C6C5BF" stroke-width="0.7"/>
+
+  <!-- Milestone 1: 2006 (above) -->
+  <line x1="115" y1="150" x2="115" y2="186" stroke="#1C1C1A" stroke-width="1"/>
+  <circle cx="115" cy="186" r="4" fill="#1C1C1A"/>
+  <text x="115" y="102" text-anchor="middle" class="t-yr">2006</text>
+  <text x="115" y="118" text-anchor="middle" class="t-lbl">Founded by Lowell Heddings</text>
+  <text x="115" y="132" text-anchor="middle" class="t-body">Built to replace dense official</text>
+  <text x="115" y="144" text-anchor="middle" class="t-body">docs with clear visual guides</text>
+
+  <!-- Milestone 2: DEC 2015 (below) -->
+  <line x1="292" y1="186" x2="292" y2="216" stroke="#1C1C1A" stroke-width="1"/>
+  <circle cx="292" cy="186" r="4" fill="#F0EFEB" stroke="#1C1C1A" stroke-width="1.4"/>
+  <text x="292" y="230" text-anchor="middle" class="t-yr">DEC 2015</text>
+  <text x="292" y="245" text-anchor="middle" class="t-lbl">1 Billion Views Milestone</text>
+  <text x="292" y="258" text-anchor="middle" class="t-body">Heddings post marks massive</text>
+  <text x="292" y="270" text-anchor="middle" class="t-body">founder-era audience reach</text>
+
+  <!-- Milestone 3: JUL 2023 (above, hero node with halo) -->
+  <line x1="470" y1="150" x2="470" y2="186" stroke="#1C1C1A" stroke-width="1.3"/>
+  <circle cx="470" cy="186" r="10" fill="none" stroke="#1C1C1A" stroke-width="0.9"/>
+  <circle cx="470" cy="186" r="5.5" fill="#1C1C1A"/>
+  <rect x="424" y="88" width="92" height="18" rx="2" fill="#1C1C1A"/>
+  <text x="470" y="100" text-anchor="middle" class="t-tag">JUL 2023</text>
+  <text x="470" y="121" text-anchor="middle" class="t-lbl">Acquired by Valnet Inc.</text>
+  <text x="470" y="135" text-anchor="middle" class="t-body">Business Wire (Jul 4, 2023);</text>
+  <text x="470" y="147" text-anchor="middle" class="t-body">policies merge into Valnet</text>
+
+  <!-- Milestone 4: JAN 2025 (below) -->
+  <line x1="648" y1="186" x2="648" y2="216" stroke="#1C1C1A" stroke-width="1"/>
+  <circle cx="648" cy="186" r="4" fill="#1C1C1A"/>
+  <text x="648" y="230" text-anchor="middle" class="t-yr">JAN 2025</text>
+  <text x="648" y="245" text-anchor="middle" class="t-lbl">Comscore Portfolio Rank</text>
+  <text x="648" y="258" text-anchor="middle" class="t-body">#6 tech website reach &amp;</text>
+  <text x="648" y="270" text-anchor="middle" class="t-body">#1 social reach (multi-brand)</text>
+
+  <!-- Milestone 5: 2026–2027 (above) -->
+  <line x1="815" y1="150" x2="815" y2="186" stroke="#1C1C1A" stroke-width="1"/>
+  <circle cx="815" cy="186" r="4" fill="#1C1C1A"/>
+  <text x="815" y="102" text-anchor="middle" class="t-yr">2026–2027</text>
+  <text x="815" y="118" text-anchor="middle" class="t-lbl">Active Multi-Beat Site</text>
+  <text x="815" y="132" text-anchor="middle" class="t-body">9 live beats, Virginia test lab,</text>
+  <text x="815" y="144" text-anchor="middle" class="t-body">5 newsletters &amp; RSS 2.0 feed</text>
+
+  <!-- Footer source line -->
+  <line x1="32" y1="312" x2="888" y2="312" stroke="#DEDDD6" stroke-width="0.7"/>
+  <text x="32" y="326" class="t-src">TIMELINE · HOWTOGEEK.COM/PAGE/ABOUT · VALNETINC.COM/EN/HOWTOGEEK · WIKIPEDIA/VALNET · COMSCORE JAN 2025</text>
+</svg>
